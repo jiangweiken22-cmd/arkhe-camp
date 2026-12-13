@@ -37,6 +37,7 @@ export interface ProjectRecord {
 export type StationVisualState = 'locked' | 'available' | 'current' | 'passed' | 'insufficient';
 
 export interface StationProgress {
+  pb_station_id?: string;
   station: StationNumber;
   status: StationVisualState;
   elapsed_minutes: number;
@@ -82,6 +83,7 @@ export interface RubricScoreRecord {
 
 export interface SubmissionRecord {
   id: string;
+  pb_station_id?: string;
   project_id: string;
   owner: string;
   station: StationNumber;
@@ -342,6 +344,7 @@ export interface RoleData {
 
 export interface ContentItemWrapper {
   id: string;
+  pb_id?: string;
   content_type: ContentType;
   status: ContentStatus;
   title: string;
@@ -354,6 +357,7 @@ export interface ContentItemWrapper {
   updated_at: string;
   review_note?: string;
   reviewed_by?: string;
+  publish_gate_ok?: boolean;
   payload: KnowledgeCardData | TemplateData | RubricData | HintsData | RoleData;
 }
 
@@ -365,6 +369,7 @@ export interface PublishGateResult {
 export interface MentorKidRow {
   kid_id: string;
   kid_name: string;
+  kid_email?: string;
   age: number;
   track: Track;
   project_id: string;
@@ -379,10 +384,14 @@ export interface MentorKidRow {
   pending_submissions: number;
   hand_raised: boolean;
   hand_raise_reason?: string;
+  open_hand_raise_ids?: string[];
+  claimed_hand_raise_ids?: string[];
   claimed_by?: string | null;
   claimed_by_name?: string | null;
   latest_submission: SubmissionRecord;
   ai_conversation: ExplainMessage[];
   mentor_messages: MentorMessageRecord[];
   loopback_active?: boolean;
+  takeover_loaded?: boolean;
+  takeover_ms?: number;
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { RoleplayDifficulty, RoleplayPatienceMood, StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { getRoleById } from '@/data/contentRegistry';
@@ -88,6 +88,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
   );
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [state, setState] = useState<RoleplaySessionState>({
     session_id: null,
@@ -107,8 +108,24 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
     debrief: null,
   });
 
+  useEffect(() => {
+    setState((prev) => ({
+      ...prev,
+      session_id: null,
+      role_id: role.id,
+      active: false,
+      paused: false,
+      ended: false,
+      end_type: null,
+      messages: [],
+      debrief: null,
+    }));
+    setErrorMsg(null);
+  }, [projectId, station, role.id]);
+
   const handleStart = async () => {
     setSending(true);
+    setErrorMsg(null);
     try {
       const resp = await startRoleplay(
         { project_id: projectId, station, role_id: role.id, difficulty },
@@ -138,6 +155,8 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
         ],
         debrief: null,
       });
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '启动练习场失败');
     } finally {
       setSending(false);
     }
@@ -207,6 +226,8 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
           },
         }));
       }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '练习场对话失败');
     } finally {
       setSending(false);
     }
@@ -215,6 +236,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
   const handleEnd = async () => {
     if (!state.session_id) return;
     setSending(true);
+    setErrorMsg(null);
     try {
       const deb = await endRoleplay(state.session_id);
       setState((prev) => ({
@@ -227,6 +249,8 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
           recommended_card_ids: deb.recommended_card_ids,
         },
       }));
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '结束复盘失败');
     } finally {
       setSending(false);
     }
@@ -242,6 +266,12 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
       <div className="practice-banner" role="status">
         {trackConfig.copy.practice_banner} · 对话仅作练习，不可作为真实访谈证据
       </div>
+
+      {errorMsg && (
+        <div className="chip chip-caution" role="alert" data-testid="practice-error">
+          {errorMsg}
+        </div>
+      )}
 
       {/* 顶部角色与进度信息（绝不展示耐心原始数字） */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>

@@ -11,7 +11,7 @@ import { TutorEngine, TutorHttpError } from "./engine.js";
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   return http.createServer(async (req, res) => {
     const requestId = `req_${crypto.randomBytes(6).toString("hex")}`;
-    setCorsHeaders(res, cfg.corsOrigin);
+    setCorsHeaders(req, res, cfg.corsOrigin);
 
     if (req.method === "OPTIONS") {
       res.writeHead(204);
@@ -149,10 +149,25 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
   });
 }
 
-function setCorsHeaders(res: ServerResponse, origin: string): void {
-  res.setHeader("Access-Control-Allow-Origin", origin);
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+function setCorsHeaders(req: IncomingMessage, res: ServerResponse, configuredOrigin: string): void {
+  const reqOrigin = typeof req.headers.origin === "string" ? req.headers.origin : "";
+  let allowOrigin = configuredOrigin || "*";
+  if (configuredOrigin === "*") {
+    allowOrigin = reqOrigin || "*";
+  } else {
+    const allowed = configuredOrigin.split(",").map((s) => s.trim()).filter(Boolean);
+    const isLocalDev = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(reqOrigin);
+    if (reqOrigin && (allowed.includes(reqOrigin) || (isLocalDev && allowed.some((o) => /127\.0\.0\.1|localhost/.test(o))))) {
+      allowOrigin = reqOrigin;
+    } else if (allowed[0]) {
+      allowOrigin = allowed[0];
+    }
+  }
+  res.setHeader("Access-Control-Allow-Origin", allowOrigin);
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, Accept");
+  res.setHeader("Access-Control-Expose-Headers", "Content-Type");
 }
 
 function extractBearerToken(req: IncomingMessage): string {

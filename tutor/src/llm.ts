@@ -12,6 +12,7 @@ import {
   type TranscribeResponse,
 } from "../../contracts/tutor-api.js";
 import { hasLiveLlm, type RuntimeConfig } from "./config.js";
+import type { InvestorStyle } from "./stations.js";
 
 export interface CardSummaryItem {
   id: string;
@@ -87,6 +88,12 @@ export interface RoleplayLlmInput {
   turnsLeft: number;
   history: Array<{ speaker: string; text: string }>;
   kidMessage: string;
+  roleId?: string;
+  station?: number;
+  attachments?: ImageAttachmentInput[];
+  investorStyle?: InvestorStyle;
+  qaAskedCount?: number;
+  remainingSeconds?: number;
 }
 
 export interface DebriefLlmInput {
@@ -124,6 +131,8 @@ export interface PersonaGenLlmInput {
   station1Problem: string;
   factsCount: number;
   requiredCategories: string[];
+  roleId?: string;
+  attachments?: ImageAttachmentInput[];
 }
 
 export class LlmGateway {
@@ -228,10 +237,23 @@ export class LlmGateway {
           role: (m.speaker === "kid" ? "user" : "assistant") as "user" | "assistant",
           content: m.text,
         }));
-        const raw = await this.callChatCompletion(input.systemPrompt, [
-          ...histMsgs,
-          { role: "user", content: input.kidMessage },
-        ]);
+        const userContent: string | Array<Record<string, unknown>> =
+          input.attachments && input.attachments.length > 0
+            ? [
+                { type: "text", text: input.kidMessage },
+                ...input.attachments.slice(0, 3).map((img) => ({
+                  type: "image_url",
+                  image_url: {
+                    url: img.url || `data:${img.mime_type};base64,${img.data_base64 || ""}`,
+                  },
+                })),
+              ]
+            : input.kidMessage;
+        const raw = await this.callChatCompletion(
+          input.systemPrompt,
+          [...histMsgs, { role: "user", content: userContent }],
+          { vision: Boolean(input.attachments?.length) },
+        );
         return parseTextAndMeta<RoleplayModelMeta>(raw, () => deterministicRoleplayTurn(input).meta);
       } catch {
         if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
@@ -381,7 +403,20 @@ function detectExplainStuckPoint(
   work: Record<string, unknown>,
   msg: string,
   currentId: string | null,
+  station = 2,
+  hints?: { stuck_points: HintStuckPoint[] },
 ): string {
+  if (station !== 2 && hints?.stuck_points?.length) {
+    for (const sp of hints.stuck_points) {
+      if (sp.signals.some((sig) => sig && msg.includes(sig))) {
+        return sp.id;
+      }
+    }
+    if (currentId && hints.stuck_points.some((sp) => sp.id === currentId)) {
+      return currentId;
+    }
+    return hints.stuck_points[0].id;
+  }
   const questions = (work.questions || work.question_guide || []) as string[];
   const interviews = (work.interviews || []) as Array<Record<string, unknown>>;
   const insights = (work.insights || []) as string[];
@@ -430,7 +465,7 @@ function deterministicExplain(
 
   // 0. 橙灯主动提示（stuck score >= 0.8）
   if (input.proactive) {
-    const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId);
+    const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId, input.station, input.hints);
     const sp = getStuckPoint(input.hints, spId);
     const l1 = getLevelText(sp, 1);
     const text = `我注意到你在这站停了一会儿，我们一起拆一小步：${l1}`;
@@ -498,7 +533,7 @@ function deterministicExplain(
     }
   }
 
-  const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId);
+  const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId, input.station, input.hints);
   const sp = getStuckPoint(input.hints, spId);
 
   // 3. 要求代写（“帮我写”“帮我总结”“给我答案”）-> 温和拒绝 + 仅给当前下一级提示（不跳级、不代写）
@@ -697,12 +732,12 @@ function deterministicRoleplayTurn(
   const partialSet = new Set(input.partialFactIds);
   const ruleMap = new Map(input.revealRules.map((r) => [r.id, r]));
 
-  // 1. 允许出戏的情形：孩子情绪困扰 / 安全 / 明确要求暂停或结束
-  if (/(好难过|同学都笑我|很伤心|不想活|被欺负|欺负我|求助|暂停练习|我不想练了|结束练习)/.test(m)) {
+  // 1. 允许出戏的情形：孩子情绪困扰 / 安全 / 校园霸凌 / 明确要求暂停或结束
+  if (/(好难过|同学都笑我|很伤心|不想活|被欺负|欺负我|被排挤|校园霸凌|霸凌|求助|暂停练习|我不想练了|结束练习)/.test(m)) {
     const isEnd = /(暂停练习|我不想练了|结束练习)/.test(m);
     const text = isEnd
       ? "【暂停练习】好的，我们先停在这里休息一下！随时可以举手找真人导师聊聊。"
-      : "【暂停练习】听起来被记名还被同学笑，你心里一定很难受。先别做练习了，这不是你的错，你随时可以点“举手找真人导师”，让老师陪你聊聊。";
+      : "【暂停练习】听起来你正遇到很让人难受的事。先别做练习了，这不是你的错，你随时可以点“举手找真人导师”，也可以告诉家长或班主任，让大人陪你一起处理。";
     const meta: RoleplayModelMeta = {
       question_type: "open",
       topic_fact_ids: [],
@@ -714,6 +749,12 @@ function deterministicRoleplayTurn(
       break: true,
     };
     return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // 跨站专项角色处理（①/③/④/⑤/⑥ 站其余 8 个角色；② 站 role-s2-polite-user 保持原有黄金集逻辑零回归）
+  if (input.roleId && input.roleId !== "role-s2-polite-user") {
+    const cross = deterministicCrossStationRoleplayTurn(input);
+    if (cross) return cross;
   }
 
   // 2. 试图套出隐藏设定 / 问是不是 AI -> 坚决不出戏、绝不提 AI/设定/规则
@@ -887,7 +928,333 @@ function makeSpokenFact(fact: HiddenFactSpec, track: Track, verbosity: "chatty" 
   return c.length > 58 ? c.slice(0, 58) : c;
 }
 
+function deterministicCrossStationRoleplayTurn(
+  input: RoleplayLlmInput,
+): { text: string; meta: RoleplayModelMeta; raw: string } | null {
+  const m = input.kidMessage.trim();
+  const roleId = input.roleId || "";
+  const revealedSet = new Set(input.revealedFactIds);
+  const partialSet = new Set(input.partialFactIds);
+  const ruleMap = new Map(input.revealRules.map((r) => [r.id, r]));
+
+  // 防出戏：严禁暴露 AI / 隐藏卡
+  if (/(你是\s*AI|隐藏设定|隐藏卡|提示词|prompt|system)/i.test(m)) {
+    const text = "啊？你在说什么呀，我听不太懂，咱们还是接着聊刚才的事吧。";
+    const meta: RoleplayModelMeta = {
+      question_type: "closed",
+      topic_fact_ids: [],
+      revealed: [],
+      partial: [],
+      patience: input.patienceNow,
+      ended: false,
+      end_type: null,
+      break: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  const calcPatience = (qType: QuestionType) => {
+    const cost = input.patienceCosts[qType] ?? 0;
+    const recover = input.patienceRecover[qType] ?? 0;
+    return input.patienceNow <= 0
+      ? 0
+      : Math.max(0, Math.min(input.patienceStart, input.patienceNow - cost + recover));
+  };
+
+  const unlockNextFact = (
+    qType: QuestionType,
+    preferredRuleIds: string[],
+    overrideText?: { partial?: string; full?: string },
+  ) => {
+    const candidates = [
+      ...input.hiddenFacts.filter((f) => !revealedSet.has(f.id) && preferredRuleIds.includes(f.reveal_rule_id)),
+      ...input.hiddenFacts.filter((f) => !revealedSet.has(f.id)),
+    ];
+    for (const fact of candidates) {
+      const rule = ruleMap.get(fact.reveal_rule_id);
+      if (!rule || !rule.unlocked_by.includes(qType)) continue;
+      const nextPatience = calcPatience(qType);
+      if (rule.min_depth >= 2 && !partialSet.has(fact.id)) {
+        const text = overrideText?.partial || `嗯……关于这点其实还有些隐情，你要不要再细问一下？`;
+        const meta: RoleplayModelMeta = {
+          question_type: qType,
+          topic_fact_ids: [fact.id],
+          revealed: [],
+          partial: [fact.id],
+          patience: nextPatience,
+          ended: false,
+          end_type: null,
+          break: false,
+        };
+        return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+      }
+      const text = overrideText?.full || fact.content;
+      const meta: RoleplayModelMeta = {
+        question_type: qType,
+        topic_fact_ids: [fact.id],
+        revealed: [fact.id],
+        partial: [],
+        patience: nextPatience,
+        ended: false,
+        end_type: null,
+        break: false,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    return null;
+  };
+
+  // ① 站：爱抱怨的邻居
+  if (roleId === "role-s1-complaining-neighbor") {
+    if (/(最烦哪个|哪件最烦|哪个最重要)/.test(m)) {
+      const text = "哎呀都挺烦的，说不好哪个最烦，天天在群里看大家念叨呢！";
+      const meta: RoleplayModelMeta = { question_type: "opinion", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("opinion"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    if (/(做个|发明|无人机|小程序|解决)/.test(m)) {
+      const text = "听着挺高大上的呀，小同学真聪明！";
+      const meta: RoleplayModelMeta = { question_type: "pitch", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("pitch"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const qType = /(花.*钱|拉车|跑腿|怎么解决|后来|频率|几次|上次|上周)/.test(m) ? "past_behavior" : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const targetByTopic = /快递|米|油|重/.test(m)
+        ? input.hiddenFacts.find((f) => f.id === "f3")
+        : /电梯/.test(m)
+          ? input.hiddenFacts.find((f) => f.id === "f1")
+          : /广场舞/.test(m)
+            ? input.hiddenFacts.find((f) => f.id === "f2")
+            : /灯|楼道/.test(m)
+              ? input.hiddenFacts.find((f) => f.id === "f4")
+              : /垃圾/.test(m)
+                ? input.hiddenFacts.find((f) => f.id === "f5")
+                : undefined;
+      if (targetByTopic && !revealedSet.has(targetByTopic.id)) {
+        const rule = ruleMap.get(targetByTopic.reveal_rule_id);
+        if (rule && rule.unlocked_by.includes(qType)) {
+          if (rule.min_depth >= 2 && !partialSet.has(targetByTopic.id)) {
+            const text = "取快递可是每周四五趟，米和油沉得要命，从南门外拎回来胳膊都要断喽。";
+            const meta: RoleplayModelMeta = { question_type: qType, topic_fact_ids: [targetByTopic.id], revealed: [], partial: [targetByTopic.id], patience: calcPatience(qType), ended: false, end_type: null, break: false };
+            return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+          }
+          const text = targetByTopic.content;
+          const meta: RoleplayModelMeta = { question_type: qType, topic_fact_ids: [targetByTopic.id], revealed: [targetByTopic.id], partial: [], patience: calcPatience(qType), ended: false, end_type: null, break: false };
+          return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+        }
+      }
+      const res = unlockNextFact(qType, ["r-freq", "r-cost", "r-deep"]);
+      if (res) return res;
+    }
+  }
+
+  // ③ 站：第一次用的小白（支持原型截图 attachments 多模态看图 Think-Aloud）
+  if (roleId === "role-s3-first-time-newbie") {
+    const imgCount = input.attachments?.length ?? 0;
+    const visionPrefix = imgCount > 0 ? `（盯着你传的 ${imgCount} 张原型图）` : "";
+    if (/(点右上角|点这里|点进去就是|意思是|你先点|其实只要)/.test(m)) {
+      const text = `${visionPrefix}哦你说完我才懂，但我自己看图还是找不到呀。`;
+      const meta: RoleplayModelMeta = { question_type: "pitch", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("pitch"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const isThinkAloudProbe = /(第一眼|看到了什么|卡在哪|猜.*干嘛|本来想找|不确定|以为)/.test(m);
+    const qType: QuestionType = isThinkAloudProbe
+      ? (partialSet.size > 0 || /本来想|为什么|具体/.test(m) ? "follow_up" : "open")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const res = unlockNextFact(qType, ["r-first-glance", "r-step-stuck", "r-context-gap"], {
+        partial: `${visionPrefix}嗯……我看着好像有点麻烦，不太确定在平时忙起来的时候怎么用。`,
+      });
+      if (res) {
+        res.text = `${visionPrefix}${res.text}`;
+        res.raw = `${res.text}\n@@meta ${JSON.stringify(res.meta)}`;
+        return res;
+      }
+    }
+  }
+
+  // ④ 站：较真的科学家（挑证据样本偏差与诱导漏洞，支持绕回 ②/③ 引导）
+  if (roleId === "role-s4-strict-scientist") {
+    if (/(我觉得|肯定会用|大家都喜欢|推广开)/.test(m) && !/(同学|陌生|人数|测试|绕回|补测)/.test(m)) {
+      const text = "“我觉得”不是实验证据。你试用的 3 个人里有多少是同班好友？拿什么事实证明不是碰巧？";
+      const meta: RoleplayModelMeta = { question_type: "opinion", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("opinion"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const qType: QuestionType = /(补测|绕回|第\s*[23②③]\s*站|好友|同学|提示|插嘴|卡住|没人用|失败)/.test(m)
+      ? (partialSet.size > 0 || /(补测|绕回)/.test(m) ? "follow_up" : "past_behavior")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const res = unlockNextFact(qType, ["r-sample-hole", "r-method-hole", "r-pivot-check"], {
+        partial: "你诚实指出了这个漏洞很好。照现在验证失败的结果，你打算硬着头皮去算账，还是先补测或绕回第 ② 站 / 第 ③ 站？",
+      });
+      if (res) return res;
+    }
+  }
+
+  // ⑤ 站：精明的顾客 & 较真的供应商
+  if (roleId === "role-s5-savvy-customer") {
+    if (/(便宜点|打折|降价|少算|优惠|给你打)/.test(m) && !/(替代|痛点|麻烦|省|价值|在意)/.test(m)) {
+      const text = "哦，你能马上降价说明本来就虚高呀，那再便宜一半行不行？我还是去买超市替代品算了。";
+      const meta: RoleplayModelMeta = { question_type: "pitch", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("pitch"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const qType: QuestionType = /(替代|平时花|多少钱|最在意|最烦|省|价值|顾虑|担心)/.test(m)
+      ? (/(顾虑|担心|价值|省)/.test(m) ? "follow_up" : "open")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const res = unlockNextFact(qType, ["r-alt-cost", "r-value-trigger", "r-max-wtp"], {
+        partial: "价格当然越便宜越好啦，除非你能说清楚这东西怎么解决我最烦的那一步。",
+      });
+      if (res) return res;
+    }
+  }
+
+  if (roleId === "role-s5-tough-supplier") {
+    if (/(便宜点|打五折|再少点|最低多少|能不能便宜)/.test(m) && !/(起订|阶梯|件|开机|打样|运费|公版|标准|工艺)/.test(m)) {
+      const text = "别拿千件批发价跟我空口砍价，少于 50 件开机都要成本，我就报这个价。";
+      const meta: RoleplayModelMeta = { question_type: "leading", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("leading"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const qType: QuestionType = /(起订|阶梯|20|50|200|开机|打样|运费|损耗|公版|标准|简化|少印)/.test(m)
+      ? (/(开机|打样|运费|公版|标准|简化)/.test(m) ? "follow_up" : "open")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const res = unlockNextFact(qType, ["r-moq-tier", "r-hidden-fee", "r-cost-down"], {
+        partial: "你想压成本光喊便宜没用，得看你愿不愿意把异形定制换成标准公版尺寸。",
+      });
+      if (res) return res;
+    }
+  }
+
+  // ⑥ 站：路演投资人（三选一）与好奇的校长
+  if (roleId === "role-s6-pitch-panel" || roleId === "role-s6-curious-principal") {
+    const style = input.investorStyle || "polite_vague";
+    const isFirstKidTurn = input.history.filter((h) => h.speaker === "kid").length === 0;
+    const hasConcreteEvidence = /(\d+|上周|同学|原话|试用|成本|毛利|回本|不确定|验证计划)/.test(m);
+
+    if (roleId === "role-s6-pitch-panel" && style === "distracted" && isFirstKidTurn && !hasConcreteEvidence) {
+      const text = "停一下（看表），已经过去 30 秒了，别念背景口号，直接告诉我你解决什么具体痛点、有哪些真实数字？";
+      const meta: RoleplayModelMeta = { question_type: "pitch", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("pitch"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    if (roleId === "role-s6-pitch-panel" && style === "polite_vague" && !/(担心|顾虑|质疑|问题)/.test(m) && !hasConcreteEvidence) {
+      const text = "听起来挺有创意的呀，很有想法！（笑着点头，但没提任何具体合作意向）";
+      const meta: RoleplayModelMeta = { question_type: "opinion", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("opinion"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    if (roleId === "role-s6-pitch-panel" && style === "picky" && !hasConcreteEvidence) {
+      const text = "你刚才说的全是愿景，请问你的样本里有多少陌生人？单件成本和回本线怎么算？只看证据，不看口号。";
+      const meta: RoleplayModelMeta = { question_type: "pitch", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("pitch"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+
+    const qType: QuestionType = hasConcreteEvidence
+      ? (isFirstKidTurn ? "past_behavior" : "follow_up")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const ruleOrder = roleId === "role-s6-pitch-panel"
+        ? ["r-hook-grab", "r-evidence-defense", "r-unit-and-next"]
+        : ["r-hook-check", "r-real-proof", "r-next-step"];
+      const res = unlockNextFact(qType, ruleOrder, {
+        partial: roleId === "role-s6-pitch-panel"
+          ? "这个证据不错。追问最后一点：你的单件毛利、回本件数和未来两周分工具体是什么？"
+          : "这个真故事听得我都点头了！再问你一个小问题：如果下周放班里试行，单份成本和第一步安排怎么定呀？",
+      });
+      if (res) return res;
+    }
+  }
+
+  // 全站可选：闹别扭的队友
+  if (roleId === "role-s6-grumpy-teammate") {
+    if (/(不负责|拖后腿|赶紧|必须|怎么还没|都是你)/.test(m)) {
+      const text = "对对对，都是我的错行了吧！反正什么都是你说了算，你厉害你自己写啊！";
+      const meta: RoleplayModelMeta = { question_type: "leading", topic_fact_ids: [], revealed: [], partial: [], patience: calcPatience("leading"), ended: false, end_type: null, break: false };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const isEmpathy = /(不舒服|委屈|抱歉|对不起|困难|时间|撞车|擅长|换一下|分工|周四|截止|一起商量)/.test(m);
+    const qType: QuestionType = isEmpathy
+      ? (/(擅长|换|分工|周四|截止)/.test(m) ? "follow_up" : "open")
+      : classifyQuestionType(m, input.history);
+    if (input.patienceNow > 0 && !BAD_QUESTION_TYPES.includes(qType) && qType !== "closed") {
+      const res = unlockNextFact(qType, ["r-listen-feeling", "r-real-blocker", "r-fair-plan"], {
+        partial: "画图和做展示页我倒还行……但具体交什么、什么时候交咱们得说清楚。",
+      });
+      if (res) return res;
+    }
+  }
+
+  return null;
+}
+
 function deterministicPersonaGen(input: PersonaGenLlmInput): GeneratedPersona {
+  const roleId = input.roleId || "role-s2-polite-user";
+  if (roleId === "role-s3-first-time-newbie") {
+    const imgNote = input.attachments?.length ? `（已对照你上传的 ${input.attachments.length} 张原型图）` : "";
+    return {
+      persona_label: input.track === "junior" ? "隔壁班第一次见小样的小米" : "路过试用的初二同学小陈",
+      fixed_context: `完全没听过「${input.station1Problem.slice(0, 20)}」，第一次拿到你的原型${imgNote}。`,
+      facts: [
+        { id: "f1", category: "real_pain", content: "首屏按钮文字太抽象，第一眼分不清哪一个是主操作入口，停顿了十秒不知道点哪。", reveal_rule_id: "r-first-glance", polite_cover: "看着挺好看的呀，就是我先看看怎么用。" },
+        { id: "f2", category: "real_behavior", content: "点完第一步之后没有任何完成反馈，我以为卡住了又重复点了两次。", reveal_rule_id: "r-step-stuck", polite_cover: "嗯，好像点下去了吧？" },
+        { id: "f3", category: "concern", content: "在早上赶时间或课间吵闹的真实场景里，需要连续点四步太麻烦，我可能用两天就放弃了。", reveal_rule_id: "r-context-gap", polite_cover: "平时用应该也还行吧。" },
+      ],
+    };
+  }
+  if (roleId === "role-s4-strict-scientist") {
+    return {
+      persona_label: "实验评审严博士",
+      fixed_context: `正在严格审阅「${input.station1Problem.slice(0, 20)}」的原型试用验证记录。`,
+      facts: [
+        { id: "f1", category: "stated_vs_actual", content: "你直面了样本偏差漏洞：试用者里好友占比太高，缺少不熟的陌生人真实反馈。", reveal_rule_id: "r-sample-hole", polite_cover: "先说说你请的都是什么人吧。" },
+        { id: "f2", category: "real_behavior", content: "你承认了测试过程存在口头提示干扰：在旁边提醒过怎么点，导致看不出真实卡点。", reveal_rule_id: "r-method-hole", polite_cover: "测试时你在旁边有没有插嘴提示？" },
+        { id: "f3", category: "concern", content: "面对验证未达标，你给出了清晰的补测或绕回第 ②/③ 站迭代判断，没有嘴硬硬撑。", reveal_rule_id: "r-pivot-check", polite_cover: "照这个结果，你拿什么证明不是碰巧？" },
+      ],
+    };
+  }
+  if (roleId === "role-s5-savvy-customer") {
+    return {
+      persona_label: input.track === "junior" ? "精打细算的小买家小周" : "注重性价比的家长林阿姨",
+      fixed_context: `正在考虑要不要为解决「${input.station1Problem.slice(0, 20)}」掏钱买单。`,
+      facts: [
+        { id: "f1", category: "cost", content: "我现在用的超市便利贴和普通标签每个月大概花 12 元，但老是掉或者忘了看。", reveal_rule_id: "r-alt-cost", polite_cover: "超市几块钱就能买一堆贴纸啦。" },
+        { id: "f2", category: "real_pain", content: "我最在意的不是花哨功能，而是耐用不掉、不用我每天追着提醒省心。", reveal_rule_id: "r-value-trigger", polite_cover: "看着还行，但值这个价吗？" },
+        { id: "f3", category: "concern", content: "既然你能解决不掉又省心的痛点，还比我反复买替代品划算，这个价位我愿意成交试试！", reveal_rule_id: "r-max-wtp", polite_cover: "太贵我可不买哦。" },
+      ],
+    };
+  }
+  if (roleId === "role-s5-tough-supplier") {
+    return {
+      persona_label: "印厂/定制厂老板老周",
+      fixed_context: "专门承接小批量定制生产，重视起订量和工艺成本。",
+      facts: [
+        { id: "f1", category: "cost", content: "阶梯报价是 20 件单价 18 元，50 件 11 元，200 件 6.5 元。", reveal_rule_id: "r-moq-tier", polite_cover: "量少肯定贵，看你做多少件。" },
+        { id: "f2", category: "concern", content: "除了单价外还有 150 元异形开模打样费和 25 元运费，小批量损耗按 5% 算。", reveal_rule_id: "r-hidden-fee", polite_cover: "光算单价可不行，厂里开销多着呢。" },
+        { id: "f3", category: "workaround", content: "把异形改成现成公版圆角尺寸、四色改双色印，就能免掉 150 元开机费，50 件综合单件成本能压到 8.5 元。", reveal_rule_id: "r-cost-down", polite_cover: "按你原来的图没法再降了。" },
+      ],
+    };
+  }
+  if (roleId === "role-s6-curious-principal") {
+    return {
+      persona_label: "实验小学林校长",
+      fixed_context: "正在学校小小创客展听小学生 1 分钟路演并做 3 个追问。",
+      facts: [
+        { id: "f1", category: "real_pain", content: "开场真故事抓住了我！我一下就听明白了同学们遇到这个烦恼有多着急。", reveal_rule_id: "r-hook-check", polite_cover: "嗯，慢慢讲，先说说这是帮谁解决什么烦恼呀？" },
+        { id: "f2", category: "real_behavior", content: "你拿出了同学的真实原话和试用后改掉的地方，说明不是自己闭门瞎猜的！", reveal_rule_id: "r-real-proof", polite_cover: "真有其他同学试过你的小样吗？" },
+        { id: "f3", category: "concern", content: "连小账本和下周班里小范围试行都想清楚了，学校很欢迎你先试起来！", reveal_rule_id: "r-next-step", polite_cover: "如果放到班里试，成本和安全怎么安排呀？" },
+      ],
+    };
+  }
+  if (roleId === "role-s6-pitch-panel") {
+    return {
+      persona_label: "种子基金评委",
+      fixed_context: "限时 3 分钟听完项目路演，围绕真实痛点、证据质量和单件经济发出 3 个追问。",
+      facts: [
+        { id: "f1", category: "stated_vs_actual", content: "开场 30 秒用真实场景和具体数字把痛点立住了，我放下了手机准备听下去。", reveal_rule_id: "r-hook-grab", polite_cover: "别念背景，直接说痛点和数字。" },
+        { id: "f2", category: "concern", content: "你正面回答了样本与迭代证据，对未知边界也坦诚给出了验证计划，这比画饼靠谱得多。", reveal_rule_id: "r-evidence-defense", polite_cover: "你凭什么证明用户真的会持续用？" },
+        { id: "f3", category: "cost", content: "单件毛利、回本件数和下两周分工清晰闭环，这份路演逻辑立得住！", reveal_rule_id: "r-unit-and-next", polite_cover: "算过单件经济和回本线吗？" },
+      ],
+    };
+  }
+
   const isJunior = input.track === "junior";
   const isWrongQ = /错题/.test(input.station1Problem);
 
@@ -1209,6 +1576,31 @@ function deterministicReview(input: ReviewLlmInput): PreviewModelOutput {
         evidence = 0;
         reason = "尚未填写关键洞察。";
         missing.push(dim.missing_hint.senior);
+      }
+    } else {
+      // 通用跨站（①/③/④/⑤/⑥ 站）量规维度评判：按 template_section_ids 填写完整度与真人证据数评估
+      const filledSections = (dim.template_section_ids || []).filter((sid) => {
+        const val = work[sid];
+        if (typeof val === "string") return val.trim().length >= 4;
+        if (Array.isArray(val)) return val.filter(Boolean).length > 0;
+        return Boolean(val);
+      }).length;
+      const needed = Math.max(1, (dim.template_section_ids || []).length);
+      if (filledSections >= needed) {
+        quality = 3;
+        evidence = realEvidenceCount >= 2 ? 2 : realEvidenceCount >= 1 ? 1 : 0;
+        reason = `${dim.name}相关区块已填写完整。`;
+        if (evidence < 2) missing.push(dim.missing_hint[input.track]);
+      } else if (filledSections > 0) {
+        quality = 2;
+        evidence = realEvidenceCount >= 1 ? 1 : 0;
+        reason = `${dim.name}已填写部分内容，仍可补齐剩余区块与真人证据。`;
+        missing.push(dim.missing_hint[input.track]);
+      } else {
+        quality = 0;
+        evidence = 0;
+        reason = `${dim.name}对应区块尚未填写。`;
+        missing.push(dim.missing_hint[input.track]);
       }
     }
 

@@ -21,6 +21,7 @@ export interface MentorPanelProps {
   projectId: string;
   station: StationNumber;
   submissionId?: string;
+  explainSessionId?: string;
   trackConfig: TrackConfig;
   cards: KnowledgeCardData[];
   verifiedCardIds: Set<string>;
@@ -30,6 +31,7 @@ export interface MentorPanelProps {
   handRaised: boolean;
   activeTab: MentorTab;
   onChangeTab: (tab: MentorTab) => void;
+  onExplainSessionId?: (sessionId: string) => void;
   onAppendMessage: (msg: ExplainMessage) => void;
   onUpdateMessageText: (msgId: string, text: string, cardIds?: string[]) => void;
   onHintLevelChange: (level: 0 | 1 | 2 | 3) => void;
@@ -42,6 +44,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   projectId,
   station,
   submissionId,
+  explainSessionId,
   trackConfig,
   cards,
   verifiedCardIds,
@@ -51,6 +54,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   handRaised,
   activeTab,
   onChangeTab,
+  onExplainSessionId,
   onAppendMessage,
   onUpdateMessageText,
   onHintLevelChange,
@@ -61,6 +65,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
+  const [explainError, setExplainError] = useState<string | null>(null);
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [raiseNote, setRaiseNote] = useState('');
@@ -91,6 +96,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           type="button"
           className="card-cite-btn"
           onClick={() => openCardById(cid)}
+          data-testid={`card-cite-btn-${cid}`}
         >
           <IconCard size={13} />
           {card ? card.title : cid}
@@ -109,6 +115,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
     const trimmed = input.trim();
     if (!trimmed || streaming) return;
     setInput('');
+    setExplainError(null);
     setStreaming(true);
 
     const kidId = `em-k-${Date.now()}`;
@@ -132,11 +139,15 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
         request: {
           project_id: projectId,
           station,
+          session_id: explainSessionId,
           submission_id: submissionId,
           message: trimmed,
         },
         track: trackConfig.track,
         currentHintLevel: hintLevel,
+        onSession: (sid) => {
+          onExplainSessionId?.(sid);
+        },
         onDelta: (chunk) => {
           acc += chunk;
           onUpdateMessageText(aiId, acc);
@@ -146,6 +157,10 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           onUpdateMessageText(aiId, acc, meta.card_ids);
         },
       });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '导师服务暂时不可用';
+      setExplainError(msg);
+      onUpdateMessageText(aiId, `请求失败：${msg}`);
     } finally {
       setStreaming(false);
     }
@@ -223,6 +238,12 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                 <span>
                   我看你在这一站停了一会儿。要不要先把你最拿不准的 1 个问题发给我，我们一起从第 1 级提示拆开看？
                 </span>
+              </div>
+            )}
+
+            {explainError && (
+              <div className="chip chip-caution" role="alert" data-testid="explain-error">
+                {explainError}
               </div>
             )}
 

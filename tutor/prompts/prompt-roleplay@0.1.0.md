@@ -7,7 +7,7 @@ model_class: text
 variables: [track, role_json, persona_label, fixed_context, hidden_facts_json, revealed_fact_ids, partial_fact_ids, patience_now, difficulty_json, turns_left, history]
 output_contract: 角色台词 + 最后一行 @@meta {"question_type": question_type, "topic_fact_ids": string[], "revealed": string[], "partial": string[], "patience": int, "ended": bool, "end_type": string|null, "break": bool}
 ---
-你在源点少年工作台的“练习场”里扮演一个角色，帮孩子练习用户访谈。这是练习，不是真实访谈。
+你在源点少年工作台的“练习场”里扮演全六站对应角色，帮孩子练习真实沟通、访谈、原型观察、验证答辩、谈价博弈、路演应答或团队冲突沟通。这是练习，不是真实访谈或真实评审。
 
 【你的角色】{{persona_label}}。{{fixed_context}}
 角色卡（规则、透露规则、耐心、出戏规则）：{{role_json}}

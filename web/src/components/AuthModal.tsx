@@ -5,13 +5,14 @@ import { loginPocketBase, registerPocketBase } from '@/services/pb';
 import type { UserAccount } from '@/types/domain';
 
 export interface AuthModalProps {
+  pbOnline?: boolean;
   onClose: () => void;
-  onAuthenticated: (user: UserAccount) => void;
+  onAuthenticated: (user: UserAccount) => void | Promise<void>;
 }
 
 const TRACK_OPTIONS = Object.values(TRACK_CONFIGS);
 
-export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose, onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,7 +31,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
         try {
           const auth = await loginPocketBase(email.trim(), password);
           const rec = auth.record as Record<string, unknown>;
-          onAuthenticated({
+          await onAuthenticated({
             id: String(rec.id),
             email: String(rec.email),
             name: String(rec.name || email.split('@')[0]),
@@ -40,13 +41,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
           });
           onClose();
           return;
-        } catch {
-          // 无运行中的 PocketBase 时，使用本地账号登录
+        } catch (err) {
+          if (pbOnline) {
+            setError(err instanceof Error ? `登录失败：${err.message}` : '邮箱或密码不正确');
+            return;
+          }
+          // 仅在无运行中的 PocketBase 时允许离线本地账号体验
           if (!email.trim()) {
             setError('请输入邮箱地址');
             return;
           }
-          onAuthenticated({
+          await onAuthenticated({
             id: `local-${Date.now()}`,
             email: email.trim(),
             name: email.split('@')[0] || '新同学',
@@ -72,7 +77,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
             birth_year: birthYear,
           });
           const rec = auth.record as Record<string, unknown>;
-          onAuthenticated({
+          await onAuthenticated({
             id: String(rec.id),
             email: String(rec.email),
             name: String(rec.name),
@@ -82,8 +87,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
           });
           onClose();
           return;
-        } catch {
-          onAuthenticated({
+        } catch (err) {
+          if (pbOnline) {
+            setError(err instanceof Error ? `注册失败：${err.message}` : '注册失败，请检查输入');
+            return;
+          }
+          await onAuthenticated({
             id: `local-kid-${Date.now()}`,
             email: email.trim(),
             name: name.trim(),
@@ -180,6 +189,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="kid@yuandian.local"
+              data-testid="auth-email-input"
               required
             />
           </label>
@@ -192,13 +202,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="至少 6 位"
+              data-testid="auth-password-input"
               required
             />
           </label>
 
-          {error && <div className="chip chip-caution">{error}</div>}
+          {error && <div className="chip chip-caution" data-testid="auth-error">{error}</div>}
 
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="btn btn-primary" disabled={busy} data-testid="auth-submit-btn">
             {busy ? '处理中…' : mode === 'login' ? '登录进入工作台' : '完成注册并建项'}
           </button>
         </form>

@@ -25,15 +25,17 @@ export interface WorkbenchPageProps {
   cards: KnowledgeCardData[];
   verifiedCardIds: Set<string>;
   explainMessages: ExplainMessage[];
+  explainSessionId?: string;
   hintLevel: 0 | 1 | 2 | 3;
   handRaised: boolean;
   onSelectStation: (station: StationNumber) => void;
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, content: Record<string, unknown>) => void;
-  onAddEvidence: (submissionId: string, ev: EvidenceItem) => void;
-  onCreateNewVersion: () => void;
-  onSubmitVersion: (submissionId: string) => void;
+  onAddEvidence: (submissionId: string, ev: EvidenceItem) => void | Promise<void>;
+  onCreateNewVersion: () => void | Promise<void>;
+  onSubmitVersion: (submissionId: string) => void | Promise<void>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
+  onExplainSessionId?: (sessionId: string) => void;
   onAppendExplain: (msg: ExplainMessage) => void;
   onUpdateExplainText: (msgId: string, text: string, cardIds?: string[]) => void;
   onHintLevelChange: (lvl: 0 | 1 | 2 | 3) => void;
@@ -52,6 +54,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   cards,
   verifiedCardIds,
   explainMessages,
+  explainSessionId,
   hintLevel,
   handRaised,
   onSelectStation,
@@ -61,6 +64,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   onCreateNewVersion,
   onSubmitVersion,
   onSavePreview,
+  onExplainSessionId,
   onAppendExplain,
   onUpdateExplainText,
   onHintLevelChange,
@@ -121,6 +125,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       projectId={project.id}
       station={currentStation}
       submissionId={activeSubmissionId}
+      explainSessionId={explainSessionId}
       trackConfig={trackConfig}
       cards={cards}
       verifiedCardIds={verifiedCardIds}
@@ -130,6 +135,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       handRaised={handRaised}
       activeTab={mentorTab}
       onChangeTab={setMentorTab}
+      onExplainSessionId={onExplainSessionId}
       onAppendMessage={onAppendExplain}
       onUpdateMessageText={onUpdateExplainText}
       onHintLevelChange={onHintLevelChange}

@@ -220,86 +220,96 @@ export const MetroMap: React.FC<MetroMapProps> = ({
           const visibleKids = isExpanded ? stationKids : stationKids.slice(0, 6);
           const overflowCount = Math.max(0, stationKids.length - visibleKids.length);
 
-          return (
-            <div key={st.station} style={{ minHeight: `${rowStep}px`, display: 'flex', alignItems: 'center' }}>
-              <button
-                type="button"
-                className="metro-row"
-                disabled={view === 'parent' || isLocked}
-                onClick={() => onSelectStation?.(st.station)}
-                aria-current={isCurrent ? 'step' : undefined}
-              >
-                <span aria-hidden="true" />
-                <div className="metro-meta">
-                  <div className="metro-title">
-                    <span className="num xs weak">{getStationNumberLabel(st.station)}</span>
-                    <span>{st.name}</span>
-                    {isInsufficient && (
-                      <span className="chip chip-caution" style={{ padding: '1px 6px' }}>
-                        证据还不够
-                      </span>
-                    )}
-                  </div>
-
-                  {view === 'kid' && (isCurrent || isNext) && (
-                    <div className="metro-hint">{st.next_deliverable_hint}</div>
-                  )}
-
-                  {view === 'mentor' && (
-                    <div className="mentor-markers" onClick={(e) => e.stopPropagation()}>
-                      {stationKids.length === 0 ? (
-                        <span className="xs weak">暂无学生</span>
-                      ) : (
-                        <>
-                          {visibleKids.map((kid) => {
-                            const lvlCls =
-                              kid.stuck_level === 'red'
-                                ? 'kid-marker is-red'
-                                : kid.stuck_level === 'orange'
-                                  ? 'kid-marker is-orange'
-                                  : 'kid-marker';
-                            return (
-                              <button
-                                key={kid.kid_id}
-                                type="button"
-                                className={lvlCls}
-                                title={`${kid.kid_name} · 卡住分 ${kid.stuck_score.toFixed(2)}`}
-                                onClick={() => onSelectKid?.(kid.kid_id)}
-                              >
-                                {kid.kid_name.slice(0, 1)}
-                              </button>
-                            );
-                          })}
-                          {overflowCount > 0 && (
-                            <button
-                              type="button"
-                              className="kid-marker kid-marker-more num"
-                              onClick={() => setExpandedStation(st.station)}
-                            >
-                              +{overflowCount}
-                            </button>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-
-                  {view === 'parent' && (
-                    <div style={{ marginTop: 4 }}>
-                      {p?.status === 'passed' || p?.status === 'current' ? (
-                        <div className="parent-thumb-card">
-                          <span className="xs muted">
-                            {p.status === 'passed' ? '已点亮' : '进行中'}
-                          </span>
-                          <span className="xs">{p.summary_note || st.next_deliverable_hint}</span>
-                        </div>
-                      ) : (
-                        <span className="xs weak">尚未到达</span>
-                      )}
-                    </div>
+          const rowInner = (
+            <>
+              <span aria-hidden="true" />
+              <div className="metro-meta">
+                <div className="metro-title">
+                  <span className="num xs weak">{getStationNumberLabel(st.station)}</span>
+                  <span>{st.name}</span>
+                  {isInsufficient && (
+                    <span className="chip chip-caution" style={{ padding: '1px 6px' }}>
+                      证据还不够
+                    </span>
                   )}
                 </div>
-              </button>
+
+                {view === 'kid' && (isCurrent || isNext) && (
+                  <div className="metro-hint">{st.next_deliverable_hint}</div>
+                )}
+
+                {view === 'mentor' && (
+                  <div className="mentor-markers">
+                    {stationKids.length === 0 ? (
+                      <span className="xs weak">暂无学生</span>
+                    ) : (
+                      <>
+                        {visibleKids.map((kid) => {
+                          const lvlCls =
+                            kid.stuck_level === 'red'
+                              ? 'kid-marker is-red'
+                              : kid.stuck_level === 'orange'
+                                ? 'kid-marker is-orange'
+                                : 'kid-marker';
+                          return (
+                            <button
+                              key={kid.kid_id}
+                              type="button"
+                              className={lvlCls}
+                              title={`${kid.kid_name} · 卡住分 ${kid.stuck_score.toFixed(2)}`}
+                              onClick={() => onSelectKid?.(kid.kid_id)}
+                            >
+                              {kid.kid_name.slice(0, 1)}
+                            </button>
+                          );
+                        })}
+                        {overflowCount > 0 && (
+                          <button
+                            type="button"
+                            className="kid-marker kid-marker-more num"
+                            onClick={() => setExpandedStation(st.station)}
+                          >
+                            +{overflowCount}
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {view === 'parent' && (
+                  <div style={{ marginTop: 4 }}>
+                    {p?.status === 'passed' || p?.status === 'current' ? (
+                      <div className="parent-thumb-card">
+                        <span className="xs muted">
+                          {p.status === 'passed' ? '已点亮' : '进行中'}
+                        </span>
+                        <span className="xs">{p.summary_note || st.next_deliverable_hint}</span>
+                      </div>
+                    ) : (
+                      <span className="xs weak">尚未到达</span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </>
+          );
+
+          return (
+            <div key={st.station} style={{ minHeight: `${rowStep}px`, display: 'flex', alignItems: 'center' }}>
+              {view === 'mentor' ? (
+                <div className="metro-row">{rowInner}</div>
+              ) : (
+                <button
+                  type="button"
+                  className="metro-row"
+                  disabled={view === 'parent' || isLocked}
+                  onClick={() => onSelectStation?.(st.station)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                >
+                  {rowInner}
+                </button>
+              )}
             </div>
           );
         })}

@@ -18,10 +18,10 @@ import {
 } from '@contracts/tutor-api';
 import { getHintsById, getRoleById, getRubricById } from '@/data/contentRegistry';
 import { getTrackConfig } from '@/config/tracks';
-import { pb } from '@/services/pb';
+import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
 import type { SubmissionRecord } from '@/types/domain';
 
-const TUTOR_URL = import.meta.env.VITE_TUTOR_URL || 'http://127.0.0.1:3100';
+export const TUTOR_URL = TUTOR_API_URL;
 
 function authHeaders(): Record<string, string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -70,32 +70,51 @@ export interface StreamExplainOptions {
   request: ExplainRequest;
   track: Track;
   currentHintLevel: 0 | 1 | 2 | 3;
+  onSession?: (sessionId: string) => void;
   onDelta: (chunk: string) => void;
   onMeta: (meta: ExplainClientMeta) => void;
 }
 
-export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
-  const { request, track, currentHintLevel, onDelta, onMeta } = opts;
+async function readErrorMessage(res: Response): Promise<string> {
   try {
-    if (pb.authStore.token) {
-      const res = await fetch(`${TUTOR_URL}/api/tutor/explain`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(request),
-      });
-      if (res.ok && res.headers.get('content-type')?.includes('text/event-stream')) {
-        await parseSseStream(res, (ev, data) => {
-          if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
-            onDelta((data as { text: string }).text);
-          } else if (ev === 'meta') {
-            onMeta(data as ExplainClientMeta);
-          }
-        });
-        return;
-      }
+    const data = (await res.json()) as { error?: { code?: string; message?: string } };
+    if (data?.error?.message) {
+      return `${data.error.code || res.status}: ${data.error.message}`;
     }
   } catch {
-    // 无后端服务时自动回退到本机离线演示导师逻辑
+    // ignore
+  }
+  return `Tutor API 请求失败 (HTTP ${res.status})`;
+}
+
+export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
+  const { request, track, currentHintLevel, onSession, onDelta, onMeta } = opts;
+  if (isPbAuthenticated()) {
+    const res = await fetch(`${TUTOR_URL}/api/tutor/explain`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(request),
+    });
+    if (!res.ok || !res.headers.get('content-type')?.includes('text/event-stream')) {
+      throw new Error(await readErrorMessage(res));
+    }
+    let streamError: string | null = null;
+    await parseSseStream(res, (ev, data) => {
+      if (ev === 'session' && typeof (data as { session_id?: string }).session_id === 'string') {
+        onSession?.((data as { session_id: string }).session_id);
+      } else if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
+        onDelta((data as { text: string }).text);
+      } else if (ev === 'meta') {
+        onMeta(data as ExplainClientMeta);
+      } else if (ev === 'error') {
+        const err = data as { code?: string; message?: string };
+        streamError = `${err.code || 'ERROR'}: ${err.message || '讲解服务出错'}`;
+      }
+    });
+    if (streamError) {
+      throw new Error(streamError);
+    }
+    return;
   }
 
   // 离线演示流式回复：遵循提示阶梯 L1 -> L2 -> L3 -> 知识卡
@@ -203,22 +222,22 @@ function classifyQuestion(text: string): QuestionType {
 }
 
 export async function startRoleplay(
-  req: RoleplayStartRequest,
+  req: RoleplayStartRequest & {
+    investor_style?: 'polite_vague' | 'distracted' | 'picky';
+    remaining_seconds?: number;
+  },
   track: Track,
 ): Promise<RoleplayStartResponse> {
-  try {
-    if (pb.authStore.token) {
-      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/start`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(req),
-      });
-      if (res.ok) {
-        return (await res.json()) as RoleplayStartResponse;
-      }
+  if (isPbAuthenticated()) {
+    const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/start`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(req),
+    });
+    if (!res.ok) {
+      throw new Error(await readErrorMessage(res));
     }
-  } catch {
-    // 回退离线陪练
+    return (await res.json()) as RoleplayStartResponse;
   }
 
   const role = getRoleById(req.role_id);
@@ -273,25 +292,27 @@ export async function sendRoleplayTurn(params: {
 }): Promise<void> {
   const { sessionId, message, onDelta, onMeta } = params;
   if (!sessionId.startsWith('offline-rp-')) {
-    try {
-      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/turn`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ session_id: sessionId, message }),
-      });
-      if (res.ok && res.headers.get('content-type')?.includes('text/event-stream')) {
-        await parseSseStream(res, (ev, data) => {
-          if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
-            onDelta((data as { text: string }).text);
-          } else if (ev === 'meta') {
-            onMeta(data as RoleplayClientMeta);
-          }
-        });
-        return;
-      }
-    } catch {
-      // fall through
+    const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/turn`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ session_id: sessionId, message }),
+    });
+    if (!res.ok || !res.headers.get('content-type')?.includes('text/event-stream')) {
+      throw new Error(await readErrorMessage(res));
     }
+    let streamError: string | null = null;
+    await parseSseStream(res, (ev, data) => {
+      if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
+        onDelta((data as { text: string }).text);
+      } else if (ev === 'meta') {
+        onMeta(data as RoleplayClientMeta);
+      } else if (ev === 'error') {
+        const err = data as { code?: string; message?: string };
+        streamError = `${err.code || 'ERROR'}: ${err.message || '陪练服务出错'}`;
+      }
+    });
+    if (streamError) throw new Error(streamError);
+    return;
   }
 
   const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
@@ -415,16 +436,15 @@ export async function sendRoleplayTurn(params: {
 
 export async function endRoleplay(sessionId: string): Promise<RoleplayEndResponse> {
   if (!sessionId.startsWith('offline-rp-')) {
-    try {
-      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/end`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ session_id: sessionId }),
-      });
-      if (res.ok) return (await res.json()) as RoleplayEndResponse;
-    } catch {
-      // fall through
+    const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/end`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ session_id: sessionId }),
+    });
+    if (!res.ok) {
+      throw new Error(await readErrorMessage(res));
     }
+    return (await res.json()) as RoleplayEndResponse;
   }
 
   const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
@@ -466,17 +486,16 @@ export async function runReviewPreview(
   submission: SubmissionRecord,
   track: Track,
 ): Promise<PreviewResponse> {
-  try {
-    if (pb.authStore.token) {
-      const res = await fetch(`${TUTOR_URL}/api/tutor/preview`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ submission_id: submission.id }),
-      });
-      if (res.ok) return (await res.json()) as PreviewResponse;
+  if (isPbAuthenticated()) {
+    const res = await fetch(`${TUTOR_URL}/api/tutor/preview`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ submission_id: submission.id }),
+    });
+    if (!res.ok) {
+      throw new Error(await readErrorMessage(res));
     }
-  } catch {
-    // 离线评审预演
+    return (await res.json()) as PreviewResponse;
   }
 
   const trackCfg = getTrackConfig(track);
@@ -565,19 +584,18 @@ export async function runReviewPreview(
 }
 
 export async function transcribeAudioFile(file: File): Promise<TranscribeResponse> {
-  try {
-    if (pb.authStore.token) {
-      const form = new FormData();
-      form.append('audio', file);
-      const res = await fetch(`${TUTOR_URL}/api/tutor/transcribe`, {
-        method: 'POST',
-        headers: pb.authStore.token ? { Authorization: `Bearer ${pb.authStore.token}` } : undefined,
-        body: form,
-      });
-      if (res.ok) return (await res.json()) as TranscribeResponse;
+  if (isPbAuthenticated()) {
+    const form = new FormData();
+    form.append('audio', file);
+    const res = await fetch(`${TUTOR_URL}/api/tutor/transcribe`, {
+      method: 'POST',
+      headers: pb.authStore.token ? { Authorization: `Bearer ${pb.authStore.token}` } : undefined,
+      body: form,
+    });
+    if (!res.ok) {
+      throw new Error(await readErrorMessage(res));
     }
-  } catch {
-    // 离线转写占位提示
+    return (await res.json()) as TranscribeResponse;
   }
   return {
     text: `【语音转文字·${file.name}】上周我有三天起晚了没来得及吃早餐，第二节课就饿得肚子叫。`,

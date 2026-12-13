@@ -34,9 +34,9 @@ export interface WorkCanvasProps {
   highlightedSectionId: string | null;
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, nextContent: Record<string, unknown>) => void;
-  onAddEvidence: (submissionId: string, evidence: EvidenceItem) => void;
-  onCreateNewVersion: () => void;
-  onSubmitVersion: (submissionId: string) => void;
+  onAddEvidence: (submissionId: string, evidence: EvidenceItem) => void | Promise<void>;
+  onCreateNewVersion: () => void | Promise<void>;
+  onSubmitVersion: (submissionId: string) => void | Promise<void>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onUpgradeTrack?: () => void;
 }
@@ -108,6 +108,8 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const [showSample, setShowSample] = useState(false);
   const [taskStepIndex, setTaskStepIndex] = useState(0);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [recordingField, setRecordingField] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [evidenceGuardMsg, setEvidenceGuardMsg] = useState<string | null>(null);
@@ -254,9 +256,12 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const handlePreview = async () => {
     if (activeSub.preview_result || previewLoading) return;
     setPreviewLoading(true);
+    setPreviewError(null);
     try {
       const res = await runReviewPreview(activeSub, trackConfig.track);
       onSavePreview(activeSub.id, res);
+    } catch (err) {
+      setPreviewError(err instanceof Error ? err.message : '评审预演失败');
     } finally {
       setPreviewLoading(false);
     }
@@ -1005,6 +1010,11 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         )}
 
         {/* 评审预演结果区 */}
+        {previewError && (
+          <div className="chip chip-caution" role="alert" data-testid="preview-error">
+            {previewError}
+          </div>
+        )}
         {renderPreviewCard()}
 
         {/* 底部提交门禁条（唯一主按钮使用 --signal） */}
@@ -1047,13 +1057,22 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => {
-                onSubmitVersion(activeSub.id);
-                showNotice(`已提交 v${activeSub.version}，已进入真人导师共享批注队列`);
+              disabled={submitting}
+              onClick={async () => {
+                setSubmitting(true);
+                setPreviewError(null);
+                try {
+                  await onSubmitVersion(activeSub.id);
+                  showNotice(`已提交 v${activeSub.version}，已进入真人导师共享批注队列`);
+                } catch (err) {
+                  setPreviewError(err instanceof Error ? err.message : '提交作品失败');
+                } finally {
+                  setSubmitting(false);
+                }
               }}
               data-testid="submit-work-btn"
             >
-              {trackConfig.copy.submit_button}
+              {submitting ? '提交中…' : trackConfig.copy.submit_button}
             </button>
           </div>
         </footer>

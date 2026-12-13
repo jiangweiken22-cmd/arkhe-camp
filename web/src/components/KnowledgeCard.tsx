@@ -48,6 +48,7 @@ export const DoItBlock: React.FC<{
             type="button"
             className="btn btn-ink btn-sm"
             onClick={() => onGoDoIt(card.do_it?.target_section_id, card)}
+            data-testid={`go-do-it-${card.id}`}
           >
             去做
           </button>
@@ -112,8 +113,8 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
     <article className="kcard" data-testid={`knowledge-card-${card.id}`}>
       <header style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-          <span className="chip">{DOMAIN_LABELS[card.domain]}</span>
-          <span className="xs weak num">{card.read_minutes} 分钟阅读</span>
+          <span className="chip">{DOMAIN_LABELS[card.domain] ?? '知识卡'}</span>
+          <span className="xs weak num">{card.read_minutes ?? 1} 分钟阅读</span>
         </div>
         <h3 className="h3">{card.title}</h3>
         <p className="small muted">{card.summary}</p>
@@ -127,7 +128,7 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
           </p>
         ) : (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <span className="xs muted">讲解要点：{card.key_points[0] ?? card.summary}</span>
+            <span className="xs muted">讲解要点：{(card.key_points && card.key_points[0]) ?? card.summary}</span>
             <button
               type="button"
               className="btn btn-ghost btn-sm"

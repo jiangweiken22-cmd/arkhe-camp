@@ -473,7 +473,20 @@ def main() -> None:
         st, health = http_json(f"{tutor_url}/health")
         assert st == 200 and health["status"] == "ok"
         assert health["capabilities"]["tts"] is False, f"TTS 必须为 false: {health}"
-        assert len(health["prompts_loaded"]) == 6, f"应加载 6 份提示词: {health['prompts_loaded']}"
+        assert len(health["prompts_loaded"]) >= 10, f"应加载 6 份基础提示词 + 4 份跨站补丁（共 10 份）: {health['prompts_loaded']}"
+        for required_pid in (
+            "prompt-explain",
+            "prompt-roleplay",
+            "prompt-roleplay-debrief",
+            "prompt-review",
+            "prompt-persona-gen",
+            "prompt-judge",
+            "prompt-roleplay-vision",
+            "prompt-roleplay-negotiation",
+            "prompt-roleplay-pitch",
+            "prompt-roleplay-conflict",
+        ):
+            assert required_pid in health["prompts_loaded"], f"缺少提示词 {required_pid}: {health['prompts_loaded']}"
         st_tts, _ = http_json(f"{tutor_url}/api/tutor/tts", "POST", {"text": "test"}, token=tok_a)
         assert st_tts == 404, f"不应存在 TTS 接口: {st_tts}"
         print(f"  [PASS] /health 正常（tts=false, prompts={len(health['prompts_loaded'])}）")

@@ -1,7 +1,37 @@
 import PocketBase from 'pocketbase';
-import { FORBIDDEN_EVIDENCE, type EvidenceType, type Track, type UserRole } from '@contracts/tutor-api';
+import {
+  FORBIDDEN_EVIDENCE,
+  type ContentStatus,
+  type ContentType,
+  type Domain,
+  type EvidenceType,
+  type PreviewDimensionScore,
+  type PreviewResponse,
+  type StationNumber,
+  type Strand,
+  type Track,
+  type UserRole,
+  type ValidEvidenceType,
+} from '@contracts/tutor-api';
+import { getTrackConfig } from '@/config/tracks';
+import type {
+  CardUsageRecord,
+  ContentItemWrapper,
+  EvidenceItem,
+  ExplainMessage,
+  HandRaiseRecord,
+  MentorFeedbackRecord,
+  MentorKidRow,
+  MentorMessageRecord,
+  ProjectRecord,
+  StationProgress,
+  StationVisualState,
+  SubmissionRecord,
+  UserAccount,
+} from '@/types/domain';
 
-const PB_URL = import.meta.env.VITE_PB_URL || 'http://127.0.0.1:8090';
+export const PB_URL = import.meta.env.VITE_PB_URL || 'http://127.0.0.1:8090';
+export const TUTOR_API_URL = import.meta.env.VITE_TUTOR_URL || 'http://127.0.0.1:8787';
 
 export const pb = new PocketBase(PB_URL);
 pb.autoCancellation(false);
@@ -14,13 +44,21 @@ export interface PbStatus {
 export async function checkPocketBaseHealth(): Promise<PbStatus> {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1200);
+    const timer = setTimeout(() => controller.abort(), 1800);
     const res = await fetch(`${PB_URL}/api/health`, { signal: controller.signal });
     clearTimeout(timer);
     return { online: res.ok, url: PB_URL };
   } catch {
     return { online: false, url: PB_URL };
   }
+}
+
+export function isPbAuthenticated(): boolean {
+  return Boolean(pb.authStore.isValid && pb.authStore.token);
+}
+
+export function logoutPocketBase(): void {
+  pb.authStore.clear();
 }
 
 /**
@@ -57,13 +95,472 @@ export async function registerPocketBase(params: {
   return pb.collection('users').authWithPassword(params.email, params.password);
 }
 
-export async function createSubmissionOnPb(payload: Record<string, unknown>) {
-  if (!pb.authStore.isValid) return null;
-  try {
-    return await pb.collection('submissions').create(payload);
-  } catch {
-    return null;
+function escapeFilter(val: string): string {
+  return val.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
+function computeElapsedMin(isoTime?: string): number {
+  if (!isoTime) return 0;
+  const normalized = isoTime.includes('T') ? isoTime : isoTime.replace(' ', 'T');
+  const ms = Date.parse(normalized);
+  if (Number.isNaN(ms)) return 0;
+  return Math.max(0, Math.round((Date.now() - ms) / 60000));
+}
+
+function formatShortTime(isoTime?: string): string {
+  if (!isoTime) return '';
+  return isoTime.slice(0, 16).replace('T', ' ');
+}
+
+function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
+  const rawStations = Array.isArray(rec.stations) ? rec.stations : [];
+  const stations = rawStations
+    .map((s) => Number(s) as StationNumber)
+    .filter((n) => n >= 1 && n <= 6);
+  const rawTracks = Array.isArray(rec.tracks) ? (rec.tracks as Track[]) : (['junior', 'senior'] as Track[]);
+  const rawPayload = (rec.payload && typeof rec.payload === 'object'
+    ? rec.payload
+    : {}) as Record<string, unknown>;
+  const contentId = String(rec.content_id || rec.id);
+  const contentType = String(rec.content_type || 'card') as ContentType;
+  const domain = (rec.domain || rawPayload.domain || 'market') as Domain;
+  const strand = (rec.strand || rawPayload.strand || 'main') as Strand;
+
+  const normalizedPayload =
+    contentType === 'card'
+      ? {
+          id: contentId,
+          type: 'card',
+          version: String(rec.version || rawPayload.version || '0.1.0'),
+          status: String(rec.status || 'draft') as ContentStatus,
+          locale: String(rec.locale || 'zh-CN'),
+          updated_at: String(rawPayload.updated_at || formatShortTime(String(rec.updated || '')) || '2026-12-13'),
+          authors: Array.isArray(rec.authors) ? (rec.authors as string[]) : ['教研团队'],
+          title: String(rawPayload.title || rec.title || contentId),
+          summary: String(rawPayload.summary || rec.summary || ''),
+          domain,
+          strand,
+          stations: stations.length > 0 ? stations : ([2] as StationNumber[]),
+          tracks: rawTracks,
+          difficulty: (rawPayload.difficulty || rec.difficulty || 'core') as 'intro' | 'core' | 'advanced',
+          read_minutes: Number(rawPayload.read_minutes || 2),
+          body_md: String(rawPayload.body_md || ''),
+          key_points: Array.isArray(rawPayload.key_points) ? (rawPayload.key_points as string[]) : [],
+          do_it: (rawPayload.do_it as ContentItemWrapper['payload'] | null) ?? null,
+          check_it: (rawPayload.check_it as ContentItemWrapper['payload'] | null) ?? null,
+          example: rawPayload.example as { bad: string; good: string } | undefined,
+          related_cards: rawPayload.related_cards as string[] | undefined,
+          stuck_point_ids: rawPayload.stuck_point_ids as string[] | undefined,
+        }
+      : {
+          ...rawPayload,
+          id: String(rawPayload.id || contentId),
+          status: String(rec.status || rawPayload.status || 'draft'),
+        };
+
+  return {
+    id: contentId,
+    pb_id: String(rec.id),
+    content_type: contentType,
+    status: String(rec.status || 'draft') as ContentStatus,
+    title: String(rec.title || rawPayload.title || contentId),
+    summary: String(rec.summary || rawPayload.summary || ''),
+    stations,
+    tracks: rawTracks,
+    domain,
+    strand,
+    authors: Array.isArray(rec.authors) ? (rec.authors as string[]) : ['教研团队'],
+    updated_at: formatShortTime(String(rec.updated || '')) || '2026-12-13',
+    review_note: rec.review_note ? String(rec.review_note) : undefined,
+    reviewed_by: Array.isArray(rec.reviewed_by) && rec.reviewed_by.length > 0
+      ? String((rec.reviewed_by as string[]).join(', '))
+      : undefined,
+    publish_gate_ok: typeof rec.publish_gate_ok === 'boolean' ? rec.publish_gate_ok : undefined,
+    payload: normalizedPayload as ContentItemWrapper['payload'],
+  };
+}
+
+function mapPbScoreToPreview(
+  score: Record<string, unknown>,
+  track: Track,
+): PreviewResponse {
+  const trackCfg = getTrackConfig(track);
+  const missingList = Array.isArray(score.missing_evidence_list)
+    ? (score.missing_evidence_list as string[])
+    : [];
+  const total = Number(score.total ?? 0);
+  if (trackCfg.review_display.mode === 'missing_evidence_only') {
+    return {
+      display_mode: 'missing_evidence_only',
+      submission_id: String(score.submission),
+      rubric_id: String(score.rubric_id || 'rubric-s2-junior'),
+      rubric_version: String(score.rubric_version || '0.1.0'),
+      prompt_version: String(score.prompt_version || '0.1.0'),
+      missing_evidence_list: missingList,
+      encouragement: '已完成本版本预演，修改并保存新版本后可再次预演。',
+      upgrade_hint: total >= 85,
+    };
   }
+  return {
+    display_mode: 'ai_estimate',
+    submission_id: String(score.submission),
+    rubric_id: String(score.rubric_id || 'rubric-s2-senior'),
+    rubric_version: String(score.rubric_version || '0.1.0'),
+    prompt_version: String(score.prompt_version || '0.1.0'),
+    estimated_total: total,
+    pass_score: 70,
+    dimensions: Array.isArray(score.dimensions)
+      ? (score.dimensions as PreviewDimensionScore[])
+      : [],
+    missing_evidence_list: missingList,
+    encouragement: '已完成本版本预演，修改并创建新版本后可再次预演。',
+    disclaimer: trackCfg.review_display.disclaimer ?? 'AI 预估参考分，正式分以真人导师为准',
+  };
+}
+
+function mapPbMessagesToExplain(messages: unknown[]): ExplainMessage[] {
+  return messages.map((raw, idx) => {
+    const m = (raw || {}) as Record<string, unknown>;
+    const speaker = String(m.speaker || 'tutor');
+    const meta = (m.meta || {}) as Record<string, unknown>;
+    return {
+      id: `pb-msg-${idx}-${String(m.at || '')}`,
+      role: speaker === 'kid' ? 'kid' : speaker === 'human_mentor' ? 'human_mentor' : 'ai_mentor',
+      text: String(m.text || ''),
+      hint_level: typeof meta.hint_level === 'number' ? (meta.hint_level as 0 | 1 | 2 | 3) : undefined,
+      card_ids: Array.isArray(meta.card_ids) ? (meta.card_ids as string[]) : undefined,
+      created_at: formatShortTime(String(m.at || '')) || '已记录',
+    };
+  });
+}
+
+export interface HydratedKidWorkspace {
+  project: ProjectRecord;
+  progressList: StationProgress[];
+  submissions: SubmissionRecord[];
+  explainMessages: ExplainMessage[];
+  explainSessionId?: string;
+  hintLevel: 0 | 1 | 2 | 3;
+  cardUsages: CardUsageRecord[];
+  handRaises: HandRaiseRecord[];
+  contentItems: ContentItemWrapper[];
+}
+
+export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<HydratedKidWorkspace> {
+  const trackCfg = getTrackConfig(user.track);
+  const ownerFilter = `owner = "${escapeFilter(user.id)}"`;
+
+  const [projectsRaw, contentRaw] = await Promise.all([
+    pb.collection('projects').getFullList({ filter: ownerFilter, sort: '-created' }),
+    pb.collection('content_items').getFullList({ filter: 'status = "published"' }),
+  ]);
+
+  let projRec = projectsRaw[0] as Record<string, unknown> | undefined;
+  if (!projRec) {
+    projRec = (await pb.collection('projects').create({
+      owner: user.id,
+      title: `${user.name}的创业项目`,
+      current_station: 1,
+      status: 'active',
+    })) as unknown as Record<string, unknown>;
+    const st1 = (await pb.collection('stations').create({
+      project: String(projRec.id),
+      station: 1,
+      status: 'active',
+      return_count: 0,
+      hint_level_max: 0,
+    })) as unknown as Record<string, unknown>;
+    await pb.collection('submissions').create({
+      owner: user.id,
+      station: String(st1.id),
+      version: 1,
+      template_id: `tpl-s1-${user.track}`,
+      template_version: '0.1.0',
+      content: {},
+      status: 'draft',
+    });
+  }
+
+  const projectId = String(projRec.id);
+  const currentStation = Number(projRec.current_station || 1) as StationNumber;
+  const project: ProjectRecord = {
+    id: projectId,
+    owner: user.id,
+    title: String(projRec.title || `${user.name}的项目`),
+    vision: '从真实生活烦恼出发，用真人原话与动手实验打磨作品。',
+    current_station: currentStation,
+    status: projRec.status === 'archived' ? 'completed' : 'active',
+    created_at: formatShortTime(String(projRec.created || '')).slice(0, 10) || '2026-12-13',
+  };
+
+  const [stationsRaw, submissionsRaw, evidenceRaw, feedbackRaw, scoresRaw, sessionsRaw, usagesRaw, handRaisesRaw] =
+    await Promise.all([
+      pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
+      pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
+      pb.collection('evidence').getFullList({ filter: ownerFilter }),
+      pb.collection('feedback').getFullList({ sort: '-created' }),
+      pb.collection('rubric_scores').getFullList({ sort: '-created' }),
+      pb.collection('tutor_sessions').getFullList({
+        filter: `project = "${escapeFilter(projectId)}" && mode = "explain"`,
+        sort: '-updated',
+      }),
+      pb.collection('card_usages').getFullList({ filter: `project = "${escapeFilter(projectId)}"` }),
+      pb.collection('hand_raises').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' }),
+    ]);
+
+  const stationById = new Map<string, Record<string, unknown>>();
+  const stationByNum = new Map<number, Record<string, unknown>>();
+  for (const s of stationsRaw) {
+    const rec = s as unknown as Record<string, unknown>;
+    stationById.set(String(rec.id), rec);
+    stationByNum.set(Number(rec.station), rec);
+  }
+
+  const progressList: StationProgress[] = trackCfg.stations.map((stSpec) => {
+    const rec = stationByNum.get(stSpec.station);
+    let visualStatus: StationVisualState = 'locked';
+    if (rec) {
+      const rawSt = String(rec.status || 'active');
+      if (rawSt === 'passed') visualStatus = 'passed';
+      else if (stSpec.station === currentStation) visualStatus = 'current';
+      else visualStatus = 'available';
+    } else if (stSpec.station === currentStation) {
+      visualStatus = 'current';
+    } else if (trackCfg.navigation.allow_free_jump) {
+      visualStatus = 'available';
+    }
+    return {
+      pb_station_id: rec ? String(rec.id) : undefined,
+      station: stSpec.station,
+      status: visualStatus,
+      elapsed_minutes: rec ? computeElapsedMin(String(rec.started_at || rec.created || '')) : 0,
+      return_count: rec ? Number(rec.return_count || 0) : 0,
+      hint_level_max: rec ? (Math.min(3, Math.max(0, Number(rec.hint_level_max || 0))) as 0 | 1 | 2 | 3) : 0,
+    };
+  });
+
+  const evBySub = new Map<string, EvidenceItem[]>();
+  for (const raw of evidenceRaw) {
+    const e = raw as unknown as Record<string, unknown>;
+    const subId = String(e.submission);
+    const list = evBySub.get(subId) || [];
+    list.push({
+      id: String(e.id),
+      submission_id: subId,
+      type: String(e.type) as ValidEvidenceType,
+      section: String(e.section || 'interviews'),
+      item: typeof e.item === 'number' ? e.item : undefined,
+      text: e.text ? String(e.text) : undefined,
+      speaker: e.speaker ? String(e.speaker) : undefined,
+      url: e.url ? String(e.url) : undefined,
+      created_at: formatShortTime(String(e.created || '')).slice(0, 10),
+    });
+    evBySub.set(subId, list);
+  }
+
+  const fbBySub = new Map<string, MentorFeedbackRecord[]>();
+  for (const raw of feedbackRaw) {
+    const f = raw as unknown as Record<string, unknown>;
+    const subId = String(f.submission);
+    const dec = String(f.decision || '');
+    const list = fbBySub.get(subId) || [];
+    list.push({
+      id: String(f.id),
+      submission_id: subId,
+      author_name: '真人导师',
+      decision: dec === 'passed' ? 'pass' : dec === 'returned' ? 'return' : 'comment',
+      body: String(f.body || ''),
+      created_at: formatShortTime(String(f.created || '')),
+    });
+    fbBySub.set(subId, list);
+  }
+
+  const aiPreviewBySub = new Map<string, PreviewResponse>();
+  for (const raw of scoresRaw) {
+    const s = raw as unknown as Record<string, unknown>;
+    const subId = String(s.submission);
+    if (String(s.scorer_type) === 'ai_estimate' && !aiPreviewBySub.has(subId)) {
+      aiPreviewBySub.set(subId, mapPbScoreToPreview(s, user.track));
+    }
+  }
+
+  const submissions: SubmissionRecord[] = [];
+  for (const raw of submissionsRaw) {
+    const sub = raw as unknown as Record<string, unknown>;
+    const stRec = stationById.get(String(sub.station));
+    if (!stRec) continue;
+    const subId = String(sub.id);
+    submissions.push({
+      id: subId,
+      pb_station_id: String(sub.station),
+      project_id: projectId,
+      owner: String(sub.owner),
+      station: Number(stRec.station) as StationNumber,
+      version: Number(sub.version || 1),
+      template_id: String(sub.template_id || `tpl-s${stRec.station}-${user.track}`),
+      content: (sub.content && typeof sub.content === 'object' ? sub.content : {}) as Record<string, unknown>,
+      status: String(sub.status || 'draft') as SubmissionRecord['status'],
+      submitted_at: sub.submitted_at ? formatShortTime(String(sub.submitted_at)) : undefined,
+      claimed_by: sub.claimed_by ? String(sub.claimed_by) : null,
+      claimed_at: sub.claimed_at ? String(sub.claimed_at) : null,
+      evidence: evBySub.get(subId) || [],
+      preview_result: aiPreviewBySub.get(subId) ?? null,
+      feedbacks: fbBySub.get(subId) || [],
+    });
+  }
+
+  const curExplainSession =
+    (sessionsRaw.find((s) => Number((s as unknown as Record<string, unknown>).station) === currentStation) as
+      | Record<string, unknown>
+      | undefined) ?? (sessionsRaw[0] as unknown as Record<string, unknown> | undefined);
+
+  const explainMessages = curExplainSession && Array.isArray(curExplainSession.messages)
+    ? mapPbMessagesToExplain(curExplainSession.messages)
+    : [];
+  const curStationRec = stationByNum.get(currentStation);
+  const hintLevel = Math.min(
+    3,
+    Math.max(0, Number(curExplainSession?.hint_level_used ?? curStationRec?.hint_level_max ?? 0)),
+  ) as 0 | 1 | 2 | 3;
+
+  const cardUsages: CardUsageRecord[] = usagesRaw.map((raw) => {
+    const u = raw as unknown as Record<string, unknown>;
+    return {
+      id: String(u.id),
+      owner: String(u.owner),
+      project_id: String(u.project),
+      station: Number(u.station) as StationNumber,
+      card_id: String(u.card_id),
+      domain: String(u.domain || 'market') as Domain,
+      verified_by_kid: Boolean(u.verified_by_kid),
+      verified_at: u.verified_at ? formatShortTime(String(u.verified_at)).slice(0, 10) : undefined,
+    };
+  });
+
+  const handRaises: HandRaiseRecord[] = handRaisesRaw.map((raw) => {
+    const h = raw as unknown as Record<string, unknown>;
+    return {
+      id: String(h.id),
+      owner: String(h.owner),
+      kid_name: user.name,
+      project_id: String(h.project),
+      project_title: project.title,
+      station: Number(h.station) as StationNumber,
+      reason: String(h.reason || 'kid_raised'),
+      note: String(h.note || ''),
+      status: String(h.status || 'open') as HandRaiseRecord['status'],
+      claimed_by: h.claimed_by ? String(h.claimed_by) : null,
+      created_at: formatShortTime(String(h.created || '')),
+    };
+  });
+
+  const contentItems = contentRaw.map((r) => mapPbContentItem(r as unknown as Record<string, unknown>));
+
+  return {
+    project,
+    progressList,
+    submissions,
+    explainMessages,
+    explainSessionId: curExplainSession ? String(curExplainSession.id) : undefined,
+    hintLevel,
+    cardUsages,
+    handRaises,
+    contentItems,
+  };
+}
+
+export async function ensureStationOnPb(projectId: string, station: StationNumber): Promise<string> {
+  const existing = await pb.collection('stations').getFullList({
+    filter: `project = "${escapeFilter(projectId)}" && station = ${station}`,
+  });
+  if (existing.length > 0) return String(existing[0].id);
+  const created = await pb.collection('stations').create({
+    project: projectId,
+    station,
+    status: 'active',
+    return_count: 0,
+    hint_level_max: 0,
+  });
+  return String(created.id);
+}
+
+export async function createProjectOnPb(ownerId: string, title: string, track: Track) {
+  const proj = await pb.collection('projects').create({
+    owner: ownerId,
+    title,
+    current_station: 1,
+    status: 'active',
+  });
+  const st1 = await pb.collection('stations').create({
+    project: proj.id,
+    station: 1,
+    status: 'active',
+    return_count: 0,
+    hint_level_max: 0,
+  });
+  const sub = await pb.collection('submissions').create({
+    owner: ownerId,
+    station: st1.id,
+    version: 1,
+    template_id: `tpl-s1-${track}`,
+    template_version: '0.1.0',
+    content: {},
+    status: 'draft',
+  });
+  return { proj, st1, sub };
+}
+
+export async function createSubmissionOnPb(payload: {
+  owner: string;
+  station: string;
+  version: number;
+  template_id: string;
+  template_version?: string;
+  content: Record<string, unknown>;
+}) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('submissions').create({
+    owner: payload.owner,
+    station: payload.station,
+    version: payload.version,
+    template_id: payload.template_id,
+    template_version: payload.template_version || '0.1.0',
+    content: payload.content,
+    status: 'draft',
+  });
+}
+
+export async function updateSubmissionContentOnPb(
+  submissionId: string,
+  content: Record<string, unknown>,
+) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('submissions').update(submissionId, { content });
+}
+
+export async function submitSubmissionOnPb(
+  submissionId: string,
+  content: Record<string, unknown>,
+  pbStationId?: string,
+) {
+  if (!isPbAuthenticated()) return null;
+  const updated = await pb.collection('submissions').update(submissionId, {
+    content,
+    status: 'submitted',
+    submitted_at: new Date().toISOString(),
+  });
+  if (pbStationId) {
+    try {
+      const stRec = await pb.collection('stations').getOne(pbStationId);
+      const curStatus = String((stRec as unknown as Record<string, unknown>).status || '');
+      if (curStatus === 'active' || curStatus === 'returned') {
+        await pb.collection('stations').update(pbStationId, { status: 'submitted' });
+      }
+    } catch {
+      // 如果站记录不可更新则跳过
+    }
+  }
+  return updated;
 }
 
 export async function createEvidenceOnPb(payload: {
@@ -77,22 +574,415 @@ export async function createEvidenceOnPb(payload: {
   url?: string;
 }) {
   assertEvidenceTypeAllowed(payload.type);
-  if (!pb.authStore.isValid) return null;
-  try {
-    return await pb.collection('evidence').create(payload);
-  } catch {
-    return null;
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('evidence').create(payload);
+}
+
+export async function createHandRaiseOnPb(payload: {
+  owner: string;
+  project: string;
+  station: StationNumber;
+  note: string;
+}) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('hand_raises').create({
+    owner: payload.owner,
+    project: payload.project,
+    station: payload.station,
+    reason: 'kid_raised',
+    note: payload.note,
+    status: 'open',
+  });
+}
+
+export async function upsertCardUsageOnPb(payload: {
+  existingId?: string;
+  owner: string;
+  project: string;
+  station: StationNumber;
+  card_id: string;
+  domain: Domain;
+  verified_by_kid: boolean;
+}) {
+  if (!isPbAuthenticated()) return null;
+  if (payload.existingId && !payload.existingId.startsWith('cu-')) {
+    return pb.collection('card_usages').update(payload.existingId, {
+      verified_by_kid: payload.verified_by_kid,
+      verified_at: payload.verified_by_kid ? new Date().toISOString() : '',
+    });
+  }
+  return pb.collection('card_usages').create({
+    owner: payload.owner,
+    project: payload.project,
+    station: payload.station,
+    card_id: payload.card_id,
+    domain: payload.domain,
+    verified_by_kid: payload.verified_by_kid,
+    verified_at: payload.verified_by_kid ? new Date().toISOString() : '',
+  });
+}
+
+// ==================== 导师台真进程接口 ====================
+
+export interface HydratedMentorDesk {
+  kids: MentorKidRow[];
+  handRaises: HandRaiseRecord[];
+  contentItems: ContentItemWrapper[];
+}
+
+export async function loadMentorDeskFromPb(): Promise<HydratedMentorDesk> {
+  if (!isPbAuthenticated()) {
+    throw new Error('UNAUTHORIZED: 导师尚未登录 PocketBase');
+  }
+  const token = pb.authStore.token;
+  const [queueResp, handRaisesRaw, contentRaw, usersRaw] = await Promise.all([
+    fetch(`${TUTOR_API_URL}/api/mentor/stuck-queue`, {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+    pb.collection('hand_raises').getFullList({ filter: 'status != "resolved"', sort: '-created' }),
+    pb.collection('content_items').getFullList({ sort: 'status,content_id' }),
+    pb.collection('users').getFullList({ perPage: 200 }),
+  ]);
+
+  if (!queueResp.ok) {
+    const txt = await queueResp.text();
+    throw new Error(`加载导师队列失败 (${queueResp.status}): ${txt}`);
+  }
+  const queueData = (await queueResp.json()) as {
+    items: Array<{
+      kid_id: string;
+      kid_name: string;
+      kid_email?: string;
+      birth_year?: number | null;
+      track: Track;
+      project_id: string;
+      project_title: string;
+      current_station: StationNumber;
+      elapsed_minutes: number;
+      expected_median_minutes: number;
+      hint_level_max: number;
+      return_count: number;
+      stuck_score: number;
+      stuck_level: 'green' | 'orange' | 'red';
+      open_hand_raises: number;
+      hand_raise_note?: string;
+      pending_submissions: number;
+      claimed_by?: string | null;
+      claimed_by_name?: string | null;
+    }>;
+  };
+
+  const userNameMap = new Map<string, string>();
+  for (const u of usersRaw) {
+    const rec = u as unknown as Record<string, unknown>;
+    userNameMap.set(String(rec.id), String(rec.name || rec.email || '用户'));
+  }
+
+  const projectTitleMap = new Map<string, string>(
+    queueData.items.map((x) => [x.project_id, x.project_title]),
+  );
+
+  const handRaises: HandRaiseRecord[] = handRaisesRaw.map((raw) => {
+    const h = raw as unknown as Record<string, unknown>;
+    const claimedBy = h.claimed_by ? String(h.claimed_by) : null;
+    return {
+      id: String(h.id),
+      owner: String(h.owner),
+      kid_name: userNameMap.get(String(h.owner)) || '同学',
+      project_id: String(h.project),
+      project_title: projectTitleMap.get(String(h.project)) || '创业项目',
+      station: Number(h.station) as StationNumber,
+      reason: String(h.reason || 'kid_raised'),
+      note: String(h.note || ''),
+      status: String(h.status || 'open') as HandRaiseRecord['status'],
+      claimed_by: claimedBy,
+      claimed_by_name: claimedBy ? userNameMap.get(claimedBy) || '导师' : null,
+      created_at: formatShortTime(String(h.created || '')),
+    };
+  });
+
+  const currentYear = new Date().getFullYear();
+  const kids: MentorKidRow[] = queueData.items.map((item) => {
+    const kidHrs = handRaises.filter((h) => h.project_id === item.project_id);
+    const openHrIds = kidHrs.filter((h) => h.status === 'open').map((h) => h.id);
+    const claimedHrIds = kidHrs.filter((h) => h.status === 'claimed').map((h) => h.id);
+    const age = item.birth_year ? Math.max(8, currentYear - item.birth_year) : item.track === 'junior' ? 10 : 14;
+    return {
+      kid_id: item.kid_id,
+      kid_name: item.kid_name,
+      kid_email: item.kid_email,
+      age,
+      track: item.track,
+      project_id: item.project_id,
+      project_title: item.project_title,
+      current_station: item.current_station,
+      elapsed_minutes: item.elapsed_minutes,
+      expected_minutes: item.expected_median_minutes,
+      hint_level_max: Math.min(3, Math.max(0, item.hint_level_max)) as 0 | 1 | 2 | 3,
+      return_count: item.return_count,
+      stuck_score: item.stuck_score,
+      stuck_level: item.stuck_level,
+      pending_submissions: item.pending_submissions,
+      hand_raised: item.open_hand_raises > 0,
+      hand_raise_reason: item.hand_raise_note || undefined,
+      open_hand_raise_ids: openHrIds,
+      claimed_hand_raise_ids: claimedHrIds,
+      claimed_by: item.claimed_by ?? null,
+      claimed_by_name: item.claimed_by_name ?? null,
+      latest_submission: {
+        id: '',
+        project_id: item.project_id,
+        owner: item.kid_id,
+        station: item.current_station,
+        version: 1,
+        template_id: `tpl-s${item.current_station}-${item.track}`,
+        content: {},
+        status: 'draft',
+        evidence: [],
+        feedbacks: [],
+      },
+      ai_conversation: [],
+      mentor_messages: [],
+      takeover_loaded: false,
+    };
+  });
+
+  const contentItems = contentRaw.map((r) => mapPbContentItem(r as unknown as Record<string, unknown>));
+
+  return { kids, handRaises, contentItems };
+}
+
+export async function fetchMentorTakeover(
+  projectId: string,
+  track: Track,
+): Promise<{
+  loaded_ms: number;
+  latest_submission: SubmissionRecord | null;
+  ai_conversation: ExplainMessage[];
+  mentor_messages: MentorMessageRecord[];
+  open_hand_raise_ids: string[];
+  claimed_hand_raise_ids: string[];
+}> {
+  const token = pb.authStore.token;
+  const resp = await fetch(`${TUTOR_API_URL}/api/mentor/takeover/${encodeURIComponent(projectId)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!resp.ok) {
+    const txt = await resp.text();
+    throw new Error(`加载接手详情失败 (${resp.status}): ${txt}`);
+  }
+  const data = (await resp.json()) as {
+    loaded_ms: number;
+    kid?: { id: string; name: string; track?: Track } | null;
+    project: { id: string; current_station: StationNumber };
+    latest_submission: Record<string, unknown> | null;
+    evidence: Array<Record<string, unknown>>;
+    tutor_sessions: Array<{ messages?: unknown[] }>;
+    feedback: Array<Record<string, unknown>>;
+    rubric_scores: Array<Record<string, unknown>>;
+    hand_raises: Array<Record<string, unknown>>;
+    mentor_messages: Array<Record<string, unknown>>;
+  };
+
+  const rawSub = data.latest_submission;
+  let latestSubmission: SubmissionRecord | null = null;
+  if (rawSub) {
+    const subId = String(rawSub.id);
+    const aiScore = (data.rubric_scores || []).find(
+      (s) => String(s.submission) === subId && String(s.scorer_type) === 'ai_estimate',
+    );
+    latestSubmission = {
+      id: subId,
+      pb_station_id: String(rawSub.station),
+      project_id: projectId,
+      owner: String(rawSub.owner),
+      station: data.project.current_station,
+      version: Number(rawSub.version || 1),
+      template_id: String(rawSub.template_id || `tpl-s${data.project.current_station}-${track}`),
+      content: (rawSub.content && typeof rawSub.content === 'object' ? rawSub.content : {}) as Record<string, unknown>,
+      status: String(rawSub.status || 'draft') as SubmissionRecord['status'],
+      submitted_at: rawSub.submitted_at ? formatShortTime(String(rawSub.submitted_at)) : undefined,
+      claimed_by: rawSub.claimed_by ? String(rawSub.claimed_by) : null,
+      claimed_at: rawSub.claimed_at ? String(rawSub.claimed_at) : null,
+      evidence: (data.evidence || []).map((e) => ({
+        id: String(e.id),
+        submission_id: String(e.submission),
+        type: String(e.type) as ValidEvidenceType,
+        section: String(e.section || 'interviews'),
+        item: typeof e.item === 'number' ? e.item : undefined,
+        text: e.text ? String(e.text) : undefined,
+        speaker: e.speaker ? String(e.speaker) : undefined,
+        created_at: formatShortTime(String(e.created || '')).slice(0, 10),
+      })),
+      preview_result: aiScore ? mapPbScoreToPreview(aiScore, track) : null,
+      feedbacks: (data.feedback || [])
+        .filter((f) => String(f.submission) === subId)
+        .map((f) => ({
+          id: String(f.id),
+          submission_id: subId,
+          author_name: '真人导师',
+          decision:
+            String(f.decision) === 'passed'
+              ? 'pass'
+              : String(f.decision) === 'returned'
+                ? 'return'
+                : 'comment',
+          body: String(f.body || ''),
+          created_at: formatShortTime(String(f.created || '')),
+        })),
+    };
+  }
+
+  const aiConversation = (data.tutor_sessions || []).flatMap((s) =>
+    Array.isArray(s.messages) ? mapPbMessagesToExplain(s.messages) : [],
+  );
+
+  const mentorMessages: MentorMessageRecord[] = (data.mentor_messages || []).map((mm) => ({
+    id: String(mm.id),
+    owner: String(mm.owner),
+    project_id: String(mm.project),
+    sender_name: String(mm.sender) === data.kid?.id ? (data.kid?.name || '同学') : '真人导师',
+    sender_role: String(mm.sender) === data.kid?.id ? 'kid' : 'mentor',
+    body: String(mm.body || ''),
+    meeting_url: mm.meeting_url ? String(mm.meeting_url) : undefined,
+    created_at: formatShortTime(String(mm.created || '')),
+  }));
+
+  const openHandRaiseIds = (data.hand_raises || [])
+    .filter((h) => String(h.status) === 'open')
+    .map((h) => String(h.id));
+  const claimedHandRaiseIds = (data.hand_raises || [])
+    .filter((h) => String(h.status) === 'claimed')
+    .map((h) => String(h.id));
+
+  return {
+    loaded_ms: data.loaded_ms,
+    latest_submission: latestSubmission,
+    ai_conversation: aiConversation,
+    mentor_messages: mentorMessages,
+    open_hand_raise_ids: openHandRaiseIds,
+    claimed_hand_raise_ids: claimedHandRaiseIds,
+  };
+}
+
+export async function claimKidOnPb(
+  mentorId: string,
+  target: {
+    latestSubmissionId?: string;
+    latestSubmissionStatus?: string;
+    openHandRaiseIds?: string[];
+  },
+): Promise<{ claimedHandRaiseIds: string[]; claimedSubmission: boolean }> {
+  if (!isPbAuthenticated()) {
+    return { claimedHandRaiseIds: [], claimedSubmission: false };
+  }
+  const now = new Date().toISOString();
+  const claimedHandRaiseIds: string[] = [];
+  for (const hrId of target.openHandRaiseIds || []) {
+    await pb.collection('hand_raises').update(hrId, {
+      status: 'claimed',
+      claimed_by: mentorId,
+      claimed_at: now,
+    });
+    claimedHandRaiseIds.push(hrId);
+  }
+  let claimedSubmission = false;
+  if (target.latestSubmissionId && target.latestSubmissionStatus === 'submitted') {
+    await pb.collection('submissions').update(target.latestSubmissionId, {
+      claimed_by: mentorId,
+      claimed_at: now,
+    });
+    claimedSubmission = true;
+  }
+  return { claimedHandRaiseIds, claimedSubmission };
+}
+
+export async function releaseKidOnPb(target: {
+  latestSubmissionId?: string;
+  latestSubmissionStatus?: string;
+  claimedHandRaiseIds?: string[];
+}): Promise<void> {
+  if (!isPbAuthenticated()) return;
+  for (const hrId of target.claimedHandRaiseIds || []) {
+    await pb.collection('hand_raises').update(hrId, {
+      status: 'open',
+      claimed_by: '',
+      claimed_at: '',
+    });
+  }
+  if (target.latestSubmissionId && target.latestSubmissionStatus === 'submitted') {
+    await pb.collection('submissions').update(target.latestSubmissionId, {
+      claimed_by: '',
+      claimed_at: '',
+    });
   }
 }
 
-export async function claimSubmissionOnPb(submissionId: string, mentorId: string) {
-  if (!pb.authStore.isValid) return null;
-  try {
-    return await pb.collection('submissions').update(submissionId, {
-      claimed_by: mentorId,
-      claimed_at: new Date().toISOString(),
+export async function gradeSubmissionOnPb(params: {
+  submissionId: string;
+  submissionStatus: string;
+  mentorId: string;
+  rubricId: string;
+  decision: 'pass' | 'return';
+  feedbackText: string;
+  dimensions: PreviewDimensionScore[];
+  total: number;
+}): Promise<void> {
+  if (!isPbAuthenticated() || !params.submissionId) return;
+  await pb.collection('rubric_scores').create({
+    submission: params.submissionId,
+    scorer_type: 'mentor',
+    scorer: params.mentorId,
+    rubric_id: params.rubricId,
+    rubric_version: '0.1.0',
+    dimensions: params.dimensions,
+    total: params.total,
+    missing_evidence_list: [],
+  });
+  await pb.collection('feedback').create({
+    submission: params.submissionId,
+    author: params.mentorId,
+    kind: 'comment',
+    body: params.feedbackText,
+    decision: params.decision === 'pass' ? 'passed' : 'returned',
+  });
+  if (params.submissionStatus === 'submitted') {
+    await pb.collection('submissions').update(params.submissionId, {
+      status: params.decision === 'pass' ? 'passed' : 'returned',
     });
-  } catch {
-    return null;
   }
+}
+
+export async function sendMentorMessageOnPb(params: {
+  owner: string;
+  project: string;
+  sender: string;
+  body: string;
+  meeting_url?: string;
+}) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('mentor_messages').create({
+    owner: params.owner,
+    project: params.project,
+    sender: params.sender,
+    body: params.body,
+    meeting_url: params.meeting_url || '',
+  });
+}
+
+export async function updateKidTrackOnPb(kidId: string, nextTrack: Track) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('users').update(kidId, { track: nextTrack });
+}
+
+export async function updateContentItemStatusOnPb(
+  pbId: string,
+  status: ContentStatus,
+  reviewNote?: string,
+) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('content_items').update(pbId, {
+    status,
+    review_note: reviewNote || '',
+  });
 }

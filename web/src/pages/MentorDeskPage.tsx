@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   computeRubricTotal,
   type ContentStatus,
@@ -18,18 +18,19 @@ export interface MentorDeskPageProps {
   kids: MentorKidRow[];
   handRaises: HandRaiseRecord[];
   contentItems: ContentItemWrapper[];
-  onClaimKid: (kidId: string) => void;
-  onReleaseKid: (kidId: string) => void;
+  onSelectKid?: (kidId: string) => void | Promise<void>;
+  onClaimKid: (kidId: string) => void | Promise<void>;
+  onReleaseKid: (kidId: string) => void | Promise<void>;
   onGradeSubmission: (
     kidId: string,
     decision: 'pass' | 'return',
     feedbackText: string,
     dimensions: PreviewDimensionScore[],
     total: number,
-  ) => void;
-  onSendMentorMessage: (kidId: string, body: string, meetingUrl?: string) => void;
-  onChangeKidTrack: (kidId: string, nextTrack: Track) => void;
-  onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void;
+  ) => void | Promise<void>;
+  onSendMentorMessage: (kidId: string, body: string, meetingUrl?: string) => void | Promise<void>;
+  onChangeKidTrack: (kidId: string, nextTrack: Track) => void | Promise<void>;
+  onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void | Promise<void>;
 }
 
 const ALL_TRACKS = Object.values(TRACK_CONFIGS);
@@ -40,6 +41,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   kids,
   handRaises,
   contentItems,
+  onSelectKid,
   onClaimKid,
   onReleaseKid,
   onGradeSubmission,
@@ -69,6 +71,14 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   const [msgBody, setMsgBody] = useState('');
   const [meetingUrl, setMeetingUrl] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [claiming, setClaiming] = useState(false);
+
+  useEffect(() => {
+    if (selectedKid && !selectedKid.takeover_loaded && onSelectKid) {
+      void onSelectKid(selectedKid.kid_id);
+    }
+  }, [selectedKid?.kid_id, selectedKid?.takeover_loaded, onSelectKid]);
 
   const currentDimList: PreviewDimensionScore[] = rubric.dimensions.map((d) => {
     const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
@@ -163,6 +173,12 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
         <div className="chip chip-evidence" role="status" style={{ alignSelf: 'flex-start' }}>
           <IconCheck size={14} />
           {notice}
+        </div>
+      )}
+
+      {errorBanner && (
+        <div className="chip chip-caution" role="alert" data-testid="mentor-desk-error" style={{ alignSelf: 'flex-start' }}>
+          {errorBanner}
         </div>
       )}
 
@@ -318,9 +334,18 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                     <button
                       type="button"
                       className="btn btn-outline btn-sm"
-                      onClick={() => {
-                        onReleaseKid(selectedKid.kid_id);
-                        setNotice(`已释放 ${selectedKid.kid_name} 回到共享队列`);
+                      disabled={claiming}
+                      onClick={async () => {
+                        setClaiming(true);
+                        setErrorBanner(null);
+                        try {
+                          await onReleaseKid(selectedKid.kid_id);
+                          setNotice(`已释放 ${selectedKid.kid_name} 回到共享队列`);
+                        } catch (err) {
+                          setErrorBanner(err instanceof Error ? err.message : '释放接手失败');
+                        } finally {
+                          setClaiming(false);
+                        }
                       }}
                     >
                       释放接手
@@ -329,14 +354,26 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"
-                      disabled={isClaimedByOther}
-                      onClick={() => {
-                        onClaimKid(selectedKid.kid_id);
-                        setNotice(`已接手 ${selectedKid.kid_name}（状态已锁定为“${mentorName}处理中”）`);
+                      disabled={isClaimedByOther || claiming}
+                      onClick={async () => {
+                        setClaiming(true);
+                        setErrorBanner(null);
+                        try {
+                          await onClaimKid(selectedKid.kid_id);
+                          setNotice(`已接手 ${selectedKid.kid_name}（状态已锁定为“${mentorName}处理中”）`);
+                        } catch (err) {
+                          setErrorBanner(err instanceof Error ? err.message : '接手失败');
+                        } finally {
+                          setClaiming(false);
+                        }
                       }}
                       data-testid="claim-kid-btn"
                     >
-                      {isClaimedByOther ? `${selectedKid.claimed_by_name}处理中` : '立即接手'}
+                      {claiming
+                        ? '接手中…'
+                        : isClaimedByOther
+                          ? `${selectedKid.claimed_by_name}处理中`
+                          : '立即接手'}
                     </button>
                   )}
                 </div>
@@ -345,8 +382,15 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
               <div className="mentor-detail-grid">
                 {/* 左侧：完整 AI 对话 + 当前作品版本 */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <section className="section-card">
-                    <h3 className="h3">当前作品版本（v{selectedKid.latest_submission.version}）</h3>
+                  <section className="section-card" data-testid="mentor-latest-submission">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <h3 className="h3">当前作品版本（v{selectedKid.latest_submission.version}）</h3>
+                      {typeof selectedKid.takeover_ms === 'number' && (
+                        <span className="chip num" data-testid="takeover-latency">
+                          接手加载 {selectedKid.takeover_ms}ms
+                        </span>
+                      )}
+                    </div>
                     <div className="xs muted">
                       已挂真人证据 {selectedKid.latest_submission.evidence.length} 条
                     </div>
@@ -360,7 +404,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                     ))}
                   </section>
 
-                  <section className="section-card">
+                  <section className="section-card" data-testid="mentor-ai-conversation">
                     <h3 className="h3">孩子与 AI 导师完整对话</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {selectedKid.ai_conversation.map((m) => (
@@ -609,7 +653,15 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
         <ContentReviewPane
           items={contentItems}
           mentorName={mentorName}
-          onUpdateStatus={onUpdateContentStatus}
+          onUpdateStatus={async (id, status, reviewNote) => {
+            setErrorBanner(null);
+            try {
+              await onUpdateContentStatus(id, status, reviewNote);
+              setNotice(`已更新内容 ${id} 状态为 ${status}`);
+            } catch (err) {
+              setErrorBanner(err instanceof Error ? err.message : '更新内容状态失败');
+            }
+          }}
         />
       )}
     </div>

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 源点少年工作台 · 本机全栈联调一键启动脚本（PocketBase 0.40.6 + tutor/ + 可选 web/）
+# 源点少年工作台 · 本机单命令全栈三进程一键启动脚本
+# 同时拉起：PocketBase 0.40.6 (8090) + Node/TS 导师服务 tutor/ (8787) + Vite 前台 web/ (5173)
 # 所有服务地址与模型参数遵循 contracts/README.md 环境变量约定（无 TTS）。
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,41 +24,71 @@ export JUDGE_MODEL="${JUDGE_MODEL:-claude-sonnet}"
 
 export TUTOR_HOST="${TUTOR_HOST:-127.0.0.1}"
 export TUTOR_PORT="${TUTOR_PORT:-8787}"
-export CORS_ORIGIN="${CORS_ORIGIN:-http://127.0.0.1:5173}"
+export WEB_HOST="${WEB_HOST:-127.0.0.1}"
+export WEB_PORT="${WEB_PORT:-5173}"
+export CORS_ORIGIN="${CORS_ORIGIN:-http://${WEB_HOST}:${WEB_PORT},http://localhost:${WEB_PORT}}"
 export PROMPTS_DIR="${PROMPTS_DIR:-${ROOT_DIR}/tutor/prompts}"
 
+export VITE_PB_URL="${VITE_PB_URL:-${PB_URL}}"
+export VITE_TUTOR_URL="${VITE_TUTOR_URL:-http://${TUTOR_HOST}:${TUTOR_PORT}}"
+
 SKIP_SEED="${SKIP_SEED:-0}"
-START_WEB="${START_WEB:-0}"
+START_WEB="${START_WEB:-1}"
 
 PIDS=()
+CLEANED_UP=0
 cleanup() {
+  if [[ "${CLEANED_UP}" == "1" ]]; then
+    return
+  fi
+  CLEANED_UP=1
   echo ""
-  echo "[dev-up] 正在关闭本机服务..."
+  echo "[dev-up] 正在优雅关闭全栈三进程..."
   for pid in "${PIDS[@]:-}"; do
-    kill "${pid}" >/dev/null 2>&1 || true
+    if [[ -n "${pid}" ]] && kill -0 "${pid}" >/dev/null 2>&1; then
+      kill -TERM "${pid}" >/dev/null 2>&1 || true
+    fi
+  done
+  sleep 0.5
+  for pid in "${PIDS[@]:-}"; do
+    if [[ -n "${pid}" ]] && kill -0 "${pid}" >/dev/null 2>&1; then
+      kill -KILL "${pid}" >/dev/null 2>&1 || true
+    fi
   done
   wait >/dev/null 2>&1 || true
-  echo "[dev-up] 已退出。"
+  echo "[dev-up] 全部进程已退出。"
 }
 trap cleanup EXIT INT TERM
 
-# 1. 启动 PocketBase
-"${ROOT_DIR}/server/start-pb.sh" &
-PIDS+=($!)
-
-echo "[dev-up] 等待 PocketBase (${PB_URL}) 就绪..."
-python3 - "${PB_URL}" <<'PY'
+wait_http() {
+  local url="$1"
+  local label="$2"
+  local max_tries="${3:-80}"
+  python3 - "${url}" "${label}" "${max_tries}" <<'PY'
 import sys, time, urllib.request
-base = sys.argv[1]
-for _ in range(80):
+url, label, tries = sys.argv[1], sys.argv[2], int(sys.argv[3])
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+for _ in range(tries):
     try:
-        with urllib.request.urlopen(base + "/api/health", timeout=2) as r:
-            if r.status == 200:
+        with opener.open(url, timeout=2) as r:
+            if 200 <= r.status < 400:
+                body = r.read().decode("utf-8", errors="ignore").strip()
+                if len(body) <= 240:
+                    print(f"[dev-up] {label} 就绪: {url} ({body})")
+                else:
+                    print(f"[dev-up] {label} 就绪: {url} (HTTP {r.status})")
                 sys.exit(0)
     except Exception:
-        time.sleep(0.2)
-raise SystemExit("[dev-up] PocketBase 启动超时")
+        time.sleep(0.25)
+raise SystemExit(f"[dev-up] {label} 启动超时: {url}")
 PY
+}
+
+# 1. 启动 PocketBase 0.40.6 (8090)
+"${ROOT_DIR}/server/start-pb.sh" &
+PIDS+=($!)
+echo "[dev-up] 等待 PocketBase (${PB_URL}) 就绪..."
+wait_http "${PB_URL}/api/health" "PocketBase" 80
 
 # 2. 导入 Schema、内容与种子数据（幂等）
 if [[ "${SKIP_SEED}" != "1" ]]; then
@@ -73,41 +104,32 @@ if [[ "${SKIP_SEED}" != "1" ]]; then
     --admin-password "${PB_ADMIN_PASSWORD}"
 fi
 
-# 3. 编译并启动独立 Node/TS 导师服务 tutor/
-if [[ ! -d "${ROOT_DIR}/tutor/dist" ]]; then
-  (cd "${ROOT_DIR}/tutor" && npm run build)
-fi
+# 3. 编译并启动独立 Node/TS 导师服务 tutor/ (8787)
+(cd "${ROOT_DIR}/tutor" && npm run build >/dev/null)
 (cd "${ROOT_DIR}/tutor" && node dist/tutor/src/index.js) &
 PIDS+=($!)
-
 echo "[dev-up] 等待导师服务 (http://${TUTOR_HOST}:${TUTOR_PORT}/health) 就绪..."
-python3 - "http://${TUTOR_HOST}:${TUTOR_PORT}" <<'PY'
-import sys, time, urllib.request
-base = sys.argv[1]
-for _ in range(60):
-    try:
-        with urllib.request.urlopen(base + "/health", timeout=2) as r:
-            if r.status == 200:
-                print("[dev-up] tutor health:", r.read().decode("utf-8"))
-                sys.exit(0)
-    except Exception:
-        time.sleep(0.2)
-raise SystemExit("[dev-up] tutor 启动超时")
-PY
+wait_http "http://${TUTOR_HOST}:${TUTOR_PORT}/health" "Tutor API" 60
 
-# 4. 预留前台 web/ 联调启动（如已安装依赖且设置 START_WEB=1）
+# 4. 启动前台 web/ (5173)
 if [[ "${START_WEB}" == "1" && -f "${ROOT_DIR}/web/package.json" ]]; then
-  echo "[dev-up] 启动前台 web/ ..."
-  (cd "${ROOT_DIR}/web" && npm run dev) &
+  if [[ ! -d "${ROOT_DIR}/web/node_modules" ]]; then
+    echo "[dev-up] 首次检测到 web/node_modules 缺失，正在执行 npm install..."
+    (cd "${ROOT_DIR}/web" && npm install --no-audit --no-fund)
+  fi
+  echo "[dev-up] 启动前台 web/ (http://${WEB_HOST}:${WEB_PORT}) ..."
+  (cd "${ROOT_DIR}/web" && npx vite --host "${WEB_HOST}" --port "${WEB_PORT}" --strictPort) &
   PIDS+=($!)
+  wait_http "http://${WEB_HOST}:${WEB_PORT}/" "Web UI" 80
 fi
 
 echo "============================================================"
-echo " 源点少年工作台 · 本机开发服务已就绪"
+echo " 源点少年工作台 · 全栈三进程已就绪"
+echo "   Web UI     : http://${WEB_HOST}:${WEB_PORT}"
 echo "   PocketBase : ${PB_URL}  (Admin UI: ${PB_URL}/_/)"
 echo "   Tutor API  : http://${TUTOR_HOST}:${TUTOR_PORT}"
 echo "   TTS 朗读   : 已禁用 (capabilities.tts = false)"
-echo " 按 Ctrl+C 停止全部进程"
+echo " 按 Ctrl+C 优雅停止全部三进程"
 echo "============================================================"
 
 wait

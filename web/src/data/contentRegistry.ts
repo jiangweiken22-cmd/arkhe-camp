@@ -325,8 +325,11 @@ export function evaluatePublishGate(item: ContentItemWrapper): PublishGateResult
       reasons.push(`讲解正文共 ${(card.body_md || '').trim().length} 字，超过 300 字一屏上限`);
     }
   }
+  if (item.publish_gate_ok === false && reasons.length === 0) {
+    reasons.push(item.review_note || 'PocketBase 发布门槛校验未通过（publish_gate_ok=false）');
+  }
   return {
-    ok: reasons.length === 0,
+    ok: reasons.length === 0 && item.publish_gate_ok !== false,
     reasons,
   };
 }

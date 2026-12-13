@@ -183,7 +183,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s3-junior',
         rubric_id: 'rubric-s3-junior',
         hints_id: 'hints-s3-junior',
-        role_ids: ['role-s3-first-time-user'],
+        role_ids: ['role-s3-first-time-newbie'],
         recommended_roleplay_difficulty: 1,
       },
       {
@@ -194,7 +194,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s4-junior',
         rubric_id: 'rubric-s4-junior',
         hints_id: 'hints-s4-junior',
-        role_ids: ['role-s4-skeptical-scientist'],
+        role_ids: ['role-s4-strict-scientist'],
         recommended_roleplay_difficulty: 1,
       },
       {
@@ -216,7 +216,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s6-junior',
         rubric_id: 'rubric-s6-junior',
         hints_id: 'hints-s6-junior',
-        role_ids: ['role-s6-curious-principal'],
+        role_ids: ['role-s6-curious-principal', 'role-s6-grumpy-teammate'],
         recommended_roleplay_difficulty: 1,
       },
     ],
@@ -320,7 +320,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s3-senior',
         rubric_id: 'rubric-s3-senior',
         hints_id: 'hints-s3-senior',
-        role_ids: ['role-s3-first-time-user'],
+        role_ids: ['role-s3-first-time-newbie'],
         recommended_roleplay_difficulty: 2,
       },
       {
@@ -331,7 +331,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s4-senior',
         rubric_id: 'rubric-s4-senior',
         hints_id: 'hints-s4-senior',
-        role_ids: ['role-s4-skeptical-scientist'],
+        role_ids: ['role-s4-strict-scientist'],
         recommended_roleplay_difficulty: 2,
       },
       {
@@ -342,7 +342,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s5-senior',
         rubric_id: 'rubric-s5-senior',
         hints_id: 'hints-s5-senior',
-        role_ids: ['role-s5-savvy-customer', 'role-s5-supplier'],
+        role_ids: ['role-s5-savvy-customer', 'role-s5-tough-supplier'],
         recommended_roleplay_difficulty: 2,
       },
       {
@@ -353,7 +353,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
         template_id: 'tpl-s6-senior',
         rubric_id: 'rubric-s6-senior',
         hints_id: 'hints-s6-senior',
-        role_ids: ['role-s6-investor-skeptic', 'role-s6-investor-distracted', 'role-s6-investor-vague'],
+        role_ids: ['role-s6-pitch-panel', 'role-s6-grumpy-teammate'],
         recommended_roleplay_difficulty: 2,
       },
     ],

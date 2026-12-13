@@ -35,6 +35,15 @@ import {
 } from "../../contracts/tutor-api.js";
 import type { RuntimeConfig } from "./config.js";
 import {
+  BUILTIN_D3_ROLES,
+  getBuiltinHints,
+  getBuiltinRubric,
+  getRolePatchPromptId,
+  normalizeRoleId,
+  resolveInvestorStyle,
+  type InvestorStyle,
+} from "./stations.js";
+import {
   LlmGateway,
   type CardSummaryItem,
   type HiddenFactSpec,
@@ -245,6 +254,8 @@ export class TutorEngine {
   ): Promise<{ id: string; stuck_points: HintStuckPoint[] }> {
     const items = await this.pb.getPublishedContent("hints", station, track);
     if (!items.length) {
+      const builtin = getBuiltinHints(station, track);
+      if (builtin) return builtin;
       throw new TutorHttpError(
         409,
         "CONTENT_NOT_PUBLISHED",
@@ -562,9 +573,36 @@ export class TutorEngine {
     };
   }
 
+  private async resolveRoleCard(rawRoleId: string, track: Track): Promise<{ normRoleId: string; role: RoleCardPayload }> {
+    const normRoleId = normalizeRoleId(rawRoleId);
+    const roleItem =
+      (await this.pb.getPublishedByContentId(normRoleId)) ||
+      (normRoleId !== rawRoleId ? await this.pb.getPublishedByContentId(rawRoleId) : null);
+    if (roleItem && roleItem.content_type === "role") {
+      return {
+        normRoleId,
+        role: this.mergeRoleForTrack(roleItem.payload as unknown as RoleCardPayload, track),
+      };
+    }
+    const builtin = BUILTIN_D3_ROLES[normRoleId];
+    if (builtin) {
+      return {
+        normRoleId,
+        role: this.mergeRoleForTrack(builtin as unknown as RoleCardPayload, track),
+      };
+    }
+    throw new TutorHttpError(409, "CONTENT_NOT_PUBLISHED", `角色卡 ${rawRoleId} 尚未发布`);
+  }
+
   async handleRoleplayStart(
     user: PbUser,
-    req: RoleplayStartRequest,
+    req: RoleplayStartRequest & {
+      attachments?: Array<{ url?: string; data_base64?: string; mime_type: "image/jpeg" | "image/png" | "image/webp" | "image/heic" }>;
+      images?: Array<{ url?: string; data_base64?: string; mime_type: "image/jpeg" | "image/png" | "image/webp" | "image/heic" }>;
+      investor_style?: InvestorStyle;
+      remaining_seconds?: number;
+      proto_summary?: string;
+    },
   ): Promise<RoleplayStartResponse> {
     if (!req.project_id || !req.station || !req.role_id || !req.difficulty) {
       throw new TutorHttpError(400, "VALIDATION_ERROR", "缺少 roleplay/start 必填参数");
@@ -573,16 +611,16 @@ export class TutorEngine {
     if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
     this.assertOwnership(user, project.owner, "项目");
 
-    const roleItem = await this.pb.getPublishedByContentId(req.role_id);
-    if (!roleItem || roleItem.content_type !== "role") {
-      throw new TutorHttpError(409, "CONTENT_NOT_PUBLISHED", `角色卡 ${req.role_id} 尚未发布`);
-    }
-
     const track = this.resolveUserTrack(user);
-    const role = this.mergeRoleForTrack(roleItem.payload as unknown as RoleCardPayload, track);
+    const { normRoleId, role } = await this.resolveRoleCard(req.role_id, track);
     const diffSpec =
       role.difficulty_levels.find((d) => d.level === req.difficulty) ||
       role.difficulty_levels[0];
+    const attachments = (req.attachments || req.images || []).slice(0, 3);
+    const investorStyle = resolveInvestorStyle(req.investor_style, req.role_id, diffSpec.level);
+    const remainingSeconds = Number(
+      req.remaining_seconds ?? (track === "junior" ? 90 : 180),
+    );
 
     // 从 ① 站最新作品读取研究问题
     let problemText = project.title;
@@ -629,12 +667,15 @@ export class TutorEngine {
         station1Problem: problemText,
         factsCount: diffSpec.facts_count,
         requiredCategories: reqCats,
+        roleId: normRoleId,
+        attachments,
       });
       personaLabel = gen.persona_label;
       fixedContext = gen.fixed_context;
       facts = gen.facts;
     } else {
-      facts = role.hidden_card.facts || [];
+      const allFixed = role.hidden_card.facts || [];
+      facts = allFixed.slice(0, Math.min(allFixed.length, diffSpec.facts_count || allFixed.length));
     }
 
     const publicProfile: RolePublicProfileView = {
@@ -657,8 +698,8 @@ export class TutorEngine {
       mode: "roleplay",
       prompt_id: promptTpl.id,
       prompt_version: promptTpl.version,
-      model: this.cfg.textModel,
-      role_id: req.role_id,
+      model: attachments.length > 0 ? this.cfg.visionModel : this.cfg.textModel,
+      role_id: normRoleId,
       difficulty: diffSpec.level,
       public_profile: publicProfile,
       hidden_card: {
@@ -686,13 +727,18 @@ export class TutorEngine {
         max_turns: diffSpec.max_turns,
         verbosity: diffSpec.verbosity,
         coach_nudges: diffSpec.coach_nudges,
+        investor_style: investorStyle,
+        qa_asked_count: 0,
+        remaining_seconds: remainingSeconds,
+        attachments_count: attachments.length,
+        proto_summary: req.proto_summary || problemText,
       },
       ended: false,
     });
 
     return {
       session_id: session.id,
-      role_id: req.role_id,
+      role_id: normRoleId,
       difficulty: diffSpec.level,
       prompt_id: promptTpl.id,
       prompt_version: promptTpl.version,
@@ -706,7 +752,12 @@ export class TutorEngine {
 
   async handleRoleplayTurn(
     user: PbUser,
-    req: RoleplayTurnRequest,
+    req: RoleplayTurnRequest & {
+      attachments?: Array<{ url?: string; data_base64?: string; mime_type: "image/jpeg" | "image/png" | "image/webp" | "image/heic" }>;
+      images?: Array<{ url?: string; data_base64?: string; mime_type: "image/jpeg" | "image/png" | "image/webp" | "image/heic" }>;
+      remaining_seconds?: number;
+      investor_style?: InvestorStyle;
+    },
     emit: (ev: RoleplaySseEvent) => void,
   ): Promise<void> {
     if (!req.session_id || !req.message) {
@@ -721,12 +772,11 @@ export class TutorEngine {
       throw new TutorHttpError(409, "SESSION_ENDED", "本次陪练已经结束");
     }
 
-    const roleItem = await this.pb.getPublishedByContentId(session.role_id || "role-s2-polite-user");
-    if (!roleItem) {
-      throw new TutorHttpError(409, "CONTENT_NOT_PUBLISHED", "陪练角色卡尚未发布");
-    }
     const track = this.resolveUserTrack(user);
-    const role = this.mergeRoleForTrack(roleItem.payload as unknown as RoleCardPayload, track);
+    const { normRoleId, role } = await this.resolveRoleCard(
+      session.role_id || "role-s2-polite-user",
+      track,
+    );
     const difficulty = (session.difficulty || 1) as RoleplayDifficulty;
     const diffSpec =
       role.difficulty_levels.find((d) => d.level === difficulty) || role.difficulty_levels[0];
@@ -747,13 +797,23 @@ export class TutorEngine {
     const turnsDone = Number(state.turns ?? 0);
     const maxTurns = Number(state.max_turns ?? diffSpec.max_turns);
     const turnsLeftBefore = Math.max(0, maxTurns - turnsDone);
+    const attachments = (req.attachments || req.images || []).slice(0, 3);
+    const investorStyle = resolveInvestorStyle(
+      req.investor_style || (state.investor_style as string | undefined),
+      normRoleId,
+      difficulty,
+    );
+    const qaAskedCount = Number(state.qa_asked_count ?? 0);
+    const remainingSeconds = Number(
+      req.remaining_seconds ?? state.remaining_seconds ?? (track === "junior" ? 90 : 180),
+    );
 
     const history = (session.messages || []).map((m) => ({
       speaker: String(m.speaker || "role"),
       text: String(m.text || ""),
     }));
 
-    const { rendered } = this.prompts.render("prompt-roleplay", {
+    const { rendered: basePrompt } = this.prompts.render("prompt-roleplay", {
       track,
       role_json: JSON.stringify(role),
       persona_label: hiddenCard.persona_label || role.name,
@@ -766,6 +826,24 @@ export class TutorEngine {
       turns_left: String(turnsLeftBefore),
       history: JSON.stringify(history),
     });
+
+    const patchId = getRolePatchPromptId(normRoleId);
+    let rendered = basePrompt;
+    if (patchId) {
+      try {
+        const { rendered: patchBody } = this.prompts.render(patchId, {
+          role_id: normRoleId,
+          attachments_count: String(attachments.length || Number(state.attachments_count ?? 0)),
+          proto_summary: String(state.proto_summary || hiddenCard.fixed_context || ""),
+          investor_style: investorStyle,
+          qa_asked_count: String(qaAskedCount),
+          remaining_seconds: String(remainingSeconds),
+        });
+        rendered = `${basePrompt}\n\n${patchBody}`;
+      } catch {
+        // 补丁模板缺失时退回基础提示词
+      }
+    }
 
     const llmOut = await this.llm.generateRoleplayTurn({
       systemPrompt: rendered,
@@ -785,6 +863,12 @@ export class TutorEngine {
       turnsLeft: turnsLeftBefore,
       history,
       kidMessage: req.message,
+      roleId: normRoleId,
+      station: session.station,
+      attachments,
+      investorStyle,
+      qaAskedCount,
+      remainingSeconds,
     });
 
     // 使用共享契约 validateRoleplayMeta 做防白送强校验与确定性耐心更新
@@ -920,10 +1004,12 @@ export class TutorEngine {
     this.assertOwnership(user, session.owner, "陪练会话");
 
     const track = this.resolveUserTrack(user);
-    const roleItem = await this.pb.getPublishedByContentId(session.role_id || "role-s2-polite-user");
-    const role = roleItem
-      ? this.mergeRoleForTrack(roleItem.payload as unknown as RoleCardPayload, track)
-      : null;
+    let role: RoleCardPayload | null = null;
+    try {
+      role = (await this.resolveRoleCard(session.role_id || "role-s2-polite-user", track)).role;
+    } catch {
+      role = null;
+    }
 
     const hiddenFacts = ((session.hidden_card?.facts as HiddenFactSpec[]) || []);
     const state = (session.state || {}) as Record<string, unknown>;
@@ -1064,14 +1150,15 @@ export class TutorEngine {
     const trackCfg = this.getTrackConfig(track);
 
     const rubricItems = await this.pb.getPublishedContent("rubric", stationRec.station, track);
-    if (!rubricItems.length) {
+    const builtinRubric = rubricItems.length ? null : getBuiltinRubric(stationRec.station, track);
+    if (!rubricItems.length && !builtinRubric) {
       throw new TutorHttpError(
         409,
         "CONTENT_NOT_PUBLISHED",
         `第 ${stationRec.station} 站（${track}）量规尚未发布`,
       );
     }
-    const rubric = rubricItems[0].payload as {
+    const rubric = (rubricItems.length ? rubricItems[0].payload : builtinRubric) as {
       id: string;
       version: string;
       pass_score: number;
@@ -1204,8 +1291,9 @@ export class TutorEngine {
   async handleMentorStuckQueue(user: PbUser): Promise<Record<string, unknown>> {
     this.assertStaff(user);
     const t0 = Date.now();
-    const [kids, projects, stations, openHandRaises, submittedSubs] = await Promise.all([
+    const [kids, mentors, projects, stations, openHandRaises, submittedSubs] = await Promise.all([
       this.pb.listRecords<PbUser>("users", { filter: 'role = "kid"', perPage: 200 }),
+      this.pb.listRecords<PbUser>("users", { filter: 'role = "mentor" || role = "admin"', perPage: 50 }),
       this.pb.listRecords<PbProject>("projects", { filter: 'status = "active"', perPage: 200 }),
       this.pb.listRecords<PbStation>("stations", { perPage: 500 }),
       this.pb.listRecords<Record<string, unknown>>("hand_raises", {
@@ -1219,6 +1307,7 @@ export class TutorEngine {
     ]);
 
     const kidMap = new Map(kids.map((k) => [k.id, k]));
+    const mentorNameMap = new Map(mentors.map((m) => [m.id, m.name]));
     const stByProj = new Map<string, PbStation[]>();
     for (const st of stations) {
       const list = stByProj.get(st.project) || [];
@@ -1245,12 +1334,18 @@ export class TutorEngine {
           curSt?.hint_level_max ?? 0,
           curSt?.return_count ?? 0,
         );
-        const hrCount = openHandRaises.filter((h) => h.project === proj.id).length;
-        const pendingSubs = submittedSubs.filter((s) => s.owner === kid.id).length;
+        const projHandRaises = openHandRaises.filter((h) => h.project === proj.id);
+        const hrCount = projHandRaises.length;
+        const kidSubmittedSubs = submittedSubs.filter((s) => s.owner === kid.id);
+        const pendingSubs = kidSubmittedSubs.length;
+        const claimedSub = kidSubmittedSubs.find((s) => Boolean(s.claimed_by));
+        const claimedHr = projHandRaises.find((h) => Boolean(h.claimed_by));
+        const claimedBy = String(claimedSub?.claimed_by || claimedHr?.claimed_by || "") || null;
         return {
           kid_id: kid.id,
           kid_name: kid.name,
           kid_email: kid.email,
+          birth_year: kid.birth_year ?? null,
           track,
           project_id: proj.id,
           project_title: proj.title,
@@ -1263,7 +1358,10 @@ export class TutorEngine {
           stuck_score: stuck.score,
           stuck_level: stuck.level,
           open_hand_raises: hrCount,
+          hand_raise_note: projHandRaises[0] ? String(projHandRaises[0].note || "") : "",
           pending_submissions: pendingSubs,
+          claimed_by: claimedBy,
+          claimed_by_name: claimedBy ? mentorNameMap.get(claimedBy) || "导师" : null,
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null)
