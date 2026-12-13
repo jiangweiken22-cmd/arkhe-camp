@@ -28,13 +28,15 @@
 | `id` | string | 是 | 见 0.1 |
 | `type` | enum | 是 | `card` / `rubric` / `template` / `hints` / `role` / `golden` |
 | `version` | string | 是 | 语义化版本 `主.次.修`。改了孩子看得到的文字升“修”，改结构或评分升“次” |
-| `status` | enum | 是 | `draft`（初稿）/ `reviewed`（Opus5.5 审过结构）/ `published`（教研审定，可上线）/ `archived` |
+| `status` | enum | 是 | `draft`（初稿）/ `reviewed`（结构已审）/ `published`（真人导师审定，可上线）/ `archived` |
 | `locale` | string | 是 | 目前固定 `zh-CN` |
 | `updated_at` | string | 是 | ISO 日期，如 `2026-12-13` |
 | `authors` | string[] | 是 | 如 `["deepseek-flash", "opus5.5"]` |
-| `reviewed_by` | string[] | 否 | 教研审定人 |
+| `reviewed_by` | string[] | 否 | 审定发布的真人导师 |
 
 只有 `status = published` 的内容会进入导师提示词和孩子界面。
+
+**状态以 PocketBase 为准**（plan §4）：`content/` 里 JSON 文件的 `status` 只是导入时的初始值（最高 `reviewed`，文件里不写 `published`）。导入脚本把 JSON 写进 PocketBase 后，`draft → reviewed → published` 只能由真人导师在导师台“内容审定”页改，`reviewed_by` 由系统按操作人填写。重新导入同一 `id` 且 `version` 升高时，PocketBase 里的状态回到 `reviewed`，需要重新审定。
 
 ### 0.3 共用枚举
 
@@ -94,7 +96,7 @@
 
 ## 1. 知识卡 `card`
 
-一张卡讲一件事，3–5 分钟读完。导师选卡时只看 `title` + `summary`，所以摘要必须把这张卡讲什么说清楚。
+一张卡讲一件事。理念是“AI 和本事都是用出来的”：讲解不超过一屏，后面必须紧跟“做一做”和“验一验”。导师选卡时只看 `title` + `summary`，所以摘要必须把这张卡讲什么说清楚。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -105,15 +107,36 @@
 | `stations` | int[] | 是 | 适用的站，可多个 |
 | `tracks` | enum[] | 是 | 适用档位 |
 | `difficulty` | enum | 是 | `intro` / `advanced` |
-| `read_minutes` | int | 是 | 3–5 |
-| `body_md` | string | 是 | 正文，Markdown。junior 版每段 ≤3 句，不用术语或术语后立刻解释 |
+| `read_minutes` | int | 是 | 1–3（只算讲解部分） |
+| `body_md` | string | 是 | 讲解正文，Markdown，**不超过一屏**：≤300 字、≤4 段。junior 版每段 ≤3 句，不用术语或术语后立刻解释 |
 | `key_points` | string[] | 是 | 1–3 条要点，作品集和导师复述用 |
-| `try_it` | string | 是 | 读完马上能做的一个小动作（≤40 字） |
-| `example` | object | 否 | `{ "bad": "...", "good": "..." }`，一对反例和正例 |
-| `tts_text` | string | 否 | 朗读用文本；不填就朗读 `body_md` 去掉格式后的文字 |
+| `do_it` | object | 是 | **做一做**：在自己项目上马上动手的一步，见下表 |
+| `check_it` | object | 是 | **验一验**：怎么判断做对了，见下表 |
+| `example` | object | 否 | `{ "bad": "...", "good": "..." }`，一对反例和正例，话题不能是孩子常见的示例项目 |
 | `h5p_ref` | string | 否 | 互动题文件路径 |
 | `related_cards` | string[] | 否 | 相关卡 `id` |
 | `stuck_point_ids` | string[] | 否 | 这张卡能解决哪些卡点（对应提示阶梯里的 `stuck_points[].id`） |
+
+`do_it` 对象：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `text` | string | 是 | ≤60 字，祈使句，必须落在孩子自己的项目上（“把你的……”），不是练习题 |
+| `produces` | string | 是 | 做完留下什么，最好能落进作品画布的某个区块，如“改好的访谈问题” |
+| `target_section_id` | string | 否 | 产出对应的模板区块 `id`，前台据此提供“去做”跳转 |
+| `tool` | string \| null | 是 | 要打开的工具。`domain` 为 `ai` 或 `ai_tools`、或 `strand` 为 `ai_thread` 的卡**必须非空**，要求孩子真的打开工具用一次；其他卡可为 `null` |
+| `minutes` | int | 是 | 预计用时，1–15 |
+
+`check_it` 对象：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `method` | enum | 是 | `real_person`（找真人试）/ `data`（看数据）/ `rubric`（对照量规） |
+| `text` | string | 是 | ≤60 字，怎么验 |
+| `pass_signal` | string | 是 | 看到什么就算做对了，要具体、可观察 |
+| `rubric_dimension_ids` | string[] | 否 | `method = rubric` 时必填：对照哪几个量规维度 |
+
+**发布门槛**：缺 `do_it` 或 `check_it`、AI 类卡 `do_it.tool` 为空、`body_md` 超过 300 字的卡，导入脚本拒绝写入，内容审定页也不允许发布。没有朗读功能，不设朗读字段（plan §1.3）。
 
 **完整示例：**
 
@@ -133,14 +156,25 @@
   "stations": [2, 4],
   "tracks": ["junior", "senior"],
   "difficulty": "intro",
-  "read_minutes": 3,
+  "read_minutes": 2,
   "body_md": "大多数人不想让你难过。你问“你觉得我的点子好吗？”，他们会说“好呀”。这不是真话，是客气话。\n\n真话藏在过去发生过的事情里。比如不问“你会买自动早餐机吗？”，而是问“上周你有几天没吃早餐？那几天怎么了？”。\n\n对方真的为这件事花过时间、花过钱、想过办法，才说明这个问题是真的。",
   "key_points": [
     "问看法、问将来，只能听到客气话",
     "问过去的具体经历，才能听到真话",
     "对方为这件事花过钱或花过时间，问题才是真的"
   ],
-  "try_it": "把你准备的问题里每一句“你会不会……”改成“上次……是什么时候”。",
+  "do_it": {
+    "text": "把你准备的访谈问题里每一句“你会不会……”“你觉得……”，改成问对方上一次的真实经历。",
+    "produces": "改好的访谈问题",
+    "target_section_id": "questions",
+    "tool": null,
+    "minutes": 5
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "用改好的问题问 1 个真人，把他的回答一字不改记下来。",
+    "pass_signal": "对方说出了一件真实发生过的事，有时间、有经过，而不是“好呀”“还行”。"
+  },
   "example": {
     "bad": "如果有一台自动做早餐的机器，你会买吗？",
     "good": "上周你有几天没吃早餐？那几天早上是怎么回事？"

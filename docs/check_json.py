@@ -25,7 +25,11 @@ def err(msg):
 for path in sys.argv[1:]:
     text = open(path, encoding="utf-8").read()
     name = path.split("/")[-1]
-    card_table_ids |= set(re.findall(r"^\| `(card-[a-z0-9-]+)` \|", text, re.M))
+    for row in re.findall(r"^\| `card-[a-z0-9-]+` \|.*$", text, re.M):
+        cells = [x.strip() for x in row.strip().strip("|").split("|")]
+        card_table_ids.add(cells[0].strip("`"))
+        if len(cells) != 10 or not cells[8] or not cells[9]:
+            err(f"{name}: 知识卡清单行 {cells[0]} 应有 10 列且“做一做”“验一验”非空")
     for i, block in enumerate(re.findall(r"```json\n(.*?)```", text, re.S), 1):
         try:
             data = json.loads(block)
@@ -44,6 +48,27 @@ for f, b, o in content:
     missing = [k for k in COMMON if k not in o]
     if missing:
         err(f"{f} block {b} {o.get('id')}: 缺公共字段 {missing}")
+
+# 知识卡：做一做、验一验必填；AI 类卡必须写工具；讲解不超过一屏；不允许朗读字段
+for c in by_type.get("card", []):
+    cid = c["id"]
+    for k in ("tts_text", "try_it"):
+        if k in c:
+            err(f"{cid}: 不允许字段 {k}")
+    body_len = len(re.sub(r"\s", "", c.get("body_md", "")))
+    if body_len > 300 or c.get("body_md", "").count("\n\n") > 3:
+        err(f"{cid}: 讲解超过一屏（{body_len} 字）")
+    if not 1 <= c.get("read_minutes", 0) <= 3:
+        err(f"{cid}: read_minutes 应为 1–3")
+    d, k = c.get("do_it"), c.get("check_it")
+    if not d or not all(d.get(x) for x in ("text", "produces", "minutes")) or "tool" not in d:
+        err(f"{cid}: do_it 缺必填项（text、produces、tool、minutes）")
+    elif (c["domain"] in ("ai", "ai_tools") or c["strand"] == "ai_thread") and not d.get("tool"):
+        err(f"{cid}: AI 类卡 do_it.tool 不能为空")
+    if not k or k.get("method") not in ("real_person", "data", "rubric") or not k.get("text") or not k.get("pass_signal"):
+        err(f"{cid}: check_it 缺必填项或 method 不合法")
+    elif k["method"] == "rubric" and not k.get("rubric_dimension_ids"):
+        err(f"{cid}: method=rubric 时必须填 rubric_dimension_ids")
 
 # 量规：权重和 = 1、不含练习场证据、引用的模板区块存在
 templates = {o["id"]: o for o in by_type.get("template", [])}

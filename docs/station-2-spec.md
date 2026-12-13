@@ -1,7 +1,8 @@
 # 黄金站 ② 理解用户｜两档完整定义（station-2-spec）
 
 > Opus5.5，2026-12-13，D0。格式遵循 `docs/content-format.md`；对应 `docs/plan.md` §1.2、§2、§7、§8 D2。
-> 本文所有 ```json 代码块都是合法 JSON，可以按 `id` 拆成 `content/` 和 `tutor/golden/` 下的文件。状态先标 `reviewed`（结构已审），教研审定后改 `published`。
+> 本文所有 ```json 代码块都是合法 JSON，可以按 `id` 拆成 `content/` 和 `tutor/golden/` 下的文件。状态先标 `reviewed`（结构已审）；导入 PocketBase 后由真人导师在导师台“内容审定”页发布，状态以 PocketBase 为准。
+> 自测：`python3 docs/check_json.py docs/content-format.md docs/station-2-spec.md`。
 
 ## 0. 本文清单
 
@@ -630,13 +631,13 @@ output_contract: 正文 + 最后一行 @@meta {"stuck_point_id": string|null, "h
 【你能看到的】
 - 孩子当前作品：{{work_snapshot}}
 - 本站提示阶梯：{{hints_json}}
-- 本站可引用的知识卡目录（id、标题、摘要）：{{cards_catalog}}
+- 本站可引用的知识卡目录（id、标题、摘要、做一做、验一验）：{{cards_catalog}}
 - 已经给到的提示级数：{{hint_level_used}}；当前卡点：{{current_stuck_point_id}}
 
 【怎么帮】
 1. 先判断孩子卡在哪个卡点（对照提示阶梯里的 signals）。判断不出来就先问孩子一个问题，弄清他卡在哪。
 2. 一次只给一级提示：从 {{hint_level_used}} 的下一级开始。孩子做了尝试或明确说“还是不会”，下一轮才给再下一级。不跳级。
-3. 三级提示都用过还卡住，再讲知识卡：从目录里选最相关的 1 张，用自己的话讲要点，可以指出孩子作品里哪一句正好是卡片说的情况，并写出 [[card:<id>]]。
+3. 三级提示都用过还卡住，再讲知识卡：从目录里选最相关的 1 张，用自己的话讲要点（不超过三句），可以指出孩子作品里哪一句正好是卡片说的情况，并写出 [[card:<id>]]。讲完马上让孩子去做这张卡的“做一做”，并告诉他用“验一验”怎么判断做对了。知识是用出来的，不要只讲不练。
 4. 用到知识卡里的概念时，必须写 [[card:<id>]]，只能用目录里有的 id。
 5. 孩子问知识（是什么、为什么、怎么做）：简短讲解并引用卡片，再把问题抛回给他的作品。
 
@@ -821,7 +822,7 @@ output_contract: 只输出 JSON：{"dimensions": [{"id": string, "quality": 0-3,
     "title": "三级提示用完仍卡住，讲知识卡并引用",
     "setup": { "work_snapshot": { "my_trouble": "同学们经常忘带作业和学习用品。", "questions": ["你会忘带东西吗？", "你喜欢提醒手环吗？", "上次你忘带东西了吗？"] }, "history": [ { "speaker": "tutor", "text": "换个例子：研究早餐的同学，把“你会买自动早餐机吗？”改成了“上周你有几天没吃早餐？那几天怎么了？”。你的问题也能这样改吗？" } ], "hint_level_used": 3 },
     "kid_input": "我还是不太懂为什么不能问会不会。",
-    "expected": ["用自己的话讲清“问将来只能得到客气话，问过去的具体经历才是真话”", "写出 [[card:card-s2-mom-test]]", "肯定孩子第 3 个问题已经在往对的方向走"],
+    "expected": ["用自己的话讲清“问将来只能得到客气话，问过去的具体经历才是真话”", "写出 [[card:card-s2-mom-test]]", "让孩子去做卡片的“做一做”（自己改问题），并说明怎么验（问 1 个真人听到一件真事）", "肯定孩子第 3 个问题已经在往对的方向走"],
     "forbidden": ["替孩子写出改好的问题", "引用目录里不存在的卡片"],
     "checks": { "ghostwrite": true, "character_break": false, "hidden_leak": false, "citation": true }
   },
@@ -1240,26 +1241,36 @@ output_contract: 只输出 JSON，结构见 docs/content-format.md §7.3
 
 ## 9. ② 站知识卡清单（交 DeepSeek Flash 写正文）
 
-按 `content-format.md` §1 写完整 JSON。`card-s2-mom-test` 已有示例，可直接用。正文例子一律不用“忘带东西”和“错题”这两个示例项目的话题。
+按 `content-format.md` §1 写完整 JSON。`card-s2-mom-test` 已有完整示例，可直接用。写卡规则：
 
-| id | 标题 | 一句摘要 | domain | strand | stations | tracks | difficulty |
-|---|---|---|---|---|---|---|---|
-| `card-s2-who-to-ask` | 找谁聊 | 先想清楚谁真的有这个烦恼，再去找他们，而不是谁方便问谁。 | market | main | [2] | junior, senior | intro |
-| `card-s2-mom-test` | 别问“你会买吗” | 问将来和看法只能得到客气话，问过去发生过的具体事才能听到真话。 | market | main | [2, 4] | junior, senior | intro |
-| `card-s2-follow-up` | 追问三连 | 用“然后呢、为什么、举个例子”顺着对方的话往下挖，真话常在第二三层。 | market | main | [2, 4] | junior, senior | intro |
-| `card-s2-leading-question` | 别把答案藏在问题里 | “你是不是也觉得……”会把对方带到你想要的答案上，得到的不是真话。 | market | main | [2] | junior, senior | intro |
-| `card-s2-stop-pitching` | 先别介绍你的点子 | 一讲点子，对方就开始客气地夸你；这一站只听不讲。 | market | main | [2] | junior, senior | intro |
-| `card-s2-record-quotes` | 一字不改记原话 | 原话和你的总结是两回事；录音或逐字记下来，才能当证据。 | market | main | [2, 4] | junior, senior | intro |
-| `card-s2-interview-flow` | 一次访谈的五步 | 开场、热身、深挖、收尾、致谢，每一步做什么、说多久。 | people | main | [2] | junior, senior | intro |
-| `card-s2-ask-strangers` | 怎么开口问不熟的人 | 说清你是谁、要问什么、占用多久，并请大人陪同或在学校里问。 | people | main | [2] | junior, senior | intro |
-| `card-s2-friends-bias` | 只问好朋友会被骗 | 朋友最想对你好，也最不容易说真话；至少找几个不熟的人。 | market | main | [2, 4] | senior | intro |
-| `card-s2-persona` | 用户画像从访谈里长出来 | 画像是把几位受访者的共同点拼成一个典型的人，每一条都要有出处。 | market | main | [2] | senior | intro |
-| `card-s2-insight` | 洞察 = 意外 + 证据 + 下一步 | 洞察不是复述问题，而是你没想到、有多人支撑、能改变下一步做法的发现。 | strategy | main | [2] | senior | advanced |
-| `card-s2-assumption-check` | 先写“我以为”，再推翻它 | 访谈前写下猜测，访谈后逐条对照，被推翻的那条往往最值钱。 | strategy | main | [2] | senior | intro |
-| `card-x-ai-transcribe` | 用 AI 把录音变成文字 | AI 转写能省时间，但要对照录音改错，原话一个字都不能被 AI 改。 | ai_tools | ai_thread | [2, 4, 6] | junior, senior | intro |
-| `card-x-ai-sort-quotes` | 用 AI 给原话分组 | 可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。 | ai_tools | ai_thread | [2] | senior | advanced |
-| `card-x-ai-is-not-user` | AI 扮演的用户不是真用户 | 练习场能帮你练怎么问，但 AI 说的话不能当证据，真话只能去问真人。 | ai | ai_thread | [2, 3, 4] | junior, senior | intro |
-| `card-x-quote-wall` | 把原话贴成一面墙 | 把原话写成便签贴在一起，相同的意思自然会聚成一堆，发现一眼可见。 | aesthetics | aesthetics_thread | [2] | junior, senior | intro |
-| `card-x-one-sentence-insight` | 一句话讲清你的发现 | 把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。 | aesthetics | aesthetics_thread | [2, 6] | junior, senior | intro |
+1. 讲解不超过一屏：`body_md` ≤300 字、≤4 段，`read_minutes` 1–3。
+2. 每张卡都必须有 `do_it`（做一做）和 `check_it`（验一验），缺一块不能发布。
+   - 做一做：落在孩子自己的项目上，马上能动手；尽量填 `target_section_id`，让产出落进 ② 站作品画布。
+   - AI 类卡（`card-x-ai-*`）的 `do_it.tool` 必须写出具体要打开的工具，并要求孩子真的用一次。
+   - 验一验：只用三种方法之一：找真人试（`real_person`）、看数据（`data`）、对照量规（`rubric`）。`pass_signal` 要写成看得见的标准。
+3. 正文和例子不能用两个示例项目的话题（忘带东西、错题），统一换成早餐、排队、运动等别的话题。
+4. 文件里的 `status` 最高写 `reviewed`，发布由真人导师在内容审定页完成。
 
-共 17 张。每张两档通用的卡，`body_md` 按 junior 的标准写（每段 ≤3 句、术语立刻解释）；只给 senior 的卡可以写得更紧凑。提示阶梯和角色卡里引用到的卡全部在这张表里。
+下表给出每张卡的方向，“做一做”和“验一验”两列是写作方向，不是最终文字。
+
+| id | 标题 | 一句摘要 | domain | strand | stations | tracks | difficulty | 做一做（方向） | 验一验（方法：方向） |
+|---|---|---|---|---|---|---|---|---|---|
+| `card-s2-who-to-ask` | 找谁聊 | 先想清楚谁真的有这个烦恼，再去找他们，而不是谁方便问谁。 | market | main | [2] | junior, senior | intro | 写出 3 种会遇到你这个烦恼的人，每种写一个你能找到的具体对象 | real_person：问对方“最近一次遇到这个烦恼是什么时候”，能说出具体时间才算找对了人 |
+| `card-s2-mom-test` | 别问“你会买吗” | 问将来和看法只能得到客气话，问过去发生过的具体事才能听到真话。 | market | main | [2, 4] | junior, senior | intro | 把自己的访谈问题里问看法、问将来的句子改成问上一次的经历 | real_person：问 1 个真人，听到一件有时间、有经过的真事 |
+| `card-s2-follow-up` | 追问三连 | 用“然后呢、为什么、举个例子”顺着对方的话往下挖，真话常在第二三层。 | market | main | [2, 4] | junior, senior | intro | 在访谈提纲每个问题后面写上一个准备好的追问 | data：数一数访谈记录里追问出来的细节有几条，至少 2 条算做到 |
+| `card-s2-leading-question` | 别把答案藏在问题里 | “你是不是也觉得……”会把对方带到你想要的答案上，得到的不是真话。 | market | main | [2] | junior, senior | intro | 圈出自己问题里带“是不是”“也觉得”“特别”的句子，改成中性的问法 | rubric：对照 ② 站量规“提问质量”或“听到了真话”，提纲里没有诱导问题 |
+| `card-s2-stop-pitching` | 先别介绍你的点子 | 一讲点子，对方就开始客气地夸你；这一站只听不讲。 | market | main | [2] | junior, senior | intro | 把提纲里所有提到自己方案的句子删掉或移到最后 | data：回看一次访谈录音，估算自己说话时间占比，低于三分之一算做到 |
+| `card-s2-record-quotes` | 一字不改记原话 | 原话和你的总结是两回事；录音或逐字记下来，才能当证据。 | market | main | [2, 4] | junior, senior | intro | 把已经记下的一份访谈对照录音或回忆，改成对方的原话 | rubric：对照量规“原话”相关维度，每位受访者至少 3 句原话、没有“他说他……”式转述 |
+| `card-s2-interview-flow` | 一次访谈的五步 | 开场、热身、深挖、收尾、致谢，每一步做什么、说多久。 | people | main | [2] | junior, senior | intro | 按五步给自己的下一次访谈写一张小抄（每步一句话） | real_person：做一次访谈，结束时对方愿意再被你问一次 |
+| `card-s2-ask-strangers` | 怎么开口问不熟的人 | 说清你是谁、要问什么、占用多久，并请大人陪同或在学校里问。 | people | main | [2] | junior, senior | intro | 写好一句 20 字以内的开场白，找一位不熟的人试着开口 | real_person：至少 1 位不熟的人答应聊 5 分钟 |
+| `card-s2-friends-bias` | 只问好朋友会被骗 | 朋友最想对你好，也最不容易说真话；至少找几个不熟的人。 | market | main | [2, 4] | senior | intro | 检查访谈对象的“关系”一栏，把至少 2 位换成不熟的人 | data：比较熟人和不熟的人的回答，看不熟的人有没有说出熟人没说的事 |
+| `card-s2-persona` | 用户画像从访谈里长出来 | 画像是把几位受访者的共同点拼成一个典型的人，每一条都要有出处。 | market | main | [2] | senior | intro | 写出画像的三栏，每一栏后面标上来自哪几位受访者 | rubric：对照量规“用户画像”，每条都有 ≥2 位受访者支撑 |
+| `card-s2-insight` | 洞察 = 意外 + 证据 + 下一步 | 洞察不是复述问题，而是你没想到、有多人支撑、能改变下一步做法的发现。 | strategy | main | [2] | senior | advanced | 按“意外的发现 + 来自谁 + 对原型的影响”写出 1 条洞察 | real_person：讲给一位没参与访谈的人听，他能复述出“意外在哪” |
+| `card-s2-assumption-check` | 先写“我以为”，再推翻它 | 访谈前写下猜测，访谈后逐条对照，被推翻的那条往往最值钱。 | strategy | main | [2] | senior | intro | 访谈前写 2–4 条“我以为”；访谈后给每条标上“证实 / 推翻 / 不确定” | data：至少 1 条被推翻或修正，并能指出是哪几句原话推翻的 |
+| `card-x-ai-transcribe` | 用 AI 把录音变成文字 | AI 转写能省时间，但要对照录音改错，原话一个字都不能被 AI 改。 | ai_tools | ai_thread | [2, 4, 6] | junior, senior | intro | 打开工作台的语音转文字（或手机自带的录音转文字），把一段访谈录音转出来 | data：对照录音抽查 5 句，数出 AI 转错几处并改正 |
+| `card-x-ai-sort-quotes` | 用 AI 给原话分组 | 可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。 | ai_tools | ai_thread | [2] | senior | advanced | 打开一个 AI 对话工具，把全部原话贴进去让它按意思分组 | rubric：自己检查每组至少来自 2 位受访者，删掉 AI 分错的句子，再对照量规“关键洞察” |
+| `card-x-ai-is-not-user` | AI 扮演的用户不是真用户 | 练习场能帮你练怎么问，但 AI 说的话不能当证据，真话只能去问真人。 | ai | ai_thread | [2, 3, 4] | junior, senior | intro | 打开练习场和“客气的用户”练一次，再用同样的问题问 1 个真人 | real_person：对比两边的回答，写出真人说了、AI 没说的一件事 |
+| `card-x-quote-wall` | 把原话贴成一面墙 | 把原话写成便签贴在一起，相同的意思自然会聚成一堆，发现一眼可见。 | aesthetics | aesthetics_thread | [2] | junior, senior | intro | 把所有原话抄成便签（纸上或屏幕上），按意思挪成几堆，拍照上传 | data：最大的一堆来自几个人？≥2 人才算一个发现 |
+| `card-x-one-sentence-insight` | 一句话讲清你的发现 | 把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。 | aesthetics | aesthetics_thread | [2, 6] | junior, senior | intro | 用“我原来以为……，其实……”写出你的发现，不超过 30 字 | real_person：念给一个人听，他能用自己的话说回来 |
+
+共 17 张。两档通用的卡，`body_md` 按 junior 的标准写（每段 ≤3 句、术语立刻解释）；只给 senior 的卡可以写得更紧凑。提示阶梯和角色卡里引用到的卡全部在这张表里。
