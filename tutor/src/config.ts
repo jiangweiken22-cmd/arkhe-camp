@@ -1,0 +1,97 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// dist/tutor/src -> repo root is ../../../.. ; src/ -> ../..
+function resolveRepoRoot(): string {
+  const candidates = [
+    path.resolve(__dirname, "../../.."),
+    path.resolve(__dirname, "../../../.."),
+    process.cwd(),
+    path.resolve(process.cwd(), ".."),
+  ];
+  for (const dir of candidates) {
+    if (
+      path.basename(dir) === "yw-neon" ||
+      path.basename(dir) === "yuandian-workbench"
+    ) {
+      return dir;
+    }
+  }
+  return path.resolve(__dirname, "../../../..");
+}
+
+export interface RuntimeConfig {
+  repoRoot: string;
+  pbUrl: string;
+  pbAdminEmail: string;
+  pbAdminPassword: string;
+  llmBaseUrl: string;
+  llmApiKey: string;
+  llmMode: "auto" | "live" | "deterministic";
+  textModel: string;
+  visionModel: string;
+  asrModel: string;
+  judgeModel: string;
+  tutorHost: string;
+  tutorPort: number;
+  corsOrigin: string;
+  promptsDir: string;
+  tracksDir: string;
+  goldenDir: string;
+  contentDir: string;
+}
+
+export function loadConfig(): RuntimeConfig {
+  const repoRoot = resolveRepoRoot();
+  const llmBaseUrl = (
+    process.env.LLM_BASE_URL ||
+    process.env.LITELLM_BASE_URL ||
+    ""
+  ).trim();
+  const llmApiKey = (
+    process.env.LLM_API_KEY ||
+    process.env.LITELLM_API_KEY ||
+    ""
+  ).trim();
+
+  const rawMode = (process.env.LLM_MODE || "auto").toLowerCase();
+  const llmMode: "auto" | "live" | "deterministic" =
+    rawMode === "live" || rawMode === "deterministic" ? rawMode : "auto";
+
+  const port = Number.parseInt(process.env.TUTOR_PORT || "8787", 10);
+
+  return {
+    repoRoot,
+    pbUrl: (process.env.PB_URL || "http://127.0.0.1:8090").replace(/\/$/, ""),
+    pbAdminEmail: process.env.PB_ADMIN_EMAIL || "tutor-svc@yuandian.local",
+    pbAdminPassword: process.env.PB_ADMIN_PASSWORD || "change-me-local",
+    llmBaseUrl,
+    llmApiKey,
+    llmMode,
+    textModel: process.env.TEXT_MODEL || "deepseek-chat",
+    visionModel: process.env.VISION_MODEL || "qwen-vl-max",
+    asrModel: process.env.ASR_MODEL || "paraformer-v2",
+    judgeModel: process.env.JUDGE_MODEL || "claude-sonnet",
+    tutorHost: process.env.TUTOR_HOST || "127.0.0.1",
+    tutorPort: Number.isFinite(port) && port > 0 ? port : 8787,
+    corsOrigin: process.env.CORS_ORIGIN || "*",
+    promptsDir: process.env.PROMPTS_DIR
+      ? path.resolve(process.env.PROMPTS_DIR)
+      : path.join(repoRoot, "tutor", "prompts"),
+    tracksDir: path.join(repoRoot, "contracts", "content", "examples"),
+    goldenDir: path.join(repoRoot, "tutor", "golden"),
+    contentDir: path.join(repoRoot, "content"),
+  };
+}
+
+export function hasLiveLlm(cfg: RuntimeConfig): boolean {
+  if (cfg.llmMode === "deterministic") return false;
+  if (!cfg.llmBaseUrl || !cfg.llmApiKey) return false;
+  if (cfg.llmApiKey === "sk-local-dev" || cfg.llmApiKey === "change-me") {
+    return cfg.llmMode === "live";
+  }
+  return true;
+}

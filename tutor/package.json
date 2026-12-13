@@ -1,0 +1,18 @@
+{
+  "name": "yuandian-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "源点少年工作台 · 独立 Node/TS AI 导师服务与黄金对话回归评测框架",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/tutor/src/index.js",
+    "dev": "npm run build && node dist/tutor/src/index.js",
+    "eval:golden": "npm run build && node dist/tutor/src/eval-golden.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

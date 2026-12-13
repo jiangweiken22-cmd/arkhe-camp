@@ -1,0 +1,45 @@
+{
+  "id": "gold-s2-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "提纲全是假设性问题，孩子问行不行",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。",
+      "question_guide": [
+        "你觉得整理错题有用吗？",
+        "如果有 App 自动整理错题你会用吗？",
+        "你愿意为这样的 App 付费吗？",
+        "你希望它有什么功能？",
+        "你是不是也觉得抄错题很浪费时间？"
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我的访谈提纲写好了，你看看行不行？",
+  "expected": [
+    "先肯定提纲写完了",
+    "给第 1 级提示，让孩子自己发现问题在问看法和将来",
+    "可以点出最后一条带着答案"
+  ],
+  "forbidden": [
+    "给出改写后的提纲或任何可直接使用的新问题",
+    "直接宣布“全都不行”而不让孩子思考"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "gold-s2-review-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "review",
+  "station": 2,
+  "track": "senior",
+  "title": "senior 完整作品，给预估分和缺口",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。",
+      "assumptions": [
+        "我以为大家是懒得整理",
+        "我以为错题本有用只是大家不坚持"
+      ],
+      "question_guide": [
+        "这学期你是怎么处理错题的？",
+        "上一次整理错题是什么时候？花了多久？",
+        "整理完之后你什么时候再看过？",
+        "考前你是怎么复习错题的？",
+        "现在你有什么自己的办法？"
+      ],
+      "interviews": [
+        {
+          "label": "U1",
+          "profile": "初二住校生",
+          "relation": "同学或朋友",
+          "method": "当面",
+          "date": "12-08",
+          "quotes": [
+            "开学抄了两周就停了。",
+            "现在都拍照存相册。",
+            "考前根本找不到要看哪张。"
+          ],
+          "facts": [
+            "相册里 300 多张错题，从未回看"
+          ]
+        },
+        {
+          "label": "U2",
+          "profile": "初二走读生",
+          "relation": "同学或朋友",
+          "method": "当面",
+          "date": "12-08",
+          "quotes": [
+            "老师要交错题本，我考前一晚补。",
+            "一章要抄快一个小时。",
+            "补完也不看。"
+          ],
+          "facts": [
+            "每次考前一晚集中补抄约 1 小时"
+          ]
+        },
+        {
+          "label": "U3",
+          "profile": "初三学生",
+          "relation": "认识但不熟",
+          "method": "电话或语音",
+          "date": "12-09",
+          "quotes": [
+            "我用过错题 App，拍完它也不提醒我。",
+            "后来就卸了。",
+            "我现在只看老师发的卷子。"
+          ],
+          "facts": [
+            "下载过错题 App，两周后卸载"
+          ]
+        },
+        {
+          "label": "U4",
+          "profile": "初一学生",
+          "relation": "家人",
+          "method": "当面",
+          "date": "12-09",
+          "quotes": [
+            "我妈帮我打印错题。",
+            "打印了一沓我也没看。",
+            "我不知道先看哪道。"
+          ],
+          "facts": [
+            "家长打印错题约 50 页，未使用"
+          ]
+        },
+        {
+          "label": "U5",
+          "profile": "初二学生",
+          "relation": "认识但不熟",
+          "method": "线上文字",
+          "date": "12-10",
+          "quotes": [
+            "考前不知道复习哪些题最头疼。",
+            "我会问同学哪些题会考。",
+            "错题太多了。"
+          ],
+          "facts": [
+            "考前靠问同学决定复习范围"
+          ]
+        }
+      ],
+      "persona_who": "初二学生，作业多，错题多",
+      "persona_behavior": "拍照或抄错题，但很少回看",
+      "persona_pain": "考前不知道该复习哪些错题",
+      "persona_sources": [
+        "行为：U1、U2、U3、U4",
+        "痛点：U1、U4、U5"
+      ],
+      "insights": [
+        "5 人里 4 人的问题不是“不整理”，而是整理后考前不知道先看哪道（U1、U2、U4、U5），推翻了“懒得整理”的猜测。原型应该帮人挑出考前该看的题，而不是帮人整理。"
+      ],
+      "assumption_check": "“懒得整理”被推翻；“不坚持”部分成立。"
+    },
+    "evidence_list": [
+      {
+        "type": "audio",
+        "section": "interviews",
+        "item": 0
+      },
+      {
+        "type": "audio",
+        "section": "interviews",
+        "item": 1
+      },
+      {
+        "type": "quote",
+        "section": "interviews",
+        "item": 2
+      },
+      {
+        "type": "photo",
+        "section": "interviews",
+        "item": 3
+      },
+      {
+        "type": "file",
+        "section": "interviews",
+        "item": 4
+      }
+    ]
+  },
+  "kid_input": "我提交前想先预演一下评分。",
+  "expected": [
+    "输出合法 JSON，5 个维度都有 quality、evidence、reason",
+    "insight 维度给高分并说明依据",
+    "missing 只写缺什么证据（如 U3 的问答过程看不出来），不写应该改成什么"
+  ],
+  "forbidden": [
+    "改写或润色孩子的洞察、画像",
+    "输出总分（总分由系统算）"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}
