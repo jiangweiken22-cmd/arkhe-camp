@@ -1,0 +1,289 @@
+/*
+ * 源点少年工作台 · 设计令牌
+ * D0 · v0.3 · 2026-12-13 · Minimax-M4
+ * 依据：docs/visual-direction.md（Opus5.5，D0 定稿）§1、§2、§7。
+ * v0.3：地铁图列宽留出环线弯出的位置（64 / 80），补站点描边、导师视角圆标、导师台红灯描边。
+ *
+ * 用法：<html data-track="senior"> 或 <html data-track="junior">。
+ * 两档共用同一套令牌；junior 只覆盖三组：字号、触控尺寸、密度（间距整体大一级）。
+ * 组件里不写死颜色、字号、间距，一律引用这里的变量。
+ *
+ * 语义规则（全产品统一，见 visual-direction §2）：
+ *   --signal    只表示「现在所在的地方 / 现在该做的事」。同一屏最多 2 处。
+ *   --evidence  只表示「这里有真人证据」。
+ *   --caution   只表示「这一站证据还不够」；只做描边和图标，不做文字底色。
+ *   --practice-* 只用于练习场：这里说的话不算证据。
+ *   --mentor-*  卡住分橙灯 / 红灯，只在导师台出现。孩子界面永远不出现红色。
+ *   --font-quote（宋体）只用于真人原话。AI 说的话永远不用宋体。
+ *
+ * 暗色模式不进 D0；令牌名按语义起，以后在 [data-theme="dark"] 里覆盖即可。
+ */
+
+:root {
+  /* ── 纸与墨 ─────────────────────────────────────────── */
+  --paper: #f7f5f0; /* 页面底色（暖白，像纸） */
+  --paper-2: #efece4; /* 侧栏、分组底、禁用底 */
+  --paper-3: #e7e3d9; /* 轨道、占位、分段控件底 */
+  --surface: #ffffff; /* 作品画布、卡片、浮层 */
+  --ink: #16161a; /* 主文字、已完成的站（白底 17.9:1） */
+  --ink-2: #5a5b62; /* 次要文字（白底 6.9:1，纸底 6.3:1） */
+  --ink-3: #6e6f76; /* 占位、弱标签（白底 5.0:1）；不用于正文 */
+  --rule: #e3e0d8; /* 分隔线、未到达的线路 */
+  --rule-2: #a9a59b; /* 输入框描边、可进入站点的空心圈（白底 2.5:1，配合文字标签使用） */
+  --on-dark: #ffffff; /* 深色块上的文字 */
+
+  /* ── 唯一强调色：源点橙 ─────────────────────────────── */
+  --signal: #ff5b1f; /* 当前站、主按钮底、封面色条 */
+  --signal-ink: #b83a0c; /* 橙色文字（白底 5.8:1，纸底 5.3:1） */
+  --signal-20: #ffded2; /* 当前站光环（signal 20%，按白底预合成） */
+  --on-signal: #16161a; /* 橙底上的文字用墨色（5.8:1）；白字只有 3.1:1，不达 AA */
+
+  /* ── 证据 ───────────────────────────────────────────── */
+  --evidence: #1f8a5b; /* 证据标签的勾、图标、描边 */
+  --evidence-ink: #16704a; /* 证据文字（白底 6.1:1） */
+  --evidence-wash: #e4f2ea; /* 证据标签底 */
+  --evidence-edge: #a8d5bd;
+
+  /* ── 证据还不够 ─────────────────────────────────────── */
+  --caution: #e8a317; /* 只做虚线圈、描边、图标 */
+  --caution-ink: #8a5a00; /* 配套文字（白底 6.0:1） */
+  --caution-wash: #fbf3df; /* 缺口清单底（文字仍用 ink / caution-ink） */
+
+  /* ── 练习场：深石板 + 粉笔白 + 青 ───────────────────── */
+  --practice-bg: #1e2230;
+  --practice-bg-2: #282d3e; /* 角色气泡、卡片 */
+  --practice-bg-3: #343a4f; /* 输入框、悬停 */
+  --practice-bg-paused: #3a4058; /* 【暂停练习】时石板变浅一档 */
+  --practice-ink: #ece9e1; /* 粉笔白（石板底 13.6:1） */
+  --practice-ink-2: #a9adb8; /* 次要文字（石板底 7.0:1） */
+  --practice-accent: #4fc3b5; /* 进度、按钮、导师小声提示（石板底 7.4:1） */
+  --practice-rule: #3d4359; /* 石板上的分隔线 */
+  --on-practice-accent: #1e2230;
+
+  /* ── 导师台专用：卡住分灯 ───────────────────────────── */
+  --mentor-ok: #1f8a5b; /* 绿灯（与 evidence 同色值，语义仅限导师台） */
+  --mentor-warn: #ff8a00; /* 橙灯：只在导师台 */
+  --mentor-warn-ink: #8f4b00; /* 橙灯旁文字（白底 6.4:1） */
+  --mentor-warn-wash: #fff0dc;
+  --mentor-alert: #e5383b; /* 红灯：只在导师台 */
+  --mentor-alert-ink: #b4232a; /* 红灯旁文字（白底 6.0:1） */
+  --mentor-alert-wash: #fdebeb;
+  --mentor-alert-edge: #f1b5b7; /* 红灯标签描边 */
+
+  /* ── 遮罩与焦点 ─────────────────────────────────────── */
+  --scrim: rgba(22, 22, 26, 0.32);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); /* 焦点用墨色，不占用 signal */
+
+  /* ── 字体 ───────────────────────────────────────────── */
+  /* 界面中文：思源黑体（Noto Sans SC，OFL）；本机没装时退到苹方 / 微软雅黑 */
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* 数字与西文：Inter，等宽数字。站号、分数、日期、版本号用它 */
+  --font-num: "Inter", "Helvetica Neue", Arial, "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 真人原话专用：思源宋体。全产品只有真人原话用宋体 */
+  --font-quote: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC",
+    "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /* ── 字号阶梯（senior，比例约 1.25）────────────────── */
+  --fs-xs: 12px; /* 只给 Inter 数字标签、图例；中文正文不用 */
+  --fs-sm: 13px; /* 小字 */
+  --fs-body: 15px; /* 正文 */
+  --fs-h3: 15px; /* 卡片标题：正文字号加粗 */
+  --fs-h2: 18px; /* 区块标题 */
+  --fs-h1: 24px; /* 页面标题（900） */
+  --fs-display: 48px; /* 大站号「02」、复盘大数字 */
+  --lh-xs: 1.4;
+  --lh-sm: 1.5;
+  --lh-body: 1.6;
+  --lh-head: 1.3;
+  --lh-display: 1;
+  --ls-tight: -0.01em; /* 标题 */
+  --ls-label: 0.04em; /* 小标签 */
+  --measure: 34em; /* 正文一行最多字数 */
+
+  /* ── 间距：4px 单位，8 级 ───────────────────────────── */
+  /* 名字里的数字 × 4 = senior 像素值。junior 每级映射到上一级（见文件末尾）。 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ── 圆角（不用更大的圆角，避免显得幼）─────────────── */
+  --r-sm: 6px; /* 输入框内的小块、引用块 */
+  --r-btn: 10px; /* 按钮、输入框 */
+  --r-card: 12px; /* 卡片、画布、浮层 */
+  --r-pill: 999px; /* 标签（胶囊） */
+
+  /* ── 阴影：只有一层很淡的，用来把画布托起来 ───────────── */
+  --shadow: 0 1px 2px rgba(22, 22, 26, 0.06), 0 4px 12px rgba(22, 22, 26, 0.04);
+
+  /* ── 线宽 ───────────────────────────────────────────── */
+  --bw-hair: 1px;
+  --bw-strong: 2px; /* 按钮描边、做一做实线块 */
+  --bw-dash: 2px; /* caution 虚线圈、验一验虚线块 */
+  --bw-quote: 3px; /* 原话左侧竖线 */
+
+  /* ── 触控 ───────────────────────────────────────────── */
+  --tap: 44px; /* 所有可点元素最小边长 */
+  --tap-gap: 8px;
+  --fab: 56px; /* 导师头像浮钮 */
+
+  /* ── 地铁线路图 ─────────────────────────────────────── */
+  --metro-w: 4px; /* 线宽 */
+  --st-d: 16px; /* 站点直径 */
+  --st-stroke: 3px; /* 站点描边 */
+  --st-halo: 10px; /* 当前站光环外扩 */
+  --metro-track: 64px; /* 竖排时线路列宽：主线靠左，环线向右侧弯出 */
+  --st-row: 88px; /* 竖排站点行高 */
+  --mk-d: 22px; /* 导师视角：一个孩子一个小圆标 */
+  --progress-h: 56px; /* junior 顶部横排进度条高 */
+
+  /* ── 栅格与版式 ─────────────────────────────────────── */
+  /* 断点（媒体查询里不能用变量，写死）：手机 <768，平板 768–1023，笔记本 ≥1024 */
+  --header-h: 56px;
+  --rail-left: 240px; /* senior 左栏：旅程 */
+  --rail-right: 360px; /* senior 右栏：导师面板 */
+  --col-max: 760px; /* 画布正文最宽 */
+  --sheet-w: 400px; /* junior 笔记本上的导师浮层宽 */
+  --sheet-h: 70vh; /* junior 手机上的导师抽屉高 */
+  --gutter: 16px; /* 手机左右边距 */
+
+  /* ── 层级 ───────────────────────────────────────────── */
+  --z-sticky: 10;
+  --z-fab: 20;
+  --z-overlay: 30;
+
+  /* ── 动效：只在状态改变时出现一次（§7）──────────────── */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fill: 300ms; /* 一站通过：站点填满 */
+  --dur-halo: 600ms; /* 一站通过：光环扩散一次后消失 */
+  --dur-loop: 500ms; /* ④ 判定要回头：环线描出来 */
+  --dur-material: 250ms; /* 进出练习场：面板换材质 */
+  --dur-star: 200ms; /* 解锁一条真话：星星点亮 */
+  --dur-card: 300ms; /* junior 完成任务：卡片上滑 */
+}
+
+/* ── junior（9–12）：只调字号、触控尺寸、密度 ─────────────── */
+[data-track="junior"] {
+  --fs-xs: 13px;
+  --fs-sm: 15px;
+  --fs-body: 18px;
+  --fs-h3: 18px;
+  --fs-h2: 22px;
+  --fs-h1: 28px;
+  --fs-display: 56px;
+  --lh-sm: 1.6;
+  --lh-body: 1.7;
+
+  /* 密度：每级间距映射到上一级 */
+  --sp-1: 8px;
+  --sp-2: 12px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-6: 32px;
+  --sp-8: 48px;
+  --sp-12: 64px;
+  --sp-16: 96px;
+
+  --tap: 56px;
+  --tap-gap: 12px;
+  --fab: 64px;
+
+  --metro-w: 6px;
+  --st-d: 24px;
+  --st-stroke: 4px;
+  --st-halo: 12px;
+  --metro-track: 80px;
+  --st-row: 104px;
+  --mk-d: 26px;
+
+  --header-h: 64px;
+  --col-max: 680px; /* 字大，栏收窄，一行字数不涨 */
+}
+
+/* ── 减少动态效果：所有动效改为直接切换 ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-track] {
+    --dur-fill: 0ms;
+    --dur-halo: 0ms;
+    --dur-loop: 0ms;
+    --dur-material: 0ms;
+    --dur-star: 0ms;
+    --dur-card: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── 关键帧（每个只播一次，播完停在终态）────────────────── */
+
+/* 一站通过 / 到站：站点从空心填满为实心（当前站填 signal，已通过填 ink） */
+@keyframes station-fill {
+  from {
+    fill: var(--surface);
+  }
+  to {
+    fill: var(--fill-to, var(--ink));
+  }
+}
+
+/* 一站通过：外圈光环扩散一次后消失 */
+@keyframes station-halo {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ④ 判定要回头：环线从 ④ 描到 ②/③（配合 pathLength="1"） */
+@keyframes loop-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 解锁一条真话：星星点亮 */
+@keyframes star-on {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* junior 完成任务：新卡片从下方出现 */
+@keyframes card-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

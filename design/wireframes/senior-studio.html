@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="zh-CN" data-track="senior">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线框 1 · senior 三栏工作室 · 源点少年</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="wf.css">
+<style>
+  /* 页面版式：三栏工作室；窄屏换成三个页签 */
+  .app {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100vh;
+    min-height: 640px;
+  }
+
+  .topbar .sep {
+    width: 1px;
+    height: 20px;
+    background: var(--rule);
+  }
+
+  .topbar .where {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: var(--rail-left) minmax(0, 1fr) var(--rail-right);
+    min-height: 0;
+  }
+
+  /* 左栏：线路图 */
+  .rail {
+    min-height: 0;
+    overflow: auto;
+    padding: var(--sp-4);
+    border-right: var(--bw-hair) solid var(--rule);
+    background: var(--paper);
+  }
+
+  .rail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+  }
+
+  .rail .legend {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: var(--bw-hair) solid var(--rule);
+  }
+
+  /* 中栏：作品画布 / 练习场 */
+  .center {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .canvas {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .canvas-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-4) var(--sp-6) var(--sp-3);
+    border-bottom: var(--bw-hair) solid var(--rule);
+  }
+
+  .canvas-head .st-chip {
+    margin-bottom: var(--sp-1);
+  }
+
+  .canvas-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .canvas-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--sp-4) var(--sp-6) var(--sp-6);
+  }
+
+  .canvas-inner {
+    max-width: var(--col-max);
+    margin: 0 auto;
+  }
+
+  .canvas-inner > * + * {
+    margin-top: var(--sp-6);
+  }
+
+  /* 版本条 */
+  .vers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+
+  .vers li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .vers li + li::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    background: var(--rule-2);
+  }
+
+  /* 退回说明 */
+  .return-note {
+    padding: var(--sp-3) var(--sp-4);
+    border-left: var(--bw-quote) solid var(--ink);
+    border-radius: 0 var(--r-btn) var(--r-btn) 0;
+    background: var(--paper-2);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .return-note .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-1);
+    font-weight: var(--fw-bold);
+  }
+
+  /* 版本对比 */
+  .diff {
+    display: none;
+    padding: var(--sp-4);
+    border: var(--bw-hair) solid var(--rule);
+    border-radius: var(--r-card);
+    background: var(--paper);
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+    margin-top: var(--sp-3);
+  }
+
+  .diff-col > * + * {
+    margin-top: var(--sp-2);
+  }
+
+  .diff-old,
+  .diff-new {
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-btn);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .diff-old {
+    background: var(--paper-3);
+    color: var(--ink-2);
+    text-decoration: line-through;
+  }
+
+  .diff-new {
+    background: var(--evidence-wash);
+    color: var(--evidence-ink);
+  }
+
+  /* 模板区块 */
+  .tpl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+
+  .tpl-head .label {
+    order: 2;
+  }
+
+  .ivs > * + * {
+    margin-top: var(--sp-3);
+  }
+
+  .iv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+  }
+
+  .iv-add {
+    margin-top: var(--sp-3);
+  }
+
+  .persona {
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .persona dt {
+    margin-bottom: 2px;
+    font-size: var(--fs-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: var(--ls-label);
+    color: var(--ink-3);
+  }
+
+  .insights > * + * {
+    margin-top: var(--sp-3);
+  }
+
+  .insights li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-3);
+    align-items: start;
+  }
+
+  .insights .no {
+    font-family: var(--font-num);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    color: var(--ink-3);
+  }
+
+  .estimate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  /* 提交条 */
+  .submit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-3) var(--sp-6);
+    border-top: var(--bw-hair) solid var(--rule);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+
+  .rules li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    color: var(--evidence-ink);
+  }
+
+  .rules li .ic {
+    width: 1em;
+    height: 1em;
+  }
+
+  .rules li.is-missing {
+    color: var(--caution-ink);
+    font-weight: var(--fw-bold);
+  }
+
+  .submit-why {
+    flex: 1 1 auto;
+    color: var(--caution-ink);
+  }
+
+  .submit-actions {
+    display: flex;
+    gap: var(--sp-2);
+    margin-left: auto;
+  }
+
+  /* 右栏：导师面板 */
+  .side {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: var(--bw-hair) solid var(--rule);
+  }
+
+  .mp {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .mp > .seg {
+    margin: var(--sp-3) var(--sp-4) 0;
+  }
+
+  .mp-pane {
+    display: none;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .mp-chat {
+    padding-top: var(--sp-3);
+  }
+
+  .mp-presence {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 0 var(--sp-4) var(--sp-3);
+  }
+
+  .mp-presence .who {
+    min-width: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+  }
+
+  .mp .ladder {
+    padding: var(--sp-2) var(--sp-4);
+    border-top: var(--bw-hair) solid var(--rule);
+    border-bottom: var(--bw-hair) solid var(--rule);
+    background: var(--paper);
+  }
+
+  .mp .msgs {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--sp-4);
+  }
+
+  .mp-foot {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    border-top: var(--bw-hair) solid var(--rule);
+  }
+
+  .mp-foot .row {
+    justify-content: space-between;
+  }
+
+  .mp-cards,
+  .mp-roles {
+    overflow: auto;
+    padding: var(--sp-4);
+  }
+
+  .mp-cards > * + *,
+  .mp-roles > * + * {
+    margin-top: var(--sp-3);
+  }
+
+  .role-head {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+  }
+
+  .role-levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: var(--sp-3) 0;
+  }
+
+  /* 角色头像：几何平面插画，三种表情 */
+  .role-ava {
+    flex: none;
+    width: 2.75em;
+    height: 2.75em;
+    color: var(--ink-2);
+  }
+
+  .arena .role-ava {
+    color: var(--practice-accent);
+  }
+
+  .arena-muted {
+    color: var(--practice-ink-2);
+  }
+
+  .moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+
+  .moods li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .moods .role-ava {
+    width: 2em;
+    height: 2em;
+  }
+
+  /* 「我验过了」 */
+  .kc-done .is-done,
+  #kc1-done:checked ~ .app .kc-done .is-todo {
+    display: none;
+  }
+
+  #kc1-done:checked ~ .app .kc-done .is-done {
+    display: inline;
+  }
+
+  /* 状态开关 */
+  #mtab-chat:checked ~ .app .mp-chat,
+  #mtab-cards:checked ~ .app .mp-cards,
+  #mtab-roles:checked ~ .app .mp-roles {
+    display: flex;
+  }
+
+  #mtab-chat:checked ~ .app .seg label[for="mtab-chat"],
+  #mtab-cards:checked ~ .app .seg label[for="mtab-cards"],
+  #mtab-roles:checked ~ .app .seg label[for="mtab-roles"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  #diff-on:checked ~ .app .diff {
+    display: block;
+  }
+
+  #diff-on:checked ~ .app .when-off,
+  #arena-on:not(:checked) ~ .app .when-on,
+  #debrief-on:not(:checked) ~ .app .when-debrief,
+  #debrief-on:checked ~ .app .when-arena {
+    display: none;
+  }
+
+  .center > .arena {
+    display: none;
+  }
+
+  #arena-on:checked ~ .app .center > .canvas {
+    display: none;
+  }
+
+  #arena-on:checked ~ .app .center > .arena {
+    display: flex;
+  }
+
+  #debrief-on:not(:checked) ~ .app .debrief {
+    display: none;
+  }
+
+  /* 窄屏：三个页签 */
+  @media (max-width: 1099px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rail,
+    .center,
+    .side {
+      display: none;
+      border: 0;
+    }
+
+    #tab-map:checked ~ .app .rail {
+      display: block;
+    }
+
+    #tab-canvas:checked ~ .app .center {
+      display: flex;
+    }
+
+    #tab-mentor:checked ~ .app .side {
+      display: flex;
+    }
+
+    .tabbar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #tab-map:checked ~ .app .tabbar label[for="tab-map"],
+    #tab-canvas:checked ~ .app .tabbar label[for="tab-canvas"],
+    #tab-mentor:checked ~ .app .tabbar label[for="tab-mentor"] {
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+
+    .hide-sm {
+      display: none !important;
+    }
+
+    .canvas-head,
+    .canvas-scroll,
+    .submit-bar {
+      padding-left: var(--sp-4);
+      padding-right: var(--sp-4);
+    }
+
+    .submit-actions {
+      width: 100%;
+    }
+
+    .submit-actions .btn {
+      flex: 1 1 0;
+    }
+
+    .diff-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L3.6 15.6a1.5 1.5 0 0 1 2.3-1.9L8 16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5-7.5-4z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.5 16.5l3-3M13.5 10.5l3-3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.4 4 4"/></symbol>
+  <symbol id="i-rubric" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 13l1.5 1.5L12 12M14 8h3M14 13h3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.5 9.6l5.9-.8z"/></symbol>
+  <!-- 陪练角色头像：几何平面插画。专注 / 礼貌 / 走神 -->
+  <symbol id="ra-focus" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M8 36c1-8 6-11 12-11s11 3 12 11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="22.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><path d="M17 17.2q3 2.4 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ra-polite" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M8 36c1-8 6-11 12-11s11 3 12 11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="22.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><path d="M17 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ra-drift" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M8 36c1-8 6-11 12-11s11 3 12 11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13.5h3M21 13.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 18.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- 状态开关：页签、版本对比、练习场、复盘、导师面板分段、知识卡「我验过了」 -->
+<input class="state" type="radio" name="tab" id="tab-map">
+<input class="state" type="radio" name="tab" id="tab-canvas" checked>
+<input class="state" type="radio" name="tab" id="tab-mentor">
+<input class="state" type="checkbox" id="diff-on">
+<input class="state" type="checkbox" id="arena-on">
+<input class="state" type="checkbox" id="debrief-on">
+<input class="state" type="checkbox" id="kc1-done">
+<input class="state" type="radio" name="mtab" id="mtab-chat" checked>
+<input class="state" type="radio" name="mtab" id="mtab-cards">
+<input class="state" type="radio" name="mtab" id="mtab-roles">
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand"><span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>源点少年</div>
+    <span class="sep hide-sm"></span>
+    <div class="row"><b>班级失物招领角</b><span class="chip hide-sm">senior · 13–15</span></div>
+    <span class="where hide-sm">第 2 站 / 共 6 站 · 理解用户</span>
+    <span class="grow"></span>
+    <span class="presence hide-sm">周老师在线</span>
+    <span class="ava" title="林小满">满</span>
+  </header>
+
+  <div class="body">
+
+    <!-- ── 左栏：线路图 ─────────────────────────────── -->
+    <aside class="rail" aria-label="线路图">
+      <div class="rail-head">
+        <h2 class="h3">线路图</h2>
+        <span class="xs muted">senior 可自由跳站</span>
+      </div>
+
+      <div class="metro">
+        <svg class="metro-rail" viewBox="0 0 64 528" width="64" height="528" aria-hidden="true">
+          <!-- 环线：④ 验证没过时绕回 ②③（默认虚线） -->
+          <path class="ln-loop" pathLength="1" d="M22 308H50V132H22M50 220H22"/>
+          <path class="loop-arrow" d="M45 272L50 262L55 272Z"/>
+          <!-- 主线：走过的 ①→② 是墨色，其余是浅线 -->
+          <path class="ln-done" d="M22 44V132"/>
+          <path class="ln-todo" d="M22 132V484"/>
+          <!-- 当前站的光环（常驻）和到站时的一次扩散 -->
+          <circle class="halo" cx="22" cy="132" r="18"/>
+          <circle class="pulse" cx="22" cy="132" r="18"/>
+          <!-- 换乘：环线落点 ②③ -->
+          <rect class="xfer" x="9" y="123" width="26" height="18" rx="9"/>
+          <rect class="xfer" x="9" y="211" width="26" height="18" rx="9"/>
+          <!-- 站点 -->
+          <circle class="dot is-done" cx="22" cy="44" r="7.5"/>
+          <path class="st-check" d="M18.5 44.3l2.6 2.6 4.6-5.4"/>
+          <circle class="dot is-current" cx="22" cy="132" r="7.5"/>
+          <circle class="dot" cx="22" cy="220" r="7.5"/>
+          <circle class="dot" cx="22" cy="308" r="7.5"/>
+          <circle class="dot" cx="22" cy="396" r="7.5"/>
+          <circle class="dot" cx="22" cy="484" r="7.5"/>
+        </svg>
+
+        <div class="metro-row is-done">
+          <div class="st">
+            <div class="st-name"><span class="st-no">1</span>发现问题</div>
+          </div>
+        </div>
+        <div class="metro-row is-current">
+          <div class="st">
+            <div class="st-name"><span class="st-no">2</span>理解用户</div>
+            <div class="st-meta">v1 退回 · 改到 v2</div>
+            <div class="st-chips"><span class="chip chip-warn chip-dash">证据还不够</span></div>
+          </div>
+        </div>
+        <div class="metro-row is-todo">
+          <div class="st">
+            <div class="st-name"><span class="st-no">3</span>原型</div>
+            <div class="st-meta">下一站要交：可点开的 Demo</div>
+          </div>
+        </div>
+        <div class="metro-row is-todo">
+          <div class="st">
+            <div class="st-name"><span class="st-no">4</span>验证</div>
+            <div class="st-chips"><span class="chip chip-loop">可绕回 ②③</span></div>
+          </div>
+        </div>
+        <div class="metro-row is-todo">
+          <div class="st">
+            <div class="st-name"><span class="st-no">5</span>算账</div>
+          </div>
+        </div>
+        <div class="metro-row is-todo">
+          <div class="st">
+            <div class="st-name"><span class="st-no">6</span>路演</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="图例">
+        <li><span class="lg-dot is-done"></span>已通过</li>
+        <li><span class="lg-dot is-current"></span>当前站</li>
+        <li><span class="lg-dot"></span>可进入</li>
+        <li><span class="lg-dot is-caution"></span>证据还不够</li>
+        <li><span class="lg-line is-loop"></span>环线：④ 没过时绕回 ②③</li>
+      </ul>
+    </aside>
+
+    <!-- ── 中栏：作品画布（练习场开关打开时换成练习场）── -->
+    <main class="center">
+
+      <div class="canvas">
+        <header class="canvas-head">
+          <div>
+            <span class="chip chip-main st-chip">② 理解用户</span>
+            <h1 class="h1">5 份访谈 + 用户画像 + 关键洞察</h1>
+          </div>
+          <div class="canvas-actions">
+            <label class="btn btn-outline" for="diff-on"><span class="when-off">对比 v1 ↔ v2</span><span class="when-on">收起对比</span></label>
+            <label class="btn btn-ghost" for="arena-on">去练习场</label>
+          </div>
+        </header>
+
+        <div class="canvas-scroll">
+          <div class="canvas-inner">
+
+            <ol class="vers" aria-label="版本">
+              <li><span class="chip chip-warn">v1 · 退回</span><span class="muted">12-10</span></li>
+              <li><span class="chip chip-ink">v2 · 草稿</span><span class="muted">今天 19:40 保存</span></li>
+            </ol>
+
+            <div class="return-note">
+              <div class="who"><span class="ava is-human">周</span>周老师 · 真人导师 · 12-10 21:15 退回 v1</div>
+              <p>访谈只有 3 位，记的多是“挺好的”这类客气话。请补到 5 位，原话一字不改地记下来。</p>
+            </div>
+
+            <section class="diff" aria-label="版本对比">
+              <div class="spread">
+                <h2 class="h3">v1 → v2 改了什么</h2>
+                <div class="row-wrap">
+                  <span class="chip chip-ok">＋2 位访谈</span>
+                  <span class="chip">－3 句客气话</span>
+                  <span class="chip chip-main">～改写洞察 2 条</span>
+                </div>
+              </div>
+              <div class="diff-grid">
+                <div class="diff-col">
+                  <div class="label">v1 · 12-10</div>
+                  <p class="small muted">关键洞察 1</p>
+                  <p class="diff-old">同学们经常丢东西。</p>
+                  <p class="small muted">关键洞察 2</p>
+                  <p class="diff-old">大家都觉得这个想法很好。</p>
+                </div>
+                <div class="diff-col">
+                  <div class="label">v2 · 今天</div>
+                  <p class="small muted">关键洞察 1</p>
+                  <p class="diff-new">丢东西的人不是不想找，是不知道东西在哪儿、也不好意思问老师。</p>
+                  <p class="small muted">关键洞察 2</p>
+                  <p class="diff-new">老师愿意管，但缺一个固定的地方和登记的办法。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="gaplist" aria-label="还缺的证据">
+              <div class="gaplist-head"><svg class="ic"><use href="#i-warn"/></svg>还缺的证据 · 2 项</div>
+              <ul>
+                <li>
+                  <span>第 5 位访谈者（小周）还没有原话或录音<span class="how">补一段录音，或把他说的原话逐字写下来。</span></span>
+                  <a class="btn btn-ghost" href="#sec-interviews">去补</a>
+                </li>
+                <li>
+                  <span>关键洞察第 3 条还没有证据支撑<span class="how">回访谈里找一句原话；找不到就标成“我的猜测”。</span></span>
+                  <a class="btn btn-ghost" href="#sec-insight">去找</a>
+                </li>
+              </ul>
+            </section>
+
+            <section id="sec-interviews">
+              <div class="tpl-head">
+                <h2 class="h2">访谈记录</h2>
+                <span class="label">5 / 5 位</span>
+              </div>
+              <ol class="ivs">
+                <li class="card">
+                  <div class="iv-head">
+                    <h3 class="h3">访谈 1 · 同班同学（丢过水杯）</h3>
+                    <span class="ev"><svg class="ic"><use href="#i-check"/></svg>录音 0:42</span>
+                  </div>
+                  <blockquote class="quote">“上周我的水杯落在教室，找了三天没找到。”</blockquote>
+                  <blockquote class="quote">“后来在讲台底下发现了，都不知道是谁捡的。”</blockquote>
+                  <blockquote class="quote">“我现在只能把水杯塞书包里，麻烦。”</blockquote>
+                </li>
+                <li class="card">
+                  <div class="iv-head">
+                    <h3 class="h3">访谈 2 · 同班同学（丢过外套）</h3>
+                    <span class="ev"><svg class="ic"><use href="#i-check"/></svg>照片 1 张</span>
+                  </div>
+                  <blockquote class="quote">“外套丢了两周才在失物招领处找到，已经被压皱了。”</blockquote>
+                  <blockquote class="quote">“我不好意思去问老师，总觉得是自己的错。”</blockquote>
+                  <blockquote class="quote">“如果班里有地方能认领，我肯定天天去看。”</blockquote>
+                </li>
+                <li class="card">
+                  <div class="iv-head">
+                    <h3 class="h3">访谈 3 · 隔壁班同学</h3>
+                    <span class="ev"><svg class="ic"><use href="#i-check"/></svg>录音 1:05</span>
+                  </div>
+                  <blockquote class="quote">“我丢的雨伞到现在也没找到。”</blockquote>
+                  <blockquote class="quote">“问过老师一次，老师说不知道。”</blockquote>
+                  <blockquote class="quote">“之后就自己再买一把。”</blockquote>
+                </li>
+                <li class="card">
+                  <div class="iv-head">
+                    <h3 class="h3">访谈 4 · 班主任（代管失物）</h3>
+                    <span class="ev"><svg class="ic"><use href="#i-check"/></svg>照片 2 张</span>
+                  </div>
+                  <blockquote class="quote">“一个学期能攒一筐，没人认领。”</blockquote>
+                  <blockquote class="quote">“放在讲台底下，值日生不好打扫。”</blockquote>
+                  <blockquote class="quote">“期末只能清掉，我也心疼。”</blockquote>
+                </li>
+                <li class="card">
+                  <div class="iv-head">
+                    <h3 class="h3">访谈 5 · 隔壁班同学（小周）</h3>
+                    <span class="ev-slot is-missing"><svg class="ic"><use href="#i-plus"/></svg>加证据：录音 / 照片</span>
+                  </div>
+                  <blockquote class="quote">“我的跳绳丢了。”</blockquote>
+                  <button class="btn btn-outline iv-add" type="button"><svg class="ic"><use href="#i-plus"/></svg>记一句原话</button>
+                </li>
+              </ol>
+            </section>
+
+            <section id="sec-persona">
+              <div class="tpl-head">
+                <h2 class="h2">用户画像</h2>
+                <span class="label">写给一个具体的人</span>
+              </div>
+              <dl class="card persona">
+                <div><dt>一句话画像</dt><dd>小陈，13 岁，丢过水杯和外套。不是不想找，是不知道去哪儿找，也不好意思问老师。</dd></div>
+                <div><dt>他真正烦的是什么</dt><dd>东西丢了以后不知道在哪儿；去问老师怕被说。</dd></div>
+                <div><dt>他现在怎么解决</dt><dd>自己再买一个，或者等同学在群里说。</dd></div>
+              </dl>
+            </section>
+
+            <section id="sec-insight">
+              <div class="tpl-head">
+                <h2 class="h2">关键洞察</h2>
+                <span class="label">每条都要有原话撑着</span>
+              </div>
+              <ol class="insights">
+                <li><span class="no">1</span><span>丢东西的人不是不想找，是不知道东西在哪儿、也不好意思问老师。<span class="st-chips"><span class="chip">证据：访谈 1、2</span></span></span></li>
+                <li><span class="no">2</span><span>老师愿意管，但缺一个固定的地方和登记的办法。<span class="st-chips"><span class="chip">证据：访谈 4</span></span></span></li>
+                <li><span class="no">3</span><span>在教室后墙放一块“招领板”就够了，不用做 App。<span class="st-chips"><span class="chip chip-warn chip-dash">我的猜测 · 还没有证据</span></span></span></li>
+              </ol>
+            </section>
+
+            <div class="card-flat estimate">
+              <b>AI 预估（v1 预演）</b>
+              <span class="num h2">54 分</span>
+              <p class="small muted" style="flex-basis:100%">证据 1/2 · 质量 2/3。正式分以周老师的批注为准。v2 还没有预演过。</p>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="submit-bar">
+          <ul class="rules" aria-label="提交规则">
+            <li><svg class="ic"><use href="#i-check"/></svg>访谈 5/5</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>画像</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>洞察</li>
+            <li class="is-missing"><svg class="ic"><use href="#i-warn"/></svg>证据 4/5</li>
+          </ul>
+          <p class="xs submit-why">还差 1 份证据才能提交</p>
+          <div class="submit-actions">
+            <button class="btn btn-outline" type="button" disabled>预演评审</button>
+            <button class="btn btn-primary" type="button" disabled>提交 v2</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- 练习场：深色舞台，和白色画布一眼可分 -->
+      <div class="arena" aria-label="练习场">
+        <header class="arena-head arena-band">
+          <span class="arena-badge">练习场</span>
+          <span class="arena-notice">这里的对话不能当证据</span>
+          <span class="grow"></span>
+          <span class="stars" role="img" aria-label="挖到 2 条真话，共 4 条"><svg class="ic is-on"><use href="#i-star"/></svg><svg class="ic is-on"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+          <span class="small arena-muted">还能问 6 句</span>
+          <label class="btn btn-outline" for="debrief-on"><span class="when-arena">结束练习</span><span class="when-debrief">收起复盘</span></label>
+        </header>
+
+        <div class="arena-role">
+          <svg class="role-ava" role="img" aria-label="客气的用户，表情：礼貌"><use href="#ra-polite"/></svg>
+          <div class="stack-1">
+            <div class="h3">客气的用户 · 正常难度</div>
+            <p class="small arena-muted">一位丢过东西的初中生。嘴上说“挺好的”，其实嫌麻烦。</p>
+            <p class="small"><b>你的目标：</b>弄清楚他丢东西这件事到底有多麻烦。</p>
+          </div>
+        </div>
+
+        <div class="msgs">
+          <div class="msg msg-role">
+            <svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>
+            <div class="msg-body">
+              <div class="msg-who">客气的用户</div>
+              <p>嗯，挺好的呀，班里有个地方放东西蛮好的。</p>
+            </div>
+          </div>
+          <div class="msg msg-kid">
+            <div class="msg-body"><p>你觉得这个想法好吗？</p></div>
+          </div>
+          <div class="msg msg-role">
+            <svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>
+            <div class="msg-body">
+              <div class="msg-who">客气的用户</div>
+              <p>好呀，挺好的。</p>
+            </div>
+          </div>
+          <p class="nudge"><b>源点小声说：</b>他在客气。试试问“上次丢东西是什么时候？后来怎么办的？”</p>
+          <div class="msg msg-kid">
+            <div class="msg-body"><p>上次你丢东西是什么时候？后来怎么办的？</p></div>
+          </div>
+          <div class="msg msg-role">
+            <svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>
+            <div class="msg-body">
+              <div class="msg-who">客气的用户</div>
+              <p>上个月吧，雨伞落在教室，找了一周没找到，后来就自己再买了一把。</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="arena-foot arena-band">
+          <div class="composer">
+            <textarea rows="1" placeholder="你要问这位用户什么？"></textarea>
+            <button class="btn btn-outline btn-icon" type="button" aria-label="语音输入"><svg class="ic"><use href="#i-mic"/></svg></button>
+            <button class="btn btn-primary btn-icon" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+          </div>
+        </footer>
+
+        <!-- 复盘：结束后石板底色上滑出一张白色卡片（senior：各维度数字） -->
+        <div class="debrief" aria-label="复盘">
+          <div class="spread">
+            <h2 class="h2">复盘 · 客气的用户</h2>
+            <span class="chip">正常难度</span>
+          </div>
+          <ul class="debrief-dims">
+            <li><span>开放式问题占比</span><span class="num">60%</span></li>
+            <li><span>诱导问题</span><span class="num">1 个</span></li>
+            <li><span>挖到的真话</span><span class="num">2 / 4 条</span></li>
+          </ul>
+          <p class="small"><b>证据最弱的一环：</b>第 3 句你问了“你觉得好不好”，他只能客气。换成“上次丢东西是什么时候？”</p>
+          <div class="row-wrap">
+            <label class="btn btn-outline" for="debrief-on">收起复盘</label>
+            <label class="btn btn-primary" for="arena-on">回到作品</label>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── 右栏：导师面板 ───────────────────────────── -->
+    <aside class="side" aria-label="导师">
+      <div class="mp">
+        <div class="seg">
+          <label for="mtab-chat">导师</label>
+          <label for="mtab-cards">知识卡 3</label>
+          <label for="mtab-roles">陪练 2</label>
+        </div>
+
+        <!-- 对话 -->
+        <div class="mp-pane mp-chat">
+          <div class="mp-presence">
+            <span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>
+            <div class="who"><b>源点</b> · AI 导师，随时在<br><span class="muted">不会替你写答案，只追问</span></div>
+          </div>
+
+          <ol class="ladder" aria-label="提示阶梯">
+            <li class="is-done"><span class="step">1</span>方向</li>
+            <li class="is-current"><span class="step">2</span>方法</li>
+            <li><span class="step">3</span>例子</li>
+            <li><span class="step">卡</span>知识卡</li>
+          </ol>
+
+          <div class="msgs">
+            <div class="msg msg-kid">
+              <div class="msg-body"><p>周老师退回我了，说我记的都是客气话。</p></div>
+            </div>
+            <div class="msg msg-ai">
+              <span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>
+              <div class="msg-body">
+                <span class="msg-tag">第 1 级提示 · 方向</span>
+                <p>看看你的问题：它们是在问以前发生过的事，还是在问以后会怎样？</p>
+              </div>
+            </div>
+            <div class="msg msg-kid">
+              <div class="msg-body"><p>都在问以后。“你觉得好不好”“你会不会用”。</p></div>
+            </div>
+            <div class="msg msg-ai">
+              <span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>
+              <div class="msg-body">
+                <span class="msg-tag">第 2 级提示 · 方法</span>
+                <p>试着用“上次……是什么时候？”开头，问对方真的经历过的一件事。</p>
+              </div>
+            </div>
+            <div class="msg msg-kid">
+              <div class="msg-body"><p>问了，他说“找了三天没找到，后来在讲台底下发现了”。</p></div>
+            </div>
+            <div class="msg msg-ai">
+              <span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>
+              <div class="msg-body">
+                <p>这句就是真话：有时间、有经过、有结果。你已经会问了。</p>
+                <span class="cite"><svg class="ic"><use href="#i-card"/></svg><span>别问“你会买吗”<br><span class="cite-kind">知识卡 · 市场与经济 · 讲解 1 分钟</span></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mp-foot">
+            <button class="btn btn-outline btn-block" type="button"><svg class="ic"><use href="#i-hand"/></svg>举手 · 请周老师帮我</button>
+            <div class="composer">
+              <textarea rows="1" placeholder="问问源点…"></textarea>
+              <button class="btn btn-outline btn-icon" type="button" aria-label="语音输入"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <button class="btn btn-ink btn-icon" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+            <div class="row xs"><span class="muted">周老师在线，通常 10 分钟内回应</span><a href="#">带去源策讨论 ↗</a></div>
+          </div>
+        </div>
+
+        <!-- 知识卡：讲解 → 做一做 → 验一验 -->
+        <div class="mp-pane mp-cards">
+          <p class="small muted">本站知识卡 · 讲完 3 级提示才会讲到</p>
+
+          <details class="kc" open>
+            <summary>
+              <span>
+                <span class="kc-title">别问“你会买吗”</span>
+                <span class="kc-meta"><span>市场与经济</span><span>入门</span><span>讲解 1 分钟</span></span>
+              </span>
+              <span class="chip chip-main">已读</span>
+            </summary>
+            <div class="kc-body">
+              <div class="kc-explain">
+                <p>问将来和看法只能得到客气话，问过去发生过的具体事才能听到真话。</p>
+                <ul class="kc-points">
+                  <li>问看法、问将来，只能听到客气话</li>
+                  <li>问过去的具体经历，才能听到真话</li>
+                  <li>对方为这件事花过钱或花过时间，问题才是真的</li>
+                </ul>
+                <div class="kc-eg">
+                  <div class="is-bad"><b>别这么问：</b><span class="eg">如果有一台自动做早餐的机器，你会买吗？</span></div>
+                  <div class="is-good"><b>这样问：</b><span class="eg">上周你有几天没吃早餐？那几天早上是怎么回事？</span></div>
+                </div>
+              </div>
+              <div class="doit">
+                <span class="doit-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                <div>
+                  <div class="doit-head"><b>做一做</b><span class="num">约 5 分钟</span></div>
+                  <p class="doit-text">把访谈记录里每一句“你会不会……”改成“上次……是什么时候”。</p>
+                </div>
+                <a class="btn btn-primary" href="#sec-interviews">去做</a>
+              </div>
+              <div class="checkit">
+                <span class="checkit-ic"><svg class="ic"><use href="#i-people"/></svg></span>
+                <div>
+                  <div class="checkit-head"><b>验一验</b><span class="chip">找真人试</span></div>
+                  <p class="checkit-text">再问一位同学，他回答的是“上次……是什么时候”，不是“以后会不会”。</p>
+                </div>
+                <label class="btn btn-outline kc-done" for="kc1-done"><span class="is-todo">我验过了</span><span class="is-done">已验过</span></label>
+              </div>
+            </div>
+          </details>
+
+          <details class="kc">
+            <summary>
+              <span>
+                <span class="kc-title">追问的三个台阶</span>
+                <span class="kc-meta"><span>市场与经济</span><span>入门</span><span>讲解 1 分钟</span></span>
+              </span>
+              <span class="chip">未读</span>
+            </summary>
+            <div class="kc-body">
+              <div class="kc-explain">
+                <p>对方只说一半的时候，接着问“然后呢”“为什么”，能把真话问全。</p>
+              </div>
+              <div class="doit">
+                <span class="doit-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                <div>
+                  <div class="doit-head"><b>做一做</b><span class="num">约 3 分钟</span></div>
+                  <p class="doit-text">挑一条只有半句的原话，追问一次“后来呢”，把回答补进去。</p>
+                </div>
+                <a class="btn btn-primary" href="#sec-interviews">去做</a>
+              </div>
+              <div class="checkit">
+                <span class="checkit-ic"><svg class="ic"><use href="#i-rubric"/></svg></span>
+                <div>
+                  <div class="checkit-head"><b>验一验</b><span class="chip">对照量规</span></div>
+                  <p class="checkit-text">对照量规“证据”一项：每条原话都有时间、经过、结果。</p>
+                </div>
+                <button class="btn btn-outline" type="button">我验过了</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="kc">
+            <summary>
+              <span>
+                <span class="kc-title">用户画像不是星座</span>
+                <span class="kc-meta"><span>商业原理</span><span>进阶</span><span>讲解 2 分钟</span></span>
+              </span>
+              <span class="chip chip-ok">已用上</span>
+            </summary>
+            <div class="kc-body">
+              <div class="kc-explain">
+                <p>画像要写他做过什么、烦什么、现在怎么凑合，不是给他贴标签。</p>
+              </div>
+              <div class="doit">
+                <span class="doit-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                <div>
+                  <div class="doit-head"><b>做一做</b><span class="num">约 8 分钟</span></div>
+                  <p class="doit-text">把画像里的形容词换成他做过的一件事。</p>
+                </div>
+                <a class="btn btn-primary" href="#sec-persona">去做</a>
+              </div>
+              <div class="checkit">
+                <span class="checkit-ic"><svg class="ic"><use href="#i-people"/></svg></span>
+                <div>
+                  <div class="checkit-head"><b>验一验</b><span class="chip">找真人试</span></div>
+                  <p class="checkit-text">把画像念给一位同学听，他说“这就是我”。</p>
+                </div>
+                <button class="btn btn-outline" type="button">我验过了</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 陪练 -->
+        <div class="mp-pane mp-roles">
+          <div class="card">
+            <div class="role-head">
+              <svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>
+              <div>
+                <div class="h3">客气的用户</div>
+                <p class="small muted">练：怎么问出真话</p>
+              </div>
+            </div>
+            <div class="role-levels">
+              <span class="chip">热身 · 12 轮</span>
+              <span class="chip chip-ink">正常 · 10 轮</span>
+              <span class="chip">挑战 · 6 轮</span>
+            </div>
+            <label class="btn btn-primary btn-block" for="arena-on">开始陪练</label>
+          </div>
+
+          <div class="card">
+            <div class="role-head">
+              <svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>
+              <div>
+                <div class="h3">爱抱怨的邻居</div>
+                <p class="small muted">复习 ① 站：怎么挑出真问题</p>
+              </div>
+            </div>
+            <div class="role-levels">
+              <span class="chip">热身 · 12 轮</span>
+              <span class="chip">正常 · 10 轮</span>
+              <span class="chip">挑战 · 6 轮</span>
+            </div>
+            <label class="btn btn-outline btn-block" for="arena-on">开始陪练</label>
+          </div>
+
+          <ul class="moods" aria-label="角色表情随耐心变化，孩子看不到耐心数字">
+            <li><svg class="role-ava" aria-hidden="true"><use href="#ra-focus"/></svg>专注</li>
+            <li><svg class="role-ava" aria-hidden="true"><use href="#ra-polite"/></svg>礼貌</li>
+            <li><svg class="role-ava" aria-hidden="true"><use href="#ra-drift"/></svg>走神</li>
+          </ul>
+
+          <p class="practice-rec"><b>练习场的对话不能当证据。</b>证据要来自真人：原话、录音、照片。练完回到作品里，用你自己的话写你学到了什么。</p>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <nav class="tabbar" aria-label="页签">
+    <label for="tab-map"><svg class="ic"><use href="#i-route"/></svg>线路图</label>
+    <label for="tab-canvas"><svg class="ic"><use href="#i-doc"/></svg>作品</label>
+    <label for="tab-mentor"><svg class="ic"><use href="#i-chat"/></svg>导师</label>
+  </nav>
+
+</div>
+</body>
+</html>
