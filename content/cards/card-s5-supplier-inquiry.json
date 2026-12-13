@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-supplier-inquiry",
+  "title": "小批量询价避坑三问",
+  "summary": "别拿 1000 件的网价算 30 件的账；问清阶梯价、开机打样费和公版替代工艺。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 3,
+  "body_md": "网上标出来的价，通常是 1000 件的价。你要 30 件，按那个价算出来的账全是假的。\n\n问客服三句：30 件什么价？打样和开机费多少？有没有公版的替代工艺？\n\n截图留证，把真实单价填回账本，再看毛利还是不是正的。",
+  "key_points": [
+    "网上标价多是 1000 件的价",
+    "三问：阶梯价、开机打样费、公版替代",
+    "截图留证，把真实单价填回账本"
+  ],
+  "do_it": {
+    "text": "找 1 家真实网店或本地印店客服，按首批销量发去三问并截图。",
+    "produces": "一份真实报价截图，加更新后的损益表",
+    "target_section_id": "price_evidence",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把截到的真实小批量单价填回损益表。",
+    "pass_signal": "填回去之后毛利仍为正；若为负，写出要卖多少份才能转正。"
+  },
+  "example": {
+    "bad": "按网上的 1000 件单价算，一份才 0.3 元",
+    "good": "问了三家，30 件的起订价让单份变成 1.2 元，毛利几乎没了"
+  },
+  "related_cards": [
+    "card-s5-fixed-vs-variable",
+    "card-x-ai-unit-econ"
+  ]
+}

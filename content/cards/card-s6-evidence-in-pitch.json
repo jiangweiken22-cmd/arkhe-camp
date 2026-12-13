@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s6-evidence-in-pitch",
+  "title": "路演里怎么甩出真证据",
+  "summary": "「我觉得很好用」没人信；放一句真人原话、一张前后对比、一个账本数字就够。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「我觉得挺好用」没人信。一句真人原话、一张前后对比、一个账本数字，说服力立刻不一样。\n\n三样东西不要堆在一起讲。讲到哪个主张，就甩出对应的那一件。\n\n每件证据都要能说出它来自哪一站。说不出出处，就别放进路演。",
+  "key_points": [
+    "原话、对比图、账本数字，三样最硬",
+    "讲到哪个主张甩哪件，别堆一起",
+    "说不出来自哪一站的证据，别放"
+  ],
+  "do_it": {
+    "text": "从前五站作品里挑 3 样最硬的真人证据，标清插进路演稿第几句。",
+    "produces": "一份三条证据与台词的对应表",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ⑥ 站量规检查每条主张的证据。",
+    "pass_signal": "每条主张后面都能指到具体前站的某一条记录，没有空口主张。",
+    "rubric_dimension_ids": [
+      "real_evidence_shown",
+      "evidence_backed_claims"
+    ]
+  },
+  "example": {
+    "bad": "我在台上说了很多产品有多好",
+    "good": "我念了同学那句原话，再放出改版前后两张图，评委直接点头"
+  },
+  "related_cards": [
+    "card-x-changelog-story",
+    "card-s6-three-minute-structure"
+  ]
+}

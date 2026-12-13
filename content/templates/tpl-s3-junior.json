@@ -1,0 +1,88 @@
+{
+  "id": "tpl-s3-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 3,
+  "track": "junior",
+  "title": "做出我的第一个小样",
+  "intro": "用画图、搭积木或一句话做网页，把想法变成看得见的小样，拍照或截图交上来。",
+  "sections": [
+    {
+      "id": "insight_from_s2",
+      "label": "我要回应的发现",
+      "help": "从 ② 站带过来的“最让我意外的发现”，做小样时盯着它，别跑偏。",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true
+    },
+    {
+      "id": "proto_form",
+      "label": "我用的做法",
+      "field_type": "choice",
+      "required": true,
+      "options": [
+        "画图或纸模型",
+        "搭积木或手工模型",
+        "一句话生成网页"
+      ]
+    },
+    {
+      "id": "proto_media",
+      "label": "我的小样照片或截图",
+      "help": "拍清楚正面和关键细节；如果是网页，截一张打开后的图，有链接也可以一起放。",
+      "field_type": "image",
+      "required": true,
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "video",
+          "link"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "proto_link",
+      "label": "网页链接（选填）",
+      "help": "如果用 AI 工具生成了小网页，把链接贴在这里。",
+      "field_type": "link",
+      "required": false
+    },
+    {
+      "id": "how_to_use",
+      "label": "别人怎么用（3 步说清）",
+      "help": "假设你不在旁边，别人第一步看哪、第二步点哪、最后得到什么？",
+      "field_type": "list",
+      "required": true,
+      "min_items": 3,
+      "max_items": 5,
+      "voice_input": true,
+      "placeholder": "第 1 步：……"
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "insight_from_s2",
+      "proto_form",
+      "proto_media",
+      "how_to_use"
+    ],
+    "min_evidence_count": 1
+  },
+  "sample": {
+    "insight_from_s2": "同学们不是不想吃早餐，是起晚了来不及。",
+    "proto_form": "画图或纸模型",
+    "how_to_use": [
+      "第 1 步：前一晚把 3 种 1 分钟能拿走的早餐卡贴在门后。",
+      "第 2 步：早上起晚时扫一眼门后卡片，直接抓对应组合。",
+      "第 3 步：出门前把卡片翻面，提醒爸妈周末补货。"
+    ]
+  }
+}

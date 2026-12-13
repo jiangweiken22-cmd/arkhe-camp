@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s3-minimum-prototype",
+  "title": "先砍掉一半功能再动手",
+  "summary": "原型不是最终大产品，只留能验证 ② 站洞察的那 1 个核心动作。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "原型不是最终产品。它只用来验证一件事：你在上一站发现的那个意外，到底成不成立。\n\n所以只留一个核心动作。想加的东西先写进「刻意不做」清单，等验证完再说。\n\n砍得越狠，试用的人越容易告诉你真相。东西一多，他卡在哪你都分不清。",
+  "key_points": [
+    "原型只验证一条洞察，不做全家桶",
+    "只留一个核心动作",
+    "想加的写进「刻意不做」清单"
+  ],
+  "do_it": {
+    "text": "列出原本想做的功能，狠心划掉至少 2 个写进「刻意不做」清单。",
+    "produces": "一份「刻意不做」清单",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ③ 站量规检查原型范围。",
+    "pass_signal": "首屏只有一个主动作，清单里至少写了 2 项刻意不做的事。",
+    "rubric_dimension_ids": [
+      "matches_insight",
+      "scope_restraint"
+    ]
+  },
+  "example": {
+    "bad": "我想一次把记账、提醒、分享、排行都做出来",
+    "good": "这轮只做「点一下就能看到队伍还剩几个人」，其他先不做"
+  },
+  "related_cards": [
+    "card-s3-paper-prototype",
+    "card-s3-insight-to-proto"
+  ]
+}

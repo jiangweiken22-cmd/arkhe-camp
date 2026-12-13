@@ -1,0 +1,92 @@
+{
+  "id": "hints-s4-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s4-helped-too-much",
+      "label": "试用时一直在旁边教，看不出真卡点",
+      "signals": [
+        "sticker_confused 全写“没有”或“我教了他一下就会了”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "刚才别人试的时候，是他自己看懂的，还是你指着教他看懂的？"
+        },
+        {
+          "level": 2,
+          "text": "下一次把小样递给对方后，把嘴巴拉上拉链 30 秒，只看他眼睛看哪、手点哪。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：试雨伞架卡片的同学忍住不说话，才发现对方把班级编号贴反了。你下次能试试先忍住 30 秒吗？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-hands-off-test",
+        "card-s4-sticker-record"
+      ]
+    },
+    {
+      "id": "s4-only-praise",
+      "label": "只挑好朋友试，大家都在客气夸",
+      "signals": [
+        "trials 里全是好朋友或妈妈",
+        "trial_quotes 全是“好棒”“加油”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "好朋友最怕伤你的心，他们说“好棒”的时候，明天真的会用吗？"
+        },
+        {
+          "level": 2,
+          "text": "至少换 1 位不太熟的同学或别班的人来试，并且多问一句：“如果明天免费送你，你会真的带去学校吗？”"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：早餐卡的同学找了隔壁班不熟的同学试，对方直接说出背面没看懂，反而帮他改好了。你能找哪一位不熟的人试试？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-friends-not-enough",
+        "card-s4-sticker-record"
+      ]
+    },
+    {
+      "id": "s4-afraid-to-loop",
+      "label": "试砸了很沮丧，不敢选绕回 ② 或 ③",
+      "signals": [
+        "多人选“不想要”但 next_decision 仍硬选“继续去 ⑤ 算账”",
+        "孩子说“绕回去是不是我失败了”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "试出别人不想要，是浪费时间，还是帮你省掉了后面做错的大力气？"
+        },
+        {
+          "level": 2,
+          "text": "分清两种情况：如果大家有这烦恼只是小样难懂，绕回 ③ 改小样；如果大家根本不在乎这烦恼，绕回 ② 再问人。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：做借球登记本的同学试完发现大家嫌写字慢，马上绕回 ③ 改成“挂牌子”，第二次试大家就抢着用了。你的情况更像哪种？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-when-to-loop"
+      ]
+    }
+  ]
+}

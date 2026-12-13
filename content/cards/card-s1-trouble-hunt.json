@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s1-trouble-hunt",
+  "title": "在身边抓出真烦恼",
+  "summary": "好项目不是靠想出来的，而是靠在生活里盯住让人皱眉的瞬间抓出来的。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    1
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "好项目不是坐着想出来的，是盯出来的。带一张纸去你天天待的地方，看谁皱眉、叹气、来回找东西。\n\n盯的时候只记三件事：谁、在哪儿、发生了什么。别急着想怎么解决，这一站只要烦恼本身。\n\n同一个地方盯 5 分钟就够。5 分钟里没看到，换一个地方再盯。",
+  "key_points": [
+    "去现场盯，不靠脑补",
+    "只记谁、在哪、发生了什么",
+    "同一个地方盯 5 分钟，没看到就换"
+  ],
+  "do_it": {
+    "text": "选 3 个你常去的地方，各盯 5 分钟，记下 3 件让人皱眉的小事。",
+    "produces": "3 条现场观察记录，带时间、地点和具体经过",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "挑 1 件问在场的人：这事常发生吗？",
+    "pass_signal": "对方点头，并说出上一次发生的时间和经过，而不是只说「偶尔吧」。"
+  },
+  "example": {
+    "bad": "我在家想了半小时，想出三个大家可能会有的烦恼",
+    "good": "我在食堂门口站了五分钟，看见三个人排到一半才发现排错窗口，转身又去队尾"
+  },
+  "related_cards": [
+    "card-s1-frequency-check",
+    "card-s1-real-pain-signal"
+  ]
+}

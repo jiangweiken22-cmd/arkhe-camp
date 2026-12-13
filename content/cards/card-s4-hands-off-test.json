@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-hands-off-test",
+  "title": "递过去，先闭嘴 30 秒",
+  "summary": "试用时你一开口教，就再也看不见别人到底卡在哪；忍住不说话才能看到真相。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "你一张嘴教，就再也看不见别人真正卡在哪。他的手会跟着你的话动，你测的是自己的说明书。\n\n递过去，只说一句「你试试」，然后闭嘴 30 秒。只记他的手停在哪、点了哪里、皱没皱眉。\n\n30 秒后他主动问，你才开口。",
+  "key_points": [
+    "你一开口教，测的就是说明书不是原型",
+    "只说「你试试」，然后闭嘴 30 秒",
+    "只记手停在哪、点了哪、皱没皱眉"
+  ],
+  "do_it": {
+    "text": "把原型递给下一位试用者，计时 30 秒不插嘴，只记他手停在哪。",
+    "produces": "一份 30 秒行为观察记录",
+    "target_section_id": "trials",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "记下他 30 秒内停顿或点错的位置。",
+    "pass_signal": "至少记下 1 条具体行为：停在第几屏、点了哪个不该点的、停了多久。"
+  },
+  "example": {
+    "bad": "他刚点错我就说「不是这里，在上面」",
+    "good": "他点错了两次，我一句没说，记下两次都落在同一个角落"
+  },
+  "related_cards": [
+    "card-s4-sticker-record",
+    "card-s4-friends-not-enough"
+  ]
+}

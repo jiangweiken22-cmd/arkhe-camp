@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s1-real-pain-signal",
+  "title": "真痛点看行动不看嘴",
+  "summary": "嘴上喊烦但啥也不干是假痛点；已经花时间、花钱或用土办法的才是真痛。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    1,
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "问「这事烦不烦」，谁都点头。真痛不痛，要看他为这件事干过什么。\n\n已经花掉时间、花掉钱，或者想出土办法对付的，才是真的在痛。只是嘴上说说、什么也没做的，多半是随口应付你。\n\n所以别问感受，问上次怎么办的。",
+  "key_points": [
+    "问「烦不烦」只能得到客气话",
+    "花过时间、花过钱、想出过土办法才算真痛",
+    "把问题从感受改成「上次怎么办的」"
+  ],
+  "do_it": {
+    "text": "给你选中的烦恼补写一条：大家现在怎么凑合，或花掉多少时间、多少钱。",
+    "produces": "一条带着具体数字的现实代价",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "在现场记下至少 1 个具体数字。",
+    "pass_signal": "有分钟数、次数或金额中的任意一项，而且是你现场问到的，不是估出来的。"
+  },
+  "example": {
+    "bad": "问了三个人，都说这确实挺烦的",
+    "good": "一个人说他每天早上多绕两分钟路，去另一个窗口买"
+  },
+  "related_cards": [
+    "card-s1-trouble-hunt",
+    "card-s1-frequency-check"
+  ]
+}

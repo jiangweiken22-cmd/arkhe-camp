@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s1-why-now",
+  "title": "为什么偏偏是现在",
+  "summary": "很多老问题以前没解，是因为条件没熟；找到最近的变化，机会才站得住。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    1
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 3,
+  "body_md": "很多老问题以前没解决，不是没人看见，是条件还没熟。找到最近一年发生的变化，机会才站得住。\n\n变化可以是三种：环境变了（新规定、新场景）、习惯变了（大家改用某个东西）、新工具把成本打下来了。\n\n写的时候要写出具体哪一年、什么事。「科技发达了」这种话不算变化。",
+  "key_points": [
+    "老问题没解，往往是条件没熟",
+    "三种变化：环境、习惯、新工具降价",
+    "写出年份和具体事件，空话不算"
+  ],
+  "do_it": {
+    "text": "写出 1 个近一年发生在你问题场景里的具体变化。",
+    "produces": "一条带时间和出处的变化证据",
+    "target_section_id": "why_now",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ① 站 senior 量规检查「为什么是现在」。",
+    "pass_signal": "删掉所有空话后，还留着至少 1 条能查证的具体事实，带时间和出处。",
+    "rubric_dimension_ids": [
+      "why_now_grounding"
+    ]
+  },
+  "example": {
+    "bad": "因为现在科技越来越发达了",
+    "good": "今年学校改成七点二十到校，比去年早了二十分钟"
+  },
+  "related_cards": [
+    "card-s1-narrow-scope",
+    "card-x-one-line-vision"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s6-one-minute-story",
+  "title": "一分钟把项目讲清楚",
+  "summary": "好路演不是背说明书，而是用 6 句话把“烦恼→证据→小样→改动→账本→下一步”串成故事。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "路演不是念说明书。一分钟里要串起六句话：什么烦恼、谁遇到过、你做了什么小样、改过什么、账怎么算、下一步干什么。\n\n六句话之外的东西全删掉。铺垫、感谢、自我介绍，都放在这一分钟之外。\n\n先录一段语音，自己听一遍，数数有没有超时。",
+  "key_points": [
+    "一分钟串六句：烦恼、证据、小样、改动、账、下一步",
+    "六句之外的全删",
+    "先录音自己听，数有没有超时"
+  ],
+  "do_it": {
+    "text": "按六句话骨架录一段 60 秒语音草稿，删掉所有无关铺垫。",
+    "produces": "一段 60 秒路演草稿录音",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "放给 1 位没听过你项目的家人或同学听。",
+    "pass_signal": "他能立刻说出你解决的是什么麻烦，不用你补充。"
+  },
+  "example": {
+    "bad": "大家好，我先介绍一下自己，再说说我的心路历程",
+    "good": "中午有二十个人排错窗口，我做了个牌子，五个人试过都说有用"
+  },
+  "related_cards": [
+    "card-x-opening-hook",
+    "card-s6-evidence-in-pitch"
+  ]
+}

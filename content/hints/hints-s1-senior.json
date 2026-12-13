@@ -1,0 +1,115 @@
+{
+  "id": "hints-s1-senior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "senior",
+  "stuck_points": [
+    {
+      "id": "s1-too-broad",
+      "label": "问题太大太空，像社会宏大议题",
+      "signals": [
+        "problem_statement 出现“全球变暖”“提高学习效率”“改善健康”等无具体场景表述"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果你明天就去采访遇到这个问题的人，你知道去哪一栋楼、找谁吗？"
+        },
+        {
+          "level": 2,
+          "text": "把范围缩小三层：定死具体人群、具体时间段、具体地点，缩到你这周就能亲眼拍到现场。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：把“校园就餐体验差”缩成“走读中学生中午 12:05–12:25 在食堂一楼不知道哪个窗口更快”。你的问题怎么缩？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-narrow-scope",
+        "card-s1-trouble-hunt"
+      ]
+    },
+    {
+      "id": "s1-solution-first",
+      "label": "问题陈述里夹带了方案",
+      "signals": [
+        "problem_statement 出现“缺少一个……App/系统/平台”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "“缺少某个工具”是问题本身，还是你猜出来的解法？"
+        },
+        {
+          "level": 2,
+          "text": "删掉工具名，只写用户现在卡在哪一步、浪费了多少时间或金钱。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：把“缺少智能叫号屏”改成“排队学生看不到前方耗时，平均浪费 18 分钟午休”。你的陈述里哪个词是方案？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-problem-not-solution"
+      ]
+    },
+    {
+      "id": "s1-weak-why-now",
+      "label": "“为什么是现在”写得空泛",
+      "signals": [
+        "why_now 为空，或只写“因为现在 AI 很火/科技发展很快”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果三年前也有人遇到这个问题，为什么那时候没被解决，而今天有机会？"
+        },
+        {
+          "level": 2,
+          "text": "从三个方向里找 1 个具体变化：用户习惯变了、现场条件变了、还是某种新工具把成本降下来了？"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂今年新开二楼窗口却没有分流信息，这就是具体的新变化。你这个问题最近发生了什么变化？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-why-now",
+        "card-x-ai-trouble-radar"
+      ]
+    },
+    {
+      "id": "s1-fake-pain",
+      "label": "把吐槽当真痛点，缺少代价证据",
+      "signals": [
+        "field_observations 缺少时间/金钱代价或土办法记录"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "人们嘴上抱怨的事很多，哪一条他们已经愿意花时间或花钱去解决？"
+        },
+        {
+          "level": 2,
+          "text": "去现场测一次耗时或拍下大家现在用的土办法，把具体数字填进观察记录。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：大家吐槽食堂饭菜咸，但没人带饭；吐槽排队久，却有人提前 5 分钟跑着去抢位。后者才有行动代价。"
+        }
+      ],
+      "card_ids": [
+        "card-s1-real-pain-signal",
+        "card-x-one-line-vision"
+      ]
+    }
+  ]
+}

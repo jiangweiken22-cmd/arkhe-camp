@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-prototype-clarity",
+  "title": "把按钮名字说成人话",
+  "summary": "别写“数据上报”“智能矩阵”这种大词，改成“我刚排完，报个时”新手立刻懂。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「数据上报」「智能矩阵」这种词，孩子看不懂，大人也看不懂。看不懂就不会点。\n\n按钮只写动词：点完会发生什么，就写什么。超过 6 个字就砍，带专业词就换。\n\n一句话检验：把这行字念给没听过你项目的人，他能猜出点完的样子吗？",
+  "key_points": [
+    "按钮只写动词，不写名词大词",
+    "超过 6 个字就砍，带专业词就换",
+    "念给外人听，他能猜出点完会发生什么"
+  ],
+  "do_it": {
+    "text": "圈出原型上所有超过 6 个字或带专业词的按钮，改成动词短句。",
+    "produces": "一份改好的按钮文案清单",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "遮住所有解释，给 1 位陌生同学看首屏 5 秒。",
+    "pass_signal": "他能猜对主按钮点完会发生什么，方向对就行，用词不重要。"
+  },
+  "example": {
+    "bad": "数据同步与状态上报",
+    "good": "我刚排完，报个时"
+  },
+  "related_cards": [
+    "card-s3-three-step-flow",
+    "card-x-ai-sketch-to-ui"
+  ]
+}

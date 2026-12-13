@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s1-problem-not-solution",
+  "title": "先讲麻烦，别讲发明",
+  "summary": "一上来就说“我要做个软件”，会把真问题藏起来；这一站只说清麻烦。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    1
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「我要做一个显示队伍多长的牌子」——这句话里没有烦恼，只有发明。别人听完不知道你在解决什么。\n\n把句子里的产品名、工具名全划掉，只留：谁、在什么场合、被什么卡住了。\n\n对照一下：「中午吃饭时，同学常常排到一半才发现自己排错了窗口」——这才能开始查。",
+  "key_points": [
+    "先说麻烦，不说你想要的东西",
+    "一句话只留谁、在什么场合、被什么卡住",
+    "出现产品名的句子都还不算问题陈述"
+  ],
+  "do_it": {
+    "text": "把你写的烦恼里所有产品名、工具名划掉，改写成谁在什么场合被卡住了。",
+    "produces": "去掉方案后的问题陈述",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ① 站量规检查你的问题陈述。",
+    "pass_signal": "整段话里找不到任何工具、产品或发明名，只描述人的处境。",
+    "rubric_dimension_ids": [
+      "problem_not_solution",
+      "problem_clarity"
+    ]
+  },
+  "example": {
+    "bad": "我想做一个排队进度牌，让大家不用站着等",
+    "good": "中午排队时，同学常排错窗口，要重新排一遍"
+  },
+  "related_cards": [
+    "card-s1-trouble-hunt",
+    "card-s1-narrow-scope"
+  ]
+}

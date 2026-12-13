@@ -1,0 +1,132 @@
+{
+  "id": "tpl-s4-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "junior",
+  "title": "请 3 个人试试我的小样",
+  "intro": "把小样递给 3 个真人试一试，别在旁边抢着教，用贴纸记下喜欢、看不懂和想要。",
+  "sections": [
+    {
+      "id": "proto_tested",
+      "label": "我拿去试的是哪一版小样",
+      "help": "从 ③ 站带入，写清你给别人看的是画图、积木还是网页。",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true
+    },
+    {
+      "id": "trials",
+      "label": "3 个人的试用贴纸记录",
+      "help": "每人记下他喜欢哪、看不懂哪、想不想要，别忘了拍张试用照片或录一段原话。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 3,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "who",
+          "label": "谁来试的（不用写真名）",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "比如：隔壁班同学、表哥、妈妈"
+        },
+        {
+          "id": "sticker_like",
+          "label": "贴纸 · 喜欢的地方",
+          "field_type": "text",
+          "required": true,
+          "voice_input": true,
+          "placeholder": "他看到哪一点笑了或说方便？"
+        },
+        {
+          "id": "sticker_confused",
+          "label": "贴纸 · 看不懂或卡住的地方",
+          "field_type": "text",
+          "required": true,
+          "voice_input": true,
+          "placeholder": "他停下来问了什么，或点错了哪？"
+        },
+        {
+          "id": "sticker_want",
+          "label": "贴纸 · 愿不愿意明天就用",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "想要，愿意马上用",
+            "还行，但要改一改才用",
+            "不想要，对我没用"
+          ]
+        },
+        {
+          "id": "trial_quotes",
+          "label": "他试用时说的原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 1,
+          "voice_input": true
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "video",
+          "quote"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "next_decision",
+      "label": "试完之后我的决定",
+      "field_type": "choice",
+      "required": true,
+      "options": [
+        "大部分人都懂且想要，继续去 ⑤ 算账",
+        "大家有这烦恼但小样看不懂，绕回 ③ 改小样",
+        "大家好像不想要，绕回 ② 再问人"
+      ]
+    },
+    {
+      "id": "what_to_change",
+      "label": "我打算改哪一个地方（或为什么不改）",
+      "help": "盯着大家“看不懂”最多的地方写一句。",
+      "field_type": "longtext",
+      "required": true,
+      "voice_input": true
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "proto_tested",
+      "trials",
+      "next_decision",
+      "what_to_change"
+    ],
+    "min_evidence_count": 3
+  },
+  "sample": {
+    "proto_tested": "门后 1 分钟早餐卡片（纸模型 v1）",
+    "trials": [
+      {
+        "who": "隔壁班同学",
+        "sticker_like": "卡片挂门把手上早上出门一眼能看到",
+        "sticker_confused": "翻面提醒补货那一步没看懂，不知道翻面干嘛用",
+        "sticker_want": "还行，但要改一改才用",
+        "trial_quotes": [
+          "背面要是直接写“没货啦”我就懂了。"
+        ]
+      }
+    ],
+    "next_decision": "大家有这烦恼但小样看不懂，绕回 ③ 改小样",
+    "what_to_change": "3 个人里有 2 个没看懂翻面是什么意思，回 ③ 站把背面加上大字“快没货啦”。"
+  }
+}

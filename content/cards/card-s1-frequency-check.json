@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s1-frequency-check",
+  "title": "一周发生几次才算真",
+  "summary": "一年遇一次的小倒霉不用创业；每周都在发生的麻烦才值得花力气做。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    1
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "一年碰上一次的倒霉事，不值得做产品。每周都在发生的麻烦，才值得花时间。\n\n给每个候选烦恼标两个数：一周大概发生几次、影响多少人。两个数都高的留下，一个高一个低的先放一放。\n\n数字要来自你自己的观察或问人，不能凭感觉填。",
+  "key_points": [
+    "一年一次的不做，每周发生的才做",
+    "看两个数：发生频次、影响人数",
+    "数字要有现场记录撑着"
+  ],
+  "do_it": {
+    "text": "给 3 个候选烦恼各标出每周几次、影响多少人，圈出最高的。",
+    "produces": "三个候选烦恼的频次对比表",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "比一比三个候选的频次和人数。",
+    "pass_signal": "选中的那个两项都高于被淘汰的两个，并且有观察记录或原话佐证。"
+  },
+  "example": {
+    "bad": "我觉得这个烦恼应该挺常见的",
+    "good": "三个候选里，排错窗口一周发生五次，另外两个一周才一次"
+  },
+  "related_cards": [
+    "card-s1-trouble-hunt",
+    "card-s1-real-pain-signal"
+  ]
+}

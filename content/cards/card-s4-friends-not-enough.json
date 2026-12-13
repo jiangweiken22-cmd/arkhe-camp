@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-friends-not-enough",
+  "title": "同学夸你不算验证通过",
+  "summary": "好朋友天生想捧场，真正能救项目的往往是不熟的人皱起的那一下眉头。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "好朋友天生想捧场。他看你做的，不好意思说不好用，只会说「挺好的」。\n\n真正能救项目的是不熟的人皱的那一下眉。他不欠你什么，卡住就是真的卡住。\n\n试用名单里至少留一两位不熟的人，记录里如实标出关系。",
+  "key_points": [
+    "好朋友只会捧场，说不出真话",
+    "不熟的人皱眉才是真信号",
+    "记录里如实标关系，别含糊"
+  ],
+  "do_it": {
+    "text": "检查试用名单的关系栏，至少补找 1–2 位不熟的目标用户重新试用。",
+    "produces": "补齐后的试用名单和新记录",
+    "target_section_id": "trials",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对比熟人和不熟用户的记录。",
+    "pass_signal": "能写出至少 1 条差异，比如不熟的人独立完成率更低，或看不懂的条数更多。"
+  },
+  "example": {
+    "bad": "五个试用的全是我同班最好的朋友，都说好用",
+    "good": "两个不熟的人在同一屏卡住了，好朋友那一轮完全没提"
+  },
+  "related_cards": [
+    "card-s4-hands-off-test",
+    "card-s4-signal-vs-noise"
+  ]
+}

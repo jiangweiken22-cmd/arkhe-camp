@@ -1,0 +1,234 @@
+{
+  "id": "rubric-s3-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 3,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "insight_alignment",
+      "name": "紧扣 ② 站洞察",
+      "weight": 0.25,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "原型忽略了 ② 站洞察，退回 ① 站前的臆想"
+        },
+        {
+          "level": 1,
+          "descriptor": "只回应了表层现象，未击中 ② 站意外发现"
+        },
+        {
+          "level": 2,
+          "descriptor": "核心功能直接回应 ② 站最关键的 1 条洞察"
+        },
+        {
+          "level": 3,
+          "descriptor": "核心交互精准回应洞察，且能说出若洞察错则哪一步会暴露"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "link",
+          "photo",
+          "video"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "未展示与洞察对应的原型界面"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅文字说明，界面未体现"
+          },
+          {
+            "level": 2,
+            "descriptor": "可点开 Demo 与截图清晰体现针对洞察的设计"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "target_insight",
+        "demo_screenshots"
+      ],
+      "missing_hint": {
+        "junior": "看看你的原型是不是在解决 ② 站发现的新问题",
+        "senior": "补齐目标洞察与 Demo 核心界面的对应截图"
+      }
+    },
+    {
+      "id": "clickable_demo",
+      "name": "可点开、可试用",
+      "weight": 0.35,
+      "evidence_weight": 0.6,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "只有文字设想或静态 PPT，无法试用"
+        },
+        {
+          "level": 1,
+          "descriptor": "有页面但核心按钮点不动或主流程断裂"
+        },
+        {
+          "level": 2,
+          "descriptor": "可点开的 Demo 能走通主路径，可供 ④ 站真实用户试用"
+        },
+        {
+          "level": 3,
+          "descriptor": "主路径流畅、文案清晰，陌生用户不听口头讲解即可上手"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "link",
+          "photo",
+          "video",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无有效 Demo 链接或演示证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "只有截图或链接之一，无法确认可点开"
+          },
+          {
+            "level": 2,
+            "descriptor": "同时提供可打开的 Demo 链接（或实操演示视频）与核心界面截图"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "demo_link",
+        "demo_screenshots"
+      ],
+      "missing_hint": {
+        "junior": "把做好的网页链接和截图都传上来",
+        "senior": "缺少可点开的 Demo 链接或核心界面截图（至少 2 份原型证据）"
+      }
+    },
+    {
+      "id": "scope_restraint",
+      "name": "克制范围（刻意不做）",
+      "weight": 0.2,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "塞进大量无关功能（登录、商城、社交），主路径被淹没"
+        },
+        {
+          "level": 1,
+          "descriptor": "功能偏多，未明确写出砍掉了什么"
+        },
+        {
+          "level": 2,
+          "descriptor": "明确写出至少 2 个刻意不做的功能并给出合理理由"
+        },
+        {
+          "level": 3,
+          "descriptor": "Demo 极度聚焦核心动作，砍掉的非核心功能理由直指验证速度"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "link",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "界面里仍充斥未砍掉的冗余入口"
+          },
+          {
+            "level": 1,
+            "descriptor": "列了清单但 Demo 仍偏繁杂"
+          },
+          {
+            "level": 2,
+            "descriptor": "Demo 截图与刻意不做清单一致，界面克制干净"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "not_doing",
+        "demo_screenshots"
+      ],
+      "missing_hint": {
+        "junior": "先把多余的功能删掉，只留最主要的那一步",
+        "senior": "补齐至少 2 条“刻意不做”的清单，并确保 Demo 界面没有冗余入口"
+      }
+    },
+    {
+      "id": "self_explanatory_flow",
+      "name": "路径清晰度",
+      "weight": 0.2,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "流程缺失或跳跃严重"
+        },
+        {
+          "level": 1,
+          "descriptor": "创作者自己能懂，但首屏缺少入口指引"
+        },
+        {
+          "level": 2,
+          "descriptor": "核心路径 3–6 步清晰，首屏就能看出第一步点哪里"
+        },
+        {
+          "level": 3,
+          "descriptor": "路径紧凑、按钮文案无行话，已吸收“第一次用的小白”卡点反馈"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "video",
+          "link"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "流程步骤与截图无法对照"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅首屏可见，缺关键操作反馈画面"
+          },
+          {
+            "level": 2,
+            "descriptor": "截图或演示视频完整覆盖核心路径的起止状态"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "core_flow",
+        "demo_screenshots"
+      ],
+      "missing_hint": {
+        "junior": "检查每一步在图上能不能一眼找到",
+        "senior": "补齐核心使用路径各关键状态的截图或短演示"
+      }
+    }
+  ]
+}

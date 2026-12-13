@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-opening-hook",
+  "title": "前 15 秒抓住所有人的开场钩子",
+  "summary": "别用“大家好我今天介绍……”浪费前 15 秒；用一个让听众心头一紧的真实生活画面或数字开场。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「大家好，我今天介绍的是……」——这 15 秒已经把人放走了。\n\n换成一个让人心头一紧的画面，或一个具体到反常的数字。比如「我们班每天中午有二十个人排错窗口」。\n\n开场只做一件事：让他想听下一句。",
+  "key_points": [
+    "别用「大家好，我今天介绍」开场",
+    "用具体画面或反常数字",
+    "开场只做一件事：让人想听下一句"
+  ],
+  "do_it": {
+    "text": "为路演写 3 个不同版本的第一句：提问式、数字式、现场故事式，删掉最平淡的两个。",
+    "produces": "三个版本的开场句和淘汰理由",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "对 2 位真人分别念出你的开场第一句。",
+    "pass_signal": "至少 1 位当场抬头问「然后呢」，而不是等你往下说。"
+  },
+  "example": {
+    "bad": "大家好，我今天要介绍的是我的项目",
+    "good": "中午十二点，我们学校有二十个人排错了窗口"
+  },
+  "related_cards": [
+    "card-s6-one-minute-story",
+    "card-x-slide-less-words"
+  ]
+}

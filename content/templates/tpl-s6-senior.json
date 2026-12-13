@@ -1,0 +1,168 @@
+{
+  "id": "tpl-s6-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "senior",
+  "title": "路演稿、三分钟视频与团队分工",
+  "intro": "用 3 分钟视频和证据化路演稿讲透从问题到算账的完整闭环，并记录团队分工与试讲反馈。",
+  "sections": [
+    {
+      "id": "pitch_script",
+      "label": "三分钟路演稿（六拍结构）",
+      "help": "按“15秒钩子 → 问题与真证据 → 原型演示 → 验证迭代数据 → 单件经济与回本 → 行动请求”写清，控制在 450–600 字。",
+      "field_type": "longtext",
+      "required": true,
+      "placeholder": "【开场钩子】……【问题与证据】……"
+    },
+    {
+      "id": "pitch_video",
+      "label": "三分钟路演视频（含原型演示）",
+      "help": "上传不超过 3 分 15 秒的完整路演视频或链接，需包含真实 Demo/实物演示画面与关键证据页。",
+      "field_type": "link",
+      "required": true,
+      "placeholder": "贴入路演视频地址或上传本地视频文件",
+      "evidence_slot": {
+        "accepted_types": [
+          "video",
+          "link",
+          "file"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "team_roles",
+      "label": "团队分工与协作复盘",
+      "help": "逐人写清负责模块、最关键贡献和一次磨合调整；如为单人项目，填自己承担的模块及外部协助者。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 1,
+      "max_items": 6,
+      "fields": [
+        {
+          "id": "member_name",
+          "label": "成员代号或姓名",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 林同学（产品与访谈）"
+        },
+        {
+          "id": "responsibility",
+          "label": "负责模块",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 用户访谈、原型制作、算账与路演"
+        },
+        {
+          "id": "key_contribution",
+          "label": "具体交付成果",
+          "field_type": "longtext",
+          "required": true
+        },
+        {
+          "id": "collab_note",
+          "label": "一次分工调整或协作反思",
+          "field_type": "text",
+          "required": false,
+          "placeholder": "如 第④站后把演示脚本拆给两人共同打磨"
+        }
+      ]
+    },
+    {
+      "id": "qa_defense",
+      "label": "三大尖锐追问预案",
+      "help": "预判评委最可能质疑的 3 个硬问题（真痛点、证据漏洞、算账可行性），用真实数据而非空话作答。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 3,
+      "max_items": 6,
+      "fields": [
+        {
+          "id": "tough_question",
+          "label": "评委可能怎么追问",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如：如果免费工具也做这个，谁还会付钱？"
+        },
+        {
+          "id": "evidence_answer",
+          "label": "带证据的应答要点",
+          "field_type": "longtext",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "rehearsal_feedback",
+      "label": "真实试讲计时与听众反馈",
+      "help": "至少找 2 位真实听众（同学、家长或真人导师）完整试讲一次，记录实际用时与对方的原话点评。",
+      "field_type": "quote_list",
+      "required": true,
+      "min_items": 2,
+      "max_items": 6,
+      "evidence_slot": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "video",
+          "photo"
+        ],
+        "min": 1
+      }
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "pitch_script",
+      "pitch_video",
+      "team_roles",
+      "qa_defense",
+      "rehearsal_feedback"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "pitch_script": "中午只有 40 分钟午休，却有 18 分钟耗在食堂盲排队。我们访谈了 6 位走读生并连续三天测时，发现 80% 的拥堵来自不知道二楼已开新窗口。我们用废旧平板做出实时队列看板，在 12 人试用后把红黄绿颜色改成了预计分钟数，误读率从 42% 降到 8%。单套固定成本 230 元、档口贴纸 15 元，靠校外文具店联名赞助，拉 2 家商户即回本。今天我们想申请在食堂一楼入口试挂两周。",
+    "pitch_video": "https://example.local/demo-canteen-radar-3min",
+    "team_roles": [
+      {
+        "member_name": "周同学",
+        "responsibility": "现场测时、访谈与算账",
+        "key_contribution": "完成 6 份走读生访谈、3 天峰值计时与 2 家文具店询价。",
+        "collab_note": "第④站后主动补齐了 4 位陌生高年级样本。"
+      },
+      {
+        "member_name": "陈同学",
+        "responsibility": "看板原型与路演演示",
+        "key_contribution": "搭建可点开网页看板并按试用反馈迭代第 2 版。",
+        "collab_note": "第⑥站排练时从技术细节缩减到 45 秒直奔效果。"
+      }
+    ],
+    "qa_defense": [
+      {
+        "tough_question": "谁来每天更新排队人数？",
+        "evidence_answer": "我们测试过由值日生每 5 分钟点一次“松/中/挤”三键，单次耗时 3 秒，已获 2 位值日组长口头确认可行。"
+      },
+      {
+        "tough_question": "样本是不是都是同班同学？",
+        "evidence_answer": "12 位试用者里有 7 位是不同年级的陌生走读生，附了现场录音和统计表。"
+      },
+      {
+        "tough_question": "如果商户不愿赞助怎么办？",
+        "evidence_answer": "备选方案是向学校科技节申请 260 元一次性社团耗材费，零持续月费即可运行一学期。"
+      }
+    ],
+    "rehearsal_feedback": [
+      "科学老师（试讲用时 2分52秒）：“算账那一拍很清楚，但第 1 分钟讲访谈时可以少念一个数字、多留 10 秒看看板。”",
+      "初三学姐（试讲用时 3分04秒）：“开头 18 分钟的数据很抓人，建议把最后想请学校批的动作说得更具体。”"
+    ]
+  }
+}

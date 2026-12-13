@@ -1,0 +1,236 @@
+{
+  "id": "rubric-s6-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "narrative_and_pacing",
+      "name": "叙事钩子与三分钟节奏",
+      "weight": 0.3,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "结构散乱、超时严重（>4分钟）或照稿念完全听不出重点"
+        },
+        {
+          "level": 1,
+          "descriptor": "六拍不全，或前 1 分钟全在讲背景铺垫抓不住听众"
+        },
+        {
+          "level": 2,
+          "descriptor": "开场清晰，完整覆盖问题→洞察→原型→验证→算账→行动请求，时长控制在 3 分钟内"
+        },
+        {
+          "level": 3,
+          "descriptor": "前 15 秒钩子精准，六拍衔接紧凑且带真实 Demo 演示，结尾行动请求具体可执行"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "video",
+          "link",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无路演视频，仅有文字稿"
+          },
+          {
+            "level": 1,
+            "descriptor": "有路演视频但缺少原型实机/界面演示或严重超时"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≤3 分 15 秒的完整路演视频，声音画面清晰且含真实原型演示"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "pitch_script",
+        "pitch_video"
+      ],
+      "missing_hint": {
+        "junior": "把视频控制在 3 分钟以内，并把小样演示拍进去",
+        "senior": "补交 ≤3 分钟的完整路演视频（含原型演示），压缩开场铺垫"
+      }
+    },
+    {
+      "id": "evidence_backed_claims",
+      "name": "全链路真证据支撑",
+      "weight": 0.25,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "通篇用“大家都需要”“肯定赚钱”等空口断言"
+        },
+        {
+          "level": 1,
+          "descriptor": "引用了部分前站内容，但数据或逻辑前后矛盾"
+        },
+        {
+          "level": 2,
+          "descriptor": "路演中的痛点、改动和价格均与前五站真实访谈、试用、询价记录一致"
+        },
+        {
+          "level": 3,
+          "descriptor": "敢直面当前最大未解风险，用真实迭代前后对比数字和单件经济证明可行性"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "video",
+          "photo",
+          "quote",
+          "file",
+          "decision_summary"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "路演未呈现任何前站真实证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅口头提及证据，未展示原话、截图或算账数字"
+          },
+          {
+            "level": 2,
+            "descriptor": "在路演画面/材料中呈现了访谈原话、试用对比和损益关键数字"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "pitch_script",
+        "pitch_video"
+      ],
+      "missing_hint": {
+        "junior": "在路演里放上你的访谈原话、试用记录和算账数字",
+        "senior": "路演论断缺少前站真证据画面或数据对齐，需补齐引用与展示"
+      }
+    },
+    {
+      "id": "qa_resilience",
+      "name": "追问预案与试讲检验",
+      "weight": 0.25,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "预案少于 3 条或都是自我吹捧式伪问题"
+        },
+        {
+          "level": 1,
+          "descriptor": "列了 3 个问题，但回答泛泛、回避真实薄弱环节"
+        },
+        {
+          "level": 2,
+          "descriptor": "3 个尖锐追问直击核心风险，且有基于前站数据的具体应答"
+        },
+        {
+          "level": 3,
+          "descriptor": "应答既守住事实边界又给出验证计划，且经过 ≥2 位真人听众试讲计时打磨"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "video",
+          "photo"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无真实试讲反馈（或把练习场投资人对话当试讲证据）"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅有 1 位真人听众反馈，或缺少试讲计时"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≥2 位真人听众的试讲计时与原话反馈记录"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "qa_defense",
+        "rehearsal_feedback"
+      ],
+      "missing_hint": {
+        "junior": "再找一位真人听你试讲一遍，记下用时和他的真话点评",
+        "senior": "补齐 ≥2 位真实听众的试讲计时与原话反馈（练习场投资人不算真人证据）"
+      }
+    },
+    {
+      "id": "team_accountability",
+      "name": "团队分工与协作透明",
+      "weight": 0.2,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "未写分工，或只写了人名没写交付"
+        },
+        {
+          "level": 1,
+          "descriptor": "分工笼统（如“一起做”），看不出各自真实贡献"
+        },
+        {
+          "level": 2,
+          "descriptor": "每位成员的负责模块和具体交付成果清晰对应（单人项目含外部协助说明）"
+        },
+        {
+          "level": 3,
+          "descriptor": "分工清晰且坦诚记录了一次协作摩擦或调整过程，体现真实团队成长"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "photo",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "分工无具体产物对应"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分成员分工可与前站产物对应"
+          },
+          {
+            "level": 2,
+            "descriptor": "全部成员贡献与前站产物、分工记录或试讲反馈相互印证"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "team_roles",
+        "rehearsal_feedback"
+      ],
+      "missing_hint": {
+        "junior": "写清楚每个小伙伴具体做了哪一部分",
+        "senior": "细化团队成员的具体交付成果，并补充 1 条真实的协作调整记录"
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "rubric-s1-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "real_troubles",
+      "name": "找的是身边的真烦恼",
+      "weight": 0.4,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "少于 3 个烦恼，或写的都是科幻/凭空想象的事"
+        },
+        {
+          "level": 1,
+          "descriptor": "写了 3 个烦恼，但很模糊，看不出是谁在哪里遇到的"
+        },
+        {
+          "level": 2,
+          "descriptor": "3 个烦恼都写清了谁、在哪里、发生了什么"
+        },
+        {
+          "level": 3,
+          "descriptor": "3 个都是身边常发生的真烦恼，而且没有直接写成“我想做一个发明”"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有照片、手绘或现场原话"
+          },
+          {
+            "level": 1,
+            "descriptor": "只有 1 个烦恼配了现场照片、手绘或录音"
+          },
+          {
+            "level": 2,
+            "descriptor": "至少 2 个烦恼配了现场照片、手绘、录音或真人原话"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "troubles"
+      ],
+      "missing_hint": {
+        "junior": "给你的烦恼补上现场照片、手绘，或录一段你说出来的真实经过",
+        "senior": "至少为 2 个候选烦恼补充现场照片或原话证据"
+      }
+    },
+    {
+      "id": "clear_choice",
+      "name": "挑得有道理",
+      "weight": 0.35,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没选出 1 个，或把 3 个混在一起"
+        },
+        {
+          "level": 1,
+          "descriptor": "选了 1 个，但理由只是“好玩”“我想做”"
+        },
+        {
+          "level": 2,
+          "descriptor": "选了 1 个，说清了它经常发生或让人挺难受"
+        },
+        {
+          "level": 3,
+          "descriptor": "选了 1 个，说清了发生频率、对谁影响大，以及大家现在的凑合办法"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "选中项没有任何事实依据"
+          },
+          {
+            "level": 1,
+            "descriptor": "选中项有 1 份现场证据"
+          },
+          {
+            "level": 2,
+            "descriptor": "选中项有现场证据且能看出发生过不止一次"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "chosen_trouble",
+        "why_this_one"
+      ],
+      "missing_hint": {
+        "junior": "说说这个烦恼一周大概发生几次，大家现在怎么凑合的",
+        "senior": "补充选中问题的发生频率与现状应对方式"
+      }
+    },
+    {
+      "id": "problem_not_solution",
+      "name": "先把问题说清，不急着画发明",
+      "weight": 0.25,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "整页都在讲自己想做什么机器或软件，没写烦恼本身"
+        },
+        {
+          "level": 1,
+          "descriptor": "提到了烦恼，但一半篇幅在推销自己的点子"
+        },
+        {
+          "level": 2,
+          "descriptor": "选中的烦恼写清楚了麻烦本身，基本没混入发明方案"
+        },
+        {
+          "level": 3,
+          "descriptor": "完全聚焦在谁遇到了什么麻烦，留出空间到下一站听别人怎么说"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "证据拍的是自己的发明草图而非烦恼现场"
+          },
+          {
+            "level": 1,
+            "descriptor": "有部分烦恼现场证据"
+          },
+          {
+            "level": 2,
+            "descriptor": "证据全部指向真实的烦恼现场或经历"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "troubles",
+        "chosen_trouble"
+      ],
+      "missing_hint": {
+        "junior": "先把“我想做一个……”藏起来，拍一拍烦恼发生的真实地方",
+        "senior": "去除问题陈述中的预设方案，补齐现场观察证据"
+      }
+    }
+  ]
+}

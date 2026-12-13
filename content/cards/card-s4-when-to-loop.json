@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-when-to-loop",
+  "title": "什么时候该绕回 ② 或 ③",
+  "summary": "绕回不是失败，是省大钱；操作卡住回 ③ 改原型，压根不想用回 ② 重问人。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "绕回不是失败，是省大钱。但绕回哪儿，得看卡的是什么。\n\n操作卡住、找不到按钮、点了没反应——回 ③ 改原型。压根不需要解决、或者他根本不这么干——回 ② 重新问人。\n\n分不清就听他的原话：他在说难用，还是在说他用不上。",
+  "key_points": [
+    "绕回是省钱，不是失败",
+    "卡在操作回 ③，卡在需求回 ②",
+    "分不清就听原话：难用还是用不上"
+  ],
+  "do_it": {
+    "text": "把试用记录里的卡点分成看不懂操作和不需要解决两类，各写去向。",
+    "produces": "一份卡点分类与去向决定",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ④ 站量规检查你的去向决定。",
+    "pass_signal": "每个卡点都归了类，去向和试用记录里的原话对得上。",
+    "rubric_dimension_ids": [
+      "evidence_decision",
+      "honest_self_critique"
+    ]
+  },
+  "example": {
+    "bad": "有三个地方卡住了，我把三个都改了",
+    "good": "两个是找不到按钮，回③改；一个是根本不需要，回②重问"
+  },
+  "related_cards": [
+    "card-s4-set-pass-bar",
+    "card-s4-signal-vs-noise"
+  ]
+}

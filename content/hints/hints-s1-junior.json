@@ -1,0 +1,92 @@
+{
+  "id": "hints-s1-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s1-no-ideas",
+      "label": "说“身边没什么烦恼”",
+      "signals": [
+        "troubles 为空或少于 3 条",
+        "孩子说“我觉得生活挺好的，想不出烦恼”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "想想昨天从早上起床到晚上睡觉，有哪一刻你皱了眉头或者叹了气？"
+        },
+        {
+          "level": 2,
+          "text": "选三个地方转一圈：教室、家里客厅、校门口，每个地方找一件让人“好麻烦啊”的小事。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：有同学去校门口看了一圈，发现下雨天雨伞全堆在地上常拿错。你的三个地方里看到了什么？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-trouble-hunt",
+        "card-x-ai-trouble-radar"
+      ]
+    },
+    {
+      "id": "s1-solution-first",
+      "label": "直接写发明点子，没写烦恼",
+      "signals": [
+        "troubles 或 chosen_trouble 里出现“我想做一个机器人/App/机器”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你写的是“要做的东西”，还是“大家遇到的麻烦”？"
+        },
+        {
+          "level": 2,
+          "text": "先把你的发明藏进抽屉，只写清：没有这个发明之前，谁在哪里被什么事难住了？"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：不写“我想做个智能伞架”，而是写“下雨放学时雨伞堆一地，同学们老拿错”。你能把你的也改过来吗？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-problem-not-solution"
+      ]
+    },
+    {
+      "id": "s1-pick-random",
+      "label": "3 个里不知道选哪个，或随便选",
+      "signals": [
+        "why_this_one 只写“好玩”“随便选的”",
+        "孩子问“选哪个更好”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "这三个烦恼里，哪一个每周都会发生好几次？"
+        },
+        {
+          "level": 2,
+          "text": "给三个烦恼打分：是不是经常发生？是不是好多人都有？大家现在是不是在用笨办法凑合？"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：比起一年才遇一次的“春游忘带帽”，每周都发生的“食堂排队不知道等多久”更像真烦恼。你的三个里哪个更常发生？"
+        }
+      ],
+      "card_ids": [
+        "card-s1-real-pain-signal",
+        "card-s1-frequency-check"
+      ]
+    }
+  ]
+}

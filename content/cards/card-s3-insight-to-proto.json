@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s3-insight-to-proto",
+  "title": "让原型长在 ② 站洞察上",
+  "summary": "别忘了上一站推翻的猜测；原型首屏必须直接回应最意外的那条发现。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "上一站最值钱的不是原话，是那条推翻你猜测的发现。原型首屏要直接回应它。\n\n做法很笨：把洞察抄在纸上，指着首屏问自己——哪一块是为这条洞察改的？指不出来，就是没接上。\n\n和洞察无关的旧想法，这一轮先删掉。",
+  "key_points": [
+    "首屏要回应推翻你猜测的那条发现",
+    "指不出「哪块为它改的」，就是没接上",
+    "无关的旧想法这轮先删"
+  ],
+  "do_it": {
+    "text": "在原型首屏圈出直接回应 ② 站洞察的那一块，删掉无关的旧想法。",
+    "produces": "首屏与洞察的对应说明",
+    "target_section_id": "target_insight",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ③ 站 senior 量规检查首屏与洞察的对应关系。",
+    "pass_signal": "能用一句话说清「因为洞察是 X，所以首屏做成 Y」，X 和 Y 都不含糊。",
+    "rubric_dimension_ids": [
+      "insight_alignment"
+    ]
+  },
+  "example": {
+    "bad": "我觉得好看，就先把界面做漂亮了",
+    "good": "洞察说大家卡在不知道还剩几个，所以首屏第一眼就是数字"
+  },
+  "related_cards": [
+    "card-s3-minimum-prototype",
+    "card-s3-fake-door-data"
+  ]
+}

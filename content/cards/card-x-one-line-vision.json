@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-one-line-vision",
+  "title": "一句话画出改变后的画面",
+  "summary": "愿景不是吹牛口号，是用 ≤30 字写出问题解决后用户生活变轻松的画面。",
+  "domain": "vision",
+  "strand": "aesthetics_thread",
+  "stations": [
+    1,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "愿景不是口号。口号让人记不住，画面让人记得住。\n\n用「让……不再……，而是……」写 30 字以内，写的是问题解决后，用户生活里变了的那一处。\n\n写完自己念一遍：里面有没有具体的人、具体的场景。没有就重写。",
+  "key_points": [
+    "口号没人记得住，画面才记得住",
+    "句式固定：让……不再……，而是……",
+    "30 字以内，必须有具体的人和场景"
+  ],
+  "do_it": {
+    "text": "用「让……不再……，而是……」把你的愿景压进 30 字以内。",
+    "produces": "一句 30 字以内的愿景",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "念给 1 位没听过你项目的人听。",
+    "pass_signal": "他能复述出「帮谁、变好了什么」，而不会反问你「所以你做什么」。"
+  },
+  "example": {
+    "bad": "让世界变得更美好",
+    "good": "让赶早自习的同学不再饿着上课，而是路上就能吃上一口"
+  },
+  "related_cards": [
+    "card-s1-why-now",
+    "card-s6-one-minute-story"
+  ]
+}

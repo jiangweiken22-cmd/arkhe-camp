@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-trouble-radar",
+  "title": "用 AI 给烦恼做体检",
+  "summary": "把 3 个候选烦恼交给 AI 挑刺，让它追问频率和代价，帮你淘汰假痛点。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    1
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "把三个候选烦恼贴给 AI，让它挑刺：这个烦恼多久发生一次？真有人为它花过钱或时间吗？\n\n它会指出最像假痛点的地方。它指得对不对，得你去现场查。\n\nAI 只是帮你把问题问得更狠，它不知道你身边发生了什么。",
+  "key_points": [
+    "让 AI 追问频次和代价",
+    "AI 的挑刺只是线索，真伪要现场查",
+    "它不知道你的现场，别把结论直接抄走"
+  ],
+  "do_it": {
+    "text": "打开本机 AI 对话工具，贴入 3 个候选烦恼，让它逐个挑出最像假痛点的地方。",
+    "produces": "一份 AI 挑刺清单，加你自己的现场核实结论",
+    "tool": "本机 AI 对话工具（模型网关里的文字模型）",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对照 AI 挑出的疑问，去现场查证至少 1 条。",
+    "pass_signal": "查证结果和 AI 的猜测不一样，或者补上了 AI 猜不到的真实数字。"
+  },
+  "example": {
+    "bad": "AI 说这三个都挺好，我就都留下了",
+    "good": "AI 怀疑第二个是假痛点，我去问了五个人，确认它一周才发生一次"
+  },
+  "related_cards": [
+    "card-s1-real-pain-signal",
+    "card-s1-frequency-check"
+  ]
+}

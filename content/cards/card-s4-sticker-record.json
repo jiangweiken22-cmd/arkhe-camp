@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-sticker-record",
+  "title": "三张贴纸记下真反应",
+  "summary": "别只记“他喜欢”，每次试用强制记齐“喜欢 / 看不懂 / 想不想要”三张贴纸。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「他挺喜欢的」不算反馈。每次试用都要记齐三样：喜欢什么、哪里看不懂、还想不想要。\n\n三张贴纸贴在一张纸上。看不懂那一栏最重要——没人会主动说看不懂，你得盯着他卡住的地方问。\n\n再补一句他的原话，别改写。",
+  "key_points": [
+    "三栏必记：喜欢、看不懂、想不想要",
+    "看不懂那栏最重要，得盯着卡点问",
+    "再补一句原话，不改写"
+  ],
+  "do_it": {
+    "text": "用三类贴纸补全最近一次试用的记录，并贴上一句现场原话。",
+    "produces": "三栏齐全的试用记录",
+    "target_section_id": "trials",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ④ 站 junior 量规检查每份记录。",
+    "pass_signal": "每份记录三项齐全，看不懂那栏写了具体位置，还贴着 1 句现场原话。",
+    "rubric_dimension_ids": [
+      "honest_stickers"
+    ]
+  },
+  "example": {
+    "bad": "记录上写着「整体感觉不错」",
+    "good": "记录上写着：喜欢不用站着等；看不懂第二步；想不想要：想"
+  },
+  "related_cards": [
+    "card-s4-hands-off-test",
+    "card-s4-friends-not-enough"
+  ]
+}

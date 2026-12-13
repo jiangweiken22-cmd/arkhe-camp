@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-slide-less-words",
+  "title": "路演展示页：一页只放一个重点",
+  "summary": "幻灯片不是提词器；满屏小字没人看，一页只放一句大标题加一张图或一个核心数字。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "幻灯片不是提词器。满屏小字，没人会读，包括评委。\n\n一页只留一句大标题，配一张图或一个核心数字。正文压到 25 字以内。\n\n标题写结论，不写话题。「排队时间缩短一半」比「优化方案」有用得多。",
+  "key_points": [
+    "一页一句大标题，配一张图或一个数字",
+    "正文压到 25 字以内",
+    "标题写结论，不写话题"
+  ],
+  "do_it": {
+    "text": "挑出字最多的一页，把正文压到 25 字以内，其余换成图或数字。",
+    "produces": "改过的展示页和前后对比截图",
+    "target_section_id": "pitch_script",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "退后两米，让同学看这页 3 秒。",
+    "pass_signal": "他记住的那一条，正是你最想讲的那一句。"
+  },
+  "example": {
+    "bad": "这页有六条要点，每条三行字",
+    "good": "这页只有一句：三个人卡在同一屏，改成大按钮后五个人走完"
+  },
+  "related_cards": [
+    "card-s6-three-minute-structure",
+    "card-x-opening-hook"
+  ]
+}

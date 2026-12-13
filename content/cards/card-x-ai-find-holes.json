@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-find-holes",
+  "title": "让 AI 当反方挑你证据漏洞",
+  "summary": "自己看自己永远顺眼，把试用记录贴给 AI 让它扮演挑刺审稿人，提前发现短板。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "自己看自己的记录，永远顺眼。得找一个不心疼你的读者。\n\n把试用记录贴给 AI，让它扮挑刺的审稿人：样本够吗？都是熟人吗？结论跳步了吗？\n\n它挑的里最扎心那一条，去现实里补测一位真人来回应。",
+  "key_points": [
+    "挑刺的角色要交给不心疼你的人或 AI",
+    "让它追问样本、关系、结论跳步",
+    "最扎心那条要补测真人回应"
+  ],
+  "do_it": {
+    "text": "打开本机 AI 对话工具，贴入 ④ 站试用记录，让它列出 3 个证据漏洞。",
+    "produces": "一份证据漏洞清单，加一次补测记录",
+    "tool": "本机 AI 对话工具（模型网关里的文字模型）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "挑出 AI 说的最扎心 1 条，补测 1 位真人。",
+    "pass_signal": "补测结果写进了「证据最弱的一环」，不管是印证还是推翻。"
+  },
+  "example": {
+    "bad": "AI 提了三个漏洞，我觉得都不成立，就没管",
+    "good": "它说我的试用者全是熟人，我补找了两个不熟的，结果真的不一样"
+  },
+  "related_cards": [
+    "card-s4-friends-not-enough",
+    "card-s4-set-pass-bar"
+  ]
+}

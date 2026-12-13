@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-who-pays",
+  "title": "用的人和掏钱的人不一样",
+  "summary": "同学用、家长付，或者学生免费用、学校/商户赞助，先找对掏钱的人再谈价值。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "用的人常常不掏钱：同学用、家长付；学生免费用、学校或商户出。\n\n这两拨人关心的事不一样。用的人关心好不好用，掏钱的人关心值不值。先找对掏钱的那位，再说价值。\n\n写清楚三件事：谁用、谁付、付钱的人最在乎哪一件事。",
+  "key_points": [
+    "用的人往往不是掏钱的人",
+    "用的人看好不好用，付钱的人看值不值",
+    "写清谁用、谁付、付钱人最在乎什么"
+  ],
+  "do_it": {
+    "text": "分别写出使用者、真正掏钱的人，以及掏钱人最在乎的一件事。",
+    "produces": "一份使用者与付费者的区分说明",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "找 1 位真正的掏钱人，念出你的价值描述。",
+    "pass_signal": "他会追问价格或追问效果，而不是礼貌地说「挺好的」。"
+  },
+  "example": {
+    "bad": "用户就是学生，所以卖给学生",
+    "good": "用的是学生，付钱的是家长，家长最在乎的是会不会让孩子分心"
+  },
+  "related_cards": [
+    "card-s5-price-anchor",
+    "card-x-price-value-story"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "hints-s3-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 3,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s3-cant-code",
+      "label": "觉得“我不会编程做不出来”",
+      "signals": [
+        "proto_media 长时间为空",
+        "孩子说“我不会写代码”“我画得不好看”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "小样一定要写代码吗？用纸画出来或者用 AI 一句话生成行不行？"
+        },
+        {
+          "level": 2,
+          "text": "挑你 15 分钟内最顺手的一种：拿 A4 纸画 3 格连环画、用积木搭个样子，或者把想法说给 AI 网页工具让它画一页。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：做“门后早餐卡”的同学，拿便利贴剪出 3 张卡贴在门上拍了照，10 分钟就能拿给爸妈试。你最顺手用哪种方式？"
+        }
+      ],
+      "card_ids": [
+        "card-s3-paper-prototype",
+        "card-x-ai-one-sentence-web"
+      ]
+    },
+    {
+      "id": "s3-too-many-features",
+      "label": "想把十个功能全画进去",
+      "signals": [
+        "how_to_use 超过 6 步",
+        "孩子说“还要加小游戏、加聊天、加积分”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果今天只留 1 个最能帮到别人的动作，你要留哪一个？"
+        },
+        {
+          "level": 2,
+          "text": "把其他好玩但现在用不上的功能先写到备忘纸上，小样里只画最核心的那 1 步。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究雨伞架的同学原来想加烘干机和扫码锁，后来只先画了“按班级分格+滴水盘”，当天就能试。你的小样最核心的是哪 1 步？"
+        }
+      ],
+      "card_ids": [
+        "card-s3-minimum-prototype",
+        "card-x-prototype-clarity"
+      ]
+    },
+    {
+      "id": "s3-unclear-steps",
+      "label": "只有图，别人看不懂怎么用",
+      "signals": [
+        "how_to_use 少于 3 步或写得抽象（如“点一下就好了”）"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "假装你不在旁边，一个从来没听过你项目的新同学拿到小样，他第一眼该看哪？"
+        },
+        {
+          "level": 2,
+          "text": "按“打开看到什么 → 动手点/拿什么 → 马上发生什么”把 3 步讲出来，并把按钮名写清楚。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：不是写“用一下就知道了”，而是写“1.看门后卡片；2.抓走今天那份；3.把卡翻面”。你的第 1、2、3 步是什么？"
+        }
+      ],
+      "card_ids": [
+        "card-s3-three-step-flow",
+        "card-x-prototype-clarity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "tpl-s4-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "senior",
+  "title": "真人试用与迭代日志",
+  "intro": "先定通过门槛，再请至少 5 位目标用户独立试用，记录真实卡点、改动及为什么改。",
+  "sections": [
+    {
+      "id": "validation_goal",
+      "label": "本次验证假设与通过门槛",
+      "help": "先写下做到什么算通过、什么算失败（例如：5 人中 ≥4 人不需提示在 60 秒内完成核心任务，且 ≥3 人愿意留下联系方式用下一版）。",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "trials",
+      "label": "试用记录",
+      "help": "至少 5 位目标用户，不提前教他怎么点，记录独立完成情况、卡壳原话和真实行为。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 5,
+      "max_items": 8,
+      "fields": [
+        {
+          "id": "label",
+          "label": "试用者代号",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 T1"
+        },
+        {
+          "id": "relation",
+          "label": "你和他的关系",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "同学或朋友",
+            "家人",
+            "认识但不熟",
+            "陌生人"
+          ]
+        },
+        {
+          "id": "task_result",
+          "label": "不提示能否独立完成",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "顺利独立完成",
+            "卡住但自己摸索完成",
+            "卡死需我提示或放弃"
+          ]
+        },
+        {
+          "id": "quotes",
+          "label": "试用中说的原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 2
+        },
+        {
+          "id": "observed_behavior",
+          "label": "我观察到的行为与卡点",
+          "field_type": "longtext",
+          "required": true,
+          "placeholder": "在哪一秒犹豫？点错了哪个区域？愿不愿意留联系或再次打开？"
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "video",
+          "file"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "iterations",
+      "label": "改了什么、为什么改",
+      "help": "至少记录 1 轮基于试用证据的修改，写清改前、改后和对应的试用者代号。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 1,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "change_what",
+          "label": "改了什么（v1 → v2）",
+          "field_type": "text",
+          "required": true
+        },
+        {
+          "id": "change_why",
+          "label": "为什么改（附试用者代号与原话依据）",
+          "field_type": "longtext",
+          "required": true
+        },
+        {
+          "id": "retest_result",
+          "label": "改后复测怎么样",
+          "field_type": "text",
+          "required": false
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "link",
+          "video",
+          "file"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "route_decision",
+      "label": "验证结论与下一步去向",
+      "field_type": "choice",
+      "required": true,
+      "options": [
+        "达到通过门槛，进入 ⑤ 算账",
+        "需求成立但原型难用，绕回 ③ 重做原型",
+        "用户无意愿，绕回 ② 重新访谈"
+      ]
+    },
+    {
+      "id": "weakest_link",
+      "label": "我当前证据最弱的一环",
+      "help": "诚实写出这次验证的局限（样本量、场景偏差或还没验到的假设），不要粉饰。",
+      "field_type": "longtext",
+      "required": true
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "validation_goal",
+      "trials",
+      "iterations",
+      "route_decision",
+      "weakest_link"
+    ],
+    "min_evidence_count": 5
+  },
+  "sample": {
+    "validation_goal": "5 位走读生在中午食堂现场试用排队看板：≥4 人 30 秒内看懂并完成 1 次报时，≥3 人愿意明天再打开。",
+    "iterations": [
+      {
+        "change_what": "把“报时”按钮从页面底部移到每个窗口卡片右侧，选项从输入数字改成 5/10/15 分钟三颗按钮",
+        "change_why": "T1、T3、T4 拿着餐盘腾不出两只手打字（T3 原话：“单手打数字太烦了，点一下还行”）。",
+        "retest_result": "改后 T5 单手 4 秒完成报时。"
+      }
+    ],
+    "route_decision": "达到通过门槛，进入 ⑤ 算账",
+    "weakest_link": "目前 5 人都是晴天测试，还没验证雨天大家同时涌进一楼食堂时数据会不会滞后。"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s6-three-minute-structure",
+  "title": "三分钟路演的六拍节奏",
+  "summary": "给钩子、问题、Demo、验证、算账、请求各自划死秒数，3 分钟一到刚好收尾。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "三分钟不是随便讲三分钟。六拍各自有秒数：钩子、问题、演示、验证、算账、请求。\n\n每拍标死秒数，加起来不超过 180 秒。功能罗列最容易超时，先砍它。\n\n掐着秒表读一遍，比闷头念十遍有用。",
+  "key_points": [
+    "六拍各自标死秒数",
+    "合计不超过 180 秒",
+    "功能罗列最先超时，先砍"
+  ],
+  "do_it": {
+    "text": "在路演稿每一拍旁标上目标秒数，合计不超过 180 秒。",
+    "produces": "一份带秒数的六拍节奏表",
+    "target_section_id": "pitch_script",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "拿手机秒表按正常语速完整读并演示一遍。",
+    "pass_signal": "实测用时落在 2 分 40 秒到 3 分 10 秒之间。"
+  },
+  "example": {
+    "bad": "我念到 4 分半才讲到验证",
+    "good": "钩子 15 秒、问题 30 秒、演示 50 秒，最后停在 2 分 55 秒"
+  },
+  "related_cards": [
+    "card-s6-one-minute-story",
+    "card-x-slide-less-words"
+  ]
+}

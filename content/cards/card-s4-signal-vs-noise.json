@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-signal-vs-noise",
+  "title": "谁的话该改，谁的话先放着",
+  "summary": "1 个人随口提的功能别急着全加；2 人以上卡在同一个地方才是必改信号。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "一个人随口提的功能，别急着全加。加得越多，下一个试用的人越容易卡住。\n\n两个人以上卡在同一个地方，那才是必改信号。一个人卡住但卡死了、完全走不下去，也算。\n\n其他先记下来，不动。",
+  "key_points": [
+    "一个人提的功能先别加",
+    "两人以上同一处，或一人彻底走不通，才是必改",
+    "其余记下来但不动"
+  ],
+  "do_it": {
+    "text": "把试用反馈列成表，圈出被 2 位以上试用者同时踩中的卡点。",
+    "produces": "一份带人数的必改项清单",
+    "target_section_id": "observed_behavior",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "逐条检查本轮每条改动背后是谁。",
+    "pass_signal": "每条改动都能标出 ≥2 位试用者代号，或 1 位致命阻塞的具体证据。"
+  },
+  "example": {
+    "bad": "一个人说想要排行榜，我第二天就加了",
+    "good": "三个人都在第二步停住，先改这一步，排行榜先记着"
+  },
+  "related_cards": [
+    "card-s4-friends-not-enough",
+    "card-x-changelog-story"
+  ]
+}

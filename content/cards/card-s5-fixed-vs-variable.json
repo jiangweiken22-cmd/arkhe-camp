@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-fixed-vs-variable",
+  "title": "固定成本、变动成本与回本线",
+  "summary": "1 份不卖也要付的是固定成本；多卖 1 份才多花的是变动成本，算清卖几份回本。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "一份不卖也得付的，是固定成本：摊位费、打样费、软件月费。\n\n多卖一份才多花的，是变动成本：材料、包装、运费。\n\n两个数分开之后，回本线就是一句话：固定成本除以单份毛利，等于要卖几份。",
+  "key_points": [
+    "固定成本：一份不卖也要付",
+    "变动成本：多卖一份才多花",
+    "回本线 = 固定成本 ÷ 单份毛利"
+  ],
+  "do_it": {
+    "text": "开支分成固定与变动两栏，用固定成本除以单件毛利算回本件数。",
+    "produces": "一份两栏成本表和回本件数",
+    "target_section_id": "pricing_and_breakeven",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ⑤ 站 senior 量规检查损益表。",
+    "pass_signal": "固定和变动没有混在一起，回本件数用公式算出来且能复算。",
+    "rubric_dimension_ids": [
+      "pnl_accuracy"
+    ]
+  },
+  "example": {
+    "bad": "摊位费也算进每一份的成本里，越算越乱",
+    "good": "摊位费 60 元算固定，单份毛利 1.5 元，卖 40 份回本"
+  },
+  "related_cards": [
+    "card-s5-hidden-costs",
+    "card-x-ai-unit-econ"
+  ]
+}

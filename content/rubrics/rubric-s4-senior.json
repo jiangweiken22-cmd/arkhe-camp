@@ -1,0 +1,237 @@
+{
+  "id": "rubric-s4-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "test_rigor",
+      "name": "验证设计与样本质量",
+      "weight": 0.25,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "少于 3 人，且未预先写通过门槛"
+        },
+        {
+          "level": 1,
+          "descriptor": "3–4 人，或 5 人全是同学朋友且门槛含糊"
+        },
+        {
+          "level": 2,
+          "descriptor": "先定了量化门槛，≥5 位目标用户且至少 1 位非熟人"
+        },
+        {
+          "level": 3,
+          "descriptor": "门槛清晰、样本含 ≥2 位不熟用户，且在真实使用场景中独立盲测"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "video",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无法确认真人试用过"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分试用者有记录"
+          },
+          {
+            "level": 2,
+            "descriptor": "≥5 位试用者每人均有原话、录音、照片或视频证据"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "validation_goal",
+        "trials"
+      ],
+      "missing_hint": {
+        "junior": "补齐 5 位试用者的记录和照片",
+        "senior": "补齐量化通过门槛与 ≥5 位含非熟人的真实试用证据"
+      }
+    },
+    {
+      "id": "behavior_evidence",
+      "name": "行为观察与失败记录",
+      "weight": 0.3,
+      "evidence_weight": 0.6,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "只记了“用户说挺好”，没有行为观察"
+        },
+        {
+          "level": 1,
+          "descriptor": "记录了完成情况，但缺少具体卡点与原话"
+        },
+        {
+          "level": 2,
+          "descriptor": "每位试用者都记了独立完成结果、卡点行为与 ≥2 句原话"
+        },
+        {
+          "level": 3,
+          "descriptor": "捕捉到嘴上说好但手上放弃/犹豫的反差，证据链扎实"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "video",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无真实行为记录"
+          },
+          {
+            "level": 1,
+            "descriptor": "1–4 份有效证据"
+          },
+          {
+            "level": 2,
+            "descriptor": "≥5 份带具体行为与原话的独立证据"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "trials"
+      ],
+      "missing_hint": {
+        "junior": "记下大家用的时候具体卡在哪一秒",
+        "senior": "行为证据不足：补齐每位试用者的独立完成情况、卡壳行为与原话"
+      }
+    },
+    {
+      "id": "iteration_logic",
+      "name": "改了什么、为什么改",
+      "weight": 0.25,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有改动记录，或纯凭个人喜好乱改"
+        },
+        {
+          "level": 1,
+          "descriptor": "写了改了什么，但没指明来自哪几位试用者的反馈"
+        },
+        {
+          "level": 2,
+          "descriptor": "至少 1 轮改动清晰标注了“改前 → 改后 + 试用者代号依据”"
+        },
+        {
+          "level": 3,
+          "descriptor": "改动直击高频共性卡点，并完成了改后复测对比"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "link",
+          "video",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无改版前后对比截图或链接"
+          },
+          {
+            "level": 1,
+            "descriptor": "有改动说明但缺新版本图/链接"
+          },
+          {
+            "level": 2,
+            "descriptor": "提供改版后截图/链接与复测证据"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "iterations"
+      ],
+      "missing_hint": {
+        "junior": "拍下改过之后的新小样并写上是因为谁改的",
+        "senior": "补齐改版前后证据（截图/链接）并标出对应的试用者代号"
+      }
+    },
+    {
+      "id": "honest_self_critique",
+      "name": "决策与证据短板自查",
+      "weight": 0.2,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "盲目宣布通过，回避所有短板"
+        },
+        {
+          "level": 1,
+          "descriptor": "写了短板但敷衍（如“时间不够”）"
+        },
+        {
+          "level": 2,
+          "descriptor": "诚实指出证据最弱一环（样本偏差/场景限制），去向决定合乎门槛"
+        },
+        {
+          "level": 3,
+          "descriptor": "精准定位最弱证据环并给出合理路由决定（含必要时果断绕回 ③ 或 ②）"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "file",
+          "decision_summary"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "结论与通过门槛脱节"
+          },
+          {
+            "level": 1,
+            "descriptor": "对照了门槛但未反思样本局限"
+          },
+          {
+            "level": 2,
+            "descriptor": "逐条对照门槛给出进/退结论并诚实点出证据弱环"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "validation_goal",
+        "route_decision",
+        "weakest_link"
+      ],
+      "missing_hint": {
+        "junior": "想一想这次试完还有什么地方没验到",
+        "senior": "对照预设通过门槛核查路由结论，并具体写出当前证据最弱的一环"
+      }
+    }
+  ]
+}

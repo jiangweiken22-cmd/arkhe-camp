@@ -1,0 +1,183 @@
+{
+  "id": "rubric-s5-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "honest_cost",
+      "name": "成本算全了",
+      "weight": 0.35,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没算成本，或写“免费不用花钱”"
+        },
+        {
+          "level": 1,
+          "descriptor": "只写了 1 项大材料，漏掉了打印、包装或小配件"
+        },
+        {
+          "level": 2,
+          "descriptor": "列出了主要材料并算对了 1 份总成本"
+        },
+        {
+          "level": 3,
+          "descriptor": "材料、耗材都拆到单份价钱，算术完全准确且有查价依据"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "价格全是猜的，没有查价截图或小票"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 项材料的真实查价证据"
+          },
+          {
+            "level": 2,
+            "descriptor": "主要材料都有真实查价截图、商店标价照片或问价记录"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "cost_items",
+        "unit_cost",
+        "price_checks"
+      ],
+      "missing_hint": {
+        "junior": "去查一下真价钱，拍一张商店标价或网购价格截图放进来",
+        "senior": "补充真实材料询价截图，避免拍脑袋估成本"
+      }
+    },
+    {
+      "id": "math_accuracy",
+      "name": "卖价和赚多少算得清",
+      "weight": 0.35,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没写卖价或减法算错"
+        },
+        {
+          "level": 1,
+          "descriptor": "算出了赚多少，但卖价低于成本（卖一份亏一份）却没察觉"
+        },
+        {
+          "level": 2,
+          "descriptor": "卖价高于成本，卖 1 份赚多少算术正确"
+        },
+        {
+          "level": 3,
+          "descriptor": "算术清晰且明白“赚的钱要先补回买工具/打样花掉的钱”"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "数字之间互相矛盾"
+          },
+          {
+            "level": 1,
+            "descriptor": "成本与卖价能对上算式"
+          },
+          {
+            "level": 2,
+            "descriptor": "算式完整正确，每项数字在证据中可查"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "unit_cost",
+        "sell_price",
+        "unit_profit"
+      ],
+      "missing_hint": {
+        "junior": "再检查一遍“卖价 − 成本 = 赚多少”，别算错啦",
+        "senior": "核对成本、卖价与毛利计算一致性"
+      }
+    },
+    {
+      "id": "willing_to_pay",
+      "name": "问过真人愿不愿掏钱",
+      "weight": 0.3,
+      "evidence_weight": 0.6,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没问过任何人，自己定了个价"
+        },
+        {
+          "level": 1,
+          "descriptor": "问了人但只问“你觉得便宜吗”，没问具体价钱"
+        },
+        {
+          "level": 2,
+          "descriptor": "拿着具体卖价问了真人，记下了对方的原话反应"
+        },
+        {
+          "level": 3,
+          "descriptor": "问了真正的掏钱人（如家长或用零花钱的同学），并根据反应调整或确认了定价"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有真人对价格的原话反馈"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 个人的价格反馈原话"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≥2 份真实查价/问价证据（含至少 1 位真人的原话或录音）"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "sell_price",
+        "price_checks"
+      ],
+      "missing_hint": {
+        "junior": "报出你的价钱去问 1 位真人“这个价你会买吗”，把他的原话记下来",
+        "senior": "补充真实目标掏钱人对定价的原话反馈"
+      }
+    }
+  ]
+}
