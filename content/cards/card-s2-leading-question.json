@@ -1,0 +1,56 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-leading-question",
+  "title": "别把答案藏在问题里",
+  "summary": "“你是不是也觉得……”会把对方带到你想要的答案上，得到的不是真话。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "“你是不是也觉得食堂排队特别浪费时间？”这句已经替对方答完了。他只要说“是”，你就以为听到了真话。\n\n带“是不是”“也觉得”“特别”“难道”的问句，都藏着你想听到的答案。换成中性的问法试试：“中午吃饭的时候，你一般怎么安排时间？”\n\n中性的问题听起来没那么热情，但它换来的答案才属于对方。",
+  "key_points": [
+    "带“是不是”“也觉得”“特别”的问句已经给了答案",
+    "换成中性问法：不问态度，问当时在做什么",
+    "诱导问题越多，访谈越像在找同意"
+  ],
+  "do_it": {
+    "text": "圈出提纲里带“是不是”“也觉得”“特别”的问句，逐句改成中性问法。",
+    "produces": "改过的访谈提纲（junior 在 questions、senior 在 question_guide）",
+    "tool": null,
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "改完后对照 ② 站量规检查提纲。",
+    "pass_signal": "提纲里找不出一个诱导问题，每个问题都只能靠对方自己的经历来回答。",
+    "rubric_dimension_ids": [
+      "real_quotes",
+      "questioning"
+    ]
+  },
+  "example": {
+    "bad": "你是不是也觉得每天中午排队特别烦？",
+    "good": "昨天中午你从下课到坐下吃饭，大概花了多久？"
+  },
+  "related_cards": [
+    "card-s2-mom-test",
+    "card-s2-follow-up"
+  ],
+  "stuck_point_ids": [
+    "s2-bad-questions"
+  ]
+}

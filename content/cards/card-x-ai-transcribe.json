@@ -1,0 +1,55 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-transcribe",
+  "title": "用 AI 把录音变成文字",
+  "summary": "AI 转写能省时间，但要对照录音改错，原话一个字都不能被 AI 改。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    4,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "录音转文字能省很多时间，但机器会听错：人名、方言、口音、连着说的话，都容易错。\n\n转完必须对照录音抽查，一句一句听。原话一个字都不能被 AI 改，改过就不再是证据。\n\n先转，再抽五句对照，错的当场改。改完在作品里注明这是转写稿。",
+  "key_points": [
+    "机器会听错人名、方言和连读",
+    "必须对照录音抽查并改正",
+    "转写稿要注明，别伪装成当场逐字记录"
+  ],
+  "do_it": {
+    "text": "把一段访谈录音转成文字，再对照录音抽查五句。",
+    "produces": "改过的转写稿，加一份错处清单",
+    "target_section_id": "interviews",
+    "tool": "工作台的语音转文字（或手机自带的录音转文字）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "数一数抽查五句里 AI 错了几处，并全部改掉。",
+    "pass_signal": "抽的每一句都和录音一致，错处的编号和改法写在记录里。"
+  },
+  "example": {
+    "bad": "直接复制 AI 的转写结果当原话交上去",
+    "good": "AI 写成“排了二十无分钟”，我听录音改成“二十五分钟”"
+  },
+  "related_cards": [
+    "card-s2-record-quotes",
+    "card-x-ai-is-not-user"
+  ],
+  "stuck_point_ids": [
+    "s2-no-quotes"
+  ]
+}

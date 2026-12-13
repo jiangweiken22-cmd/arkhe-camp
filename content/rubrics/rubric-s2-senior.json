@@ -1,0 +1,286 @@
+{
+  "id": "rubric-s2-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "station": 2,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "sample",
+      "name": "访谈对象",
+      "weight": 0.15,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "少于 3 人，或对象不是目标用户"
+        },
+        {
+          "level": 1,
+          "descriptor": "3–4 人，或 5 人但全是同学朋友"
+        },
+        {
+          "level": 2,
+          "descriptor": "≥5 位目标用户，至少 1 位不是同学朋友"
+        },
+        {
+          "level": 3,
+          "descriptor": "≥5 位目标用户，至少 2 位“认识但不熟”或陌生人，覆盖不同情况（年级、走读住校等）"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "访谈记录无法对应到具体的人"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分访谈有原话或录音"
+          },
+          {
+            "level": 2,
+            "descriptor": "每位受访者都有原话、录音或照片"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "interviews"
+      ],
+      "missing_hint": {
+        "junior": "再找几个不熟的人聊聊",
+        "senior": "受访者不足 5 位或过于集中在熟人，补 1–2 位不熟的目标用户"
+      }
+    },
+    {
+      "id": "questioning",
+      "name": "提问质量",
+      "weight": 0.2,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "提纲多数在问看法、问将来，或在介绍自己的点子"
+        },
+        {
+          "level": 1,
+          "descriptor": "有一些问过去经历的问题，但诱导问题明显"
+        },
+        {
+          "level": 2,
+          "descriptor": "提纲以过去的具体经历为主，基本没有诱导"
+        },
+        {
+          "level": 3,
+          "descriptor": "提纲以过去经历为主，记录里能看到顺着对方的话追问出细节"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "只有提纲，看不出实际怎么问的"
+          },
+          {
+            "level": 1,
+            "descriptor": "1–2 份访谈能看出实际的问答过程"
+          },
+          {
+            "level": 2,
+            "descriptor": "≥3 份访谈能看出实际的问答过程（录音或逐字记录）"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "question_guide",
+        "interviews"
+      ],
+      "missing_hint": {
+        "junior": "试着把一次访谈录下来",
+        "senior": "缺少能看出实际问答过程的录音或逐字记录"
+      }
+    },
+    {
+      "id": "facts",
+      "name": "原话与行为事实",
+      "weight": 0.25,
+      "evidence_weight": 0.6,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有原话，只有自己的总结"
+        },
+        {
+          "level": 1,
+          "descriptor": "有原话，但多是看法和客气话，没有实际行为"
+        },
+        {
+          "level": 2,
+          "descriptor": "多数受访者有讲过去行为的原话，并记下了至少 1 条实际做过的事"
+        },
+        {
+          "level": 3,
+          "descriptor": "每位受访者都有行为事实（花掉的时间或钱、现在的土办法），并能看出嘴上说的和实际做的有没有差别"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "1–4 位受访者有原话或录音"
+          },
+          {
+            "level": 2,
+            "descriptor": "≥5 位受访者都有原话或录音"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "interviews"
+      ],
+      "missing_hint": {
+        "junior": "多记他们实际做过的事",
+        "senior": "行为事实不足：补“上次怎么做的、花了多少时间或钱、现在用什么土办法”"
+      }
+    },
+    {
+      "id": "persona",
+      "name": "用户画像",
+      "weight": 0.15,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有画像，或画像是凭空想象的"
+        },
+        {
+          "level": 1,
+          "descriptor": "有画像，但和访谈内容对不上"
+        },
+        {
+          "level": 2,
+          "descriptor": "画像的“现在怎么做”和“最痛”都能在访谈里找到"
+        },
+        {
+          "level": 3,
+          "descriptor": "画像具体到能想象出一个真实的人，每条都标了来自哪几位受访者"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有标注依据"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分画像标了依据"
+          },
+          {
+            "level": 2,
+            "descriptor": "每条画像都标了依据，且依据的受访者 ≥2 位"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "persona_who",
+        "persona_behavior",
+        "persona_pain",
+        "persona_sources"
+      ],
+      "missing_hint": {
+        "junior": "说说画像是从谁那里看出来的",
+        "senior": "画像依据缺失：在“画像依据”里标出每条来自哪几位受访者"
+      }
+    },
+    {
+      "id": "insight",
+      "name": "关键洞察",
+      "weight": 0.25,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有洞察，或只是复述问题"
+        },
+        {
+          "level": 1,
+          "descriptor": "有结论，但访谈前就能想到（不意外）"
+        },
+        {
+          "level": 2,
+          "descriptor": "至少 1 条意外的发现，推翻或修正了访谈前的某个猜测"
+        },
+        {
+          "level": 3,
+          "descriptor": "意外的发现 + 有多位受访者支撑 + 说清了它对下一站原型意味着什么"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "洞察找不到原话支撑"
+          },
+          {
+            "level": 1,
+            "descriptor": "1 位受访者支撑"
+          },
+          {
+            "level": 2,
+            "descriptor": "≥2 位受访者支撑"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "insights",
+        "assumptions",
+        "assumption_check"
+      ],
+      "missing_hint": {
+        "junior": "你的发现是从谁那里看出来的？",
+        "senior": "洞察支撑不足：标出至少 2 位受访者，并写出对原型的影响"
+      }
+    }
+  ]
+}

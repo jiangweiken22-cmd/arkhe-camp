@@ -1,0 +1,115 @@
+{
+  "id": "tpl-s2-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "station": 2,
+  "track": "junior",
+  "title": "听听 3 个人怎么说",
+  "intro": "找 3 个会遇到这个烦恼的人，问问他们上次遇到时发生了什么，把原话记下来。",
+  "sections": [
+    {
+      "id": "my_trouble",
+      "label": "我在研究的烦恼",
+      "help": "从上一站带过来的，可以改。",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true
+    },
+    {
+      "id": "questions",
+      "label": "我准备问的问题",
+      "help": "多用“上次……是什么时候”开头。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 3,
+      "max_items": 6,
+      "voice_input": true,
+      "placeholder": "上次……是什么时候？"
+    },
+    {
+      "id": "interviews",
+      "label": "我问了谁",
+      "help": "不用写名字。把他们说的话一字不改地记下来，能录音更好。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 3,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "who",
+          "label": "他是谁",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "比如：同班同学、楼下奶奶"
+        },
+        {
+          "id": "when",
+          "label": "什么时候问的",
+          "field_type": "text",
+          "required": false,
+          "placeholder": "比如：周二课间"
+        },
+        {
+          "id": "quotes",
+          "label": "他说的原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 3,
+          "voice_input": true
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "surprise",
+      "label": "最让我意外的发现",
+      "help": "听完 3 个人，有什么是你原来没想到的？",
+      "field_type": "longtext",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "我原来以为……，其实……"
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "my_trouble",
+      "questions",
+      "interviews",
+      "surprise"
+    ],
+    "min_evidence_count": 3
+  },
+  "sample": {
+    "my_trouble": "同学们早上常常来不及吃早餐。",
+    "questions": [
+      "上周你有几天没吃早餐？",
+      "那几天早上发生了什么？",
+      "没吃早餐那天，上课时怎么样？"
+    ],
+    "interviews": [
+      {
+        "who": "同班同学",
+        "when": "周一课间",
+        "quotes": [
+          "上周我有三天没吃早饭，因为起晚了。",
+          "我妈会塞给我一个面包，我在路上吃。",
+          "第二节课就饿得肚子叫。"
+        ]
+      }
+    ],
+    "surprise": "我原来以为大家是不想吃，其实是起晚了来不及。"
+  }
+}

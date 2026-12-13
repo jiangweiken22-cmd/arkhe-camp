@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-stop-pitching",
+  "title": "先别介绍你的点子",
+  "summary": "一讲点子，对方就开始客气地夸你；这一站只听不讲。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "你一说“我想做一个能显示队伍多长的牌子”，对方就切换到夸你的模式：“挺好的呀”“有想法”。\n\n这一站你只听，不讲。讲了自己的方案，对方后面说的每句话都会被你的方案带偏，你听到的全是顺着你说的。\n\n把提纲里提到自己方案的句子全部删掉，留到致谢时再问一句“你觉得有用吗”。",
+  "key_points": [
+    "讲点子会换来夸奖，换不来真话",
+    "这一站的任务是听，不是说服别人",
+    "方案相关的句子留到最后再讲"
+  ],
+  "do_it": {
+    "text": "把提纲里所有提到自己方案、产品、想法的句子删掉或移到最后。",
+    "produces": "只剩提问的干净提纲（junior 在 questions、senior 在 question_guide）",
+    "tool": null,
+    "minutes": 4
+  },
+  "check_it": {
+    "method": "data",
+    "text": "回听一次访谈，估一个数：你说的话占了几成时间？",
+    "pass_signal": "你说话的时间低于三分之一，绝大部分时间是对方在讲。"
+  },
+  "example": {
+    "bad": "我先把我的点子完整讲了一遍，再问他觉得怎么样",
+    "good": "全程只问他的经历，最后才说一句我在琢磨这件事"
+  },
+  "related_cards": [
+    "card-s2-mom-test",
+    "card-s2-interview-flow"
+  ],
+  "stuck_point_ids": [
+    "s2-pitching"
+  ]
+}

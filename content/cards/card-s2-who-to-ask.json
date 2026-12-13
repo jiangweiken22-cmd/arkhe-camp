@@ -1,0 +1,54 @@
+{
+  "id": "card-s2-who-to-ask",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "找谁聊",
+  "summary": "先想清楚谁真的有这个烦恼，再去找他们，而不是谁方便问谁。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "你想研究「早上来不及吃早餐」这件事。同桌最容易问到，可他每天有人给他做早餐，问不出什么。容易问，不等于问对了人。\n\n那谁真的会遇到？赶早自习的学生、六点半就出门的上班族、送完孩子还要去开店的人。先列出这些人，再想怎么找到他们。\n\n同一个人群要写出一个你真能找到的对象。「赶早自习的学生」不是具体对象，「每天七点到校的学习委员小周」才是。",
+  "key_points": [
+    "先定人群，再定要问的那一个人",
+    "容易问到的人，不一定是会遇到这个烦恼的人",
+    "写到能叫出名字或代号，才说明你真的找得到他"
+  ],
+  "do_it": {
+    "text": "写出 3 类会遇到你这个烦恼的人，每类写一个你真能找到的具体对象（可用代号）。",
+    "produces": "3 类目标人群，加 3 个具体可找到的对象",
+    "target_section_id": "interviews",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "拿你列的第一个人去问一句：最近一次遇到这个烦恼是什么时候？",
+    "pass_signal": "他能说出一个具体的时间或场景，比如「上周三早上」，而不只是「经常」「有时候」。"
+  },
+  "example": {
+    "bad": "先问同桌吧，他最方便，肯定愿意配合我",
+    "good": "先想谁真的会排这个队，再去找每天中午都在食堂排二十分钟的人"
+  },
+  "related_cards": [
+    "card-s2-friends-bias",
+    "card-s2-ask-strangers",
+    "card-s2-mom-test"
+  ],
+  "stuck_point_ids": [
+    "s2-who-to-ask"
+  ]
+}

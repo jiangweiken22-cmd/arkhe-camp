@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-ask-strangers",
+  "title": "怎么开口问不熟的人",
+  "summary": "说清你是谁、要问什么、占用多久，并请大人陪同或在学校里问。",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "问不熟的人，先给他三个信息：你是谁、要问什么、占他多久。三句说完，别绕圈子。\n\n可以这样说：“我是六年级的小雨，在做一个大家都遇到过的小调查，能问你三个问题吗？大概两分钟。”\n\n在学校里先问老师能不能问，在外面一定请大人陪着。被拒绝很正常，换一个人再开口就好。",
+  "key_points": [
+    "开场三句：我是谁、问什么、占多久",
+    "在校先问老师，在外必须有大人陪同",
+    "被拒绝是常态，不是你做错了"
+  ],
+  "do_it": {
+    "text": "写一句 20 字以内的开场白，找一位不熟的人试着开口。",
+    "produces": "一句能直接用的开场白，加一次真实开口的记录",
+    "target_section_id": "interviews",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "拿着这句开场白去问一位不熟的人。",
+    "pass_signal": "至少有 1 位不熟的人答应和你聊 5 分钟以上。"
+  },
+  "example": {
+    "bad": "直接走过去问：“能问你几个问题吗？”",
+    "good": "“我是六年级的小雨，在做排队的小调查，能问你三个问题吗？两分钟。”"
+  },
+  "related_cards": [
+    "card-s2-who-to-ask",
+    "card-s2-interview-flow"
+  ],
+  "stuck_point_ids": [
+    "s2-who-to-ask"
+  ]
+}
