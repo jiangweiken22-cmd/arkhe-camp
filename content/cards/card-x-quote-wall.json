@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-quote-wall",
+  "title": "把原话贴成一面墙",
+  "summary": "把原话写成便签贴在一起，相同的意思自然会聚成一堆，发现一眼可见。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "原话写在便签上，一张一句，贴满一面墙或一块屏。先别分颜色，也别先分类，贴满再说。\n\n贴完再挪：意思相近的挪到一起。挪的过程里你会发现，有些话反复出现，有些只出现一次。\n\n最大那一堆来自几个人？两位以上才算一个发现。只有一位说过的，先留着，别急着当结论。",
+  "key_points": [
+    "一张便签一句原话，先贴满再分类",
+    "挪动比分类更容易看出重复",
+    "两位以上支撑才算发现"
+  ],
+  "do_it": {
+    "text": "把所有原话抄成便签，按意思挪成几堆，拍照上传。",
+    "produces": "一张原话墙照片，加每堆的来源人数",
+    "target_section_id": "interviews",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "数最大那一堆来自几位受访者。",
+    "pass_signal": "最大的一堆至少有 2 位受访者说过，并且你能叫出他们的代号。"
+  },
+  "example": {
+    "bad": "我自己先分了“痛点、期望、建议”三类再往里填",
+    "good": "先按原话乱贴，贴完才发现有一堆都在讲“不知道还要等多久”"
+  },
+  "related_cards": [
+    "card-x-one-sentence-insight",
+    "card-s2-insight"
+  ]
+}

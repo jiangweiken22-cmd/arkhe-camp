@@ -1,0 +1,119 @@
+{
+  "id": "hints-s2-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "station": 2,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s2-who-to-ask",
+      "label": "不知道去问谁",
+      "signals": [
+        "孩子说不知道找谁",
+        "interviews 为空超过预期时长的一半",
+        "只想问爸爸妈妈"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "想一想：这个烦恼最常发生在谁身上？"
+        },
+        {
+          "level": 2,
+          "text": "列出你身边会遇到这个烦恼的 3 种人，比如同学、别班的朋友、家里的大人，每种找 1 个。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学，找了同桌、隔壁班的表哥和早上送他上学的奶奶。你的烦恼可以找哪 3 种人？"
+        }
+      ],
+      "card_ids": [
+        "card-s2-who-to-ask",
+        "card-s2-ask-strangers"
+      ]
+    },
+    {
+      "id": "s2-bad-questions",
+      "label": "问题都在问看法或将来",
+      "signals": [
+        "questions 里多数是“你觉得”“你会不会”“你喜欢”",
+        "记下的原话多是“好呀”“不错”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "看看你的问题：它们是在问以前发生过的事，还是在问以后会怎样？"
+        },
+        {
+          "level": 2,
+          "text": "试着用“上次……是什么时候？”开头，问对方真的经历过的一件事。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学，把“你会买自动早餐机吗？”改成了“上周你有几天没吃早餐？那几天怎么了？”。你的问题也能这样改吗？"
+        }
+      ],
+      "card_ids": [
+        "card-s2-mom-test",
+        "card-s2-leading-question"
+      ]
+    },
+    {
+      "id": "s2-no-quotes",
+      "label": "记的是总结，不是原话",
+      "signals": [
+        "quotes 里出现“他说他经常……”“他觉得……”这类转述",
+        "quotes 很短且都是同一个意思"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你记下的是他说的话，还是你帮他总结的话？"
+        },
+        {
+          "level": 2,
+          "text": "下次问的时候，用录音或者一边听一边把他的话一个字不改地写下来。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：“他说他经常不吃早餐”是总结；“上周我有三天没吃，因为起晚了”是原话。你记的是哪一种？"
+        }
+      ],
+      "card_ids": [
+        "card-s2-record-quotes",
+        "card-x-ai-transcribe"
+      ]
+    },
+    {
+      "id": "s2-pitching",
+      "label": "一直在介绍自己的点子",
+      "signals": [
+        "questions 里出现自己的解决办法",
+        "孩子说“我跟他们讲了我的发明，他们都说好”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "这一站是听别人说，还是讲你的点子？"
+        },
+        {
+          "level": 2,
+          "text": "先把你的点子藏起来，整次聊天都只问他自己的经历。点子留到下一站再拿出来。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学一开口就说“我要做一个早餐机”，结果大家都说“好呀”。后来他只问“上周早上怎么过的”，才听到起晚的真相。"
+        }
+      ],
+      "card_ids": [
+        "card-s2-stop-pitching"
+      ]
+    }
+  ]
+}

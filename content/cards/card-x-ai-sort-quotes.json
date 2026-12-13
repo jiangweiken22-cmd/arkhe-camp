@@ -1,0 +1,56 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-sort-quotes",
+  "title": "用 AI 给原话分组",
+  "summary": "可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "把全部原话贴给 AI，让它按意思分组，能帮你看出自己没注意到的重复。\n\n但哪一组算洞察，AI 判断不了。它倾向于把说得漂亮的组分在一起，那不等于重要。\n\n分组后自己检查：每组至少来自两位受访者，删掉 AI 分错的句子，再对照量规“关键洞察”看这一组站不站得住。",
+  "key_points": [
+    "AI 分组能帮你看重复，不能替你判断重要性",
+    "说得漂亮 ≠ 重要",
+    "每组至少两位受访者，否则先不算"
+  ],
+  "do_it": {
+    "text": "把全部原话贴给 AI 让它按意思分组，再逐组人工核对。",
+    "produces": "人工确认过的分组表，加被删掉的错分句子",
+    "target_section_id": "insights",
+    "tool": "一个 AI 对话工具（本机模型网关里的文字模型即可）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ② 站量规的“关键洞察”维度检查分好的组。",
+    "pass_signal": "留下来的每组至少来自 2 位受访者，被删掉的错分句子能说出理由。",
+    "rubric_dimension_ids": [
+      "insight"
+    ]
+  },
+  "example": {
+    "bad": "AI 分了五组，我就按这五组写了五条洞察",
+    "good": "AI 分了五组，我合并成一堆、删掉两堆，只剩一堆有 U2 和 U4 同时支撑"
+  },
+  "related_cards": [
+    "card-s2-insight",
+    "card-x-quote-wall",
+    "card-x-one-sentence-insight"
+  ],
+  "stuck_point_ids": [
+    "s2-no-insight"
+  ]
+}

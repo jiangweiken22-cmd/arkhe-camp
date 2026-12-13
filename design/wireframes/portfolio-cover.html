@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN" data-track="senior">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线框 5 · 作品集“个人创刊号”封面 · 源点少年</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="wf.css">
+<style>
+  body {
+    background: var(--paper);
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--sp-6) var(--gutter) var(--sp-12);
+  }
+
+  .page > * + * {
+    margin-top: var(--sp-6);
+  }
+
+  .covers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+    align-items: start;
+  }
+
+  /* 瑞士网格编辑风封面（A4 比例 210:297） */
+  .issue-cover {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: 210 / 297;
+    padding: var(--sp-6) var(--sp-6) var(--sp-6) var(--sp-8);
+    border: var(--bw-hair) solid var(--rule);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* 左边缘唯一强调色竖条 */
+  .issue-cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: var(--signal);
+  }
+
+  .issue-mast {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-3);
+    border-bottom: var(--bw-hair) solid var(--rule);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-label);
+    color: var(--ink-2);
+  }
+
+  .issue-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-4);
+    padding: var(--sp-6) 0;
+  }
+
+  .issue-title {
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: var(--fw-black);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .issue-vision {
+    font-size: var(--fs-h2);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .issue-grid-meta {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--sp-2);
+    padding-top: var(--sp-3);
+    border-top: var(--bw-strong) solid var(--ink);
+    font-size: var(--fs-xs);
+    line-height: var(--lh-xs);
+  }
+
+  .issue-grid-meta .c-author {
+    grid-column: span 5;
+  }
+
+  .issue-grid-meta .c-track {
+    grid-column: span 4;
+  }
+
+  .issue-grid-meta .c-date {
+    grid-column: span 3;
+    text-align: right;
+  }
+
+  /* 竖版长图封面块（1080 × 1440 等比 3:4，对应 1080 宽度下字号 ≥28px） */
+  .long-cover {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: 3 / 4;
+    padding: var(--sp-6) var(--sp-6) var(--sp-6) var(--sp-8);
+    border: var(--bw-hair) solid var(--rule);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .long-cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: var(--ink);
+  }
+
+  .long-stations {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--sp-1);
+    margin-top: var(--sp-4);
+  }
+
+  .long-stations span {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    border: var(--bw-hair) solid var(--ink);
+    font-family: var(--font-num);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+  }
+
+  .long-stations span.is-lit {
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+
+  @media (max-width: 1099px) {
+    .covers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>源点少年 · 作品集</div>
+  <span class="chip">瑞士网格编辑风</span>
+  <span class="grow"></span>
+  <button class="btn btn-outline" type="button">生成长图</button>
+  <button class="btn btn-primary" type="button"><svg class="ic"><use href="#i-doc"/></svg>导出 PDF</button>
+</header>
+
+<main class="page">
+  <div class="spread">
+    <div>
+      <h1 class="h1">个人创刊号封面</h1>
+      <p class="small muted">无装饰插画，纯文字排版与 12 列网格；左边缘保留唯一强调色竖条。</p>
+    </div>
+    <span class="chip">A4 210×297mm + 长图 1080×1440px</span>
+  </div>
+
+  <div class="covers">
+
+    <!-- 左侧：A4 竖版 PDF 封面 -->
+    <div class="stack-2">
+      <div class="spread">
+        <span class="label">A4 竖版 PDF 封面（给学校）</span>
+        <span class="xs muted num">12 列栅格 · 边距 12mm</span>
+      </div>
+      <article class="issue-cover" aria-label="A4 创刊号封面">
+        <header class="issue-mast">
+          <span>源点少年 · 创刊号 <span class="num">No.01</span></span>
+          <span class="num">YUANDIAN ISSUE 01</span>
+        </header>
+
+        <div class="issue-center">
+          <div class="xs muted">PROJECT ARCHIVE · 六站全记录</div>
+          <h2 class="issue-title">班级失物<br>招领角</h2>
+          <p class="issue-vision serif">“让每一件落在教室里的水杯和外套，都能不用不好意思地回到主人手里。”</p>
+        </div>
+
+        <footer class="issue-grid-meta">
+          <div class="c-author"><span class="muted">主创</span><br><b>林小满</b></div>
+          <div class="c-track"><span class="muted">档位与指导</span><br><b>senior · 周老师</b></div>
+          <div class="c-date num"><span class="muted">日期</span><br><b>2026.12</b></div>
+        </footer>
+      </article>
+    </div>
+
+    <!-- 右侧：1080 × 1440 竖版长图封面块 -->
+    <div class="stack-2">
+      <div class="spread">
+        <span class="label">竖版长图封面块（给家长转发）</span>
+        <span class="xs muted num">1080 × 1440px · 最小字号 ≥28px</span>
+      </div>
+      <article class="long-cover" aria-label="竖版长图封面">
+        <header class="issue-mast">
+          <span>源点少年 · 创刊号 <span class="num">No.01</span></span>
+          <span>已点亮 <span class="num">6 / 6</span> 站</span>
+        </header>
+
+        <div class="issue-center">
+          <h2 class="issue-title">班级失物<br>招领角</h2>
+          <p class="issue-vision serif">“把 5 份同学原话、3 轮教室墙面原型和两周真实认领记录装进这本小刊。”</p>
+          <div class="long-stations" aria-label="六站点亮状态">
+            <span class="is-lit">01</span>
+            <span class="is-lit">02</span>
+            <span class="is-lit">03</span>
+            <span class="is-lit">04</span>
+            <span class="is-lit">05</span>
+            <span class="is-lit">06</span>
+          </div>
+        </div>
+
+        <footer class="issue-grid-meta">
+          <div class="c-author"><span class="muted">主创</span><br><b>林小满 · 14 岁</b></div>
+          <div class="c-track"><span class="muted">真实访谈</span><br><b class="num">5 位同学 · 15 句原话</b></div>
+          <div class="c-date num"><span class="muted">刊期</span><br><b>2026.12</b></div>
+        </footer>
+      </article>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

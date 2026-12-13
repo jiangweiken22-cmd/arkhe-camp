@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-friends-bias",
+  "title": "只问好朋友会被骗",
+  "summary": "朋友最想对你好，也最不容易说真话；至少找几个不熟的人。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "好朋友最想对你好，也最不情愿说让你失望的话。你问他“我这个点子行不行”，他几乎一定说行。\n\n这不是他撒谎，是他不想让你难过。所以熟人给的信息会系统性地偏乐观，你按它做出来的东西容易没人用。\n\n至少两位受访者要换成不熟的人：别班同学、兴趣班的人、家里人认识但你不熟的。访谈记录的“你和他的关系”那一栏会直接暴露你问了谁。",
+  "key_points": [
+    "熟人给的信息系统性偏乐观",
+    "至少两位受访者来自不熟的人",
+    "关系那一栏是自查工具，不是填给老师看的"
+  ],
+  "do_it": {
+    "text": "检查访谈记录的关系一栏，把至少两位受访者换成不熟的人。",
+    "produces": "调整后的受访者名单，加新的访谈记录",
+    "target_section_id": "interviews",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "比较熟人和不熟的人的回答，看有没有内容只出现在一边。",
+    "pass_signal": "不熟的人至少说出了 1 件熟人没提到的事，比如真实的顾虑或已经花掉的钱。"
+  },
+  "example": {
+    "bad": "五个人都是我同班最好的朋友，他们都说挺好",
+    "good": "三个人是好朋友，两个人是别班的，别班那两个人说法完全不一样"
+  },
+  "related_cards": [
+    "card-s2-who-to-ask",
+    "card-s2-ask-strangers"
+  ],
+  "stuck_point_ids": [
+    "s2-who-to-ask"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-assumption-check",
+  "title": "先写“我以为”，再推翻它",
+  "summary": "访谈前写下猜测，访谈后逐条对照，被推翻的那条往往最值钱。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "访谈前先写下两到四条“我以为”。这一步看着多余，其实是整站最省时间的动作。\n\n访谈后给每条标上：证实、推翻、不确定。被推翻的那条最值钱，它说明你原来的方向至少有一部分是错的。\n\n标注时要能指出是哪几句原话推翻的。指不出来，就老实标“不确定”。",
+  "key_points": [
+    "访谈前写下 2–4 条“我以为”",
+    "访谈后逐条标证实 / 推翻 / 不确定",
+    "被推翻的最值钱，但必须指得出原话"
+  ],
+  "do_it": {
+    "text": "访谈前写 2–4 条“我以为”，访谈后逐条标注对照结果。",
+    "produces": "带标注的假设清单",
+    "target_section_id": "assumptions",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "数一数有几条被推翻或被修正。",
+    "pass_signal": "至少 1 条被推翻，并且你能指出是哪几句原话推翻的。"
+  },
+  "example": {
+    "bad": "访谈完觉得和我原来想的差不多",
+    "good": "我原来以为大家嫌排队久，U2、U4 的原话说明是不知道还要等多久"
+  },
+  "related_cards": [
+    "card-s2-insight",
+    "card-s2-persona"
+  ]
+}

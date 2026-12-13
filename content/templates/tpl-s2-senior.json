@@ -1,0 +1,185 @@
+{
+  "id": "tpl-s2-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "station": 2,
+  "track": "senior",
+  "title": "用户访谈与洞察",
+  "intro": "访谈至少 5 位目标用户，记录原话和他们实际做过的事，提炼用户画像和关键洞察。",
+  "sections": [
+    {
+      "id": "problem",
+      "label": "研究的问题",
+      "help": "从 ① 站带入，可修改。",
+      "field_type": "text",
+      "required": true
+    },
+    {
+      "id": "assumptions",
+      "label": "访谈前我以为",
+      "help": "先写下你的猜测，访谈后回来对照。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 2,
+      "max_items": 4,
+      "placeholder": "我以为用户……"
+    },
+    {
+      "id": "question_guide",
+      "label": "访谈提纲",
+      "help": "以过去的具体经历为主，留出追问空间。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 5,
+      "max_items": 10
+    },
+    {
+      "id": "interviews",
+      "label": "访谈记录",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 5,
+      "max_items": 8,
+      "fields": [
+        {
+          "id": "label",
+          "label": "受访者代号",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 U1"
+        },
+        {
+          "id": "profile",
+          "label": "身份",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 初二住校生"
+        },
+        {
+          "id": "relation",
+          "label": "你和他的关系",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "同学或朋友",
+            "家人",
+            "认识但不熟",
+            "陌生人"
+          ]
+        },
+        {
+          "id": "method",
+          "label": "访谈方式",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "当面",
+            "电话或语音",
+            "线上文字"
+          ]
+        },
+        {
+          "id": "date",
+          "label": "日期",
+          "field_type": "text",
+          "required": true
+        },
+        {
+          "id": "quotes",
+          "label": "关键原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 3
+        },
+        {
+          "id": "facts",
+          "label": "他实际做过的事",
+          "help": "行为、花掉的时间或钱、现在的土办法。",
+          "field_type": "list",
+          "required": true,
+          "min_items": 1
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "file"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "persona_who",
+      "label": "用户画像：他是谁",
+      "field_type": "text",
+      "required": true
+    },
+    {
+      "id": "persona_behavior",
+      "label": "用户画像：他现在怎么做",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "persona_pain",
+      "label": "用户画像：最痛的是什么",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "persona_sources",
+      "label": "画像依据",
+      "help": "每一条画像来自哪几位受访者，写代号。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 1
+    },
+    {
+      "id": "insights",
+      "label": "关键洞察",
+      "help": "一条洞察 = 意外的发现 + 来自哪几位受访者 + 对下一站原型的影响。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 1,
+      "max_items": 3
+    },
+    {
+      "id": "assumption_check",
+      "label": "原来以为 vs 实际",
+      "help": "哪些猜测被证实，哪些被推翻。",
+      "field_type": "longtext",
+      "required": false
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "problem",
+      "assumptions",
+      "question_guide",
+      "interviews",
+      "persona_who",
+      "persona_pain",
+      "persona_sources",
+      "insights"
+    ],
+    "min_evidence_count": 5
+  },
+  "sample": {
+    "problem": "初中生早上常常来不及吃早餐。",
+    "assumptions": [
+      "我以为大家是不想吃早餐",
+      "我以为家长会准备好早餐"
+    ],
+    "insights": [
+      "5 人中 4 人不是不想吃，而是起晚后把早餐当成最先砍掉的环节（U1、U3、U4、U5）。原型应该解决“节省早上时间”，而不是“提醒吃早餐”。"
+    ]
+  }
+}

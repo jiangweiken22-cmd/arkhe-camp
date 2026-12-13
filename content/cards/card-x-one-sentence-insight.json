@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-one-sentence-insight",
+  "title": "一句话讲清你的发现",
+  "summary": "把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    2,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。\n\n这句话不是写给评委看的，是给你自己看的：写不出来，说明你还没想清楚。\n\n压完念给一个人听。他能用自己的话说回来，这句话就算成了。",
+  "key_points": [
+    "格式固定：我原来以为……，其实……",
+    "写不出来等于还没想清楚",
+    "能被别人复述才算讲清楚"
+  ],
+  "do_it": {
+    "text": "用“我原来以为……，其实……”写出你的发现，不超过 30 字。",
+    "produces": "一句发现（junior 填到“最让我意外的发现”，senior 填到关键洞察）",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把这句话念给一个人听，请他用自己的话说一遍。",
+    "pass_signal": "他复述出来的意思和你的原意一致，没有加也没有漏。"
+  },
+  "example": {
+    "bad": "经过访谈，我对用户需求有了更深入的了解",
+    "good": "我原来以为大家嫌队太长，其实是不知道还要排多久"
+  },
+  "related_cards": [
+    "card-x-quote-wall",
+    "card-s2-insight"
+  ]
+}
