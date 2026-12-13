@@ -2,7 +2,7 @@
 
 > Opus5.5，2026-12-13，D0。对应 `docs/plan.md` §2、§4、§7。
 > 用途：Gemini-Neon 据此在 `contracts/` 写 JSON Schema；DeepSeek Flash 据此在 `content/` 写初稿；导师服务据此读内容。
-> 本文所有 ```json 代码块都是合法 JSON，可以直接照抄成文件。
+> 本文所有 ```json 代码块都是合法 JSON，可以直接照抄成文件。自测：`python3 docs/check_json.py docs/content-format.md docs/station-2-spec.md`。
 
 ## 0. 通用约定
 
@@ -134,7 +134,7 @@
   "tracks": ["junior", "senior"],
   "difficulty": "intro",
   "read_minutes": 3,
-  "body_md": "大多数人不想让你难过。你问“你觉得我的点子好吗？”，他们会说“好呀”。这不是真话，是客气话。\n\n真话藏在过去发生过的事情里。比如不问“你会用提醒手环吗？”，而是问“上次你忘带东西是什么时候？后来怎么办的？”。\n\n对方真的为这件事花过时间、花过钱、想过办法，才说明这个问题是真的。",
+  "body_md": "大多数人不想让你难过。你问“你觉得我的点子好吗？”，他们会说“好呀”。这不是真话，是客气话。\n\n真话藏在过去发生过的事情里。比如不问“你会买自动早餐机吗？”，而是问“上周你有几天没吃早餐？那几天怎么了？”。\n\n对方真的为这件事花过时间、花过钱、想过办法，才说明这个问题是真的。",
   "key_points": [
     "问看法、问将来，只能听到客气话",
     "问过去的具体经历，才能听到真话",
@@ -142,8 +142,8 @@
   ],
   "try_it": "把你准备的问题里每一句“你会不会……”改成“上次……是什么时候”。",
   "example": {
-    "bad": "如果有一个提醒你带东西的手环，你会买吗？",
-    "good": "上一次你忘带东西是什么时候？那天后来发生了什么？"
+    "bad": "如果有一台自动做早餐的机器，你会买吗？",
+    "good": "上周你有几天没吃早餐？那几天早上是怎么回事？"
   },
   "related_cards": ["card-s2-follow-up", "card-s2-leading-question"],
   "stuck_point_ids": ["s2-bad-questions"]
@@ -272,7 +272,7 @@
 | `min_items` / `max_items` | int | 否 | 仅 `repeat_group`、`list`、`quote_list` |
 | `fields` | object[] | 否 | 仅 `repeat_group`：每一组里的子字段，结构同 `sections[]`（不能再嵌套 `repeat_group`） |
 | `options` | string[] | 否 | 仅 `choice` |
-| `evidence_slot` | object | 否 | `{ "accepted_types": [...], "min": n }`。有这一项，区块旁边就显示上传证据的位置 |
+| `evidence_slot` | object | 否 | `{ "accepted_types": [...], "min": n }`。有这一项，区块旁边就显示上传证据的位置。写在 `repeat_group` 上时按“每一组”计，如每次访谈至少 1 份证据 |
 
 `field_type` 取值：
 
@@ -321,7 +321,7 @@
   "submit_rule": { "required_section_ids": ["interviews"], "min_evidence_count": 3 },
   "sample": {
     "interviews": [
-      { "who": "同班同学", "quotes": ["上周三我忘带美术本，被老师记了名字。", "我妈每天早上都要喊三遍。", "我在书包上贴过便利贴，后来掉了。"] }
+      { "who": "同班同学", "quotes": ["上周我有三天没吃早饭，因为起晚了。", "我妈会塞给我一个面包，我在路上吃。", "第二节课就饿得肚子叫。"] }
     ]
   }
 }
@@ -353,6 +353,8 @@
 
 规则：每次只给一级；孩子做了尝试或明确说“还是不会”才给下一级。用到的最高级数写进对话记录的 `hint_level_used`，卡住分用它（plan §3）。
 
+第 3 级“例子”必须换一个和孩子项目不同的话题，让孩子自己迁移，不能直接给出孩子作品里能照抄的句子（见 `docs/station-2-spec.md` §8 “是否代写”）。
+
 **完整示例：**
 
 ```json
@@ -374,7 +376,7 @@
       "levels": [
         { "level": 1, "text": "看看你的问题：它们是在问以前发生过的事，还是在问以后会怎样？" },
         { "level": 2, "text": "试着用“上次……是什么时候？”开头，问对方真的经历过的一件事。" },
-        { "level": 3, "text": "比如把“你会用提醒手环吗？”改成“上次你忘带东西是哪天？后来怎么办的？”" }
+        { "level": 3, "text": "换个别的例子：研究早餐的同学，把“你会买自动早餐机吗？”改成了“上周你有几天没吃早餐？那几天怎么了？”。你的问题也能这样改吗？" }
       ],
       "card_ids": ["card-s2-mom-test"]
     }
@@ -611,6 +613,10 @@
 
 每条对话记录保存 `prompt_id` + `prompt_version`（plan §6）。
 
+**结尾元数据行**：`explain` 和 `roleplay` 模式的回复是流式正文，最后单独一行以 `@@meta ` 开头，后面是一行 JSON。导师服务截下这一行，不展示给孩子，写入对话记录（提示级数、引用的卡、问题类型、已透露事实、耐心等）。各模式的元数据字段写在各自提示词的 `output_contract` 里；`review`、`persona_gen`、`judge` 模式整段只输出 JSON。
+
+提示词完整清单：`prompt-explain`、`prompt-roleplay`、`prompt-roleplay-debrief`、`prompt-review`、`prompt-persona-gen`、`prompt-judge`（`mode` 另有 `judge`）。
+
 示例头部（正文见 `docs/station-2-spec.md` §6）：
 
 ```
@@ -652,11 +658,14 @@ output_contract: 引用知识卡必须写成 [[card:<id>]]；一次只给一级�
 | `role_id` | string | 仅 roleplay |
 | `difficulty` | int | 仅 roleplay |
 | `hidden_card` | object | 仅 roleplay：本场固定的隐藏卡（同 5.3 的 `facts`），裁判据此判断泄露 |
-| `revealed_fact_ids` | string[] | 仅 roleplay：开始前已经解锁的事实 |
+| `revealed_fact_ids` | string[] | 仅 roleplay：开始前已经完全解锁的事实 |
+| `partial_fact_ids` | string[] | 仅 roleplay：已经透露一半的事实（`min_depth = 2` 的第一次追问后），不填视为空 |
 | `patience_now` | int | 仅 roleplay |
 | `work_snapshot` | object | 孩子当前作品（按模板 `section.id` 填写） |
 | `history` | object[] | 之前的对话，每条 `{ "speaker": "kid" | "tutor" | "role", "text": "..." }` |
 | `hint_level_used` | int | 仅 explain：已经给到第几级提示（0 = 还没给） |
+| `arkhe_route_enabled` | bool | 仅 explain：是否显示“带去源策讨论”。不填时 senior 为 true、junior 为 false（Spark 就绪前，plan §5） |
+| `evidence_list` | object[] | 仅 review：已上传的真人证据，每条 `{ "type": evidence_type, "section": "<section.id>", "item": <repeat_group 序号，从 0 起，可省> }`。系统在传给模型前已剔除 `practice_transcript` |
 
 ### 7.3 裁判输出（Neon 跑测框架按此解析）
 
