@@ -1,0 +1,52 @@
+{
+  "id": "card-s2-insight",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "洞察=意外+证据+下一步",
+  "summary": "洞察不是复述问题，而是你没想到、有多人支撑、能改变下一步做法的发现。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 3,
+  "body_md": "问完五个人，你手上有一堆原话，但原话本身不是洞察。复述「大家都觉得食堂排队太久」，只是把问题又说了一遍。\n\n洞察要同时满足三件事：你原来没想到、至少两位受访者撑着、而且会改变你下一步做什么。少一件，它就只是一句感慨。\n\n一个能用的样子：「我原来以为大家嫌队太长，其实三个人是不知道还要排多久——原型该做进度提示，而不是加窗口。」",
+  "key_points": [
+    "复述问题不是洞察，重复别人的话也不算",
+    "至少两位受访者支撑，并且要写出是哪几位",
+    "写不出「所以下一步改成什么」，就还没到洞察"
+  ],
+  "do_it": {
+    "text": "按「意外的发现 + 来自哪几位受访者 + 对原型的影响」写出 1 条洞察。",
+    "produces": "1 条可用的关键洞察",
+    "target_section_id": "insights",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "讲给一位没参与访谈的人听，然后请他复述一次。",
+    "pass_signal": "他能用自己的话说出「意外在哪」，而不是只重复你说的原话。"
+  },
+  "example": {
+    "bad": "大家都觉得食堂排队太久，说明这个问题很真实",
+    "good": "我原来以为大家嫌队太长，其实是三个人不知道还要排多久"
+  },
+  "related_cards": [
+    "card-s2-assumption-check",
+    "card-x-one-sentence-insight"
+  ],
+  "stuck_point_ids": [
+    "s2-no-insight"
+  ]
+}
