@@ -1,0 +1,58 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-record-quotes",
+  "title": "一字不改记原话",
+  "summary": "原话和你的总结是两回事；录音或逐字记下来，才能当证据。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "“他说早上总是很赶”是你的总结，不是他的话。总结既当不了证据，也换不回细节。\n\n原话长这样：“我上周四排了二十五分钟，前面那个人一直在找饭卡。”有时间、有具体的事、有当时的处境。\n\n能录音就录音；不能就当场逐字写。写完念回给对方听一遍，问他是不是这个意思。",
+  "key_points": [
+    "总结不能当证据，原话才能",
+    "原话要带时间、经过、当时处境",
+    "写完念回给对方确认，别自己补句子"
+  ],
+  "do_it": {
+    "text": "挑一份已记下的访谈，对着录音或回忆改成对方的原话。",
+    "produces": "逐字记录的原话，落到访谈记录区块里",
+    "target_section_id": "interviews",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ② 站量规里和原话有关的维度检查。",
+    "pass_signal": "每位受访者至少 3 句原话，且没有“他说他……”这类转述。",
+    "rubric_dimension_ids": [
+      "real_quotes",
+      "facts"
+    ]
+  },
+  "example": {
+    "bad": "他说食堂排队挺久的，感觉有点烦",
+    "good": "他说：“我上周四排了二十五分钟，前面那个人一直在找饭卡。”"
+  },
+  "related_cards": [
+    "card-x-ai-transcribe",
+    "card-s2-follow-up"
+  ],
+  "stuck_point_ids": [
+    "s2-no-quotes"
+  ]
+}

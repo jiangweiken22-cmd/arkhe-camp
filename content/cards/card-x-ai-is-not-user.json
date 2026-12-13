@@ -8,7 +8,7 @@
   "authors": [
     "deepseek-flash"
   ],
-  "title": "AI 演的用户不是真用户",
+  "title": "AI 扮演的用户不是真用户",
   "summary": "练习场能帮你练怎么问，但 AI 说的话不能当证据，真话只能去问真人。",
   "domain": "ai",
   "strand": "ai_thread",

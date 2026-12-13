@@ -1,0 +1,53 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-follow-up",
+  "title": "追问三连",
+  "summary": "用“然后呢、为什么、举个例子”顺着对方的话往下挖，真话常在第二三层。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "对方说“挺麻烦的”，这句话还能挖出很多东西。麻烦在哪、什么时候最麻烦、后来怎么处理，都要接着问。\n\n最好用三句追问：然后呢、为什么、举个例子。“然后呢”往前推经过，“为什么”问原因，“举个例子”把话落回具体的事。\n\n第二层、第三层的回答往往比第一层真。第一层是客气话，往下挖才出细节。",
+  "key_points": [
+    "三句追问：然后呢、为什么、举个例子",
+    "第一层多半是客气话，真话在第二三层",
+    "追问要顺着对方刚说的话，不要跳到下一个问题"
+  ],
+  "do_it": {
+    "text": "在访谈提纲的每个问题后面，各写一句你准备好的追问。",
+    "produces": "带追问的访谈提纲（junior 在 questions、senior 在 question_guide）",
+    "tool": null,
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "data",
+    "text": "数一数访谈记录里靠追问才挖出来的细节有几条。",
+    "pass_signal": "至少 2 条细节是追问之后才出现的，而不是第一句回答里就有的。"
+  },
+  "example": {
+    "bad": "他回答“挺麻烦的”，我就接着问下一个问题了",
+    "good": "他说“挺麻烦的”，我追问：“具体麻烦在哪？上周碰到时是怎么回事？”"
+  },
+  "related_cards": [
+    "card-s2-mom-test",
+    "card-s2-leading-question"
+  ],
+  "stuck_point_ids": [
+    "s2-bad-questions"
+  ]
+}
