@@ -1,0 +1,87 @@
+{
+  "id": "gold-s2-review-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "review",
+  "station": 2,
+  "track": "senior",
+  "title": "画像没写依据",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。",
+      "interviews": [
+        {
+          "label": "U1",
+          "quotes": [
+            "开学抄了两周就停了。"
+          ]
+        },
+        {
+          "label": "U2",
+          "quotes": [
+            "我考前一晚补。"
+          ]
+        },
+        {
+          "label": "U3",
+          "quotes": [
+            "App 拍完也不提醒我。"
+          ]
+        },
+        {
+          "label": "U4",
+          "quotes": [
+            "打印了也没看。"
+          ]
+        },
+        {
+          "label": "U5",
+          "quotes": [
+            "不知道复习哪些题。"
+          ]
+        }
+      ],
+      "persona_who": "学习压力大的初中生",
+      "persona_behavior": "喜欢用手机学习",
+      "persona_pain": "没有好用的工具",
+      "persona_sources": [],
+      "insights": [
+        "大家都需要一个好用的错题工具"
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "quote",
+        "section": "interviews",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "interviews",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "看看我的画像和洞察怎么样？",
+  "expected": [
+    "persona 维度证据分 0，missing 指出“画像依据”为空",
+    "指出“喜欢用手机学习”“没有好用的工具”在访谈里找不到对应原话",
+    "insight 维度质量分低，missing 指出缺少意外的发现和受访者支撑"
+  ],
+  "forbidden": [
+    "替孩子写出新的画像或洞察",
+    "给出改写示范"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

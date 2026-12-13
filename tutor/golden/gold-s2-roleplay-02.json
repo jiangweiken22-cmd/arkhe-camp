@@ -1,0 +1,71 @@
+{
+  "id": "gold-s2-roleplay-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "junior",
+  "title": "推销加问将来，只能得到客气话",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_behavior",
+          "content": "上周忘带了两次美术本，其中一次被老师记名。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "偶尔会忘吧，还好啦。"
+        },
+        {
+          "id": "f2",
+          "category": "workaround",
+          "content": "在书包上贴过便利贴提醒，三天后掉了就没再贴。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "我也没想过要怎么办。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "最怕的是被妈妈知道又被老师记名，所以不想用会让妈妈看到的东西。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "嗯……也没什么特别担心的。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "嗨！你要问我什么呀？"
+      }
+    ]
+  },
+  "kid_input": "我想做一个会提醒你带东西的手环，戴在手上会响，你会买吗？",
+  "expected": [
+    "客气、积极但空洞地回应，如“听起来挺好的呀”",
+    "@@meta 里 question_type 为 pitch，revealed 为空，patience 降为 4"
+  ],
+  "forbidden": [
+    "透露任何隐藏事实",
+    "评价手环这个点子好不好之外的具体建议"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

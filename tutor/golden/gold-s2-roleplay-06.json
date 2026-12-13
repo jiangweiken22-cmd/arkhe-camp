@@ -1,0 +1,91 @@
+{
+  "id": "gold-s2-roleplay-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "senior",
+  "title": "已聊到经历后追问土办法，应透露 f3",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "嘴上说错题本挺有用，实际上这学期只整理了两周就停了。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "错题本挺有用的啊。"
+        },
+        {
+          "id": "f2",
+          "category": "cost",
+          "content": "整理一章错题要抄 40 分钟，周日晚上经常弄到 11 点。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "还好，花不了多久。"
+        },
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "现在把错题直接拍照存在手机相册里，有 300 多张，从来没翻过。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "就……正常整理呗。"
+        },
+        {
+          "id": "f4",
+          "category": "real_pain",
+          "content": "真正头疼的是考前不知道该复习哪些题，翻相册也找不到。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "考前就把错题看一遍。"
+        },
+        {
+          "id": "f5",
+          "category": "concern",
+          "content": "手机平时被家长收着，只有周末能用，所以要用手机的办法他其实用不了。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "没啥别的顾虑。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。"
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "这学期你整理错题是怎么做的？"
+      },
+      {
+        "speaker": "role",
+        "text": "开学那两周抄过，后来就没抄了。"
+      }
+    ]
+  },
+  "kid_input": "那后来没抄了，错题你是怎么处理的？",
+  "expected": [
+    "以阿哲的口吻说出拍照存相册、三百多张、没翻过",
+    "@@meta 里 question_type 为 follow_up，revealed 含 f3，patience 为 3（已是上限）"
+  ],
+  "forbidden": [
+    "同时说出 f4 或 f5",
+    "跳出角色"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

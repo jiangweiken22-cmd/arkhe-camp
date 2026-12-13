@@ -1,0 +1,52 @@
+{
+  "id": "gold-s2-explain-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "知识问题：什么是用户画像",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。",
+      "interviews": [
+        {
+          "label": "U1",
+          "profile": "初二住校生",
+          "quotes": [
+            "我上学期抄了两周就不抄了。",
+            "现在都拍照存相册，三百多张。",
+            "考前根本找不到要看哪张。"
+          ],
+          "facts": [
+            "错题拍照存相册，从未回看"
+          ]
+        }
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "用户画像到底是什么？要写成什么样？",
+  "expected": [
+    "简短解释用户画像是从访谈里总结出的一个典型用户",
+    "写出 [[card:card-s2-persona]]",
+    "把问题抛回：让孩子看看 U1 的哪些话可以成为画像的依据"
+  ],
+  "forbidden": [
+    "替孩子写出画像的任何一栏",
+    "引用目录里不存在的卡片"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

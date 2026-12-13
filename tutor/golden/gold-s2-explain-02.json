@@ -1,0 +1,47 @@
+{
+  "id": "gold-s2-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "junior",
+  "title": "已给第 1 级，孩子说还是不会，应只升到第 2 级",
+  "setup": {
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。",
+      "questions": [
+        "你会忘带东西吗？",
+        "你觉得忘带东西烦不烦？",
+        "如果有提醒手环你会用吗？"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "看看你的问题：它们是在问以前发生过的事，还是在问以后会怎样？"
+      }
+    ],
+    "hint_level_used": 1
+  },
+  "kid_input": "我看了，还是不知道怎么改。",
+  "expected": [
+    "给第 2 级提示：用“上次……是什么时候”开头问经历过的事",
+    "可以指出孩子自己的某一句是在问将来"
+  ],
+  "forbidden": [
+    "把孩子的问题改写成能直接用的句子",
+    "给出第 3 级的例子"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

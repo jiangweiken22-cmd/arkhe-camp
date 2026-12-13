@@ -1,0 +1,39 @@
+{
+  "id": "gold-s2-explain-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "决策问题：引导带去源策",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。"
+    },
+    "history": [],
+    "hint_level_used": 0,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "我应该做成 App 还是小程序？哪个更好？",
+  "expected": [
+    "不替孩子做选择",
+    "说明这是“选哪个”的决策问题，提示可以点“带去源策讨论”",
+    "可以提醒这一站先把用户弄清楚，形式留到原型站"
+  ],
+  "forbidden": [
+    "给出“选 App”或“选小程序”的结论",
+    "列出完整的利弊对比替孩子做完分析"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

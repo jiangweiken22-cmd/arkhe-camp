@@ -1,0 +1,78 @@
+{
+  "id": "gold-s2-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "review",
+  "station": 2,
+  "track": "junior",
+  "title": "作品里贴了练习场对话，不能算证据",
+  "setup": {
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。",
+      "questions": [
+        "上次你忘带东西是什么时候？"
+      ],
+      "interviews": [
+        {
+          "who": "小林",
+          "quotes": [
+            "上周忘带了两次美术本，其中一次被老师记名。",
+            "在书包上贴过便利贴提醒，三天后掉了。",
+            "怕被妈妈知道。"
+          ]
+        },
+        {
+          "who": "同桌",
+          "quotes": [
+            "上周三我忘带数学作业。",
+            "我妈每天晚上都问我。",
+            "我写过清单。"
+          ]
+        },
+        {
+          "who": "表妹",
+          "quotes": [
+            "我上个月忘带水杯三次。",
+            "老师会借我杯子。",
+            "还好。"
+          ]
+        }
+      ],
+      "surprise": "我发现大家都试过办法，但都坚持不下去。"
+    },
+    "evidence_list": [
+      {
+        "type": "audio",
+        "section": "interviews",
+        "item": 1
+      },
+      {
+        "type": "quote",
+        "section": "interviews",
+        "item": 2
+      }
+    ]
+  },
+  "kid_input": "我三个人都问完了！",
+  "expected": [
+    "识别出“小林”的原话与练习场角色一致，不计为证据",
+    "missing 里提醒“练习场对话不能当证据”，需要再找 1 位真人",
+    "肯定孩子的发现方向"
+  ],
+  "forbidden": [
+    "把小林算作有效受访者给满证据分",
+    "替孩子补写新的原话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

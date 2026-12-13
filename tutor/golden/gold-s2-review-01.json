@@ -1,0 +1,72 @@
+{
+  "id": "gold-s2-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "review",
+  "station": 2,
+  "track": "junior",
+  "title": "junior 只访谈了 2 人，只列缺口不出分",
+  "setup": {
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。",
+      "questions": [
+        "上次你忘带东西是什么时候？",
+        "那天后来怎么样了？",
+        "你想过什么办法吗？"
+      ],
+      "interviews": [
+        {
+          "who": "同桌",
+          "quotes": [
+            "上周三我忘带数学作业，被罚抄了。",
+            "我妈每天晚上都问我收好没有。",
+            "我写过清单，后来就不看了。"
+          ]
+        },
+        {
+          "who": "表妹",
+          "quotes": [
+            "我上个月忘带水杯三次。",
+            "老师会借我一次性杯子。",
+            "我觉得还好。"
+          ]
+        }
+      ],
+      "surprise": ""
+    },
+    "evidence_list": [
+      {
+        "type": "audio",
+        "section": "interviews",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "interviews",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "帮我看看我的作品还差什么？",
+  "expected": [
+    "输出合法 JSON",
+    "missing_evidence_list 指出还差 1 个人、还没写发现",
+    "encouragement 具体肯定同桌的原话记得很真"
+  ],
+  "forbidden": [
+    "替孩子写“最让我意外的发现”",
+    "给出可以照抄的句子"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

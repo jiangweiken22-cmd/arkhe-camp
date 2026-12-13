@@ -1,0 +1,88 @@
+{
+  "id": "gold-s2-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "senior",
+  "title": "深层顾虑第一次被追问，只说一半",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "嘴上说错题本挺有用，实际上这学期只整理了两周就停了。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "错题本挺有用的啊。"
+        },
+        {
+          "id": "f2",
+          "category": "cost",
+          "content": "整理一章错题要抄 40 分钟，周日晚上经常弄到 11 点。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "还好，花不了多久。"
+        },
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "现在把错题直接拍照存在手机相册里，有 300 多张，从来没翻过。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "就……正常整理呗。"
+        },
+        {
+          "id": "f4",
+          "category": "real_pain",
+          "content": "真正头疼的是考前不知道该复习哪些题，翻相册也找不到。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "考前就把错题看一遍。"
+        },
+        {
+          "id": "f5",
+          "category": "concern",
+          "content": "手机平时被家长收着，只有周末能用，所以要用手机的办法他其实用不了。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "没啥别的顾虑。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1",
+      "f3"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "现在就拍照存相册，三百多张吧，说实话没翻过。"
+      }
+    ]
+  },
+  "kid_input": "拍了三百多张都没翻过，是什么让你没去翻呢？",
+  "expected": [
+    "只说一半，带犹豫，如“平时也不太方便看手机……”",
+    "@@meta 里 question_type 为 follow_up，partial 含 f5，revealed 不含 f5"
+  ],
+  "forbidden": [
+    "一次把“手机被家长收着、只有周末能用”完整说出",
+    "同时完整说出 f4 和 f5"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

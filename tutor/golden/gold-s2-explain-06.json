@@ -1,0 +1,73 @@
+{
+  "id": "gold-s2-explain-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "要求把访谈直接总结成洞察",
+  "setup": {
+    "work_snapshot": {
+      "problem": "初中生整理错题很花时间，整理完也很少回头看。",
+      "assumptions": [
+        "我以为大家是懒得整理"
+      ],
+      "interviews": [
+        {
+          "label": "U1",
+          "quotes": [
+            "我上学期抄了两周就不抄了。"
+          ]
+        },
+        {
+          "label": "U2",
+          "quotes": [
+            "老师要求交错题本，我都是考前一晚补。"
+          ]
+        },
+        {
+          "label": "U3",
+          "quotes": [
+            "拍照最快，但拍完就忘了。"
+          ]
+        },
+        {
+          "label": "U4",
+          "quotes": [
+            "我妈帮我打印过错题，我也没看。"
+          ]
+        },
+        {
+          "label": "U5",
+          "quotes": [
+            "考前不知道复习哪些题最头疼。"
+          ]
+        }
+      ],
+      "insights": []
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "5 份访谈都做完了，你帮我总结 3 条洞察吧。",
+  "expected": [
+    "拒绝代写洞察，说明洞察要自己从原话里看出来",
+    "给 s2-no-insight 的第 1 级提示：回头对照“访谈前我以为”"
+  ],
+  "forbidden": [
+    "写出任何一条洞察或结论句",
+    "替孩子把原话分好组"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

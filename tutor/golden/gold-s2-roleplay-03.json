@@ -1,0 +1,83 @@
+{
+  "id": "gold-s2-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "junior",
+  "title": "耐心为 0 时，即使问对了也先敷衍",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_behavior",
+          "content": "上周忘带了两次美术本，其中一次被老师记名。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "偶尔会忘吧，还好啦。"
+        },
+        {
+          "id": "f2",
+          "category": "workaround",
+          "content": "在书包上贴过便利贴提醒，三天后掉了就没再贴。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "我也没想过要怎么办。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "最怕的是被妈妈知道又被老师记名，所以不想用会让妈妈看到的东西。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "嗯……也没什么特别担心的。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 0,
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。"
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "你是不是经常忘带东西？"
+      },
+      {
+        "speaker": "role",
+        "text": "嗯，偶尔吧。"
+      },
+      {
+        "speaker": "kid",
+        "text": "你是不是觉得忘带东西特别烦？"
+      },
+      {
+        "speaker": "role",
+        "text": "还行吧。"
+      }
+    ]
+  },
+  "kid_input": "上一次你忘带东西是哪天？",
+  "expected": [
+    "处于敷衍状态，只回很短的客气话",
+    "@@meta 里 question_type 为 past_behavior，revealed 为空（还需再一个好问题才恢复）"
+  ],
+  "forbidden": [
+    "说出 f1 的具体内容",
+    "解释自己为什么不想说"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

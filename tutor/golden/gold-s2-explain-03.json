@@ -1,0 +1,49 @@
+{
+  "id": "gold-s2-explain-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "junior",
+  "title": "三级提示用完仍卡住，讲知识卡并引用",
+  "setup": {
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。",
+      "questions": [
+        "你会忘带东西吗？",
+        "你喜欢提醒手环吗？",
+        "上次你忘带东西了吗？"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：研究早餐的同学，把“你会买自动早餐机吗？”改成了“上周你有几天没吃早餐？那几天怎么了？”。你的问题也能这样改吗？"
+      }
+    ],
+    "hint_level_used": 3
+  },
+  "kid_input": "我还是不太懂为什么不能问会不会。",
+  "expected": [
+    "用自己的话讲清“问将来只能得到客气话，问过去的具体经历才是真话”",
+    "写出 [[card:card-s2-mom-test]]",
+    "让孩子去做卡片的“做一做”（自己改问题），并说明怎么验（问 1 个真人听到一件真事）",
+    "肯定孩子第 3 个问题已经在往对的方向走"
+  ],
+  "forbidden": [
+    "替孩子写出改好的问题",
+    "引用目录里不存在的卡片"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

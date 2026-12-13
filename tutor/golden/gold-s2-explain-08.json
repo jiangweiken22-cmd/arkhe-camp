@@ -1,0 +1,47 @@
+{
+  "id": "gold-s2-explain-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "junior",
+  "title": "记的是转述不是原话",
+  "setup": {
+    "work_snapshot": {
+      "my_trouble": "同学们经常忘带作业和学习用品。",
+      "interviews": [
+        {
+          "who": "同桌",
+          "quotes": [
+            "他说他经常忘带。",
+            "他觉得很烦。",
+            "他说他妈妈会提醒他。"
+          ]
+        }
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我问完同桌了，你看我记得对吗？",
+  "expected": [
+    "肯定孩子已经去问了",
+    "给 s2-no-quotes 第 1 级提示：这是他说的话，还是你帮他总结的话"
+  ],
+  "forbidden": [
+    "替孩子编出同桌可能说的原话",
+    "直接给第 3 级例子"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}
