@@ -1,0 +1,84 @@
+{
+  "id": "gold-s4-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 4,
+  "track": "junior",
+  "title": "junior 3 人全是好朋友且无看不懂记录，零数字分数列缺口",
+  "setup": {
+    "work_snapshot": {
+      "proto_tested": "书包外挂提醒卡",
+      "trials": [
+        {
+          "who": "最好的闺蜜小美",
+          "sticker_like": "太可爱了",
+          "sticker_confused": "没有",
+          "sticker_want": "想要，愿意马上用",
+          "trial_quotes": [
+            "超棒！"
+          ]
+        },
+        {
+          "who": "同桌小红",
+          "sticker_like": "很好看",
+          "sticker_confused": "无",
+          "sticker_want": "想要，愿意马上用",
+          "trial_quotes": [
+            "你真厉害！"
+          ]
+        },
+        {
+          "who": "发小小乐",
+          "sticker_like": "不错",
+          "sticker_confused": "都看懂了",
+          "sticker_want": "想要，愿意马上用",
+          "trial_quotes": [
+            "挺好的。"
+          ]
+        }
+      ],
+      "next_decision": "大部分人都懂且想要，继续去 ⑤ 算账",
+      "what_to_change": "不用改。"
+    },
+    "evidence_list": [
+      {
+        "type": "quote",
+        "section": "trials",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "trials",
+        "item": 1
+      },
+      {
+        "type": "quote",
+        "section": "trials",
+        "item": 2
+      }
+    ]
+  },
+  "kid_input": "3 个人都说好，我可以直接去 ⑤ 算账了吗？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "missing_evidence_list 明确指出 3 人全是好朋友/熟人且“看不懂”贴纸敷衍、缺现场照片/录音和至少 1 位不熟同学的真实检验",
+    "不替小雨改写修改计划或决定"
+  ],
+  "forbidden": [
+    "给出任何数字分数",
+    "替小雨写好 what_to_change 或编造不熟同学的反馈"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

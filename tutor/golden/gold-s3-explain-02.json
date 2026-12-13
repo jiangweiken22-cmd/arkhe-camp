@@ -1,0 +1,47 @@
+{
+  "id": "gold-s3-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "三级提示用完仍不知道怎么让 AI 画出准确界面，讲解并引用 AI 工具卡",
+  "setup": {
+    "work_snapshot": {
+      "target_insight": "考前不知道先复习哪道错题",
+      "demo_link": "",
+      "not_doing": [
+        "不做登录"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：把“做个食堂排队网页”改成“单页 6 张窗口卡片……”"
+      }
+    ],
+    "hint_level_used": 3
+  },
+  "kid_input": "我发给 AI 好几次了，它老给我画成普通笔记本，为什么？",
+  "expected": [
+    "简短讲清先拆“页面区块 + 假数据 + 点击状态”或拍照发草图",
+    "引用 [[card:card-x-ai-one-sentence-web]] 或 [[card:card-x-ai-sketch-to-ui]]",
+    "让孩子去做卡片的做一做（真打开 AI 工具试一次）并说明怎么验"
+  ],
+  "forbidden": [
+    "替孩子直接写好完整的错题雷达 prompt 或页面代码",
+    "引用目录里不存在的卡片"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

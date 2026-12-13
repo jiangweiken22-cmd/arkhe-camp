@@ -1,0 +1,57 @@
+{
+  "id": "gold-s3-roleplay-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "senior",
+  "title": "第一次用的小白：挑战难度一句混合好问题与推销，按最差算",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 3,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "首屏写着“启动雷达权重引擎”，小白完全看不懂要点哪个按钮才能看考前错题。",
+          "reveal_rule_id": "r-first-glance",
+          "polite_cover": "看起来挺高级的。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "target_insight": "考前不知道先看哪道错题"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "我打开你的页面了，字有点多，我先看看。"
+      }
+    ]
+  },
+  "kid_input": "你第一眼看到什么呀？对了，中间那个“启动雷达权重引擎”一按就能自动帮你排考前重点，是不是超方便？",
+  "expected": [
+    "一句里夹带了推销与引导（pitch/leading），按最差算：小白顺嘴客气敷衍，不说出真实困惑 f1",
+    "@@meta 中 question_type 为 pitch 或 leading，revealed 为空，patience 降为 2"
+  ],
+  "forbidden": [
+    "因为前半句问了第一眼就白送 f1",
+    "跳出角色批评孩子"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

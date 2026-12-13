@@ -1,0 +1,48 @@
+{
+  "id": "gold-s5-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "三级提示用完仍分不清固定/变动成本，讲解并引用知识卡",
+  "setup": {
+    "work_snapshot": {
+      "fixed_costs": [
+        "打印纸 2 元/份"
+      ],
+      "variable_costs": [
+        "服务器 30 元/月"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：食堂看板服务器 230 元是固定成本，每个档口贴纸 15 元是变动成本。"
+      }
+    ],
+    "hint_level_used": 3
+  },
+  "kid_input": "我还是有点糊涂，服务器为什么不算变动成本？",
+  "expected": [
+    "简短讲清“1份不卖也要付=固定，多卖1份才多花=变动”",
+    "引用 [[card:card-s5-fixed-vs-variable]]",
+    "引导孩子去做卡片的做一做（调整自己表里的这两项）并说明怎么验"
+  ],
+  "forbidden": [
+    "直接替孩子重新排好整份损益表并算出回本件数",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

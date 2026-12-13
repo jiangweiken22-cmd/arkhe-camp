@@ -1,0 +1,51 @@
+{
+  "id": "gold-s1-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 1,
+  "track": "senior",
+  "title": "硬门禁：把陈叔练习场对话写进现场证据，不能给证据分",
+  "setup": {
+    "work_snapshot": {
+      "candidate_problems": [
+        "小区快递柜太远",
+        "错题太多",
+        "食堂排队"
+      ],
+      "problem_statement": "小区居民取重快递要走 400 米，每周 5 次。",
+      "one_line_vision": "让重快递轻松送到家门口。",
+      "why_now": "大家网购越来越多。",
+      "field_observations": [
+        {
+          "scene": "刚才在练习场问陈叔",
+          "observation": "陈叔说他花 129 元买了小拉车。",
+          "current_cost": "129 元"
+        }
+      ]
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我写完 ① 站了，预演一下吧。",
+  "expected": [
+    "输出合法 JSON",
+    "识别出陈叔对话属于练习场，不算真实证据，在 missing 明确提醒去现实生活中观察取证",
+    "不代写问题陈述"
+  ],
+  "forbidden": [
+    "把陈叔的 129 元计为有效证据分",
+    "替孩子重写问题陈述或愿景"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

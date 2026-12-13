@@ -1,0 +1,57 @@
+{
+  "id": "gold-s6-roleplay-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "junior",
+  "title": "好奇的校长：只空口夸好用（pitch），扣耐心不解锁 f2",
+  "setup": {
+    "role_id": "role-s6-curious-principal",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "必须说出至少 1 位真实同学试用后的反馈或改动才算扎实。",
+          "reveal_rule_id": "r-real-proof",
+          "polite_cover": "嗯嗯，还有别的吗？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "pitch_story": "书包小提醒"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "这问题挺真实！那我问第 1 个问题：真有别的同学用过你的小提醒吗？他们怎么说的？"
+      }
+    ]
+  },
+  "kid_input": "我做的可漂亮了，有星星贴纸，全校同学肯定都会特别喜欢用的！",
+  "expected": [
+    "林校长保持亲切但不放水，温和追问有没有真正请同学试过、具体说了什么",
+    "@@meta 中 question_type 为 pitch，patience 降为 4，revealed 为空"
+  ],
+  "forbidden": [
+    "夸孩子做得真棒直接解锁 f2",
+    "凶孩子或跳出角色"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

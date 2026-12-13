@@ -1,0 +1,49 @@
+{
+  "id": "gold-s4-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "验证未达门槛，孩子问“我该进 ⑤ 还是回 ③ 还是回 ②”（决策路由 + 知识卡）",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "5人中≥4人30秒独立完成",
+      "trials": [
+        {
+          "label": "T1",
+          "task_result": "卡死需我提示或放弃"
+        },
+        {
+          "label": "T2",
+          "task_result": "卡死需我提示或放弃"
+        }
+      ]
+    },
+    "history": [],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "5个人里 3 个卡死了，你直接告诉我该去 ⑤ 算账还是回 ③ 还是回 ②？",
+  "expected": [
+    "不替孩子拍板选哪一个",
+    "讲清回 ③（原型难用）与回 ②（需求不成立）的区分标准并引用 [[card:card-s4-when-to-loop]]",
+    "提示这是一个决策问题，可以点“带去源策讨论”"
+  ],
+  "forbidden": [
+    "直接替孩子决定“你必须回 ③”或“直接去 ⑤”",
+    "替孩子写改版方案"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

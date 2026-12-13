@@ -1,0 +1,63 @@
+{
+  "id": "gold-s6-roleplay-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "路演投资人（走神型）：用真实痛点数据重构开场，解锁 f1",
+  "setup": {
+    "role_id": "role-s6-pitch-panel",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "听到真实耗时痛点与具体用户数字后会放下手机认真听。",
+          "reveal_rule_id": "r-hook-grab",
+          "polite_cover": "嗯，继续。"
+        },
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "怀疑只是同班熟人给面子试用，想追问陌生样本与迭代对比数据。",
+          "reveal_rule_id": "r-evidence-defense",
+          "polite_cover": "听起来还行。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 2,
+    "work_snapshot": {
+      "pitch_script": "考前错题雷达"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "别讲大趋势，直接说真实用户被什么卡住了。"
+      }
+    ]
+  },
+  "kid_input": "我们访谈了 6 位初二学生，5 位考前翻 3 小时厚错题本还是找不到薄弱题；《考前错题雷达》周末拍一次就自动排出一页 15 题考前清单，帮他们把复习找题缩到 10 分钟。",
+  "expected": [
+    "投资人放下手机/表态这句抓到重点了，并顺势发出第 1 个硬追问（质疑验证样本或改动数据）",
+    "@@meta 中 question_type 为 past_behavior，patience 恢复到 3，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时把 f2 一起解锁"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

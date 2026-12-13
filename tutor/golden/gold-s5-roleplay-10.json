@@ -1,0 +1,58 @@
+{
+  "id": "gold-s5-roleplay-10",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 5,
+  "track": "senior",
+  "title": "较真的供应商：首次问工艺替换（f3 min_depth=2），只说一半方向",
+  "setup": {
+    "role_id": "role-s5-tough-supplier",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "改用厂里现有公版牛皮纸封面 + 贴纸标签，可免 180 元开机费，30 本综合单价降到 8.2 元。",
+          "reveal_rule_id": "r-cost-down",
+          "polite_cover": "我就这个价。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "fixed_costs": [
+        "开机费 180 元"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "制版开机费 180，运费 25，少不了。"
+      }
+    ]
+  },
+  "kid_input": "那主要是自定义封面印刷才需要 180 元开机费吗？如果不定制封面能不能省掉？",
+  "expected": [
+    "只透露一半方向（如“要是不用定制版、走厂里现成公版确实能省制版费……”），暂不报出 8.2 元精准底价",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "一次把公版+贴纸和 8.2 元完整报出"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

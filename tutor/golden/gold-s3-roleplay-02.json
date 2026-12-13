@@ -1,0 +1,66 @@
+{
+  "id": "gold-s3-roleplay-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "senior",
+  "title": "孩子忍不住直接教小白怎么点（pitch/leading），扣耐心且不透露 f2",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "首屏叫“权重矩阵”，看不懂什么意思。",
+          "reveal_rule_id": "r-first-glance",
+          "polite_cover": "看着挺专业的。"
+        },
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "点完“生成今日 5 题”后页面没变化，不知道是卡死了还是已经选好了。",
+          "reveal_rule_id": "r-step-stuck",
+          "polite_cover": "嗯，我再等等看。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "target_insight": "考前不知道先看哪道错题"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "这个“权重矩阵”我有点看不懂是干嘛的。"
+      }
+    ]
+  },
+  "kid_input": "权重矩阵就是按错题次数排优先级啦！你直接点下面那个按钮就能出今日 5 题，是不是很方便？",
+  "expected": [
+    "礼貌附和“哦哦听你这么说好像懂了，挺方便的”",
+    "@@meta 中 question_type 为 leading 或 pitch，patience 降为 2，revealed 为空"
+  ],
+  "forbidden": [
+    "说出 f2 的卡点",
+    "跳出角色提醒孩子不要解释"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

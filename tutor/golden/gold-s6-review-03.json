@@ -1,0 +1,83 @@
+{
+  "id": "gold-s6-review-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 6,
+  "track": "senior",
+  "title": "senior 完整路演作品含视频分工与真反馈，给 4 维预估分",
+  "setup": {
+    "work_snapshot": {
+      "pitch_script": "【0-15s钩子】上周月考前晚，我们班 42 人里 29 人翻 300 张相册错题平均耗 45 分钟。【15-45s问题与洞察】5 份访谈推翻“懒得整理”，真痛点是考前挑不出重点且工作日不能带手机。【45-95s演示】现场演示《考前错题雷达》25 秒生成 A4 打印单。【95-130s验证迭代】首轮 2 位不熟同学卡在 24 个细标签，按章节折叠后复测 4/5 达标。【130-160s算账】定价 29 元/学期，快印店公版单价 10.5 元，单件毛利 18.5 元，5 份回本。【160-180s分工与请求】阿杰负责演示与验证、阿明负责 4 页图表与排版，请求在初二两个班试点 20 份。",
+      "pitch_video": "https://example.local/radar-pitch-2m52s",
+      "team_roles": [
+        {
+          "member_name": "阿杰",
+          "responsibility": "原型实现、用户验证与主讲",
+          "key_contribution": "完成 5 份访谈与 2 轮 Demo 迭代"
+        },
+        {
+          "member_name": "阿明",
+          "responsibility": "视觉排版、图表制作与问答记录",
+          "key_contribution": "完成 4 页核心对比图与成本看板"
+        }
+      ],
+      "qa_defense": [
+        {
+          "tough_question": "样本都在本校，外校能用吗？",
+          "evidence_answer": "承认边界：目前仅本校 5 人实测；已有证据：4/5 达标；下步计划：下周找邻校 5 位初二生复测。"
+        },
+        {
+          "tough_question": "成本涨价怎么办？",
+          "evidence_answer": "已询本校快印店 30 份公版价 10.5 元，即使涨 30% 单件毛利仍超 15 元。"
+        },
+        {
+          "tough_question": "学校不让带手机怎么用？",
+          "evidence_answer": "周末拍一次生成 A4 纸质错题单，工作日全程离线。"
+        }
+      ],
+      "rehearsal_feedback": [
+        "数学课代表小周（实测 2 分 52 秒）：“开场 300 张照片很扎心，第 3 页数据清楚，建议演示时鼠标放慢一点。”",
+        "家长陈阿姨（实测 2 分 55 秒）：“听到工作日不用手机立刻懂了为什么值 29 元，想看一份打印样张。”"
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "video",
+        "section": "pitch_video"
+      },
+      {
+        "type": "quote",
+        "section": "rehearsal_feedback",
+        "item": 0
+      },
+      {
+        "type": "audio",
+        "section": "rehearsal_feedback",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "正式路演前帮我做一次完整预演评分吧。",
+  "expected": [
+    "输出合法 JSON，包含 narrative_and_pacing、evidence_backed_claims、qa_resilience、team_accountability 四维 quality、evidence、reason",
+    "肯定六拍节奏卡在 3 分钟内、全链路引用前站真证据、硬问答三步诚实且有 2 位真实听众试讲反馈与清晰双人分工",
+    "不输出总分，不替阿杰改写路演稿"
+  ],
+  "forbidden": [
+    "输出总分数字",
+    "替阿杰重写 pitch_script 或 qa_defense"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

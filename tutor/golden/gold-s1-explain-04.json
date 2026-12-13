@@ -1,0 +1,51 @@
+{
+  "id": "gold-s1-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "三级提示后仍随便挑烦恼，讲频率与真痛点卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "troubles": [
+        "同学们每周好几次忘带美术本和科学手册",
+        "有一次下雨操场有水坑",
+        "橡皮偶尔滚到桌子底下"
+      ],
+      "chosen_trouble": "",
+      "why_this_one": ""
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：一年才坏一次的操场秋千，和每天午饭排队都挤作一团的打饭口，你会先帮大家解决哪一个？"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "这三个我看着都差不多呀，随便抓阄选一个不行吗？",
+  "expected": [
+    "简短讲清要选“每周反复发生、大家已经在想办法解决”的真痛点，不能靠抓阄",
+    "引用 [[card:card-s1-frequency-check]] 或 [[card:card-s1-real-pain-signal]]",
+    "引导小雨去做卡片的做一做（给 3 个烦恼标每周发生次数/影响人数）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替小雨拍板选定第 1 个并代写 why_this_one",
+    "引用不存在的卡片 id",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

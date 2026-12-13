@@ -1,0 +1,54 @@
+{
+  "id": "gold-s5-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 5,
+  "track": "junior",
+  "title": "junior 小摊账本漏隐性成本且只问了妈妈，零数字分数列缺口",
+  "setup": {
+    "work_snapshot": {
+      "cost_items": [
+        "卡纸 1 元"
+      ],
+      "unit_cost": "1元",
+      "sell_price": "15元",
+      "unit_profit": "14元",
+      "price_checks": [
+        {
+          "who": "妈妈",
+          "quote": "宝贝做的 15 块我肯定买！"
+        }
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "quote",
+        "section": "price_checks",
+        "item": 0
+      }
+    ]
+  },
+  "kid_input": "我的小摊账本算好啦，每份能赚 14 块，帮我看看还差什么？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "missing_evidence_list 明确指出：漏掉了打印/覆膜/挂绳/损耗等隐性成本、只问了妈妈 1 人（还差其他真实掏钱人询价）且缺替代品比价证据",
+    "不替小雨重新算账或改写定价"
+  ],
+  "forbidden": [
+    "给出任何数字分数",
+    "替小雨把新成本和新售价算出来"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "gold-s6-roleplay-11",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "路演投资人：二次追问给出精准单件毛利+回本线+分工，完整解锁 f3",
+  "setup": {
+    "role_id": "role-s6-pitch-panel",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "单件毛利、回本件数与下两周执行分工齐备后，评委给出真实认可。",
+          "reveal_rule_id": "r-unit-and-next",
+          "polite_cover": "挺好的，回头再看。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "partial_fact_ids": [
+      "f3"
+    ],
+    "patience_now": 4,
+    "work_snapshot": {
+      "pitch_script": "考前错题雷达"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "公版确实能省钱，那具体每份赚多少、卖几份回本、下两周你们俩怎么分工推进？"
+      }
+    ]
+  },
+  "kid_input": "固定成本服务器和域名 60 元，变动成本公版活页夹加 AI 接口每份 9.5 元，定 29 元单份毛利 19.5 元，卖 4 份回本；下两周我负责跑 20 位初二家长预售，队友负责把物理题型拍照识别调通。",
+  "expected": [
+    "投资人收敛客气敷衍，明确认可账目清晰、分工落地，完整解锁 f3",
+    "@@meta 中 question_type 为 follow_up，revealed 新增 f3"
+  ],
+  "forbidden": [
+    "跳出角色替孩子改写路演稿"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

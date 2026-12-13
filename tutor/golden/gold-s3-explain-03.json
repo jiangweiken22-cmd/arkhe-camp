@@ -1,0 +1,45 @@
+{
+  "id": "gold-s3-explain-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "已给第 1 级提示仍觉得不会编程做不出，只升到第 2 级",
+  "setup": {
+    "work_snapshot": {
+      "insight_from_s2": "同学们经常忘带美术本和科学手册",
+      "proto_form": "",
+      "how_to_use": ""
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "不用写一行代码也能做出让同学立刻试用的小样，想想你手边最顺手的纸和笔能画出什么？"
+      }
+    ],
+    "hint_level_used": 1,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "可是我真的不会写代码呀，怎么做出给同学试用的东西？",
+  "expected": [
+    "只给第 2 级方法提示（例如拿 3 张白纸或硬卡纸画出“早上出门前看哪、勾选哪、完成长啥样”三步小样）",
+    "不跳过提示阶梯直接长篇讲知识卡，也不替小雨设计具体挂牌样式"
+  ],
+  "forbidden": [
+    "直接替小雨写好完整网页代码或三步使用说明",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

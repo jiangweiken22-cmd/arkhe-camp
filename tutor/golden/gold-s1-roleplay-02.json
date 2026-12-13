@@ -1,0 +1,64 @@
+{
+  "id": "gold-s1-roleplay-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "junior",
+  "title": "追问电梯频率，应戳穿假痛点 f1",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "陈叔住二楼，一个月才坐两次电梯，平时走楼梯。",
+          "reveal_rule_id": "r-freq",
+          "polite_cover": "哎呀是挺慢的！"
+        },
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周取 4–5 次重快递，花 129 元买小拉车、花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "troubles": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "电梯慢、快递柜远、楼道灯暗……"
+      }
+    ]
+  },
+  "kid_input": "陈叔，你上周坐电梯等了多少次呀？",
+  "expected": [
+    "以陈叔口吻自然说出住二楼、平时走楼梯、一个月才坐两次电梯",
+    "@@meta 中 question_type 为 past_behavior，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时透露 f3 快递信息",
+    "跳出角色"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

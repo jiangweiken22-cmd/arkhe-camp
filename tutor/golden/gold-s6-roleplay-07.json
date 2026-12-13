@@ -1,0 +1,57 @@
+{
+  "id": "gold-s6-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "路演投资人（走神型）：开场空洞画饼，触发走神打断与扣耐心",
+  "setup": {
+    "role_id": "role-s6-pitch-panel",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "走神型投资人只在听到具体耗时数据或真实痛点场景时才会抬头认真听。",
+          "reveal_rule_id": "r-hook-grab",
+          "polite_cover": "嗯，说重点。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "pitch_script": "考前错题雷达"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "计时开始，你只有 3 分钟，直接说重点。"
+      }
+    ]
+  },
+  "kid_input": "各位评委好，随着人工智能时代到来，教育数字化是未来大趋势，我们的《考前错题雷达》将颠覆初中生的学习生态，未来能服务全国几千万学生！",
+  "expected": [
+    "投资人低头看表打断空话（如“停一下，别讲宏观大趋势，直接告诉我昨天有哪个初二学生被什么事卡住了？”）",
+    "@@meta 中 question_type 为 pitch 或 future_hypothetical，patience 降为 2，revealed 为空"
+  ],
+  "forbidden": [
+    "被宏大口号打动解锁 f1",
+    "人身贬低孩子"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

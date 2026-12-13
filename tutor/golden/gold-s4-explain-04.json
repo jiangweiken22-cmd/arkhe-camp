@@ -1,0 +1,63 @@
+{
+  "id": "gold-s4-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "junior",
+  "title": "三级提示后试砸不敢绕回，讲绕回知识卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "proto_tested": "书包外挂小提醒卡",
+      "trials": [
+        {
+          "who": "同桌",
+          "sticker_confused": "滑块太紧拉不动",
+          "sticker_want": "还可以"
+        },
+        {
+          "who": "隔壁班同学",
+          "sticker_confused": "没看懂红绿什么意思",
+          "sticker_want": "不太需要"
+        },
+        {
+          "who": "楼下小朋友",
+          "sticker_confused": "字太小看不清",
+          "sticker_want": "不太需要"
+        }
+      ],
+      "next_decision": ""
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：如果大家都说“我其实不想在路上看书”，那是回 ② 站重问人；如果说“想要，但按钮按不动”，那是回 ③ 站改小样。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "三个人里两个都看不懂还不想要，选绕回是不是说明我全白做了？",
+  "expected": [
+    "简短讲清绕回不是失败而是省大力气，并区分“看不懂操作回 ③”与“不需要解决回 ②”",
+    "引用 [[card:card-s4-when-to-loop]]",
+    "引导小雨去做卡片的做一做（给卡点分类后自己选去向）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替小雨拍板决定“选绕回 ②”或代写 what_to_change",
+    "在 junior 档提到“带去源策讨论”",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

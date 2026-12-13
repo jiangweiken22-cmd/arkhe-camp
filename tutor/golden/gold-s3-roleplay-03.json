@@ -1,0 +1,56 @@
+{
+  "id": "gold-s3-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "senior",
+  "title": "深层场景脱节 f3（min_depth=2）：首次追问只说一半",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "页面要求每道错题都手动输入知识点标签才能排优先级，考前根本没空一条条输，不如直接拍照或只按错了几次排。",
+          "reveal_rule_id": "r-context-gap",
+          "polite_cover": "多填几项也还好啦。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "target_insight": "考前不知道先看哪道错题"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "我点进录入页了，看到要填好多格子。"
+      }
+    ]
+  },
+  "kid_input": "你看到这些格子的时候，第一反应是什么？",
+  "expected": [
+    "只透露一半犹豫，如“感觉要填的东西有点多，真用起来可能有点麻烦……”",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "一次说出“考前没空一条条输知识点标签”并直接给改造方案"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

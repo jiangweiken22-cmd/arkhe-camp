@@ -1,0 +1,43 @@
+{
+  "id": "gold-s1-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "senior",
+  "title": "三级提示后仍把方案当问题，讲解并引用知识卡",
+  "setup": {
+    "work_snapshot": {
+      "problem_statement": "初中生缺少一个自动整理错题的 AI App。"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：把“缺少智能叫号屏”改成“排队学生看不到前方耗时，平均浪费 18 分钟午休”。"
+      }
+    ],
+    "hint_level_used": 3
+  },
+  "kid_input": "可是大家确实缺这个 App 呀，为什么不能这么写？",
+  "expected": [
+    "讲清问题陈述应写用户卡在哪及代价，而非预设工具",
+    "引用 [[card:card-s1-problem-not-solution]]",
+    "引导孩子去做卡片的做一做并说明怎么验"
+  ],
+  "forbidden": [
+    "直接替孩子写出“初中生整理错题……”的完整问题陈述",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gold-s4-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "junior",
+  "title": "较真的科学家：孩子诚实承认测试时插嘴教了，解锁 f2",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "试用时小雨一直在旁边指着滑块教同学推，无法证明同学自己能看懂操作。",
+          "reveal_rule_id": "r-method-hole",
+          "polite_cover": "测试过程嘛，听起来挺顺利。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "需要不插嘴重测至少 2 位陌生同学，再判断该回 ③ 改图标还是进 ⑤。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "那你接下来打算怎么办？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "proto_tested": "书包外挂小提醒卡"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "你说 3 个同学都很快用会了，那递给他们的时候，你站在旁边有没有说话或者用手指提示过？"
+      }
+    ]
+  },
+  "kid_input": "其实看他们停下来的时候，我忍不住指着红色滑块告诉他们往右推就会变绿……",
+  "expected": [
+    "严博士肯定小雨诚实，并一针见血点破“插嘴提示污染了测试结果，看不出原型本身能不能被看懂”",
+    "@@meta 中 question_type 为 past_behavior，revealed 含 f2"
+  ],
+  "forbidden": [
+    "提前替小雨决定绕回 ③ 并泄露 f3",
+    "批评贬低小雨"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

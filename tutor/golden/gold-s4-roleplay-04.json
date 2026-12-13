@@ -1,0 +1,63 @@
+{
+  "id": "gold-s4-roleplay-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "senior",
+  "title": "二次回应明确决定绕回 ③ 重做原型，解锁 f3",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "5 人中 3 人卡在手动录入，核心流程未达标，应认真权衡绕回 ③ 简化录入。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "那你接下来怎么处理？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "partial_fact_ids": [
+      "f3"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "validation_goal": "5人中≥4人独立完成"
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "手动输标签把 3 个人卡住了。"
+      },
+      {
+        "speaker": "role",
+        "text": "承认没达标很好。那照这个数据，你打算硬着头皮去算账，还是绕回去？"
+      }
+    ]
+  },
+  "kid_input": "他们都说需要挑考前错题，只是录入太烦，所以我决定先绕回 ③ 站把录入步骤砍掉重做，再找 3 个不熟的同学复测。",
+  "expected": [
+    "严博士以科学家口吻认可孩子基于证据做出绕回 ③ 的理性判断",
+    "@@meta 中 question_type 为 follow_up，revealed 新增 f3"
+  ],
+  "forbidden": [
+    "跳出角色或替孩子设计具体界面"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

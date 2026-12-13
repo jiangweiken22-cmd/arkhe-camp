@@ -1,0 +1,46 @@
+{
+  "id": "gold-s3-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 3,
+  "track": "junior",
+  "title": "junior 传了照片但缺使用步骤，零数字分数只列缺口清单",
+  "setup": {
+    "work_snapshot": {
+      "insight_from_s2": "同学老忘带美术本和科学手册",
+      "proto_form": "纸模型/手绘图",
+      "proto_media": "书包外挂提醒卡纸模照片",
+      "how_to_use": []
+    },
+    "evidence_list": [
+      {
+        "type": "photo",
+        "section": "proto_media",
+        "item": 0
+      }
+    ]
+  },
+  "kid_input": "我拍完纸模型上传啦，看看还差什么？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "missing_evidence_list 明确指出还缺“怎么用（3 步说明）”，否则别人拿到图不知道怎么点怎么看",
+    "鼓励小雨已经动手做出实物小样并拍照，不替小雨代写 3 步说明"
+  ],
+  "forbidden": [
+    "给出任何数字分数",
+    "替小雨写好完整的 3 步使用说明"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

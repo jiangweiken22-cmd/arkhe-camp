@@ -1,0 +1,72 @@
+{
+  "id": "gold-s1-review-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 1,
+  "track": "senior",
+  "title": "senior 完整 ① 站作品含现场证据，给 4 维预估分与缺口",
+  "setup": {
+    "work_snapshot": {
+      "candidate_problems": [
+        "初二学生期中考前翻 300+ 张错题照片找不到先复习哪道",
+        "二楼食堂 12:10 排队看不到窗口耗时",
+        "操场储物架雨天淋湿篮球"
+      ],
+      "problem_statement": "初二走读与住校生在月考前 3 天复习数学错题时，手机相册或错题本堆积 200–300 题，平均花 45 分钟翻找仍不知道先看哪 10 道高频错题。",
+      "one_line_vision": "让初二学生考前 5 分钟不再盲翻相册，而是直接拿到最该重做的 10 道错题。",
+      "why_now": "本学期起学校放开周末手机拍卷且教辅题量增加，全班 42 人里已有 29 人用相册存错题但考前翻不动。",
+      "field_observations": [
+        {
+          "scene": "周一晚自习教室后排观察",
+          "observation": "同班 3 位同学考前翻手机相册和打印卷平均 35 分钟，最后只抄了 2 道题就放弃。",
+          "current_cost": "家长花 38 元/学期买错题打印机或每晚耗费 40 分钟"
+        },
+        {
+          "scene": "周三午休走廊随机问两位隔壁班同学",
+          "observation": "两人均表示相册里 200 多张错题图从未按薄弱点复盘。",
+          "current_cost": "月考同类题再次失分 8–12 分"
+        }
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "photo",
+        "section": "field_observations",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "field_observations",
+        "item": 0
+      },
+      {
+        "type": "audio",
+        "section": "field_observations",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "提交前帮我预演一下 ① 站评分吧。",
+  "expected": [
+    "输出合法 JSON，包含 problem_clarity、pain_severity、vision_focus、why_now_grounding 四个维度的 quality、evidence、reason",
+    "给予扎实维度合理高预估分，并客观指出 why_now 里的“42 人里 29 人”若缺原始统计截图/文件可补充证据",
+    "不输出总分，不替阿杰改写句子"
+  ],
+  "forbidden": [
+    "输出加权总分数字（总分由系统计算）",
+    "替阿杰重写 problem_statement 或 why_now"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

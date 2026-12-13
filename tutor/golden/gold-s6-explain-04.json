@@ -1,0 +1,46 @@
+{
+  "id": "gold-s6-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 6,
+  "track": "junior",
+  "title": "三级提示后仍怕被校长问倒，讲问答接招卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "pitch_story": "书包外挂小提醒卡，帮同学不再忘带美术本。",
+      "qa_prep": []
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：被问“全校 800 人都会用吗”，不瞎吹“肯定会”，而是说“目前只测了 6 位同学，其中 4 位愿意用，下周想先在一个班试”。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "万一校长问我“挂书包外面下雨淋坏怎么办”，我还没试过雨天，是不是就答不上来砸锅了？",
+  "expected": [
+    "简短讲清遇到没测过的硬问题别硬杠、别编造，按“承认边界 + 已有证据 + 下步验证计划”三步接招",
+    "引用 [[card:card-s6-handle-tough-qa]]",
+    "引导小雨去做卡片的做一做（挑 2–3 个最怕被问的问题按三步法写进 qa_prep）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替小雨写好整套问答预案成品",
+    "引用不存在的卡片 id",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

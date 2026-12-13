@@ -1,0 +1,46 @@
+{
+  "id": "gold-s1-explain-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "已给第 1 级提示仍想不出烦恼，只升到第 2 级方法提示",
+  "setup": {
+    "work_snapshot": {
+      "troubles": [],
+      "chosen_trouble": "",
+      "why_this_one": ""
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "别急着空想，回想一下昨天从早上背书包出门到放学回家，哪一刻你或者同学皱过眉头？"
+      }
+    ],
+    "hint_level_used": 1,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "我还是想不出来呀，感觉身边没什么大烦恼。",
+  "expected": [
+    "只给第 2 级方法提示（例如挑校门口、教室课桌、家里书包旁三个地点各盯 5 分钟记录皱眉瞬间）",
+    "不直接跳过第 2 级去讲整张知识卡",
+    "不替小雨编造 3 个具体烦恼"
+  ],
+  "forbidden": [
+    "替小雨列出“忘带作业、水杯漏水、排队太长”等可直接抄交的 3 个烦恼",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

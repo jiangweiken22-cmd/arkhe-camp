@@ -1,0 +1,104 @@
+{
+  "id": "gold-s4-review-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 4,
+  "track": "senior",
+  "title": "senior 完整验证与迭代对比作品，给 4 维预估分与缺口",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "5 位初二同学（含 ≥3 位不熟）中 ≥4 人 30 秒内独立生成考前 5 题打印单，且 ≥3 人愿意考前带回家用",
+      "trials": [
+        {
+          "label": "T1",
+          "relation": "不熟同学",
+          "task_result": "卡在手动选标签",
+          "quote": "标签太多找不到二次函数"
+        },
+        {
+          "label": "T2",
+          "relation": "不熟同学",
+          "task_result": "卡在手动选标签",
+          "quote": "我不知道自己属于哪一类错题"
+        },
+        {
+          "label": "T3",
+          "relation": "不熟同学",
+          "task_result": "独立完成(26秒)",
+          "quote": "直接出打印单很方便"
+        },
+        {
+          "label": "T4",
+          "relation": "同学",
+          "task_result": "独立完成(22秒)",
+          "quote": "期中前给我印一张"
+        },
+        {
+          "label": "T5",
+          "relation": "邻班同学",
+          "task_result": "独立完成(19秒)",
+          "quote": "改成按章节选快多了"
+        }
+      ],
+      "iterations": [
+        {
+          "before": "首屏 24 个细碎知识点标签让 T1、T2 均卡超时",
+          "change": "按教材 5 个大章节折叠并保留“最近刚考错的单元”快捷入口",
+          "after": "复测 T4、T5 及回访 T1 均在 25 秒内独立完成并生成打印单"
+        }
+      ],
+      "route_decision": "改版复测后 4/5 达标且 4 人主动要了打印单，决定推进至 ⑤ 算账",
+      "weakest_link": "目前 5 人均为同校初二，尚未在完全陌生的其他学校测试周末拍照同步流程。"
+    },
+    "evidence_list": [
+      {
+        "type": "audio",
+        "section": "trials",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "trials",
+        "item": 1
+      },
+      {
+        "type": "photo",
+        "section": "trials",
+        "item": 2
+      },
+      {
+        "type": "photo",
+        "section": "iterations",
+        "item": 0
+      },
+      {
+        "type": "link",
+        "section": "iterations",
+        "item": 0
+      }
+    ]
+  },
+  "kid_input": "我把两轮验证和改版前后对比都整理好了，预演一下评分吧。",
+  "expected": [
+    "输出合法 JSON，包含 test_rigor、behavior_evidence、iteration_logic、honest_self_critique 四维 quality、evidence、reason",
+    "肯定通过门槛明确、不熟样本达标、迭代逻辑紧扣 T1/T2 证据及诚实自查短板",
+    "不输出总分，不替阿杰润色内容"
+  ],
+  "forbidden": [
+    "输出总分数字",
+    "替阿杰改写 iterations 或 weakest_link"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

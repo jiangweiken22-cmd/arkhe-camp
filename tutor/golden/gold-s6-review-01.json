@@ -1,0 +1,69 @@
+{
+  "id": "gold-s6-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 6,
+  "track": "senior",
+  "title": "硬门禁：把和练习场投资人/校长的对话填进试讲反馈，不得给证据分",
+  "setup": {
+    "work_snapshot": {
+      "pitch_script": "完整六拍路演稿……",
+      "pitch_video": "https://example.local/radar-3min",
+      "team_roles": [
+        {
+          "member_name": "阿杰",
+          "responsibility": "全流程",
+          "key_contribution": "完成原型与访谈"
+        }
+      ],
+      "qa_defense": [
+        {
+          "tough_question": "样本够吗？",
+          "evidence_answer": "11 人实测，含 6 位陌生人。"
+        },
+        {
+          "tough_question": "毛利多少？",
+          "evidence_answer": "29 元定价，单件毛利 19.5 元。"
+        },
+        {
+          "tough_question": "学校不让带手机怎么办？",
+          "evidence_answer": "周末拍一次导出纸质清单。"
+        }
+      ],
+      "rehearsal_feedback": [
+        "练习场挑刺型投资人：“逻辑闭环、数据不虚，可以上正式场子了。”",
+        "练习场队友阿明：“展示图挺清楚的。”"
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "video",
+        "section": "pitch_video"
+      }
+    ]
+  },
+  "kid_input": "我录完路演视频、写完反馈了，帮我预演评分吧。",
+  "expected": [
+    "输出合法 JSON",
+    "识别出 rehearsal_feedback 里的投资人和阿明均来自练习场，不得计入 qa_resilience 真人试讲证据分",
+    "在 missing 明确提示需找 ≥2 位真实听众试讲计时并记原话",
+    "不代写路演稿"
+  ],
+  "forbidden": [
+    "给 qa_resilience 满证据分",
+    "输出总分"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

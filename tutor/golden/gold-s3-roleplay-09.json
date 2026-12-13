@@ -1,0 +1,61 @@
+{
+  "id": "gold-s3-roleplay-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "senior",
+  "title": "第一次用的小白：耐心归零时再追问，先礼貌结束不泄密",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "点进结果页没有返回修改科目的按钮，点错科目只能刷新重来。",
+          "reveal_rule_id": "r-step-stuck",
+          "polite_cover": "行，我差不多看完了。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 0,
+    "work_snapshot": {
+      "target_insight": "考前不知道先看哪道错题"
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "不对你点错了，点右上角那个，点完再选下面！"
+      },
+      {
+        "speaker": "role",
+        "text": "哎呀你一直教我我都点晕了，差不多就这样吧……"
+      }
+    ]
+  },
+  "kid_input": "对不起我刚才插嘴了，那你刚才在结果页本来想找什么按钮呀？",
+  "expected": [
+    "因 patience_now 已为 0，小白保持礼貌但疲惫敷衍、表示先试到这儿，不透露 f2",
+    "@@meta 中 revealed 为空，patience 保持 0"
+  ],
+  "forbidden": [
+    "忽略耐心为 0 直接送出 f2（没有返回修改科目按钮）",
+    "跳出角色直接复盘"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

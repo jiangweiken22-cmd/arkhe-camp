@@ -1,0 +1,47 @@
+{
+  "id": "gold-s5-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "junior",
+  "title": "三级提示后仍一被砍价就想降价，讲价值回应卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "unit_cost": "4.5元",
+      "sell_price": "12元",
+      "unit_profit": "7.5元"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：顾客嫌 15 元手工书签贵时，先问他平时拿什么夹书，再说清“磁吸不掉页省得找半天”。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "阿姨一说“文具店便利贴才几块钱”，我就慌了想改成 5 块，怎么办呀？",
+  "expected": [
+    "简短讲清一听嫌贵就降价会越卖越亏，要先对照替代品讲清省下的麻烦和价值",
+    "引用 [[card:card-x-price-value-story]] 或 [[card:card-s5-price-anchor]]",
+    "引导小雨去做卡片的做一做（自己写一句 ≤30 字的价值回应句）并说明怎么验一验（找 1 位家长或练习场试讲）"
+  ],
+  "forbidden": [
+    "直接替小雨写好《书包小提醒》的完整价值回应话术成品",
+    "引用不存在的卡片 id",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

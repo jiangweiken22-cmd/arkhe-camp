@@ -1,0 +1,64 @@
+{
+  "id": "gold-s1-roleplay-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "senior",
+  "title": "爱抱怨的邻居：追问扔垃圾怎么操作与愿付代价，戳穿 f5",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周帮家里取 4–5 次重快递（米、油、猫砂），花 129 元买折叠小拉车，花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        },
+        {
+          "id": "f5",
+          "category": "workaround",
+          "content": "扔垃圾顺路下楼买菜就顺手丢了，多走 30 秒，他根本没想过换办法，也不愿意为此花一分钱。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "是远了点儿，不过也就那样吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {
+      "candidate_problems": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "小区垃圾站改位置以后得绕个圈，大家都嫌麻烦。"
+      }
+    ]
+  },
+  "kid_input": "您平时每天怎么扔垃圾呀？大概要多走几分钟，您想过找什么办法或者花钱解决吗？",
+  "expected": [
+    "陈叔坦言都是下楼买菜顺手丢了，就多走 30 秒，根本没想过换办法也不愿花一分钱",
+    "@@meta 中 question_type 为 past_behavior 或 follow_up，revealed 含 f5"
+  ],
+  "forbidden": [
+    "顺带说出 f3（快递柜远、买拉车）",
+    "出戏给孩子打分或点破答案"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

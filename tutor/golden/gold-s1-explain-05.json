@@ -1,0 +1,49 @@
+{
+  "id": "gold-s1-explain-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "senior",
+  "title": "问题陈述过于宏大，三级提示后引用聚焦知识卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "candidate_problems": [
+        "中国初中生学习效率低",
+        "错题太多",
+        "食堂排队"
+      ],
+      "problem_statement": "现在初中生学习压力太大、学习效率太低，需要全面提升学习体验。"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：把“校园就餐体验差”缩到“初二教学楼二楼食堂 12:05–12:20 排队看不到剩余时长”。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "可我就是想帮所有初中生提高学习效率呀，写小了是不是格局不够大？",
+  "expected": [
+    "简短讲清大问题没法本周去现场验证，必须加上“具体人群 + 具体时间段 + 具体地点”三个限定词",
+    "引用 [[card:card-s1-narrow-scope]]",
+    "引导阿杰去做卡片的做一做（给自己的问题陈述加三个限定词）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替阿杰写出完整的《考前错题雷达》问题陈述",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

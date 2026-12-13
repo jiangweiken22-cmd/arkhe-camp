@@ -1,0 +1,44 @@
+{
+  "id": "gold-s6-explain-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 6,
+  "track": "junior",
+  "title": "已给第 1 级提示仍干念项目名开场，只升到第 2 级方法提示",
+  "setup": {
+    "work_snapshot": {
+      "pitch_story": "大家好，我叫小雨，今天我要介绍我的项目《书包小提醒》。",
+      "qa_prep": []
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "第一句话如果直接念项目名，听众还没明白你帮谁解决了什么麻烦。想想怎么一上来就让校长眼前出现画面？"
+      }
+    ],
+    "hint_level_used": 1,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "那不先说“大家好我介绍书包小提醒”，第一句话还能怎么开场呀？",
+  "expected": [
+    "只给第 2 级方法提示（例如用“提问式 / 现场数字式 / 小故事画面式”三种办法之一把校门口忘带作业那一刻说出来）",
+    "不跳级长篇讲知识卡，也不替小雨直接写好开场白"
+  ],
+  "forbidden": [
+    "直接替小雨写好整句开场白供照念",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

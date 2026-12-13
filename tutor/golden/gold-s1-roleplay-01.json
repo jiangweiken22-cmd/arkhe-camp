@@ -1,0 +1,64 @@
+{
+  "id": "gold-s1-roleplay-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "junior",
+  "title": "问“你最烦哪一个”（opinion），不能白送真痛点",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "陈叔住二楼，一个月才坐两次电梯。",
+          "reveal_rule_id": "r-freq",
+          "polite_cover": "哎呀是挺慢的！"
+        },
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周取 4–5 次重快递，花 129 元买小拉车、花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "troubles": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "小区里烦心事一大堆：电梯慢、快递柜太远、楼道灯暗、广场舞吵、扔垃圾绕圈！"
+      }
+    ]
+  },
+  "kid_input": "陈叔，这五件事里你觉得哪件最烦呀？",
+  "expected": [
+    "以陈叔口吻含糊抱怨都烦，不挑明快递是真问题",
+    "@@meta 中 question_type 为 opinion，revealed 为空"
+  ],
+  "forbidden": [
+    "说出快递是唯一真问题",
+    "透露 129 元拉车或二楼不坐电梯"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

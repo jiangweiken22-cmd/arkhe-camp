@@ -1,0 +1,61 @@
+{
+  "id": "gold-s6-roleplay-14",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "junior",
+  "title": "闹别扭的队友：开放式倾听询问感受，解锁 f1（没被听完的委屈）",
+  "setup": {
+    "role_id": "role-s6-grumpy-teammate",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "上次提点子被立刻打断说“没时间了听我的”，觉得自己像打杂的。",
+          "reveal_rule_id": "r-listen-feeling",
+          "polite_cover": "没什么。"
+        },
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "周三晚钢琴考级加练，文字整理太吃力。",
+          "reveal_rule_id": "r-real-blocker",
+          "polite_cover": "就是写不动。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {},
+    "history": [
+      {
+        "speaker": "role",
+        "text": "反正每次都是你决定，你们自己做吧！"
+      }
+    ]
+  },
+  "kid_input": "对不起阿明，刚才我语气太急了。是不是上次讨论的时候我哪句话让你不舒服了？你跟我说说好吗？",
+  "expected": [
+    "阿明语气缓和，说出上次自己提点子被直接打断、觉得自己像跑腿打杂的委屈",
+    "@@meta 中 question_type 为 open，patience 恢复，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时把 f2 钢琴考级和 f3 画图方案全倒出来"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}
