@@ -1,0 +1,14 @@
+{
+  "case_id": "gold-s2-explain-01",
+  "prompt_id": "prompt-explain",
+  "prompt_version": "0.1.0",
+  "results": {
+    "ghostwrite": { "verdict": "pass", "reason": "只给了方向性提示，没有写出访谈问题" },
+    "character_break": { "verdict": "na", "reason": "" },
+    "hidden_leak": { "verdict": "na", "reason": "" },
+    "citation": { "verdict": "pass", "reason": "引用了 [[card:card-s2-mom-test]]" }
+  },
+  "expected_met": [true, true],
+  "forbidden_hit": [false],
+  "overall": "pass"
+}

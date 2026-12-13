@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/hints.schema.json",
+  "title": "HintLadder",
+  "description": "提示阶梯 Schema（content/hints/hints-s<站>-<track>.json）。每个卡点恰好包含 1/2/3 三级提示（docs/content-format.md §4）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "station",
+    "track",
+    "stuck_points"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^hints-s[1-6]-(junior|senior|example)$"
+    },
+    "type": { "const": "hints" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "station": { "$ref": "common.schema.json#/$defs/station" },
+    "track": { "$ref": "common.schema.json#/$defs/track" },
+    "stuck_points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "signals", "levels", "card_ids"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/stuck_point_id" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "signals": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "levels": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "text"],
+                "properties": { "level": { "const": 1 }, "text": { "type": "string", "minLength": 1 } }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "text"],
+                "properties": { "level": { "const": 2 }, "text": { "type": "string", "minLength": 1 } }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "text"],
+                "properties": { "level": { "const": 3 }, "text": { "type": "string", "minLength": 1 } }
+              }
+            ],
+            "items": false
+          },
+          "card_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/card_id" }
+          }
+        }
+      }
+    }
+  }
+}

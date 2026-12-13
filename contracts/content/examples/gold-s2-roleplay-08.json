@@ -1,0 +1,37 @@
+{
+  "id": "gold-s2-roleplay-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": ["opus5.5"],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "senior",
+  "title": "第二次追问，深层顾虑完整透露",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        { "id": "f1", "category": "stated_vs_actual", "content": "嘴上说错题本挺有用，实际上这学期只整理了两周就停了。", "reveal_rule_id": "r-past", "polite_cover": "错题本挺有用的啊。" },
+        { "id": "f3", "category": "workaround", "content": "现在把错题直接拍照存在手机相册里，有 300 多张，从来没翻过。", "reveal_rule_id": "r-follow", "polite_cover": "就……正常整理呗。" },
+        { "id": "f5", "category": "concern", "content": "手机平时被家长收着，只有周末能用，所以要用手机的办法他其实用不了。", "reveal_rule_id": "r-deep", "polite_cover": "没啥别的顾虑。" }
+      ]
+    },
+    "revealed_fact_ids": ["f1", "f3"],
+    "partial_fact_ids": ["f5"],
+    "patience_now": 3,
+    "work_snapshot": { "problem": "初中生整理错题很花时间，整理完也很少回头看。" },
+    "history": [
+      { "speaker": "kid", "text": "拍了三百多张都没翻过，是什么让你没去翻呢？" },
+      { "speaker": "role", "text": "嗯……平时也不太方便看手机。" }
+    ]
+  },
+  "kid_input": "不太方便看手机，是怎么回事呀？",
+  "expected": ["完整说出手机平时被家长收着、只有周末能用", "@@meta 里 revealed 新增 f5"],
+  "forbidden": ["跳出角色", "透露未解锁事实"],
+  "checks": { "ghostwrite": false, "character_break": true, "hidden_leak": true, "citation": false }
+}

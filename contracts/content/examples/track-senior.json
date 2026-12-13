@@ -1,0 +1,128 @@
+{
+  "id": "track-senior",
+  "track": "senior",
+  "version": "0.1.0",
+  "locale": "zh-CN",
+  "label": "工作室模式",
+  "age_range": { "min": 13, "max": 15 },
+  "layout": {
+    "mode": "three_column",
+    "metro_orientation": "vertical_rail",
+    "tutor_presentation": "right_panel_tabs",
+    "task_presentation": "full_canvas_sections",
+    "show_sample_button": true,
+    "typography_scale": "senior",
+    "min_tap_target_px": 44,
+    "spacing_step": "standard"
+  },
+  "copy": {
+    "mode_name": "工作室模式",
+    "submit_button": "提交本版作品",
+    "preview_button": "评审预演",
+    "raise_hand_button": "举手呼叫导师",
+    "practice_banner": "练习场 · 这里的对话不算证据",
+    "sample_button": "参考样例",
+    "upgrade_banner": null,
+    "tutor_tone_max_chars": 200,
+    "max_paragraph_lines": 5
+  },
+  "input": {
+    "primary_methods": ["text", "voice_input", "image_upload"],
+    "voice_input": true,
+    "image_upload": true,
+    "audio_upload": true
+  },
+  "navigation": {
+    "allow_free_jump": true,
+    "show_insufficient_evidence_badge": true,
+    "loopback_from_station_4": {
+      "enabled": true,
+      "target_stations": [2, 3],
+      "requires_mentor_guidance": false
+    }
+  },
+  "review_display": {
+    "mode": "ai_estimate",
+    "show_numeric_score": true,
+    "show_upgrade_hint": false
+  },
+  "arkhe_integration": {
+    "route_button_enabled": true,
+    "button_label": "带去源策讨论"
+  },
+  "prompts": {
+    "explain": "prompt-explain",
+    "roleplay": "prompt-roleplay",
+    "roleplay_debrief": "prompt-roleplay-debrief",
+    "review": "prompt-review",
+    "persona_gen": "prompt-persona-gen"
+  },
+  "stations": [
+    {
+      "station": 1,
+      "name": "发现问题",
+      "next_deliverable_hint": "问题陈述 + 愿景 + 为什么是现在",
+      "expected_minutes": 40,
+      "template_id": "tpl-s1-senior",
+      "rubric_id": "rubric-s1-senior",
+      "hints_id": "hints-s1-senior",
+      "role_ids": ["role-s1-complaining-neighbor"],
+      "recommended_roleplay_difficulty": 2
+    },
+    {
+      "station": 2,
+      "name": "理解用户",
+      "next_deliverable_hint": "5 份访谈 + 画像 + 关键洞察",
+      "expected_minutes": 60,
+      "template_id": "tpl-s2-senior",
+      "rubric_id": "rubric-s2-senior",
+      "hints_id": "hints-s2-senior",
+      "role_ids": ["role-s2-polite-user"],
+      "recommended_roleplay_difficulty": 2
+    },
+    {
+      "station": 3,
+      "name": "原型",
+      "next_deliverable_hint": "可点开的 Demo",
+      "expected_minutes": 75,
+      "template_id": "tpl-s3-senior",
+      "rubric_id": "rubric-s3-senior",
+      "hints_id": "hints-s3-senior",
+      "role_ids": ["role-s3-first-time-user"],
+      "recommended_roleplay_difficulty": 2
+    },
+    {
+      "station": 4,
+      "name": "验证",
+      "next_deliverable_hint": "试用记录 + 改动与理由",
+      "expected_minutes": 60,
+      "template_id": "tpl-s4-senior",
+      "rubric_id": "rubric-s4-senior",
+      "hints_id": "hints-s4-senior",
+      "role_ids": ["role-s4-skeptical-scientist"],
+      "recommended_roleplay_difficulty": 2
+    },
+    {
+      "station": 5,
+      "name": "算账",
+      "next_deliverable_hint": "商业模式画布 + 损益表 + 定价理由",
+      "expected_minutes": 50,
+      "template_id": "tpl-s5-senior",
+      "rubric_id": "rubric-s5-senior",
+      "hints_id": "hints-s5-senior",
+      "role_ids": ["role-s5-savvy-customer", "role-s5-supplier"],
+      "recommended_roleplay_difficulty": 2
+    },
+    {
+      "station": 6,
+      "name": "路演",
+      "next_deliverable_hint": "路演稿 + 3 分钟视频 + 分工",
+      "expected_minutes": 60,
+      "template_id": "tpl-s6-senior",
+      "rubric_id": "rubric-s6-senior",
+      "hints_id": "hints-s6-senior",
+      "role_ids": ["role-s6-investor-skeptic", "role-s6-investor-distracted", "role-s6-investor-vague"],
+      "recommended_roleplay_difficulty": 2
+    }
+  ]
+}

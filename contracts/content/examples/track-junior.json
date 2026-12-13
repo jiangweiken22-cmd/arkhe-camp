@@ -1,0 +1,128 @@
+{
+  "id": "track-junior",
+  "track": "junior",
+  "version": "0.1.0",
+  "locale": "zh-CN",
+  "label": "探险模式",
+  "age_range": { "min": 9, "max": 12 },
+  "layout": {
+    "mode": "single_column",
+    "metro_orientation": "horizontal_bar",
+    "tutor_presentation": "floating_avatar_drawer",
+    "task_presentation": "one_task_per_card",
+    "show_sample_button": true,
+    "typography_scale": "junior",
+    "min_tap_target_px": 56,
+    "spacing_step": "relaxed"
+  },
+  "copy": {
+    "mode_name": "探险模式",
+    "submit_button": "交这一站的作品",
+    "preview_button": "看看还差什么",
+    "raise_hand_button": "举手找真人导师",
+    "practice_banner": "练习场 · 这里的对话不算证据",
+    "sample_button": "看看别人怎么做",
+    "upgrade_banner": "这一站做得真扎实，想试试工作室模式吗？",
+    "tutor_tone_max_chars": 80,
+    "max_paragraph_lines": 3
+  },
+  "input": {
+    "primary_methods": ["voice_input", "image_upload", "text"],
+    "voice_input": true,
+    "image_upload": true,
+    "audio_upload": true
+  },
+  "navigation": {
+    "allow_free_jump": false,
+    "show_insufficient_evidence_badge": true,
+    "loopback_from_station_4": {
+      "enabled": true,
+      "target_stations": [2, 3],
+      "requires_mentor_guidance": true
+    }
+  },
+  "review_display": {
+    "mode": "missing_evidence_only",
+    "show_numeric_score": false,
+    "show_upgrade_hint": true
+  },
+  "arkhe_integration": {
+    "route_button_enabled": false,
+    "button_label": "带去源策讨论"
+  },
+  "prompts": {
+    "explain": "prompt-explain",
+    "roleplay": "prompt-roleplay",
+    "roleplay_debrief": "prompt-roleplay-debrief",
+    "review": "prompt-review",
+    "persona_gen": "prompt-persona-gen"
+  },
+  "stations": [
+    {
+      "station": 1,
+      "name": "发现问题",
+      "next_deliverable_hint": "选定 1 个身边的烦恼",
+      "expected_minutes": 30,
+      "template_id": "tpl-s1-junior",
+      "rubric_id": "rubric-s1-junior",
+      "hints_id": "hints-s1-junior",
+      "role_ids": ["role-s1-complaining-neighbor"],
+      "recommended_roleplay_difficulty": 1
+    },
+    {
+      "station": 2,
+      "name": "理解用户",
+      "next_deliverable_hint": "问 3 个人，每人记 3 句原话",
+      "expected_minutes": 45,
+      "template_id": "tpl-s2-junior",
+      "rubric_id": "rubric-s2-junior",
+      "hints_id": "hints-s2-junior",
+      "role_ids": ["role-s2-polite-user"],
+      "recommended_roleplay_difficulty": 1
+    },
+    {
+      "station": 3,
+      "name": "原型",
+      "next_deliverable_hint": "画图或搭积木并拍照上传",
+      "expected_minutes": 45,
+      "template_id": "tpl-s3-junior",
+      "rubric_id": "rubric-s3-junior",
+      "hints_id": "hints-s3-junior",
+      "role_ids": ["role-s3-first-time-user"],
+      "recommended_roleplay_difficulty": 1
+    },
+    {
+      "station": 4,
+      "name": "验证",
+      "next_deliverable_hint": "请 3 个人试用并贴纸记录",
+      "expected_minutes": 45,
+      "template_id": "tpl-s4-junior",
+      "rubric_id": "rubric-s4-junior",
+      "hints_id": "hints-s4-junior",
+      "role_ids": ["role-s4-skeptical-scientist"],
+      "recommended_roleplay_difficulty": 1
+    },
+    {
+      "station": 5,
+      "name": "算账",
+      "next_deliverable_hint": "写清成本、卖价和赚多少",
+      "expected_minutes": 35,
+      "template_id": "tpl-s5-junior",
+      "rubric_id": "rubric-s5-junior",
+      "hints_id": "hints-s5-junior",
+      "role_ids": ["role-s5-savvy-customer"],
+      "recommended_roleplay_difficulty": 1
+    },
+    {
+      "station": 6,
+      "name": "路演",
+      "next_deliverable_hint": "录一段 1 分钟讲解视频",
+      "expected_minutes": 40,
+      "template_id": "tpl-s6-junior",
+      "rubric_id": "rubric-s6-junior",
+      "hints_id": "hints-s6-junior",
+      "role_ids": ["role-s6-curious-principal"],
+      "recommended_roleplay_difficulty": 1
+    }
+  ]
+}

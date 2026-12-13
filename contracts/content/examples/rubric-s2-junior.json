@@ -1,0 +1,82 @@
+{
+  "id": "rubric-s2-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": ["opus5.5"],
+  "station": 2,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": { "junior": "missing_evidence_only", "senior": "ai_estimate" },
+  "dimensions": [
+    {
+      "id": "right_people",
+      "name": "找对了人",
+      "weight": 0.25,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        { "level": 0, "descriptor": "没问人，或问的人和这个烦恼没关系" },
+        { "level": 1, "descriptor": "问了人，但只有 1 个人真的遇到过这个烦恼" },
+        { "level": 2, "descriptor": "3 个人都遇到过这个烦恼" },
+        { "level": 3, "descriptor": "3 个人都遇到过，而且不全是好朋友（比如有家人、别班同学、大人）" }
+      ],
+      "evidence": {
+        "accepted_types": ["quote", "audio", "photo"],
+        "levels": [
+          { "level": 0, "descriptor": "看不出问过谁" },
+          { "level": 1, "descriptor": "写了是谁，但没有原话或录音能看出他遇到过" },
+          { "level": 2, "descriptor": "每个人都有原话或录音说明他遇到过" }
+        ]
+      },
+      "template_section_ids": ["interviews"],
+      "missing_hint": { "junior": "再找一个真的遇到过这个烦恼的人，最好不是你的好朋友", "senior": "受访者与问题相关性不足" }
+    },
+    {
+      "id": "real_quotes",
+      "name": "听到了真话",
+      "weight": 0.45,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        { "level": 0, "descriptor": "没有记下别人说的话，只写了自己的想法" },
+        { "level": 1, "descriptor": "记下了话，但大多是“好呀”“不错”这类客气话，或是自己总结的话" },
+        { "level": 2, "descriptor": "至少有 3 句讲到对方真实经历的原话" },
+        { "level": 3, "descriptor": "每个人都有讲真实经历的原话，能看出发生在什么时候、后来怎么办" }
+      ],
+      "evidence": {
+        "accepted_types": ["quote", "audio", "photo"],
+        "levels": [
+          { "level": 0, "descriptor": "没有证据" },
+          { "level": 1, "descriptor": "有 1–2 个人的原话或录音" },
+          { "level": 2, "descriptor": "3 个人都有原话或录音" }
+        ]
+      },
+      "template_section_ids": ["questions", "interviews"],
+      "missing_hint": { "junior": "还差几个人的原话，记得把他们说的话一字不改地写下来", "senior": "原话证据不足 3 人" }
+    },
+    {
+      "id": "my_finding",
+      "name": "我的发现",
+      "weight": 0.30,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        { "level": 0, "descriptor": "没写发现" },
+        { "level": 1, "descriptor": "写的是访谈前就知道的事，或只是重复烦恼本身" },
+        { "level": 2, "descriptor": "写出了一个原来没想到的发现" },
+        { "level": 3, "descriptor": "写出了原来没想到的发现，并说清是从谁的哪句话看出来的" }
+      ],
+      "evidence": {
+        "accepted_types": ["quote", "audio"],
+        "levels": [
+          { "level": 0, "descriptor": "发现和记下的原话对不上" },
+          { "level": 1, "descriptor": "有 1 句原话能支持这个发现" },
+          { "level": 2, "descriptor": "有 2 个人以上的原话能支持这个发现" }
+        ]
+      },
+      "template_section_ids": ["surprise", "interviews"],
+      "missing_hint": { "junior": "说说你的发现是从谁的哪句话看出来的", "senior": "发现缺少原话支撑" }
+    }
+  ]
+}

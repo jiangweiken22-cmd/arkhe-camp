@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s2-persona",
+  "title": "用户画像从访谈里长出来",
+  "summary": "画像是把几位受访者的共同点拼成一个典型的人，每一条都要有出处。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    2
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "画像不是想象出来的一个人，是把你几位受访者的共同点拼起来的一个典型。\n\n三栏就够：他是谁、他现在怎么做、他最痛的是什么。每一栏后面标上依据来自哪几位受访者，写代号就行。\n\n只有一位受访者支撑的条目先别写进画像，它更可能是个例外，写进去会让画像变形。",
+  "key_points": [
+    "画像是共同点的拼合，不是虚构角色",
+    "三栏：他是谁、他怎么做、他最痛什么",
+    "每条都要标来源，单人支撑的先别写"
+  ],
+  "do_it": {
+    "text": "写出画像三栏，每栏后面标上来自哪几位受访者。",
+    "produces": "一份有出处的用户画像",
+    "target_section_id": "persona_who",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ② 站量规的“用户画像”维度检查。",
+    "pass_signal": "画像每一条都有至少 2 位受访者支撑，标不出来源的条目已经删掉。",
+    "rubric_dimension_ids": [
+      "persona"
+    ]
+  },
+  "example": {
+    "bad": "用户是一个初中生，平时喜欢玩手机，想要方便好用的工具",
+    "good": "U1、U3、U5 都是六点半出门，早餐最先被砍掉；U2 有人做早餐，不算在内"
+  },
+  "related_cards": [
+    "card-s2-insight",
+    "card-s2-record-quotes"
+  ]
+}

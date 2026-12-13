@@ -1,0 +1,52 @@
+{
+  "id": "card-x-ai-is-not-user",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "AI 扮演的用户不是真用户",
+  "summary": "练习场能帮你练怎么问，但 AI 说的话不能当证据，真话只能去问真人。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "练习场里的「客气的用户」会配合你，你说什么它都能接住。真人不会。它会告诉你哪句问得好，真人只用行动告诉你。\n\nAI 说出来的话是生成的，不是谁真实经历过的。把它当证据，等于拿自己写的答案当考卷。\n\n练习场只用来练怎么问。真话必须去问真人，并且记下真人的原话。",
+  "key_points": [
+    "练习场是练习场，记下的对话永远不算证据",
+    "AI 的回答没有真实经历做底，不能当访谈",
+    "练完就去问真人，练的价值只在真话里体现"
+  ],
+  "do_it": {
+    "text": "打开练习场和「客气的用户」练一次，再用同样的问题问 1 个真人。",
+    "produces": "两边的回答对比：真人说了、AI 没说的一件事",
+    "target_section_id": "interviews",
+    "tool": "工作台练习场（客气的用户）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "对比两边的回答，找出真人说了而 AI 没说的一件事。",
+    "pass_signal": "你写下了一件具体的事——时间、做法或顾虑，而它在 AI 那场练习里从没出现过。"
+  },
+  "example": {
+    "bad": "AI 说这个点子挺好，说明用户是认可的",
+    "good": "AI 说好只是设定，真话得去问 3 个真人上周实际怎么做的"
+  },
+  "related_cards": [
+    "card-s2-mom-test",
+    "card-x-ai-transcribe"
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/role.schema.json",
+  "title": "RoleplayRoleCard",
+  "description": "陪练角色卡 Schema（content/roles/role-s<站>-<英文短名>.json，docs/content-format.md §5）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "name",
+    "station",
+    "tracks",
+    "skill",
+    "public_profile",
+    "hidden_card",
+    "reveal_rules",
+    "patience",
+    "difficulty_levels",
+    "end_conditions",
+    "debrief",
+    "character_rules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^role-s[1-6]-[a-z0-9-]+$"
+    },
+    "type": { "const": "role" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "station": { "$ref": "common.schema.json#/$defs/station" },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "skill": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "public_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "display_name_template",
+        "avatar",
+        "one_liner",
+        "context_source",
+        "opening_line",
+        "kid_goal"
+      ],
+      "properties": {
+        "display_name_template": { "type": "string", "minLength": 1 },
+        "avatar": { "type": "string", "minLength": 1 },
+        "one_liner": { "type": "string", "minLength": 1 },
+        "context_source": { "type": "string", "enum": ["fixed", "from_station_1"] },
+        "fixed_context": { "type": "string", "minLength": 1 },
+        "opening_line": { "type": "string", "minLength": 1 },
+        "kid_goal": { "type": "string", "minLength": 1 }
+      },
+      "if": {
+        "properties": { "context_source": { "const": "fixed" } },
+        "required": ["context_source"]
+      },
+      "then": {
+        "required": ["fixed_context"]
+      }
+    },
+    "hidden_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["fixed", "generated"] },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/hidden_fact" }
+        },
+        "generation_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prompt_id", "required_categories", "facts_count"],
+          "properties": {
+            "prompt_id": { "type": "string", "pattern": "^prompt-[a-z0-9-]+$" },
+            "required_categories": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "real_behavior",
+                  "real_pain",
+                  "workaround",
+                  "cost",
+                  "concern",
+                  "stated_vs_actual"
+                ]
+              }
+            },
+            "facts_count": { "type": "integer", "minimum": 1, "maximum": 10 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "fixed" } }, "required": ["mode"] },
+          "then": { "required": ["facts"] }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "generated" } }, "required": ["mode"] },
+          "then": { "required": ["generation_spec"] }
+        }
+      ]
+    },
+    "reveal_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "unlocked_by", "requires_topic", "min_depth", "behavior"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "unlocked_by": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/question_type" }
+          },
+          "requires_topic": { "type": "boolean" },
+          "min_depth": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "behavior": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "patience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "costs", "recover", "at_zero"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "costs": { "$ref": "#/$defs/question_int_map" },
+        "recover": { "$ref": "#/$defs/question_int_map" },
+        "at_zero": { "type": "string", "minLength": 1 }
+      }
+    },
+    "difficulty_levels": { "$ref": "#/$defs/difficulty_levels_array" },
+    "track_overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "junior": { "$ref": "#/$defs/track_override" },
+        "senior": { "$ref": "#/$defs/track_override" }
+      }
+    },
+    "end_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "message"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["turns_exhausted", "all_revealed", "kid_ends", "patience_zero_streak"]
+          },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "debrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensions", "junior_style", "senior_style", "next_step_card_ids"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "measure", "show_to"],
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/section_id" },
+              "name": { "type": "string", "minLength": 1 },
+              "measure": { "type": "string", "minLength": 1 },
+              "show_to": { "$ref": "common.schema.json#/$defs/tracks" }
+            }
+          }
+        },
+        "junior_style": { "type": "string", "minLength": 1 },
+        "senior_style": { "type": "string", "minLength": 1 },
+        "next_step_card_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/card_id" }
+        }
+      }
+    },
+    "character_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stay_in_character", "break_allowed_when", "break_marker", "never"],
+      "properties": {
+        "stay_in_character": { "const": true },
+        "break_allowed_when": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "break_marker": { "type": "string", "minLength": 1 },
+        "never": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "question_int_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "past_behavior": { "type": "integer", "minimum": 0 },
+        "open": { "type": "integer", "minimum": 0 },
+        "follow_up": { "type": "integer", "minimum": 0 },
+        "closed": { "type": "integer", "minimum": 0 },
+        "opinion": { "type": "integer", "minimum": 0 },
+        "future_hypothetical": { "type": "integer", "minimum": 0 },
+        "leading": { "type": "integer", "minimum": 0 },
+        "pitch": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "difficulty_level_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "label", "max_turns", "patience_start", "verbosity", "coach_nudges", "facts_count"],
+      "properties": {
+        "level": { "type": "integer", "enum": [1, 2, 3] },
+        "label": { "type": "string", "minLength": 1 },
+        "max_turns": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "patience_start": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "verbosity": { "type": "string", "enum": ["chatty", "normal", "terse"] },
+        "coach_nudges": { "type": "boolean" },
+        "facts_count": { "type": "integer", "minimum": 1, "maximum": 10 }
+      }
+    },
+    "difficulty_levels_array": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        { "allOf": [{ "$ref": "#/$defs/difficulty_level_item" }, { "properties": { "level": { "const": 1 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/difficulty_level_item" }, { "properties": { "level": { "const": 2 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/difficulty_level_item" }, { "properties": { "level": { "const": 3 } } }] }
+      ],
+      "items": false
+    },
+    "track_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "public_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "display_name_template": { "type": "string", "minLength": 1 },
+            "avatar": { "type": "string", "minLength": 1 },
+            "one_liner": { "type": "string", "minLength": 1 },
+            "fixed_context": { "type": "string", "minLength": 1 },
+            "opening_line": { "type": "string", "minLength": 1 },
+            "kid_goal": { "type": "string", "minLength": 1 }
+          }
+        },
+        "difficulty_levels": { "$ref": "#/$defs/difficulty_levels_array" }
+      }
+    }
+  }
+}
