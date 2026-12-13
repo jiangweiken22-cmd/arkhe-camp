@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/template.schema.json",
+  "title": "WorkTemplate",
+  "description": "作品模板 Schema（content/templates/tpl-s<站>-<track>.json）。repeat_group 不允许嵌套；repeat_group 上的 evidence_slot 按每一组计（docs/content-format.md §3）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "station",
+    "track",
+    "title",
+    "intro",
+    "sections",
+    "submit_rule"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^tpl-s[1-6]-(junior|senior|example)$"
+    },
+    "type": { "const": "template" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "station": { "$ref": "common.schema.json#/$defs/station" },
+    "track": { "$ref": "common.schema.json#/$defs/track" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "intro": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "submit_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_section_ids", "min_evidence_count"],
+      "properties": {
+        "required_section_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/section_id" }
+        },
+        "min_evidence_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "description": "虚构的填好示例，键对应 section.id；须使用与示例项目不同的话题。"
+    }
+  },
+  "$defs": {
+    "evidence_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "证据上传位；写在 repeat_group 上时按“每一组”计，如每次访谈至少 1 份真人证据。",
+      "required": ["accepted_types", "min"],
+      "properties": {
+        "accepted_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/valid_evidence_type" },
+          "not": { "contains": { "const": "practice_transcript" } }
+        },
+        "min": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sub_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "repeat_group 子字段（禁止再嵌套 repeat_group）。",
+      "required": ["id", "label", "field_type", "required"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/section_id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "help": { "type": "string", "maxLength": 120 },
+        "field_type": {
+          "type": "string",
+          "enum": ["text", "longtext", "list", "quote_list", "choice", "image", "audio", "link"]
+        },
+        "required": { "type": "boolean" },
+        "placeholder": { "type": "string", "maxLength": 120 },
+        "voice_input": { "type": "boolean" },
+        "min_items": { "type": "integer", "minimum": 0 },
+        "max_items": { "type": "integer", "minimum": 1 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence_slot": { "$ref": "#/$defs/evidence_slot" }
+      },
+      "if": {
+        "properties": { "field_type": { "const": "choice" } },
+        "required": ["field_type"]
+      },
+      "then": {
+        "required": ["options"]
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "field_type", "required"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/section_id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "help": { "type": "string", "maxLength": 120 },
+        "field_type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "longtext",
+            "list",
+            "quote_list",
+            "choice",
+            "image",
+            "audio",
+            "link",
+            "repeat_group"
+          ]
+        },
+        "required": { "type": "boolean" },
+        "placeholder": { "type": "string", "maxLength": 120 },
+        "voice_input": { "type": "boolean" },
+        "min_items": { "type": "integer", "minimum": 0 },
+        "max_items": { "type": "integer", "minimum": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sub_section" }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence_slot": { "$ref": "#/$defs/evidence_slot" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "field_type": { "const": "repeat_group" } },
+            "required": ["field_type"]
+          },
+          "then": {
+            "required": ["fields"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "field_type": { "const": "choice" } },
+            "required": ["field_type"]
+          },
+          "then": {
+            "required": ["options"]
+          }
+        }
+      ]
+    }
+  }
+}

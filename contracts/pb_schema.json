@@ -1,0 +1,1915 @@
+[
+  {
+    "id": "_pb_users_auth_",
+    "name": "users",
+    "type": "auth",
+    "system": false,
+    "listRule": "(@request.auth.id != \"\" && (id = @request.auth.id || role = \"mentor\")) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "(@request.auth.id != \"\" && (id = @request.auth.id || role = \"mentor\")) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.body.role = \"kid\" && @request.body.mentors:isset = false) || @request.auth.role = \"admin\"",
+    "updateRule": "(id = @request.auth.id && @request.body.role:changed = false && @request.body.track:changed = false && @request.body.birth_year:changed = false && @request.body.mentors:changed = false) || (@request.auth.role = \"mentor\" && role = \"kid\" && @request.body.role:changed = false && @request.body.mentors:changed = false && @request.body.birth_year:changed = false && @request.body.email:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "manageRule": null,
+    "authRule": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "required": true,
+        "hidden": true,
+        "presentable": false,
+        "system": true,
+        "min": 8,
+        "max": 0,
+        "cost": 0,
+        "pattern": ""
+      },
+      {
+        "name": "tokenKey",
+        "type": "text",
+        "required": true,
+        "hidden": true,
+        "presentable": false,
+        "min": 30,
+        "max": 60,
+        "pattern": "",
+        "autogeneratePattern": "[a-zA-Z0-9]{50}",
+        "primaryKey": false,
+        "system": true
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "exceptDomains": null,
+        "onlyDomains": null
+      },
+      {
+        "name": "emailVisibility",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "system": true
+      },
+      {
+        "name": "verified",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "system": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 255,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "avatar",
+        "type": "file",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSelect": 1,
+        "maxSize": 0,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/svg+xml",
+          "image/gif",
+          "image/webp"
+        ],
+        "thumbs": [],
+        "protected": false
+      },
+      {
+        "name": "role",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "kid",
+          "mentor",
+          "admin"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "track",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "junior",
+          "senior"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "birth_year",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 2000,
+        "max": 2035,
+        "onlyInt": true
+      },
+      {
+        "name": "mentors",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 5,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
+      "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''"
+    ],
+    "passwordAuth": {
+      "enabled": true,
+      "identityFields": [
+        "email"
+      ]
+    }
+  },
+  {
+    "id": "pbc_yw_projects",
+    "name": "projects",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\"",
+    "updateRule": "(owner = @request.auth.id && @request.body.owner:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 60,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "current_station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "active",
+          "archived"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_projects_owner_status` ON `projects` (`owner`, `status`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_stations",
+    "name": "stations",
+    "type": "base",
+    "system": false,
+    "listRule": "project.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "project.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && @request.auth.role = \"kid\" && project.owner = @request.auth.id && status = \"active\" && return_count = 0 && hint_level_max = 0",
+    "updateRule": "(project.owner = @request.auth.id && (status = \"active\" || status = \"returned\") && @request.body.status = \"submitted\" && @request.body.project:changed = false && @request.body.station:changed = false && @request.body.return_count:changed = false && @request.body.hint_level_max:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "active",
+          "submitted",
+          "returned",
+          "passed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "started_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "return_count",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "hint_level_max",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 3,
+        "onlyInt": true
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_stations_project_station` ON `stations` (`project`, `station`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_submissions",
+    "name": "submissions",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && station.project.owner = @request.auth.id && status = \"draft\" && claimed_by = \"\"",
+    "updateRule": "(owner = @request.auth.id && status = \"draft\" && @request.body.owner:changed = false && @request.body.station:changed = false && @request.body.version:changed = false && @request.body.claimed_by:changed = false && @request.body.claimed_at:changed = false && (@request.body.status:changed = false || @request.body.status = \"submitted\")) || (@request.auth.role = \"mentor\" && status = \"submitted\" && (claimed_by = \"\" || claimed_by = @request.auth.id) && (@request.body.claimed_by:changed = false || @request.body.claimed_by = @request.auth.id || @request.body.claimed_by = \"\") && (@request.body.status:changed = false || @request.body.status = \"returned\" || @request.body.status = \"passed\") && @request.body.owner:changed = false && @request.body.station:changed = false && @request.body.version:changed = false && @request.body.content:changed = false && @request.body.attachments:changed = false && @request.body.template_id:changed = false && @request.body.template_version:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "(owner = @request.auth.id && status = \"draft\") || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "station",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_stations",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "template_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "template_version",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "content",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "attachments",
+        "type": "file",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSelect": 20,
+        "maxSize": 20971520,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/heic",
+          "audio/mpeg",
+          "audio/mp4",
+          "audio/webm",
+          "audio/wav",
+          "video/mp4",
+          "video/quicktime",
+          "video/webm",
+          "application/pdf",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "text/csv"
+        ],
+        "thumbs": [],
+        "protected": true
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "draft",
+          "submitted",
+          "returned",
+          "passed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "submitted_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "claimed_by",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "claimed_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_submissions_station_version` ON `submissions` (`station`, `version`)",
+      "CREATE INDEX `idx_submissions_queue` ON `submissions` (`status`, `claimed_by`, `submitted_at`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_evidence",
+    "name": "evidence",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && submission.owner = @request.auth.id && submission.status = \"draft\" && @request.body.type != \"practice_transcript\"",
+    "updateRule": "owner = @request.auth.id && submission.status = \"draft\" && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.type != \"practice_transcript\"",
+    "deleteRule": "(owner = @request.auth.id && submission.status = \"draft\") || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "submission",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_submissions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "quote",
+          "audio",
+          "photo",
+          "video",
+          "file",
+          "link",
+          "decision_summary"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "section",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "item",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "text",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 2000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "speaker",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 40,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "file",
+        "type": "file",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSelect": 1,
+        "maxSize": 52428800,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/heic",
+          "audio/mpeg",
+          "audio/mp4",
+          "audio/webm",
+          "audio/wav",
+          "video/mp4",
+          "video/quicktime",
+          "video/webm",
+          "application/pdf",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "text/csv"
+        ],
+        "thumbs": [],
+        "protected": true
+      },
+      {
+        "name": "url",
+        "type": "url",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "exceptDomains": null,
+        "onlyDomains": null
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_evidence_submission_section` ON `evidence` (`submission`, `section`, `item`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_tutor_sessions",
+    "name": "tutor_sessions",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "mode",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "explain",
+          "roleplay",
+          "preview"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "prompt_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "prompt_version",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "model",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "role_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "difficulty",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 3,
+        "onlyInt": true
+      },
+      {
+        "name": "public_profile",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "hidden_card",
+        "type": "json",
+        "required": false,
+        "hidden": true,
+        "presentable": false,
+        "maxSize": 50000
+      },
+      {
+        "name": "messages",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "state",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "hint_level_used",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 3,
+        "onlyInt": true
+      },
+      {
+        "name": "debrief",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "submission",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_submissions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "ended",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "end_type",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 40,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_tutor_sessions_project_station_mode` ON `tutor_sessions` (`project`, `station`, `mode`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_rubric_scores",
+    "name": "rubric_scores",
+    "type": "base",
+    "system": false,
+    "listRule": "submission.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "submission.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.role = \"mentor\" && scorer_type = \"mentor\" && scorer = @request.auth.id && (submission.claimed_by = \"\" || submission.claimed_by = @request.auth.id)) || @request.auth.role = \"admin\"",
+    "updateRule": "(@request.auth.role = \"mentor\" && scorer_type = \"mentor\" && scorer = @request.auth.id && @request.body.submission:changed = false && @request.body.scorer:changed = false && @request.body.scorer_type:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "submission",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_submissions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "scorer_type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "ai_estimate",
+          "mentor"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "scorer",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "rubric_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "rubric_version",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "dimensions",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": true
+      },
+      {
+        "name": "missing_evidence_list",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "prompt_version",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "tutor_session",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_tutor_sessions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_rubric_scores_one_preview` ON `rubric_scores` (`submission`) WHERE `scorer_type` = 'ai_estimate'",
+      "CREATE UNIQUE INDEX `idx_rubric_scores_one_mentor` ON `rubric_scores` (`submission`, `scorer`) WHERE `scorer_type` = 'mentor'"
+    ]
+  },
+  {
+    "id": "pbc_yw_feedback",
+    "name": "feedback",
+    "type": "base",
+    "system": false,
+    "listRule": "submission.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "submission.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "author = @request.auth.id && ((@request.auth.role = \"mentor\" && kind != \"reply\" && (submission.claimed_by = \"\" || submission.claimed_by = @request.auth.id)) || (submission.owner = @request.auth.id && kind = \"reply\" && decision = \"\")) || @request.auth.role = \"admin\"",
+    "updateRule": "(author = @request.auth.id && @request.body.submission:changed = false && @request.body.author:changed = false && @request.body.kind:changed = false && @request.body.decision:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "author = @request.auth.id || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "submission",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_submissions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "author",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "kind",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "annotation",
+          "comment",
+          "reply"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "anchor",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 10000
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 4000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "decision",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "returned",
+          "passed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_feedback_submission_created` ON `feedback` (`submission`, `created`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_hand_raises",
+    "name": "hand_raises",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && project.owner = @request.auth.id && reason = \"kid_raised\" && status = \"open\" && claimed_by = \"\") || @request.auth.role = \"admin\"",
+    "updateRule": "(owner = @request.auth.id && @request.body.status = \"resolved\" && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.station:changed = false && @request.body.reason:changed = false && @request.body.claimed_by:changed = false && @request.body.claimed_at:changed = false) || (@request.auth.role = \"mentor\" && status = \"open\" && claimed_by = \"\" && @request.body.claimed_by = @request.auth.id && @request.body.status = \"claimed\" && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.station:changed = false && @request.body.reason:changed = false) || (@request.auth.role = \"mentor\" && claimed_by = @request.auth.id && (@request.body.claimed_by:changed = false || @request.body.claimed_by = @request.auth.id || @request.body.claimed_by = \"\") && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.station:changed = false && @request.body.reason:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "reason",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "kid_raised",
+          "red_light"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 500,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "open",
+          "claimed",
+          "resolved"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "claimed_by",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "claimed_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "resolved_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "tutor_session",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_tutor_sessions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_hand_raises_queue` ON `hand_raises` (`status`, `claimed_by`, `created`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_mentor_messages",
+    "name": "mentor_messages",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && project.owner = @request.auth.id && sender = @request.auth.id && meeting_url = \"\") || (@request.auth.role = \"mentor\" && sender = @request.auth.id) || @request.auth.role = \"admin\"",
+    "updateRule": "(sender = @request.auth.id && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.sender:changed = false && @request.body.hand_raise:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "sender",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "hand_raise",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_hand_raises",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 4000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "meeting_url",
+        "type": "url",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "exceptDomains": null,
+        "onlyDomains": null
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_mentor_messages_project_created` ON `mentor_messages` (`project`, `created`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_content_items",
+    "name": "content_items",
+    "type": "base",
+    "system": false,
+    "listRule": "(@request.auth.id != \"\" && status = \"published\") || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "(@request.auth.id != \"\" && status = \"published\") || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.role = \"admin\"",
+    "updateRule": "(@request.auth.role = \"mentor\" && @request.body.content_id:changed = false && @request.body.content_type:changed = false && @request.body.version:changed = false && @request.body.locale:changed = false && @request.body.payload:changed = false && @request.body.authors:changed = false && @request.body.publish_gate_ok:changed = false && (@request.body.status != \"published\" || publish_gate_ok = true)) || (@request.auth.role = \"admin\" && (@request.body.status != \"published\" || publish_gate_ok = true))",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "content_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "content_type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "card",
+          "rubric",
+          "template",
+          "hints",
+          "role"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "version",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "draft",
+          "reviewed",
+          "published",
+          "archived"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "locale",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 16,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 300,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "stations",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "maxSelect": 6
+      },
+      {
+        "name": "tracks",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "junior",
+          "senior"
+        ],
+        "maxSelect": 2
+      },
+      {
+        "name": "domain",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "ai",
+          "ai_tools",
+          "business",
+          "market",
+          "strategy",
+          "people",
+          "business_plan",
+          "aesthetics",
+          "vision"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "strand",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "main",
+          "ai_thread",
+          "aesthetics_thread"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "difficulty",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "intro",
+          "advanced"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "payload",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 2000000
+      },
+      {
+        "name": "authors",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 10000
+      },
+      {
+        "name": "reviewed_by",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 10,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "reviewed_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "review_note",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "published_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "publish_gate_ok",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_content_items_content_id` ON `content_items` (`content_id`)",
+      "CREATE INDEX `idx_content_items_type_status` ON `content_items` (`content_type`, `status`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_card_usages",
+    "name": "card_usages",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && project.owner = @request.auth.id",
+    "updateRule": "(owner = @request.auth.id && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.station:changed = false && @request.body.card_id:changed = false && @request.body.domain:changed = false) || @request.auth.role = \"admin\"",
+    "deleteRule": "owner = @request.auth.id || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "card_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "domain",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "ai",
+          "ai_tools",
+          "business",
+          "market",
+          "strategy",
+          "people",
+          "business_plan",
+          "aesthetics",
+          "vision"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "submission",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_submissions",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "verified_by_kid",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "verified_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_card_usages_project_station_card` ON `card_usages` (`project`, `station`, `card_id`)"
+    ]
+  }
+]

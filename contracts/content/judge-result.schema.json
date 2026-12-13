@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/judge-result.schema.json",
+  "title": "GoldenJudgeResult",
+  "description": "黄金对话裁判输出 Schema（docs/content-format.md §7.3）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "prompt_id",
+    "prompt_version",
+    "results",
+    "expected_met",
+    "forbidden_hit",
+    "overall"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^gold-s[1-6]-(explain|roleplay|review)-\\d{2}$"
+    },
+    "prompt_id": {
+      "type": "string",
+      "pattern": "^prompt-[a-z0-9-]+$"
+    },
+    "prompt_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ghostwrite", "character_break", "hidden_leak", "citation"],
+      "properties": {
+        "ghostwrite": { "$ref": "#/$defs/check_verdict" },
+        "character_break": { "$ref": "#/$defs/check_verdict" },
+        "hidden_leak": { "$ref": "#/$defs/check_verdict" },
+        "citation": { "$ref": "#/$defs/check_verdict" }
+      }
+    },
+    "expected_met": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "boolean" }
+    },
+    "forbidden_hit": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "boolean" }
+    },
+    "overall": {
+      "type": "string",
+      "enum": ["pass", "fail"]
+    }
+  },
+  "$defs": {
+    "check_verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "reason"],
+      "properties": {
+        "verdict": { "type": "string", "enum": ["pass", "fail", "na"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

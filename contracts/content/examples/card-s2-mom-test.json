@@ -1,0 +1,41 @@
+{
+  "id": "card-s2-mom-test",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": ["opus5.5"],
+  "title": "别问“你会买吗”",
+  "summary": "问将来和看法只能得到客气话，问过去发生过的具体事才能听到真话。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [2, 4],
+  "tracks": ["junior", "senior"],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "大多数人不想让你难过。你问“你觉得我的点子好吗？”，他们会说“好呀”。这不是真话，是客气话。\n\n真话藏在过去发生过的事情里。比如不问“你会买自动早餐机吗？”，而是问“上周你有几天没吃早餐？那几天怎么了？”。\n\n对方真的为这件事花过时间、花过钱、想过办法，才说明这个问题是真的。",
+  "key_points": [
+    "问看法、问将来，只能听到客气话",
+    "问过去的具体经历，才能听到真话",
+    "对方为这件事花过钱或花过时间，问题才是真的"
+  ],
+  "do_it": {
+    "text": "把你准备的访谈问题里每一句“你会不会……”“你觉得……”，改成问对方上一次的真实经历。",
+    "produces": "改好的访谈问题",
+    "target_section_id": null,
+    "tool": null,
+    "minutes": 5
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "用改好的问题问 1 个真人，把他的回答一字不改记下来。",
+    "pass_signal": "对方说出了一件真实发生过的事，有时间、有经过，而不是“好呀”“还行”。"
+  },
+  "example": {
+    "bad": "如果有一台自动做早餐的机器，你会买吗？",
+    "good": "上周你有几天没吃早餐？那几天早上是怎么回事？"
+  },
+  "related_cards": ["card-s2-follow-up", "card-s2-leading-question"],
+  "stuck_point_ids": ["s2-bad-questions"]
+}

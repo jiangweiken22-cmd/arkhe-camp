@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/rubric.schema.json",
+  "title": "Rubric",
+  "description": "量规 Schema（content/rubrics/rubric-s<站>-<track>.json）。accepted_types 严禁包含 practice_transcript；所有维度 weight 之和须等于 1（由校验脚本精确复核）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "station",
+    "track",
+    "pass_score",
+    "display",
+    "dimensions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^rubric-s[1-6]-(junior|senior|example)$"
+    },
+    "type": { "const": "rubric" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "station": { "$ref": "common.schema.json#/$defs/station" },
+    "track": { "$ref": "common.schema.json#/$defs/track" },
+    "pass_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "upgrade_hint_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["junior", "senior"],
+      "properties": {
+        "junior": { "const": "missing_evidence_only" },
+        "senior": { "const": "ai_estimate" }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "正式量规为 3–5 个维度（简短示例可为 1 维）；所有维度 weight 之和必须等于 1。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "weight",
+          "evidence_weight",
+          "quality_levels",
+          "evidence",
+          "template_section_ids",
+          "missing_hint"
+        ],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/section_id" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "evidence_weight": { "type": "number", "minimum": 0.3, "maximum": 0.6 },
+          "quality_levels": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              { "$ref": "#/$defs/level_0" },
+              { "$ref": "#/$defs/level_1" },
+              { "$ref": "#/$defs/level_2" },
+              { "$ref": "#/$defs/level_3" }
+            ],
+            "items": false
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["accepted_types", "levels"],
+            "properties": {
+              "accepted_types": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "common.schema.json#/$defs/valid_evidence_type" },
+                "not": { "contains": { "const": "practice_transcript" } }
+              },
+              "levels": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "prefixItems": [
+                  { "$ref": "#/$defs/level_0" },
+                  { "$ref": "#/$defs/level_1" },
+                  { "$ref": "#/$defs/level_2" }
+                ],
+                "items": false
+              }
+            }
+          },
+          "template_section_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/section_id" }
+          },
+          "missing_hint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["junior", "senior"],
+            "properties": {
+              "junior": { "type": "string", "minLength": 1 },
+              "senior": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "level_0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "descriptor"],
+      "properties": { "level": { "const": 0 }, "descriptor": { "type": "string", "minLength": 1 } }
+    },
+    "level_1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "descriptor"],
+      "properties": { "level": { "const": 1 }, "descriptor": { "type": "string", "minLength": 1 } }
+    },
+    "level_2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "descriptor"],
+      "properties": { "level": { "const": 2 }, "descriptor": { "type": "string", "minLength": 1 } }
+    },
+    "level_3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "descriptor"],
+      "properties": { "level": { "const": 3 }, "descriptor": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

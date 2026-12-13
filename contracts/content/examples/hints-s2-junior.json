@@ -1,0 +1,24 @@
+{
+  "id": "hints-s2-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": ["opus5.5"],
+  "station": 2,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s2-bad-questions",
+      "label": "问题都在问看法或将来",
+      "signals": ["questions 里多数是“你觉得”“你会不会”“你喜欢”", "记下的原话多是“好呀”“不错”"],
+      "levels": [
+        { "level": 1, "text": "看看你的问题：它们是在问以前发生过的事，还是在问以后会怎样？" },
+        { "level": 2, "text": "试着用“上次……是什么时候？”开头，问对方真的经历过的一件事。" },
+        { "level": 3, "text": "换个例子：研究早餐的同学，把“你会买自动早餐机吗？”改成了“上周你有几天没吃早餐？那几天怎么了？”。你的问题也能这样改吗？" }
+      ],
+      "card_ids": ["card-s2-mom-test", "card-s2-leading-question"]
+    }
+  ]
+}

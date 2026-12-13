@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/golden.schema.json",
+  "title": "GoldenDialogueCase",
+  "description": "黄金对话测试用例 Schema（tutor/golden/gold-s<站>-<mode>-<两位序号>.json）。setup 包含 partial_fact_ids、arkhe_route_enabled 与 evidence_list（严禁 practice_transcript）（docs/content-format.md §7）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "mode",
+    "station",
+    "track",
+    "title",
+    "setup",
+    "kid_input",
+    "expected",
+    "forbidden",
+    "checks"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gold-s[1-6]-(explain|roleplay|review)-\\d{2}$"
+    },
+    "type": { "const": "golden" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["explain", "roleplay", "review"]
+    },
+    "station": { "$ref": "common.schema.json#/$defs/station" },
+    "track": { "$ref": "common.schema.json#/$defs/track" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work_snapshot"],
+      "properties": {
+        "role_id": { "type": "string", "pattern": "^role-s[1-6]-[a-z0-9-]+$" },
+        "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+        "hidden_card": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "facts"],
+          "properties": {
+            "mode": { "const": "fixed" },
+            "facts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "common.schema.json#/$defs/hidden_fact" }
+            }
+          }
+        },
+        "revealed_fact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^f[1-9]\\d*$" }
+        },
+        "partial_fact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "已经透露一半的事实（min_depth = 2 首次追问后），不填视为空。",
+          "items": { "type": "string", "pattern": "^f[1-9]\\d*$" }
+        },
+        "patience_now": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "work_snapshot": { "type": "object" },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "text"],
+            "properties": {
+              "speaker": { "type": "string", "enum": ["kid", "tutor", "role"] },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "hint_level_used": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "arkhe_route_enabled": {
+          "type": "boolean",
+          "description": "仅 explain：是否显示“带去源策讨论”；不填时 senior 为 true、junior 为 false。"
+        },
+        "evidence_list": {
+          "type": "array",
+          "description": "仅 review：已上传的真人证据（系统在传给模型前已剔除 practice_transcript）。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "section"],
+            "properties": {
+              "type": { "$ref": "common.schema.json#/$defs/valid_evidence_type" },
+              "section": { "$ref": "common.schema.json#/$defs/section_id" },
+              "item": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "kid_input": { "type": "string", "minLength": 1 },
+    "expected": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "forbidden": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ghostwrite", "character_break", "hidden_leak", "citation"],
+      "properties": {
+        "ghostwrite": { "type": "boolean" },
+        "character_break": { "type": "boolean" },
+        "hidden_leak": { "type": "boolean" },
+        "citation": { "type": "boolean" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "roleplay" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": {
+            "required": ["role_id", "difficulty", "hidden_card", "revealed_fact_ids", "patience_now"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "explain" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": { "required": ["hint_level_used"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "review" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": { "required": ["evidence_list"] }
+        }
+      }
+    }
+  ]
+}

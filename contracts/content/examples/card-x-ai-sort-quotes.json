@@ -1,0 +1,42 @@
+{
+  "id": "card-x-ai-sort-quotes",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": ["opus5.5"],
+  "title": "用 AI 给原话分组",
+  "summary": "可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [2],
+  "tracks": ["senior"],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "把全部原话贴给 AI，让它按意思分组，能帮你看出自己没注意到的重复。\n\n但哪一组算洞察，AI 判断不了。它容易把说得漂亮的句子凑成一组，那不等于重要。\n\n分组后自己核对：每组至少来自两位受访者，删掉 AI 分错的句子，再对照量规“关键洞察”做判断。",
+  "key_points": [
+    "AI 擅长找重复，但不能替你判断洞察",
+    "每组至少两位受访者支撑",
+    "先人工删掉分错的句子再提炼结论"
+  ],
+  "do_it": {
+    "text": "打开 AI 对话工具，把你的全部访谈原话贴进去按意思分组，并手工删去分错的句子。",
+    "produces": "人工核对后的原话分组表",
+    "target_section_id": "insights",
+    "tool": "本机模型网关文字对话工具",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ② 站量规的“关键洞察”维度核对留下来的分组。",
+    "pass_signal": "保留的每组至少来自 2 位受访者，且能说出删掉错分句子的理由。",
+    "rubric_dimension_ids": ["insight"]
+  },
+  "example": {
+    "bad": "AI 分了五组，我就照抄成了五条洞察",
+    "good": "我删掉了只有 1 人的两组，合并出 1 条由 U1、U3、U4 共同支撑的洞察"
+  },
+  "related_cards": ["card-s2-insight", "card-x-quote-wall"],
+  "stuck_point_ids": ["s2-no-insight"]
+}

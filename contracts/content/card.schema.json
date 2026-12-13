@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/card.schema.json",
+  "title": "KnowledgeCard",
+  "description": "知识卡 Schema（content/cards/card-*.json）。扁平目录 + 单文件多档位（tracks 标识适用档位）；do_it 与 check_it 必填，AI 类卡强制 do_it.tool 非空，禁止 tts_text 与 try_it（docs/content-format.md §1）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "title",
+    "summary",
+    "domain",
+    "strand",
+    "stations",
+    "tracks",
+    "difficulty",
+    "read_minutes",
+    "body_md",
+    "key_points",
+    "do_it",
+    "check_it"
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["tts_text"] },
+      { "required": ["try_it"] }
+    ]
+  },
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/card_id" },
+    "type": { "const": "card" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 50 },
+    "domain": { "$ref": "common.schema.json#/$defs/domain" },
+    "strand": { "$ref": "common.schema.json#/$defs/strand" },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/station" }
+    },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "read_minutes": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "body_md": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360,
+      "description": "讲解正文不超过一屏：去空白字符 ≤300 字、≤4 段（由校验脚本精确复核）。"
+    },
+    "key_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "do_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "produces", "tool", "minutes"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "produces": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "target_section_id": {
+          "description": "产出对应的模板区块 id；跨档区块 id 不同时允许为 null 或省略。",
+          "oneOf": [
+            { "$ref": "common.schema.json#/$defs/section_id" },
+            { "type": "null" }
+          ]
+        },
+        "tool": {
+          "description": "要打开的工具；domain 为 ai/ai_tools 或 strand 为 ai_thread 时强制非空字符串，其他卡可为 null。",
+          "type": ["string", "null"]
+        },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 15 }
+      }
+    },
+    "check_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "text", "pass_signal"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["real_person", "data", "rubric"]
+        },
+        "text": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "pass_signal": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rubric_dimension_ids": {
+          "description": "method=rubric 时必填；允许并列填写该卡 tracks 覆盖档位的量规维度 id。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/section_id" }
+        }
+      },
+      "if": {
+        "properties": { "method": { "const": "rubric" } },
+        "required": ["method"]
+      },
+      "then": {
+        "required": ["rubric_dimension_ids"]
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bad", "good"],
+      "properties": {
+        "bad": { "type": "string", "minLength": 1 },
+        "good": { "type": "string", "minLength": 1 }
+      }
+    },
+    "h5p_ref": { "type": "string", "minLength": 1 },
+    "related_cards": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/card_id" }
+    },
+    "stuck_point_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/stuck_point_id" }
+    }
+  },
+  "if": {
+    "anyOf": [
+      { "properties": { "domain": { "enum": ["ai", "ai_tools"] } }, "required": ["domain"] },
+      { "properties": { "strand": { "const": "ai_thread" } }, "required": ["strand"] }
+    ]
+  },
+  "then": {
+    "properties": {
+      "do_it": {
+        "properties": {
+          "tool": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
