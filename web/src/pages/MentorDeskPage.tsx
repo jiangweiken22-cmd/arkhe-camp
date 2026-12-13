@@ -1,0 +1,617 @@
+import React, { useMemo, useState } from 'react';
+import {
+  computeRubricTotal,
+  type ContentStatus,
+  type PreviewDimensionScore,
+  type Track,
+} from '@contracts/tutor-api';
+import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
+import { getRubricById } from '@/data/contentRegistry';
+import type { ContentItemWrapper, HandRaiseRecord, MentorKidRow } from '@/types/domain';
+import { ContentReviewPane } from '@/components/ContentReviewPane';
+import { IconCheck, IconHand, IconSend } from '@/components/Icons';
+import { MetroMap } from '@/components/MetroMap';
+
+export interface MentorDeskPageProps {
+  mentorId: string;
+  mentorName: string;
+  kids: MentorKidRow[];
+  handRaises: HandRaiseRecord[];
+  contentItems: ContentItemWrapper[];
+  onClaimKid: (kidId: string) => void;
+  onReleaseKid: (kidId: string) => void;
+  onGradeSubmission: (
+    kidId: string,
+    decision: 'pass' | 'return',
+    feedbackText: string,
+    dimensions: PreviewDimensionScore[],
+    total: number,
+  ) => void;
+  onSendMentorMessage: (kidId: string, body: string, meetingUrl?: string) => void;
+  onChangeKidTrack: (kidId: string, nextTrack: Track) => void;
+  onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void;
+}
+
+const ALL_TRACKS = Object.values(TRACK_CONFIGS);
+
+export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
+  mentorId,
+  mentorName,
+  kids,
+  handRaises,
+  contentItems,
+  onClaimKid,
+  onReleaseKid,
+  onGradeSubmission,
+  onSendMentorMessage,
+  onChangeKidTrack,
+  onUpdateContentStatus,
+}) => {
+  const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content'>('queue');
+  const sortedKids = useMemo(
+    () => [...kids].sort((a, b) => b.stuck_score - a.stuck_score),
+    [kids],
+  );
+  const [selectedKidId, setSelectedKidId] = useState<string>(() => sortedKids[0]?.kid_id ?? '');
+
+  const selectedKid =
+    sortedKids.find((k) => k.kid_id === selectedKidId) ?? sortedKids[0] ?? null;
+
+  const selectedTrackCfg = selectedKid ? TRACK_CONFIGS[selectedKid.track] : TRACK_CONFIGS.senior;
+  const selectedStationCfg = selectedKid
+    ? getStationConfig(selectedTrackCfg, selectedKid.current_station)
+    : TRACK_CONFIGS.senior.stations[1];
+  const rubric = getRubricById(selectedStationCfg.rubric_id);
+
+  // 逐维打分表单状态
+  const [dimScores, setDimScores] = useState<Record<string, { quality: 0 | 1 | 2 | 3; evidence: 0 | 1 | 2 }>>({});
+  const [feedbackText, setFeedbackText] = useState('');
+  const [msgBody, setMsgBody] = useState('');
+  const [meetingUrl, setMeetingUrl] = useState('');
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const currentDimList: PreviewDimensionScore[] = rubric.dimensions.map((d) => {
+    const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
+    return {
+      id: d.id,
+      quality: val.quality,
+      evidence: val.evidence,
+      reason: '',
+      missing: [],
+    };
+  });
+  const computedHumanTotal = computeRubricTotal(rubric.dimensions, currentDimList);
+  const aiEstimateTotal =
+    selectedKid?.latest_submission.preview_result?.display_mode === 'ai_estimate'
+      ? selectedKid.latest_submission.preview_result.estimated_total
+      : 78;
+  const scoreDelta = computedHumanTotal - aiEstimateTotal;
+
+  const redCount = sortedKids.filter((k) => k.stuck_level === 'red').length;
+  const orangeCount = sortedKids.filter((k) => k.stuck_level === 'orange').length;
+  const pendingCount = sortedKids.reduce((sum, k) => sum + k.pending_submissions, 0);
+
+  const isClaimedByOther = Boolean(
+    selectedKid?.claimed_by && selectedKid.claimed_by !== mentorId,
+  );
+  const isClaimedByMe = Boolean(selectedKid?.claimed_by === mentorId);
+
+  return (
+    <div className="mentor-page" data-view="mentor" data-testid="mentor-desk-page">
+      {/* 顶部标题与三页签 */}
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <div className="xs muted">6–8 人共享队列（无排班 · 防撞单） · 当前导师：{mentorName}</div>
+          <h1 className="h1" style={{ marginTop: 2 }}>
+            真人导师台
+          </h1>
+        </div>
+
+        <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'queue' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('queue')}
+            data-testid="mentor-desk-tab-queue"
+          >
+            总览队列 ({sortedKids.length})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'hands' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('hands')}
+            data-testid="mentor-desk-tab-hands"
+          >
+            举手接力 ({handRaises.filter((h) => h.status !== 'resolved').length})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'content' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('content')}
+            data-testid="mentor-desk-tab-content"
+          >
+            内容审定 ({contentItems.length})
+          </button>
+        </div>
+      </header>
+
+      {/* 顶部统计指标 */}
+      <section className="mentor-stats" aria-label="导师台核心指标">
+        <div className="stat-tile">
+          <div className="xs muted">在营孩子总数</div>
+          <div className="h1 num">{sortedKids.length}</div>
+        </div>
+        <div className="stat-tile">
+          <div className="xs muted">红灯预警（≥1.2）</div>
+          <div className="h1 num" style={{ color: 'var(--mentor-alert-ink)' }}>
+            {redCount}
+          </div>
+        </div>
+        <div className="stat-tile">
+          <div className="xs muted">橙灯提醒（≥0.8）</div>
+          <div className="h1 num" style={{ color: 'var(--mentor-warn-ink)' }}>
+            {orangeCount}
+          </div>
+        </div>
+        <div className="stat-tile">
+          <div className="xs muted">待批注作品数</div>
+          <div className="h1 num">{pendingCount}</div>
+        </div>
+      </section>
+
+      {notice && (
+        <div className="chip chip-evidence" role="status" style={{ alignSelf: 'flex-start' }}>
+          <IconCheck size={14} />
+          {notice}
+        </div>
+      )}
+
+      {/* 页签 1：共享队列 + 多孩子地铁图 + 接手批注工作区 */}
+      {deskTab === 'queue' && (
+        <div className="mentor-layout">
+          {/* 左列：多孩子地铁总览 + 按卡住分降序共享队列 */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--rule)',
+                borderRadius: 'var(--r-card)',
+                padding: 14,
+              }}
+            >
+              <div className="h3" style={{ marginBottom: 8 }}>
+                地铁图多孩子总览（同站 &gt;6 人自动折叠）
+              </div>
+              <MetroMap
+                view="mentor"
+                orientation="vertical"
+                trackStations={TRACK_CONFIGS.senior.stations}
+                progressList={TRACK_CONFIGS.senior.stations.map((s) => ({
+                  station: s.station,
+                  status: 'available',
+                  elapsed_minutes: 0,
+                  return_count: 0,
+                  hint_level_max: 0,
+                }))}
+                currentStation={2}
+                loopActive={sortedKids.some((k) => k.loopback_active)}
+                markers={sortedKids}
+                onSelectKid={(kidId) => setSelectedKidId(kidId)}
+              />
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} data-testid="mentor-queue-list">
+              <div className="xs muted">按卡住分降序（红灯 ≥1.2、橙灯 ≥0.8 自动置顶）</div>
+              {sortedKids.map((kid, idx) => {
+                const pillCls =
+                  kid.stuck_level === 'red'
+                    ? 'stuck-pill-red'
+                    : kid.stuck_level === 'orange'
+                      ? 'stuck-pill-orange'
+                      : 'stuck-pill-green';
+                return (
+                  <button
+                    key={kid.kid_id}
+                    type="button"
+                    className={`queue-row ${selectedKid?.kid_id === kid.kid_id ? 'is-selected' : ''}`}
+                    onClick={() => setSelectedKidId(kid.kid_id)}
+                    data-testid={`queue-kid-${idx}`}
+                    data-kid-name={kid.kid_name}
+                    data-stuck-level={kid.stuck_level}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <span className="num xs weak">#{idx + 1}</span>
+                        <strong>{kid.kid_name}</strong>
+                        <span className="chip">{TRACK_CONFIGS[kid.track].label}</span>
+                      </div>
+                      <span className={`chip num ${pillCls}`}>
+                        卡住分 {kid.stuck_score.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="xs muted">
+                      第 0{kid.current_station} 站 · {kid.project_title}
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {kid.hand_raised && (
+                        <span className="chip stuck-pill-orange">
+                          <IconHand size={12} />
+                          已举手
+                        </span>
+                      )}
+                      {kid.claimed_by_name && (
+                        <span className="chip">{kid.claimed_by_name}处理中</span>
+                      )}
+                      {kid.pending_submissions > 0 && (
+                        <span className="chip">待批注 {kid.pending_submissions}</span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 右列：防撞单接手 + 对话/作品并排 + 量规逐维打分 + 消息/腾讯会议 + 档位切换 */}
+          {selectedKid && (
+            <div
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--rule)',
+                borderRadius: 'var(--r-card)',
+                padding: 18,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 16,
+              }}
+              data-testid="mentor-kid-detail"
+            >
+              <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, paddingBottom: 12, borderBottom: '1px solid var(--rule)' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <h2 className="h2">{selectedKid.kid_name}</h2>
+                    <span className="xs muted num">{selectedKid.age} 岁</span>
+                    <span
+                      className={`chip num ${
+                        selectedKid.stuck_level === 'red'
+                          ? 'stuck-pill-red'
+                          : selectedKid.stuck_level === 'orange'
+                            ? 'stuck-pill-orange'
+                            : 'stuck-pill-green'
+                      }`}
+                    >
+                      卡住分 {selectedKid.stuck_score.toFixed(2)}
+                    </span>
+                    {selectedKid.claimed_by_name && (
+                      <span className="chip" data-testid="claimed-badge">
+                        {selectedKid.claimed_by_name}处理中
+                      </span>
+                    )}
+                  </div>
+                  <div className="small muted" style={{ marginTop: 4 }}>
+                    项目：{selectedKid.project_title} · 第 0{selectedKid.current_station} 站（已用时{' '}
+                    {selectedKid.elapsed_minutes}m / 预期 {selectedKid.expected_minutes}m · 提示 L
+                    {selectedKid.hint_level_max} · 退回 {selectedKid.return_count} 次）
+                  </div>
+                </div>
+
+                {/* 防撞单接手 + 手动调档 */}
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <span className="xs muted">档位：</span>
+                    {ALL_TRACKS.map((cfg) => (
+                      <button
+                        key={cfg.track}
+                        type="button"
+                        className={`btn btn-sm ${selectedKid.track === cfg.track ? 'btn-ink' : 'btn-outline'}`}
+                        onClick={() => {
+                          onChangeKidTrack(selectedKid.kid_id, cfg.track);
+                          setNotice(`已将 ${selectedKid.kid_name} 调整为「${cfg.label}」`);
+                        }}
+                      >
+                        {cfg.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {isClaimedByMe ? (
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => {
+                        onReleaseKid(selectedKid.kid_id);
+                        setNotice(`已释放 ${selectedKid.kid_name} 回到共享队列`);
+                      }}
+                    >
+                      释放接手
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      disabled={isClaimedByOther}
+                      onClick={() => {
+                        onClaimKid(selectedKid.kid_id);
+                        setNotice(`已接手 ${selectedKid.kid_name}（状态已锁定为“${mentorName}处理中”）`);
+                      }}
+                      data-testid="claim-kid-btn"
+                    >
+                      {isClaimedByOther ? `${selectedKid.claimed_by_name}处理中` : '立即接手'}
+                    </button>
+                  )}
+                </div>
+              </header>
+
+              <div className="mentor-detail-grid">
+                {/* 左侧：完整 AI 对话 + 当前作品版本 */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <section className="section-card">
+                    <h3 className="h3">当前作品版本（v{selectedKid.latest_submission.version}）</h3>
+                    <div className="xs muted">
+                      已挂真人证据 {selectedKid.latest_submission.evidence.length} 条
+                    </div>
+                    {selectedKid.latest_submission.evidence.map((ev) => (
+                      <div key={ev.id} className="quote-block">
+                        <span className="xs muted">
+                          {ev.speaker || ev.type}
+                        </span>
+                        <span className="quote-text">{ev.text}</span>
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="section-card">
+                    <h3 className="h3">孩子与 AI 导师完整对话</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {selectedKid.ai_conversation.map((m) => (
+                        <div
+                          key={m.id}
+                          className={
+                            m.role === 'kid'
+                              ? 'bubble bubble-kid'
+                              : m.role === 'human_mentor'
+                                ? 'bubble bubble-human'
+                                : 'bubble bubble-ai'
+                          }
+                        >
+                          <div className="xs muted">
+                            {m.role === 'kid'
+                              ? selectedKid.kid_name
+                              : m.role === 'human_mentor'
+                                ? `${m.author_name}（真人）`
+                                : 'AI 导师'}
+                          </div>
+                          <div>{m.text}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                {/* 右侧：量规逐维打分（含 AI 分差值校准）+ 批注 + 站内消息/腾讯会议 */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <section className="section-card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                      <h3 className="h3">量规逐维打分</h3>
+                      <div className="num">
+                        <strong>{computedHumanTotal}</strong> 分{' '}
+                        <span className="xs muted">
+                          （较 AI 预估 {aiEstimateTotal} 分差值 {scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta}）
+                        </span>
+                      </div>
+                    </div>
+
+                    {rubric.dimensions.map((d) => {
+                      const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
+                      return (
+                        <div
+                          key={d.id}
+                          style={{
+                            padding: 10,
+                            borderRadius: 'var(--r-sm)',
+                            background: 'var(--paper)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 6,
+                          }}
+                        >
+                          <div className="small" style={{ fontWeight: 700 }}>
+                            {d.name}（权重 {Math.round(d.weight * 100)}%）
+                          </div>
+                          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                            <label className="xs">
+                              质量(0-3)：
+                              <select
+                                className="select-compact"
+                                value={val.quality}
+                                onChange={(e) =>
+                                  setDimScores((prev) => ({
+                                    ...prev,
+                                    [d.id]: {
+                                      ...val,
+                                      quality: Number(e.target.value) as 0 | 1 | 2 | 3,
+                                    },
+                                  }))
+                                }
+                              >
+                                {[0, 1, 2, 3].map((n) => (
+                                  <option key={n} value={n}>
+                                    {n}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <label className="xs">
+                              证据(0-2)：
+                              <select
+                                className="select-compact"
+                                value={val.evidence}
+                                onChange={(e) =>
+                                  setDimScores((prev) => ({
+                                    ...prev,
+                                    [d.id]: {
+                                      ...val,
+                                      evidence: Number(e.target.value) as 0 | 1 | 2,
+                                    },
+                                  }))
+                                }
+                              >
+                                {[0, 1, 2].map((n) => (
+                                  <option key={n} value={n}>
+                                    {n}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    <textarea
+                      className="field-textarea"
+                      value={feedbackText}
+                      onChange={(e) => setFeedbackText(e.target.value)}
+                      placeholder="写给孩子的批注与下一步建议……"
+                    />
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => {
+                          onGradeSubmission(
+                            selectedKid.kid_id,
+                            'return',
+                            feedbackText.trim() || '请按量规补齐真人原话与现场证据后再次提交。',
+                            currentDimList,
+                            computedHumanTotal,
+                          );
+                          setFeedbackText('');
+                          setNotice(`已退回 ${selectedKid.kid_name} 的作品并记录量规差值`);
+                        }}
+                      >
+                        批注退回修改
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ink btn-sm"
+                        onClick={() => {
+                          onGradeSubmission(
+                            selectedKid.kid_id,
+                            'pass',
+                            feedbackText.trim() || '证据扎实，通过本站！可以进入下一站。',
+                            currentDimList,
+                            computedHumanTotal,
+                          );
+                          setFeedbackText('');
+                          setNotice(`已通过 ${selectedKid.kid_name} 的本站作品（${computedHumanTotal} 分）`);
+                        }}
+                      >
+                        通过本站
+                      </button>
+                    </div>
+                  </section>
+
+                  <section className="section-card">
+                    <h3 className="h3">站内文字消息 &amp; 腾讯会议链接</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      {selectedKid.mentor_messages.map((mm) => (
+                        <div key={mm.id} className="bubble bubble-human">
+                          <div className="xs muted">
+                            {mm.sender_name} · {mm.created_at}
+                          </div>
+                          <div>{mm.body}</div>
+                          {mm.meeting_url && (
+                            <a href={mm.meeting_url} target="_blank" rel="noreferrer" className="xs">
+                              腾讯会议链接：{mm.meeting_url}
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={msgBody}
+                      onChange={(e) => setMsgBody(e.target.value)}
+                      placeholder="给孩子发一条站内文字消息……"
+                    />
+                    <input
+                      type="url"
+                      className="field-input"
+                      value={meetingUrl}
+                      onChange={(e) => setMeetingUrl(e.target.value)}
+                      placeholder="可选：粘贴腾讯会议链接（https://meeting.tencent.com/...）"
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                      <button
+                        type="button"
+                        className="btn btn-ink btn-sm"
+                        onClick={() => {
+                          if (!msgBody.trim() && !meetingUrl.trim()) return;
+                          onSendMentorMessage(
+                            selectedKid.kid_id,
+                            msgBody.trim() || '点击下方链接进入腾讯会议，我们语音聊 5 分钟。',
+                            meetingUrl.trim() || undefined,
+                          );
+                          setMsgBody('');
+                          setMeetingUrl('');
+                          setNotice(`已向 ${selectedKid.kid_name} 发送站内消息`);
+                        }}
+                      >
+                        <IconSend size={15} />
+                        发送消息
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 页签 2：举手接力列表 */}
+      {deskTab === 'hands' && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 12 }}>
+          {handRaises.map((hr) => (
+            <div key={hr.id} className="section-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <strong>
+                  {hr.kid_name} · 第 0{hr.station} 站
+                </strong>
+                <span className="chip stuck-pill-orange">{hr.created_at}</span>
+              </div>
+              <div className="small">{hr.reason}</div>
+              <p className="xs muted">{hr.note}</p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+                <span className="xs muted">
+                  {hr.claimed_by_name ? `${hr.claimed_by_name}处理中` : '尚未接手'}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-ink btn-sm"
+                  onClick={() => {
+                    setSelectedKidId(hr.owner);
+                    setDeskTab('queue');
+                  }}
+                >
+                  去队列接手
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 页签 3：内容审定页签 */}
+      {deskTab === 'content' && (
+        <ContentReviewPane
+          items={contentItems}
+          mentorName={mentorName}
+          onUpdateStatus={onUpdateContentStatus}
+        />
+      )}
+    </div>
+  );
+};

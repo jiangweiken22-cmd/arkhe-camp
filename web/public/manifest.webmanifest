@@ -1,0 +1,19 @@
+{
+  "name": "源点少年工作台",
+  "short_name": "源点少年",
+  "description": "9–15 岁少年创业者工作台，可与本机 Arkhe-OS 并排开窗使用。",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
