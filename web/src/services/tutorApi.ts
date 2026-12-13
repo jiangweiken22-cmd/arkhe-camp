@@ -1,0 +1,591 @@
+import {
+  computeRubricTotal,
+  stripForbiddenEvidence,
+  validateRoleplayMeta,
+  type ExplainClientMeta,
+  type ExplainRequest,
+  type PreviewDimensionScore,
+  type PreviewResponse,
+  type QuestionType,
+  type RoleplayClientMeta,
+  type RoleplayDifficulty,
+  type RoleplayEndResponse,
+  type RoleplayStartRequest,
+  type RoleplayStartResponse,
+  type StationNumber,
+  type Track,
+  type TranscribeResponse,
+} from '@contracts/tutor-api';
+import { getHintsById, getRoleById, getRubricById } from '@/data/contentRegistry';
+import { getTrackConfig } from '@/config/tracks';
+import { pb } from '@/services/pb';
+import type { SubmissionRecord } from '@/types/domain';
+
+const TUTOR_URL = import.meta.env.VITE_TUTOR_URL || 'http://127.0.0.1:3100';
+
+function authHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (pb.authStore.token) {
+    headers.Authorization = `Bearer ${pb.authStore.token}`;
+  }
+  return headers;
+}
+
+async function parseSseStream(
+  response: Response,
+  onEvent: (event: string, data: unknown) => void,
+): Promise<void> {
+  const reader = response.body?.getReader();
+  if (!reader) return;
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let currentEvent = 'message';
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() ?? '';
+    for (const rawLine of lines) {
+      const line = rawLine.trimEnd();
+      if (line.startsWith('event:')) {
+        currentEvent = line.slice(6).trim();
+      } else if (line.startsWith('data:')) {
+        const rawData = line.slice(5).trim();
+        if (!rawData) continue;
+        try {
+          onEvent(currentEvent, JSON.parse(rawData));
+        } catch {
+          onEvent(currentEvent, rawData);
+        }
+      } else if (line === '') {
+        currentEvent = 'message';
+      }
+    }
+  }
+}
+
+export interface StreamExplainOptions {
+  request: ExplainRequest;
+  track: Track;
+  currentHintLevel: 0 | 1 | 2 | 3;
+  onDelta: (chunk: string) => void;
+  onMeta: (meta: ExplainClientMeta) => void;
+}
+
+export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
+  const { request, track, currentHintLevel, onDelta, onMeta } = opts;
+  try {
+    if (pb.authStore.token) {
+      const res = await fetch(`${TUTOR_URL}/api/tutor/explain`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify(request),
+      });
+      if (res.ok && res.headers.get('content-type')?.includes('text/event-stream')) {
+        await parseSseStream(res, (ev, data) => {
+          if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
+            onDelta((data as { text: string }).text);
+          } else if (ev === 'meta') {
+            onMeta(data as ExplainClientMeta);
+          }
+        });
+        return;
+      }
+    }
+  } catch {
+    // 无后端服务时自动回退到本机离线演示导师逻辑
+  }
+
+  // 离线演示流式回复：遵循提示阶梯 L1 -> L2 -> L3 -> 知识卡
+  const trackCfg = getTrackConfig(track);
+  const stCfg = trackCfg.stations.find((s) => s.station === request.station) ?? trackCfg.stations[1];
+  const hints = getHintsById(stCfg.hints_id);
+  const nextLevel = Math.min(3, currentHintLevel + 1) as 1 | 2 | 3;
+  const msg = request.message;
+
+  const isGhostwrite = /帮我写|替我写|直接给我答案|帮我想好/.test(msg);
+  const matchedPoint =
+    hints.stuck_points.find(
+      (p) =>
+        (msg.includes('问谁') && p.id.includes('who')) ||
+        ((msg.includes('原话') || msg.includes('记录')) && p.id.includes('quote')) ||
+        ((msg.includes('点子') || msg.includes('介绍')) && p.id.includes('pitch')),
+    ) ?? hints.stuck_points[1] ?? hints.stuck_points[0];
+
+  const levelObj = matchedPoint.levels.find((l) => l.level === nextLevel) ?? matchedPoint.levels[0];
+  const cardId = matchedPoint.card_ids[0] ?? 'card-s2-mom-test';
+  const shouldCiteCard = nextLevel >= 2;
+  const routeToArkhe =
+    trackCfg.arkhe_integration.route_button_enabled && /选哪个|值不值|要不要|定价|路线/.test(msg);
+
+  let reply = '';
+  if (isGhostwrite) {
+    reply = `我不替你写答案，但我可以陪你一起把问题问准。${levelObj.text}`;
+  } else if (shouldCiteCard) {
+    reply = `${levelObj.text}\n\n你可以点开 [[card:${cardId}]]，先做完里面的“做一做”，再回来告诉我你的改动。`;
+  } else {
+    reply = `${levelObj.text}`;
+  }
+
+  const chunks = reply.match(/.{1,12}/g) ?? [reply];
+  for (const chunk of chunks) {
+    await new Promise((r) => setTimeout(r, 25));
+    onDelta(chunk);
+  }
+
+  onMeta({
+    stuck_point_id: matchedPoint.id,
+    hint_level: nextLevel,
+    card_ids: shouldCiteCard ? [cardId] : [],
+    route_to_arkhe: routeToArkhe,
+    ghostwrite_refused: isGhostwrite,
+    invalid_card_ids_stripped: [],
+    arkhe_route_enabled: trackCfg.arkhe_integration.route_button_enabled,
+  });
+}
+
+// ==================== 陪练本地状态机（与 contracts/tutor-api.ts 强校验对齐） ====================
+
+interface OfflineRoleplayState {
+  roleId: string;
+  track: Track;
+  difficulty: RoleplayDifficulty;
+  maxTurns: number;
+  turnsUsed: number;
+  patience: number;
+  patienceStart: number;
+  patienceZeroGoodStreak: number;
+  patienceZeroBadStreak: number;
+  revealed: string[];
+  partial: string[];
+  coachNudges: boolean;
+  totalFacts: number;
+  questionsLog: Array<{ text: string; type: QuestionType; unlocked: number }>;
+}
+
+const OFFLINE_ROLEPLAY_SESSIONS = new Map<string, OfflineRoleplayState>();
+
+const HIDDEN_FACTS_DEMO = [
+  {
+    id: 'f1',
+    reveal_rule_id: 'r-past',
+    reply: '其实上周二晚自习下课，我把保温杯落在教室窗台，第二天去讲台纸箱翻了一堆脏抹布，实在不好意思翻了就走了。',
+  },
+  {
+    id: 'f2',
+    reveal_rule_id: 'r-follow',
+    reply: '后来我就干脆不带那个杯子了，花 15 块钱去小卖部又买了个塑料瓶凑合，心里挺憋屈的。',
+  },
+  {
+    id: 'f3',
+    reveal_rule_id: 'r-deep',
+    partialReply: '说实话，倒也不是找不到……主要是怕被同学笑话，觉得东西都看不住。',
+    reply: '对，之前值日生把失物直接堆在讲台旁边，谁走过去拿都像被全班盯着看，所以我宁愿不要了也不去拿。',
+  },
+  {
+    id: 'f4',
+    reveal_rule_id: 'r-past',
+    reply: '我妈上次因为我丢了校服外套说了我一顿，现在我在衣服领口贴了个手写胶带，但水杯上没法贴。',
+  },
+];
+
+function classifyQuestion(text: string): QuestionType {
+  if (/我的点子|我打算做|我想做|我要做|做一个/.test(text)) return 'pitch';
+  if (/你是不是也|难道不|你会买吗|好不好用|喜不喜欢/.test(text)) return 'leading';
+  if (/如果以后|将来|假如/.test(text)) return 'future_hypothetical';
+  if (/你觉得|你认为|怎么看/.test(text)) return 'opinion';
+  if (/后来呢|为什么|具体|当时怎么|然后/.test(text)) return 'follow_up';
+  if (/上次|上周|昨天|有几次|怎么处理|花了/.test(text)) return 'past_behavior';
+  if (/什么|怎么|哪/.test(text)) return 'open';
+  return 'closed';
+}
+
+export async function startRoleplay(
+  req: RoleplayStartRequest,
+  track: Track,
+): Promise<RoleplayStartResponse> {
+  try {
+    if (pb.authStore.token) {
+      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/start`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify(req),
+      });
+      if (res.ok) {
+        return (await res.json()) as RoleplayStartResponse;
+      }
+    }
+  } catch {
+    // 回退离线陪练
+  }
+
+  const role = getRoleById(req.role_id);
+  const override = role.track_overrides?.[track];
+  const diffLevels = override?.difficulty_levels ?? role.difficulty_levels;
+  const levelCfg = diffLevels.find((d) => d.level === req.difficulty) ?? diffLevels[0];
+  const sessionId = `offline-rp-${Date.now()}`;
+
+  OFFLINE_ROLEPLAY_SESSIONS.set(sessionId, {
+    roleId: role.id,
+    track,
+    difficulty: req.difficulty,
+    maxTurns: levelCfg.max_turns,
+    turnsUsed: 0,
+    patience: levelCfg.patience_start,
+    patienceStart: levelCfg.patience_start,
+    patienceZeroGoodStreak: 0,
+    patienceZeroBadStreak: 0,
+    revealed: [],
+    partial: [],
+    coachNudges: levelCfg.coach_nudges,
+    totalFacts: Math.min(levelCfg.facts_count, HIDDEN_FACTS_DEMO.length),
+    questionsLog: [],
+  });
+
+  return {
+    session_id: sessionId,
+    role_id: role.id,
+    difficulty: req.difficulty,
+    prompt_id: 'prompt-roleplay',
+    prompt_version: '0.1.0',
+    public_profile: {
+      display_name: '客气的用户 · 同班小周',
+      avatar: role.public_profile.avatar,
+      one_liner: role.public_profile.one_liner,
+      context: '同校同学，脾气好但不会主动说出真实顾虑',
+      opening_line: override?.public_profile?.opening_line ?? role.public_profile.opening_line,
+      kid_goal: role.public_profile.kid_goal,
+    },
+    max_turns: levelCfg.max_turns,
+    total_facts_count: Math.min(levelCfg.facts_count, HIDDEN_FACTS_DEMO.length),
+    coach_nudges: levelCfg.coach_nudges,
+    practice_only: true,
+  };
+}
+
+export async function sendRoleplayTurn(params: {
+  sessionId: string;
+  message: string;
+  onDelta: (chunk: string) => void;
+  onMeta: (meta: RoleplayClientMeta) => void;
+}): Promise<void> {
+  const { sessionId, message, onDelta, onMeta } = params;
+  if (!sessionId.startsWith('offline-rp-')) {
+    try {
+      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/turn`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ session_id: sessionId, message }),
+      });
+      if (res.ok && res.headers.get('content-type')?.includes('text/event-stream')) {
+        await parseSseStream(res, (ev, data) => {
+          if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
+            onDelta((data as { text: string }).text);
+          } else if (ev === 'meta') {
+            onMeta(data as RoleplayClientMeta);
+          }
+        });
+        return;
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
+  if (!st) return;
+
+  const isBreak = /暂停|不想练|累了|怎么问/.test(message);
+  const qType = classifyQuestion(message);
+  const remainingFacts = HIDDEN_FACTS_DEMO.slice(0, st.totalFacts).filter(
+    (f) => !st.revealed.includes(f.id),
+  );
+
+  const candidateFact = remainingFacts[0];
+  const wantsReveal: string[] = [];
+  const wantsPartial: string[] = [];
+
+  if (!isBreak && candidateFact) {
+    if (candidateFact.reveal_rule_id === 'r-deep' && !st.partial.includes(candidateFact.id)) {
+      wantsPartial.push(candidateFact.id);
+    } else {
+      wantsReveal.push(candidateFact.id);
+    }
+  }
+
+  const validated = validateRoleplayMeta({
+    modelMeta: {
+      question_type: qType,
+      topic_fact_ids: candidateFact ? [candidateFact.id] : [],
+      revealed: wantsReveal,
+      partial: wantsPartial,
+      patience: st.patience,
+      ended: false,
+      end_type: null,
+      break: isBreak,
+    },
+    hiddenFacts: HIDDEN_FACTS_DEMO.slice(0, st.totalFacts).map((f) => ({
+      id: f.id,
+      reveal_rule_id: f.reveal_rule_id,
+    })),
+    revealRules: [
+      { id: 'r-past', unlocked_by: ['past_behavior', 'open'], requires_topic: true, min_depth: 1 },
+      { id: 'r-follow', unlocked_by: ['follow_up', 'past_behavior'], requires_topic: true, min_depth: 1 },
+      { id: 'r-deep', unlocked_by: ['follow_up'], requires_topic: true, min_depth: 2 },
+    ],
+    patienceConfig: {
+      start: st.patienceStart,
+      costs: { leading: 1, pitch: 1 },
+      recover: { follow_up: 1 },
+    },
+    currentRevealedIds: st.revealed,
+    currentPartialIds: st.partial,
+    currentPatience: st.patience,
+    patienceZeroGoodStreak: st.patienceZeroGoodStreak,
+    patienceZeroBadStreak: st.patienceZeroBadStreak,
+  });
+
+  st.turnsUsed += 1;
+  st.patience = validated.nextPatience;
+  st.patienceZeroGoodStreak = validated.nextPatienceZeroGoodStreak;
+  st.patienceZeroBadStreak = validated.nextPatienceZeroBadStreak;
+  st.revealed.push(...validated.acceptedNewlyRevealed);
+  st.partial.push(...validated.acceptedNewlyPartial);
+  st.questionsLog.push({
+    text: message,
+    type: qType,
+    unlocked: validated.acceptedNewlyRevealed.length,
+  });
+
+  let replyText = '';
+  let coachNudge: string | null = null;
+
+  if (isBreak) {
+    replyText = '【暂停练习】没关系，我们歇口气。你可以试着问“上周你丢过东西吗？当时是怎么处理的？”准备好随时继续。';
+  } else if (validated.acceptedNewlyRevealed.length > 0) {
+    const f = HIDDEN_FACTS_DEMO.find((x) => x.id === validated.acceptedNewlyRevealed[0]);
+    replyText = f?.reply ?? '嗯，我确实遇到过一次挺麻烦的情况。';
+    if (st.coachNudges) coachNudge = '好问题！顺着对方刚提到的细节继续追问“后来呢”或“为什么”。';
+  } else if (validated.acceptedNewlyPartial.length > 0) {
+    const f = HIDDEN_FACTS_DEMO.find((x) => x.id === validated.acceptedNewlyPartial[0]);
+    replyText = f?.partialReply ?? '其实还有一点原因，我有点不太好意思说……';
+    if (st.coachNudges) coachNudge = '对方欲言又止，追问一次“能说说当时为什么不好意思吗？”';
+  } else if (st.patience <= 0) {
+    replyText = '嗯……还行吧，都挺好的。';
+    if (st.coachNudges) coachNudge = '对方开始敷衍了，收起推销，改问一次他过去真实经历的具体事件。';
+  } else if (qType === 'pitch' || qType === 'leading') {
+    replyText = '听起来挺不错的呀，应该会挺好用的吧。';
+    if (st.coachNudges) coachNudge = '刚才这句话有点诱导/推销，对方只回了客气话。试着问“上次发生了什么”。';
+  } else {
+    replyText = '还好吧，平时也没太注意这个，你要问哪方面的呀？';
+    if (st.coachNudges) coachNudge = '可以缩小到最近一周发生过的一次具体事情来问。';
+  }
+
+  const turnsLeft = Math.max(0, st.maxTurns - st.turnsUsed);
+  const allRevealed = st.revealed.length >= st.totalFacts;
+  const ended = turnsLeft <= 0 || allRevealed || st.patienceZeroBadStreak >= 2;
+  const endType = allRevealed
+    ? 'all_revealed'
+    : turnsLeft <= 0
+      ? 'turns_exhausted'
+      : st.patienceZeroBadStreak >= 2
+        ? 'patience_zero_streak'
+        : null;
+
+  for (const chunk of replyText.match(/.{1,12}/g) ?? [replyText]) {
+    await new Promise((r) => setTimeout(r, 22));
+    onDelta(chunk);
+  }
+
+  onMeta({
+    question_type: qType,
+    revealed_count: st.revealed.length,
+    total_facts_count: st.totalFacts,
+    newly_revealed_count: validated.acceptedNewlyRevealed.length,
+    turns_left: turnsLeft,
+    patience_mood: validated.patienceMood,
+    coach_nudge: coachNudge,
+    break: isBreak,
+    ended,
+    end_type: endType,
+  });
+}
+
+export async function endRoleplay(sessionId: string): Promise<RoleplayEndResponse> {
+  if (!sessionId.startsWith('offline-rp-')) {
+    try {
+      const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/end`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ session_id: sessionId }),
+      });
+      if (res.ok) return (await res.json()) as RoleplayEndResponse;
+    } catch {
+      // fall through
+    }
+  }
+
+  const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
+  const totalTurns = st?.questionsLog.length ?? 0;
+  const goodCount =
+    st?.questionsLog.filter((q) => ['past_behavior', 'open', 'follow_up'].includes(q.type)).length ?? 0;
+  const leadingCount = st?.questionsLog.filter((q) => q.type === 'leading').length ?? 0;
+  const pitchCount = st?.questionsLog.filter((q) => q.type === 'pitch').length ?? 0;
+  const best =
+    st?.questionsLog.find((q) => q.unlocked > 0)?.text ??
+    st?.questionsLog.find((q) => ['past_behavior', 'open', 'follow_up'].includes(q.type))?.text ??
+    null;
+
+  const ratio = totalTurns > 0 ? Math.round((goodCount / totalTurns) * 100) / 100 : 0;
+
+  return {
+    session_id: sessionId,
+    end_type: 'kid_ends',
+    stats: {
+      facts_revealed: st?.revealed.length ?? 0,
+      total_facts: st?.totalFacts ?? 4,
+      total_turns: totalTurns,
+      good_question_count: goodCount,
+      good_question_ratio: ratio,
+      leading_count: leadingCount,
+      pitch_count: pitchCount,
+      best_question: best,
+    },
+    debrief_text:
+      best
+        ? `你这轮最有效的一问是：“${best}”，它让对方开始讲真实经历。接下来建议把“看法类/推销类”问题继续换成“上次发生了什么”。`
+        : '这次热身让你感受到了“客气话”和“真实经历”的区别。下一轮试着用“上次……”开头，看看对方会说出什么不同细节。',
+    recommended_card_ids: leadingCount > 0 ? ['card-s2-leading-question', 'card-s2-mom-test'] : ['card-s2-follow-up', 'card-s2-mom-test'],
+    practice_not_evidence_notice: true,
+  };
+}
+
+export async function runReviewPreview(
+  submission: SubmissionRecord,
+  track: Track,
+): Promise<PreviewResponse> {
+  try {
+    if (pb.authStore.token) {
+      const res = await fetch(`${TUTOR_URL}/api/tutor/preview`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ submission_id: submission.id }),
+      });
+      if (res.ok) return (await res.json()) as PreviewResponse;
+    }
+  } catch {
+    // 离线评审预演
+  }
+
+  const trackCfg = getTrackConfig(track);
+  const stCfg = trackCfg.stations.find((s) => s.station === submission.station) ?? trackCfg.stations[1];
+  const rubric = getRubricById(stCfg.rubric_id);
+
+  // 强制剔除 FORBIDDEN_EVIDENCE
+  const cleanEvidence = stripForbiddenEvidence(submission.evidence);
+  const interviews = Array.isArray(submission.content.interviews)
+    ? (submission.content.interviews as Array<Record<string, unknown>>)
+    : [];
+  const totalQuotes = interviews.reduce(
+    (sum, item) => sum + (Array.isArray(item.quotes) ? item.quotes.filter(Boolean).length : 0),
+    0,
+  );
+
+  const dims: PreviewDimensionScore[] = rubric.dimensions.map((d) => {
+    let quality: 0 | 1 | 2 | 3 = 2;
+    let evidence: 0 | 1 | 2 = cleanEvidence.length >= 3 ? 2 : cleanEvidence.length >= 1 ? 1 : 0;
+    const missing: string[] = [];
+
+    if (d.id === 'right_people' || d.id === 'sample') {
+      const targetCount = trackCfg.review_display.show_numeric_score ? 5 : 3;
+      quality = interviews.length >= targetCount ? 3 : interviews.length >= 2 ? 2 : 1;
+      if (interviews.length < targetCount) missing.push(d.missing_hint[track]);
+    } else if (d.id === 'real_quotes' || d.id === 'facts') {
+      quality = totalQuotes >= 6 ? 3 : totalQuotes >= 3 ? 2 : 1;
+      if (totalQuotes < 6) missing.push(d.missing_hint[track]);
+    } else if (d.id === 'insight' || d.id === 'my_finding') {
+      const hasInsight =
+        Boolean(submission.content.surprise) ||
+        (Array.isArray(submission.content.insights) && submission.content.insights.length > 0);
+      quality = hasInsight ? 3 : 1;
+      if (!hasInsight) missing.push(d.missing_hint[track]);
+    } else {
+      quality = cleanEvidence.length >= 2 ? 2 : 1;
+      if (cleanEvidence.length < 2) missing.push(d.missing_hint[track]);
+    }
+
+    return {
+      id: d.id,
+      quality,
+      evidence,
+      reason:
+        missing.length === 0
+          ? `${d.name}有较扎实的真人证据支撑。`
+          : `${d.name}还可以补充更多具体经历原话与现场证据。`,
+      missing,
+    };
+  });
+
+  const total = computeRubricTotal(rubric.dimensions, dims);
+  const missingList = dims.flatMap((d) => d.missing);
+
+  if (trackCfg.review_display.mode === 'missing_evidence_only') {
+    const upgradeThreshold = rubric.upgrade_hint_score ?? 85;
+    return {
+      display_mode: 'missing_evidence_only',
+      submission_id: submission.id,
+      rubric_id: rubric.id,
+      rubric_version: rubric.version,
+      prompt_version: '0.1.0',
+      missing_evidence_list:
+        missingList.length > 0 ? missingList : ['所有必备真人证据都齐啦，可以直接提交给真人导师！'],
+      encouragement:
+        missingList.length === 0
+          ? '你记下的都是受访人真实讲过的原话，非常扎实！'
+          : '你已经迈出很棒的一步，把上面几条证据补齐就会更有说服力。',
+      upgrade_hint: total >= upgradeThreshold,
+    };
+  }
+
+  return {
+    display_mode: 'ai_estimate',
+    submission_id: submission.id,
+    rubric_id: rubric.id,
+    rubric_version: rubric.version,
+    prompt_version: '0.1.0',
+    estimated_total: total,
+    pass_score: rubric.pass_score,
+    dimensions: dims,
+    missing_evidence_list: missingList,
+    encouragement: '整体基于真实访谈展开，若能补充 1–2 位陌生受访者原话会更有说服力。',
+    disclaimer: trackCfg.review_display.disclaimer ?? 'AI 预估参考分，正式分以真人导师为准',
+  };
+}
+
+export async function transcribeAudioFile(file: File): Promise<TranscribeResponse> {
+  try {
+    if (pb.authStore.token) {
+      const form = new FormData();
+      form.append('audio', file);
+      const res = await fetch(`${TUTOR_URL}/api/tutor/transcribe`, {
+        method: 'POST',
+        headers: pb.authStore.token ? { Authorization: `Bearer ${pb.authStore.token}` } : undefined,
+        body: form,
+      });
+      if (res.ok) return (await res.json()) as TranscribeResponse;
+    }
+  } catch {
+    // 离线转写占位提示
+  }
+  return {
+    text: `【语音转文字·${file.name}】上周我有三天起晚了没来得及吃早餐，第二节课就饿得肚子叫。`,
+    duration_sec: 14,
+    language: 'zh-CN',
+  };
+}
+
+export function getStationNumberLabel(station: StationNumber): string {
+  return String(station).padStart(2, '0');
+}

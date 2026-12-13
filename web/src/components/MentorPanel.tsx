@@ -1,0 +1,430 @@
+import React, { useState } from 'react';
+import { CARD_CITATION_PATTERN, type StationNumber } from '@contracts/tutor-api';
+import type { TrackConfig } from '@/config/tracks';
+import { streamExplain } from '@/services/tutorApi';
+import type { ExplainMessage, KnowledgeCardData } from '@/types/domain';
+import {
+  IconBrandMark,
+  IconCard,
+  IconChat,
+  IconClose,
+  IconHand,
+  IconSend,
+  IconStage,
+} from '@/components/Icons';
+import { KnowledgeCard } from '@/components/KnowledgeCard';
+import { PracticeField } from '@/components/PracticeField';
+
+export type MentorTab = 'explain' | 'roleplay' | 'cards';
+
+export interface MentorPanelProps {
+  projectId: string;
+  station: StationNumber;
+  submissionId?: string;
+  trackConfig: TrackConfig;
+  cards: KnowledgeCardData[];
+  verifiedCardIds: Set<string>;
+  messages: ExplainMessage[];
+  hintLevel: 0 | 1 | 2 | 3;
+  showProactiveHint: boolean;
+  handRaised: boolean;
+  activeTab: MentorTab;
+  onChangeTab: (tab: MentorTab) => void;
+  onAppendMessage: (msg: ExplainMessage) => void;
+  onUpdateMessageText: (msgId: string, text: string, cardIds?: string[]) => void;
+  onHintLevelChange: (level: 0 | 1 | 2 | 3) => void;
+  onGoDoIt: (sectionId: string | undefined, card: KnowledgeCardData) => void;
+  onToggleVerifyCard: (card: KnowledgeCardData) => void;
+  onRaiseHand: (note: string) => void;
+}
+
+export const MentorPanel: React.FC<MentorPanelProps> = ({
+  projectId,
+  station,
+  submissionId,
+  trackConfig,
+  cards,
+  verifiedCardIds,
+  messages,
+  hintLevel,
+  showProactiveHint,
+  handRaised,
+  activeTab,
+  onChangeTab,
+  onAppendMessage,
+  onUpdateMessageText,
+  onHintLevelChange,
+  onGoDoIt,
+  onToggleVerifyCard,
+  onRaiseHand,
+}) => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+  const [raiseModalOpen, setRaiseModalOpen] = useState(false);
+  const [raiseNote, setRaiseNote] = useState('');
+
+  const stationCfg =
+    trackConfig.stations.find((s) => s.station === station) ?? trackConfig.stations[1];
+  const roleId = stationCfg.role_ids[0] ?? 'role-s2-polite-user';
+
+  const openCardById = (cardId: string) => {
+    setFocusedCardId(cardId);
+    onChangeTab('cards');
+  };
+
+  const renderMessageWithCardCitations = (text: string) => {
+    const parts: React.ReactNode[] = [];
+    let lastIndex = 0;
+    const regex = new RegExp(CARD_CITATION_PATTERN.source, 'g');
+    let match: RegExpExecArray | null;
+    while ((match = regex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(text.slice(lastIndex, match.index));
+      }
+      const cid = match[1];
+      const card = cards.find((c) => c.id === cid);
+      parts.push(
+        <button
+          key={`${cid}-${match.index}`}
+          type="button"
+          className="card-cite-btn"
+          onClick={() => openCardById(cid)}
+        >
+          <IconCard size={13} />
+          {card ? card.title : cid}
+        </button>,
+      );
+      lastIndex = regex.lastIndex;
+    }
+    if (lastIndex < text.length) {
+      parts.push(text.slice(lastIndex));
+    }
+    return parts;
+  };
+
+  const handleSendExplain = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed || streaming) return;
+    setInput('');
+    setStreaming(true);
+
+    const kidId = `em-k-${Date.now()}`;
+    const aiId = `em-a-${Date.now() + 1}`;
+    onAppendMessage({
+      id: kidId,
+      role: 'kid',
+      text: trimmed,
+      created_at: '刚刚',
+    });
+    onAppendMessage({
+      id: aiId,
+      role: 'ai_mentor',
+      text: '',
+      created_at: '刚刚',
+    });
+
+    try {
+      let acc = '';
+      await streamExplain({
+        request: {
+          project_id: projectId,
+          station,
+          submission_id: submissionId,
+          message: trimmed,
+        },
+        track: trackConfig.track,
+        currentHintLevel: hintLevel,
+        onDelta: (chunk) => {
+          acc += chunk;
+          onUpdateMessageText(aiId, acc);
+        },
+        onMeta: (meta) => {
+          onHintLevelChange(meta.hint_level);
+          onUpdateMessageText(aiId, acc, meta.card_ids);
+        },
+      });
+    } finally {
+      setStreaming(false);
+    }
+  };
+
+  const sortedCards = focusedCardId
+    ? [...cards].sort((a, b) => (a.id === focusedCardId ? -1 : b.id === focusedCardId ? 1 : 0))
+    : cards;
+
+  const innerContent = (
+    <>
+      <div className="panel-tabs" role="tablist" aria-label="导师面板功能切换">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'explain'}
+          className={`panel-tab ${activeTab === 'explain' ? 'is-active' : ''}`}
+          onClick={() => onChangeTab('explain')}
+          data-testid="mentor-tab-explain"
+        >
+          <IconChat size={16} />
+          导师
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'roleplay'}
+          className={`panel-tab ${activeTab === 'roleplay' ? 'is-active' : ''}`}
+          onClick={() => onChangeTab('roleplay')}
+          data-testid="mentor-tab-roleplay"
+        >
+          <IconStage size={16} />
+          练习场
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'cards'}
+          className={`panel-tab ${activeTab === 'cards' ? 'is-active' : ''}`}
+          onClick={() => onChangeTab('cards')}
+          data-testid="mentor-tab-cards"
+        >
+          <IconCard size={16} />
+          知识卡 ({cards.length})
+        </button>
+      </div>
+
+      <div className="panel-body">
+        {activeTab === 'explain' && (
+          <>
+            {/* 提示阶梯 L1 -> L2 -> L3 -> 知识卡 */}
+            <div>
+              <div className="xs muted" style={{ marginBottom: 4 }}>
+                苏格拉底提示阶梯（不代写，先追问）
+              </div>
+              <div className="hint-stepper">
+                {['1 方向', '2 方法', '3 例子', '知识卡'].map((lbl, idx) => (
+                  <div
+                    key={lbl}
+                    className={`hint-step ${hintLevel >= idx + 1 ? 'is-reached' : ''}`}
+                  >
+                    {lbl}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 卡住分到橙灯时的温和主动提示（无红灯、无警报） */}
+            {showProactiveHint && (
+              <div className="bubble bubble-proactive" role="note">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                  <IconBrandMark size={16} />
+                  <span>源点导师主动提示</span>
+                </div>
+                <span>
+                  我看你在这一站停了一会儿。要不要先把你最拿不准的 1 个问题发给我，我们一起从第 1 级提示拆开看？
+                </span>
+              </div>
+            )}
+
+            {/* 对话列表 */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  className={
+                    m.role === 'kid'
+                      ? 'bubble bubble-kid'
+                      : m.role === 'human_mentor'
+                        ? 'bubble bubble-human'
+                        : 'bubble bubble-ai'
+                  }
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                    <span className="xs muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      {m.role === 'ai_mentor' && <IconBrandMark size={14} />}
+                      {m.role === 'human_mentor' ? (
+                        <>
+                          <strong>{m.author_name || '真人导师'}</strong>
+                          <span className="chip" style={{ padding: '0 6px' }}>
+                            真人
+                          </span>
+                        </>
+                      ) : m.role === 'ai_mentor' ? (
+                        'AI 导师 · 源点'
+                      ) : (
+                        '我'
+                      )}
+                    </span>
+                    <span className="xs weak num">{m.created_at}</span>
+                  </div>
+                  <div style={{ whiteSpace: 'pre-line' }}>
+                    {m.text ? renderMessageWithCardCitations(m.text) : '正在思考……'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {activeTab === 'roleplay' && (
+          <PracticeField
+            projectId={projectId}
+            station={station}
+            trackConfig={trackConfig}
+            roleId={roleId}
+            onOpenCard={openCardById}
+          />
+        )}
+
+        {activeTab === 'cards' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {sortedCards.map((card) => (
+              <KnowledgeCard
+                key={card.id}
+                card={card}
+                verifiedByKid={verifiedCardIds.has(card.id)}
+                onGoDoIt={(sectionId, c) => {
+                  onGoDoIt(sectionId, c);
+                  setDrawerOpen(false);
+                }}
+                onToggleVerify={onToggleVerifyCard}
+                compact
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 底部输入区 + 常驻举手按钮 */}
+      <div className="panel-footer">
+        {activeTab === 'explain' && (
+          <form onSubmit={handleSendExplain} style={{ display: 'flex', gap: 8 }}>
+            <input
+              type="text"
+              className="field-input"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="把你的卡点发给源点导师……"
+              disabled={streaming}
+              data-testid="explain-input"
+            />
+            <button
+              type="submit"
+              className="btn btn-ink"
+              disabled={streaming || !input.trim()}
+              aria-label="发送给 AI 导师"
+            >
+              <IconSend size={18} />
+            </button>
+          </form>
+        )}
+
+        <button
+          type="button"
+          className={`btn btn-sm ${handRaised ? 'btn-ink' : 'btn-outline'}`}
+          onClick={() => setRaiseModalOpen(true)}
+          data-testid="raise-hand-btn"
+        >
+          <IconHand size={17} />
+          {handRaised ? '已举手 · 等待真人导师接手' : trackConfig.copy.raise_hand_button}
+        </button>
+      </div>
+
+      {raiseModalOpen && (
+        <div className="modal-backdrop" onClick={() => setRaiseModalOpen(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3 className="h2">举手呼叫真人导师</h3>
+            <p className="small muted">
+              点击确认后，你当前的作品版本和与 AI 导师的完整对话会同步推送到导师台共享队列。
+            </p>
+            <textarea
+              className="field-textarea"
+              value={raiseNote}
+              onChange={(e) => setRaiseNote(e.target.value)}
+              placeholder="简单说说你卡在哪里（选填）……"
+            />
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => setRaiseModalOpen(false)}
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                className="btn btn-ink btn-sm"
+                onClick={() => {
+                  onRaiseHand(raiseNote.trim() || '孩子主动举手求助');
+                  setRaiseNote('');
+                  setRaiseModalOpen(false);
+                }}
+              >
+                确认举手
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  // 由 trackConfig.layout.tutor_presentation 决定渲染形态（右侧固定栏 vs 右下角 64px 浮钮+抽屉）
+  if (trackConfig.layout.tutor_presentation === 'floating_avatar_drawer') {
+    return (
+      <>
+        <button
+          type="button"
+          className="mentor-fab"
+          onClick={() => setDrawerOpen(true)}
+          aria-label="打开导师助手"
+          data-testid="mentor-fab-btn"
+        >
+          <IconBrandMark size={24} />
+          <span>导师</span>
+        </button>
+
+        {drawerOpen && (
+          <div className="overlay-scrim" onClick={() => setDrawerOpen(false)}>
+            <aside
+              className="mentor-drawer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="导师浮层"
+              data-testid="mentor-drawer"
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '10px 14px',
+                  borderBottom: '1px solid var(--rule)',
+                }}
+              >
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+                  <IconBrandMark size={18} />
+                  <span>源点导师</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="关闭导师浮层"
+                >
+                  <IconClose size={18} />
+                </button>
+              </div>
+              {innerContent}
+            </aside>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <aside className="rail-right" aria-label="导师面板" data-testid="mentor-right-panel">
+      {innerContent}
+    </aside>
+  );
+};

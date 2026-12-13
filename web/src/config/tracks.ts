@@ -1,0 +1,369 @@
+import type { RoleplayDifficulty, StationNumber, Track } from '@contracts/tutor-api';
+
+export interface TrackStationConfig {
+  station: StationNumber;
+  name: string;
+  next_deliverable_hint: string;
+  expected_minutes: number;
+  template_id: string;
+  rubric_id: string;
+  hints_id: string;
+  role_ids: string[];
+  recommended_roleplay_difficulty: RoleplayDifficulty;
+}
+
+export interface TrackConfig {
+  id: `track-${Track}`;
+  track: Track;
+  version: string;
+  locale: 'zh-CN';
+  label: string;
+  age_range: { min: number; max: number };
+  layout: {
+    mode: 'single_column' | 'three_column';
+    metro_orientation: 'horizontal_bar' | 'vertical_rail';
+    tutor_presentation: 'floating_avatar_drawer' | 'right_panel_tabs';
+    task_presentation: 'one_task_per_card' | 'full_canvas_sections';
+    show_sample_button: boolean;
+    typography_scale: Track;
+    min_tap_target_px: number;
+    spacing_step: 'relaxed' | 'standard';
+  };
+  copy: {
+    mode_name: string;
+    submit_button: string;
+    preview_button: string;
+    raise_hand_button: string;
+    practice_banner: string;
+    sample_button: string;
+    upgrade_banner: string | null;
+    tutor_tone_max_chars: number;
+    max_paragraph_lines: number;
+    new_version_button: string;
+    diff_toggle_label: string;
+    debrief_style: 'stars_and_praise' | 'metrics_table';
+    debrief_next_starter: string;
+    interview_add_label: string;
+    preview_locked_hint: string;
+  };
+  input: {
+    primary_methods: Array<'voice_input' | 'image_upload' | 'text'>;
+    voice_input: boolean;
+    image_upload: boolean;
+    audio_upload: boolean;
+    prominent_media_controls: boolean;
+  };
+  navigation: {
+    allow_free_jump: boolean;
+    show_insufficient_evidence_badge: boolean;
+    loopback_from_station_4: {
+      enabled: boolean;
+      target_stations: Array<2 | 3>;
+      requires_mentor_guidance: boolean;
+    };
+  };
+  review_display: {
+    mode: 'missing_evidence_only' | 'ai_estimate';
+    show_numeric_score: boolean;
+    show_upgrade_hint: boolean;
+    disclaimer: string | null;
+  };
+  arkhe_integration: {
+    route_button_enabled: boolean;
+    button_label: string;
+    copied_hint: string;
+  };
+  prompts: {
+    explain: string;
+    roleplay: string;
+    roleplay_debrief: string;
+    review: string;
+    persona_gen: string;
+  };
+  stations: TrackStationConfig[];
+}
+
+export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
+  junior: {
+    id: 'track-junior',
+    track: 'junior',
+    version: '0.1.0',
+    locale: 'zh-CN',
+    label: '探险模式',
+    age_range: { min: 9, max: 12 },
+    layout: {
+      mode: 'single_column',
+      metro_orientation: 'horizontal_bar',
+      tutor_presentation: 'floating_avatar_drawer',
+      task_presentation: 'one_task_per_card',
+      show_sample_button: true,
+      typography_scale: 'junior',
+      min_tap_target_px: 56,
+      spacing_step: 'relaxed',
+    },
+    copy: {
+      mode_name: '探险模式',
+      submit_button: '交这一站的作品',
+      preview_button: '看看还差什么',
+      raise_hand_button: '举手找真人导师',
+      practice_banner: '练习场 · 这里的对话不算证据',
+      sample_button: '看看别人怎么做',
+      upgrade_banner: '这一站做得真扎实，想试试工作室模式吗？',
+      tutor_tone_max_chars: 80,
+      max_paragraph_lines: 3,
+      new_version_button: '保存成新版本',
+      diff_toggle_label: '看看改了哪里',
+      debrief_style: 'stars_and_praise',
+      debrief_next_starter: '下次可以试着用“上次……的时候，发生了什么？”开头',
+      interview_add_label: '再记一位受访人',
+      preview_locked_hint: '修改并提交新版本作品后可再次预演',
+    },
+    input: {
+      primary_methods: ['voice_input', 'image_upload', 'text'],
+      voice_input: true,
+      image_upload: true,
+      audio_upload: true,
+      prominent_media_controls: true,
+    },
+    navigation: {
+      allow_free_jump: false,
+      show_insufficient_evidence_badge: true,
+      loopback_from_station_4: {
+        enabled: true,
+        target_stations: [2, 3],
+        requires_mentor_guidance: true,
+      },
+    },
+    review_display: {
+      mode: 'missing_evidence_only',
+      show_numeric_score: false,
+      show_upgrade_hint: true,
+      disclaimer: null,
+    },
+    arkhe_integration: {
+      route_button_enabled: false,
+      button_label: '带去源策讨论',
+      copied_hint: '',
+    },
+    prompts: {
+      explain: 'prompt-explain',
+      roleplay: 'prompt-roleplay',
+      roleplay_debrief: 'prompt-roleplay-debrief',
+      review: 'prompt-review',
+      persona_gen: 'prompt-persona-gen',
+    },
+    stations: [
+      {
+        station: 1,
+        name: '发现问题',
+        next_deliverable_hint: '选定 1 个身边的烦恼',
+        expected_minutes: 30,
+        template_id: 'tpl-s1-junior',
+        rubric_id: 'rubric-s1-junior',
+        hints_id: 'hints-s1-junior',
+        role_ids: ['role-s1-complaining-neighbor'],
+        recommended_roleplay_difficulty: 1,
+      },
+      {
+        station: 2,
+        name: '理解用户',
+        next_deliverable_hint: '问 3 个人，每人记 3 句原话',
+        expected_minutes: 45,
+        template_id: 'tpl-s2-junior',
+        rubric_id: 'rubric-s2-junior',
+        hints_id: 'hints-s2-junior',
+        role_ids: ['role-s2-polite-user'],
+        recommended_roleplay_difficulty: 1,
+      },
+      {
+        station: 3,
+        name: '原型',
+        next_deliverable_hint: '画图或搭积木并拍照上传',
+        expected_minutes: 45,
+        template_id: 'tpl-s3-junior',
+        rubric_id: 'rubric-s3-junior',
+        hints_id: 'hints-s3-junior',
+        role_ids: ['role-s3-first-time-user'],
+        recommended_roleplay_difficulty: 1,
+      },
+      {
+        station: 4,
+        name: '验证',
+        next_deliverable_hint: '请 3 个人试用并贴纸记录',
+        expected_minutes: 45,
+        template_id: 'tpl-s4-junior',
+        rubric_id: 'rubric-s4-junior',
+        hints_id: 'hints-s4-junior',
+        role_ids: ['role-s4-skeptical-scientist'],
+        recommended_roleplay_difficulty: 1,
+      },
+      {
+        station: 5,
+        name: '算账',
+        next_deliverable_hint: '写清成本、卖价和赚多少',
+        expected_minutes: 35,
+        template_id: 'tpl-s5-junior',
+        rubric_id: 'rubric-s5-junior',
+        hints_id: 'hints-s5-junior',
+        role_ids: ['role-s5-savvy-customer'],
+        recommended_roleplay_difficulty: 1,
+      },
+      {
+        station: 6,
+        name: '路演',
+        next_deliverable_hint: '录一段 1 分钟讲解视频',
+        expected_minutes: 40,
+        template_id: 'tpl-s6-junior',
+        rubric_id: 'rubric-s6-junior',
+        hints_id: 'hints-s6-junior',
+        role_ids: ['role-s6-curious-principal'],
+        recommended_roleplay_difficulty: 1,
+      },
+    ],
+  },
+  senior: {
+    id: 'track-senior',
+    track: 'senior',
+    version: '0.1.0',
+    locale: 'zh-CN',
+    label: '工作室模式',
+    age_range: { min: 13, max: 15 },
+    layout: {
+      mode: 'three_column',
+      metro_orientation: 'vertical_rail',
+      tutor_presentation: 'right_panel_tabs',
+      task_presentation: 'full_canvas_sections',
+      show_sample_button: true,
+      typography_scale: 'senior',
+      min_tap_target_px: 44,
+      spacing_step: 'standard',
+    },
+    copy: {
+      mode_name: '工作室模式',
+      submit_button: '提交本版作品',
+      preview_button: '评审预演',
+      raise_hand_button: '举手呼叫导师',
+      practice_banner: '练习场 · 这里的对话不算证据',
+      sample_button: '参考样例',
+      upgrade_banner: null,
+      tutor_tone_max_chars: 200,
+      max_paragraph_lines: 5,
+      new_version_button: '新建版本',
+      diff_toggle_label: '对比版本差异',
+      debrief_style: 'metrics_table',
+      debrief_next_starter: '聚焦过去具体行为，减少诱导与推销，接住对方的线索继续追问。',
+      interview_add_label: '添加受访者记录',
+      preview_locked_hint: '修改并提交新版本作品后可再次预演',
+    },
+    input: {
+      primary_methods: ['text', 'voice_input', 'image_upload'],
+      voice_input: true,
+      image_upload: true,
+      audio_upload: true,
+      prominent_media_controls: false,
+    },
+    navigation: {
+      allow_free_jump: true,
+      show_insufficient_evidence_badge: true,
+      loopback_from_station_4: {
+        enabled: true,
+        target_stations: [2, 3],
+        requires_mentor_guidance: false,
+      },
+    },
+    review_display: {
+      mode: 'ai_estimate',
+      show_numeric_score: true,
+      show_upgrade_hint: false,
+      disclaimer: 'AI 预估参考分，正式分以真人导师为准',
+    },
+    arkhe_integration: {
+      route_button_enabled: true,
+      button_label: '带去源策讨论',
+      copied_hint: '已复制结构化讨论问题到剪贴板，请切到本机 Arkhe-OS 粘贴推演，完成后可将决策摘要上传为证据。',
+    },
+    prompts: {
+      explain: 'prompt-explain',
+      roleplay: 'prompt-roleplay',
+      roleplay_debrief: 'prompt-roleplay-debrief',
+      review: 'prompt-review',
+      persona_gen: 'prompt-persona-gen',
+    },
+    stations: [
+      {
+        station: 1,
+        name: '发现问题',
+        next_deliverable_hint: '问题陈述 + 愿景 + 为什么是现在',
+        expected_minutes: 40,
+        template_id: 'tpl-s1-senior',
+        rubric_id: 'rubric-s1-senior',
+        hints_id: 'hints-s1-senior',
+        role_ids: ['role-s1-complaining-neighbor'],
+        recommended_roleplay_difficulty: 2,
+      },
+      {
+        station: 2,
+        name: '理解用户',
+        next_deliverable_hint: '5 份访谈 + 画像 + 关键洞察',
+        expected_minutes: 60,
+        template_id: 'tpl-s2-senior',
+        rubric_id: 'rubric-s2-senior',
+        hints_id: 'hints-s2-senior',
+        role_ids: ['role-s2-polite-user'],
+        recommended_roleplay_difficulty: 2,
+      },
+      {
+        station: 3,
+        name: '原型',
+        next_deliverable_hint: '可点开的 Demo',
+        expected_minutes: 75,
+        template_id: 'tpl-s3-senior',
+        rubric_id: 'rubric-s3-senior',
+        hints_id: 'hints-s3-senior',
+        role_ids: ['role-s3-first-time-user'],
+        recommended_roleplay_difficulty: 2,
+      },
+      {
+        station: 4,
+        name: '验证',
+        next_deliverable_hint: '试用记录 + 改动与理由',
+        expected_minutes: 60,
+        template_id: 'tpl-s4-senior',
+        rubric_id: 'rubric-s4-senior',
+        hints_id: 'hints-s4-senior',
+        role_ids: ['role-s4-skeptical-scientist'],
+        recommended_roleplay_difficulty: 2,
+      },
+      {
+        station: 5,
+        name: '算账',
+        next_deliverable_hint: '商业模式画布 + 损益表 + 定价理由',
+        expected_minutes: 50,
+        template_id: 'tpl-s5-senior',
+        rubric_id: 'rubric-s5-senior',
+        hints_id: 'hints-s5-senior',
+        role_ids: ['role-s5-savvy-customer', 'role-s5-supplier'],
+        recommended_roleplay_difficulty: 2,
+      },
+      {
+        station: 6,
+        name: '路演',
+        next_deliverable_hint: '路演稿 + 3 分钟视频 + 分工',
+        expected_minutes: 60,
+        template_id: 'tpl-s6-senior',
+        rubric_id: 'rubric-s6-senior',
+        hints_id: 'hints-s6-senior',
+        role_ids: ['role-s6-investor-skeptic', 'role-s6-investor-distracted', 'role-s6-investor-vague'],
+        recommended_roleplay_difficulty: 2,
+      },
+    ],
+  },
+};
+
+export function getTrackConfig(track: Track): TrackConfig {
+  return TRACK_CONFIGS[track];
+}
+
+export function getStationConfig(config: TrackConfig, station: StationNumber): TrackStationConfig {
+  return config.stations.find((s) => s.station === station) ?? config.stations[1];
+}

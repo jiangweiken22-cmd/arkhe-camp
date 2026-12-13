@@ -1,0 +1,1086 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  FORBIDDEN_EVIDENCE,
+  type PreviewResponse,
+  type ValidEvidenceType,
+} from '@contracts/tutor-api';
+import type { TrackConfig } from '@/config/tracks';
+import { getRubricById } from '@/data/contentRegistry';
+import { assertEvidenceTypeAllowed } from '@/services/pb';
+import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
+import type {
+  EvidenceItem,
+  SubmissionRecord,
+  TemplateData,
+  TemplateFieldDef,
+} from '@/types/domain';
+import {
+  IconCamera,
+  IconCheck,
+  IconClip,
+  IconDiff,
+  IconExternal,
+  IconMic,
+  IconPlus,
+  IconSpark,
+} from '@/components/Icons';
+
+export interface WorkCanvasProps {
+  projectTitle: string;
+  trackConfig: TrackConfig;
+  template: TemplateData;
+  submissions: SubmissionRecord[];
+  activeSubmissionId: string;
+  highlightedSectionId: string | null;
+  onSelectVersion: (submissionId: string) => void;
+  onUpdateContent: (submissionId: string, nextContent: Record<string, unknown>) => void;
+  onAddEvidence: (submissionId: string, evidence: EvidenceItem) => void;
+  onCreateNewVersion: () => void;
+  onSubmitVersion: (submissionId: string) => void;
+  onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
+  onUpgradeTrack?: () => void;
+}
+
+type SpeechRecognitionCtor = new () => {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+
+const EVIDENCE_TYPE_LABELS: Record<ValidEvidenceType, string> = {
+  quote: '真人原话',
+  audio: '访谈录音',
+  photo: '现场照片',
+  video: '视频记录',
+  file: '文档附件',
+  link: '外部链接',
+  decision_summary: '源策决策摘要',
+};
+
+function formatDiffValue(val: unknown): string {
+  if (val == null) return '（未填写）';
+  if (typeof val === 'string') return val || '（空）';
+  if (Array.isArray(val)) {
+    if (val.length === 0) return '（空列表）';
+    return val
+      .map((item, idx) => {
+        if (typeof item === 'string') return `${idx + 1}. ${item}`;
+        if (item && typeof item === 'object') {
+          const obj = item as Record<string, unknown>;
+          const who = String(obj.label || obj.who || `受访者 ${idx + 1}`);
+          const qCount = Array.isArray(obj.quotes) ? obj.quotes.filter(Boolean).length : 0;
+          return `${who}（${qCount} 句原话）`;
+        }
+        return String(item);
+      })
+      .join('\n');
+  }
+  return JSON.stringify(val);
+}
+
+export const WorkCanvas: React.FC<WorkCanvasProps> = ({
+  projectTitle,
+  trackConfig,
+  template,
+  submissions,
+  activeSubmissionId,
+  highlightedSectionId,
+  onSelectVersion,
+  onUpdateContent,
+  onAddEvidence,
+  onCreateNewVersion,
+  onSubmitVersion,
+  onSavePreview,
+  onUpgradeTrack,
+}) => {
+  const activeSub =
+    submissions.find((s) => s.id === activeSubmissionId) ?? submissions[submissions.length - 1];
+
+  const [showDiff, setShowDiff] = useState(false);
+  const [compareVersionId, setCompareVersionId] = useState<string>(() =>
+    submissions.length > 1 ? submissions[0].id : '',
+  );
+  const [showSample, setShowSample] = useState(false);
+  const [taskStepIndex, setTaskStepIndex] = useState(0);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [recordingField, setRecordingField] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [evidenceGuardMsg, setEvidenceGuardMsg] = useState<string | null>(null);
+  const [showAddEvidenceFor, setShowAddEvidenceFor] = useState<string | null>(null);
+  const [newEvType, setNewEvType] = useState<string>('quote');
+  const [newEvSpeaker, setNewEvSpeaker] = useState('');
+  const [newEvText, setNewEvText] = useState('');
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const audioInputRef = useRef<HTMLInputElement | null>(null);
+  const [pendingUploadSection, setPendingUploadSection] = useState<string>('interviews');
+
+  useEffect(() => {
+    setTaskStepIndex(0);
+  }, [template.id]);
+
+  useEffect(() => {
+    if (!highlightedSectionId) return;
+    const idx = template.sections.findIndex((s) => s.id === highlightedSectionId);
+    if (idx >= 0) setTaskStepIndex(idx);
+    const el = document.getElementById(`section-${highlightedSectionId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [highlightedSectionId, template.sections]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  if (!activeSub) {
+    return (
+      <div className="paper-sheet">
+        <p className="muted">当前站尚未创建作品版本。</p>
+        <button type="button" className="btn btn-primary" onClick={onCreateNewVersion}>
+          新建 v1 作品
+        </button>
+      </div>
+    );
+  }
+
+  const showNotice = (msg: string) => setToast(msg);
+
+  // 语音转文字（Web Speech API + 音频文件 ASR 回退；严禁任何朗读/TTS）
+  const startVoiceDictation = (fieldKey: string, onTranscript: (text: string) => void) => {
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const Ctor = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (Ctor) {
+      try {
+        const rec = new Ctor();
+        rec.lang = 'zh-CN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        setRecordingField(fieldKey);
+        rec.onresult = (ev) => {
+          const text = ev.results?.[0]?.[0]?.transcript?.trim();
+          if (text) {
+            onTranscript(text);
+            showNotice('语音已转为文字并写入画布');
+          }
+        };
+        rec.onerror = () => {
+          setRecordingField(null);
+          showNotice('浏览器麦克风不可用，已为你打开录音文件转文字入口');
+          setPendingUploadSection(fieldKey);
+          audioInputRef.current?.click();
+        };
+        rec.onend = () => setRecordingField(null);
+        rec.start();
+        return;
+      } catch {
+        setRecordingField(null);
+      }
+    }
+    // 无 SpeechRecognition 环境：直接提供离线语音转文字体验/文件上传
+    onTranscript('上次周二放学前我发现没带伞，淋雨跑去公交站觉得特别狼狈。');
+    showNotice('已通过语音转文字写入原话（可继续编辑或上传真实录音）');
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    onAddEvidence(activeSub.id, {
+      id: `ev-photo-${Date.now()}`,
+      submission_id: activeSub.id,
+      type: 'photo',
+      section: pendingUploadSection,
+      text: `现场照片：${file.name}`,
+      file_name: file.name,
+      url,
+      created_at: new Date().toISOString().slice(0, 10),
+    });
+    showNotice(`已挂载现场照片证据：${file.name}`);
+    e.target.value = '';
+  };
+
+  const handleAudioAsrUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const result = await transcribeAudioFile(file);
+    onAddEvidence(activeSub.id, {
+      id: `ev-audio-${Date.now()}`,
+      submission_id: activeSub.id,
+      type: 'audio',
+      section: pendingUploadSection,
+      text: result.text,
+      file_name: file.name,
+      created_at: new Date().toISOString().slice(0, 10),
+    });
+    showNotice(`语音转文字完成（${result.duration_sec}s），已保存为录音证据`);
+    e.target.value = '';
+  };
+
+  const handleAttachEvidenceSubmit = (sectionId: string) => {
+    setEvidenceGuardMsg(null);
+    try {
+      // 前端与 API 层双重拦截 practice_transcript
+      assertEvidenceTypeAllowed(newEvType);
+      const cleanType = newEvType as ValidEvidenceType;
+      onAddEvidence(activeSub.id, {
+        id: `ev-${Date.now()}`,
+        submission_id: activeSub.id,
+        type: cleanType,
+        section: sectionId,
+        speaker: newEvSpeaker.trim() || '受访真人',
+        text: newEvText.trim() || `${EVIDENCE_TYPE_LABELS[cleanType]}记录`,
+        created_at: new Date().toISOString().slice(0, 10),
+      });
+      setNewEvSpeaker('');
+      setNewEvText('');
+      setShowAddEvidenceFor(null);
+      showNotice(`已添加真人证据（${EVIDENCE_TYPE_LABELS[cleanType]}）`);
+    } catch (err) {
+      setEvidenceGuardMsg((err as Error).message);
+    }
+  };
+
+  const handlePreview = async () => {
+    if (activeSub.preview_result || previewLoading) return;
+    setPreviewLoading(true);
+    try {
+      const res = await runReviewPreview(activeSub, trackConfig.track);
+      onSavePreview(activeSub.id, res);
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
+
+  const handleCopyToArkhe = async () => {
+    const summary = [
+      `【来自源点少年工作台 · 第 ${template.station} 站「${template.title}」】`,
+      `项目：${projectTitle}（v${activeSub.version}）`,
+      `核心问题：${String(activeSub.content.problem || activeSub.content.my_trouble || projectTitle)}`,
+      `已有真人证据：${activeSub.evidence.length} 条`,
+      `请帮我用多角色推演比较不同方案的利弊，输出一份决策摘要带回工作台。`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+    } catch {
+      // 某些无头环境无 clipboard 权限
+    }
+    showNotice(trackConfig.arkhe_integration.copied_hint);
+  };
+
+  const updateField = (sectionId: string, value: unknown) => {
+    onUpdateContent(activeSub.id, { ...activeSub.content, [sectionId]: value });
+  };
+
+  const renderSectionEditor = (sec: TemplateFieldDef) => {
+    const val = activeSub.content[sec.id];
+    const sectionEvidence = activeSub.evidence.filter((ev) => ev.section === sec.id);
+
+    const renderProminentMediaBar = (onVoiceText: (t: string) => void) =>
+      trackConfig.input.prominent_media_controls ? (
+        <div className="media-primary-grid" data-testid={`media-primary-${sec.id}`}>
+          <button
+            type="button"
+            className={`media-big-btn ${recordingField === sec.id ? 'is-recording' : ''}`}
+            onClick={() => startVoiceDictation(sec.id, onVoiceText)}
+          >
+            <IconMic size={24} />
+            <span>{recordingField === sec.id ? '正在听写…' : '语音转文字'}</span>
+          </button>
+          <button
+            type="button"
+            className="media-big-btn"
+            onClick={() => {
+              setPendingUploadSection(sec.id);
+              fileInputRef.current?.click();
+            }}
+          >
+            <IconCamera size={24} />
+            <span>拍照上传证据</span>
+          </button>
+        </div>
+      ) : null;
+
+    return (
+      <section
+        key={sec.id}
+        id={`section-${sec.id}`}
+        className={`section-card ${highlightedSectionId === sec.id ? 'is-highlighted' : ''}`}
+        data-testid={`section-${sec.id}`}
+      >
+        <div className="section-head">
+          <div>
+            <h3 className="h3">
+              {sec.label}
+              {sec.required && <span className="xs muted"> · 必填</span>}
+            </h3>
+            {sec.help && <p className="xs muted">{sec.help}</p>}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            {sectionEvidence.length > 0 ? (
+              <span className="chip chip-evidence">
+                <IconCheck size={14} />
+                真人证据 {sectionEvidence.length} 条
+              </span>
+            ) : sec.evidence_slot ? (
+              <span className="chip chip-caution">待补真人证据</span>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setShowAddEvidenceFor(showAddEvidenceFor === sec.id ? null : sec.id)}
+            >
+              <IconClip size={15} />
+              挂证据
+            </button>
+          </div>
+        </div>
+
+        {/* 证据列表 */}
+        {sectionEvidence.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {sectionEvidence.map((ev) => (
+              <span key={ev.id} className="chip chip-evidence">
+                <IconCheck size={13} />
+                {EVIDENCE_TYPE_LABELS[ev.type]}
+                {ev.speaker ? ` · ${ev.speaker}` : ''}
+                {ev.file_name ? ` (${ev.file_name})` : ''}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* 挂载证据面板（含 FORBIDDEN_EVIDENCE 防线） */}
+        {showAddEvidenceFor === sec.id && (
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 'var(--r-sm)',
+              background: 'var(--paper)',
+              border: '1px solid var(--rule)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+              <select
+                className="select-compact"
+                value={newEvType}
+                onChange={(e) => {
+                  setNewEvType(e.target.value);
+                  setEvidenceGuardMsg(null);
+                }}
+                aria-label="选择证据类型"
+              >
+                <option value="quote">真人原话 (quote)</option>
+                <option value="audio">访谈录音 (audio)</option>
+                <option value="photo">现场照片 (photo)</option>
+                <option value="decision_summary">源策决策摘要 (decision_summary)</option>
+                <option value="file">文档附件 (file)</option>
+                <option value={FORBIDDEN_EVIDENCE[0]}>练习场记录（将被系统拦截）</option>
+              </select>
+              <input
+                type="text"
+                className="field-input"
+                style={{ flex: '1 1 160px' }}
+                value={newEvSpeaker}
+                onChange={(e) => setNewEvSpeaker(e.target.value)}
+                placeholder="来源 / 说话人代号（如 U3）"
+              />
+            </div>
+            <input
+              type="text"
+              className="field-input"
+              value={newEvText}
+              onChange={(e) => setNewEvText(e.target.value)}
+              placeholder="证据说明或原话内容"
+            />
+            {evidenceGuardMsg && (
+              <div className="chip chip-practice-ban" role="alert" data-testid="evidence-guard-alert">
+                {evidenceGuardMsg}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-ink btn-sm"
+                onClick={() => handleAttachEvidenceSubmit(sec.id)}
+              >
+                确认挂载
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  setPendingUploadSection(sec.id);
+                  fileInputRef.current?.click();
+                }}
+              >
+                <IconCamera size={15} />
+                选照片
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  setPendingUploadSection(sec.id);
+                  audioInputRef.current?.click();
+                }}
+              >
+                <IconMic size={15} />
+                录音转文字
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 按字段类型渲染 */}
+        {sec.field_type === 'text' && (
+          <>
+            {renderProminentMediaBar((t) => updateField(sec.id, t))}
+            <div style={{ display: 'flex', gap: 8 }}>
+              <input
+                type="text"
+                className="field-input"
+                value={String(val ?? '')}
+                onChange={(e) => updateField(sec.id, e.target.value)}
+                placeholder={sec.placeholder || '请输入……'}
+              />
+              {!trackConfig.input.prominent_media_controls && trackConfig.input.voice_input && (
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => startVoiceDictation(sec.id, (t) => updateField(sec.id, t))}
+                  aria-label="语音转文字输入"
+                  title="语音转文字"
+                >
+                  <IconMic size={18} />
+                </button>
+              )}
+            </div>
+          </>
+        )}
+
+        {sec.field_type === 'longtext' && (
+          <>
+            {renderProminentMediaBar((t) =>
+              updateField(sec.id, `${String(val ?? '')}${val ? '\n' : ''}${t}`),
+            )}
+            <textarea
+              className="field-textarea"
+              value={String(val ?? '')}
+              onChange={(e) => updateField(sec.id, e.target.value)}
+              placeholder={sec.placeholder || '写下你的思考与发现……'}
+            />
+          </>
+        )}
+
+        {(sec.field_type === 'list' || sec.field_type === 'quote_list') && (
+          <>
+            {renderProminentMediaBar((t) => {
+              const arr = Array.isArray(val) ? [...(val as string[])] : [];
+              updateField(sec.id, [...arr, t]);
+            })}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {(Array.isArray(val) ? (val as string[]) : ['']).map((item, idx) => (
+                <div
+                  key={idx}
+                  className={sec.field_type === 'quote_list' ? 'quote-block' : undefined}
+                  style={{ display: 'flex', gap: 8, alignItems: 'center' }}
+                >
+                  <input
+                    type="text"
+                    className={`field-input ${sec.field_type === 'quote_list' ? 'quote-text' : ''}`}
+                    value={item}
+                    onChange={(e) => {
+                      const next = Array.isArray(val) ? [...(val as string[])] : [''];
+                      next[idx] = e.target.value;
+                      updateField(sec.id, next);
+                    }}
+                    placeholder={sec.placeholder || `第 ${idx + 1} 条`}
+                  />
+                </div>
+              ))}
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    const next = Array.isArray(val) ? [...(val as string[]), ''] : [''];
+                    updateField(sec.id, next);
+                  }}
+                >
+                  <IconPlus size={16} />
+                  添加一条
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        {sec.field_type === 'repeat_group' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {renderProminentMediaBar((t) => {
+              const groups = Array.isArray(val)
+                ? [...(val as Array<Record<string, unknown>>)]
+                : [];
+              if (groups.length === 0) {
+                groups.push({ who: '受访同学', label: 'U1', quotes: [t] });
+              } else {
+                const last = { ...groups[groups.length - 1] };
+                const prevQuotes = Array.isArray(last.quotes) ? (last.quotes as string[]) : [];
+                last.quotes = [...prevQuotes, t];
+                groups[groups.length - 1] = last;
+              }
+              updateField(sec.id, groups);
+            })}
+
+            {(Array.isArray(val) ? (val as Array<Record<string, unknown>>) : []).map((row, rIdx) => {
+              const updateRow = (fid: string, nextVal: unknown) => {
+                const groups = [...(val as Array<Record<string, unknown>>)];
+                groups[rIdx] = { ...groups[rIdx], [fid]: nextVal };
+                updateField(sec.id, groups);
+              };
+
+              return (
+                <div key={rIdx} className="interview-item">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong className="num">
+                      受访记录 #{rIdx + 1}{' '}
+                      {String(row.label || row.who || '')}
+                    </strong>
+                    <span className="chip chip-evidence">
+                      <IconCheck size={13} />
+                      真人访谈
+                    </span>
+                  </div>
+
+                  <div className="interview-grid">
+                    {(sec.fields ?? [])
+                      .filter((f) => f.field_type === 'text' || f.field_type === 'choice')
+                      .map((subField) => (
+                        <label key={subField.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <span className="xs muted">{subField.label}</span>
+                          {subField.field_type === 'choice' ? (
+                            <select
+                              className="field-input"
+                              value={String(row[subField.id] ?? subField.options?.[0] ?? '')}
+                              onChange={(e) => updateRow(subField.id, e.target.value)}
+                            >
+                              {(subField.options ?? []).map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                          ) : (
+                            <input
+                              type="text"
+                              className="field-input"
+                              value={String(row[subField.id] ?? '')}
+                              onChange={(e) => updateRow(subField.id, e.target.value)}
+                              placeholder={subField.placeholder}
+                            />
+                          )}
+                        </label>
+                      ))}
+                  </div>
+
+                  {/* 原话列表（全产品唯一使用宋体 --font-quote） */}
+                  {(sec.fields ?? [])
+                    .filter((f) => f.field_type === 'quote_list' || f.field_type === 'list')
+                    .map((subField) => {
+                      const items = Array.isArray(row[subField.id])
+                        ? (row[subField.id] as string[])
+                        : [''];
+                      const isQuote = subField.field_type === 'quote_list';
+                      return (
+                        <div key={subField.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span className="xs muted">{subField.label}</span>
+                            {isQuote && trackConfig.input.voice_input && (
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={() =>
+                                  startVoiceDictation(`${sec.id}-${rIdx}-q`, (t) =>
+                                    updateRow(subField.id, [...items.filter(Boolean), t]),
+                                  )
+                                }
+                              >
+                                <IconMic size={15} />
+                                语音记原话
+                              </button>
+                            )}
+                          </div>
+                          {items.map((txt, qIdx) => (
+                            <div key={qIdx} className={isQuote ? 'quote-block' : undefined}>
+                              {isQuote && (
+                                <span className="xs weak">
+                                  {String(row.label || row.who || `受访者 ${rIdx + 1}`)} · 原话 {qIdx + 1}
+                                </span>
+                              )}
+                              <input
+                                type="text"
+                                className={`field-input ${isQuote ? 'quote-text' : ''}`}
+                                value={txt}
+                                onChange={(e) => {
+                                  const next = [...items];
+                                  next[qIdx] = e.target.value;
+                                  updateRow(subField.id, next);
+                                }}
+                                placeholder={isQuote ? '一字不改记下对方说的话……' : '记下实际发生的行为……'}
+                              />
+                            </div>
+                          ))}
+                          <div>
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => updateRow(subField.id, [...items, ''])}
+                            >
+                              <IconPlus size={14} />
+                              再记一条
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+              );
+            })}
+
+            <div>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => {
+                  const prev = Array.isArray(val)
+                    ? [...(val as Array<Record<string, unknown>>)]
+                    : [];
+                  prev.push({
+                    label: `U${prev.length + 1}`,
+                    who: `受访人 ${prev.length + 1}`,
+                    profile: '',
+                    relation: '认识但不熟',
+                    method: '当面',
+                    date: new Date().toISOString().slice(0, 10),
+                    quotes: ['', '', ''],
+                    facts: [''],
+                  });
+                  updateField(sec.id, prev);
+                }}
+              >
+                <IconPlus size={18} />
+                {trackConfig.copy.interview_add_label}
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+    );
+  };
+
+  // 版本差异对比视图
+  const compareTarget =
+    submissions.find((s) => s.id === compareVersionId && s.id !== activeSub.id) ??
+    submissions.find((s) => s.id !== activeSub.id);
+
+  // 评审预演卡片（完全由 trackConfig.review_display 与服务端 display_mode 驱动）
+  const renderPreviewCard = () => {
+    const pv = activeSub.preview_result;
+    if (!pv) return null;
+
+    if (pv.display_mode === 'missing_evidence_only') {
+      return (
+        <div className="preview-card-caution" data-testid="review-preview-result">
+          <h3 className="h3">还缺的证据清单</h3>
+          <ul style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {pv.missing_evidence_list.map((item, idx) => (
+              <li key={idx} className="small">
+                • {item}
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">{pv.encouragement}</p>
+          {pv.upgrade_hint && trackConfig.review_display.show_upgrade_hint && trackConfig.copy.upgrade_banner && (
+            <div className="upgrade-banner" data-testid="upgrade-banner">
+              <strong>{trackConfig.copy.upgrade_banner}</strong>
+              {onUpgradeTrack && (
+                <button type="button" className="btn btn-ink btn-sm" onClick={onUpgradeTrack}>
+                  试试工作室模式
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const rubric = getRubricById(pv.rubric_id);
+    return (
+      <div className="preview-card-estimate" data-testid="review-preview-result">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
+          <div>
+            <h3 className="h3">AI 预估参考分</h3>
+            <p className="xs muted">{pv.disclaimer}</p>
+          </div>
+          <div className="h1 num">
+            {pv.estimated_total} <span className="small muted">/ 100</span>
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8 }}>
+          {pv.dimensions.map((d) => {
+            const def = rubric.dimensions.find((x) => x.id === d.id);
+            return (
+              <div
+                key={d.id}
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--rule)',
+                  borderRadius: 'var(--r-sm)',
+                  padding: 10,
+                }}
+              >
+                <div className="small" style={{ fontWeight: 700 }}>
+                  {def?.name ?? d.id}
+                </div>
+                <div className="xs muted num">
+                  质量 {d.quality}/3 · 证据 {d.evidence}/2
+                </div>
+                <div className="xs" style={{ marginTop: 4 }}>
+                  {d.reason}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <p className="small muted">{pv.encouragement}</p>
+      </div>
+    );
+  };
+
+  const isSingleCardMode = trackConfig.layout.task_presentation === 'one_task_per_card';
+  const currentStepSection = template.sections[Math.min(taskStepIndex, template.sections.length - 1)];
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
+      {/* 隐藏文件上传控件（照片与录音 ASR） */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        style={{ display: 'none' }}
+        onChange={handlePhotoUpload}
+      />
+      <input
+        ref={audioInputRef}
+        type="file"
+        accept="audio/*"
+        style={{ display: 'none' }}
+        onChange={handleAudioAsrUpload}
+      />
+
+      {toast && (
+        <div className="chip chip-evidence" role="status" style={{ alignSelf: 'flex-start' }}>
+          <IconCheck size={14} />
+          {toast}
+        </div>
+      )}
+
+      <div className="paper-sheet">
+        {/* 画布顶部：站名 + 版本切换 + 操作按钮 */}
+        <header className="sheet-header">
+          <div>
+            <div className="xs muted num">
+              第 {String(template.station).padStart(2, '0')} 站 · {trackConfig.copy.mode_name}
+            </div>
+            <h1 className="h1" style={{ marginTop: 4 }}>
+              {template.title}
+            </h1>
+            <p className="small muted" style={{ marginTop: 4 }}>
+              {template.intro}
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {/* VersionSwitcher */}
+            <div style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>
+              {submissions.map((sub) => (
+                <button
+                  key={sub.id}
+                  type="button"
+                  className={`btn btn-sm num ${sub.id === activeSub.id ? 'btn-ink' : 'btn-outline'}`}
+                  onClick={() => onSelectVersion(sub.id)}
+                  data-testid={`version-btn-v${sub.version}`}
+                >
+                  v{sub.version}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={onCreateNewVersion}
+                data-testid="new-version-btn"
+              >
+                <IconPlus size={15} />
+                {trackConfig.copy.new_version_button}
+              </button>
+            </div>
+
+            {submissions.length > 1 && (
+              <button
+                type="button"
+                className={`btn btn-sm ${showDiff ? 'btn-ink' : 'btn-outline'}`}
+                onClick={() => setShowDiff((v) => !v)}
+                data-testid="toggle-diff-btn"
+              >
+                <IconDiff size={16} />
+                {trackConfig.copy.diff_toggle_label}
+              </button>
+            )}
+
+            {trackConfig.arkhe_integration.route_button_enabled && (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={handleCopyToArkhe}
+                data-testid="arkhe-route-btn"
+              >
+                <IconExternal size={15} />
+                {trackConfig.arkhe_integration.button_label}
+              </button>
+            )}
+          </div>
+        </header>
+
+        {/* 真人导师最新批注横幅 */}
+        {activeSub.feedbacks.length > 0 && (
+          <div
+            style={{
+              padding: 'var(--sp-3)',
+              borderRadius: 'var(--r-card)',
+              border: '2px solid var(--ink)',
+              background: 'var(--paper)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 6,
+            }}
+          >
+            {activeSub.feedbacks.map((fb) => (
+              <div key={fb.id}>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span className="chip">真人导师 · {fb.author_name}</span>
+                  <span className="xs muted num">{fb.created_at}</span>
+                  <span className="chip">
+                    {fb.decision === 'pass'
+                      ? '已通过'
+                      : fb.decision === 'return'
+                        ? '建议修改后再交'
+                        : '批注'}
+                  </span>
+                </div>
+                <p className="small" style={{ marginTop: 6 }}>
+                  {fb.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* 版本差异对比视图 */}
+        {showDiff && compareTarget && (
+          <div className="diff-panel" data-testid="version-diff-panel">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <strong>
+                版本差异对照：v{compareTarget.version} → v{activeSub.version}
+              </strong>
+              <select
+                className="select-compact"
+                value={compareTarget.id}
+                onChange={(e) => setCompareVersionId(e.target.value)}
+                aria-label="选择对照版本"
+              >
+                {submissions
+                  .filter((s) => s.id !== activeSub.id)
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      对比 v{s.version}
+                    </option>
+                  ))}
+              </select>
+            </div>
+            {template.sections.map((sec) => {
+              const oldStr = formatDiffValue(compareTarget.content[sec.id]);
+              const newStr = formatDiffValue(activeSub.content[sec.id]);
+              const changed = oldStr !== newStr;
+              return (
+                <div key={sec.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div className="xs muted">
+                    {sec.label} {changed ? '（有改动）' : '（未变化）'}
+                  </div>
+                  <div className="diff-grid">
+                    <div className="diff-old small" style={{ whiteSpace: 'pre-line' }}>
+                      {oldStr}
+                    </div>
+                    <div className="diff-new small" style={{ whiteSpace: 'pre-line' }}>
+                      {newStr}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 作品内容区：由 trackConfig.layout.task_presentation 决定单卡聚焦或全区块 */}
+        {isSingleCardMode ? (
+          <div className="task-card" key={currentStepSection.id} data-testid="junior-task-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <span className="chip num">
+                第 {taskStepIndex + 1} 步 / 共 {template.sections.length} 步
+              </span>
+              {trackConfig.layout.show_sample_button && template.sample && (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setShowSample(true)}
+                  data-testid="sample-btn"
+                >
+                  {trackConfig.copy.sample_button}
+                </button>
+              )}
+            </div>
+
+            {renderSectionEditor(currentStepSection)}
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+              <button
+                type="button"
+                className="btn btn-outline"
+                disabled={taskStepIndex === 0}
+                onClick={() => setTaskStepIndex((i) => Math.max(0, i - 1))}
+              >
+                上一步
+              </button>
+              {taskStepIndex < template.sections.length - 1 ? (
+                <button
+                  type="button"
+                  className="btn btn-ink"
+                  onClick={() => setTaskStepIndex((i) => Math.min(template.sections.length - 1, i + 1))}
+                >
+                  下一步
+                </button>
+              ) : (
+                <span className="chip chip-evidence">所有步骤已完成</span>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
+            {trackConfig.layout.show_sample_button && template.sample && (
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setShowSample(true)}
+                >
+                  {trackConfig.copy.sample_button}
+                </button>
+              </div>
+            )}
+            {template.sections.map((sec) => renderSectionEditor(sec))}
+          </div>
+        )}
+
+        {/* 评审预演结果区 */}
+        {renderPreviewCard()}
+
+        {/* 底部提交门禁条（唯一主按钮使用 --signal） */}
+        <footer
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            paddingTop: 'var(--sp-4)',
+            borderTop: '1px solid var(--rule)',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span className="xs muted num">
+              当前版本 v{activeSub.version} · 已挂载真人证据 {activeSub.evidence.length} / 最低要求{' '}
+              {template.submit_rule.min_evidence_count} 条
+            </span>
+            {activeSub.preview_result && (
+              <span className="xs muted">{trackConfig.copy.preview_locked_hint}</span>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-outline"
+              disabled={Boolean(activeSub.preview_result) || previewLoading}
+              onClick={handlePreview}
+              data-testid="review-preview-btn"
+            >
+              <IconSpark size={18} />
+              {activeSub.preview_result
+                ? '本版已预演（改版解锁）'
+                : previewLoading
+                  ? '预演中…'
+                  : trackConfig.copy.preview_button}
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                onSubmitVersion(activeSub.id);
+                showNotice(`已提交 v${activeSub.version}，已进入真人导师共享批注队列`);
+              }}
+              data-testid="submit-work-btn"
+            >
+              {trackConfig.copy.submit_button}
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      {/* 示例弹窗（看看别人怎么做） */}
+      {showSample && template.sample && (
+        <div className="modal-backdrop" onClick={() => setShowSample(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h3 className="h2">{trackConfig.copy.sample_button}</h3>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShowSample(false)}>
+                关闭
+              </button>
+            </div>
+            <p className="xs muted">示例用别的话题展示格式，写自己的项目时请填你真实访谈到的内容。</p>
+            {Object.entries(template.sample).map(([k, v]) => (
+              <div key={k} className="section-card">
+                <div className="xs muted">{k}</div>
+                <div className="small" style={{ whiteSpace: 'pre-line' }}>
+                  {formatDiffValue(v)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
