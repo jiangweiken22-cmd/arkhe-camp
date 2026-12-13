@@ -1,0 +1,148 @@
+{
+  "id": "hints-s2-senior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5"
+  ],
+  "station": 2,
+  "track": "senior",
+  "stuck_points": [
+    {
+      "id": "s2-who-to-ask",
+      "label": "找不到或只找熟人",
+      "signals": [
+        "interviews 少于 3 份且停滞",
+        "relation 全是“同学或朋友”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你的目标用户里，有哪些情况和你的朋友不一样？"
+        },
+        {
+          "level": 2,
+          "text": "按 2–3 个差别（年级、走读还是住校、成绩段）各找 1–2 人，至少 2 位不是你的朋友。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学按“走读/住校”“父母是否早起”分了 4 类人，每类找 1–2 位，其中 2 位是通过同学介绍认识的。"
+        }
+      ],
+      "card_ids": [
+        "card-s2-who-to-ask",
+        "card-s2-friends-bias",
+        "card-s2-ask-strangers"
+      ]
+    },
+    {
+      "id": "s2-bad-questions",
+      "label": "提纲在问看法、将来或有诱导",
+      "signals": [
+        "question_guide 里“你觉得”“你会不会”“是不是”占多数",
+        "原话多为态度，缺少行为"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "逐条看你的提纲：哪些问题对方可以不说真话也能轻松回答？"
+        },
+        {
+          "level": 2,
+          "text": "把问看法、问将来的问题改成问最近一次具体经历：什么时候、怎么做的、花了多少时间或钱。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：“你是不是觉得早上时间不够？”带着答案；“说说上周三早上从起床到出门你都做了什么”才能拿到事实。"
+        }
+      ],
+      "card_ids": [
+        "card-s2-mom-test",
+        "card-s2-leading-question",
+        "card-s2-follow-up"
+      ]
+    },
+    {
+      "id": "s2-no-quotes",
+      "label": "缺原话和行为事实",
+      "signals": [
+        "quotes 多为转述",
+        "facts 为空或只有态度"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你的记录里，哪些是他实际做过的事，哪些只是他的看法？"
+        },
+        {
+          "level": 2,
+          "text": "每份访谈至少记下 1 条行为事实：上次怎么做的、花了多少、现在用什么土办法。用录音再核对原话。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：“他觉得早餐很重要”是看法；“他每周有 3 天在便利店买饭团，花 8 块”是行为事实。"
+        }
+      ],
+      "card_ids": [
+        "card-s2-record-quotes",
+        "card-x-ai-transcribe"
+      ]
+    },
+    {
+      "id": "s2-pitching",
+      "label": "访谈变成了推销",
+      "signals": [
+        "question_guide 里出现自己的方案",
+        "原话里出现对方评价孩子方案的话"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "访谈里你说话的时间和他说话的时间，大概各占多少？"
+        },
+        {
+          "level": 2,
+          "text": "这一站不提方案。把介绍方案的问题删掉，换成追问他现在的做法。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学删掉了“如果有一款 10 秒出餐的早餐机你会买吗”，换成“你现在早上最先省掉的是哪一步？为什么是它？”"
+        }
+      ],
+      "card_ids": [
+        "card-s2-stop-pitching"
+      ]
+    },
+    {
+      "id": "s2-no-insight",
+      "label": "有访谈，提炼不出洞察",
+      "signals": [
+        "interviews ≥5 份但 insights 为空或只复述问题",
+        "孩子说“大家都说这个问题很烦”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "回去看“访谈前我以为”：哪一条和你听到的不一样？"
+        },
+        {
+          "level": 2,
+          "text": "把所有原话抄成便签，按意思分组，找出被 2 人以上提到、而你事先没想到的那一组。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：研究早餐的同学原来以为“大家不想吃”，分组后发现 4 个人都是“起晚了先砍掉早餐”，于是方向从“提醒吃”变成“省时间”。"
+        }
+      ],
+      "card_ids": [
+        "card-s2-insight",
+        "card-s2-assumption-check",
+        "card-x-quote-wall",
+        "card-x-ai-sort-quotes"
+      ]
+    }
+  ]
+}
