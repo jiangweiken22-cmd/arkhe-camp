@@ -1,0 +1,194 @@
+[
+  {
+    "name": "senior-studio-laptop",
+    "file": "design/wireframes/shots/senior-studio-laptop.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 129,
+    "tap": 44,
+    "signal": 1,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile",
+    "file": "design/wireframes/shots/senior-studio-mobile.png",
+    "viewport": "390×844",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 79,
+    "tap": 44,
+    "signal": 0,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile-map",
+    "file": "design/wireframes/shots/senior-studio-mobile-map.png",
+    "viewport": "390×844",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 29,
+    "tap": 44,
+    "signal": 1,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile-mentor",
+    "file": "design/wireframes/shots/senior-studio-mobile-mentor.png",
+    "viewport": "390×844",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 33,
+    "tap": 44,
+    "signal": 0,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile-arena",
+    "file": "design/wireframes/shots/senior-studio-mobile-arena.png",
+    "viewport": "390×844",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 24,
+    "tap": 44,
+    "signal": 0,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile-debrief",
+    "file": "design/wireframes/shots/senior-studio-mobile-debrief.png",
+    "viewport": "390×844",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 36,
+    "tap": 44,
+    "signal": 0,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-laptop-arena",
+    "file": "design/wireframes/shots/senior-studio-laptop-arena.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 74,
+    "tap": 44,
+    "signal": 1,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-laptop-debrief",
+    "file": "design/wireframes/shots/senior-studio-laptop-debrief.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 86,
+    "tap": 44,
+    "signal": 1,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-laptop-diff",
+    "file": "design/wireframes/shots/senior-studio-laptop-diff.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 142,
+    "tap": 44,
+    "signal": 1,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-laptop-cards",
+    "file": "design/wireframes/shots/senior-studio-laptop-cards.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 137,
+    "tap": 44,
+    "signal": 2,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-laptop-roles",
+    "file": "design/wireframes/shots/senior-studio-laptop-roles.png",
+    "viewport": "1440×900",
+    "dpr": 1,
+    "full": false,
+    "textNodes": 122,
+    "tap": 44,
+    "signal": 2,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  },
+  {
+    "name": "senior-studio-mobile@2x",
+    "file": "design/wireframes/shots/senior-studio-mobile@2x.png",
+    "viewport": "390×844",
+    "dpr": 2,
+    "full": false,
+    "textNodes": 79,
+    "tap": 44,
+    "signal": 0,
+    "fonts": {
+      "Noto Sans SC": true,
+      "Inter": true,
+      "Noto Serif SC": true
+    },
+    "issues": []
+  }
+]

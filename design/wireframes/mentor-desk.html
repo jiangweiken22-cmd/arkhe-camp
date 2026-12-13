@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN" data-track="senior" data-view="mentor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线框 4 · 导师台与内容审定 · 源点少年</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="wf.css">
+<style>
+  .app {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--paper);
+  }
+
+  .desk-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .desk-pane {
+    display: none;
+    min-height: 0;
+  }
+
+  /* 页签 1：共享队列 + 地铁图 + 卡住分排序 */
+  .queue-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .queue-rail {
+    padding: var(--sp-4);
+    border-right: var(--bw-hair) solid var(--rule);
+    background: var(--paper);
+    overflow: auto;
+  }
+
+  .queue-main {
+    padding: var(--sp-4) var(--sp-6);
+    overflow: auto;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .kpi {
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--bw-hair) solid var(--rule);
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+
+  .kpi .num {
+    display: block;
+    margin-top: var(--sp-1);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-black);
+  }
+
+  .klist {
+    border: var(--bw-hair) solid var(--rule);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  /* 页签 2：举手接力（对话与作品并排） */
+  .hands-layout {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hands-chat {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: var(--bw-hair) solid var(--rule);
+    background: var(--surface);
+  }
+
+  .hands-chat .msgs {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--sp-4);
+  }
+
+  .hands-work {
+    padding: var(--sp-4) var(--sp-6);
+    overflow: auto;
+    background: var(--paper);
+  }
+
+  .hands-work > * + * {
+    margin-top: var(--sp-4);
+  }
+
+  /* 页签 3：内容审定（左列表 + 右孩子实际预览 + 门槛校验） */
+  .rv-shell {
+    height: calc(100vh - var(--header-h));
+  }
+
+  .rv-preview-valid,
+  .rv-preview-blocked {
+    display: none;
+  }
+
+  #rv-blocked:not(:checked) ~ .app .rv-preview-valid {
+    display: block;
+  }
+
+  #rv-blocked:checked ~ .app .rv-preview-blocked {
+    display: block;
+  }
+
+  #rv-blocked:checked ~ .app .rv-item-valid {
+    border-left-color: transparent;
+    background: var(--surface);
+  }
+
+  #rv-blocked:checked ~ .app .rv-item-blocked {
+    border-left-color: var(--ink);
+    background: var(--paper-2);
+  }
+
+  /* 主页签切换 */
+  #dtab-queue:checked ~ .app .pane-queue {
+    display: grid;
+  }
+
+  #dtab-hands:checked ~ .app .pane-hands {
+    display: grid;
+  }
+
+  #dtab-review:checked ~ .app .pane-review {
+    display: block;
+  }
+
+  #dtab-queue:checked ~ .app .desk-tabs label[for="dtab-queue"],
+  #dtab-hands:checked ~ .app .desk-tabs label[for="dtab-hands"],
+  #dtab-review:checked ~ .app .desk-tabs label[for="dtab-review"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 1099px) {
+    .queue-layout,
+    .hands-layout,
+    .rv {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .queue-rail,
+    .hands-chat,
+    .rv-list {
+      border-right: 0;
+      border-bottom: var(--bw-hair) solid var(--rule);
+    }
+
+    .queue-main,
+    .hands-work {
+      padding: var(--sp-4);
+    }
+
+    .kpis {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-shell {
+      height: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L3.6 15.6a1.5 1.5 0 0 1 2.3-1.9L8 16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-rubric" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 13l1.5 1.5L12 12M14 8h3M14 13h3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5-7.5-4z"/></symbol>
+</svg>
+
+<input class="state" type="radio" name="dtab" id="dtab-queue" checked>
+<input class="state" type="radio" name="dtab" id="dtab-hands">
+<input class="state" type="radio" name="dtab" id="dtab-review">
+<input class="state" type="checkbox" id="rv-blocked">
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>导师台</div>
+    <span class="chip">共享队列 · 7 位真人导师在线</span>
+    <div class="seg desk-tabs" role="tablist">
+      <label for="dtab-queue">队列与分布</label>
+      <label for="dtab-hands">举手接力 2</label>
+      <label for="dtab-review">内容审定 4</label>
+    </div>
+    <span class="grow"></span>
+    <span class="presence">周老师（真人导师）</span>
+  </header>
+
+  <!-- 页签 1：共享队列 + 地铁图分布 + 卡住分排序 -->
+  <div class="desk-pane pane-queue queue-layout">
+    <aside class="queue-rail" aria-label="全营地铁分布">
+      <div class="spread" style="margin-bottom:var(--sp-3)">
+        <h2 class="h3">20 位孩子分布</h2>
+        <span class="xs muted">按站聚合</span>
+      </div>
+      <div class="metro">
+        <svg class="metro-rail" viewBox="0 0 64 528" width="64" height="528" aria-hidden="true">
+          <path class="ln-loop" pathLength="1" d="M22 308H50V132H22M50 220H22"/>
+          <path class="ln-done" d="M22 44V484"/>
+          <circle class="dot is-done" cx="22" cy="44" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="132" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="220" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="308" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="396" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="484" r="7.5"/>
+        </svg>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">1</span>发现问题</div><div class="mk-col"><span class="mk">赵</span><span class="mk">钱</span><span class="mk">孙</span></div></div></div>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">2</span>理解用户</div><div class="mk-col"><span class="mk is-alert">满</span><span class="mk is-warn">默</span><span class="mk">果</span><span class="mk">周</span><span class="mk">吴</span><span class="mk">郑</span><span class="mk is-fold">+2</span></div></div></div>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">3</span>原型</div><div class="mk-col"><span class="mk is-warn">言</span><span class="mk">诺</span><span class="mk">蓝</span><span class="mk">星</span></div></div></div>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">4</span>验证</div><div class="mk-col"><span class="mk is-alert">飞</span><span class="mk">悦</span><span class="mk">光</span></div></div></div>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">5</span>算账</div><div class="mk-col"><span class="mk">迪</span></div></div></div>
+        <div class="metro-row"><div class="st"><div class="st-name"><span class="st-no">6</span>路演</div><div class="mk-col"><span class="mk">朗</span></div></div></div>
+      </div>
+    </aside>
+
+    <section class="queue-main" aria-label="共享处理队列">
+      <div class="kpis">
+        <div class="kpi"><span class="xs muted">红灯 / 橙灯求助</span><span class="num">4</span></div>
+        <div class="kpi"><span class="xs muted">待批注作品</span><span class="num">6</span></div>
+        <div class="kpi"><span class="xs muted">待审定内容卡</span><span class="num">4</span></div>
+      </div>
+
+      <div class="spread" style="margin-bottom:var(--sp-3)">
+        <h1 class="h2">共享队列（按卡住分从高到低）</h1>
+        <span class="xs muted">不分小组排班 · 接手即锁定防撞车</span>
+      </div>
+
+      <div class="klist">
+        <div class="krow is-alert is-on">
+          <span class="ava">满</span>
+          <div class="krow-name">
+            <div>林小满 · 班级失物招领角 <span class="chip chip-alert">红灯 1.35</span></div>
+            <div class="krow-sub"><span>senior · ② 理解用户 v2</span><span>已用第 2 级提示</span><span>举手等待 3 分钟</span></div>
+          </div>
+          <div class="krow-score">
+            <label class="btn btn-primary" for="dtab-hands">立即接手</label>
+          </div>
+          <ul class="mini" aria-hidden="true"><li class="is-done"></li><li class="is-current"></li><li></li><li></li><li></li><li></li></ul>
+        </div>
+
+        <div class="krow is-alert">
+          <span class="ava">飞</span>
+          <div class="krow-name">
+            <div>韩飞 · 校门口智能伞架 <span class="chip chip-alert">红灯 1.24</span></div>
+            <div class="krow-sub"><span>senior · ④ 验证绕回 ②</span><span>林导师处理中</span></div>
+          </div>
+          <div class="krow-score">
+            <span class="chip chip-ink">林导师处理中</span>
+            <small>防止重复接手</small>
+          </div>
+          <ul class="mini" aria-hidden="true"><li class="is-done"></li><li class="is-returned"></li><li class="is-done"></li><li class="is-current"></li><li></li><li></li></ul>
+        </div>
+
+        <div class="krow is-warn">
+          <span class="ava">默</span>
+          <div class="krow-name">
+            <div>陈默 · 食堂余粮提醒 <span class="chip chip-warn">橙灯 0.92</span></div>
+            <div class="krow-sub"><span>senior · ② 理解用户 v1 已提交</span><span>待批注</span></div>
+          </div>
+          <div class="krow-score">
+            <label class="btn btn-outline" for="dtab-hands">批注作品</label>
+          </div>
+          <ul class="mini" aria-hidden="true"><li class="is-done"></li><li class="is-current"></li><li></li><li></li><li></li><li></li></ul>
+        </div>
+
+        <div class="krow">
+          <span class="ava">果</span>
+          <div class="krow-name">
+            <div>米果 · 操场借球角 <span class="chip chip-ok">正常 0.38</span></div>
+            <div class="krow-sub"><span>junior · ② 理解用户 第 2 步</span><span>正在录第 2 位原话</span></div>
+          </div>
+          <div class="krow-score">
+            <span class="lamp">0.38</span>
+            <small>无需干预</small>
+          </div>
+          <ul class="mini" aria-hidden="true"><li class="is-done"></li><li class="is-current"></li><li></li><li></li><li></li><li></li></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 页签 2：举手接力（完整 AI 对话 + 当前作品并排） -->
+  <div class="desk-pane pane-hands hands-layout">
+    <section class="hands-chat" aria-label="孩子与 AI 完整对话">
+      <header class="sheet-head">
+        <span class="ava">满</span>
+        <div class="grow"><b>林小满 · 举手接力</b><div class="xs muted">周老师处理中 · 腾讯会议外链备用</div></div>
+        <span class="chip chip-alert">1.35</span>
+      </header>
+      <div class="msgs">
+        <div class="msg msg-kid"><div class="msg-body"><p>周老师退回我了，说我记的都是客气话。</p></div></div>
+        <div class="msg msg-ai">
+          <span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>
+          <div class="msg-body"><span class="msg-tag">第 1 级提示</span><p>看看你的问题是在问过去的事，还是问以后会怎样？</p></div>
+        </div>
+        <div class="msg msg-kid"><div class="msg-body"><p>第 5 个同学只说了一句“我的跳绳丢了”，怎么让他多说一点？</p></div></div>
+        <div class="msg msg-human">
+          <span class="ava is-human">周</span>
+          <div class="msg-body"><span class="msg-tag is-human">周老师 · 真人介入</span><p>你已经问出真实经历啦！接着问他“那节体育课你后来怎么练的？”就能补全经过。</p></div>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <div class="composer">
+          <textarea rows="1" placeholder="直接给林小满发消息…"></textarea>
+          <button class="btn btn-primary btn-icon" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="hands-work" aria-label="当前作品与量规评分">
+      <div class="spread">
+        <div>
+          <span class="chip chip-main">② 理解用户 · v2 草稿</span>
+          <h1 class="h2" style="margin-top:var(--sp-1)">班级失物招领角 · 访谈与洞察</h1>
+        </div>
+        <span class="xs muted">AI 预估参考：54 分</span>
+      </div>
+
+      <div class="card stack-2">
+        <div class="spread"><b>访谈 1–4（已有真人录音/照片）</b><span class="ev"><svg class="ic"><use href="#i-check"/></svg>4 份证据齐备</span></div>
+        <blockquote class="quote">“外套丢了两周才在失物招领处找到，已经被压皱了。我不好意思去问老师。”<span class="quote-who">访谈 2 · 同班同学</span></blockquote>
+      </div>
+
+      <div class="card stack-3">
+        <h2 class="h3">量规评分（正式分以真人导师为准）</h2>
+        <ul class="rubric">
+          <li><span>证据真实性（0–2 分）</span><div class="lv"><span>0</span><span class="is-on">1</span><span>2</span></div></li>
+          <li><span>原话具体度（0–3 分）</span><div class="lv"><span>0</span><span>1</span><span class="is-on">2</span><span>3</span></div></li>
+          <li><span>洞察有据可依（0–3 分）</span><div class="lv"><span>0</span><span>1</span><span class="is-on">2</span><span>3</span></div></li>
+        </ul>
+        <div class="row-wrap">
+          <button class="btn btn-outline" type="button">退回并写修改建议</button>
+          <button class="btn btn-primary" type="button">通过本站并点亮</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 页签 3：内容审定（draft -> reviewed -> published，缺做一做/验一验禁止发布） -->
+  <div class="desk-pane pane-review">
+    <div class="rv rv-shell">
+      <aside class="rv-list" aria-label="待审内容列表">
+        <div class="rv-filters">
+          <div class="row-wrap">
+            <span class="chip chip-ink">全部类型</span>
+            <span class="chip">知识卡</span>
+            <span class="chip">量规</span>
+            <span class="chip">角色卡</span>
+          </div>
+          <div class="row-wrap">
+            <span class="chip chip-main">reviewed · 2</span>
+            <span class="chip">draft · 2</span>
+            <span class="chip">published · 18</span>
+          </div>
+        </div>
+
+        <div class="rv-items">
+          <label class="rv-item rv-item-valid is-on" for="rv-blocked" onclick="document.getElementById('rv-blocked').checked=false;return false;">
+            <div>
+              <b>别问“你会买吗”</b>
+              <div class="sub"><span>知识卡</span><span>② 理解用户</span><span>Opus5.5 已审结构</span></div>
+            </div>
+            <span class="chip chip-ok">可发布</span>
+          </label>
+
+          <label class="rv-item rv-item-blocked" for="rv-blocked" onclick="document.getElementById('rv-blocked').checked=true;return false;">
+            <div>
+              <b>用户访谈的心理学原理</b>
+              <div class="sub"><span>知识卡</span><span>② 理解用户</span><span>Flash 初稿</span></div>
+            </div>
+            <span class="chip chip-warn">缺检验块</span>
+          </label>
+
+          <div class="rv-item">
+            <div>
+              <b>② 理解用户量规（senior）</b>
+              <div class="sub"><span>量规</span><span>质量 0–3 + 证据 0–2</span></div>
+            </div>
+            <span class="chip">reviewed</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="rv-main" aria-label="内容预览与发布门槛">
+        <header class="rv-head">
+          <div class="row">
+            <b>按孩子实际看到的样子预览</b>
+            <label class="btn btn-outline" for="rv-blocked">切换查看“缺块拦截态”</label>
+          </div>
+          <div class="seg">
+            <label>senior 视图</label>
+            <label>junior 视图</label>
+          </div>
+        </header>
+
+        <div class="rv-body">
+          <!-- 态 A：结构完整，满足发布门槛 -->
+          <div class="rv-preview-valid">
+            <div class="rv-frame">
+              <details class="kc" open>
+                <summary>
+                  <span>
+                    <span class="kc-title">别问“你会买吗”</span>
+                    <span class="kc-meta"><span>市场与经济</span><span>讲解 1 分钟</span></span>
+                  </span>
+                  <span class="chip chip-ok">reviewed</span>
+                </summary>
+                <div class="kc-body">
+                  <div class="kc-explain">
+                    <p>问将来和看法只能得到客气话，问过去发生过的具体事才能听到真话。</p>
+                  </div>
+                  <div class="doit">
+                    <span class="doit-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                    <div>
+                      <div class="doit-head"><b>做一做</b><span class="num">约 5 分钟</span></div>
+                      <p class="doit-text">把访谈记录里每一句“你会不会……”改成“上次……是什么时候”。</p>
+                    </div>
+                  </div>
+                  <div class="checkit">
+                    <span class="checkit-ic"><svg class="ic"><use href="#i-rubric"/></svg></span>
+                    <div>
+                      <div class="checkit-head"><b>验一验</b><span class="chip">找真人试</span></div>
+                      <p class="checkit-text">再问一位同学，他回答的是过去发生的具体经历。</p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="gate">
+              <svg class="ic"><use href="#i-check"/></svg>
+              <div>
+                <b>发布门槛已通过</b>
+                <ul>
+                  <li><svg class="ic"><use href="#i-check"/></svg>讲解 ≤ 一屏</li>
+                  <li><svg class="ic"><use href="#i-check"/></svg>含“做一做”</li>
+                  <li><svg class="ic"><use href="#i-check"/></svg>含“验一验”</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 态 B：缺“做一做 / 验一验”，发布按钮置灰并写明原因 -->
+          <div class="rv-preview-blocked" data-gate="blocked">
+            <div class="rv-frame">
+              <details class="kc" open>
+                <summary>
+                  <span>
+                    <span class="kc-title">用户访谈的心理学原理</span>
+                    <span class="kc-meta"><span>用户研究</span><span>讲解 4 分钟（超一屏）</span></span>
+                  </span>
+                  <span class="chip chip-warn">draft</span>
+                </summary>
+                <div class="kc-body">
+                  <div class="kc-explain">
+                    <p>人们在面对面交流时往往倾向于取悦提问者，这种社会赞许性偏差会导致访谈失真……（讲解超过一屏，且缺少动手步骤与检验标准）</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <div class="gate">
+              <svg class="ic"><use href="#i-warn"/></svg>
+              <div>
+                <b>不可发布：理念要求每张卡必须有“做一做”和“验一验”</b>
+                <ul>
+                  <li class="is-missing"><svg class="ic"><use href="#i-warn"/></svg>讲解超过一屏</li>
+                  <li class="is-missing"><svg class="ic"><use href="#i-warn"/></svg>缺“做一做”</li>
+                  <li class="is-missing"><svg class="ic"><use href="#i-warn"/></svg>缺“验一验”</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="rv-foot">
+          <p class="why rv-preview-valid">审定通过后状态变为 published，孩子端立即按站+档位可见。</p>
+          <p class="why rv-preview-blocked">发布按钮已禁用：请退回补充“做一做”和“验一验”并精简讲解。</p>
+          <button class="btn btn-outline" type="button">退回（写原因）</button>
+          <button class="btn btn-primary rv-preview-valid" type="button">发布上线</button>
+          <button class="btn btn-primary rv-preview-blocked" type="button" disabled>发布（缺做一做 / 验一验）</button>
+        </footer>
+      </section>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

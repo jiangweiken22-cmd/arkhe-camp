@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN" data-track="senior">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线框 3 · 地铁线路图三种视角 · 源点少年</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="wf.css">
+<style>
+  body {
+    background: var(--paper);
+  }
+
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--sp-6) var(--gutter) var(--sp-12);
+  }
+
+  .page > * + * {
+    margin-top: var(--sp-6);
+  }
+
+  .views-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .view-panel {
+    padding: var(--sp-4);
+    border: var(--bw-hair) solid var(--rule);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .view-panel > * + * {
+    margin-top: var(--sp-4);
+  }
+
+  .parent-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--sp-3);
+    align-items: center;
+    padding: var(--sp-3) 0;
+    border-bottom: var(--bw-hair) solid var(--rule);
+  }
+
+  .parent-row:last-child {
+    border-bottom: 0;
+  }
+
+  .parent-no {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    font-family: var(--font-num);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+  }
+
+  .parent-no.is-lit {
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+
+  .parent-no.is-now {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  /* 环线激活开关 */
+  #loop-on:checked ~ .page .loop-target {
+    stroke: var(--ink);
+    stroke-dasharray: 1;
+    animation: loop-draw var(--dur-loop) var(--ease) 1 both;
+  }
+
+  #loop-on:checked ~ .page .loop-arrow-target {
+    fill: var(--ink);
+  }
+
+  #loop-on:checked ~ .page .loop-status {
+    background: var(--ink);
+    color: var(--on-dark);
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 1099px) {
+    .views-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<input class="state" type="checkbox" id="loop-on">
+
+<header class="topbar">
+  <div class="brand"><span class="mark"><svg class="ic"><use href="#i-mark"/></svg></span>源点少年</div>
+  <span class="chip">同一套 MetroMap 组件 · 三种视角</span>
+  <span class="grow"></span>
+  <label class="btn btn-outline" for="loop-on">演示 ④ 环线绕回 ②③</label>
+</header>
+
+<main class="page">
+  <div class="spread">
+    <div>
+      <h1 class="h1">地铁线路图三种视角</h1>
+      <p class="small muted">一套线路骨架，按 child / mentor / parent 切换信息密度与权限边界。</p>
+    </div>
+    <span class="chip loop-status">环线：默认虚线 · ④ 判定重做时描为实线</span>
+  </div>
+
+  <div class="views-grid">
+
+    <!-- 视角 1：孩子视角（竖排 + junior 横排收起态） -->
+    <section class="view-panel" aria-label="孩子视角">
+      <div class="spread">
+        <h2 class="h2">1. 孩子视角</h2>
+        <span class="chip">view=&quot;kid&quot;</span>
+      </div>
+      <p class="small muted">显示所在站、证据缺口与下一站交付；junior 不显示分数，不显示他人进度。</p>
+
+      <div>
+        <div class="label" style="margin-bottom:var(--sp-2)">junior 顶部横排收起态（56px）</div>
+        <div class="progress" style="border:var(--bw-hair) solid var(--rule);border-radius:var(--r-btn)">
+          <span class="progress-name">② 理解用户</span>
+          <div class="progress-line" aria-hidden="true">
+            <span class="fill" style="width:20%"></span>
+            <span class="pst is-done"></span>
+            <span class="pst is-current"></span>
+            <span class="pst"></span>
+            <span class="pst"></span>
+            <span class="pst"></span>
+            <span class="pst"></span>
+          </div>
+          <span class="progress-hint">点开展开</span>
+        </div>
+      </div>
+
+      <div class="metro">
+        <svg class="metro-rail" viewBox="0 0 64 528" width="64" height="528" aria-hidden="true">
+          <path class="ln-loop loop-target" pathLength="1" d="M22 308H50V132H22M50 220H22"/>
+          <path class="loop-arrow loop-arrow-target" d="M45 272L50 262L55 272Z"/>
+          <path class="ln-done" d="M22 44V132"/>
+          <path class="ln-todo" d="M22 132V484"/>
+          <circle class="halo" cx="22" cy="132" r="18"/>
+          <rect class="xfer" x="9" y="123" width="26" height="18" rx="9"/>
+          <rect class="xfer" x="9" y="211" width="26" height="18" rx="9"/>
+          <circle class="dot is-done" cx="22" cy="44" r="7.5"/>
+          <path class="st-check" d="M18.5 44.3l2.6 2.6 4.6-5.4"/>
+          <circle class="dot is-current" cx="22" cy="132" r="7.5"/>
+          <circle class="dot" cx="22" cy="220" r="7.5"/>
+          <circle class="dot" cx="22" cy="308" r="7.5"/>
+          <circle class="dot" cx="22" cy="396" r="7.5"/>
+          <circle class="dot" cx="22" cy="484" r="7.5"/>
+        </svg>
+        <div class="metro-row is-done"><div class="st"><div class="st-name"><span class="st-no">1</span>发现问题</div><div class="st-meta">已通过</div></div></div>
+        <div class="metro-row is-current"><div class="st"><div class="st-name"><span class="st-no">2</span>理解用户</div><div class="st-chips"><span class="chip chip-warn chip-dash">证据还不够</span></div></div></div>
+        <div class="metro-row is-todo"><div class="st"><div class="st-name"><span class="st-no">3</span>原型</div><div class="st-meta">下一站：可点开的 Demo</div></div></div>
+        <div class="metro-row is-todo"><div class="st"><div class="st-name"><span class="st-no">4</span>验证</div><div class="st-chips"><span class="chip chip-loop">可绕回 ②③</span></div></div></div>
+        <div class="metro-row is-todo"><div class="st"><div class="st-name"><span class="st-no">5</span>算账</div></div></div>
+        <div class="metro-row is-todo"><div class="st"><div class="st-name"><span class="st-no">6</span>路演</div></div></div>
+      </div>
+    </section>
+
+    <!-- 视角 2：导师视角（20 个孩子圆标，同站 >6 折叠 +N，橙/红灯只在导师视角） -->
+    <section class="view-panel" data-view="mentor" aria-label="导师视角">
+      <div class="spread">
+        <h2 class="h2">2. 导师视角</h2>
+        <span class="chip">view=&quot;mentor&quot; · 20 人</span>
+      </div>
+      <p class="small muted">每个孩子一枚姓名首字圆标；同站超过 6 人折叠为 +N；橙灯 ≥0.8、红灯 ≥1.2。</p>
+
+      <div class="metro">
+        <svg class="metro-rail" viewBox="0 0 64 528" width="64" height="528" aria-hidden="true">
+          <path class="ln-loop loop-target" pathLength="1" d="M22 308H50V132H22M50 220H22"/>
+          <path class="loop-arrow loop-arrow-target" d="M45 272L50 262L55 272Z"/>
+          <path class="ln-done" d="M22 44V484"/>
+          <rect class="xfer" x="9" y="123" width="26" height="18" rx="9"/>
+          <rect class="xfer" x="9" y="211" width="26" height="18" rx="9"/>
+          <circle class="dot is-done" cx="22" cy="44" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="132" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="220" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="308" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="396" r="7.5"/>
+          <circle class="dot is-done" cx="22" cy="484" r="7.5"/>
+        </svg>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">1</span>发现问题 <span class="xs muted num">3 人</span></div>
+            <div class="mk-col">
+              <span class="mk" title="赵一">赵</span>
+              <span class="mk" title="钱二">钱</span>
+              <span class="mk" title="孙三">孙</span>
+            </div>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">2</span>理解用户 <span class="xs muted num">8 人</span></div>
+            <div class="mk-col">
+              <span class="mk is-alert" title="林小满 · 1.35 红灯">满</span>
+              <span class="mk is-warn" title="陈默 · 0.92 橙灯">默</span>
+              <span class="mk" title="米果">果</span>
+              <span class="mk" title="周舟">周</span>
+              <span class="mk" title="吴桐">吴</span>
+              <span class="mk" title="郑好">郑</span>
+              <span class="mk is-fold" title="展开其余 2 人">+2</span>
+            </div>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">3</span>原型 <span class="xs muted num">4 人</span></div>
+            <div class="mk-col">
+              <span class="mk is-warn" title="许言 · 0.86 橙灯">言</span>
+              <span class="mk" title="冯诺">诺</span>
+              <span class="mk" title="卫蓝">蓝</span>
+              <span class="mk" title="蒋星">星</span>
+            </div>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">4</span>验证 <span class="xs muted num">3 人</span></div>
+            <div class="mk-col">
+              <span class="mk is-alert" title="韩飞 · 1.24 绕回②">飞</span>
+              <span class="mk" title="沈悦">悦</span>
+              <span class="mk" title="杨光">光</span>
+            </div>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">5</span>算账 <span class="xs muted num">1 人</span></div>
+            <div class="mk-col"><span class="mk" title="朱迪">迪</span></div>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="st">
+            <div class="st-name"><span class="st-no">6</span>路演 <span class="xs muted num">1 人</span></div>
+            <div class="mk-col"><span class="mk" title="秦朗">朗</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视角 3：家长视角（只读点亮几站 + 作品封面缩略图，无分数、无对话、无批注） -->
+    <section class="view-panel" aria-label="家长视角">
+      <div class="spread">
+        <h2 class="h2">3. 家长视角</h2>
+        <span class="chip">view=&quot;parent&quot; · 只读</span>
+      </div>
+      <p class="small muted">只看点亮了几站与每站作品封面缩略图；不展示分数、AI 对话与导师批注。</p>
+
+      <div class="card-flat spread">
+        <div>
+          <b>班级失物招领角</b>
+          <div class="xs muted">已点亮 1 / 6 站 · 正在推进第 2 站</div>
+        </div>
+        <span class="chip chip-ok">已点亮 1 站</span>
+      </div>
+
+      <div>
+        <div class="parent-row">
+          <span class="parent-no is-lit">01</span>
+          <div><b>发现问题</b><div class="xs muted">已点亮 · 12-08 完成</div></div>
+          <div class="thumb">01 封面</div>
+        </div>
+        <div class="parent-row">
+          <span class="parent-no is-now">02</span>
+          <div><b>理解用户</b><div class="xs muted">进行中 · 已访谈 5 位同学</div></div>
+          <div class="thumb">02 草稿</div>
+        </div>
+        <div class="parent-row">
+          <span class="parent-no">03</span>
+          <div><b>原型</b><div class="xs muted">待点亮</div></div>
+          <div class="thumb is-empty">未开始</div>
+        </div>
+        <div class="parent-row">
+          <span class="parent-no">04</span>
+          <div><b>验证</b><div class="xs muted">待点亮</div></div>
+          <div class="thumb is-empty">未开始</div>
+        </div>
+        <div class="parent-row">
+          <span class="parent-no">05</span>
+          <div><b>算账</b><div class="xs muted">待点亮</div></div>
+          <div class="thumb is-empty">未开始</div>
+        </div>
+        <div class="parent-row">
+          <span class="parent-no">06</span>
+          <div><b>路演</b><div class="xs muted">待点亮</div></div>
+          <div class="thumb is-empty">未开始</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+</body>
+</html>
