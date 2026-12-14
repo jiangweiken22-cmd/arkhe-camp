@@ -21,6 +21,18 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   vision: '愿景与格局',
 };
 
+export const PORTFOLIO_DOMAINS_ORDER: Domain[] = [
+  'market',
+  'people',
+  'strategy',
+  'ai_tools',
+  'ai',
+  'aesthetics',
+  'vision',
+  'business',
+  'business_plan',
+];
+
 // 运行时内容仓：已登录时来自 PocketBase（孩子端只拉 published），离线演示时来自懒加载的已审定内容包。
 // 构建产物里不带任何 draft 内容；App 每次渲染前把当前 contentItems 同步进来，子组件同步读取。
 let loadedItems: ContentItemWrapper[] = [];
@@ -92,8 +104,14 @@ function toWrapper(obj: RawContent): ContentItemWrapper {
   }
 }
 
-/** 离线演示模式的内容：单独的懒加载包，构建时已滤掉 draft，按已发布态呈现。 */
+/**
+ * 演示构建（VITE_DEMO_CONTENT=1）的离线内容包：单独懒加载，排除 draft。
+ * 默认正式构建不产出也不加载离线内容包，孩子端只走 PocketBase 的 published 内容。
+ */
 export async function loadOfflineContent(): Promise<ContentItemWrapper[]> {
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    return [];
+  }
   const { default: raw } = await import('virtual:published-content');
   return (raw as RawContent[]).map((obj) => ({
     ...toWrapper(obj),

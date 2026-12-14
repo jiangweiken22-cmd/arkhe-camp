@@ -1,6 +1,5 @@
 import type { Domain } from '@contracts/tutor-api';
-import { DOMAIN_LABELS } from '@/data/contentRegistry';
-import { PORTFOLIO_DOMAINS_ORDER } from '@/data/seed';
+import { DOMAIN_LABELS, PORTFOLIO_DOMAINS_ORDER } from '@/data/contentRegistry';
 
 export interface LongImageStationSummary {
   station: number;

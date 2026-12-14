@@ -14,16 +14,6 @@ import {
   setLoadedContent,
 } from '@/data/contentRegistry';
 import {
-  buildSeedMentorKids,
-  DEMO_ACCOUNTS,
-  SEED_CARD_USAGES,
-  SEED_EXPLAIN_MESSAGES,
-  SEED_HAND_RAISES,
-  SEED_PROJECTS,
-  SEED_STATION_PROGRESS,
-  SEED_SUBMISSIONS,
-} from '@/data/seed';
-import {
   checkPocketBaseHealth,
   claimKidOnPb,
   createEvidenceOnPb,
@@ -74,10 +64,18 @@ const PortfolioPage = lazy(() =>
 
 const OFFLINE_SUBMISSIONS_KEY = 'yuandian:offline:submissions:v1';
 
-function loadOfflineSubmissions(): SubmissionRecord[] {
+const GUEST_ACCOUNT: UserAccount = {
+  id: 'guest',
+  email: '',
+  name: '未登录访客',
+  role: 'kid',
+  track: 'senior',
+};
+
+function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[] {
   try {
     const raw = localStorage.getItem(OFFLINE_SUBMISSIONS_KEY);
-    if (!raw) return SEED_SUBMISSIONS;
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
       return parsed as SubmissionRecord[];
@@ -85,7 +83,7 @@ function loadOfflineSubmissions(): SubmissionRecord[] {
   } catch {
     // 存储损坏或隐私模式时回退种子数据
   }
-  return SEED_SUBMISSIONS;
+  return fallback;
 }
 
 type AppView = 'workbench' | 'mentor' | 'portfolio';
@@ -95,14 +93,14 @@ function readInitialRoute(): { view: AppView; accountId: string } {
   const v = params.get('view');
   const view: AppView =
     v === 'mentor' || v === 'portfolio' || v === 'workbench' ? v : 'workbench';
-  const accountId = params.get('account') || DEMO_ACCOUNTS[0].id;
+  const accountId = params.get('account') || GUEST_ACCOUNT.id;
   return { view, accountId };
 }
 
 export const App: React.FC = () => {
   const initRoute = readInitialRoute();
 
-  const [accounts, setAccounts] = useState<UserAccount[]>(DEMO_ACCOUNTS);
+  const [accounts, setAccounts] = useState<UserAccount[]>([GUEST_ACCOUNT]);
   const [activeAccountId, setActiveAccountId] = useState<string>(initRoute.accountId);
   const [activeView, setActiveView] = useState<AppView>(initRoute.view);
   const [pbOnline, setPbOnline] = useState<boolean>(false);
@@ -112,26 +110,21 @@ export const App: React.FC = () => {
   const [newProjectTitle, setNewProjectTitle] = useState('');
   const [newProjectVision, setNewProjectVision] = useState('');
 
-  const [projectsByOwner, setProjectsByOwner] =
-    useState<Record<string, ProjectRecord>>(SEED_PROJECTS);
-  const [progressByProject, setProgressByProject] =
-    useState<Record<string, StationProgress[]>>(SEED_STATION_PROGRESS);
-  const [submissions, setSubmissions] = useState<SubmissionRecord[]>(() =>
-    loadOfflineSubmissions(),
-  );
+  const [projectsByOwner, setProjectsByOwner] = useState<Record<string, ProjectRecord>>({});
+  const [progressByProject, setProgressByProject] = useState<Record<string, StationProgress[]>>({});
+  const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [activeSubmissionByKey, setActiveSubmissionByKey] = useState<Record<string, string>>({});
-  const [explainByProject, setExplainByProject] =
-    useState<Record<string, ExplainMessage[]>>(SEED_EXPLAIN_MESSAGES);
+  const [explainByProject, setExplainByProject] = useState<Record<string, ExplainMessage[]>>({});
   const [explainSessionByKey, setExplainSessionByKey] = useState<Record<string, string>>({});
-  const [hintLevelByProject, setHintLevelByProject] = useState<Record<string, 0 | 1 | 2 | 3>>({
-    'proj-senior-01': 2,
-    'proj-junior-01': 2,
-  });
-  const [cardUsages, setCardUsages] = useState<CardUsageRecord[]>(SEED_CARD_USAGES);
-  const [handRaises, setHandRaises] = useState<HandRaiseRecord[]>(SEED_HAND_RAISES);
-  const [mentorKids, setMentorKids] = useState<MentorKidRow[]>(() => buildSeedMentorKids());
+  const [hintLevelByProject, setHintLevelByProject] = useState<Record<string, 0 | 1 | 2 | 3>>({});
+  const [cardUsages, setCardUsages] = useState<CardUsageRecord[]>([]);
+  const [handRaises, setHandRaises] = useState<HandRaiseRecord[]>([]);
+  const [mentorKids, setMentorKids] = useState<MentorKidRow[]>([]);
   const [contentItems, setContentItems] = useState<ContentItemWrapper[]>([]);
   const [contentLoaded, setContentLoaded] = useState<boolean>(false);
+
+  const demoAccountIdsRef = useRef<Set<string>>(new Set());
+  const seedSubmissionsRef = useRef<SubmissionRecord[]>([]);
 
   // 每次渲染前同步到运行时内容仓，供子组件同步读取
   setLoadedContent(contentItems);
@@ -263,19 +256,34 @@ export const App: React.FC = () => {
     };
   }, [flushAllPendingSaves]);
 
-  // 未登录时懒加载离线已发布内容包（不进主包，且不含任何 draft 内容）
+  // 仅在显式演示构建（VITE_DEMO_CONTENT=1）且未登录时懒加载离线演示包与演示种子数据
   useEffect(() => {
     if (pbLoggedIn || isPbAuthenticated()) return;
+    if (import.meta.env.VITE_DEMO_CONTENT !== '1') return;
     let cancelled = false;
-    loadOfflineContent()
-      .then((items) => {
+    Promise.all([import('@/data/seed'), loadOfflineContent()])
+      .then(([seed, items]) => {
         if (cancelled || isPbAuthenticated()) return;
+        demoAccountIdsRef.current = new Set(seed.DEMO_ACCOUNTS.map((a) => a.id));
+        seedSubmissionsRef.current = seed.SEED_SUBMISSIONS;
+        setAccounts(seed.DEMO_ACCOUNTS);
+        setActiveAccountId((prev) =>
+          seed.DEMO_ACCOUNTS.some((a) => a.id === prev) ? prev : seed.DEMO_ACCOUNTS[0].id,
+        );
+        setProjectsByOwner(seed.SEED_PROJECTS);
+        setProgressByProject(seed.SEED_STATION_PROGRESS);
+        setSubmissions(loadOfflineSubmissions(seed.SEED_SUBMISSIONS));
+        setExplainByProject(seed.SEED_EXPLAIN_MESSAGES);
+        setHintLevelByProject({ 'proj-senior-01': 2, 'proj-junior-01': 2 });
+        setCardUsages(seed.SEED_CARD_USAGES);
+        setHandRaises(seed.SEED_HAND_RAISES);
+        setMentorKids(seed.buildSeedMentorKids());
         setLoadedContent(items);
         setContentItems(items);
         setContentLoaded(true);
       })
       .catch((err) => {
-        console.warn('[content] 加载离线内容包失败', err);
+        console.warn('[content] 加载离线演示内容包失败', err);
       });
     return () => {
       cancelled = true;
@@ -1050,13 +1058,24 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {import.meta.env.VITE_DEMO_CONTENT === '1' && !pbLoggedIn && (
+        <div className="demo-content-banner" role="status" data-testid="demo-content-banner">
+          演示内容，未经导师发布
+        </div>
+      )}
       {/* 全局顶部导航栏 */}
       <header className="topbar">
         <div className="topbar-brand">
           <IconBrandMark size={22} />
           <span>源点少年</span>
           <span className="chip" data-testid="pb-status-chip">
-            {pbLoggedIn ? `PocketBase 已登录 · ${activeUser.name}` : pbOnline ? 'PocketBase 在线' : '离线演示模式'}
+            {pbLoggedIn
+              ? `PocketBase 已登录 · ${activeUser.name}`
+              : pbOnline
+                ? 'PocketBase 在线'
+                : import.meta.env.VITE_DEMO_CONTENT === '1'
+                  ? '离线演示模式'
+                  : '未登录'}
           </span>
         </div>
 
@@ -1093,11 +1112,11 @@ export const App: React.FC = () => {
             value={activeAccountId}
             onChange={(e) => {
               const id = e.target.value;
-              const isDemo = DEMO_ACCOUNTS.some((d) => d.id === id);
+              const isDemo = demoAccountIdsRef.current.has(id);
               if (isDemo) {
                 logoutPocketBase();
                 setPbLoggedIn(false);
-                setSubmissions(loadOfflineSubmissions());
+                setSubmissions(loadOfflineSubmissions(seedSubmissionsRef.current));
                 setSaveStatus('idle');
                 setSaveError(null);
               }
@@ -1140,9 +1159,31 @@ export const App: React.FC = () => {
 
       {/* 主页面路由 */}
       {!contentLoaded ? (
-        <div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>
-          正在加载学习内容…
-        </div>
+        import.meta.env.VITE_DEMO_CONTENT === '1' ? (
+          <div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>
+            正在加载演示内容…
+          </div>
+        ) : (
+          <div
+            className="paper-sheet"
+            style={{ margin: '24px auto', maxWidth: 680 }}
+            data-testid="login-required-card"
+          >
+            <h2 className="h2">请先登录源点少年工作台</h2>
+            <p className="small muted">
+              正式环境仅在登录后从 PocketBase 拉取导师已发布的学习内容，不包含本地未发布内容包。
+            </p>
+            <div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setAuthModalOpen(true)}
+              >
+                登录 / 注册
+              </button>
+            </div>
+          </div>
+        )
       ) : (
         <>
           {activeView === 'workbench' && (

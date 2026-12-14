@@ -2,19 +2,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 
-// 离线演示包：构建时只收录已审定/已发布内容，draft 一条都不进产物；前端按需懒加载，不进主包
-function publishedContent(): Plugin {
+// 演示构建专用离线内容包：仅在显式设置 VITE_DEMO_CONTENT=1 时启用，收录 reviewed/published，排除 draft。
+// 默认正式构建不注册任何内容收录逻辑，dist 中不产出该分包。
+function demoContentPlugin(enabled: boolean): Plugin {
   const id = 'virtual:published-content';
   return {
-    name: 'published-content',
+    name: 'demo-published-content',
     resolveId: (source) => (source === id ? `\0${id}` : undefined),
     load(resolved) {
       if (resolved !== `\0${id}`) return undefined;
+      if (!enabled) return 'export default [];';
       const items: unknown[] = [];
       for (const dir of ['cards', 'templates', 'rubrics', 'hints', 'roles']) {
         const abs = path.join(repoRoot, 'content', dir);
@@ -30,29 +32,34 @@ function publishedContent(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), publishedContent()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src'),
-      '@contracts': path.resolve(repoRoot, 'contracts'),
-      '@design': path.resolve(repoRoot, 'design'),
-      '@content': path.resolve(repoRoot, 'content'),
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, '');
+  const demoContentEnabled =
+    env.VITE_DEMO_CONTENT === '1' || process.env.VITE_DEMO_CONTENT === '1';
+
+  return {
+    plugins: [react(), demoContentPlugin(demoContentEnabled)],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, 'src'),
+        '@contracts': path.resolve(repoRoot, 'contracts'),
+        '@design': path.resolve(repoRoot, 'design'),
+      },
     },
-  },
-  server: {
-    host: '127.0.0.1',
-    port: 5173,
-    fs: {
-      allow: [repoRoot],
+    server: {
+      host: '127.0.0.1',
+      port: 5173,
+      fs: {
+        allow: [repoRoot],
+      },
     },
-  },
-  preview: {
-    host: '127.0.0.1',
-    port: 4173,
-  },
-  build: {
-    target: 'es2022',
-    sourcemap: false,
-  },
+    preview: {
+      host: '127.0.0.1',
+      port: 4173,
+    },
+    build: {
+      target: 'es2022',
+      sourcemap: false,
+    },
+  };
 });

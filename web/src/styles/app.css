@@ -215,6 +215,19 @@ select {
   color: var(--ink-2);
 }
 
+/* ==================== 演示构建顶部提示条 ==================== */
+
+.demo-content-banner {
+  width: 100%;
+  padding: 6px 12px;
+  background: var(--caution-wash);
+  border-bottom: var(--bw-hair) dashed var(--caution);
+  color: var(--caution-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
 /* ==================== 顶部栏 ==================== */
 
 .topbar {

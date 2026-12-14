@@ -454,11 +454,14 @@ def verify_work_saving_resilience(browser: Any, pb_url: str, web_url: str) -> No
     finally:
         ctx_online.close()
 
-    # 5.3 离线演示模式：写入 localStorage，刷新页面后作品内容仍在
+    # 5.3 离线演示模式：顶部显示“演示内容，未经导师发布”，写入 localStorage，刷新页面后作品内容仍在
     ctx_offline = browser.new_context(viewport={"width": 1440, "height": 900})
     page_off = ctx_offline.new_page()
     try:
         page_off.goto(web_url, wait_until="networkidle")
+        demo_banner = page_off.get_by_test_id("demo-content-banner")
+        demo_banner.wait_for(state="visible", timeout=10000)
+        assert "演示内容，未经导师发布" in demo_banner.inner_text()
         page_off.get_by_test_id("workbench-three-column").wait_for(state="visible", timeout=10000)
 
         offline_local_marker = "离线模式刷新保留内容-E2E实测"
@@ -607,6 +610,7 @@ def main() -> None:
                 **os.environ,
                 "VITE_PB_URL": pb_url,
                 "VITE_TUTOR_URL": tutor_url,
+                "VITE_DEMO_CONTENT": "1",
             },
             stdout=web_log,
             stderr=subprocess.STDOUT,

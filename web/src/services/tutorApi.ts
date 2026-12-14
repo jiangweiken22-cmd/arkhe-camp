@@ -117,7 +117,10 @@ export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
     return;
   }
 
-  // 离线演示流式回复：遵循提示阶梯 L1 -> L2 -> L3 -> 知识卡
+  // 离线演示流式回复：仅在显式演示构建（VITE_DEMO_CONTENT=1）下启用
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再使用 AI 导师');
+  }
   const trackCfg = getTrackConfig(track);
   const stCfg = trackCfg.stations.find((s) => s.station === request.station) ?? trackCfg.stations[1];
   const hints = getHintsById(stCfg.hints_id);
@@ -240,6 +243,9 @@ export async function startRoleplay(
     return (await res.json()) as RoleplayStartResponse;
   }
 
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再使用练习场');
+  }
   const role = getRoleById(req.role_id);
   const override = role.track_overrides?.[track];
   const diffLevels = override?.difficulty_levels ?? role.difficulty_levels;
@@ -315,6 +321,9 @@ export async function sendRoleplayTurn(params: {
     return;
   }
 
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再使用练习场');
+  }
   const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
   if (!st) return;
 
@@ -447,6 +456,9 @@ export async function endRoleplay(sessionId: string): Promise<RoleplayEndRespons
     return (await res.json()) as RoleplayEndResponse;
   }
 
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再结束练习场');
+  }
   const st = OFFLINE_ROLEPLAY_SESSIONS.get(sessionId);
   const totalTurns = st?.questionsLog.length ?? 0;
   const goodCount =
@@ -498,6 +510,9 @@ export async function runReviewPreview(
     return (await res.json()) as PreviewResponse;
   }
 
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再进行评审预演');
+  }
   const trackCfg = getTrackConfig(track);
   const stCfg = trackCfg.stations.find((s) => s.station === submission.station) ?? trackCfg.stations[1];
   const rubric = getRubricById(stCfg.rubric_id);
@@ -596,6 +611,9 @@ export async function transcribeAudioFile(file: File): Promise<TranscribeRespons
       throw new Error(await readErrorMessage(res));
     }
     return (await res.json()) as TranscribeResponse;
+  }
+  if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+    throw new Error('请先登录源点少年工作台后再使用语音转文字');
   }
   return {
     text: `【语音转文字·${file.name}】上周我有三天起晚了没来得及吃早餐，第二节课就饿得肚子叫。`,
