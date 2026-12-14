@@ -25,6 +25,8 @@ import {
   IconSpark,
 } from '@/components/Icons';
 
+export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+
 export interface WorkCanvasProps {
   projectTitle: string;
   trackConfig: TrackConfig;
@@ -32,11 +34,14 @@ export interface WorkCanvasProps {
   submissions: SubmissionRecord[];
   activeSubmissionId: string;
   highlightedSectionId: string | null;
+  saveStatus?: WorkSaveStatus;
+  saveError?: string | null;
+  onRetrySave?: () => void;
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, nextContent: Record<string, unknown>) => void;
   onAddEvidence: (submissionId: string, evidence: EvidenceItem) => void | Promise<void>;
   onCreateNewVersion: () => void | Promise<void>;
-  onSubmitVersion: (submissionId: string) => void | Promise<void>;
+  onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onUpgradeTrack?: () => void;
 }
@@ -90,6 +95,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   submissions,
   activeSubmissionId,
   highlightedSectionId,
+  saveStatus = 'idle',
+  saveError = null,
+  onRetrySave,
   onSelectVersion,
   onUpdateContent,
   onAddEvidence,
@@ -110,6 +118,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [stationWarning, setStationWarning] = useState<string | null>(null);
   const [recordingField, setRecordingField] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [evidenceGuardMsg, setEvidenceGuardMsg] = useState<string | null>(null);
@@ -747,7 +756,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8 }}>
           {pv.dimensions.map((d) => {
-            const def = rubric.dimensions.find((x) => x.id === d.id);
+            const def = rubric?.dimensions.find((x) => x.id === d.id);
             return (
               <div
                 key={d.id}
@@ -804,6 +813,17 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         </div>
       )}
 
+      {stationWarning && (
+        <div
+          className="chip chip-caution"
+          role="alert"
+          data-testid="station-status-warning"
+          style={{ alignSelf: 'flex-start', whiteSpace: 'normal' }}
+        >
+          {stationWarning}
+        </div>
+      )}
+
       <div className="paper-sheet">
         {/* 画布顶部：站名 + 版本切换 + 操作按钮 */}
         <header className="sheet-header">
@@ -820,6 +840,41 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {/* 保存状态指示：保存中 / 已保存 / 保存失败（重试） */}
+            {saveStatus === 'saving' && (
+              <span className="chip" role="status" data-testid="save-status" data-save-status="saving">
+                保存中…
+              </span>
+            )}
+            {saveStatus === 'saved' && (
+              <span className="chip chip-evidence" role="status" data-testid="save-status" data-save-status="saved">
+                <IconCheck size={13} />
+                已保存
+              </span>
+            )}
+            {saveStatus === 'error' && (
+              <span
+                className="chip chip-caution"
+                role="alert"
+                data-testid="save-status"
+                data-save-status="error"
+                style={{ whiteSpace: 'normal', flexWrap: 'wrap' }}
+              >
+                <span>保存失败{saveError ? `：${saveError}` : ''}</span>
+                {onRetrySave && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    style={{ minHeight: 28, padding: '0 8px' }}
+                    onClick={onRetrySave}
+                    data-testid="save-retry-btn"
+                  >
+                    重试
+                  </button>
+                )}
+              </span>
+            )}
+
             {/* VersionSwitcher */}
             <div style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>
               {submissions.map((sub) => (
@@ -1061,8 +1116,12 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
               onClick={async () => {
                 setSubmitting(true);
                 setPreviewError(null);
+                setStationWarning(null);
                 try {
-                  await onSubmitVersion(activeSub.id);
+                  const warn = await onSubmitVersion(activeSub.id);
+                  if (typeof warn === 'string' && warn) {
+                    setStationWarning(warn);
+                  }
                   showNotice(`已提交 v${activeSub.version}，已进入真人导师共享批注队列`);
                 } catch (err) {
                   setPreviewError(err instanceof Error ? err.message : '提交作品失败');

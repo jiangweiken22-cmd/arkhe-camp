@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ContentStatus,
   PreviewDimensionScore,
@@ -8,9 +8,10 @@ import type {
 } from '@contracts/tutor-api';
 import { getStationConfig, getTrackConfig } from '@/config/tracks';
 import {
-  buildInitialContentItems,
   getCardsForStationAndTrack,
   getTemplateById,
+  loadOfflineContent,
+  setLoadedContent,
 } from '@/data/contentRegistry';
 import {
   buildSeedMentorKids,
@@ -31,6 +32,8 @@ import {
   createSubmissionOnPb,
   ensureStationOnPb,
   fetchMentorTakeover,
+  flushSubmissionContentKeepaliveOnPb,
+  getPbAuthUser,
   gradeSubmissionOnPb,
   isPbAuthenticated,
   loadKidWorkspaceFromPb,
@@ -59,9 +62,31 @@ import type {
 } from '@/types/domain';
 import { AuthModal } from '@/components/AuthModal';
 import { IconBrandMark, IconPlus } from '@/components/Icons';
-import { MentorDeskPage } from '@/pages/MentorDeskPage';
-import { PortfolioPage } from '@/pages/PortfolioPage';
+import type { WorkSaveStatus } from '@/components/WorkCanvas';
 import { WorkbenchPage } from '@/pages/WorkbenchPage';
+
+const MentorDeskPage = lazy(() =>
+  import('@/pages/MentorDeskPage').then((m) => ({ default: m.MentorDeskPage })),
+);
+const PortfolioPage = lazy(() =>
+  import('@/pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })),
+);
+
+const OFFLINE_SUBMISSIONS_KEY = 'yuandian:offline:submissions:v1';
+
+function loadOfflineSubmissions(): SubmissionRecord[] {
+  try {
+    const raw = localStorage.getItem(OFFLINE_SUBMISSIONS_KEY);
+    if (!raw) return SEED_SUBMISSIONS;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed as SubmissionRecord[];
+    }
+  } catch {
+    // 存储损坏或隐私模式时回退种子数据
+  }
+  return SEED_SUBMISSIONS;
+}
 
 type AppView = 'workbench' | 'mentor' | 'portfolio';
 
@@ -91,7 +116,9 @@ export const App: React.FC = () => {
     useState<Record<string, ProjectRecord>>(SEED_PROJECTS);
   const [progressByProject, setProgressByProject] =
     useState<Record<string, StationProgress[]>>(SEED_STATION_PROGRESS);
-  const [submissions, setSubmissions] = useState<SubmissionRecord[]>(SEED_SUBMISSIONS);
+  const [submissions, setSubmissions] = useState<SubmissionRecord[]>(() =>
+    loadOfflineSubmissions(),
+  );
   const [activeSubmissionByKey, setActiveSubmissionByKey] = useState<Record<string, string>>({});
   const [explainByProject, setExplainByProject] =
     useState<Record<string, ExplainMessage[]>>(SEED_EXPLAIN_MESSAGES);
@@ -103,9 +130,11 @@ export const App: React.FC = () => {
   const [cardUsages, setCardUsages] = useState<CardUsageRecord[]>(SEED_CARD_USAGES);
   const [handRaises, setHandRaises] = useState<HandRaiseRecord[]>(SEED_HAND_RAISES);
   const [mentorKids, setMentorKids] = useState<MentorKidRow[]>(() => buildSeedMentorKids());
-  const [contentItems, setContentItems] = useState<ContentItemWrapper[]>(() =>
-    buildInitialContentItems(),
-  );
+  const [contentItems, setContentItems] = useState<ContentItemWrapper[]>([]);
+  const [contentLoaded, setContentLoaded] = useState<boolean>(false);
+
+  // 每次渲染前同步到运行时内容仓，供子组件同步读取
+  setLoadedContent(contentItems);
 
   const submissionsRef = useRef(submissions);
   submissionsRef.current = submissions;
@@ -114,18 +143,144 @@ export const App: React.FC = () => {
   const contentItemsRef = useRef(contentItems);
   contentItemsRef.current = contentItems;
   const saveTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const pendingSavesRef = useRef<Map<string, Record<string, unknown>>>(new Map());
+  const failedSavesRef = useRef<Map<string, Record<string, unknown>>>(new Map());
+  const saveSeqRef = useRef<Map<string, number>>(new Map());
+  const [saveStatus, setSaveStatus] = useState<WorkSaveStatus>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  // 有未落库的草稿时，关页/刷新前提醒
-  useEffect(() => {
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (saveTimersRef.current.size === 0) return;
-      e.preventDefault();
-      e.returnValue = '';
-    };
-    window.addEventListener('beforeunload', onBeforeUnload);
-    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  const persistOfflineSubmissions = useCallback((next: SubmissionRecord[]) => {
+    try {
+      localStorage.setItem(OFFLINE_SUBMISSIONS_KEY, JSON.stringify(next));
+      setSaveError(null);
+      setSaveStatus('saved');
+    } catch (err) {
+      console.warn('[autosave] 离线保存到 localStorage 失败', err);
+      setSaveError('本地存储空间不足');
+      setSaveStatus('error');
+    }
   }, []);
+
+  const flushSingleSave = useCallback((subId: string, useKeepalive: boolean) => {
+    const existingTimer = saveTimersRef.current.get(subId);
+    if (existingTimer) {
+      clearTimeout(existingTimer);
+      saveTimersRef.current.delete(subId);
+    }
+    const content = pendingSavesRef.current.get(subId) ?? failedSavesRef.current.get(subId);
+    pendingSavesRef.current.delete(subId);
+    if (!content || !isPbAuthenticated()) return;
+
+    const seq = (saveSeqRef.current.get(subId) ?? 0) + 1;
+    saveSeqRef.current.set(subId, seq);
+    setSaveStatus('saving');
+    setSaveError(null);
+
+    const req = useKeepalive
+      ? flushSubmissionContentKeepaliveOnPb(subId, content)
+      : updateSubmissionContentOnPb(subId, content);
+
+    req
+      .then(() => {
+        if (saveSeqRef.current.get(subId) !== seq) return;
+        try {
+          localStorage.removeItem(`draft:${subId}`);
+        } catch {
+          // ignore
+        }
+        failedSavesRef.current.delete(subId);
+        if (pendingSavesRef.current.size === 0 && failedSavesRef.current.size === 0) {
+          setSaveError(null);
+          setSaveStatus('saved');
+        }
+      })
+      .catch((err: unknown) => {
+        if (saveSeqRef.current.get(subId) !== seq) return;
+        console.warn('[autosave] 保存草稿失败', subId, err);
+        failedSavesRef.current.set(subId, content);
+        setSaveError('网络异常，已暂存本地');
+        setSaveStatus('error');
+      });
+  }, []);
+
+  const flushAllPendingSaves = useCallback(
+    (useKeepalive: boolean) => {
+      if (!isPbAuthenticated()) {
+        if (submissionsRef.current.length > 0) {
+          try {
+            localStorage.setItem(OFFLINE_SUBMISSIONS_KEY, JSON.stringify(submissionsRef.current));
+          } catch {
+            // ignore
+          }
+        }
+        return;
+      }
+      const ids = Array.from(pendingSavesRef.current.keys());
+      for (const id of ids) {
+        flushSingleSave(id, useKeepalive);
+      }
+    },
+    [flushSingleSave],
+  );
+
+  const handleRetrySave = useCallback(() => {
+    if (!isPbAuthenticated()) {
+      persistOfflineSubmissions(submissionsRef.current);
+      return;
+    }
+    const ids = Array.from(
+      new Set([...failedSavesRef.current.keys(), ...pendingSavesRef.current.keys()]),
+    );
+    if (ids.length === 0) return;
+    for (const id of ids) {
+      flushSingleSave(id, false);
+    }
+  }, [flushSingleSave, persistOfflineSubmissions]);
+
+  // 页面切后台或关页/刷新时，把尚未发出的保存立即发出；若有未确认保存则提示用户
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden' && pendingSavesRef.current.size > 0) {
+        flushAllPendingSaves(true);
+      }
+    };
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      const hasPending = pendingSavesRef.current.size > 0 || saveTimersRef.current.size > 0;
+      const hasFailed = failedSavesRef.current.size > 0;
+      if (hasPending) {
+        flushAllPendingSaves(true);
+      }
+      if (hasPending || hasFailed) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [flushAllPendingSaves]);
+
+  // 未登录时懒加载离线已发布内容包（不进主包，且不含任何 draft 内容）
+  useEffect(() => {
+    if (pbLoggedIn || isPbAuthenticated()) return;
+    let cancelled = false;
+    loadOfflineContent()
+      .then((items) => {
+        if (cancelled || isPbAuthenticated()) return;
+        setLoadedContent(items);
+        setContentItems(items);
+        setContentLoaded(true);
+      })
+      .catch((err) => {
+        console.warn('[content] 加载离线内容包失败', err);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pbLoggedIn]);
 
   const activeUser = accounts.find((a) => a.id === activeAccountId) ?? accounts[0];
   const kidProfileForWorkspace =
@@ -181,10 +336,11 @@ export const App: React.FC = () => {
 
   // 离线演示模式下确保任意站点都有至少一个可编辑 v1 版本
   useEffect(() => {
-    if (pbLoggedIn) return;
+    if (pbLoggedIn || !contentLoaded) return;
     if (stationSubmissions.length > 0) return;
     const stCfg = getStationConfig(trackConfig, currentStation);
     const tpl = getTemplateById(stCfg.template_id);
+    if (!tpl) return;
     const blankContent: Record<string, unknown> = {};
     for (const sec of tpl.sections) {
       if (sec.field_type === 'list' || sec.field_type === 'quote_list') blankContent[sec.id] = [''];
@@ -203,8 +359,16 @@ export const App: React.FC = () => {
       evidence: [],
       feedbacks: [],
     };
-    setSubmissions((prev) => [...prev, newSub]);
-  }, [pbLoggedIn, stationSubmissions.length, currentProject.id, currentStation, kidProfileForWorkspace.id, trackConfig]);
+    setSubmissions((prev) => {
+      const next = [...prev, newSub];
+      try {
+        localStorage.setItem(OFFLINE_SUBMISSIONS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, [pbLoggedIn, contentLoaded, stationSubmissions.length, currentProject.id, currentStation, kidProfileForWorkspace.id, trackConfig]);
 
   const versionKey = `${currentProject.id}:${currentStation}`;
   const activeSubmissionId =
@@ -229,6 +393,13 @@ export const App: React.FC = () => {
   );
 
   const hydrateAfterPbAuth = useCallback(async (u: UserAccount) => {
+    for (const timer of saveTimersRef.current.values()) clearTimeout(timer);
+    saveTimersRef.current.clear();
+    pendingSavesRef.current.clear();
+    failedSavesRef.current.clear();
+    setSaveStatus('idle');
+    setSaveError(null);
+
     setAccounts((prev) => {
       const exists = prev.some((x) => x.id === u.id);
       return exists ? prev.map((x) => (x.id === u.id ? u : x)) : [u, ...prev];
@@ -246,7 +417,9 @@ export const App: React.FC = () => {
       const desk = await loadMentorDeskFromPb();
       setMentorKids(desk.kids);
       setHandRaises(desk.handRaises);
+      setLoadedContent(desk.contentItems);
       setContentItems(desk.contentItems);
+      setContentLoaded(true);
       setActiveView('mentor');
       return;
     }
@@ -254,7 +427,30 @@ export const App: React.FC = () => {
     const ws = await loadKidWorkspaceFromPb(u);
     setProjectsByOwner((prev) => ({ ...prev, [u.id]: ws.project }));
     setProgressByProject((prev) => ({ ...prev, [ws.project.id]: ws.progressList }));
-    setSubmissions(ws.submissions);
+    // 恢复上次未能同步到服务端的本地草稿备份
+    let restoredAny = false;
+    const restoredSubmissions = ws.submissions.map((sub) => {
+      if (sub.status !== 'draft') return sub;
+      try {
+        const raw = localStorage.getItem(`draft:${sub.id}`);
+        if (!raw) return sub;
+        const parsed = JSON.parse(raw) as Record<string, unknown>;
+        if (JSON.stringify(parsed) !== JSON.stringify(sub.content)) {
+          failedSavesRef.current.set(sub.id, parsed);
+          restoredAny = true;
+          return { ...sub, content: parsed };
+        }
+        localStorage.removeItem(`draft:${sub.id}`);
+      } catch {
+        // ignore
+      }
+      return sub;
+    });
+    if (restoredAny) {
+      setSaveStatus('error');
+      setSaveError('有未同步的本地草稿，点击重试保存');
+    }
+    setSubmissions(restoredSubmissions);
     setActiveSubmissionByKey({});
     setExplainByProject((prev) => ({ ...prev, [ws.project.id]: ws.explainMessages }));
     if (ws.explainSessionId) {
@@ -266,11 +462,25 @@ export const App: React.FC = () => {
     setHintLevelByProject((prev) => ({ ...prev, [ws.project.id]: ws.hintLevel }));
     setCardUsages(ws.cardUsages);
     setHandRaises(ws.handRaises);
-    if (ws.contentItems.length > 0) {
-      setContentItems(ws.contentItems);
-    }
+    setLoadedContent(ws.contentItems);
+    setContentItems(ws.contentItems);
+    setContentLoaded(true);
     setActiveView('workbench');
   }, []);
+
+  // 启动时恢复已登录 PocketBase 会话（若失效则回退离线演示模式）
+  const didInitAuthRef = useRef(false);
+  useEffect(() => {
+    if (didInitAuthRef.current) return;
+    didInitAuthRef.current = true;
+    const savedUser = getPbAuthUser();
+    if (!savedUser) return;
+    hydrateAfterPbAuth(savedUser).catch((err) => {
+      console.warn('[auth] 恢复 PocketBase 登录态失败，回退离线模式', err);
+      logoutPocketBase();
+      setPbLoggedIn(false);
+    });
+  }, [hydrateAfterPbAuth]);
 
   const handleSelectStation = (st: StationNumber) => {
     setProjectsByOwner((prev) => ({
@@ -280,31 +490,34 @@ export const App: React.FC = () => {
   };
 
   const handleUpdateContent = (subId: string, content: Record<string, unknown>) => {
-    setSubmissions((prev) =>
-      prev.map((s) => (s.id === subId ? { ...s, content } : s)),
+    const nextSubmissions = submissionsRef.current.map((s) =>
+      s.id === subId ? { ...s, content } : s,
     );
-    if (!isPbAuthenticated()) return;
-    const sub = submissionsRef.current.find((s) => s.id === subId);
+    submissionsRef.current = nextSubmissions;
+    setSubmissions(nextSubmissions);
+
+    if (!isPbAuthenticated()) {
+      setSaveStatus('saving');
+      persistOfflineSubmissions(nextSubmissions);
+      return;
+    }
+
+    const sub = nextSubmissions.find((s) => s.id === subId);
     if (!sub || sub.status !== 'draft') return;
     const existingTimer = saveTimersRef.current.get(subId);
     if (existingTimer) clearTimeout(existingTimer);
-    // ponytail: 只把最近一次草稿备份到 localStorage，尚未做读回恢复与离线队列；导师/孩子真遇到丢稿再加
     try {
       localStorage.setItem(`draft:${subId}`, JSON.stringify(content));
     } catch {
       // 存储满或隐私模式：仍继续尝试远端保存
     }
+    pendingSavesRef.current.set(subId, content);
+    failedSavesRef.current.delete(subId);
+    setSaveStatus('saving');
+    setSaveError(null);
+
     const timer = setTimeout(() => {
-      updateSubmissionContentOnPb(subId, content)
-        .then(() => {
-          localStorage.removeItem(`draft:${subId}`);
-          setSaveError(null);
-        })
-        .catch((err: unknown) => {
-          console.error('[autosave] 保存草稿失败', subId, err);
-          setSaveError('草稿没保存上，已先存在这台设备上。检查网络后再改一下就会重新保存。');
-        })
-        .finally(() => saveTimersRef.current.delete(subId));
+      flushSingleSave(subId, false);
     }, 300);
     saveTimersRef.current.set(subId, timer);
   };
@@ -379,20 +592,34 @@ export const App: React.FC = () => {
       preview_result: null,
       feedbacks: [],
     };
-    setSubmissions((prev) => [...prev, created]);
+    const nextSubmissions = [...submissionsRef.current, created];
+    submissionsRef.current = nextSubmissions;
+    setSubmissions(nextSubmissions);
+    persistOfflineSubmissions(nextSubmissions);
     setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: created.id }));
   };
 
-  const handleSubmitVersion = async (subId: string) => {
+  const handleSubmitVersion = async (subId: string): Promise<string | undefined> => {
     const pendingTimer = saveTimersRef.current.get(subId);
     if (pendingTimer) {
       clearTimeout(pendingTimer);
       saveTimersRef.current.delete(subId);
     }
+    pendingSavesRef.current.delete(subId);
+    failedSavesRef.current.delete(subId);
+    let stationWarning: string | undefined;
     const targetSub = submissionsRef.current.find((s) => s.id === subId);
     if (isPbAuthenticated() && targetSub) {
       if (targetSub.status === 'draft') {
-        await submitSubmissionOnPb(subId, targetSub.content, targetSub.pb_station_id);
+        const res = await submitSubmissionOnPb(subId, targetSub.content, targetSub.pb_station_id);
+        stationWarning = res?.stationWarning;
+        try {
+          localStorage.removeItem(`draft:${subId}`);
+        } catch {
+          // ignore
+        }
+        setSaveError(null);
+        setSaveStatus('saved');
       } else {
         // 如果当前版本已提交过，自动基于最新修改创建新版本并提交
         const latest = stationSubmissions[stationSubmissions.length - 1];
@@ -408,7 +635,10 @@ export const App: React.FC = () => {
           content: targetSub.content,
         });
         if (!pbNew) throw new Error('创建提交版本失败');
-        await submitSubmissionOnPb(String(pbNew.id), targetSub.content, pbStationId);
+        const res = await submitSubmissionOnPb(String(pbNew.id), targetSub.content, pbStationId);
+        stationWarning = res?.stationWarning;
+        setSaveError(null);
+        setSaveStatus('saved');
         const created: SubmissionRecord = {
           ...targetSub,
           id: String(pbNew.id),
@@ -421,21 +651,24 @@ export const App: React.FC = () => {
         };
         setSubmissions((prev) => [...prev, created]);
         setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: created.id }));
-        return;
+        return stationWarning;
       }
     }
 
-    setSubmissions((prev) =>
-      prev.map((s) =>
-        s.id === subId
-          ? {
-              ...s,
-              status: 'submitted',
-              submitted_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
-            }
-          : s,
-      ),
+    const nextSubmissions = submissionsRef.current.map((s) =>
+      s.id === subId
+        ? {
+            ...s,
+            status: 'submitted' as const,
+            submitted_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          }
+        : s,
     );
+    submissionsRef.current = nextSubmissions;
+    setSubmissions(nextSubmissions);
+    if (!isPbAuthenticated()) {
+      persistOfflineSubmissions(nextSubmissions);
+    }
     setMentorKids((prev) =>
       prev.map((k) =>
         k.kid_id === kidProfileForWorkspace.id
@@ -443,6 +676,7 @@ export const App: React.FC = () => {
           : k,
       ),
     );
+    return stationWarning;
   };
 
   const handleAddEvidence = async (subId: string, ev: EvidenceItem) => {
@@ -460,11 +694,14 @@ export const App: React.FC = () => {
       });
       if (created) savedId = String(created.id);
     }
-    setSubmissions((prev) =>
-      prev.map((s) =>
-        s.id === subId ? { ...s, evidence: [...s.evidence, { ...ev, id: savedId }] } : s,
-      ),
+    const nextSubmissions = submissionsRef.current.map((s) =>
+      s.id === subId ? { ...s, evidence: [...s.evidence, { ...ev, id: savedId }] } : s,
     );
+    submissionsRef.current = nextSubmissions;
+    setSubmissions(nextSubmissions);
+    if (!isPbAuthenticated()) {
+      persistOfflineSubmissions(nextSubmissions);
+    }
   };
 
   const handleToggleVerifyCard = async (card: KnowledgeCardData) => {
@@ -813,11 +1050,6 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {saveError && (
-        <div className="chip chip-caution" role="alert" data-testid="autosave-error">
-          {saveError}
-        </div>
-      )}
       {/* 全局顶部导航栏 */}
       <header className="topbar">
         <div className="topbar-brand">
@@ -865,6 +1097,9 @@ export const App: React.FC = () => {
               if (isDemo) {
                 logoutPocketBase();
                 setPbLoggedIn(false);
+                setSubmissions(loadOfflineSubmissions());
+                setSaveStatus('idle');
+                setSaveError(null);
               }
               setActiveAccountId(id);
               const acc = accounts.find((a) => a.id === id);
@@ -904,87 +1139,102 @@ export const App: React.FC = () => {
       </header>
 
       {/* 主页面路由 */}
-      {activeView === 'workbench' && (
-        <WorkbenchPage
-          project={currentProject}
-          trackConfig={trackConfig}
-          progressList={currentProgressList}
-          currentStation={currentStation}
-          submissions={stationSubmissions}
-          activeSubmissionId={activeSubmissionId}
-          cards={stationCards}
-          verifiedCardIds={verifiedCardIds}
-          explainMessages={explainByProject[currentProject.id] ?? []}
-          explainSessionId={explainSessionByKey[versionKey]}
-          hintLevel={hintLevelByProject[currentProject.id] ?? 0}
-          handRaised={handRaises.some(
-            (h) => h.owner === kidProfileForWorkspace.id && h.status !== 'resolved',
+      {!contentLoaded ? (
+        <div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>
+          正在加载学习内容…
+        </div>
+      ) : (
+        <>
+          {activeView === 'workbench' && (
+            <WorkbenchPage
+              project={currentProject}
+              trackConfig={trackConfig}
+              progressList={currentProgressList}
+              currentStation={currentStation}
+              submissions={stationSubmissions}
+              activeSubmissionId={activeSubmissionId}
+              cards={stationCards}
+              verifiedCardIds={verifiedCardIds}
+              explainMessages={explainByProject[currentProject.id] ?? []}
+              explainSessionId={explainSessionByKey[versionKey]}
+              hintLevel={hintLevelByProject[currentProject.id] ?? 0}
+              handRaised={handRaises.some(
+                (h) => h.owner === kidProfileForWorkspace.id && h.status !== 'resolved',
+              )}
+              saveStatus={saveStatus}
+              saveError={saveError}
+              onRetrySave={handleRetrySave}
+              onSelectStation={handleSelectStation}
+              onSelectVersion={(subId) =>
+                setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: subId }))
+              }
+              onUpdateContent={handleUpdateContent}
+              onAddEvidence={handleAddEvidence}
+              onCreateNewVersion={handleCreateNewVersion}
+              onSubmitVersion={handleSubmitVersion}
+              onSavePreview={(subId, preview: PreviewResponse) =>
+                setSubmissions((prev) =>
+                  prev.map((s) => (s.id === subId ? { ...s, preview_result: preview } : s)),
+                )
+              }
+              onExplainSessionId={(sid) =>
+                setExplainSessionByKey((prev) => ({ ...prev, [versionKey]: sid }))
+              }
+              onAppendExplain={(msg) =>
+                setExplainByProject((prev) => ({
+                  ...prev,
+                  [currentProject.id]: [...(prev[currentProject.id] ?? []), msg],
+                }))
+              }
+              onUpdateExplainText={(msgId, text, cardIds) =>
+                setExplainByProject((prev) => ({
+                  ...prev,
+                  [currentProject.id]: (prev[currentProject.id] ?? []).map((m) =>
+                    m.id === msgId ? { ...m, text, card_ids: cardIds ?? m.card_ids } : m,
+                  ),
+                }))
+              }
+              onHintLevelChange={(lvl) =>
+                setHintLevelByProject((prev) => ({ ...prev, [currentProject.id]: lvl }))
+              }
+              onToggleVerifyCard={handleToggleVerifyCard}
+              onRaiseHand={handleRaiseHand}
+              onUpgradeTrack={() => handleChangeTrack(kidProfileForWorkspace.id, 'senior')}
+            />
           )}
-          onSelectStation={handleSelectStation}
-          onSelectVersion={(subId) =>
-            setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: subId }))
-          }
-          onUpdateContent={handleUpdateContent}
-          onAddEvidence={handleAddEvidence}
-          onCreateNewVersion={handleCreateNewVersion}
-          onSubmitVersion={handleSubmitVersion}
-          onSavePreview={(subId, preview: PreviewResponse) =>
-            setSubmissions((prev) =>
-              prev.map((s) => (s.id === subId ? { ...s, preview_result: preview } : s)),
-            )
-          }
-          onExplainSessionId={(sid) =>
-            setExplainSessionByKey((prev) => ({ ...prev, [versionKey]: sid }))
-          }
-          onAppendExplain={(msg) =>
-            setExplainByProject((prev) => ({
-              ...prev,
-              [currentProject.id]: [...(prev[currentProject.id] ?? []), msg],
-            }))
-          }
-          onUpdateExplainText={(msgId, text, cardIds) =>
-            setExplainByProject((prev) => ({
-              ...prev,
-              [currentProject.id]: (prev[currentProject.id] ?? []).map((m) =>
-                m.id === msgId ? { ...m, text, card_ids: cardIds ?? m.card_ids } : m,
-              ),
-            }))
-          }
-          onHintLevelChange={(lvl) =>
-            setHintLevelByProject((prev) => ({ ...prev, [currentProject.id]: lvl }))
-          }
-          onToggleVerifyCard={handleToggleVerifyCard}
-          onRaiseHand={handleRaiseHand}
-          onUpgradeTrack={() => handleChangeTrack(kidProfileForWorkspace.id, 'senior')}
-        />
-      )}
 
-      {activeView === 'mentor' && (
-        <MentorDeskPage
-          mentorId={effectiveMentorId}
-          mentorName={effectiveMentorName}
-          kids={mentorKids}
-          handRaises={handRaises}
-          contentItems={contentItems}
-          onSelectKid={handleSelectMentorKid}
-          onClaimKid={handleClaimKid}
-          onReleaseKid={handleReleaseKid}
-          onGradeSubmission={handleGradeSubmission}
-          onSendMentorMessage={handleSendMentorMessage}
-          onChangeKidTrack={handleChangeTrack}
-          onUpdateContentStatus={handleUpdateContentStatus}
-        />
-      )}
+          {activeView === 'mentor' && (
+            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载导师台…</div>}>
+              <MentorDeskPage
+                mentorId={effectiveMentorId}
+                mentorName={effectiveMentorName}
+                kids={mentorKids}
+                handRaises={handRaises}
+                contentItems={contentItems}
+                onSelectKid={handleSelectMentorKid}
+                onClaimKid={handleClaimKid}
+                onReleaseKid={handleReleaseKid}
+                onGradeSubmission={handleGradeSubmission}
+                onSendMentorMessage={handleSendMentorMessage}
+                onChangeKidTrack={handleChangeTrack}
+                onUpdateContentStatus={handleUpdateContentStatus}
+              />
+            </Suspense>
+          )}
 
-      {activeView === 'portfolio' && (
-        <PortfolioPage
-          user={kidProfileForWorkspace}
-          project={currentProject}
-          trackConfig={trackConfig}
-          progressList={currentProgressList}
-          submissions={submissions.filter((s) => s.project_id === currentProject.id)}
-          cardUsages={cardUsages.filter((u) => u.project_id === currentProject.id)}
-        />
+          {activeView === 'portfolio' && (
+            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载个人创刊号…</div>}>
+              <PortfolioPage
+                user={kidProfileForWorkspace}
+                project={currentProject}
+                trackConfig={trackConfig}
+                progressList={currentProgressList}
+                submissions={submissions.filter((s) => s.project_id === currentProject.id)}
+                cardUsages={cardUsages.filter((u) => u.project_id === currentProject.id)}
+              />
+            </Suspense>
+          )}
+        </>
       )}
 
       {/* 登录/注册弹窗 */}

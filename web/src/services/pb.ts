@@ -57,6 +57,20 @@ export function isPbAuthenticated(): boolean {
   return Boolean(pb.authStore.isValid && pb.authStore.token);
 }
 
+export function getPbAuthUser(): UserAccount | null {
+  if (!isPbAuthenticated() || !pb.authStore.record) return null;
+  const rec = pb.authStore.record as Record<string, unknown>;
+  if (!rec.id) return null;
+  return {
+    id: String(rec.id),
+    email: String(rec.email || ''),
+    name: String(rec.name || String(rec.email || '').split('@')[0] || '用户'),
+    role: (rec.role as UserRole) || 'kid',
+    track: (rec.track as Track) || 'senior',
+    birth_year: rec.birth_year ? Number(rec.birth_year) : undefined,
+  };
+}
+
 export function logoutPocketBase(): void {
   pb.authStore.clear();
 }
@@ -538,17 +552,49 @@ export async function updateSubmissionContentOnPb(
   return pb.collection('submissions').update(submissionId, { content });
 }
 
+/**
+ * 页面卸载或切后台时使用 keepalive 立即发出未落库的草稿保存请求。
+ */
+export async function flushSubmissionContentKeepaliveOnPb(
+  submissionId: string,
+  content: Record<string, unknown>,
+): Promise<boolean> {
+  if (!isPbAuthenticated()) return false;
+  const resp = await fetch(
+    `${PB_URL}/api/collections/submissions/records/${encodeURIComponent(submissionId)}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${pb.authStore.token}`,
+      },
+      body: JSON.stringify({ content }),
+      keepalive: true,
+    },
+  );
+  if (!resp.ok) {
+    throw new Error(`自动保存失败 (HTTP ${resp.status})`);
+  }
+  return true;
+}
+
+export interface SubmitSubmissionResult {
+  record: Record<string, unknown>;
+  stationWarning?: string;
+}
+
 export async function submitSubmissionOnPb(
   submissionId: string,
   content: Record<string, unknown>,
   pbStationId?: string,
-) {
+): Promise<SubmitSubmissionResult | null> {
   if (!isPbAuthenticated()) return null;
-  const updated = await pb.collection('submissions').update(submissionId, {
+  const updated = (await pb.collection('submissions').update(submissionId, {
     content,
     status: 'submitted',
     submitted_at: new Date().toISOString(),
-  });
+  })) as unknown as Record<string, unknown>;
+  let stationWarning: string | undefined;
   if (pbStationId) {
     try {
       const stRec = await pb.collection('stations').getOne(pbStationId);
@@ -557,11 +603,12 @@ export async function submitSubmissionOnPb(
         await pb.collection('stations').update(pbStationId, { status: 'submitted' });
       }
     } catch (err) {
-      // 提交本身已成功，站状态由导师台兜底；这里只留痕，不阻断孩子
+      // 提交本身已成功；记录日志并返回可见提示，不静默吞错
       console.warn('[submit] 更新站状态失败', pbStationId, err);
+      stationWarning = '作品已提交，但站点状态同步失败，请刷新页面或联系导师确认。';
     }
   }
-  return updated;
+  return { record: updated, stationWarning };
 }
 
 export async function createEvidenceOnPb(payload: {

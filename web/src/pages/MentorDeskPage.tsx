@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   computeRubricTotal,
   type ContentStatus,
@@ -8,9 +8,12 @@ import {
 import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
 import { getRubricById } from '@/data/contentRegistry';
 import type { ContentItemWrapper, HandRaiseRecord, MentorKidRow } from '@/types/domain';
-import { ContentReviewPane } from '@/components/ContentReviewPane';
 import { IconCheck, IconHand, IconSend } from '@/components/Icons';
 import { MetroMap } from '@/components/MetroMap';
+
+const ContentReviewPane = lazy(() =>
+  import('@/components/ContentReviewPane').then((m) => ({ default: m.ContentReviewPane })),
+);
 
 export interface MentorDeskPageProps {
   mentorId: string;
@@ -64,6 +67,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
     ? getStationConfig(selectedTrackCfg, selectedKid.current_station)
     : TRACK_CONFIGS.senior.stations[1];
   const rubric = getRubricById(selectedStationCfg.rubric_id);
+  const rubricDimensions = rubric?.dimensions ?? [];
 
   // 逐维打分表单状态
   const [dimScores, setDimScores] = useState<Record<string, { quality: 0 | 1 | 2 | 3; evidence: 0 | 1 | 2 }>>({});
@@ -80,7 +84,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
     }
   }, [selectedKid?.kid_id, selectedKid?.takeover_loaded, onSelectKid]);
 
-  const currentDimList: PreviewDimensionScore[] = rubric.dimensions.map((d) => {
+  const currentDimList: PreviewDimensionScore[] = rubricDimensions.map((d) => {
     const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
     return {
       id: d.id,
@@ -90,7 +94,8 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
       missing: [],
     };
   });
-  const computedHumanTotal = computeRubricTotal(rubric.dimensions, currentDimList);
+  const computedHumanTotal =
+    rubricDimensions.length > 0 ? computeRubricTotal(rubricDimensions, currentDimList) : 0;
   const aiEstimateTotal =
     selectedKid?.latest_submission.preview_result?.display_mode === 'ai_estimate'
       ? selectedKid.latest_submission.preview_result.estimated_total
@@ -445,7 +450,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                       </div>
                     </div>
 
-                    {rubric.dimensions.map((d) => {
+                    {rubricDimensions.map((d) => {
                       const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
                       return (
                         <div
@@ -648,21 +653,23 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
         </div>
       )}
 
-      {/* 页签 3：内容审定页签 */}
+      {/* 页签 3：内容审定页签（独立分包懒加载，可看 draft / reviewed / published） */}
       {deskTab === 'content' && (
-        <ContentReviewPane
-          items={contentItems}
-          mentorName={mentorName}
-          onUpdateStatus={async (id, status, reviewNote) => {
-            setErrorBanner(null);
-            try {
-              await onUpdateContentStatus(id, status, reviewNote);
-              setNotice(`已更新内容 ${id} 状态为 ${status}`);
-            } catch (err) {
-              setErrorBanner(err instanceof Error ? err.message : '更新内容状态失败');
-            }
-          }}
-        />
+        <Suspense fallback={<div className="paper-sheet">正在加载内容审定页…</div>}>
+          <ContentReviewPane
+            items={contentItems}
+            mentorName={mentorName}
+            onUpdateStatus={async (id, status, reviewNote) => {
+              setErrorBanner(null);
+              try {
+                await onUpdateContentStatus(id, status, reviewNote);
+                setNotice(`已更新内容 ${id} 状态为 ${status}`);
+              } catch (err) {
+                setErrorBanner(err instanceof Error ? err.message : '更新内容状态失败');
+              }
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );

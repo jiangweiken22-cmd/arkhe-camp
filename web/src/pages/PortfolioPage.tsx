@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Domain } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
-import { ALL_CARDS, DOMAIN_LABELS } from '@/data/contentRegistry';
+import { DOMAIN_LABELS, getCardById } from '@/data/contentRegistry';
 import type {
   CardUsageRecord,
   ProjectRecord,
@@ -131,7 +131,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   };
 
   const usedCards = cardUsages
-    .map((u) => ALL_CARDS.find((c) => c.id === u.card_id))
+    .map((u) => getCardById(u.card_id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (

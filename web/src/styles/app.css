@@ -1411,13 +1411,44 @@ select {
   }
 }
 
+@keyframes reduced-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transition-property: opacity !important;
+    transition-duration: 150ms !important;
+  }
+
+  /* 关掉位移、缩放与路径描边类动画 */
+  .station-fill-anim,
+  .station-halo-anim,
+  .loop-draw-anim {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-view='mentor'] .kid-marker.is-red {
+    transform: none !important;
+  }
+
+  /* 位移入场改为纯透明度淡入 */
+  .task-card {
+    animation: reduced-fade-in 150ms var(--ease) 1 !important;
+    transform: none !important;
+  }
+
+  /* 纯透明度变化保留 */
+  .star-lit {
+    animation: star-on 150ms var(--ease) 1 !important;
   }
 }

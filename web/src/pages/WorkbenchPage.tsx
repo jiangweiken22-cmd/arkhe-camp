@@ -13,7 +13,7 @@ import type {
 import { IconChat, IconClose, IconDoc, IconMap } from '@/components/Icons';
 import { MentorPanel, type MentorTab } from '@/components/MentorPanel';
 import { MetroMap } from '@/components/MetroMap';
-import { WorkCanvas } from '@/components/WorkCanvas';
+import { WorkCanvas, type WorkSaveStatus } from '@/components/WorkCanvas';
 
 export interface WorkbenchPageProps {
   project: ProjectRecord;
@@ -28,12 +28,15 @@ export interface WorkbenchPageProps {
   explainSessionId?: string;
   hintLevel: 0 | 1 | 2 | 3;
   handRaised: boolean;
+  saveStatus?: WorkSaveStatus;
+  saveError?: string | null;
+  onRetrySave?: () => void;
   onSelectStation: (station: StationNumber) => void;
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, content: Record<string, unknown>) => void;
   onAddEvidence: (submissionId: string, ev: EvidenceItem) => void | Promise<void>;
   onCreateNewVersion: () => void | Promise<void>;
-  onSubmitVersion: (submissionId: string) => void | Promise<void>;
+  onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onExplainSessionId?: (sessionId: string) => void;
   onAppendExplain: (msg: ExplainMessage) => void;
@@ -57,6 +60,9 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   explainSessionId,
   hintLevel,
   handRaised,
+  saveStatus,
+  saveError,
+  onRetrySave,
   onSelectStation,
   onSelectVersion,
   onUpdateContent,
@@ -80,6 +86,13 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
 
   const stationCfg = getStationConfig(trackConfig, currentStation);
   const template = getTemplateById(stationCfg.template_id);
+  if (!template) {
+    return (
+      <div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>
+        正在加载站点模板…
+      </div>
+    );
+  }
   const stationProgress = progressList.find((p) => p.station === currentStation);
   const stuck = computeStuckScore(
     stationProgress?.elapsed_minutes ?? 30,
@@ -110,6 +123,9 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       submissions={submissions}
       activeSubmissionId={activeSubmissionId}
       highlightedSectionId={highlightedSectionId}
+      saveStatus={saveStatus}
+      saveError={saveError}
+      onRetrySave={onRetrySave}
       onSelectVersion={onSelectVersion}
       onUpdateContent={onUpdateContent}
       onAddEvidence={onAddEvidence}
