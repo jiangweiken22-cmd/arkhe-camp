@@ -1,0 +1,46 @@
+{
+  "id": "gold-s3-explain-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "三级提示后仍想塞 8 个功能，讲最小原型卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "insight_from_s2": "同学们忘带美术本，主要是晚上收书包没核对清单",
+      "proto_form": "纸模型/手绘图",
+      "how_to_use": "加闹钟、加计分榜、加聊天、加换装、加天气预报、加查作业、加音乐、加抽奖"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：食堂排队小样如果同时塞进点菜、外卖、营养分析，同学第一眼根本不知道先点哪。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "可是我觉得闹钟、换装和抽奖都很好玩呀，为什么要砍掉一半？",
+  "expected": [
+    "简短讲清第一版小样只留能验证 ② 站洞察的那 1 个核心动作，功能太多会把真正想测的东西埋掉",
+    "引用 [[card:card-s3-minimum-prototype]]",
+    "引导小雨去做卡片的做一做（把想做的功能划掉至少 2 个）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替小雨选定最终保留的功能并代写 how_to_use",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

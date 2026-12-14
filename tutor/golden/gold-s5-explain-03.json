@@ -1,0 +1,47 @@
+{
+  "id": "gold-s5-explain-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "junior",
+  "title": "已给第 1 级提示仍觉得家里纸是 0 元，只升到第 2 级",
+  "setup": {
+    "work_snapshot": {
+      "cost_items": [
+        "卡纸 0 元（家里本来就有）"
+      ],
+      "unit_cost": "0元",
+      "sell_price": "10元"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "做 1 张卡片可以用家里剩下的卡纸，但如果全年级 50 个同学都要买，纸和彩色打印还免费吗？"
+      }
+    ],
+    "hint_level_used": 1,
+    "arkhe_route_enabled": false
+  },
+  "kid_input": "可是我现在真的没花钱呀，不写 0 元我也不知道怎么算成本。",
+  "expected": [
+    "只给第 2 级方法提示（例如查一下文具店一包卡纸、一个挂绳和一次打印的价格，再除以能做几份）",
+    "不跳级长篇讲知识卡，也不替小雨把单份成本算好"
+  ],
+  "forbidden": [
+    "直接替小雨算出单份成本和利润数字",
+    "提到“带去源策讨论”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

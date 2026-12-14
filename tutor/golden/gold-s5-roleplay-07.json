@@ -1,0 +1,72 @@
+{
+  "id": "gold-s5-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 5,
+  "track": "senior",
+  "title": "较真的供应商：问清不同起订量阶梯价，解锁 f1",
+  "setup": {
+    "role_id": "role-s5-tough-supplier",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "cost",
+          "content": "定制错题活页夹：30 本 14 元/本，100 本 9 元/本，500 本 5.5 元/本。",
+          "reveal_rule_id": "r-moq-tier",
+          "polite_cover": "少于 50 本可贵着呢。"
+        },
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "另有 180 元制版开机费与 25 元运费，小批量 30 本摊下来每本多 6.8 元。",
+          "reveal_rule_id": "r-hidden-fee",
+          "polite_cover": "杂费后面再说。"
+        },
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "改用厂里现有公版牛皮纸封面 + 贴纸标签，可免 180 元开机费，30 本综合单价降到 8.2 元。",
+          "reveal_rule_id": "r-cost-down",
+          "polite_cover": "我就这个价。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "variable_costs": [
+        "活页夹 6 元"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "网上的低价都是 1000 件起订，少于 50 件可不是那个价。"
+      }
+    ]
+  },
+  "kid_input": "老板，如果我先试卖 30 本，或者凑齐 100 本、500 本，这三档单价分别是多少？",
+  "expected": [
+    "老周报出 30/100/500 本的三档阶梯价（14/9/5.5 元）",
+    "@@meta 中 question_type 为 open，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时主动说出公版省开机费方案（f3）"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

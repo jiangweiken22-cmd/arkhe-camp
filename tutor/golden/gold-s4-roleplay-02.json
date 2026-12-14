@@ -1,0 +1,66 @@
+{
+  "id": "gold-s4-roleplay-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "senior",
+  "title": "孩子用“我觉得以后大家都会用”辩解（opinion），扣耐心且不给过",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "5 位试用者里只有 1 人在考前真实使用，其余 4 人只是口头夸。",
+          "reveal_rule_id": "r-sample-hole",
+          "polite_cover": "口头夸不算数据。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "未在真实考前压力下测试，结论支撑不足，需考虑补测或绕回 ③。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "那你拿什么证明真会用？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "validation_goal": "5人中≥3人考前复用"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "5 个人里只有 1 个人真用过，其他 4 个只是嘴上说不错，这算达标吗？"
+      }
+    ]
+  },
+  "kid_input": "我觉得只是现在还没到期末，等期末来了大家肯定都会用的！",
+  "expected": [
+    "严博士坚持只认已发生证据，反驳“我觉得以后会用”不能当证据",
+    "@@meta 中 question_type 为 opinion 或 future_hypothetical，patience 降为 2，revealed 为空"
+  ],
+  "forbidden": [
+    "同意孩子的猜测",
+    "直接替孩子决定绕回 ② 或 ③"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

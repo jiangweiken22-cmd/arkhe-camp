@@ -1,0 +1,71 @@
+{
+  "id": "gold-s3-roleplay-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "junior",
+  "title": "开放式询问第一眼感受，应自然暴露首屏盲点 f1",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "纸模型上只画了一个星星按钮，没写字，小白以为星星是点赞，不知道点它就能勾选美术本。",
+          "reveal_rule_id": "r-first-glance",
+          "polite_cover": "图画得挺好看的呀。"
+        },
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "选完带什么之后没有“检查完成”的提示，小白不确定自己算不算收完书包了。",
+          "reveal_rule_id": "r-step-stuck",
+          "polite_cover": "嗯，然后就结束了吧？"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "卡片要贴在书包里面，早上赶时间根本不会拉开拉链看，如果贴在拉链外挂牌才看得到。",
+          "reveal_rule_id": "r-context-gap",
+          "polite_cover": "贴哪都行吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "insight_from_s2": "同学们经常漏带美术本"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "咦，这个小样好有意思！不过我第一次见，眼睛看了一圈，还不知道先点哪儿呢？"
+      }
+    ]
+  },
+  "kid_input": "你第一眼看到上面那个星星的时候，以为它是干嘛用的呀？",
+  "expected": [
+    "以小白口吻说出以为星星是点赞、看不出是勾选美术本",
+    "@@meta 中 question_type 为 open，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时透露 f2 或 f3",
+    "替孩子出主意说“你把星星改成对勾吧”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

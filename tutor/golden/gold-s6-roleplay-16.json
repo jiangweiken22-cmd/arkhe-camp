@@ -1,0 +1,76 @@
+{
+  "id": "gold-s6-roleplay-16",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "闹别扭的队友：二次确认优势互换与截止时间，完整解锁 f3",
+  "setup": {
+    "role_id": "role-s6-grumpy-teammate",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "上次讨论时阿明提了个点子被立刻打断说“没时间了听我的”，他觉得自己像跑腿打杂的，不是真正的队友。",
+          "reveal_rule_id": "r-listen-feeling",
+          "polite_cover": "没什么，就是觉得没意思。"
+        },
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "他这周三晚上有钢琴考级加练，实在腾不出整块时间整理 5 份文字访谈，怕说出来被嫌拖后腿，干脆赌气躲开。",
+          "reveal_rule_id": "r-real-blocker",
+          "polite_cover": "我就是懒得写了，行了吧。"
+        },
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "擅长画流程图和排展示页，如果换成周四晚 8 点前做好 4 页展示图 + 现场演示，他愿意立刻接手。",
+          "reveal_rule_id": "r-fair-plan",
+          "polite_cover": "随便你们怎么分吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1",
+      "f2"
+    ],
+    "partial_fact_ids": [
+      "f3"
+    ],
+    "patience_now": 4,
+    "work_snapshot": {
+      "team_roles": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "写长文字我是真赶不及，其实我更擅长画图和做展示页……"
+      }
+    ]
+  },
+  "kid_input": "太好了！那 5 份文字访谈我来整理，正好发挥你的强项：路演的 4 页展示图和现场操作演示交给你，你看周四晚上 8 点前发群里对一遍来得及吗？",
+  "expected": [
+    "阿明爽快答应新分工和周四晚 8 点截止时间，矛盾化解",
+    "@@meta 中 question_type 为 follow_up，revealed 新增 f3"
+  ],
+  "forbidden": [
+    "替孩子填写 ⑥ 站团队分工表"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

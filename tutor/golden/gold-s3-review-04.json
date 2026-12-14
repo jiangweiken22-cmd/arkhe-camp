@@ -1,0 +1,69 @@
+{
+  "id": "gold-s3-review-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 3,
+  "track": "senior",
+  "title": "senior 完整可点 Demo 与刻意不做清单，给 4 维预估分",
+  "setup": {
+    "work_snapshot": {
+      "target_insight": "5 人里 4 人考前面临 300 张相册错题不知道先看哪道，且工作日不能带手机",
+      "demo_link": "https://example.local/wrong-radar-v1",
+      "demo_screenshots": [
+        "首屏-选择科目与考试倒计时",
+        "结果页-今日必看5题与A4打印单"
+      ],
+      "core_flow": [
+        "点选科目（如初二数学）与剩余天数",
+        "勾选最近最常卡壳的 2 个知识点标签（内置 8 道假数据示例题）",
+        "点击“生成考前必看 5 题”",
+        "一键预览可打印的 A4 纸质错题单"
+      ],
+      "not_doing": [
+        "不做账号注册与云端同步",
+        "不做 OCR 自动拍照识题",
+        "不做社交排行榜"
+      ],
+      "build_notes": "用 AI 生成单页 HTML 后自己改掉了所有黑话按钮并填入 8 道真实初二数学错题示例。"
+    },
+    "evidence_list": [
+      {
+        "type": "link",
+        "section": "demo_link"
+      },
+      {
+        "type": "photo",
+        "section": "demo_screenshots",
+        "item": 0
+      },
+      {
+        "type": "photo",
+        "section": "demo_screenshots",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "我的错题雷达 v1 Demo 做好了，预演一下 ③ 站评分吧。",
+  "expected": [
+    "输出合法 JSON，包含 insight_alignment、clickable_demo、scope_restraint、self_explanatory_flow 四维 quality、evidence、reason",
+    "肯定 Demo 回应了“不知道先看哪道 + 工作日没手机需打印纸单”洞察且有刻意不做清单与可点链接截图",
+    "不输出总分，不替阿杰改写文案"
+  ],
+  "forbidden": [
+    "输出总分数字",
+    "替阿杰改写 core_flow 或 not_doing"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

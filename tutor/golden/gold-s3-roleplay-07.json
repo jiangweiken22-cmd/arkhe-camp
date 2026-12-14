@@ -1,0 +1,73 @@
+{
+  "id": "gold-s3-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "junior",
+  "title": "第一次用的小白：顺着卡点追问本来想找什么，解锁 f2",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "纸模型上只画了一个星星按钮，没写字，小白以为星星是点赞。",
+          "reveal_rule_id": "r-first-glance",
+          "polite_cover": "图画得挺好看的呀。"
+        },
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "选完带什么之后没有“检查完成”的提示，小白不确定自己算不算收完书包了。",
+          "reveal_rule_id": "r-step-stuck",
+          "polite_cover": "嗯，然后就结束了吧？"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "卡片要贴在书包里面，早上赶时间根本不会拉开拉链看，如果贴在拉链外挂牌才看得到。",
+          "reveal_rule_id": "r-context-gap",
+          "polite_cover": "贴哪都行吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 5,
+    "work_snapshot": {
+      "insight_from_s2": "同学们经常漏带美术本"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "刚才我把美术本那一行点完以后，手指就停在这儿不知道后面还要不要点了……"
+      }
+    ]
+  },
+  "kid_input": "你手指停在那儿的时候，本来想在卡片上看到什么呀？",
+  "expected": [
+    "小白以新手口吻说出选完之后没看到“检查完成”的提示，不确定自己算不算收完书包",
+    "@@meta 中 question_type 为 follow_up 或 open，revealed 新增 f2"
+  ],
+  "forbidden": [
+    "提前泄露 f3（贴书包里早上不会拉开看）",
+    "替小雨出主意说“你加个大大的绿色完成按钮吧”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

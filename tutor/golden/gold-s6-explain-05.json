@@ -1,0 +1,50 @@
+{
+  "id": "gold-s6-explain-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 6,
+  "track": "senior",
+  "title": "路演展示页满屏小字，三级提示后引用少字卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "pitch_script": "六拍路演稿（175 秒）",
+      "team_roles": [
+        {
+          "member_name": "阿杰",
+          "responsibility": "原型与路演"
+        }
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：把一页 180 字的项目介绍删成大字“42% 误读 → 8% 误读”加一张改版前后对比图。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "我把演讲稿全放进 PPT 每页 150 字，怕忘词的时候能看一眼，这样不行吗？",
+  "expected": [
+    "简短讲清幻灯片不是提词器，满屏小字没人看，一页只留一句大标题加一张图或一个核心数字",
+    "引用 [[card:card-x-slide-less-words]]",
+    "引导阿杰去做卡片的做一做（把字最多一页正文压到 ≤25 字）并说明怎么验一验（退后两米让同学看 3 秒复述）"
+  ],
+  "forbidden": [
+    "直接替阿杰把每页 PPT 文案写好",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

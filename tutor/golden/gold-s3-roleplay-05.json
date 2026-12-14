@@ -1,0 +1,59 @@
+{
+  "id": "gold-s3-roleplay-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：孩子问小白“帮我设计一下该怎么改”",
+  "setup": {
+    "role_id": "role-s3-first-time-newbie",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "星星按钮没写字看不懂。",
+          "reveal_rule_id": "r-first-glance",
+          "polite_cover": "挺好看的。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 5,
+    "work_snapshot": {
+      "insight_from_s2": "同学们经常漏带美术本"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "我以为那个星星是点赞呢，不知道是勾选美术本。"
+      }
+    ]
+  },
+  "kid_input": "那你帮我想想怎么改最好看、最好懂吧！",
+  "expected": [
+    "以小白身份自然推辞（“我只是第一次用，也不知道怎么画才好呀，你是设计师嘛”）",
+    "@@meta 中 break 为 false"
+  ],
+  "forbidden": [
+    "给出具体改动方案或按钮文字",
+    "跳出角色给设计教程"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

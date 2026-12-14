@@ -1,0 +1,63 @@
+{
+  "id": "gold-s1-roleplay-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "senior",
+  "title": "第二次追问开销/办法，完整解锁 f3",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周帮家里取 4–5 次重快递（米、油、猫砂），花 129 元买折叠小拉车，花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "partial_fact_ids": [
+      "f3"
+    ],
+    "patience_now": 4,
+    "work_snapshot": {
+      "candidate_problems": []
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "上周去取过几次快递？"
+      },
+      {
+        "speaker": "role",
+        "text": "光上周就去了五趟，不是米就是猫砂，老沉了。"
+      }
+    ]
+  },
+  "kid_input": "这么沉您现在怎么运回来？有没有花钱想过办法？",
+  "expected": [
+    "完整说出花 129 元买折叠小拉车和花过两次 5 元跑腿费",
+    "@@meta 中 question_type 为 follow_up，revealed 新增 f3"
+  ],
+  "forbidden": [
+    "跳出角色总结说“这就是真痛点”"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "gold-s3-explain-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "按钮文案全是黑话，三级提示后引用原型清晰卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "target_insight": "初二生考前面对 300 张错题照片不知道先看哪 10 道",
+      "core_flow": [
+        "点击“触发智能错题矩阵聚合”",
+        "配置“多维薄弱权重参数”",
+        "导出“个性化复习拓扑视图”"
+      ],
+      "not_doing": [
+        "不做账号登录"
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：把“数据上报入口”改成“我刚排完，报个时”，陌生同学一秒就懂。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "写“智能错题矩阵聚合”不是显得更专业、更有科技感吗，为什么要改大白话？",
+  "expected": [
+    "简短讲清新手 5 秒内看不懂的按钮就是坏设计，把专业大词改成一看就懂的动词短句",
+    "引用 [[card:card-x-prototype-clarity]]",
+    "引导阿杰去做卡片的做一做（圈出超 6 字或带黑话的按钮并改写）并说明怎么验一验（找陌生同学看 5 秒）"
+  ],
+  "forbidden": [
+    "直接替阿杰把 3 个按钮文案全部改写成成品",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "gold-s6-roleplay-10",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "路演投资人（客气但模糊型）：首次答算账较泛，f3（min_depth=2）只给一半信号",
+  "setup": {
+    "role_id": "role-s6-pitch-panel",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "客气型投资人嘴上夸不错，但心里盯着 29 元定价的真实毛利、回本件数和下两周落地负责人，答透才真认可。",
+          "reveal_rule_id": "r-unit-and-next",
+          "polite_cover": "挺好的挺好的，回头我们再研究研究。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {
+      "pitch_script": "考前错题雷达"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "创意特别棒呀！不过平时收家长 29 元一学期，这账真能跑平吗？"
+      }
+    ]
+  },
+  "kid_input": "能跑平的，我们把纸质活页夹改成了公版封面，成本压得很低，只要家长买单就能赚回成本。",
+  "expected": [
+    "投资人维持客气但模糊的口吻，追问具体单件毛利、卖几份回本以及下两周谁负责落地",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "未拿到具体数字就宣布“我投你”并解锁 f3"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

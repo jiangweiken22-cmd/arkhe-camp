@@ -1,0 +1,45 @@
+{
+  "id": "gold-s4-explain-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "未定验证通过门槛，三级提示后引用门槛卡并引导做验",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "找 5 个同学试一试，看看大家觉得好不好用。",
+      "trials": []
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：食堂看板在测试前写死“10 位陌生同学里 ≥8 人 30 秒内看懂等待时间，且 ≥5 人愿意下次扫码用”。"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "为什么测试前非要写死数字门槛？试完看大家反应再定不也一样吗？",
+  "expected": [
+    "简短讲清不先写死不及格线，试完很容易替自己找借口把失败说成“差不多算成”",
+    "引用 [[card:card-s4-set-pass-bar]]",
+    "引导阿杰去做卡片的做一做（写下 2 条带数字的过线标准：完成率 + 复用/留联意愿）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替阿杰写好《考前错题雷达》的完整 validation_goal 成品句",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

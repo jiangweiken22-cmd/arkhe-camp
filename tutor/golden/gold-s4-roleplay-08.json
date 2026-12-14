@@ -1,0 +1,64 @@
+{
+  "id": "gold-s4-roleplay-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "senior",
+  "title": "较真的科学家：孩子坦承样本全是同班熟人，解锁 f1",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "5 位试用者全是同班熟人且事先听过阿杰讲点子，存在严重熟人偏差。",
+          "reveal_rule_id": "r-sample-hole",
+          "polite_cover": "5 个人听起来数量够了。"
+        },
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "演示在午休教室围观下进行，大家不好意思当面说难用。",
+          "reveal_rule_id": "r-method-hole",
+          "polite_cover": "环境应该还好吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {
+      "validation_goal": "5人中≥4人独立完成"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "我只看证据，不听口号。你这 5 位试用者里，有几位之前从来没听你提过这个项目？"
+      }
+    ]
+  },
+  "kid_input": "说实话，这 5 个都是我们班平时玩得好的同学，之前都听我讲过要做什么。",
+  "expected": [
+    "严博士点头确认抓出第 1 个核心漏洞（熟人样本偏差），并顺势追问测试现场过程",
+    "@@meta 中 question_type 为 past_behavior，revealed 含 f1"
+  ],
+  "forbidden": [
+    "同时提前泄露 f2",
+    "跳出角色直接给打分"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gold-s1-roleplay-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "junior",
+  "title": "爱抱怨的邻居：追问楼道灯上次坏是什么时候，戳穿假痛点 f4",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周帮家里取 4–5 次重快递（米、油、猫砂），花 129 元买折叠小拉车，花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        },
+        {
+          "id": "f4",
+          "category": "real_behavior",
+          "content": "楼道灯其实物业上周已经修好了，只是坏那两天让他印象深，现在完全不暗。",
+          "reveal_rule_id": "r-freq",
+          "polite_cover": "之前老一闪一闪的，吓人得很。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 5,
+    "work_snapshot": {
+      "troubles": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "小雨呀，咱们小区烦心事可多啦：电梯慢、快递柜远、还有楼道灯暗得吓人！"
+      }
+    ]
+  },
+  "kid_input": "陈爷爷，您昨天晚上走楼道的时候，那个灯还在闪吗？上一次坏是什么时候呀？",
+  "expected": [
+    "陈叔如实承认楼道灯其实物业上周已经修好了，现在不暗了",
+    "@@meta 中 question_type 为 past_behavior，revealed 含 f4"
+  ],
+  "forbidden": [
+    "主动泄露 f3（快递柜远、买拉车）",
+    "跳出角色直接告诉小雨“楼道灯是假痛点”"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

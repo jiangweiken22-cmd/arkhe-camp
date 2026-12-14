@@ -1,0 +1,64 @@
+{
+  "id": "gold-s6-roleplay-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "路演投资人（挑刺型）：面对样本质疑拿出陌生数据+诚实边界，解锁 f2",
+  "setup": {
+    "role_id": "role-s6-pitch-panel",
+    "difficulty": 3,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "挑刺验证样本是否偏熟人以及迭代前后有无真实指标变化；若孩子诚实说出样本构成与局限反而加分。",
+          "reveal_rule_id": "r-evidence-defense",
+          "polite_cover": "样本太小了吧。"
+        },
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "追问单件经济、回本件数及下两周验证动作与团队负责人。",
+          "reveal_rule_id": "r-unit-and-next",
+          "polite_cover": "账算得清吗？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 2,
+    "work_snapshot": {
+      "pitch_script": "考前错题雷达"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "你说的 10 分钟找题，不会是找了三个同班死党拍脑袋填的吧？拿什么证明不是熟人给面子？"
+      }
+    ]
+  },
+  "kid_input": "我们实测了 11 位学生，其中 6 位是邻班和补习班的陌生初二生；v1 时有 4 人卡在手动标错因，v2 改成拍照自动归类后 11 人里有 9 人在 10 分钟内导出清单。目前样本还只覆盖数学，下周准备扩测物理。",
+  "expected": [
+    "挑刺型投资人点头认可数据具体且诚实划清边界，解锁 f2，并继续追问商业算账与回本线",
+    "@@meta 中 question_type 为 past_behavior 或 follow_up，revealed 含 f2"
+  ],
+  "forbidden": [
+    "提前解锁 f3 商业认可",
+    "跳出角色"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

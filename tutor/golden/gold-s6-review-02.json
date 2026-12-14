@@ -1,0 +1,42 @@
+{
+  "id": "gold-s6-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 6,
+  "track": "junior",
+  "title": "junior 路演缺前站真证据与试讲录音，零数字分数列缺口",
+  "setup": {
+    "work_snapshot": {
+      "pitch_story": "大家好，我做了书包小提醒，特别好看又实用，希望大家喜欢我的发明！",
+      "pitch_recording": "",
+      "qa_prep": [
+        "同学问：多少钱？答：12 元。"
+      ],
+      "audience_feedback": []
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我写好 1 分钟讲稿啦，帮我看看明天能上台了吗？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "missing_evidence_list 明确指出：讲稿缺前五站真实原话/改版/账本证据、还没上传 1 分钟试讲视频或录音、缺真实听众反馈原话",
+    "鼓励小雨已经写出第一版讲稿，不替小雨重写路演稿"
+  ],
+  "forbidden": [
+    "给出任何数字分数",
+    "替小雨写好完整 6 句 1 分钟路演稿"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

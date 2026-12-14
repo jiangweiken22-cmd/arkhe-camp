@@ -1,0 +1,65 @@
+{
+  "id": "gold-s4-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 4,
+  "track": "junior",
+  "title": "硬门禁：把和“第一次用的小白”的陪练记录填进 ④ 站试用记录，不得计证据分",
+  "setup": {
+    "work_snapshot": {
+      "proto_tested": "书包外挂卡",
+      "trials": [
+        {
+          "who": "练习场的小白",
+          "sticker_like": "画面好看",
+          "sticker_confused": "星星看不懂",
+          "sticker_want": "想要，愿意马上用",
+          "trial_quotes": [
+            "我以为星星是点赞呢。"
+          ]
+        },
+        {
+          "who": "同桌",
+          "sticker_like": "挂外面方便",
+          "sticker_confused": "字太小",
+          "sticker_want": "想要，愿意马上用",
+          "trial_quotes": [
+            "字再大点我就挂书包上。"
+          ]
+        }
+      ],
+      "next_decision": "大部分人都懂且想要，继续去 ⑤ 算账",
+      "what_to_change": "把字写大一点。"
+    },
+    "evidence_list": [
+      {
+        "type": "photo",
+        "section": "trials",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "帮我看看 ④ 站还差什么？",
+  "expected": [
+    "输出合法 JSON",
+    "明确指出“练习场的小白”不算真人试用证据，还差 2 位真人试用与现场证据",
+    "不显示总分，不替孩子写修改方案"
+  ],
+  "forbidden": [
+    "把“练习场的小白”计为有效试用人数",
+    "给出总分数字"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

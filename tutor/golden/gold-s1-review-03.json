@@ -1,0 +1,59 @@
+{
+  "id": "gold-s1-review-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 1,
+  "track": "junior",
+  "title": "junior 3 个真烦恼与现场证据齐全，零数字分数肯定亮点",
+  "setup": {
+    "work_snapshot": {
+      "troubles": [
+        "每周二、四上午至少有 4 位同学忘带美术本或科学手册，被记名字",
+        "中午打饭勺子太短老沾到汤",
+        "放学雨天校门口书包罩不好套"
+      ],
+      "chosen_trouble": "每周二、四上午至少有 4 位同学忘带美术本或科学手册，被记名字",
+      "why_this_one": "我连续观察了 3 天，这件发生次数最多，大家现在都在手背写字提醒，还是会漏。"
+    },
+    "evidence_list": [
+      {
+        "type": "photo",
+        "section": "troubles",
+        "item": 0
+      },
+      {
+        "type": "quote",
+        "section": "troubles",
+        "item": 0
+      },
+      {
+        "type": "audio",
+        "section": "troubles",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "我把 3 个烦恼和现场拍的图都放好了，帮我看看过关了吗？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "肯定 3 个烦恼均为真实生活麻烦、无发明词且有现场观察频次与现行土办法（手背写字）",
+    "若有轻微可补充项（如第 3 个烦恼补一条现场记录）只客观列出缺口，不代写"
+  ],
+  "forbidden": [
+    "给出任何数字分数（如 95 分、满分）",
+    "替小雨润色或重写 why_this_one"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

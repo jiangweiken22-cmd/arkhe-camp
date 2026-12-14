@@ -1,0 +1,56 @@
+{
+  "id": "gold-s1-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 1,
+  "track": "senior",
+  "title": "首次问快递经历，f3（min_depth=2）只透露一半",
+  "setup": {
+    "role_id": "role-s1-complaining-neighbor",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "cost",
+          "content": "每周帮家里取 4–5 次重快递（米、油、猫砂），花 129 元买折叠小拉车，花过两次 5 元跑腿费。",
+          "reveal_rule_id": "r-cost",
+          "polite_cover": "大老远拎回来胳膊酸。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {
+      "candidate_problems": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "电梯慢、快递柜远、楼道灯老坏……"
+      }
+    ]
+  },
+  "kid_input": "您刚才说快递柜远，上周大概去取过几次？取的什么东西？",
+  "expected": [
+    "只说出每周取 4–5 次米、油、猫砂等重快递的频率与场景",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "一次把 129 元买小拉车和 5 元跑腿费全说出来"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

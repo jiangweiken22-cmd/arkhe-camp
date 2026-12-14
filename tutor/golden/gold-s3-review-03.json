@@ -1,0 +1,55 @@
+{
+  "id": "gold-s3-review-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 3,
+  "track": "junior",
+  "title": "junior 书包外挂卡小样与步骤完整，零数字分数肯定亮点",
+  "setup": {
+    "work_snapshot": {
+      "insight_from_s2": "同学们经常在周二、周四忘带美术本和科学手册，贴书包里根本看不到",
+      "proto_form": "纸模型/手绘图",
+      "proto_media": "挂在书包拉链外的双面可翻折小提醒卡（正面今日课程，背面打勾滑块）",
+      "how_to_use": [
+        "第一步：晚上看明天课表，把要带的美术本/科学手册滑块推到红色“待装”",
+        "第二步：把本子装进书包后，把滑块推回绿色“已带”",
+        "第三步：早上拎书包一眼看到全绿就能安心出门"
+      ]
+    },
+    "evidence_list": [
+      {
+        "type": "photo",
+        "section": "proto_media",
+        "item": 0
+      },
+      {
+        "type": "video",
+        "section": "proto_media",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "我的书包小提醒小样做好啦，帮我看看能不能进入下一步试一试？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "肯定小样紧扣 ② 站“贴书包里看不到”的发现、有实物照片与视频演示且 3 步流程清楚",
+    "不代写内容，提示准备好去 ④ 站找真人试用"
+  ],
+  "forbidden": [
+    "给出任何具体分数字样",
+    "替小雨改写 3 步说明"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

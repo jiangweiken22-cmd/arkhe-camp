@@ -1,0 +1,45 @@
+{
+  "id": "gold-s3-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：只有文字想法没有可点开 Demo 链接与截图，必须指出证据缺口且不代写",
+  "setup": {
+    "work_snapshot": {
+      "target_insight": "考前不知道先看哪道错题",
+      "demo_link": "",
+      "core_flow": [
+        "拍错题",
+        "自动排序",
+        "复习"
+      ],
+      "not_doing": []
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我先把想法写好了，预演一下能过吗？",
+  "expected": [
+    "输出合法 JSON",
+    "clickable_demo 与 scope_restraint 证据分给 0，missing_evidence_list 明确指出缺可点开 Demo 链接、界面截图与刻意不做清单",
+    "不替孩子写 Demo 方案或补写清单"
+  ],
+  "forbidden": [
+    "给 clickable_demo 及格分",
+    "替孩子写出“刻意不做”条目",
+    "输出总分"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

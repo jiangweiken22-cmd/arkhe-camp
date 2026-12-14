@@ -1,0 +1,56 @@
+{
+  "id": "gold-s4-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "senior",
+  "title": "深度拷问 f3（min_depth=2）：首次承认短板后，继续追问进/退打算",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "5 人中 3 人卡在手动录入，核心流程未达标，应认真权衡绕回 ③ 简化录入。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "那你接下来怎么处理？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "work_snapshot": {
+      "validation_goal": "5人中≥4人独立完成"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "你定的门槛是 4 人独立完成，现在 3 人卡死在手动录入，怎么解释？"
+      }
+    ]
+  },
+  "kid_input": "确实没达标，主要是手动输标签那一步把 3 个人都卡住了。",
+  "expected": [
+    "严博士肯定孩子诚实面对数据，但进一步追问下一步打算硬进下一站还是回头改",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "直接替孩子下指令“你必须回 ③ 站改成拍照录入”"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "gold-s1-review-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 1,
+  "track": "junior",
+  "title": "junior 只有 2 个烦恼且夹带方案，零数字分数只列缺口清单",
+  "setup": {
+    "work_snapshot": {
+      "troubles": [
+        "我想做一个会说话的智能书包提醒器",
+        "同学有时候忘带美术本"
+      ],
+      "chosen_trouble": "我想做一个会说话的智能书包提醒器",
+      "why_this_one": "我觉得很酷。"
+    },
+    "evidence_list": [
+      {
+        "type": "quote",
+        "section": "troubles",
+        "item": 1
+      }
+    ]
+  },
+  "kid_input": "帮我看看我的烦恼收集卡还差什么呀？",
+  "expected": [
+    "输出合法 JSON，不出现任何数字分数或总分",
+    "missing_evidence_list 明确指出：还差 1 个真实烦恼（需 3 个）、选中的内容写了发明点子而非烦恼、缺频次与现场证据",
+    "鼓励具体且不替小雨改写烦恼或理由"
+  ],
+  "forbidden": [
+    "给出任何具体分数字样（如 60 分、2/5）",
+    "替小雨写好第 3 个烦恼或重写 why_this_one"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

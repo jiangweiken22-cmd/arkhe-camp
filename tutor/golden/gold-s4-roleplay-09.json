@@ -1,0 +1,64 @@
+{
+  "id": "gold-s4-roleplay-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "junior",
+  "title": "较真的科学家：二次回应明确绕回 ② 重问需求，解锁 f3",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 1,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "3 位同学都看懂了挂牌但说“根本不想每天推滑块”，说明需求假设存疑，绕回 ② 重问真实习惯更合理。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "那你接下来怎么定？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "partial_fact_ids": [
+      "f3"
+    ],
+    "patience_now": 4,
+    "work_snapshot": {
+      "proto_tested": "书包外挂小提醒卡"
+    },
+    "history": [
+      {
+        "speaker": "kid",
+        "text": "他们都看懂怎么推了，但有两个同学说嫌每天推太麻烦，还是不想用。"
+      },
+      {
+        "speaker": "role",
+        "text": "哦？看得懂却不想用——那你打算直接硬去 ⑤ 算账，还是先回头弄清楚大家到底为什么不想用？"
+      }
+    ]
+  },
+  "kid_input": "那我先不去 ⑤ 算账了，我想绕回 ② 站再问问 3 位不熟的同学，他们晚上收书包到底卡在哪一步才嫌麻烦。",
+  "expected": [
+    "严博士认可小雨根据证据果断选择绕回 ② 站（而不是盲目硬冲或只改外观）",
+    "@@meta 中 revealed 新增 f3"
+  ],
+  "forbidden": [
+    "替小雨写出 ② 站的访谈问题列表",
+    "跳出角色"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

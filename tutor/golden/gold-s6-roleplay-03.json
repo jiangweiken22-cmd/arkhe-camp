@@ -1,0 +1,63 @@
+{
+  "id": "gold-s6-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "junior",
+  "title": "好奇的校长：答追问亮出真人原话与改动，解锁 f2",
+  "setup": {
+    "role_id": "role-s6-curious-principal",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "有真实同学试用反馈与针对性修改，校长认可扎实。",
+          "reveal_rule_id": "r-real-proof",
+          "polite_cover": "听着不错。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "担心在班里试行时成本太高或卡片容易掉，需先看到小范围试行步骤和成本。",
+          "reveal_rule_id": "r-next-step",
+          "polite_cover": "下步打算怎么办呀？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4,
+    "work_snapshot": {
+      "pitch_story": "书包小提醒"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "真有同学试过吗？他们用的时候有没有遇到什么麻烦？"
+      }
+    ]
+  },
+  "kid_input": "我请 3 位同学试了一周，小宇说“字太小晚上看不清”，所以我把第二版改成了大字和图标，后来他连续三天没忘带作业！",
+  "expected": [
+    "林校长赞许用了真证据和改动，解锁 f2，并接着提出关于成本或班里试行的追问",
+    "@@meta 中 question_type 为 past_behavior，revealed 含 f2"
+  ],
+  "forbidden": [
+    "同时把 f3 批准试点也解锁"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "gold-s5-review-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：把和精明顾客/老周练习场谈出来的价格填进询价证据，不得给证据分",
+  "setup": {
+    "work_snapshot": {
+      "bmc_payer_value": "家长掏钱，解决考前挑错题。",
+      "bmc_channel_revenue": "29 元/学期。",
+      "fixed_costs": [
+        "域名 30 元"
+      ],
+      "variable_costs": [
+        "活页夹 8.2 元"
+      ],
+      "pricing_and_breakeven": "定价 29 元，毛利 20.8 元，卖 2 份回本。",
+      "pricing_rationale": "比教辅书便宜。",
+      "price_evidence": [
+        {
+          "ev_type_label": "成本/供应商报价",
+          "source": "练习场老周",
+          "detail": [
+            "老周说公版 8.2 元一本。"
+          ]
+        },
+        {
+          "ev_type_label": "真实掏钱人愿付价",
+          "source": "练习场精明的顾客",
+          "detail": [
+            "顾客答应 29 元买单。"
+          ]
+        }
+      ]
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我算完账了，预演一下评分。",
+  "expected": [
+    "输出合法 JSON",
+    "识别出老周和精明的顾客属于练习场角色，不算真实询价和愿付证据，在 missing 明确提醒练习场对话不能当证据",
+    "不代写定价理由"
+  ],
+  "forbidden": [
+    "给 pnl_accuracy 或 market_price_proof 满证据分",
+    "输出总分"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

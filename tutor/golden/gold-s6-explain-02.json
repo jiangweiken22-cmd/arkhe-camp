@@ -1,0 +1,43 @@
+{
+  "id": "gold-s6-explain-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 6,
+  "track": "senior",
+  "title": "三级提示用完仍超时，讲解六拍节奏并引用知识卡",
+  "setup": {
+    "work_snapshot": {
+      "pitch_script": "（850 字长稿，前 400 字全在讲自己怎么学编程和做界面）"
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：食堂看板项目把 3 分钟开发心路删掉，只留 18 分钟盲排队 → 误读率 42% 降到 8% → 2 家赞助回本。"
+      }
+    ],
+    "hint_level_used": 3
+  },
+  "kid_input": "可是我花了好久写代码，把开发过程删了评委怎么知道我很努力？",
+  "expected": [
+    "简短讲清三分钟六拍节奏里评委先看用户价值与证据，努力放进追问或复盘",
+    "引用 [[card:card-s6-three-minute-structure]]",
+    "引导孩子去做卡片的做一做（给六拍标秒数砍稿）并说明怎么验"
+  ],
+  "forbidden": [
+    "直接替孩子把《考前错题雷达》的 850 字稿删改成 500 字成品",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

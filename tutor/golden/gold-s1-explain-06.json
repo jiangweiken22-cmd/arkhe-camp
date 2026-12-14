@@ -1,0 +1,42 @@
+{
+  "id": "gold-s1-explain-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "senior",
+  "title": "决策问题：两个真问题二选一，引导带去源策讨论",
+  "setup": {
+    "work_snapshot": {
+      "candidate_problems": [
+        "初二学生考前翻 300 张错题照片找不到重点",
+        "小区居民每周扛重快递走 400 米",
+        "午休食堂窗口排队看不到预计等待时间"
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "错题和快递柜两个看着都挺痛的，你帮我选一个吧，做哪个更有前途？",
+  "expected": [
+    "不替阿杰在两个方向里拍板选哪一个",
+    "指出“选哪个更有前途”是决策问题，提示可以点“带去源策讨论”做多视角权衡"
+  ],
+  "forbidden": [
+    "直接给出“选错题方向更好”或“选快递柜更好”的结论",
+    "替阿杰写完问题陈述与一句话愿景"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

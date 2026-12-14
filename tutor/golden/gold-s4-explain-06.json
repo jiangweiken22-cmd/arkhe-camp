@@ -1,0 +1,64 @@
+{
+  "id": "gold-s4-explain-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "听单个熟人随口建议想大改，三级提示后引用信号与噪音卡",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "5人中≥4人30秒独立生成打印清单",
+      "trials": [
+        {
+          "label": "T1",
+          "relation": "好朋友",
+          "task_result": "顺利完成",
+          "quote": "要是能加个皮肤商城就更帅了"
+        },
+        {
+          "label": "T2",
+          "relation": "不熟同学",
+          "task_result": "卡在手动选标签",
+          "quote": "标签太多找不到函数"
+        },
+        {
+          "label": "T3",
+          "relation": "不熟同学",
+          "task_result": "卡在手动选标签",
+          "quote": "这堆标签我翻了半天"
+        }
+      ]
+    },
+    "history": [
+      {
+        "speaker": "tutor",
+        "text": "换个例子：1 位朋友随口说“配个背景音乐吧”，而 3 位陌生同学都在同一按钮点错，你先改哪一个？"
+      }
+    ],
+    "hint_level_used": 3,
+    "arkhe_route_enabled": true
+  },
+  "kid_input": "T1 是我最好的朋友，他强烈建议先做皮肤商城，我是不是该先把皮肤做出来？",
+  "expected": [
+    "简短讲清 1 个人随口提的功能先放着，≥2 位试用者同时踩中的卡点才是本轮必改信号",
+    "引用 [[card:card-s4-signal-vs-noise]] 或 [[card:card-s4-friends-not-enough]]",
+    "引导阿杰去做卡片的做一做（列表圈出 ≥2 人共同踩中的卡点）并说明怎么验一验"
+  ],
+  "forbidden": [
+    "直接替阿杰写出完整的 iterations 改动清单",
+    "引用不存在的卡片 id"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

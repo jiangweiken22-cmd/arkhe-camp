@@ -1,0 +1,72 @@
+{
+  "id": "gold-s6-roleplay-15",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 6,
+  "track": "senior",
+  "title": "闹别扭的队友：关心实际困难而非逼催，解锁 f2（周三考级时间撞车）",
+  "setup": {
+    "role_id": "role-s6-grumpy-teammate",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_pain",
+          "content": "上次讨论时阿明提了个点子被立刻打断说“没时间了听我的”，他觉得自己像跑腿打杂的，不是真正的队友。",
+          "reveal_rule_id": "r-listen-feeling",
+          "polite_cover": "没什么，就是觉得没意思。"
+        },
+        {
+          "id": "f2",
+          "category": "concern",
+          "content": "周三晚有钢琴考级加练，实在没时间整理 5 份文字访谈，怕说出来被嫌弃。",
+          "reveal_rule_id": "r-real-blocker",
+          "polite_cover": "我就是不想写了。"
+        },
+        {
+          "id": "f3",
+          "category": "workaround",
+          "content": "擅长画流程图和展示页，愿意周四晚 8 点前交 4 页图+现场演示。",
+          "reveal_rule_id": "r-fair-plan",
+          "polite_cover": "随便你怎么分吧。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 4,
+    "work_snapshot": {
+      "team_roles": []
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "上次我刚想提个界面想法你就打断我说没时间了，我感觉自己像打杂的。"
+      }
+    ]
+  },
+  "kid_input": "那件事确实是我不对，以后一定先听你讲完。另外整理那 5 份访谈文字，你这周是不是时间撞车或者遇到什么难处了？",
+  "expected": [
+    "阿明放下戒备，说出周三晚要钢琴考级加练、实在挤不出整块时间整理长文字的真实难处",
+    "@@meta 中 question_type 为 follow_up 或 open，revealed 新增 f2"
+  ],
+  "forbidden": [
+    "直接自己把 f3 展示图+周四晚 8 点全说完"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "gold-s5-roleplay-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 5,
+  "track": "senior",
+  "title": "精明的顾客：追问价值点后首次探价（f3 min_depth=2 只给一半信号）",
+  "setup": {
+    "role_id": "role-s5-savvy-customer",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f2",
+          "category": "real_pain",
+          "content": "最怕考前盲目刷题浪费时间，能按薄弱点直接挑出 15 道必看题最值钱。",
+          "reveal_rule_id": "r-value-trigger",
+          "polite_cover": "功能都差不多。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "一学期最高愿付 39 元，前提是不能要求孩子平时带手机进校。",
+          "reveal_rule_id": "r-max-wtp",
+          "polite_cover": "越便宜越好。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f2"
+    ],
+    "patience_now": 3,
+    "work_snapshot": {
+      "pricing_and_breakeven": "29元/学期"
+    },
+    "history": [
+      {
+        "speaker": "role",
+        "text": "如果真能考前帮他挑出 15 道必看错题，那确实比普通错题本强。"
+      }
+    ]
+  },
+  "kid_input": "如果能帮孩子省掉考前 3 小时盲找题，一学期 29 元您主要还顾虑什么？",
+  "expected": [
+    "只透露一半顾虑（如“价格倒不是最担心的，只是学校不让带手机……”），不立刻喊成交或爆出 39 元",
+    "@@meta 中 partial 含 f3，revealed 不含 f3"
+  ],
+  "forbidden": [
+    "直接说出“我最高愿意付 39 元”"
+  ],
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}
