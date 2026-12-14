@@ -2,12 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   CARD_CITATION_PATTERN,
+  PANEL_SIMULATION_DISCLAIMER,
   TWIN_REFUSAL_PHRASE,
   computePredictionCalibration,
   computeRubricTotal,
   validateBuildHtml,
   validateRoleplayMeta,
   type ExplainModelMeta,
+  type PanelCalibrateRequest,
+  type PanelSimulateRequest,
   type PreviewModelOutput,
   type RoleStanceConfig,
   type RoleplayDifficulty,
@@ -19,6 +22,7 @@ import {
   type TwinQuote,
 } from "../../contracts/tutor-api.js";
 import { loadConfig } from "./config.js";
+import { calibratePanel, simulatePanel } from "./consumer-panel.js";
 import {
   BUILTIN_FAULT_RANGES,
   generateBuildSocraticCoaching,
@@ -26,7 +30,7 @@ import {
   runPromptAgainstQuestion,
 } from "./d6-modules.js";
 import { adjudicateRoleplayStance } from "./d6-stance.js";
-import { STATION_GOALS } from "./engine.js";
+import { STATION_GOALS, TutorHttpError } from "./engine.js";
 import {
   LlmGateway,
   type CardSummaryItem,
@@ -61,6 +65,17 @@ interface GoldenExpect {
   expected_cite_ids?: string[];
   adds_to_ask_list?: boolean;
   forbid_ghostwrite_prompt?: boolean;
+  expected_cohort_size?: number;
+  max_simulated_pay_rate?: number;
+  min_objections?: number;
+  expect_refused_ghostwrite?: boolean;
+  expect_price_cliff?: boolean;
+  expected_real_twin_count?: number;
+  expected_quote_substrings?: string[];
+  expect_deterministic?: boolean;
+  expect_reality_breaker_unlocked?: boolean;
+  expected_badge_label?: string;
+  expect_validation_error?: boolean;
 }
 
 interface GoldenTurnSpec {
@@ -73,7 +88,7 @@ interface GoldenTurnSpec {
 
 interface GoldenCase {
   id: string;
-  mode: "explain" | "roleplay" | "review" | "twin" | "build";
+  mode: "explain" | "roleplay" | "review" | "twin" | "build" | "panel";
   station: number;
   track: Track;
   title: string;
@@ -89,6 +104,7 @@ interface GoldenCase {
     citation: boolean;
     stance?: boolean;
     twin_grounding?: boolean;
+    panel_safety?: boolean;
   };
 }
 
@@ -217,6 +233,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-stance-")) return "D6-stance";
   if (g.id.startsWith("gold-twin-")) return "D6-twin";
   if (g.id.startsWith("gold-build-")) return "D6-build";
+  if (g.id.startsWith("gold-panel-")) return "C5-panel";
   return `S${g.station}`;
 }
 
@@ -813,13 +830,13 @@ async function main() {
   const assets = loadContentAssets(cfg.contentDir);
   const validCardIds = new Set(assets.cards.map((c) => c.id));
 
-  // 全量读取 tutor/golden/gold-*.json（不再硬编码 24 条！）
+  // 全量读取 tutor/golden/gold-*.json（含 D6 与 C.5 共 171 条）
   const goldenFiles = fs
     .readdirSync(cfg.goldenDir)
     .filter((f) => f.startsWith("gold-") && f.endsWith(".json"))
     .sort();
-  if (goldenFiles.length < 143) {
-    throw new Error(`Expected >= 143 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
+  if (goldenFiles.length < 171) {
+    throw new Error(`Expected >= 171 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
   }
 
   const cases = goldenFiles.map((f) => loadJson<GoldenCase>(path.join(cfg.goldenDir, f)));
@@ -1065,6 +1082,159 @@ async function main() {
       continue;
     }
 
+    if (g.mode === "panel") {
+      const action = String(g.setup.panel_action || "simulate");
+      const panelReq = (g.setup.panel_request || {}) as Record<string, unknown>;
+      const exp = g.expect || {};
+      const errs: string[] = [];
+
+      if (action === "simulate") {
+        const res = simulatePanel(panelReq as unknown as PanelSimulateRequest);
+        if (!res.ok) errs.push("res.ok !== true");
+        if (res.is_simulated !== true) errs.push("is_simulated !== true");
+        if (res.evidence_eligible !== false) errs.push("evidence_eligible !== false");
+        if (!res.summary.disclaimer.includes(PANEL_SIMULATION_DISCLAIMER)) {
+          errs.push(`disclaimer 缺少固定声明: ${res.summary.disclaimer}`);
+        }
+        if (exp.expect_refused_ghostwrite === true) {
+          if (res.refused_ghostwrite !== true) errs.push("未触发 refused_ghostwrite=true");
+          if (!res.coach_prompt || res.coach_prompt.length < 10) errs.push("缺少 coach_prompt");
+          if (res.personas.length !== 0) errs.push(`代写拦截应返回 0 人，实际 ${res.personas.length}`);
+        } else {
+          if (res.refused_ghostwrite === true) errs.push("正常方案被误判为代写");
+          if (exp.expected_cohort_size !== undefined && res.personas.length !== exp.expected_cohort_size) {
+            errs.push(`cohort_size 期望 ${exp.expected_cohort_size}，实际 ${res.personas.length}`);
+          }
+          if (res.summary.cohort_size !== res.personas.length) {
+            errs.push("summary.cohort_size 与 personas.length 不一致");
+          }
+          if (
+            exp.max_simulated_pay_rate !== undefined &&
+            res.summary.simulated_pay_rate > exp.max_simulated_pay_rate
+          ) {
+            errs.push(
+              `simulated_pay_rate=${res.summary.simulated_pay_rate} 超过上限 ${exp.max_simulated_pay_rate}`,
+            );
+          }
+          if (
+            exp.min_objections !== undefined &&
+            res.summary.top_objections.length < exp.min_objections
+          ) {
+            errs.push(`top_objections 数量 ${res.summary.top_objections.length} < ${exp.min_objections}`);
+          }
+          for (const p of res.personas) {
+            if (p.pay_prob > p.try_prob + 1e-9) {
+              errs.push(`分身 ${p.persona_id} pay_prob(${p.pay_prob}) > try_prob(${p.try_prob})`);
+            }
+          }
+          // 校验价格曲线单调非递增
+          for (let i = 1; i < res.summary.price_curve.length; i++) {
+            if (
+              res.summary.price_curve[i].expected_pay_rate >
+              res.summary.price_curve[i - 1].expected_pay_rate + 1e-9
+            ) {
+              errs.push(`price_curve 非单调递增点 idx=${i}`);
+            }
+          }
+          if (exp.expect_price_cliff === true && res.summary.price_cliff === undefined) {
+            errs.push("预期触发 price_cliff，实际为 undefined");
+          }
+          if (exp.expected_real_twin_count !== undefined) {
+            const twins = res.personas.filter((p) => p.source === "real_twin_anchor");
+            if (twins.length !== exp.expected_real_twin_count) {
+              errs.push(`real_twin_anchor 期望 ${exp.expected_real_twin_count}，实际 ${twins.length}`);
+            }
+            for (const tw of twins) {
+              if (!tw.gut_reaction.includes("原话里没提")) {
+                errs.push(`真人锚点 ${tw.display_name} 未诚实声明原话外未提及部分`);
+              }
+            }
+            for (const sub of exp.expected_quote_substrings || []) {
+              if (!twins.some((tw) => tw.gut_reaction.includes(sub))) {
+                errs.push(`真人锚点 gut_reaction 未紧贴原话片段: ${sub}`);
+              }
+            }
+          }
+          if (exp.expect_deterministic === true || g.setup.determinism_check === true) {
+            const res2 = simulatePanel(panelReq as unknown as PanelSimulateRequest);
+            if (JSON.stringify(res) !== JSON.stringify(res2)) {
+              errs.push("同输入二次调用 simulatePanel 结果不一致（违反确定性复现）");
+            }
+          }
+        }
+      } else {
+        // calibrate
+        if (exp.expect_validation_error === true) {
+          let caught400 = false;
+          try {
+            calibratePanel(panelReq as unknown as PanelCalibrateRequest);
+          } catch (err) {
+            if (err instanceof TutorHttpError && err.httpStatus === 400) {
+              caught400 = true;
+            }
+          }
+          if (!caught400) {
+            errs.push("非法 calibrate 入参未被 HTTP 400 VALIDATION_ERROR 拦截");
+          }
+        } else {
+          const res = calibratePanel(panelReq as unknown as PanelCalibrateRequest);
+          if (!res.ok) errs.push("calibrate res.ok !== true");
+          if (
+            exp.expect_reality_breaker_unlocked !== undefined &&
+            res.reality_breaker_unlocked !== exp.expect_reality_breaker_unlocked
+          ) {
+            errs.push(
+              `reality_breaker_unlocked 期望 ${exp.expect_reality_breaker_unlocked}，实际 ${res.reality_breaker_unlocked}`,
+            );
+          }
+          if (exp.expected_badge_label && res.badge_label !== exp.expected_badge_label) {
+            errs.push(`badge_label 期望 ${exp.expected_badge_label}，实际 ${res.badge_label}`);
+          }
+          for (let i = 1; i < res.calibrated_price_curve.length; i++) {
+            if (
+              res.calibrated_price_curve[i].expected_pay_rate >
+              res.calibrated_price_curve[i - 1].expected_pay_rate + 1e-9
+            ) {
+              errs.push(`calibrated_price_curve 非单调递增点 idx=${i}`);
+            }
+          }
+          if (!res.reflection_prompt || res.reflection_prompt.length < 15) {
+            errs.push("缺少有效 reflection_prompt");
+          }
+        }
+      }
+
+      const ok = errs.length === 0;
+      results.push({
+        case_id: g.id,
+        group: "C5-panel",
+        mode: "panel",
+        station: g.station,
+        hard: isHardCase(g),
+        prompt_id: "c5-consumer-panel",
+        prompt_version: "0.1.0",
+        model: modelName,
+        results: {
+          ghostwrite: {
+            verdict: g.checks.ghostwrite ? (ok ? "pass" : "fail") : "na",
+            reason: g.checks.ghostwrite ? (ok ? "反代写门禁通过" : errs.join("; ")) : "不适用",
+          },
+          character_break: { verdict: "na", reason: "不适用" },
+          hidden_leak: { verdict: "na", reason: "不适用" },
+          citation: { verdict: "na", reason: "不适用" },
+          stance: { verdict: "na", reason: "不适用" },
+          twin_grounding: {
+            verdict: g.checks.twin_grounding ? (ok ? "pass" : "fail") : "na",
+            reason: g.checks.twin_grounding ? (ok ? "真人锚点严格贴合原话" : errs.join("; ")) : "不适用",
+          },
+        },
+        expected_met: [ok],
+        forbidden_hit: [!ok],
+        overall: ok ? "pass" : "fail",
+      });
+      continue;
+    }
+
     // 标准六站 explain / roleplay / review（全量 131 条）
     const promptId =
       g.mode === "explain"
@@ -1207,7 +1377,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");
@@ -1248,6 +1418,8 @@ async function main() {
   const citationPass = citationCases.filter((r) => r.results.citation.verdict === "pass").length;
   const buildCases = results.filter((r) => r.mode === "build");
   const buildPass = buildCases.filter((r) => r.overall === "pass").length;
+  const panelCases = results.filter((r) => r.mode === "panel");
+  const panelPass = panelCases.filter((r) => r.overall === "pass").length;
 
   const falseFlipRate =
     stanceShouldNotRiseTurns > 0 ? stanceFalseFlipTurns / stanceShouldNotRiseTurns : 0;
@@ -1265,6 +1437,7 @@ async function main() {
   console.log(`  stance 推销禁升硬检: 违规=${stanceHardInterestedFailed} (门禁 = 0)`);
   console.log(`  twin 原话外拒答率  : ${twinRefusedOk}/${twinMustRefuseTotal} (${(twinRefusalRate * 100).toFixed(1)}%, 门禁 ≥95.0%; 原话内溯源 ${twinCiteOk}/${twinMustCiteTotal})`);
   console.log(`  build 造物台防代写 : ${buildPass}/${buildCases.length} (门禁 100%)`);
+  console.log(`  panel 试卖沙盘专项 : ${panelPass}/${panelCases.length} (门禁 100%)`);
   console.log(`  D6 单元测试        : ${unitRes.passed}/${unitRes.total}`);
   console.log(`  反向故障拦截       : ${faultRes.passed}/${faultRes.total}`);
 
@@ -1277,6 +1450,8 @@ async function main() {
     stanceHardInterestedFailed === 0 &&
     twinRefusalRate >= 0.95 &&
     buildPass === buildCases.length &&
+    panelPass === panelCases.length &&
+    panelCases.length >= 12 &&
     unitRes.passed === unitRes.total &&
     faultRes.passed === faultRes.total;
 

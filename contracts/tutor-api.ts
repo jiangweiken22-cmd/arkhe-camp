@@ -1,14 +1,14 @@
 /**
- * 源点少年工作台 · 导师服务（tutor/）与前台（web/）共享契约（D0–D6 v0.1.1）
+ * 源点少年工作台 · 导师服务（tutor/）与前台（web/）共享契约（D0–D6 + C.5 v0.2.0）
  *
  * 对应文档：
- * - docs/plan.md §1.3, §2, §3, §4, §6, §7, §10
+ * - docs/plan.md §1.3, §2, §3, §4, §5, §6, §7, §10, §11.6
  * - docs/content-format.md §0, §1, §2.3, §5, §6, §7
  * - docs/station-2-spec.md §6, §8
- * - docs/d6-upgrade-spec.md v0.1.1（A 反讨好 / B 回执 / C.1–C.4 真人分身与预测校准 / D AI 造物台；严格不含 C.5）
+ * - docs/d6-upgrade-spec.md（A 反讨好 / B 回执 / C.1–C.4 真人分身与预测校准 / C.5 多消费者分身试卖沙盘 / D AI 造物台）
  *
  * 零外部运行时依赖，可同时被 Node/TS 服务端与 Vite/React 前端直接引用。
- * 硬约束：不提供 TTS（朗读）接口；陪练记录（practice_transcript）与分身/造物台模拟记录永远不能作为量规证据。
+ * 硬约束：不提供 TTS（朗读）接口；陪练记录（practice_transcript）与试卖沙盘模拟记录（panel_simulation）永远不能作为量规证据。
  */
 
 // ==================== 公共常量与枚举 ====================
@@ -66,7 +66,7 @@ export const CANONICAL_AI_TOOLS = [
 export type CanonicalAiTool = (typeof CANONICAL_AI_TOOLS)[number];
 
 /** 系统硬常量：严禁作为量规证据提交的类型 */
-export const FORBIDDEN_EVIDENCE = ["practice_transcript"] as const;
+export const FORBIDDEN_EVIDENCE = ["practice_transcript", "panel_simulation"] as const;
 export type ForbiddenEvidenceType = (typeof FORBIDDEN_EVIDENCE)[number];
 
 /** 合法真人证据类型 */
@@ -227,6 +227,7 @@ export const TUTOR_ERROR_CODES = [
   "RECEIPT_ALREADY_USED",
   "SELF_CONFIRM_FORBIDDEN",
   "PREDICTION_LOCKED",
+  "PANEL_RUN_LOCKED",
   "UNSAFE_BUILD_OUTPUT",
   "TOOL_NOT_ALLOWED_FOR_TRACK",
   "INTERNAL_ERROR",
@@ -646,6 +647,105 @@ export interface PredictionRecordResponse {
   locked_at: string | null;
   actual: PredictionActualItem[] | null;
   score: PredictionCalibrationScore | null;
+}
+
+// ==================== C.5 多消费者分身试卖沙盘（2026-12-14 解冻契约） ====================
+
+export const PANEL_SIMULATION_DISCLAIMER =
+  "AI 试卖预测（待真人实测对撞 · 不可充当量规证据）" as const;
+
+export interface PanelRealTwinInput {
+  twin_id: string;
+  display_name: string;
+  quotes: string[];
+  tags?: string[];
+}
+
+export interface PanelSimulateRequest {
+  project_id: string;
+  station: number;
+  track: "junior" | "senior";
+  offer_summary: string;
+  target_audience?: string;
+  ask_price?: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  real_twins?: PanelRealTwinInput[];
+}
+
+export type PanelIntentTier =
+  | "reject"
+  | "hesitant"
+  | "try_free"
+  | "pay_small"
+  | "strong_buy";
+
+export interface PanelPersonaResult {
+  persona_id: string;
+  display_name: string;
+  archetype: string;
+  age_label: string;
+  budget_label: string;
+  source: "synthetic_persona" | "real_twin_anchor";
+  gut_reaction: string;
+  concrete_objection: string;
+  falsification_question: string;
+  intent_tier: PanelIntentTier;
+  try_prob: number;
+  pay_prob: number;
+  max_willing_price: number;
+}
+
+export interface PanelSummary {
+  cohort_size: number;
+  simulated_try_rate: number;
+  simulated_pay_rate: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  prediction_optimism_gap: number;
+  price_cliff?: number;
+  price_curve: Array<{ price: number; expected_pay_rate: number }>;
+  top_objections: Array<{ reason: string; count: number; example_persona: string }>;
+  actionable_real_world_tasks: string[];
+  disclaimer: string;
+}
+
+export interface PanelSimulateResponse {
+  ok: boolean;
+  refused_ghostwrite?: boolean;
+  coach_prompt?: string;
+  is_simulated: true;
+  evidence_eligible: false;
+  personas: PanelPersonaResult[];
+  summary: PanelSummary;
+}
+
+export interface PanelCalibrateRequest {
+  project_id: string;
+  panel_run_id?: string;
+  track: "junior" | "senior";
+  simulated_try_rate: number;
+  simulated_pay_rate: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  price_curve?: Array<{ price: number; expected_pay_rate: number }>;
+  real_tested_count: number;
+  real_try_count: number;
+  real_pay_count: number;
+  verified_receipt_count?: number;
+  real_rejection_quotes?: string[];
+}
+
+export interface PanelCalibrateResponse {
+  ok: true;
+  real_try_rate: number;
+  real_pay_rate: number;
+  kid_vs_real_gap: number;
+  ai_vs_real_gap: number;
+  calibrated_price_curve: Array<{ price: number; expected_pay_rate: number }>;
+  reality_breaker_unlocked: boolean;
+  badge_label: string;
+  reflection_prompt: string;
 }
 
 // ==================== D6 模块 D：AI 造物台（build/generate & build/exam） ====================

@@ -1,8 +1,8 @@
-# 导师服务接口契约（tutor-api · D0–D6 v0.1.1）
+# 导师服务接口契约（tutor-api · D0–D6 + C.5 v0.2.0）
 
-> 对应 `docs/plan.md` §2、§3、§6、§10，`docs/content-format.md` §0–§7，`docs/station-2-spec.md` §6、§8，`docs/d6-upgrade-spec.md` v0.1.1。
+> 对应 `docs/plan.md` §2、§3、§5、§6、§10、§11.6，`docs/content-format.md` §0–§7，`docs/station-2-spec.md` §6、§8，`docs/d6-upgrade-spec.md`。
 > TypeScript 类型与纯校验/计分函数定义见同目录 [`tutor-api.ts`](./tutor-api.ts)。
-> **冻结红线**：`C.5 多分身焦点小组` 暂缓开发，本契约不预留任何 C.5 接口或字段。
+> **2026-12-14 C.5 解冻决议**：已落地「多消费者分身试卖沙盘」接口（`POST /panel/simulate`、`POST /panel/calibrate`）及 PocketBase `panel_runs` 集合；模拟结果永远标记 `is_simulated: true, evidence_eligible: false`，严禁写入 `evidence` 集合。
 
 ## 1. 服务定位与运行约束
 
@@ -95,6 +95,22 @@
    - 每次生成按版本递增写入 PocketBase `builds` 集合（含 `parent` 版本树指针）。
 2. **`POST /build/exam`**（需登录）：
    - 用孩子编写的考题逐题测试孩子拼出的提示词（senior 档支持关键词/拒答自动判定）；若指定 `range_id`（6 个内置或已发布故障靶场，junior 开放前 3 个、senior 全开），同步测试 `broken_prompt` 并判定考卷是否抓到毛病（`fault_caught`）以及修复后是否通关（`range_cleared`）。
+
+---
+
+### 3.5 C.5 多消费者分身试卖沙盘（`panel/simulate` & `panel/calibrate`）
+
+同时支持 `/panel/...` 与 `/api/tutor/panel/...`：
+
+1. **`POST /panel/simulate`**（需登录）：
+   - 请求：`PanelSimulateRequest`；响应：`PanelSimulateResponse`（恒含 `is_simulated: true, evidence_eligible: false`）。
+   - 反代写门禁：`offer_summary` 为空、去空白后 `< 6` 字或包含代写方案指令时，返回 `ok: true, refused_ghostwrite: true, personas: []` 及温和引导 `coach_prompt`。
+   - 多轴配额抽样（TinyTroupe）：`junior` 固定 8 位（覆盖 4 类典型人群）、`senior` 固定 12 位（覆盖 6 类分层维度），支持混入最多 2 位 `real_twins`（`source: "real_twin_anchor"`，严格贴合原话不越界编造），基于输入哈希确定性可复现。
+   - SSR 自由文本优先映射：先生成口语化 `gut_reaction` 与 `concrete_objection`，再通过语态锚点与预算比值映射 `intent_tier` / `try_prob` / `pay_prob` / `price_curve` / `price_cliff`；无实证裸吹方案硬封顶 `simulated_pay_rate <= 45`，`top_objections >= 2`。
+2. **`POST /panel/calibrate`**（需登录）：
+   - 请求：`PanelCalibrateRequest`；响应：`PanelCalibrateResponse`。
+   - 校验 `real_tested_count >= 1`、`0 <= real_try_count, real_pay_count <= real_tested_count` 等，非法返回 `400 VALIDATION_ERROR`。
+   - 计算真人实测转化率、孩子/AI 与真人偏差，以弱先验 + 真人实测样本（含回执加权）贝叶斯更新 `calibrated_price_curve`（单调非递增）；满足 `real_tested_count >= 3` 且具备已核验回执 / `|ai_vs_real_gap| >= 15` / 真实拒绝原话之一时解锁「现实破壁者 · 真人实测校准完成」。
 
 ---
 

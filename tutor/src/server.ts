@@ -6,7 +6,14 @@ import type {
   TutorErrorResponse,
 } from "../../contracts/tutor-api.js";
 import type { RuntimeConfig } from "./config.js";
+import {
+  calibratePanel,
+  simulatePanel,
+  validateCalibrateRequest,
+  validateSimulateRequest,
+} from "./consumer-panel.js";
 import { TutorEngine, TutorHttpError } from "./engine.js";
+import type { PbProject } from "./pb.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   return http.createServer(async (req, res) => {
@@ -242,6 +249,36 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
       if (req.method === "POST" && /^(?:\/api\/tutor)?\/build\/exam$/.test(pathname)) {
         const body = await readJsonBody(req);
         const out = await engine.d6.handleBuildExam(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 15. C.5 多消费者分身试卖沙盘：POST (/api/tutor)?/panel/simulate 与 /panel/calibrate
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/panel\/simulate$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const validated = validateSimulateRequest(body);
+        const proj = await engine.pb.getRecord<PbProject>("projects", validated.project_id);
+        if (!proj) {
+          throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+        }
+        if (user.role === "kid" && proj.owner !== user.id) {
+          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他同学的项目");
+        }
+        const out = simulatePanel(validated);
+        sendJson(res, 200, out);
+        return;
+      }
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/panel\/calibrate$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const validated = validateCalibrateRequest(body);
+        const proj = await engine.pb.getRecord<PbProject>("projects", validated.project_id);
+        if (!proj) {
+          throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+        }
+        if (user.role === "kid" && proj.owner !== user.id) {
+          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他同学的项目");
+        }
+        const out = calibratePanel(validated);
         sendJson(res, 200, out);
         return;
       }

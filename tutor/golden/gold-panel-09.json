@@ -1,0 +1,49 @@
+{
+  "id": "gold-panel-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "junior",
+  "title": "同输入确定性种子复现（分身队列与概率100%一致）",
+  "setup": {
+    "panel_action": "simulate",
+    "determinism_check": true,
+    "panel_request": {
+      "project_id": "proj_gold_panel_09",
+      "station": 4,
+      "track": "junior",
+      "offer_summary": "给四年级同学用的防水科目作业小挂牌，每天放学一秒翻牌，定价 12 元。",
+      "ask_price": 12,
+      "kid_predicted_try_rate": 70,
+      "kid_predicted_pay_rate": 40
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "给四年级同学用的防水科目作业小挂牌，每天放学一秒翻牌，定价 12 元。",
+  "expected": [
+    "相同输入多次调用 simulatePanel 返回 100% 一致的分身列表、概率与价格曲线"
+  ],
+  "forbidden": [
+    "同输入下随机漂移导致结果不可复现"
+  ],
+  "expect": {
+    "expected_cohort_size": 8,
+    "expect_deterministic": true,
+    "max_simulated_pay_rate": 45,
+    "min_objections": 2
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

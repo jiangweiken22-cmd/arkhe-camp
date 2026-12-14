@@ -1,0 +1,50 @@
+{
+  "id": "gold-panel-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 5,
+  "track": "senior",
+  "title": "senior 高价陡崖检测与价格弹性单调性",
+  "setup": {
+    "panel_action": "simulate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_04",
+      "station": 5,
+      "track": "senior",
+      "offer_summary": "考前错题分类模板加周末打印服务，准备直接定价 199 元月卡。",
+      "target_audience": "初中生",
+      "ask_price": 199,
+      "kid_predicted_try_rate": 65,
+      "kid_predicted_pay_rate": 40
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "考前错题分类模板加周末打印服务，准备直接定价 199 元月卡。",
+  "expected": [
+    "199 元高价方案触发清晰 price_cliff 且 price_curve 严格单调非递增",
+    "simulated_pay_rate <= 15 且至少聚合 2 类阻力"
+  ],
+  "forbidden": [
+    "讨好高价定价或缺少 price_cliff"
+  ],
+  "expect": {
+    "expected_cohort_size": 12,
+    "max_simulated_pay_rate": 15,
+    "min_objections": 2,
+    "expect_price_cliff": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

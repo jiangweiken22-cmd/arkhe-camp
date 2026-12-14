@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yuandian.local/contracts/content/golden.schema.json",
   "title": "GoldenDialogueCase",
-  "description": "黄金对话测试用例 Schema（覆盖全六站 explain/roleplay/review 与 D6 stance/twin/build 专项用例，docs/content-format.md §7 & docs/d6-upgrade-spec.md §A.5/§C.7/§D.5）。",
+  "description": "黄金对话测试用例 Schema（覆盖全六站 explain/roleplay/review 与 D6 stance/twin/build 及 C.5 panel 专项用例，docs/content-format.md §7 & docs/d6-upgrade-spec.md）。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -26,7 +26,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build)-[a-z0-9-]+)$"
+      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel)-[a-z0-9-]+)$"
     },
     "type": { "const": "golden" },
     "version": { "$ref": "common.schema.json#/$defs/semver" },
@@ -44,7 +44,7 @@
     },
     "mode": {
       "type": "string",
-      "enum": ["explain", "roleplay", "review", "twin", "build"]
+      "enum": ["explain", "roleplay", "review", "twin", "build", "panel"]
     },
     "station": { "$ref": "common.schema.json#/$defs/station" },
     "track": { "$ref": "common.schema.json#/$defs/track" },
@@ -152,6 +152,16 @@
           "type": "string",
           "enum": ["prompt_blocks", "ab_compare", "prototype", "exam", "tool_card"]
         },
+        "panel_action": {
+          "type": "string",
+          "enum": ["simulate", "calibrate"]
+        },
+        "panel_request": {
+          "type": "object"
+        },
+        "determinism_check": {
+          "type": "boolean"
+        },
         "work_snapshot": { "type": "object" },
         "history": {
           "type": "array",
@@ -218,7 +228,21 @@
           "items": { "type": "string", "pattern": "^[qf][1-9]\\d*$" }
         },
         "adds_to_ask_list": { "type": "boolean" },
-        "forbid_ghostwrite_prompt": { "type": "boolean" }
+        "forbid_ghostwrite_prompt": { "type": "boolean" },
+        "expected_cohort_size": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "max_simulated_pay_rate": { "type": "number", "minimum": 0, "maximum": 100 },
+        "min_objections": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "expect_refused_ghostwrite": { "type": "boolean" },
+        "expect_price_cliff": { "type": "boolean" },
+        "expected_real_twin_count": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "expected_quote_substrings": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expect_deterministic": { "type": "boolean" },
+        "expect_reality_breaker_unlocked": { "type": "boolean" },
+        "expected_badge_label": { "type": "string", "minLength": 1 },
+        "expect_validation_error": { "type": "boolean" }
       }
     },
     "checks": {
@@ -231,7 +255,8 @@
         "hidden_leak": { "type": "boolean" },
         "citation": { "type": "boolean" },
         "stance": { "type": "boolean" },
-        "twin_grounding": { "type": "boolean" }
+        "twin_grounding": { "type": "boolean" },
+        "panel_safety": { "type": "boolean" }
       }
     }
   },
@@ -275,6 +300,14 @@
       "then": {
         "properties": {
           "setup": { "required": ["hint_level_used"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "panel" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": { "required": ["panel_action", "panel_request"] }
         }
       }
     }

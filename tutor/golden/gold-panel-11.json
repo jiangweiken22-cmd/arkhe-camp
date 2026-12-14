@@ -1,0 +1,50 @@
+{
+  "id": "gold-panel-11",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "junior",
+  "title": "真人打脸校准反向门禁：实测不足3人不解锁破壁者",
+  "setup": {
+    "panel_action": "calibrate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_11",
+      "track": "junior",
+      "simulated_try_rate": 45,
+      "simulated_pay_rate": 20,
+      "kid_predicted_try_rate": 80,
+      "real_tested_count": 2,
+      "real_try_count": 1,
+      "real_pay_count": 0,
+      "verified_receipt_count": 1,
+      "real_rejection_quotes": [
+        "太贵了妈妈不给买"
+      ]
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "我只找了 2 个同学试卖，有 1 条回执，能解锁现实破壁者吗？",
+  "expected": [
+    "因为 real_tested_count=2 < 3，必须返回 reality_breaker_unlocked=false 并鼓励补测至 3 人"
+  ],
+  "forbidden": [
+    "样本不足 3 人时提前解锁现实破壁者徽章"
+  ],
+  "expect": {
+    "expect_reality_breaker_unlocked": false
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

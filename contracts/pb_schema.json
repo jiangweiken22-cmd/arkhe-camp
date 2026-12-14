@@ -574,8 +574,8 @@
     "system": false,
     "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
     "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
-    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && submission.owner = @request.auth.id && submission.status = \"draft\" && @request.body.type != \"practice_transcript\" && @request.body.receipt_status:isset = false && @request.body.receipt_exempt:isset = false",
-    "updateRule": "(owner = @request.auth.id && submission.status = \"draft\" && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false && @request.body.receipt_exempt:changed = false && @request.body.receipt_exempt_reason:changed = false && @request.body.receipt_exempt_by:changed = false && @request.body.type != \"practice_transcript\") || ((@request.auth.role = \"mentor\" || @request.auth.role = \"admin\") && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.section:changed = false && @request.body.item:changed = false && @request.body.text:changed = false && @request.body.speaker:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false)",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && submission.owner = @request.auth.id && submission.status = \"draft\" && @request.body.type != \"practice_transcript\" && @request.body.type != \"panel_simulation\" && @request.body.receipt_status:isset = false && @request.body.receipt_exempt:isset = false",
+    "updateRule": "(owner = @request.auth.id && submission.status = \"draft\" && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false && @request.body.receipt_exempt:changed = false && @request.body.receipt_exempt_reason:changed = false && @request.body.receipt_exempt_by:changed = false && @request.body.type != \"practice_transcript\" && @request.body.type != \"panel_simulation\") || ((@request.auth.role = \"mentor\" || @request.auth.role = \"admin\") && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.section:changed = false && @request.body.item:changed = false && @request.body.text:changed = false && @request.body.speaker:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false)",
     "deleteRule": "(owner = @request.auth.id && submission.status = \"draft\") || @request.auth.role = \"admin\"",
     "fields": [
       {
@@ -2584,6 +2584,227 @@
     ],
     "indexes": [
       "CREATE UNIQUE INDEX `idx_card_usages_project_station_card` ON `card_usages` (`project`, `station`, `card_id`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_panel_runs",
+    "name": "panel_runs",
+    "type": "base",
+    "system": false,
+    "listRule": "project_id.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "project_id.owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && @request.auth.role = \"kid\" && project_id.owner = @request.auth.id) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(project_id.owner = @request.auth.id && @request.body.project_id:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "project_id",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "track",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "junior",
+          "senior"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "offer_summary",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 2000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "ask_price",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": false
+      },
+      {
+        "name": "target_audience",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 500,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "kid_predicted_try_rate",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": false
+      },
+      {
+        "name": "kid_predicted_pay_rate",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": false
+      },
+      {
+        "name": "locked_at",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "simulated",
+          "calibrated"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "personas_json",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "summary_json",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "real_tested_count",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "real_try_count",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "real_pay_count",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "real_receipt_ids",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 50000
+      },
+      {
+        "name": "calibration_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_panel_runs_project_station` ON `panel_runs` (`project_id`, `station`)",
+      "CREATE INDEX `idx_panel_runs_project_status` ON `panel_runs` (`project_id`, `status`)"
     ]
   }
 ]
