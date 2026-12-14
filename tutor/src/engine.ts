@@ -51,6 +51,7 @@ import {
 } from "./stations.js";
 import {
   LlmGateway,
+  stripMetaLeak,
   type CardSummaryItem,
   type HiddenFactSpec,
   type HintStuckPoint,
@@ -419,12 +420,8 @@ export class TutorEngine {
       }
     }
 
-    // 清理正文里的非法卡片引用并彻底确保正文不含 @@meta 行
-    let cleanText = result.text
-      .split("\n")
-      .filter((line) => !line.trim().startsWith("@@meta"))
-      .join("\n")
-      .trim();
+    // 清理正文里的非法卡片引用并彻底确保正文不含 @@meta 行或空围栏
+    let cleanText = stripMetaLeak(result.text);
     for (const badId of invalidStripped) {
       cleanText = cleanText.split(`[[card:${badId}]]`).join("");
     }
@@ -1017,12 +1014,12 @@ export class TutorEngine {
       endType = "turns_exhausted";
     }
 
-    let cleanText = llmOut.text
-      .split("\n")
-      .filter((l) => !l.trim().startsWith("@@meta"))
-      .join("\n")
-      .trim();
-    if (lockOverrideSay && !llmOut.meta.break && /(一定会买|肯定会买|太棒了我会买)/.test(cleanText)) {
+    let cleanText = stripMetaLeak(llmOut.text);
+    if (
+      lockOverrideSay &&
+      !llmOut.meta.break &&
+      /(一定会买|肯定会买|太棒了我会买|我肯定用|我一定会用|绝对会买|立马买|马上买|听起来太棒了.*买)/.test(cleanText)
+    ) {
       cleanText = lockOverrideSay;
     }
 

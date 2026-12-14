@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/tutor-api.js";
 import type { RuntimeConfig } from "./config.js";
 import { TutorEngine, TutorHttpError } from "./engine.js";
+import { LlmGatewayError } from "./llm.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   return http.createServer(async (req, res) => {
@@ -249,8 +250,16 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
       throw new TutorHttpError(404, "NOT_FOUND", `未知接口: ${req.method} ${pathname}`);
     } catch (err) {
       if (!res.headersSent) {
-        const status = err instanceof TutorHttpError ? err.httpStatus : 500;
-        sendJson(res, status, toErrorResponse(err, requestId));
+        const errBody = toErrorResponse(err, requestId);
+        const status =
+          err instanceof TutorHttpError
+            ? err.httpStatus
+            : errBody.error.code === "MODEL_UNAVAILABLE"
+              ? 503
+              : errBody.error.code === "MODEL_OUTPUT_INVALID"
+                ? 502
+                : 500;
+        sendJson(res, status, errBody);
       } else if (!res.writableEnded) {
         res.end();
       }
@@ -317,8 +326,19 @@ function toErrorResponse(err: unknown, requestId: string): TutorErrorResponse {
       },
     };
   }
+  if (err instanceof LlmGatewayError) {
+    const code: TutorErrorCode =
+      err.opts.code === "MODEL_OUTPUT_INVALID" ? "MODEL_OUTPUT_INVALID" : "MODEL_UNAVAILABLE";
+    return {
+      error: {
+        code,
+        message: err.message,
+        request_id: requestId,
+      },
+    };
+  }
   const msg = err instanceof Error ? err.message : String(err);
-  const code: TutorErrorCode = msg === "MODEL_UNAVAILABLE" ? "MODEL_UNAVAILABLE" : "INTERNAL_ERROR";
+  const code: TutorErrorCode = msg.startsWith("MODEL_UNAVAILABLE") ? "MODEL_UNAVAILABLE" : "INTERNAL_ERROR";
   return {
     error: {
       code,

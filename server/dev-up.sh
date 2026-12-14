@@ -7,6 +7,29 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# 若仓库根目录存在 .env，则按不覆盖已显式导出环境变量的方式加载（零密钥硬编码）
+if [[ -f "${ROOT_DIR}/.env" ]]; then
+  while IFS= read -r raw_line || [[ -n "${raw_line}" ]]; do
+    line="${raw_line#"${raw_line%%[![:space:]]*}"}"
+    [[ -z "${line}" || "${line}" == \#* ]] && continue
+    line="${line#export }"
+    [[ "${line}" != *=* ]] && continue
+    key="${line%%=*}"
+    val="${line#*=}"
+    key="${key%"${key##*[![:space:]]}"}"
+    val="${val#"${val%%[![:space:]]*}"}"
+    val="${val%"${val##*[![:space:]]}"}"
+    if [[ "${val}" == \"*\" && "${val}" == *\" ]]; then
+      val="${val:1:${#val}-2}"
+    elif [[ "${val}" == \'*\' && "${val}" == *\' ]]; then
+      val="${val:1:${#val}-2}"
+    fi
+    if [[ "${key}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && [[ -z "${!key+x}" ]]; then
+      export "${key}=${val}"
+    fi
+  done < "${ROOT_DIR}/.env"
+fi
+
 export PB_HOST="${PB_HOST:-127.0.0.1}"
 export PB_PORT="${PB_PORT:-8090}"
 export PB_URL="${PB_URL:-http://${PB_HOST}:${PB_PORT}}"
@@ -37,6 +60,18 @@ START_WEB="${START_WEB:-1}"
 
 PIDS=()
 CLEANED_UP=0
+kill_tree() {
+  local sig="$1"
+  local parent="$2"
+  local child
+  for child in $(pgrep -P "${parent}" 2>/dev/null || true); do
+    kill_tree "${sig}" "${child}"
+  done
+  if kill -0 "${parent}" >/dev/null 2>&1; then
+    kill "-${sig}" "${parent}" >/dev/null 2>&1 || true
+  fi
+}
+
 cleanup() {
   if [[ "${CLEANED_UP}" == "1" ]]; then
     return
@@ -45,14 +80,14 @@ cleanup() {
   echo ""
   echo "[dev-up] 正在优雅关闭全栈三进程..."
   for pid in "${PIDS[@]:-}"; do
-    if [[ -n "${pid}" ]] && kill -0 "${pid}" >/dev/null 2>&1; then
-      kill -TERM "${pid}" >/dev/null 2>&1 || true
+    if [[ -n "${pid}" ]]; then
+      kill_tree TERM "${pid}"
     fi
   done
-  sleep 0.5
+  sleep 0.6
   for pid in "${PIDS[@]:-}"; do
-    if [[ -n "${pid}" ]] && kill -0 "${pid}" >/dev/null 2>&1; then
-      kill -KILL "${pid}" >/dev/null 2>&1 || true
+    if [[ -n "${pid}" ]]; then
+      kill_tree KILL "${pid}"
     fi
   done
   wait >/dev/null 2>&1 || true
@@ -106,7 +141,7 @@ fi
 
 # 3. 编译并启动独立 Node/TS 导师服务 tutor/ (8787)
 (cd "${ROOT_DIR}/tutor" && npm run build >/dev/null)
-(cd "${ROOT_DIR}/tutor" && node dist/tutor/src/index.js) &
+(cd "${ROOT_DIR}/tutor" && exec node dist/tutor/src/index.js) &
 PIDS+=($!)
 echo "[dev-up] 等待导师服务 (http://${TUTOR_HOST}:${TUTOR_PORT}/health) 就绪..."
 wait_http "http://${TUTOR_HOST}:${TUTOR_PORT}/health" "Tutor API" 60
@@ -118,7 +153,7 @@ if [[ "${START_WEB}" == "1" && -f "${ROOT_DIR}/web/package.json" ]]; then
     (cd "${ROOT_DIR}/web" && npm install --no-audit --no-fund)
   fi
   echo "[dev-up] 启动前台 web/ (http://${WEB_HOST}:${WEB_PORT}) ..."
-  (cd "${ROOT_DIR}/web" && npx vite --host "${WEB_HOST}" --port "${WEB_PORT}" --strictPort) &
+  (cd "${ROOT_DIR}/web" && exec ./node_modules/.bin/vite --host "${WEB_HOST}" --port "${WEB_PORT}" --strictPort) &
   PIDS+=($!)
   wait_http "http://${WEB_HOST}:${WEB_PORT}/" "Web UI" 80
 fi

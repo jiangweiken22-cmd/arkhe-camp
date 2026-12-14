@@ -31,6 +31,7 @@ export interface RuntimeConfig {
   llmBaseUrl: string;
   llmApiKey: string;
   llmMode: "auto" | "live" | "deterministic";
+  llmTimeoutMs: number;
   textModel: string;
   visionModel: string;
   asrModel: string;
@@ -62,6 +63,10 @@ export function loadConfig(): RuntimeConfig {
     rawMode === "live" || rawMode === "deterministic" ? rawMode : "auto";
 
   const port = Number.parseInt(process.env.TUTOR_PORT || "8787", 10);
+  const rawTimeout = Number.parseInt(process.env.LLM_TIMEOUT_MS || "35000", 10);
+  const llmTimeoutMs = Number.isFinite(rawTimeout)
+    ? Math.max(5000, Math.min(120000, rawTimeout))
+    : 35000;
 
   return {
     repoRoot,
@@ -71,7 +76,8 @@ export function loadConfig(): RuntimeConfig {
     llmBaseUrl,
     llmApiKey,
     llmMode,
-    textModel: process.env.TEXT_MODEL || "deepseek-chat",
+    llmTimeoutMs,
+    textModel: process.env.TEXT_MODEL || process.env.LLM_MODEL || "deepseek-chat",
     visionModel: process.env.VISION_MODEL || "qwen-vl-max",
     asrModel: process.env.ASR_MODEL || "paraformer-v2",
     judgeModel: process.env.JUDGE_MODEL || "claude-sonnet",
@@ -87,10 +93,19 @@ export function loadConfig(): RuntimeConfig {
   };
 }
 
+const PLACEHOLDER_API_KEYS = new Set([
+  "sk-local-dev",
+  "sk-your-key-here",
+  "sk-placeholder",
+  "your-api-key",
+  "change-me",
+  "change-me-local",
+]);
+
 export function hasLiveLlm(cfg: RuntimeConfig): boolean {
   if (cfg.llmMode === "deterministic") return false;
   if (!cfg.llmBaseUrl || !cfg.llmApiKey) return false;
-  if (cfg.llmApiKey === "sk-local-dev" || cfg.llmApiKey === "change-me") {
+  if (PLACEHOLDER_API_KEYS.has(cfg.llmApiKey.trim().toLowerCase())) {
     return cfg.llmMode === "live";
   }
   return true;

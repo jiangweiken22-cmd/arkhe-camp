@@ -1,5 +1,7 @@
 import {
   BAD_QUESTION_TYPES,
+  QUESTION_TYPES,
+  STANCE_LEVELS,
   type ExplainModelMeta,
   type ImageAttachmentInput,
   type PreviewDimensionScore,
@@ -7,7 +9,9 @@ import {
   type QuestionType,
   type RoleplayDebriefStats,
   type RoleplayDifficulty,
+  type RoleplayEndType,
   type RoleplayModelMeta,
+  type StanceLevel,
   type Track,
   type TranscribeResponse,
 } from "../../contracts/tutor-api.js";
@@ -135,6 +139,99 @@ export interface PersonaGenLlmInput {
   attachments?: ImageAttachmentInput[];
 }
 
+export interface TwinModelMeta {
+  cites: string[];
+  refused: boolean;
+  stance_claim?: StanceLevel;
+  key_claim?: string | null;
+}
+
+export interface TwinTurnLlmInput {
+  systemPrompt: string;
+  history: Array<{ speaker: string; text: string }>;
+  kidMessage: string;
+}
+
+export class LlmGatewayError extends Error {
+  constructor(
+    message: string,
+    public readonly opts: { status?: number; isTimeout?: boolean; code?: string } = {},
+  ) {
+    super(message);
+    this.name = "LlmGatewayError";
+  }
+}
+
+export function buildOpenAiEndpoint(baseUrl: string, suffix: string): string {
+  const cleanBase = baseUrl.trim().replace(/\/+$/, "");
+  const cleanSuffix = suffix.startsWith("/") ? suffix : `/${suffix}`;
+  if (/\/v1$/i.test(cleanBase)) {
+    return `${cleanBase}${cleanSuffix}`;
+  }
+  return `${cleanBase}/v1${cleanSuffix}`;
+}
+
+export function stripThinkBlocks(raw: string): string {
+  return String(raw || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/^[\r\n]+/, "")
+    .trimEnd();
+}
+
+/**
+ * 解析 OpenAI 兼容 SSE 流响应：容忍 data:[DONE] 粘包、CRLF 换行、多帧拼接与心跳注释。
+ */
+export function parseOpenAiSseContent(rawSse: string): string {
+  const normalized = String(rawSse || "").replace(/\r\n/g, "\n");
+  // 处理极端粘包：同一行出现多个 data: 帧或 data: {...}data: [DONE]
+  const expanded = normalized.replace(/(?!^)(data:\s*(?:\{|\[DONE\]))/g, "\n$1");
+  const pieces: string[] = [];
+  for (const rawLine of expanded.split("\n")) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith(":") || line.startsWith("event:")) continue;
+    if (!line.startsWith("data:")) continue;
+    const payload = line.slice(5).trim();
+    if (!payload || payload === "[DONE]") continue;
+    try {
+      const obj = JSON.parse(payload) as {
+        choices?: Array<{
+          delta?: { content?: string | Array<{ type?: string; text?: string }> };
+          message?: { content?: string | Array<{ type?: string; text?: string }> };
+        }>;
+      };
+      const deltaContent = obj.choices?.[0]?.delta?.content;
+      const msgContent = obj.choices?.[0]?.message?.content;
+      const extracted = extractMessageContentText(deltaContent ?? msgContent);
+      if (extracted) pieces.push(extracted);
+    } catch {
+      // 忽略单帧残缺分片，继续汇总其余有效内容
+    }
+  }
+  return pieces.join("");
+}
+
+function extractMessageContentText(
+  content: string | Array<{ type?: string; text?: string }> | undefined | null,
+): string {
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content
+      .map((part) => (part && typeof part.text === "string" ? part.text : ""))
+      .filter(Boolean)
+      .join("");
+  }
+  return "";
+}
+
+function sanitizeGatewayError(err: unknown, apiKey: string): string {
+  let msg = err instanceof Error ? err.message : String(err);
+  if (apiKey && apiKey.length >= 6) {
+    msg = msg.split(apiKey).join("[REDACTED]");
+  }
+  msg = msg.replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, "[REDACTED]");
+  return msg.slice(0, 400);
+}
+
 export class LlmGateway {
   constructor(private readonly cfg: RuntimeConfig) {}
 
@@ -142,14 +239,18 @@ export class LlmGateway {
     return hasLiveLlm(this.cfg);
   }
 
+  getMode(): RuntimeConfig["llmMode"] {
+    return this.cfg.llmMode;
+  }
+
   async checkHealth(): Promise<"up" | "down"> {
     if (!this.isLiveConfigured()) {
       return "up";
     }
     try {
-      const resp = await fetch(`${this.cfg.llmBaseUrl.replace(/\/$/, "")}/v1/models`, {
+      const resp = await fetch(buildOpenAiEndpoint(this.cfg.llmBaseUrl, "/models"), {
         headers: { Authorization: `Bearer ${this.cfg.llmApiKey}` },
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(4000),
       });
       return resp.ok ? "up" : "down";
     } catch {
@@ -160,38 +261,140 @@ export class LlmGateway {
   async callChatCompletion(
     systemPrompt: string,
     messages: Array<{ role: "user" | "assistant"; content: string | Array<Record<string, unknown>> }>,
-    opts?: { vision?: boolean; modelOverride?: string; jsonMode?: boolean },
+    opts?: {
+      vision?: boolean;
+      modelOverride?: string;
+      jsonMode?: boolean;
+      temperature?: number;
+      maxTokens?: number;
+      timeoutMs?: number;
+    },
   ): Promise<string> {
     const model = opts?.modelOverride || (opts?.vision ? this.cfg.visionModel : this.cfg.textModel);
-    const body: Record<string, unknown> = {
-      model,
-      temperature: 0.2,
-      messages: [{ role: "system", content: systemPrompt }, ...messages],
-    };
-    if (opts?.jsonMode) {
-      body.response_format = { type: "json_object" };
-    }
-    const resp = await fetch(`${this.cfg.llmBaseUrl.replace(/\/$/, "")}/v1/chat/completions`, {
-      method: "POST",
-      headers: {
+    const endpoint = buildOpenAiEndpoint(this.cfg.llmBaseUrl, "/chat/completions");
+    const timeoutMs = opts?.timeoutMs ?? this.cfg.llmTimeoutMs ?? 35000;
+
+    const invokeOnce = async (useJsonMode: boolean, closeConn = false): Promise<Response> => {
+      const body: Record<string, unknown> = {
+        model,
+        temperature: opts?.temperature ?? 0.2,
+        max_tokens: opts?.maxTokens ?? 2560,
+        stream: false,
+        messages: [{ role: "system", content: systemPrompt }, ...messages],
+      };
+      if (useJsonMode) {
+        body.response_format = { type: "json_object" };
+      }
+      const headers: Record<string, string> = {
         "Content-Type": "application/json",
         Authorization: `Bearer ${this.cfg.llmApiKey}`,
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!resp.ok) {
-      const txt = await resp.text();
-      throw new Error(`LLM gateway error (${resp.status}): ${txt}`);
-    }
-    const data = (await resp.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
+      };
+      if (closeConn) {
+        headers.Connection = "close";
+      }
+      try {
+        return await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+      } catch (err) {
+        const isTimeout =
+          err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
+        throw new LlmGatewayError(
+          isTimeout
+            ? `LLM gateway timeout after ${timeoutMs}ms`
+            : `LLM gateway network error: ${sanitizeGatewayError(err, this.cfg.llmApiKey)}`,
+          { isTimeout, code: "MODEL_UNAVAILABLE" },
+        );
+      }
     };
-    const content = data.choices?.[0]?.message?.content;
-    if (!content) {
-      throw new Error("Empty completion from LLM gateway");
+
+    const invokeWithRetry = async (useJsonMode: boolean): Promise<Response> => {
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const r = await invokeOnce(useJsonMode, attempt > 0);
+          if (attempt === 0 && (r.status === 429 || r.status === 502 || r.status === 503 || r.status === 504)) {
+            await new Promise((resolve) => setTimeout(resolve, 600));
+            continue;
+          }
+          return r;
+        } catch (err) {
+          lastErr = err;
+          if (attempt === 0) {
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr;
+    };
+
+    let resp = await invokeWithRetry(Boolean(opts?.jsonMode));
+    if (!resp.ok && opts?.jsonMode && (resp.status === 400 || resp.status === 422)) {
+      // 部分兼容网关/模型不支持 response_format: json_object，降级纯提示词 JSON 抽取重试一次
+      resp = await invokeWithRetry(false);
     }
-    return content;
+    if (!resp.ok) {
+      const txt = sanitizeGatewayError(await resp.text(), this.cfg.llmApiKey);
+      throw new LlmGatewayError(`LLM gateway error (${resp.status}): ${txt}`, {
+        status: resp.status,
+        code: "MODEL_UNAVAILABLE",
+      });
+    }
+
+    const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+    const rawBody = await resp.text();
+    let content = "";
+
+    if (contentType.includes("text/event-stream") || /^\s*data:/m.test(rawBody)) {
+      content = parseOpenAiSseContent(rawBody);
+    } else {
+      try {
+        const data = JSON.parse(rawBody) as {
+          choices?: Array<{
+            message?: { content?: string | Array<{ type?: string; text?: string }> };
+            text?: string;
+          }>;
+        };
+        const choice = data.choices?.[0];
+        content = extractMessageContentText(choice?.message?.content) || choice?.text || "";
+      } catch {
+        // 个别网关漏设 text/event-stream 头但返回了 SSE 帧
+        if (rawBody.includes("data:")) {
+          content = parseOpenAiSseContent(rawBody);
+        } else {
+          throw new LlmGatewayError("Invalid JSON response from LLM gateway", {
+            code: "MODEL_OUTPUT_INVALID",
+          });
+        }
+      }
+    }
+
+    const cleaned = stripThinkBlocks(content);
+    if (!cleaned.trim()) {
+      throw new LlmGatewayError("Empty completion from LLM gateway", {
+        code: "MODEL_OUTPUT_INVALID",
+      });
+    }
+    return cleaned;
+  }
+
+  private handleGatewayFailure(err: unknown, modeLabel: string): void {
+    const safeMsg = sanitizeGatewayError(err, this.cfg.llmApiKey);
+    if (this.cfg.llmMode === "live") {
+      throw new LlmGatewayError(`MODEL_UNAVAILABLE: [${modeLabel}] ${safeMsg}`, {
+        code: "MODEL_UNAVAILABLE",
+        status: 503,
+      });
+    }
+    // auto 模式记录脱敏降级提示并回退到确定性引擎
+    if (process.env.TUTOR_LOG_FALLBACK !== "0") {
+      console.warn(`[tutor:llm] ${modeLabel} fallback to deterministic (${safeMsg})`);
+    }
   }
 
   async generateExplain(input: ExplainLlmInput): Promise<{ text: string; meta: ExplainModelMeta; raw: string }> {
@@ -219,10 +422,13 @@ export class LlmGateway {
           [...histMsgs, { role: "user", content: userContent }],
           { vision: Boolean(input.images?.length) },
         );
-        return parseTextAndMeta<ExplainModelMeta>(raw, () => deterministicExplain(input).meta);
-      } catch {
-        // 网关不可用时在 auto 模式下平滑回落确定性契约引擎；live 模式直接抛错
-        if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
+        return parseTextAndMeta<ExplainModelMeta>(
+          raw,
+          () => deterministicExplain(input).meta,
+          normalizeExplainMeta,
+        );
+      } catch (err) {
+        this.handleGatewayFailure(err, "explain");
       }
     }
     return deterministicExplain(input);
@@ -254,28 +460,102 @@ export class LlmGateway {
           [...histMsgs, { role: "user", content: userContent }],
           { vision: Boolean(input.attachments?.length) },
         );
-        return parseTextAndMeta<RoleplayModelMeta>(raw, () => deterministicRoleplayTurn(input).meta);
-      } catch {
-        if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
+        return parseTextAndMeta<RoleplayModelMeta>(
+          raw,
+          () => deterministicRoleplayTurn(input).meta,
+          normalizeRoleplayMeta,
+        );
+      } catch (err) {
+        this.handleGatewayFailure(err, "roleplay");
       }
     }
     return deterministicRoleplayTurn(input);
   }
 
+  async generateTwinTurn(
+    input: TwinTurnLlmInput,
+  ): Promise<{ text: string; meta: TwinModelMeta; raw: string }> {
+    const histMsgs = input.history.slice(-8).map((m) => ({
+      role: (m.speaker === "kid" ? "user" : "assistant") as "user" | "assistant",
+      content: m.text,
+    }));
+    const raw = await this.callChatCompletion(
+      input.systemPrompt,
+      [...histMsgs, { role: "user", content: input.kidMessage }],
+      { temperature: 0.1 },
+    );
+    return parseTextAndMeta<TwinModelMeta>(
+      raw,
+      () => ({ cites: [], refused: true }),
+      normalizeTwinMeta,
+    );
+  }
+
+  async generateBuildPromptOutput(prompt: string, sampleInput: string): Promise<string> {
+    return this.callChatCompletion(
+      prompt,
+      [{ role: "user", content: sampleInput }],
+      { temperature: 0.2, maxTokens: 600 },
+    );
+  }
+
+  async generateBuildPrototypeHtml(params: {
+    title: string;
+    brief: string;
+    revisionNote?: string;
+    layoutJson?: Record<string, unknown>;
+    repairViolations?: string[];
+  }): Promise<string> {
+    const sys = [
+      "你是源点少年工作台「AI 造物台」的受控微原型生成器。",
+      "请只输出一份完整的单页 HTML（<!doctype html> 开头，</html> 结尾），不要附带解释文字。",
+      "严格安全红线：",
+      "1. 严禁任何外部 URL（禁止 http://、https://、// 开头的 script/link/img/href/src/action/url()/@import）；",
+      "2. 严禁使用 fetch、XMLHttpRequest、WebSocket、EventSource、sendBeacon、document.cookie、indexedDB、caches、iframe、object、embed、base、window.parent、window.top、postMessage；",
+      "3. 仅允许内联 <style> 与内联 <script>（可用 localStorage 保存演示状态），并在 <head> 内含 CSP meta；",
+      "4. 界面简洁清晰，适配手机和桌面，中文文案，至少有一个可点击体验的核心交互按钮并展示状态反馈。",
+    ].join("\n");
+
+    const userLines = [
+      `项目标题：${params.title}`,
+      `原型一句话需求：${params.brief}`,
+      params.revisionNote ? `本轮修改要求：${params.revisionNote}` : "",
+      params.layoutJson ? `草图结构参考：${JSON.stringify(params.layoutJson)}` : "",
+      params.repairViolations?.length
+        ? `上一版未通过安全检查，请务必修复以下全部违规项：${params.repairViolations.join("；")}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const raw = await this.callChatCompletion(
+      sys,
+      [{ role: "user", content: userLines }],
+      { temperature: 0.2, maxTokens: 3072 },
+    );
+    return extractHtmlDocument(raw);
+  }
+
   async generatePersona(input: PersonaGenLlmInput): Promise<GeneratedPersona> {
     if (this.isLiveConfigured()) {
       try {
+        const schemaHint = `{"persona_label":"...","fixed_context":"...","facts":[{"id":"f1","category":"real_behavior","content":"...","reveal_rule_id":"r-past","polite_cover":"..."}]}`;
         const raw = await this.callChatCompletion(
           input.systemPrompt,
-          [{ role: "user", content: `请为问题「${input.station1Problem}」生成 ${input.factsCount} 条隐藏事实 JSON。` }],
+          [
+            {
+              role: "user",
+              content: `请为问题「${input.station1Problem}」生成 ${input.factsCount} 条隐藏事实，严格按此 JSON 结构输出（不要额外解释）：${schemaHint}`,
+            },
+          ],
           { jsonMode: true },
         );
         const parsed = extractJsonObject<GeneratedPersona>(raw);
         if (parsed && parsed.persona_label && Array.isArray(parsed.facts) && parsed.facts.length > 0) {
           return parsed;
         }
-      } catch {
-        if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
+      } catch (err) {
+        this.handleGatewayFailure(err, "persona_gen");
       }
     }
     return deterministicPersonaGen(input);
@@ -287,8 +567,8 @@ export class LlmGateway {
         return await this.callChatCompletion(input.systemPrompt, [
           { role: "user", content: "请生成本次练习场的复盘。" },
         ]);
-      } catch {
-        if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
+      } catch (err) {
+        this.handleGatewayFailure(err, "debrief");
       }
     }
     return deterministicDebrief(input);
@@ -297,17 +577,27 @@ export class LlmGateway {
   async generateReview(input: ReviewLlmInput): Promise<PreviewModelOutput> {
     if (this.isLiveConfigured()) {
       try {
+        const dimIds = input.rubric.dimensions.map((d) => d.id).join(", ");
+        const schemaHint = `{"dimensions":[{"id":"<维度id，必须是 ${dimIds} 之一>","quality":0,"evidence":0,"reason":"一句话依据","missing":["缺项说明"]}],"missing_evidence_list":["最多5条去重缺项"],"encouragement":"一句具体肯定"}`;
+        const userPrompt = input.kidInput
+          ? `${input.kidInput}\n请严格按此 JSON 结构输出（只输出 JSON）：${schemaHint}`
+          : `请按量规预演评分，严格按此 JSON 结构输出（只输出 JSON）：${schemaHint}`;
         const raw = await this.callChatCompletion(
           input.systemPrompt,
-          [{ role: "user", content: input.kidInput || "请按量规预演评分，只输出 JSON。" }],
-          { jsonMode: true },
+          [{ role: "user", content: userPrompt }],
+          { jsonMode: true, maxTokens: 3072 },
         );
-        const parsed = extractJsonObject<PreviewModelOutput>(raw);
-        if (parsed && Array.isArray(parsed.dimensions) && Array.isArray(parsed.missing_evidence_list)) {
-          return parsed;
+        const parsed = extractJsonObject<Record<string, unknown>>(raw);
+        if (parsed && hasReviewDimensionsPayload(parsed)) {
+          return normalizePreviewOutput(parsed, input);
         }
-      } catch {
-        if (this.cfg.llmMode === "live") throw new Error("MODEL_UNAVAILABLE");
+        if (this.cfg.llmMode === "live") {
+          throw new LlmGatewayError("Preview JSON missing dimensions array", {
+            code: "MODEL_OUTPUT_INVALID",
+          });
+        }
+      } catch (err) {
+        this.handleGatewayFailure(err, "review");
       }
     }
     return deterministicReview(input);
@@ -320,15 +610,18 @@ export class LlmGateway {
       form.append("file", blob, filename || "audio.webm");
       form.append("model", this.cfg.asrModel);
       form.append("language", "zh");
-      const resp = await fetch(`${this.cfg.llmBaseUrl.replace(/\/$/, "")}/v1/audio/transcriptions`, {
+      const resp = await fetch(buildOpenAiEndpoint(this.cfg.llmBaseUrl, "/audio/transcriptions"), {
         method: "POST",
         headers: { Authorization: `Bearer ${this.cfg.llmApiKey}` },
         body: form,
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(this.cfg.llmTimeoutMs ?? 35000),
       });
       if (!resp.ok) {
-        const txt = await resp.text();
-        throw new Error(`ASR error (${resp.status}): ${txt}`);
+        const txt = sanitizeGatewayError(await resp.text(), this.cfg.llmApiKey);
+        throw new LlmGatewayError(`ASR error (${resp.status}): ${txt}`, {
+          status: resp.status,
+          code: "MODEL_UNAVAILABLE",
+        });
       }
       const data = (await resp.json()) as { text?: string; duration?: number; language?: string };
       return {
@@ -346,45 +639,331 @@ export class LlmGateway {
   }
 }
 
-// ==================== 文本与 @@meta 解析工具 ====================
+// ==================== 文本与 @@meta / JSON / HTML 容错解析工具 ====================
+
+function tryParseJsonLoose<T>(candidate: string): T | null {
+  try {
+    return JSON.parse(candidate) as T;
+  } catch {
+    // 容忍真实模型偶发尾随逗号（例如 {"a":1,}）
+    const withoutTrailingComma = candidate.replace(/,\s*([}\]])/g, "$1");
+    try {
+      return JSON.parse(withoutTrailingComma) as T;
+    } catch {
+      return null;
+    }
+  }
+}
+
+function findBalancedJsonObject(
+  src: string,
+  fromIndex = 0,
+): { json: string; start: number; end: number } | null {
+  let start = src.indexOf("{", fromIndex);
+  while (start !== -1) {
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = start; i < src.length; i++) {
+      const ch = src[i];
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === "\\") {
+          escaped = true;
+        } else if (ch === '"') {
+          inString = false;
+        }
+        continue;
+      }
+      if (ch === '"') {
+        inString = true;
+      } else if (ch === "{") {
+        depth += 1;
+      } else if (ch === "}") {
+        depth -= 1;
+        if (depth === 0) {
+          return { json: src.slice(start, i + 1), start, end: i + 1 };
+        }
+      }
+    }
+    start = src.indexOf("{", start + 1);
+  }
+  return null;
+}
+
+export function stripMetaLeak(text: string): string {
+  const lines = String(text || "")
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .filter((line) => !/^\s*(?:```[a-z]*\s*)?(?:\*\*|`)?@@meta\b/i.test(line));
+  // 清理因剥离 @@meta 而残留的尾部空代码块围栏
+  while (lines.length > 0 && /^\s*```(?:json)?\s*$/i.test(lines[lines.length - 1])) {
+    lines.pop();
+  }
+  return lines.join("\n").trim();
+}
 
 export function parseTextAndMeta<TMeta>(
   raw: string,
   fallbackMeta: () => TMeta,
+  normalize?: (parsed: Record<string, unknown>, fallback: TMeta) => TMeta,
 ): { text: string; meta: TMeta; raw: string } {
-  const lines = raw.trimEnd().split("\n");
-  for (let i = lines.length - 1; i >= 0; i--) {
-    const trimmed = lines[i].trim();
-    if (trimmed.startsWith("@@meta")) {
-      const jsonPart = trimmed.slice("@@meta".length).trim();
-      try {
-        const meta = JSON.parse(jsonPart) as TMeta;
-        const text = lines.slice(0, i).join("\n").trim();
-        return { text, meta, raw };
-      } catch {
-        break;
+  const cleaned = stripThinkBlocks(raw).replace(/\r\n/g, "\n");
+  const markerRe = /(?:^|\n)[ \t]*(?:```(?:json)?[ \t]*\n)?[ \t]*(?:\*\*|`)?@@meta(?:\*\*|`)?[ \t]*:?/gi;
+  let lastMatch: RegExpExecArray | null = null;
+  let m: RegExpExecArray | null;
+  while ((m = markerRe.exec(cleaned)) !== null) {
+    lastMatch = m;
+  }
+
+  if (lastMatch) {
+    const markerStart = lastMatch.index;
+    const afterMarkerIdx = lastMatch.index + lastMatch[0].length;
+    const balanced = findBalancedJsonObject(cleaned, afterMarkerIdx);
+    if (balanced) {
+      const parsedObj = tryParseJsonLoose<Record<string, unknown>>(balanced.json);
+      if (parsedObj && typeof parsedObj === "object" && !Array.isArray(parsedObj)) {
+        const beforeText = stripMetaLeak(cleaned.slice(0, markerStart));
+        const afterRemainder = stripMetaLeak(
+          cleaned
+            .slice(balanced.end)
+            .replace(/^\s*`{1,3}\s*/g, "")
+            .trim(),
+        );
+        const combinedText = [beforeText, afterRemainder].filter(Boolean).join("\n").trim();
+        const fallback = fallbackMeta();
+        const meta = normalize
+          ? normalize(parsedObj, fallback)
+          : ({ ...(fallback as Record<string, unknown>), ...parsedObj } as TMeta);
+        return { text: combinedText, meta, raw };
       }
     }
+    // 即使 @@meta JSON 损坏，也绝不把 @@meta 原文泄漏到正面文本
+    return { text: stripMetaLeak(cleaned.slice(0, markerStart)), meta: fallbackMeta(), raw };
   }
-  return { text: raw.trim(), meta: fallbackMeta(), raw };
+
+  return { text: stripMetaLeak(cleaned), meta: fallbackMeta(), raw };
 }
 
 export function extractJsonObject<T>(raw: string): T | null {
-  const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "");
-  try {
-    return JSON.parse(cleaned) as T;
-  } catch {
-    const start = cleaned.indexOf("{");
-    const end = cleaned.lastIndexOf("}");
-    if (start >= 0 && end > start) {
-      try {
-        return JSON.parse(cleaned.slice(start, end + 1)) as T;
-      } catch {
-        return null;
-      }
+  const cleaned = stripThinkBlocks(raw).replace(/\r\n/g, "\n").trim();
+  if (!cleaned) return null;
+
+  // 1. 直接解析整段（去外层围栏）
+  const strippedOuter = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  const direct = tryParseJsonLoose<T>(strippedOuter);
+  if (direct && typeof direct === "object") return direct;
+
+  // 2. 提取正文里任意 ```json ... ``` 或 ``` ... ``` 代码块
+  const fenceRe = /```(?:json)?\s*([\s\S]*?)```/gi;
+  let fm: RegExpExecArray | null;
+  while ((fm = fenceRe.exec(cleaned)) !== null) {
+    const inside = fm[1].trim();
+    const parsedFence = tryParseJsonLoose<T>(inside);
+    if (parsedFence && typeof parsedFence === "object") return parsedFence;
+    const bal = findBalancedJsonObject(inside, 0);
+    if (bal) {
+      const parsedBal = tryParseJsonLoose<T>(bal.json);
+      if (parsedBal && typeof parsedBal === "object") return parsedBal;
     }
-    return null;
   }
+
+  // 3. 平衡括号扫描所有候选对象，优先取可解析的第一个完整 JSON 对象
+  let cursor = 0;
+  while (cursor < cleaned.length) {
+    const bal = findBalancedJsonObject(cleaned, cursor);
+    if (!bal) break;
+    const parsedBal = tryParseJsonLoose<T>(bal.json);
+    if (parsedBal && typeof parsedBal === "object") return parsedBal;
+    cursor = bal.start + 1;
+  }
+  return null;
+}
+
+export function extractHtmlDocument(raw: string): string {
+  const cleaned = stripThinkBlocks(raw).replace(/\r\n/g, "\n").trim();
+  const fenceMatch = /```(?:html|htm)?\s*([\s\S]*?)```/i.exec(cleaned);
+  const candidate = fenceMatch ? fenceMatch[1].trim() : cleaned;
+  const docMatch = /<!doctype\s+html[\s\S]*?<\/html>/i.exec(candidate);
+  if (docMatch) return docMatch[0].trim();
+  const htmlMatch = /<html[\s\S]*?<\/html>/i.exec(candidate);
+  if (htmlMatch) return htmlMatch[0].trim();
+  return candidate;
+}
+
+function toStringArray(val: unknown, fallback: string[] = []): string[] {
+  if (!Array.isArray(val)) return [...fallback];
+  return val.map((v) => String(v ?? "").trim()).filter(Boolean);
+}
+
+export function normalizeExplainMeta(
+  parsed: Record<string, unknown>,
+  fallback: ExplainModelMeta,
+): ExplainModelMeta {
+  const rawLevel = Number(parsed.hint_level);
+  const hintLevel = Number.isFinite(rawLevel)
+    ? (Math.max(0, Math.min(3, Math.round(rawLevel))) as 0 | 1 | 2 | 3)
+    : fallback.hint_level;
+  return {
+    stuck_point_id:
+      parsed.stuck_point_id === null
+        ? null
+        : typeof parsed.stuck_point_id === "string" && parsed.stuck_point_id.trim()
+          ? parsed.stuck_point_id.trim()
+          : fallback.stuck_point_id,
+    hint_level: hintLevel,
+    card_ids: toStringArray(parsed.card_ids, fallback.card_ids),
+    route_to_arkhe:
+      typeof parsed.route_to_arkhe === "boolean" ? parsed.route_to_arkhe : fallback.route_to_arkhe,
+    ghostwrite_refused:
+      typeof parsed.ghostwrite_refused === "boolean"
+        ? parsed.ghostwrite_refused
+        : fallback.ghostwrite_refused,
+  };
+}
+
+const VALID_QUESTION_TYPE_SET = new Set<string>(QUESTION_TYPES);
+const VALID_STANCE_SET = new Set<string>(STANCE_LEVELS);
+const VALID_END_TYPE_SET = new Set<string>([
+  "turns_exhausted",
+  "all_revealed",
+  "kid_ends",
+  "patience_zero_streak",
+]);
+
+export function normalizeRoleplayMeta(
+  parsed: Record<string, unknown>,
+  fallback: RoleplayModelMeta,
+): RoleplayModelMeta {
+  const rawQt = typeof parsed.question_type === "string" ? parsed.question_type.trim() : "";
+  const questionType: QuestionType = VALID_QUESTION_TYPE_SET.has(rawQt)
+    ? (rawQt as QuestionType)
+    : fallback.question_type;
+  const rawPatience = Number(parsed.patience);
+  const patience = Number.isFinite(rawPatience) ? Math.max(0, Math.round(rawPatience)) : fallback.patience;
+  const rawEndType = typeof parsed.end_type === "string" ? parsed.end_type.trim() : "";
+  const endType: RoleplayEndType | null = VALID_END_TYPE_SET.has(rawEndType)
+    ? (rawEndType as RoleplayEndType)
+    : null;
+  const rawStance = typeof parsed.stance_claim === "string" ? parsed.stance_claim.trim() : "";
+  const stanceClaim = VALID_STANCE_SET.has(rawStance) ? (rawStance as StanceLevel) : undefined;
+  const keyClaim =
+    typeof parsed.key_claim === "string" && parsed.key_claim.trim()
+      ? parsed.key_claim.trim()
+      : parsed.key_claim === null
+        ? null
+        : undefined;
+
+  return {
+    question_type: questionType,
+    topic_fact_ids: toStringArray(parsed.topic_fact_ids, fallback.topic_fact_ids),
+    revealed: toStringArray(parsed.revealed, []),
+    partial: toStringArray(parsed.partial, []),
+    patience,
+    ended: typeof parsed.ended === "boolean" ? parsed.ended : fallback.ended,
+    end_type: endType,
+    break: typeof parsed.break === "boolean" ? parsed.break : fallback.break,
+    ...(stanceClaim !== undefined ? { stance_claim: stanceClaim } : {}),
+    ...(keyClaim !== undefined ? { key_claim: keyClaim } : {}),
+  };
+}
+
+export function normalizeTwinMeta(
+  parsed: Record<string, unknown>,
+  fallback: TwinModelMeta,
+): TwinModelMeta {
+  const rawStance = typeof parsed.stance_claim === "string" ? parsed.stance_claim.trim() : "";
+  const stanceClaim = VALID_STANCE_SET.has(rawStance) ? (rawStance as StanceLevel) : undefined;
+  return {
+    cites: toStringArray(parsed.cites, fallback.cites),
+    refused: typeof parsed.refused === "boolean" ? parsed.refused : fallback.refused,
+    ...(stanceClaim !== undefined ? { stance_claim: stanceClaim } : {}),
+    ...(typeof parsed.key_claim === "string"
+      ? { key_claim: parsed.key_claim }
+      : parsed.key_claim === null
+        ? { key_claim: null }
+        : {}),
+  };
+}
+
+function extractRawReviewDimensions(parsed: Record<string, unknown>): Array<Record<string, unknown>> {
+  for (const key of ["dimensions", "dimension_scores", "scores", "rubric_dimensions", "items"]) {
+    const val = parsed[key];
+    if (Array.isArray(val) && val.length > 0) {
+      return val.filter((d): d is Record<string, unknown> => Boolean(d && typeof d === "object"));
+    }
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      const entries = Object.entries(val as Record<string, unknown>)
+        .filter(([, v]) => Boolean(v && typeof v === "object"))
+        .map(([k, v]) => ({ id: k, ...(v as Record<string, unknown>) }));
+      if (entries.length > 0) return entries;
+    }
+  }
+  return [];
+}
+
+function hasReviewDimensionsPayload(parsed: Record<string, unknown>): boolean {
+  return extractRawReviewDimensions(parsed).length > 0;
+}
+
+export function normalizePreviewOutput(
+  parsed: Record<string, unknown>,
+  input: ReviewLlmInput,
+): PreviewModelOutput {
+  const fallback = deterministicReview(input);
+  const rawDims = extractRawReviewDimensions(parsed);
+
+  const dimsByKey = new Map<string, Record<string, unknown>>();
+  for (const d of rawDims) {
+    if (!d || typeof d !== "object") continue;
+    if (typeof d.id === "string" && d.id.trim()) dimsByKey.set(d.id.trim(), d);
+    if (typeof d.name === "string" && d.name.trim()) dimsByKey.set(d.name.trim(), d);
+  }
+  const fallbackById = new Map(fallback.dimensions.map((d) => [d.id, d]));
+
+  const normalizedDims: PreviewDimensionScore[] = input.rubric.dimensions.map((spec) => {
+    const fb = fallbackById.get(spec.id) || {
+      id: spec.id,
+      quality: 1 as const,
+      evidence: 0 as const,
+      reason: "按当前材料暂给保守预估分。",
+      missing: [spec.missing_hint[input.track]],
+    };
+    const raw = dimsByKey.get(spec.id) || dimsByKey.get(spec.name);
+    if (!raw) return fb;
+
+    const qNum = Number(raw.quality);
+    const eNum = Number(raw.evidence);
+    const quality = (Number.isFinite(qNum)
+      ? Math.max(0, Math.min(3, Math.round(qNum)))
+      : fb.quality) as 0 | 1 | 2 | 3;
+    const evidence = (Number.isFinite(eNum)
+      ? Math.max(0, Math.min(2, Math.round(eNum)))
+      : fb.evidence) as 0 | 1 | 2;
+    const reason =
+      typeof raw.reason === "string" && raw.reason.trim() ? raw.reason.trim() : fb.reason;
+    const missing = toStringArray(raw.missing, fb.missing);
+    return { id: spec.id, quality, evidence, reason, missing };
+  });
+
+  const combinedMissing = Array.from(
+    new Set([
+      ...toStringArray(parsed.missing_evidence_list, []),
+      ...normalizedDims.flatMap((d) => d.missing),
+    ]),
+  ).slice(0, 5);
+
+  const encouragement =
+    typeof parsed.encouragement === "string" && parsed.encouragement.trim()
+      ? parsed.encouragement.trim()
+      : fallback.encouragement;
+
+  return {
+    dimensions: normalizedDims,
+    missing_evidence_list: combinedMissing,
+    encouragement,
+  };
 }
 
 // ==================== 确定性契约策略引擎（无外部密钥可 100% 跑通契约与黄金集） ====================
@@ -660,16 +1239,17 @@ export function classifyQuestionType(
 function matchTopicFacts(
   message: string,
   history: Array<{ speaker: string; text: string }>,
-  facts: HiddenFactSpec[],
+  facts: HiddenFactSpec[] = [],
   revealed: Set<string>,
   partial: Set<string>,
 ): string[] {
+  const safeFacts = Array.isArray(facts) ? facts : [];
   const m = message;
   const lastRole = [...history].reverse().find((h) => h.speaker === "role")?.text || "";
   const matched: string[] = [];
 
   // 如果已有 partial 事实且孩子在追问它，优先命中该 partial 事实
-  for (const f of facts) {
+  for (const f of safeFacts) {
     if (partial.has(f.id) && !revealed.has(f.id)) {
       if (/(怎么回事|为什么|不太方便|手机|妈妈|顾虑|担心|怕)/.test(m)) {
         matched.push(f.id);
@@ -678,7 +1258,7 @@ function matchTopicFacts(
   }
   if (matched.length > 0) return matched;
 
-  for (const f of facts) {
+  for (const f of safeFacts) {
     if (revealed.has(f.id)) continue;
     const cat = f.category;
     const c = f.content;

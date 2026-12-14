@@ -71,19 +71,15 @@ async function parseSseStream(
   let buffer = '';
   let currentEvent = 'message';
 
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
+  const processLines = (lines: string[]) => {
     for (const rawLine of lines) {
       const line = rawLine.trimEnd();
+      if (line.startsWith(':')) continue;
       if (line.startsWith('event:')) {
         currentEvent = line.slice(6).trim();
       } else if (line.startsWith('data:')) {
         const rawData = line.slice(5).trim();
-        if (!rawData) continue;
+        if (!rawData || rawData === '[DONE]') continue;
         try {
           onEvent(currentEvent, JSON.parse(rawData));
         } catch {
@@ -93,6 +89,21 @@ async function parseSseStream(
         currentEvent = 'message';
       }
     }
+  };
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    // 防止代理将 data: {...}data: [DONE] 粘包到同一行
+    const normalized = buffer.replace(/\r\n/g, '\n').replace(/(?!^)(data:\s*\[DONE\])/g, '\n$1');
+    const lines = normalized.split('\n');
+    buffer = lines.pop() ?? '';
+    processLines(lines);
+  }
+  const trailing = (buffer + decoder.decode()).trim();
+  if (trailing) {
+    processLines(trailing.replace(/\r\n/g, '\n').split('\n'));
   }
 }
 

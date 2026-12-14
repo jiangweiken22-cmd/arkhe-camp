@@ -25,9 +25,8 @@
     min-height: 0;
   }
 
-  /* 页签 1：共享队列 + 地铁图 + 卡住分排序 */
+  /* 页签 1：共享队列 + 地铁图 + 卡住分排序（仅在激活时 display: grid，避免覆盖 .desk-pane { display: none }） */
   .queue-layout {
-    display: grid;
     grid-template-columns: 280px minmax(0, 1fr);
     min-height: 0;
   }
@@ -72,9 +71,8 @@
     background: var(--surface);
   }
 
-  /* 页签 2：举手接力（对话与作品并排） */
+  /* 页签 2：举手接力（对话与作品并排；激活态由 #dtab-hands:checked 控制 display: grid） */
   .hands-layout {
-    display: grid;
     grid-template-columns: 380px minmax(0, 1fr);
     min-height: 0;
   }
@@ -178,6 +176,10 @@
 
     .rv-shell {
       height: auto;
+    }
+
+    .desk-tabs {
+      flex-wrap: wrap;
     }
   }
 </style>
@@ -328,7 +330,7 @@
       <footer class="sheet-foot">
         <div class="composer">
           <textarea rows="1" placeholder="直接给林小满发消息…"></textarea>
-          <button class="btn btn-primary btn-icon" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+          <button class="btn btn-ink btn-icon" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
         </div>
       </footer>
     </section>

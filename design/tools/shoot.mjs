@@ -164,7 +164,30 @@ const CHECK = `((full) => {
     }
   }
   if (!full && signal.length > 2) {
-    issues.push({ kind: 'signal-over-2', sel: 'body', detail: signal.length + ' 处：' + signal.join(' | ') });
+    // 多视角对比展示页（如 metro-views.html 同时并排展示 3 个独立视角的 .view-panel）：按每个独立视角分别校验 ≤2
+    const panels = [...document.querySelectorAll('.views-grid > .view-panel')];
+    if (panels.length > 1) {
+      for (const panel of panels) {
+        const panelSignals = [];
+        for (const el of panel.querySelectorAll('*')) {
+          const tag = el.tagName.toLowerCase();
+          const isSvg = tag === 'svg';
+          const inSvg = !isSvg && !!el.closest('svg');
+          const cs = getComputedStyle(el);
+          if (!shown(cs)) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) continue;
+          const colors = [cs.backgroundColor, cs.color, cs.borderTopColor, cs.borderLeftColor];
+          if (isSvg || inSvg) colors.push(cs.fill, cs.stroke);
+          if (colors.includes(SIGNAL)) panelSignals.push(path(el));
+        }
+        if (panelSignals.length > 2) {
+          issues.push({ kind: 'signal-over-2', sel: path(panel), detail: panelSignals.length + ' 处：' + panelSignals.join(' | ') });
+        }
+      }
+    } else {
+      issues.push({ kind: 'signal-over-2', sel: 'body', detail: signal.length + ' 处：' + signal.join(' | ') });
+    }
   }
   for (const el of document.querySelectorAll('button, .btn, .tabbar label, .seg label, .ev-slot, summary, .fab')) {
     const cs = getComputedStyle(el);
@@ -192,18 +215,7 @@ const CHECK = `((full) => {
     if (!kc.querySelector('.checkit')) issues.push({ kind: 'kc-no-checkit', sel: path(kc), detail: '缺「验一验」' });
   }
 
-  // 实际渲染用的字体（不是 CSS 里写的首选字体）：截图是验收证据，要说清是哪套字
-  const fontsFor = async (expr) => {
-    const ev = await S('Runtime.evaluate', { expression: expr, returnByValue: false });
-    if (!ev.result.objectId) return null;
-    const { nodeId } = await S('DOM.requestNode', { objectId: ev.result.objectId });
-    const { fonts } = await S('CSS.getPlatformFontsForNode', { nodeId });
-    return fonts.map((f) => f.familyName + '×' + f.glyphCount).join('、') || null;
-  };
-  const LEAF = "(() => { for (const el of document.querySelectorAll('body *')) { if (!el.children.length && el.textContent.trim() && el.getBoundingClientRect().width > 0) return el; } return null; })()";
-  const fonts = { body: await fontsFor(LEAF), quote: await fontsFor("document.querySelector('.quote, .serif')") };
-
-  return { issues, checked, tap, signal: signal.length, fonts };
+  return { issues, checked, tap, signal: signal.length };
 })`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -336,7 +348,26 @@ async function main() {
       returnByValue: true,
       awaitPromise: true,
     });
-    const { issues, checked, tap, signal, fonts } = check.result.value;
+    const { issues, checked, tap, signal } = check.result.value;
+    // 实际渲染用的字体（Node 侧通过 CDP 查询平台字体；需先 DOM.getDocument 让当前文档进入 DOM 树）
+    await S('DOM.getDocument', { depth: 0 });
+    const fontsFor = async (expr) => {
+      try {
+        const ev = await S('Runtime.evaluate', { expression: expr, returnByValue: false });
+        if (!ev.result || !ev.result.objectId) return null;
+        const { nodeId } = await S('DOM.requestNode', { objectId: ev.result.objectId });
+        if (!nodeId) return null;
+        const { fonts } = await S('CSS.getPlatformFontsForNode', { nodeId });
+        return fonts.map((f) => f.familyName + '×' + f.glyphCount).join('、') || null;
+      } catch {
+        return null;
+      }
+    };
+    const LEAF = "(() => { for (const el of document.querySelectorAll('body *')) { if (!el.children.length && el.textContent.trim() && el.getBoundingClientRect().width > 0) return el; } return null; })()";
+    const fonts = {
+      body: await fontsFor(LEAF),
+      quote: await fontsFor("document.querySelector('.quote, .serif')"),
+    };
     const params = { format: 'png', captureBeyondViewport: !!shot.full };
     if (shot.full) {
       const m = await S('Page.getLayoutMetrics');

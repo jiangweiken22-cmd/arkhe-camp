@@ -38,7 +38,7 @@ import {
 } from "../../contracts/tutor-api.js";
 import { classifyStanceTriggers } from "./d6-stance.js";
 import { TutorHttpError } from "./engine.js";
-import { classifyQuestionType, type LlmGateway } from "./llm.js";
+import { classifyQuestionType, stripMetaLeak, type LlmGateway } from "./llm.js";
 import {
   PocketBaseClient,
   escapePbFilter,
@@ -1102,8 +1102,8 @@ export class D6ModuleService {
       text: String(m.text || ""),
     }));
 
-    // 渲染 prompt-twin@0.1.0（live 模式可走网关，校验不通过仍被服务端替换为固定拒答语）
-    this.prompts.render("prompt-twin", {
+    // 渲染 prompt-twin@0.1.0（live 模式走真大模型并叠加服务端硬校验，未通过或越界一律替换为固定拒答语）
+    const { rendered: twinPrompt } = this.prompts.render("prompt-twin", {
       persona_label: twin.persona_label,
       quotes_json: JSON.stringify(twin.quotes || []),
       facts_json: JSON.stringify(twin.facts || []),
@@ -1113,7 +1113,7 @@ export class D6ModuleService {
       history: JSON.stringify(history.slice(-8)),
     });
 
-    const out = generateGroundedTwinReply({
+    const deterministicOut = generateGroundedTwinReply({
       personaLabel: twin.persona_label,
       quotes: twin.quotes || [],
       facts: twin.facts || [],
@@ -1122,6 +1122,58 @@ export class D6ModuleService {
       message: req.message,
       history,
     });
+
+    let out = deterministicOut;
+    if (this.llm.isLiveConfigured()) {
+      try {
+        const llmRes = await this.llm.generateTwinTurn({
+          systemPrompt: twinPrompt,
+          history,
+          kidMessage: req.message,
+        });
+        const cleanReply = stripMetaLeak(llmRes.text);
+        const validIds = [
+          ...(twin.quotes || []).map((q) => q.id),
+          ...(twin.facts || []).map((f) => f.id),
+        ];
+        const citeCheck = validateTwinCitations(llmRes.meta.cites, validIds);
+        const shouldForceRefuse =
+          deterministicOut.refused ||
+          llmRes.meta.refused ||
+          !citeCheck.valid ||
+          !cleanReply ||
+          cleanReply.includes(TWIN_REFUSAL_PHRASE);
+
+        if (shouldForceRefuse) {
+          out = {
+            ...deterministicOut,
+            reply: TWIN_REFUSAL_PHRASE,
+            refused: true,
+            cites: [],
+            invalidCitesRejected: !llmRes.meta.refused && !citeCheck.valid,
+          };
+        } else {
+          const guardedReply =
+            deterministicOut.lockedBy &&
+            /(一定会买|肯定会买|太棒了我会买|我一定会用|绝对会买)/.test(cleanReply)
+              ? DEFAULT_TWIN_STANCE.locks.find((l) => l.trigger === deterministicOut.lockedBy)?.say ||
+                cleanReply
+              : cleanReply;
+          out = {
+            ...deterministicOut,
+            reply: guardedReply,
+            refused: false,
+            cites: citeCheck.acceptedCites,
+            invalidCitesRejected: false,
+          };
+        }
+      } catch (err) {
+        if (this.llm.getMode() === "live") {
+          throw new TutorHttpError(503, "MODEL_UNAVAILABLE", "真大模型分身对话暂不可用");
+        }
+        out = deterministicOut;
+      }
+    }
 
     const toAsk = Array.isArray(twin.to_ask_list) ? [...twin.to_ask_list] : [];
     let addedToAsk = false;
@@ -1417,18 +1469,45 @@ export class D6ModuleService {
         throw new TutorHttpError(400, "VALIDATION_ERROR", "prompt_blocks 至少需要填写一项积木或 raw_prompt");
       }
       const sample = req.sample_input?.trim() || project.title;
-      outputText = runPromptAgainstQuestion(assembled, sample);
+      if (this.llm.isLiveConfigured()) {
+        try {
+          outputText = await this.llm.generateBuildPromptOutput(assembled, sample);
+        } catch {
+          if (this.llm.getMode() === "live") {
+            throw new TutorHttpError(503, "MODEL_UNAVAILABLE", "造物台提示词运行暂不可用");
+          }
+          outputText = runPromptAgainstQuestion(assembled, sample);
+        }
+      } else {
+        outputText = runPromptAgainstQuestion(assembled, sample);
+      }
     } else if (req.zone === "ab_compare") {
       const variants = req.variants || [];
       if (variants.length < 2 || variants.length > 3) {
         throw new TutorHttpError(400, "VALIDATION_ERROR", "对照实验需要 2–3 版提示词");
       }
       const sample = req.sample_input?.trim() || project.title;
-      variantOutputs = variants.map((v) => ({
-        label: v.label,
-        prompt: v.prompt,
-        output: runPromptAgainstQuestion(v.prompt, sample),
-      }));
+      if (this.llm.isLiveConfigured()) {
+        variantOutputs = await Promise.all(
+          variants.map(async (v) => {
+            try {
+              const out = await this.llm.generateBuildPromptOutput(v.prompt, sample);
+              return { label: v.label, prompt: v.prompt, output: out };
+            } catch {
+              if (this.llm.getMode() === "live") {
+                throw new TutorHttpError(503, "MODEL_UNAVAILABLE", "造物台对照实验暂不可用");
+              }
+              return { label: v.label, prompt: v.prompt, output: runPromptAgainstQuestion(v.prompt, sample) };
+            }
+          }),
+        );
+      } else {
+        variantOutputs = variants.map((v) => ({
+          label: v.label,
+          prompt: v.prompt,
+          output: runPromptAgainstQuestion(v.prompt, sample),
+        }));
+      }
     } else if (req.zone === "prototype") {
       if (req.sketch_image) {
         // 多模态草图转界面：先产出结构化布局 JSON，再生成单页 HTML（§D.7）
@@ -1447,24 +1526,82 @@ export class D6ModuleService {
           ],
         };
       }
-      const candidateHtml =
-        req.raw_html_override ||
-        buildControlledPrototypeHtml(
+      if (req.raw_html_override) {
+        const htmlCheck = validateBuildHtml(req.raw_html_override);
+        if (!htmlCheck.safe) {
+          throw new TutorHttpError(
+            422,
+            "UNSAFE_BUILD_OUTPUT",
+            `生成的原型 HTML 未通过安全检查：${htmlCheck.violations.join("；")}`,
+            { violations: htmlCheck.violations },
+          );
+        }
+        html = htmlCheck.sanitized_html;
+      } else if (this.llm.isLiveConfigured()) {
+        let candidateHtml = "";
+        let htmlCheck = { safe: false, violations: ["未生成原型"], sanitized_html: "" };
+        try {
+          candidateHtml = await this.llm.generateBuildPrototypeHtml({
+            title: project.title,
+            brief: req.prototype_brief || project.title,
+            revisionNote: req.revision_note,
+            layoutJson,
+          });
+          htmlCheck = validateBuildHtml(candidateHtml);
+          if (!htmlCheck.safe) {
+            // 真模型偶发插入外链字体/CDN 时自动带违规项修复重试一次
+            candidateHtml = await this.llm.generateBuildPrototypeHtml({
+              title: project.title,
+              brief: req.prototype_brief || project.title,
+              revisionNote: req.revision_note,
+              layoutJson,
+              repairViolations: htmlCheck.violations,
+            });
+            htmlCheck = validateBuildHtml(candidateHtml);
+          }
+        } catch {
+          if (this.llm.getMode() === "live") {
+            throw new TutorHttpError(503, "MODEL_UNAVAILABLE", "造物台微原型生成暂不可用");
+          }
+        }
+        if (htmlCheck.safe) {
+          html = htmlCheck.sanitized_html;
+        } else if (this.llm.getMode() === "live") {
+          throw new TutorHttpError(
+            422,
+            "UNSAFE_BUILD_OUTPUT",
+            `生成的原型 HTML 未通过安全检查：${htmlCheck.violations.join("；")}`,
+            { violations: htmlCheck.violations },
+          );
+        } else {
+          const fallbackCheck = validateBuildHtml(
+            buildControlledPrototypeHtml(
+              project.title,
+              req.prototype_brief || project.title,
+              layoutJson,
+              req.revision_note,
+            ),
+          );
+          html = fallbackCheck.sanitized_html;
+        }
+      } else {
+        const candidateHtml = buildControlledPrototypeHtml(
           project.title,
           req.prototype_brief || project.title,
           layoutJson,
           req.revision_note,
         );
-      const htmlCheck = validateBuildHtml(candidateHtml);
-      if (!htmlCheck.safe) {
-        throw new TutorHttpError(
-          422,
-          "UNSAFE_BUILD_OUTPUT",
-          `生成的原型 HTML 未通过安全检查：${htmlCheck.violations.join("；")}`,
-          { violations: htmlCheck.violations },
-        );
+        const htmlCheck = validateBuildHtml(candidateHtml);
+        if (!htmlCheck.safe) {
+          throw new TutorHttpError(
+            422,
+            "UNSAFE_BUILD_OUTPUT",
+            `生成的原型 HTML 未通过安全检查：${htmlCheck.violations.join("；")}`,
+            { violations: htmlCheck.violations },
+          );
+        }
+        html = htmlCheck.sanitized_html;
       }
-      html = htmlCheck.sanitized_html;
     } else if (req.zone === "tool_card") {
       const cards = req.tool_cards || [];
       if (cards.length === 0) {

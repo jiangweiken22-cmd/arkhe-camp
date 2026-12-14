@@ -1720,6 +1720,23 @@ svg {
   background: var(--surface);
 }
 
+@media (max-width: 699px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: var(--sp-2);
+    column-gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+  }
+  .topbar .grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .topbar .btn,
+  .topbar .seg {
+    max-width: 100%;
+  }
+}
+
 .brand {
   display: flex;
   align-items: center;
