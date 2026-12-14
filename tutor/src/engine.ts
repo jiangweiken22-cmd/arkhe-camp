@@ -759,7 +759,13 @@ export class TutorEngine {
       max_turns: diffSpec.max_turns,
       total_facts_count: facts.length,
       coach_nudges: diffSpec.coach_nudges,
-      ...(role.stance ? { initial_stance: role.stance.initial } : {}),
+      ...(role.stance
+        ? {
+            initial_stance: role.stance.initial,
+            stance_ladder: [...role.stance.ladder],
+            ceiling_without_evidence: role.stance.ceiling_without_evidence,
+          }
+        : {}),
       practice_only: true,
     };
   }
@@ -1047,6 +1053,12 @@ export class TutorEngine {
             stance_locked_by: stanceLockedBy ?? null,
             stance_key_used: stanceKeyUsed ?? null,
             stance_mismatch: Boolean(stanceMismatchFlag),
+            lock_notice:
+              lockOverrideSay ||
+              (stanceLockedBy
+                ? role.stance?.locks.find((l) => l.trigger === stanceLockedBy)?.say ??
+                  `触发防备锁（${stanceLockedBy}）：对方态度未松动`
+                : null),
           }
         : {}),
     };

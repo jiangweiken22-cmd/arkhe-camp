@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import type { StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { STANCE_LABELS } from '@/data/d6Builtins';
+import { isPbAuthenticated } from '@/services/pb';
 import {
   generateRealPersonTwin,
   lockPredictionOnApi,
@@ -253,7 +254,9 @@ export const TwinCalibrationPanel: React.FC<TwinCalibrationPanelProps> = ({
             ? [...activeTwin.pending_questions, res.addedPendingQuestion]
             : activeTwin.pending_questions,
       };
-      saveLocalTwin(nextTwin);
+      if (!isPbAuthenticated()) {
+        saveLocalTwin(nextTwin);
+      }
       onTwinUpdated(nextTwin);
     } finally {
       setSendingChat(false);

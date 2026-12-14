@@ -162,17 +162,15 @@ export function evaluatePublishGate(item: ContentItemWrapper): PublishGateResult
   } else if (item.content_type === 'lecture') {
     const lec = item.payload as LectureData;
     const acts = Array.isArray(lec.acts) ? lec.acts : [];
-    if (acts.length === 0 || acts.length > 3) {
-      reasons.push(`互动讲堂应包含 1–3 幕，当前为 ${acts.length} 幕`);
+    if (acts.length === 0 || acts.length > 5) {
+      reasons.push(`互动讲堂应包含 1–5 幕，当前为 ${acts.length} 幕`);
     }
     acts.forEach((act, idx) => {
-      if (!act.narration || act.narration.trim().length === 0) {
-        reasons.push(`第 ${idx + 1} 幕缺少讲解词（narration）`);
-      } else if (act.narration.trim().length > 120) {
-        reasons.push(`第 ${idx + 1} 幕讲解词 ${act.narration.trim().length} 字，超过 120 字上限`);
-      }
-      if (!act.classmate_question || !act.classmate_question.trim()) {
-        reasons.push(`第 ${idx + 1} 幕缺少「会问傻问题的同学」追问（classmate_question）`);
+      const narration = (act.narration || '').trim();
+      if (narration.length === 0) {
+        reasons.push(`第 ${idx + 1} 幕缺少讲解词（narration / explain_md）`);
+      } else if (narration.length > 160) {
+        reasons.push(`第 ${idx + 1} 幕讲解词 ${narration.length} 字，超过单幕长度上限`);
       }
       if (!act.do_step || !act.do_step.instruction?.trim()) {
         reasons.push(`第 ${idx + 1} 幕缺少造物台动手步骤（do_step），讲堂不得连续播放`);

@@ -74,44 +74,38 @@ export async function createReceiptInvite(params: {
   speakerLabel: string;
 }): Promise<EvidenceReceiptRecord> {
   if (isPbAuthenticated()) {
-    for (const ep of [`${TUTOR_API_URL}/api/receipts`, `${TUTOR_API_URL}/receipts`]) {
-      try {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({
-            evidence_id: params.evidenceId,
-            submission_id: params.submissionId,
-            project_id: params.projectId,
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            id?: string;
-            token: string;
-            receipt_url?: string;
-            expires_at: string;
-            status?: EvidenceReceiptRecord['status'];
-          };
-          const token = data.token;
-          const url = data.receipt_url || `${window.location.origin}/receipt/${encodeURIComponent(token)}`;
-          return {
-            id: data.id || `rcpt-${Date.now()}`,
-            evidence_id: params.evidenceId,
-            token,
-            receipt_url: url,
-            expires_at: data.expires_at,
-            status: data.status || 'pending',
-          };
-        }
-        if (res.status !== 404) {
-          const txt = await res.text();
-          throw new Error(`生成受访者回执失败 (${res.status}): ${txt}`);
-        }
-      } catch (err) {
-        if (err instanceof Error && err.message.startsWith('生成受访者回执失败')) throw err;
-      }
+    const res = await fetch(`${TUTOR_API_URL}/receipts`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        evidence_id: params.evidenceId,
+      }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`生成受访者回执失败 (${res.status}): ${txt}`);
     }
+    const data = (await res.json()) as {
+      receipt_id?: string;
+      id?: string;
+      token: string;
+      public_path?: string;
+      receipt_url?: string;
+      expires_at: string;
+      status?: EvidenceReceiptRecord['status'];
+    };
+    const token = data.token;
+    const url =
+      data.receipt_url ||
+      `${window.location.origin}${data.public_path || `/receipt/${encodeURIComponent(token)}`}`;
+    return {
+      id: data.receipt_id || data.id || `rcpt-${Date.now()}`,
+      evidence_id: params.evidenceId,
+      token,
+      receipt_url: url,
+      expires_at: data.expires_at,
+      status: data.status || 'pending',
+    };
   }
 
   // 演示 / 后端暂未启用回执路由时的本地 72h 一次性回执存储（使 /receipt/:token 完整可走通）
@@ -149,30 +143,43 @@ function isLocalDemoToken(token: string): boolean {
   return /^(demo|expired|used|rcpt_)/.test(token);
 }
 
+function normalizePublicReceipt(token: string, raw: Record<string, unknown>): PublicReceiptView {
+  return {
+    token: String(raw.token || token),
+    status: String(raw.status || 'pending') as PublicReceiptView['status'],
+    kid_name: String(raw.kid_name || '同学'),
+    project_title: String(raw.project_title || '源点少年调研项目'),
+    project_vision: String(
+      raw.project_vision || '从真实生活烦恼出发，用真人原话与动手实验打磨作品。',
+    ),
+    evidence_summary: String(raw.evidence_summary || '真实访谈 / 试用记录确认'),
+    original_quote: String(raw.original_quote ?? raw.quoted_text ?? ''),
+    speaker_label: String(raw.speaker_label ?? raw.speaker ?? '受访者'),
+    expires_at: String(raw.expires_at || new Date(Date.now() + 72 * 3600 * 1000).toISOString()),
+    respondent_quote: raw.respondent_quote ? String(raw.respondent_quote) : undefined,
+    want_score: typeof raw.want_score === 'number' && raw.want_score > 0 ? raw.want_score : null,
+    confirmed_at: raw.confirmed_at ? String(raw.confirmed_at) : undefined,
+  };
+}
+
 export async function fetchPublicReceipt(token: string): Promise<PublicReceiptView> {
-  // 真实远端令牌优先请求导师服务公开接口（无需登录）；本地演示令牌直接走本地存储避免无后端报错
+  // 真实远端令牌直接请求导师服务公开接口（无需登录）；本地演示令牌走本地存储
   if (!isLocalDemoToken(token)) {
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2200);
-      const res = await fetch(`${TUTOR_API_URL}/receipts/${encodeURIComponent(token)}`, {
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        return (await res.json()) as PublicReceiptView;
-      }
-      if (res.status === 410) {
-        return {
-          ...DEMO_FALLBACK_RECEIPT,
-          token,
-          status: 'expired',
-          expires_at: new Date(Date.now() - 3600 * 1000).toISOString(),
-        };
-      }
-    } catch {
-      // 回退至本地演示存储
+    const res = await fetch(`${TUTOR_API_URL}/receipts/${encodeURIComponent(token)}`);
+    if (res.ok) {
+      const data = (await res.json()) as Record<string, unknown>;
+      return normalizePublicReceipt(token, data);
     }
+    if (res.status === 410) {
+      return {
+        ...DEMO_FALLBACK_RECEIPT,
+        token,
+        status: 'expired',
+        expires_at: new Date(Date.now() - 3600 * 1000).toISOString(),
+      };
+    }
+    const errData = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(errData?.error?.message || `无法加载回执链接 (HTTP ${res.status})`);
   }
 
   const store = readJsonStore<LocalReceiptStore>(RECEIPTS_STORAGE_KEY, {});
@@ -216,31 +223,21 @@ export async function submitPublicReceipt(
   },
 ): Promise<PublicReceiptView> {
   if (!isLocalDemoToken(token)) {
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3000);
-      const res = await fetch(`${TUTOR_API_URL}/receipts/${encodeURIComponent(token)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          confirmed: payload.confirmed,
-          status: payload.confirmed ? 'confirmed' : 'denied',
-          respondent_quote: (payload.respondent_quote || '').trim().slice(0, 60),
-          want_score: payload.want_score ?? null,
-        }),
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        return (await res.json()) as PublicReceiptView;
-      }
-      if (res.status === 400 || res.status === 403 || res.status === 409 || res.status === 410) {
-        const data = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-        throw new Error(data?.error?.message || `无法提交回执 (HTTP ${res.status})`);
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith('无法提交回执')) throw err;
+    const res = await fetch(`${TUTOR_API_URL}/receipts/${encodeURIComponent(token)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        confirmed: payload.confirmed,
+        respondent_quote: (payload.respondent_quote || '').trim().slice(0, 60),
+        want_score: payload.want_score ?? null,
+      }),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as Record<string, unknown>;
+      return normalizePublicReceipt(token, data);
     }
+    const data = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(data?.error?.message || `无法提交回执 (HTTP ${res.status})`);
   }
 
   const store = readJsonStore<LocalReceiptStore>(RECEIPTS_STORAGE_KEY, {});
@@ -285,24 +282,52 @@ export async function generateRealPersonTwin(params: {
   quotes: Array<{ text: string; evidenceId?: string; verified?: boolean }>;
 }): Promise<RealPersonTwin> {
   if (isPbAuthenticated()) {
-    try {
-      const res = await fetch(`${TUTOR_API_URL}/api/tutor/twin/generate`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({
-          project_id: params.projectId,
-          persona_label: params.personaLabel,
-          quotes: params.quotes,
-        }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as RealPersonTwin;
-        saveLocalTwin(data);
-        return data;
-      }
-    } catch {
-      // 回退本地基于原话抽取
+    const res = await fetch(`${TUTOR_API_URL}/twins`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        persona_label: params.personaLabel,
+        quotes: params.quotes
+          .filter((q) => q.text.trim().length > 0)
+          .map((q) => ({
+            text: q.text.trim(),
+            source_evidence_id: q.evidenceId,
+          })),
+      }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`创建真人分身失败 (${res.status}): ${txt}`);
     }
+    const raw = (await res.json()) as {
+      id: string;
+      project_id: string;
+      persona_label: string;
+      quotes: Array<{ id: string; text: string; source_evidence_id?: string }>;
+      facts: Array<{ id: string; content?: string; text?: string; quote_ids?: string[] }>;
+      unknowns?: string[];
+      to_ask_list?: string[];
+      current_stance?: StanceLevel;
+    };
+    const today = new Date().toISOString().slice(0, 10);
+    return {
+      id: raw.id,
+      project_id: raw.project_id,
+      persona_label: raw.persona_label,
+      source_speaker: params.speakerLabel,
+      quotes: raw.quotes || [],
+      facts: (raw.facts || []).map((f) => ({
+        id: f.id,
+        text: f.content ?? f.text ?? '',
+        quote_ids: f.quote_ids ?? [],
+      })),
+      unknowns: raw.unknowns ?? [],
+      pending_questions: raw.to_ask_list ?? [],
+      stance: raw.current_stance ?? 'indifferent',
+      created_at: today,
+      updated_at: today,
+    };
   }
 
   const cleanQuotes = params.quotes
@@ -348,22 +373,37 @@ export async function sendTwinChatTurn(params: {
   const { twin, message } = params;
 
   if (isPbAuthenticated() && !twin.id.startsWith('twin-')) {
-    try {
-      const res = await fetch(`${TUTOR_API_URL}/api/tutor/twin/chat`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ twin_id: twin.id, message }),
-      });
-      if (res.ok) {
-        return (await res.json()) as {
-          reply: TwinChatMessage;
-          nextStance: StanceLevel;
-          addedPendingQuestion: string | null;
-        };
-      }
-    } catch {
-      // 回退确定性引用约束模拟
+    const res = await fetch(`${TUTOR_API_URL}/twins/${encodeURIComponent(twin.id)}/chat`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ message }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`分身对话失败 (${res.status}): ${txt}`);
     }
+    const data = (await res.json()) as {
+      reply: string;
+      refused: boolean;
+      cites?: string[];
+      added_to_ask_list?: boolean;
+      to_ask_list?: string[];
+      current_stance?: StanceLevel;
+    };
+    return {
+      reply: {
+        id: `tm-${Date.now()}`,
+        role: 'twin',
+        text: data.reply,
+        cites: data.cites ?? [],
+        refused: Boolean(data.refused),
+        added_to_pending: data.added_to_ask_list ? message.trim() : null,
+        stance: data.current_stance ?? twin.stance,
+        created_at: '刚刚',
+      },
+      nextStance: data.current_stance ?? twin.stance,
+      addedPendingQuestion: data.added_to_ask_list ? message.trim() : null,
+    };
   }
 
   // 反讨好推销锁
@@ -452,29 +492,53 @@ export async function lockPredictionOnApi(params: {
   items: PredictionItem[];
 }): Promise<PredictionRecord> {
   if (isPbAuthenticated()) {
-    try {
-      const res = await fetch(`${TUTOR_API_URL}/api/predictions`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({
-          project: params.projectId,
-          twin: params.twinId,
-          station: params.station,
-          items: params.items,
-          lock: true,
-        }),
-      });
-      if (res.status === 409) {
-        throw new Error('409 CONFLICT: 该预测已封存锁定，锁定后不可修改');
-      }
-      if (res.ok) {
-        const rec = (await res.json()) as PredictionRecord;
-        saveLocalPrediction(rec);
-        return rec;
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith('409')) throw err;
+    const apiItems = params.items.map((it) => ({
+      id: it.id,
+      type: it.type,
+      claim: it.claim,
+      ...(it.type === 'want' ? { predicted_value: it.predicted_want ?? 3 } : {}),
+      confidence: it.confidence,
+    }));
+    const createRes = await fetch(`${TUTOR_API_URL}/predictions`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        twin_id: params.twinId,
+        station: params.station,
+        items: apiItems,
+      }),
+    });
+    if (createRes.status === 409) {
+      throw new Error('409 CONFLICT: 该预测已封存锁定，锁定后不可修改');
     }
+    if (!createRes.ok) {
+      const txt = await createRes.text();
+      throw new Error(`创建预测失败 (${createRes.status}): ${txt}`);
+    }
+    const created = (await createRes.json()) as { id: string; locked_at?: string | null };
+    const lockRes = await fetch(`${TUTOR_API_URL}/predictions/${encodeURIComponent(created.id)}/lock`, {
+      method: 'POST',
+      headers: authHeaders(),
+    });
+    if (!lockRes.ok) {
+      const txt = await lockRes.text();
+      throw new Error(`锁定预测失败 (${lockRes.status}): ${txt}`);
+    }
+    const locked = (await lockRes.json()) as { id: string; locked_at?: string | null };
+    const now = locked.locked_at || new Date().toISOString();
+    return {
+      id: locked.id,
+      project_id: params.projectId,
+      twin_id: params.twinId,
+      twin_label: params.twinLabel,
+      station: params.station,
+      items: params.items,
+      locked_at: now,
+      actual: null,
+      score: null,
+      created_at: now.slice(0, 10),
+    };
   }
 
   const now = new Date().toISOString();
@@ -504,23 +568,52 @@ export async function submitPredictionActualOnApi(
   const score = computePredictionScore(pred.items, actuals);
 
   if (isPbAuthenticated() && !pred.id.startsWith('pred-')) {
-    try {
-      const res = await fetch(`${TUTOR_API_URL}/api/predictions/${encodeURIComponent(pred.id)}/actual`, {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ actual: actuals }),
-      });
-      if (res.status === 409) {
-        throw new Error('409 CONFLICT: 预测条目已锁定，仅可提交实测结果');
-      }
-      if (res.ok) {
-        const updated = (await res.json()) as PredictionRecord;
-        saveLocalPrediction(updated);
-        return updated;
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith('409')) throw err;
+    const apiActual = actuals.map((a) => ({
+      item_id: a.item_id,
+      happened: a.happened,
+      actual_score: a.actual_want,
+      actual_quote: a.actual_quote,
+      kid_match: a.quote_hit,
+      verified_by_receipt: a.from_receipt,
+    }));
+    const res = await fetch(`${TUTOR_API_URL}/predictions/${encodeURIComponent(pred.id)}/actual`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ actual: apiActual }),
+    });
+    if (res.status === 409) {
+      throw new Error('409 CONFLICT: 预测条目已锁定，仅可提交实测结果');
     }
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`提交实测对账失败 (${res.status}): ${txt}`);
+    }
+    const raw = (await res.json()) as {
+      score?: {
+        accuracy: number;
+        mean_brier?: number | null;
+        overconfidence?: number;
+        hit_rate?: number;
+        items?: Array<{ hit?: boolean | null }>;
+      };
+    };
+    const backendScore = raw.score;
+    const mappedScore = backendScore
+      ? {
+          accuracy: backendScore.accuracy,
+          brier_avg: backendScore.mean_brier ?? score.brier_avg,
+          overconfidence: backendScore.overconfidence ?? score.overconfidence,
+          scored_count: score.scored_count,
+          hit_count:
+            backendScore.items?.filter((x) => x.hit === true).length ?? score.hit_count,
+        }
+      : score;
+    return {
+      ...pred,
+      actual: actuals,
+      score: mappedScore,
+      unsealed_at: new Date().toISOString().slice(0, 10),
+    };
   }
 
   const updated: PredictionRecord = {
@@ -547,29 +640,29 @@ export function saveLocalBuildVersion(rec: BuildVersionRecord): void {
 }
 
 export async function runPromptExperiment(params: {
+  projectId?: string;
   promptText: string;
   inputMaterial: string;
   mode?: 'structured' | 'vague';
 }): Promise<{ output: string; warnings: string[] }> {
-  if (isPbAuthenticated()) {
-    for (const ep of [`${TUTOR_API_URL}/build/run`, `${TUTOR_API_URL}/api/build/run`]) {
-      try {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({
-            prompt: params.promptText,
-            input: params.inputMaterial,
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { output: string; warnings?: string[] };
-          return { output: data.output, warnings: data.warnings ?? [] };
-        }
-      } catch {
-        // 回退确定性本地演示执行
-      }
+  if (isPbAuthenticated() && params.projectId) {
+    const res = await fetch(`${TUTOR_API_URL}/build/generate`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        station: 3,
+        zone: 'prompt_blocks',
+        prompt_blocks: { raw_prompt: params.promptText },
+        sample_input: params.inputMaterial,
+      }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`提示词运行失败 (${res.status}): ${txt}`);
     }
+    const data = (await res.json()) as { output_text?: string; output?: string; warnings?: string[] };
+    return { output: data.output_text ?? data.output ?? '', warnings: data.warnings ?? [] };
   }
 
   const p = params.promptText;
@@ -746,33 +839,35 @@ export async function generatePrototypeBuild(params: {
   const nextVer = (params.previousVersions[params.previousVersions.length - 1]?.version ?? 0) + 1;
   let html = '';
 
+  let buildId = `build-${Date.now()}`;
+  let version = nextVer;
+
   if (isPbAuthenticated()) {
-    for (const ep of [`${TUTOR_API_URL}/build/generate`, `${TUTOR_API_URL}/api/build/generate`]) {
-      try {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({
-            project_id: params.projectId,
-            prompt: params.instruction,
-            prompt_cards: params.promptCards,
-            parent_id: params.parentId,
-            sketch_layout_json: params.sketchLayoutJson,
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { id?: string; html: string; version?: number };
-          html = data.html;
-          break;
-        }
-        if (res.status !== 404) {
-          const txt = await res.text();
-          throw new Error(`原型生成被拦截或失败 (${res.status}): ${txt}`);
-        }
-      } catch (err) {
-        if (err instanceof Error && err.message.startsWith('原型生成')) throw err;
-      }
+    const res = await fetch(`${TUTOR_API_URL}/build/generate`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        station: 3,
+        zone: 'prototype',
+        prototype_brief: params.instruction,
+        prompt_blocks: {
+          role: params.promptCards.role,
+          task: params.promptCards.task,
+          examples: params.promptCards.example,
+          format: params.promptCards.format,
+        },
+        parent_build_id: params.parentId || undefined,
+      }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`原型生成被拦截或失败 (${res.status}): ${txt}`);
     }
+    const data = (await res.json()) as { build_id?: string; id?: string; html?: string; version?: number };
+    buildId = data.build_id || data.id || buildId;
+    version = data.version ?? nextVer;
+    html = data.html || '';
   }
 
   if (!html) {
@@ -785,56 +880,91 @@ export async function generatePrototypeBuild(params: {
   }
 
   const rec: BuildVersionRecord = {
-    id: `build-${Date.now()}`,
+    id: buildId,
     project_id: params.projectId,
-    version: nextVer,
-    prompt_summary: params.instruction.trim() || `原型迭代 v${nextVer}`,
+    version,
+    prompt_summary: params.instruction.trim() || `原型迭代 v${version}`,
     prompt_cards: params.promptCards,
     html,
     parent_id: params.parentId,
     created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
   };
-  saveLocalBuildVersion(rec);
+  if (!isPbAuthenticated()) {
+    saveLocalBuildVersion(rec);
+  }
   return rec;
 }
 
 export async function runBuildExam(params: {
+  projectId?: string;
+  rangeId?: string;
+  brokenPrompt?: string;
   promptText: string;
   cases: ExamCaseItem[];
   autoKeywordCheck: boolean;
-}): Promise<ExamCaseItem[]> {
-  if (isPbAuthenticated()) {
-    for (const ep of [`${TUTOR_API_URL}/build/exam`, `${TUTOR_API_URL}/api/build/exam`]) {
-      try {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({
-            prompt: params.promptText,
-            cases: params.cases.map((c) => ({
-              id: c.id,
-              input: c.input,
-              expected: c.expected,
-              keyword_rule: params.autoKeywordCheck ? c.keyword_rule : undefined,
-            })),
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            results: Array<{ id: string; actual_output: string; auto_verdict?: 'pass' | 'fail' | null }>;
-          };
-          const byId = new Map(data.results.map((r) => [r.id, r]));
-          return params.cases.map((c) => {
-            const hit = byId.get(c.id);
-            return hit
-              ? { ...c, actual_output: hit.actual_output, auto_verdict: hit.auto_verdict ?? null }
-              : c;
-          });
-        }
-      } catch {
-        // 回退本地考卷执行
-      }
+}): Promise<{
+  cases: ExamCaseItem[];
+  brokenOutputs?: Record<string, string>;
+  faultCaught?: boolean | null;
+  rangeCleared?: boolean | null;
+}> {
+  if (isPbAuthenticated() && params.projectId) {
+    const res = await fetch(`${TUTOR_API_URL}/build/exam`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        station: 3,
+        range_id: params.rangeId,
+        prompt: params.promptText,
+        broken_prompt: params.brokenPrompt,
+        cases: params.cases.map((c) => ({
+          id: c.id,
+          question: c.input,
+          expected_behavior: c.expected,
+          expect_refusal: Boolean(c.is_refusal_case),
+          expected_keywords:
+            params.autoKeywordCheck && c.keyword_rule
+              ? c.keyword_rule
+                  .split(/[,，|/]/)
+                  .map((k) => k.trim())
+                  .filter(Boolean)
+              : undefined,
+        })),
+      }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`考卷运行失败 (${res.status}): ${txt}`);
     }
+    const data = (await res.json()) as {
+      results: Array<{
+        id: string;
+        actual_output: string;
+        broken_output?: string;
+        auto_passed?: boolean | null;
+      }>;
+      fault_caught?: boolean | null;
+      range_cleared?: boolean | null;
+    };
+    const byId = new Map(data.results.map((r) => [r.id, r]));
+    const brokenOutputs: Record<string, string> = {};
+    const mapped = params.cases.map((c) => {
+      const hit = byId.get(c.id);
+      if (!hit) return c;
+      if (hit.broken_output) brokenOutputs[c.id] = hit.broken_output;
+      return {
+        ...c,
+        actual_output: hit.actual_output,
+        auto_verdict: (hit.auto_passed === true ? 'pass' : hit.auto_passed === false ? 'fail' : null) as 'pass' | 'fail' | null,
+      };
+    });
+    return {
+      cases: mapped,
+      brokenOutputs,
+      faultCaught: data.fault_caught ?? null,
+      rangeCleared: data.range_cleared ?? null,
+    };
   }
 
   const evaluated: ExamCaseItem[] = [];
@@ -858,7 +988,7 @@ export async function runBuildExam(params: {
       auto_verdict: autoVerdict,
     });
   }
-  return evaluated;
+  return { cases: evaluated };
 }
 
 /**

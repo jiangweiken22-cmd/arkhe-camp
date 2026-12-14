@@ -34,13 +34,13 @@ export type D6RoleplayStartResponse = RoleplayStartResponse & {
   ceiling_without_evidence?: StanceLevel;
 };
 
-export type D6RoleplayClientMeta = RoleplayClientMeta & {
+export type D6RoleplayClientMeta = Omit<RoleplayClientMeta, 'stance_delta'> & {
   current_stance?: StanceLevel;
   previous_stance?: StanceLevel;
   stance_delta?: 'up' | 'down' | 'freeze' | 'same';
   lock_triggered?: StanceLockTrigger | null;
   lock_notice?: string | null;
-  key_unlocked?: StanceKeyTrigger | null;
+  key_unlocked?: string | null;
   key_id?: string | null;
   stance_ceiling_reached?: boolean;
 };
@@ -309,7 +309,12 @@ export async function startRoleplay(
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
     }
-    return (await res.json()) as D6RoleplayStartResponse;
+    const raw = (await res.json()) as D6RoleplayStartResponse;
+    return {
+      ...raw,
+      stance_ladder: raw.stance_ladder ?? STANCE_LADDER,
+      ceiling_without_evidence: raw.ceiling_without_evidence ?? 'curious',
+    };
   }
 
   if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
@@ -390,7 +395,25 @@ export async function sendRoleplayTurn(params: {
       if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
         onDelta((data as { text: string }).text);
       } else if (ev === 'meta') {
-        onMeta(data as D6RoleplayClientMeta);
+        const raw = data as Record<string, unknown>;
+        const lockTrig = (raw.lock_triggered ?? raw.stance_locked_by ?? null) as StanceLockTrigger | null;
+        const keyUsed = (raw.key_unlocked ?? raw.stance_key_used ?? null) as string | null;
+        let mappedDelta: 'up' | 'down' | 'freeze' | 'same' = 'same';
+        if (raw.stance_delta === 1 || raw.stance_delta === 'up') mappedDelta = 'up';
+        else if (raw.stance_delta === -1 || raw.stance_delta === 'down') mappedDelta = 'down';
+        else if (raw.stance_delta === 'freeze' || lockTrig) mappedDelta = 'freeze';
+        onMeta({
+          ...(raw as unknown as D6RoleplayClientMeta),
+          stance_delta: mappedDelta,
+          lock_triggered: lockTrig,
+          lock_notice:
+            typeof raw.lock_notice === 'string' && raw.lock_notice
+              ? raw.lock_notice
+              : lockTrig
+                ? `触发防备锁（${lockTrig}）：对方礼貌敷衍，态度未松动`
+                : null,
+          key_unlocked: keyUsed,
+        });
       } else if (ev === 'error') {
         const err = data as { code?: string; message?: string };
         streamError = `${err.code || 'ERROR'}: ${err.message || '陪练服务出错'}`;
@@ -602,7 +625,49 @@ export async function endRoleplay(sessionId: string): Promise<D6RoleplayEndRespo
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
     }
-    return (await res.json()) as D6RoleplayEndResponse;
+    const raw = (await res.json()) as D6RoleplayEndResponse & {
+      stance_curve?: Array<{
+        turn: number;
+        stance_before: StanceLevel;
+        stance_after: StanceLevel;
+        delta: -1 | 0 | 1;
+        action: string;
+        trigger_label: string;
+        kid_text: string;
+        key_id?: string | null;
+        lock_trigger?: StanceLockTrigger | null;
+      }>;
+    };
+    const stanceHistory =
+      raw.stance_history && raw.stance_history.length > 0
+        ? raw.stance_history
+        : (raw.stance_curve ?? []).map((pt) => ({
+            turn: pt.turn,
+            stance: pt.stance_after,
+            previous_stance: pt.stance_before,
+            delta: (pt.delta === 1
+              ? 'up'
+              : pt.delta === -1
+                ? 'down'
+                : pt.lock_trigger
+                  ? 'freeze'
+                  : 'same') as 'up' | 'down' | 'freeze' | 'same',
+            kid_message: pt.kid_text,
+            lock_triggered: pt.lock_trigger ?? null,
+            key_unlocked: pt.key_id ?? null,
+            note: pt.trigger_label,
+          }));
+    const keysUnlocked =
+      raw.keys_unlocked ??
+      Array.from(new Set(stanceHistory.map((p) => p.key_unlocked).filter((x): x is string => Boolean(x))));
+    const locksCount =
+      raw.locks_triggered_count ?? stanceHistory.filter((p) => Boolean(p.lock_triggered)).length;
+    return {
+      ...raw,
+      stance_history: stanceHistory,
+      keys_unlocked: keysUnlocked,
+      locks_triggered_count: locksCount,
+    };
   }
 
   if (import.meta.env.VITE_DEMO_CONTENT !== '1') {

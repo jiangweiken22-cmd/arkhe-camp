@@ -173,11 +173,30 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
 
   if (!activeSub) {
     return (
-      <div className="paper-sheet">
-        <p className="muted">当前站尚未创建作品版本。</p>
-        <button type="button" className="btn btn-primary" onClick={onCreateNewVersion}>
-          新建 v1 作品
-        </button>
+      <div className="paper-sheet" data-testid="station-template-preview">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <span className="chip">第 0{template.station} 站 · {trackConfig.label}</span>
+            <h2 className="h2" style={{ marginTop: 6 }}>{template.title}</h2>
+            <p className="small muted">{template.intro}</p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={onCreateNewVersion}
+            data-testid="create-v1-btn"
+          >
+            新建 v1 作品
+          </button>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+          {template.sections.map((sec) => (
+            <div key={sec.id} className="section-card">
+              <strong className="small">{sec.label}</strong>
+              {sec.help && <p className="xs muted">{sec.help}</p>}
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

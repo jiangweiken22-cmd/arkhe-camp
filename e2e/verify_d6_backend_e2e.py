@@ -228,10 +228,10 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=114 valid=114 rejected=0" in imp.stdout, f"114 内容导入异常: {imp.stdout}"
+        assert "total=132 valid=132 rejected=0" in imp.stdout, f"132 内容导入异常: {imp.stdout}"
         print(" ", imp.stdout.strip())
 
-        # 验证 lectures/ 与 ranges/ 导入（用临时目录承载示例文件，不修改 repo content/）
+        # 验证 lectures/ 与 ranges/ 幂等重复导入（用临时目录承载示例文件，不修改 repo content/）
         extra_dir = tmp_dir / "d6_extra_content"
         (extra_dir / "lectures").mkdir(parents=True)
         (extra_dir / "ranges").mkdir(parents=True)
@@ -255,7 +255,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=2 valid=2 rejected=0 created=2" in imp2.stdout, f"lecture/range 导入失败: {imp2.stdout}"
+        assert "total=2 valid=2 rejected=0" in imp2.stdout, f"lecture/range 幂等导入失败: {imp2.stdout}"
         print(f"  [PASS] D6 lectures & ranges 幂等导入成功（{imp2.stdout.strip()}）")
 
         seed_out = subprocess.run(
@@ -264,7 +264,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "published_content=116" in seed_out.stdout, f"预期发布 116 份（114+2）: {seed_out.stdout}"
+        assert "published_content=130" in seed_out.stdout, f"预期发布 130 份（132 份中保留 2 份 reviewed 供导师台审定）: {seed_out.stdout}"
         print(" ", seed_out.stdout.splitlines()[0])
 
         # 启动真实 Node tutor 服务

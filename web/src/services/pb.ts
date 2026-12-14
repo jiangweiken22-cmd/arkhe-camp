@@ -24,8 +24,13 @@ import type {
   MentorFeedbackRecord,
   MentorKidRow,
   MentorMessageRecord,
+  PredictionActualItem,
+  PredictionItem,
+  PredictionRecord,
   ProjectRecord,
+  RealPersonTwin,
   ReceiptStatus,
+  StanceLevel,
   StationProgress,
   StationVisualState,
   SubmissionRecord,
@@ -128,6 +133,123 @@ function formatShortTime(isoTime?: string): string {
   return isoTime.slice(0, 16).replace('T', ' ');
 }
 
+function mapCanonicalToolToZone(tool?: unknown): 'prompt' | 'compare' | 'prototype' | 'exam' | 'tools' {
+  const s = String(tool || '');
+  if (s.includes('工具卡')) return 'tools';
+  if (s.includes('考卷')) return 'exam';
+  if (s.includes('对照')) return 'compare';
+  if (s.includes('原型') || s.includes('看图')) return 'prototype';
+  return 'prompt';
+}
+
+function normalizeLecturePayload(
+  contentId: string,
+  rec: Record<string, unknown>,
+  rawPayload: Record<string, unknown>,
+  rawTracks: Track[],
+) {
+  const rawActs = Array.isArray(rawPayload.acts) ? (rawPayload.acts as Array<Record<string, unknown>>) : [];
+  const acts = rawActs.map((a, idx) => {
+    const rawDo = (a.do_step && typeof a.do_step === 'object' ? a.do_step : {}) as Record<string, unknown>;
+    const rawCheck = a.check;
+    const checkStr =
+      typeof rawCheck === 'string'
+        ? rawCheck
+        : rawCheck && typeof rawCheck === 'object'
+          ? String((rawCheck as Record<string, unknown>).text || '已完成本幕验证')
+          : '已完成本幕验证';
+    const diagramHint = typeof a.diagram_hint === 'string' ? a.diagram_hint : '';
+    const diagramSteps = Array.isArray(a.diagram_steps) && a.diagram_steps.length > 0
+      ? (a.diagram_steps as string[])
+      : diagramHint
+        ? diagramHint
+            .split(/[→\->；;，,、]/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .slice(0, 4)
+        : [String(a.title || `第 ${idx + 1} 幕`), String(rawDo.tool || '造物台动手'), '核验结果'];
+    return {
+      act_no: typeof a.act_no === 'number' ? a.act_no : idx + 1,
+      title: String(a.title || `第 ${idx + 1} 幕`),
+      narration: String(a.narration || a.explain_md || ''),
+      classmate_question: String(a.classmate_question || a.lead || '这一步具体该怎么动手试呢？'),
+      classmate_answer: a.classmate_answer
+        ? String(a.classmate_answer)
+        : diagramHint || undefined,
+      do_step: {
+        label: String(rawDo.label || (rawDo.tool ? `去${rawDo.tool}动手试` : '去造物台动手试')),
+        target_zone: (rawDo.target_zone as 'prompt' | 'compare' | 'prototype' | 'exam' | 'tools') || mapCanonicalToolToZone(rawDo.tool),
+        instruction: String(rawDo.instruction || ''),
+      },
+      check: checkStr,
+      diagram_steps: diagramSteps.length > 0 ? diagramSteps : ['理解现象', '动手修改', '考卷核验'],
+    };
+  });
+  return {
+    id: String(rawPayload.id || contentId),
+    type: 'lecture' as const,
+    version: String(rec.version || rawPayload.version || '0.1.0'),
+    status: String(rec.status || rawPayload.status || 'draft') as ContentStatus,
+    title: String(rawPayload.title || rec.title || contentId),
+    summary: String(rawPayload.summary || rec.summary || ''),
+    tracks: Array.isArray(rawPayload.tracks) ? (rawPayload.tracks as Track[]) : rawTracks,
+    related_cards: Array.isArray(rawPayload.related_cards) ? (rawPayload.related_cards as string[]) : [],
+    acts,
+    authors: Array.isArray(rec.authors) ? (rec.authors as string[]) : ['教研团队'],
+    updated_at: String(rawPayload.updated_at || formatShortTime(String(rec.updated || '')) || '2026-12-14'),
+  };
+}
+
+function normalizeRangePayload(
+  contentId: string,
+  rec: Record<string, unknown>,
+  rawPayload: Record<string, unknown>,
+  rawTracks: Track[],
+) {
+  const sampleCases = Array.isArray(rawPayload.sample_exam_cases)
+    ? (rawPayload.sample_exam_cases as Array<{
+        question: string;
+        expected_behavior: string;
+        expect_refusal?: boolean;
+        expected_keywords?: string[];
+      }>)
+    : [];
+  const sampleTrap = String(
+    rawPayload.sample_trap_input || sampleCases[0]?.question || '请测试这个故障场景的边界输入',
+  );
+  const expectedKws = Array.isArray(rawPayload.expected_fix_keywords)
+    ? (rawPayload.expected_fix_keywords as string[])
+    : sampleCases.flatMap((c) => c.expected_keywords || []);
+  const hints =
+    Array.isArray(rawPayload.hints) && rawPayload.hints.length > 0
+      ? (rawPayload.hints as string[])
+      : [
+          `L1 现象定位：观察上面的报错输出，对照「${String(rawPayload.symptom || '故障现象')}」找出问题出在哪一句。`,
+          `L2 指令拆解：看看初始提示词里，是不是少了明确的边界约束或输出规则？`,
+          `L3 修补思路：对照过关条件「${String(rawPayload.pass_rule || '补全防线规则')}」，用你自己的话改写提示词。`,
+          'L4 考卷复验：点击下方「跑 /build/exam 验收过关」，确认旧指令翻车、新指令稳定通过。',
+        ];
+  return {
+    id: String(rawPayload.id || contentId),
+    type: 'range' as const,
+    version: String(rec.version || rawPayload.version || '0.1.0'),
+    status: String(rec.status || rawPayload.status || 'draft') as ContentStatus,
+    title: String(rawPayload.title || rec.title || contentId),
+    summary: String(rawPayload.summary || rec.summary || ''),
+    tracks: Array.isArray(rawPayload.tracks) ? (rawPayload.tracks as Track[]) : rawTracks,
+    broken_prompt: String(rawPayload.broken_prompt || ''),
+    symptom: String(rawPayload.symptom || ''),
+    hint_ladder_id: String(rawPayload.hint_ladder_id || 'hints-s3-senior'),
+    hints,
+    pass_rule: String(rawPayload.pass_rule || ''),
+    sample_trap_input: sampleTrap,
+    expected_fix_keywords: expectedKws,
+    sample_exam_cases: sampleCases,
+    authors: Array.isArray(rec.authors) ? (rec.authors as string[]) : ['教研团队'],
+    updated_at: String(rawPayload.updated_at || formatShortTime(String(rec.updated || '')) || '2026-12-14'),
+  };
+}
+
 function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
   const rawStations = Array.isArray(rec.stations) ? rec.stations : [];
   const stations = rawStations
@@ -168,11 +290,15 @@ function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
           related_cards: rawPayload.related_cards as string[] | undefined,
           stuck_point_ids: rawPayload.stuck_point_ids as string[] | undefined,
         }
-      : {
-          ...rawPayload,
-          id: String(rawPayload.id || contentId),
-          status: String(rec.status || rawPayload.status || 'draft'),
-        };
+      : contentType === 'lecture'
+        ? normalizeLecturePayload(contentId, rec, rawPayload, rawTracks)
+        : contentType === 'range'
+          ? normalizeRangePayload(contentId, rec, rawPayload, rawTracks)
+          : {
+              ...rawPayload,
+              id: String(rawPayload.id || contentId),
+              status: String(rec.status || rawPayload.status || 'draft'),
+            };
 
   return {
     id: contentId,
@@ -260,6 +386,8 @@ export interface HydratedKidWorkspace {
   cardUsages: CardUsageRecord[];
   handRaises: HandRaiseRecord[];
   contentItems: ContentItemWrapper[];
+  twins: RealPersonTwin[];
+  predictions: PredictionRecord[];
 }
 
 export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<HydratedKidWorkspace> {
@@ -309,27 +437,43 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     created_at: formatShortTime(String(projRec.created || '')).slice(0, 10) || '2026-12-13',
   };
 
-  const [stationsRaw, submissionsRaw, evidenceRaw, feedbackRaw, scoresRaw, sessionsRaw, usagesRaw, handRaisesRaw, receiptsRaw] =
-    await Promise.all([
-      pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
-      pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
-      pb.collection('evidence').getFullList({ filter: ownerFilter }),
-      pb.collection('feedback').getFullList({ sort: '-created' }),
-      pb.collection('rubric_scores').getFullList({ sort: '-created' }),
-      pb.collection('tutor_sessions').getFullList({
-        filter: `project = "${escapeFilter(projectId)}" && mode = "explain"`,
-        sort: '-updated',
-      }),
-      pb.collection('card_usages').getFullList({ filter: `project = "${escapeFilter(projectId)}"` }),
-      pb.collection('hand_raises').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' }),
-      pb
-        .collection('receipts')
-        .getFullList({ sort: '-created' })
-        .catch((err) => {
-          console.warn('[pb] receipts 集合暂不可用，降级为无远端回执态', err);
-          return [];
-        }),
-    ]);
+  const [
+    stationsRaw,
+    submissionsRaw,
+    evidenceRaw,
+    feedbackRaw,
+    scoresRaw,
+    sessionsRaw,
+    usagesRaw,
+    handRaisesRaw,
+    receiptsRaw,
+    twinsRaw,
+    predictionsRaw,
+  ] = await Promise.all([
+    pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
+    pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
+    pb.collection('evidence').getFullList({ filter: ownerFilter }),
+    pb.collection('feedback').getFullList({ sort: '-created' }),
+    pb.collection('rubric_scores').getFullList({ sort: '-created' }),
+    pb.collection('tutor_sessions').getFullList({
+      filter: `project = "${escapeFilter(projectId)}" && mode = "explain"`,
+      sort: '-updated',
+    }),
+    pb.collection('card_usages').getFullList({ filter: `project = "${escapeFilter(projectId)}"` }),
+    pb.collection('hand_raises').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' }),
+    pb
+      .collection('receipts')
+      .getFullList({ filter: ownerFilter, sort: '-created' })
+      .catch(() => []),
+    pb
+      .collection('twins')
+      .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' })
+      .catch(() => []),
+    pb
+      .collection('predictions')
+      .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' })
+      .catch(() => []),
+  ]);
 
   const receiptByEv = new Map<string, EvidenceReceiptRecord>();
   for (const raw of receiptsRaw) {
@@ -386,8 +530,25 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     const e = raw as unknown as Record<string, unknown>;
     const subId = String(e.submission);
     const list = evBySub.get(subId) || [];
+    const evId = String(e.id);
+    const directReceiptStatus = e.receipt_status ? String(e.receipt_status) : '';
+    const fallbackEvReceipt: EvidenceReceiptRecord | null =
+      directReceiptStatus && directReceiptStatus !== 'none'
+        ? {
+            id: `ev-rcpt-${evId}`,
+            evidence_id: evId,
+            expires_at: '',
+            status: directReceiptStatus as ReceiptStatus,
+            respondent_quote: e.receipt_quote ? String(e.receipt_quote) : undefined,
+            want_score:
+              typeof e.receipt_want_score === 'number' && e.receipt_want_score > 0
+                ? e.receipt_want_score
+                : null,
+            exempt_reason: e.receipt_exempt_reason ? String(e.receipt_exempt_reason) : undefined,
+          }
+        : null;
     list.push({
-      id: String(e.id),
+      id: evId,
       submission_id: subId,
       type: String(e.type) as ValidEvidenceType,
       section: String(e.section || 'interviews'),
@@ -396,7 +557,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       speaker: e.speaker ? String(e.speaker) : undefined,
       url: e.url ? String(e.url) : undefined,
       created_at: formatShortTime(String(e.created || '')).slice(0, 10),
-      receipt: receiptByEv.get(String(e.id)) ?? null,
+      receipt: receiptByEv.get(evId) ?? fallbackEvReceipt,
     });
     evBySub.set(subId, list);
   }
@@ -499,6 +660,109 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
 
   const contentItems = contentRaw.map((r) => mapPbContentItem(r as unknown as Record<string, unknown>));
 
+  const twins: RealPersonTwin[] = twinsRaw.map((raw) => {
+    const t = raw as unknown as Record<string, unknown>;
+    const stanceObj = (t.stance && typeof t.stance === 'object' ? t.stance : {}) as Record<string, unknown>;
+    const rawFacts = Array.isArray(t.facts) ? (t.facts as Array<Record<string, unknown>>) : [];
+    const rawQuotes = Array.isArray(t.quotes) ? (t.quotes as Array<Record<string, unknown>>) : [];
+    return {
+      id: String(t.id),
+      project_id: String(t.project || projectId),
+      persona_label: String(t.persona_label || '受访者分身'),
+      source_speaker: String(t.persona_label || '受访者').split('·')[0].trim(),
+      quotes: rawQuotes.map((q, idx) => ({
+        id: String(q.id || `q${idx + 1}`),
+        text: String(q.text || ''),
+        source_evidence_id: q.source_evidence_id ? String(q.source_evidence_id) : undefined,
+      })),
+      facts: rawFacts.map((f, idx) => ({
+        id: String(f.id || `f${idx + 1}`),
+        text: String(f.content ?? f.text ?? ''),
+        quote_ids: Array.isArray(f.quote_ids) ? (f.quote_ids as string[]) : [],
+      })),
+      unknowns: Array.isArray(t.unknowns) ? (t.unknowns as string[]) : [],
+      pending_questions: Array.isArray(t.to_ask_list) ? (t.to_ask_list as string[]) : [],
+      stance: (stanceObj.current as StanceLevel) || 'indifferent',
+      created_at: formatShortTime(String(t.created || '')).slice(0, 10),
+      updated_at: formatShortTime(String(t.updated || '')).slice(0, 10),
+    };
+  });
+
+  const twinLabelById = new Map(twins.map((t) => [t.id, t.persona_label]));
+  const predictions: PredictionRecord[] = predictionsRaw.map((raw) => {
+    const p = raw as unknown as Record<string, unknown>;
+    const rawItems = Array.isArray(p.items) ? (p.items as Array<Record<string, unknown>>) : [];
+    const items: PredictionItem[] = rawItems.map((it, idx) => ({
+      id: String(it.id || `p${idx + 1}`),
+      type: String(it.type || 'stuck_point') as PredictionItem['type'],
+      claim: String(it.claim || ''),
+      predicted_want:
+        typeof it.predicted_value === 'number'
+          ? it.predicted_value
+          : typeof it.predicted_want === 'number'
+            ? it.predicted_want
+            : undefined,
+      predicted_pay: typeof it.predicted_pay === 'boolean' ? it.predicted_pay : undefined,
+      confidence: (Number(it.confidence) as 0.5 | 0.7 | 0.9) || 0.7,
+    }));
+    const rawActual = Array.isArray(p.actual) ? (p.actual as Array<Record<string, unknown>>) : null;
+    const actual: PredictionActualItem[] | null = rawActual
+      ? rawActual.map((a) => ({
+          item_id: String(a.item_id || ''),
+          happened: typeof a.happened === 'boolean' ? a.happened : undefined,
+          actual_want:
+            typeof a.actual_score === 'number'
+              ? a.actual_score
+              : typeof a.actual_want === 'number'
+                ? a.actual_want
+                : undefined,
+          actual_quote: a.actual_quote ? String(a.actual_quote) : undefined,
+          quote_hit:
+            typeof a.kid_match === 'boolean'
+              ? a.kid_match
+              : typeof a.quote_hit === 'boolean'
+                ? a.quote_hit
+                : undefined,
+          from_receipt:
+            typeof a.verified_by_receipt === 'boolean'
+              ? a.verified_by_receipt
+              : typeof a.from_receipt === 'boolean'
+                ? a.from_receipt
+                : undefined,
+          unverified_notice: a.verified_by_receipt === false ? true : undefined,
+        }))
+      : null;
+    const rawScore = p.score && typeof p.score === 'object' ? (p.score as Record<string, unknown>) : null;
+    const score = rawScore
+      ? {
+          accuracy: Number(rawScore.accuracy ?? 0),
+          brier_avg:
+            typeof rawScore.mean_brier === 'number'
+              ? rawScore.mean_brier
+              : typeof rawScore.brier_avg === 'number'
+                ? rawScore.brier_avg
+                : null,
+          overconfidence: Number(rawScore.overconfidence ?? 0),
+          scored_count: items.filter((i) => i.type !== 'quote_guess').length,
+          hit_count: Number(rawScore.hit_count ?? 0),
+        }
+      : null;
+    const twinId = String(p.twin || '');
+    return {
+      id: String(p.id),
+      project_id: String(p.project || projectId),
+      twin_id: twinId,
+      twin_label: twinLabelById.get(twinId) || '受访者分身',
+      station: (Number(p.station) === 4 ? 4 : 3) as 3 | 4,
+      items,
+      locked_at: p.locked_at ? String(p.locked_at) : null,
+      actual,
+      score,
+      unsealed_at: score ? formatShortTime(String(p.updated || '')).slice(0, 10) : null,
+      created_at: formatShortTime(String(p.created || '')).slice(0, 10),
+    };
+  });
+
   return {
     project,
     progressList,
@@ -509,6 +773,8 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     cardUsages,
     handRaises,
     contentItems,
+    twins,
+    predictions,
   };
 }
 

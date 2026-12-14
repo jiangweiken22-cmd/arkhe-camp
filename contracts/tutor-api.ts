@@ -324,8 +324,10 @@ export interface RoleplayStartResponse {
   max_turns: number;
   total_facts_count: number;
   coach_nudges: boolean;
-  /** D6: 若角色含 stance，返回初始态度 */
+  /** D6: 若角色含 stance，返回初始态度与阶梯配置 */
   initial_stance?: StanceLevel;
+  stance_ladder?: StanceLevel[];
+  ceiling_without_evidence?: StanceLevel;
   practice_only: true;
 }
 
@@ -370,6 +372,7 @@ export interface RoleplayClientMeta {
   stance_locked_by?: StanceLockTrigger | null;
   stance_key_used?: string | null;
   stance_mismatch?: boolean;
+  lock_notice?: string | null;
 }
 
 export type RoleplaySseEvent =

@@ -77,7 +77,7 @@ export interface StanceTurnPoint {
   note: string;
 }
 
-export type ReceiptStatus = 'pending' | 'confirmed' | 'denied' | 'expired';
+export type ReceiptStatus = 'pending' | 'confirmed' | 'denied' | 'expired' | 'suspicious';
 
 export interface EvidenceReceiptRecord {
   id: string;
@@ -399,6 +399,12 @@ export interface RangeData {
   pass_rule: string;
   sample_trap_input: string;
   expected_fix_keywords?: string[];
+  sample_exam_cases?: Array<{
+    question: string;
+    expected_behavior: string;
+    expect_refusal?: boolean;
+    expected_keywords?: string[];
+  }>;
   authors?: string[];
   updated_at?: string;
 }

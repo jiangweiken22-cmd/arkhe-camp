@@ -147,7 +147,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                 </div>
                 <p className="xs muted">你可以直接关闭本页，无任何广告或注册跳转。</p>
               </section>
-            ) : receipt.status === 'confirmed' || receipt.status === 'denied' ? (
+            ) : receipt.status === 'confirmed' || receipt.status === 'denied' || receipt.status === 'suspicious' ? (
               <section className="section-card" data-testid="receipt-used-state">
                 <div className="chip chip-evidence" style={{ alignSelf: 'flex-start' }}>
                   <IconShieldCheck size={14} />

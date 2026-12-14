@@ -5,6 +5,7 @@ import type { ExamCaseItem, RangeData } from '@/types/domain';
 import { IconCheck, IconTarget } from '@/components/Icons';
 
 export interface FaultRangeProps {
+  projectId?: string;
   ranges: RangeData[];
   trackConfig: TrackConfig;
 }
@@ -13,7 +14,7 @@ export interface FaultRangeProps {
  * Module D §D.3：类 DeepTutor「故障靶场」
  * 闭环：1.观察报错 → 2.四步苏格拉底提示诊断 → 3.动手修补 → 4.跑 /build/exam 考卷过关
  */
-export const FaultRange: React.FC<FaultRangeProps> = ({ ranges, trackConfig }) => {
+export const FaultRange: React.FC<FaultRangeProps> = ({ projectId, ranges, trackConfig }) => {
   const visibleRanges = useMemo(
     () => ranges.slice(0, trackConfig.d6_build_bench.range_limit),
     [ranges, trackConfig.d6_build_bench.range_limit],
@@ -60,6 +61,7 @@ export const FaultRange: React.FC<FaultRangeProps> = ({ ranges, trackConfig }) =
     setRunning(true);
     try {
       const res = await runPromptExperiment({
+        projectId,
         promptText: activeRange.broken_prompt,
         inputMaterial: activeRange.sample_trap_input,
       });
@@ -75,31 +77,45 @@ export const FaultRange: React.FC<FaultRangeProps> = ({ ranges, trackConfig }) =
     setRunning(true);
     try {
       const trapInput = examInput.trim() || activeRange.sample_trap_input;
+      const sampleCase = activeRange.sample_exam_cases?.[0];
       const baseCase: ExamCaseItem = {
         id: 'range-exam-1',
         input: trapInput,
-        expected: activeRange.pass_rule,
-        keyword_rule: (activeRange.expected_fix_keywords ?? []).join(','),
+        expected: sampleCase?.expected_behavior || activeRange.pass_rule,
+        is_refusal_case: Boolean(sampleCase?.expect_refusal || activeRange.id.includes('hallucination')),
+        keyword_rule: (sampleCase?.expected_keywords ?? activeRange.expected_fix_keywords ?? []).join(','),
       };
-      const [brokenEval] = await runBuildExam({
-        promptText: activeRange.broken_prompt,
-        cases: [baseCase],
-        autoKeywordCheck: true,
-      });
-      const [patchedEval] = await runBuildExam({
+      const patchedRun = await runBuildExam({
+        projectId,
+        rangeId: activeRange.id,
+        brokenPrompt: activeRange.broken_prompt,
         promptText: patchedPrompt,
         cases: [baseCase],
         autoKeywordCheck: true,
       });
+      const patchedEval = patchedRun.cases[0];
+      let brokenOut = patchedRun.brokenOutputs?.[baseCase.id] || '';
+      let caughtBug = patchedRun.faultCaught === true;
+      if (!brokenOut) {
+        const brokenRun = await runBuildExam({
+          projectId,
+          rangeId: activeRange.id,
+          promptText: activeRange.broken_prompt,
+          cases: [baseCase],
+          autoKeywordCheck: true,
+        });
+        brokenOut = brokenRun.cases[0]?.actual_output || '';
+        caughtBug = brokenRun.cases[0]?.auto_verdict !== 'pass';
+      }
 
-      const brokenOut = brokenEval.actual_output || '';
-      const patchedOut = patchedEval.actual_output || '';
+      const patchedOut = patchedEval?.actual_output || '';
       const kws = activeRange.expected_fix_keywords ?? [];
       const promptChanged = patchedPrompt.trim() !== activeRange.broken_prompt.trim();
       const promptHasConstraint = kws.some((kw) => patchedPrompt.includes(kw));
       const outputChanged = brokenOut !== patchedOut;
-      const caughtBug = brokenEval.auto_verdict !== 'pass';
-      const fixedPass = promptChanged && (promptHasConstraint || patchedEval.auto_verdict === 'pass' || outputChanged);
+      const fixedPass =
+        patchedRun.rangeCleared === true ||
+        (promptChanged && (promptHasConstraint || patchedEval?.auto_verdict === 'pass' || outputChanged));
 
       setExamResult({ brokenOut, patchedOut, caughtBug, fixedPass });
       setStep(4);

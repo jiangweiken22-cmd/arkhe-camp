@@ -70,23 +70,15 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
     }
   }, [initialZone, cfg.tool_cards_enabled]);
 
-  // 合并 PocketBase 已发布讲堂/靶场与内置已审定集合
+  // 优先展示 PocketBase 已发布的真实讲堂/靶场；仅在离线演示无远端内容时回退内置集合
   const effectiveLectures = useMemo(() => {
-    const map = new Map<string, LectureData>();
-    for (const l of PUBLISHED_LECTURES) {
-      if (l.tracks.includes(trackConfig.track)) map.set(l.id, l);
-    }
-    for (const l of lectures) map.set(l.id, l);
-    return Array.from(map.values());
+    if (lectures.length > 0) return lectures;
+    return PUBLISHED_LECTURES.filter((l) => l.tracks.includes(trackConfig.track));
   }, [lectures, trackConfig.track]);
 
   const effectiveRanges = useMemo(() => {
-    const map = new Map<string, RangeData>();
-    for (const r of PUBLISHED_RANGES) {
-      if (r.tracks.includes(trackConfig.track)) map.set(r.id, r);
-    }
-    for (const r of ranges) map.set(r.id, r);
-    return Array.from(map.values());
+    if (ranges.length > 0) return ranges;
+    return PUBLISHED_RANGES.filter((r) => r.tracks.includes(trackConfig.track));
   }, [ranges, trackConfig.track]);
 
   // ── 1. 拼提示词状态 ─────────────────────────────────────
@@ -131,6 +123,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
     setRunningPrompt(true);
     try {
       const res = await runPromptExperiment({
+        projectId: project.id,
         promptText: assembledPrompt,
         inputMaterial: blocks.input_material,
       });
@@ -169,6 +162,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       for (let i = 0; i < activePrompts.length; i++) {
         out.push(
           await runPromptExperiment({
+            projectId: project.id,
             promptText: activePrompts[i],
             inputMaterial: compareInput,
             mode: i === 0 ? 'vague' : 'structured',
@@ -315,12 +309,13 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   const handleRunExam = async () => {
     setRunningExam(true);
     try {
-      const results = await runBuildExam({
+      const res = await runBuildExam({
+        projectId: project.id,
         promptText: assembledPrompt,
         cases: examCases,
         autoKeywordCheck: cfg.exam_auto_keyword_check,
       });
-      setExamCases(results);
+      setExamCases(res.cases);
     } finally {
       setRunningExam(false);
     }
@@ -1077,7 +1072,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       )}
 
       {/* ── Zone 7: 类 DeepTutor 故障靶场 ────────────────────── */}
-      {zone === 'range' && <FaultRange ranges={effectiveRanges} trackConfig={trackConfig} />}
+      {zone === 'range' && (
+        <FaultRange projectId={project.id} ranges={effectiveRanges} trackConfig={trackConfig} />
+      )}
     </div>
   );
 };

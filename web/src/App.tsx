@@ -437,6 +437,9 @@ export const App: React.FC = () => {
   );
 
   const projectTwins = useMemo(() => {
+    if (pbLoggedIn) {
+      return twins.filter((t) => t.project_id === currentProject.id);
+    }
     const local = loadLocalTwins(currentProject.id);
     const byId = new Map<string, RealPersonTwin>();
     for (const t of twins) {
@@ -444,9 +447,12 @@ export const App: React.FC = () => {
     }
     for (const t of local) byId.set(t.id, t);
     return Array.from(byId.values());
-  }, [twins, currentProject.id]);
+  }, [twins, currentProject.id, pbLoggedIn]);
 
   const projectPredictions = useMemo(() => {
+    if (pbLoggedIn) {
+      return predictions.filter((p) => p.project_id === currentProject.id);
+    }
     const local = loadLocalPredictions(currentProject.id);
     const byId = new Map<string, PredictionRecord>();
     for (const p of predictions) {
@@ -454,7 +460,7 @@ export const App: React.FC = () => {
     }
     for (const p of local) byId.set(p.id, p);
     return Array.from(byId.values());
-  }, [predictions, currentProject.id]);
+  }, [predictions, currentProject.id, pbLoggedIn]);
 
   const verifiedCardIds = useMemo(
     () =>
@@ -489,11 +495,10 @@ export const App: React.FC = () => {
 
     if (u.role === 'mentor' || u.role === 'admin') {
       const desk = await loadMentorDeskFromPb();
-      const merged = mergeD6BuiltinContent(desk.contentItems);
       setMentorKids(desk.kids);
       setHandRaises(desk.handRaises);
-      setLoadedContent(merged);
-      setContentItems(merged);
+      setLoadedContent(desk.contentItems);
+      setContentItems(desk.contentItems);
       setContentLoaded(true);
       setActiveView('mentor');
       return;
@@ -537,9 +542,10 @@ export const App: React.FC = () => {
     setHintLevelByProject((prev) => ({ ...prev, [ws.project.id]: ws.hintLevel }));
     setCardUsages(ws.cardUsages);
     setHandRaises(ws.handRaises);
-    const merged = mergeD6BuiltinContent(ws.contentItems);
-    setLoadedContent(merged);
-    setContentItems(merged);
+    setTwins(ws.twins);
+    setPredictions(ws.predictions);
+    setLoadedContent(ws.contentItems);
+    setContentItems(ws.contentItems);
     setContentLoaded(true);
     setActiveView('workbench');
   }, []);

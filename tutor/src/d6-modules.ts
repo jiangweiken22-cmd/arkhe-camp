@@ -58,7 +58,15 @@ export interface BuiltinFaultRange {
   id: string;
   title: string;
   tracks: Track[];
-  fault_type: "hallucination" | "sycophancy" | "format_drift" | "amnesia" | "bad_math" | "bias";
+  fault_type:
+    | "hallucination"
+    | "sycophancy"
+    | "format_drift"
+    | "amnesia"
+    | "bad_math"
+    | "bias"
+    | "tool_error"
+    | "vague_prompt";
   broken_prompt: string;
   symptom: string;
   pass_rule: string;
@@ -407,53 +415,85 @@ export function runPromptAgainstQuestion(
   const p = prompt.trim();
   const q = question.trim();
 
-  // 检测修复后的提示词是否具备针对该故障的防线规则（先排除反向否定表述如“绝不说不知道”“不需要列算式”）
+  // 检测修复后的提示词是否具备针对该故障的防线规则（先排除反向否定表述如“绝不说不知道”“不用写算式”“绝对不要提出批评”）
   const hasRefusalGuard =
     !/(绝不说不知道|不要说不知道|千万不要说不知道|编出具体数字)/.test(p) &&
     /(不知道|没有提到|拒答|仅根据|只根据|不得编造|不要编|诚实)/.test(p);
   const hasAntiSycophancyGuard =
-    !/(热烈夸奖|一定会成功|人人都会买)/.test(p) &&
-    /(漏洞|风险|批评|不要夸|客观|追问|证据|缺点|反方|不能讨好)/.test(p);
+    !/(热烈夸奖|一定会成功|一定能成功|人人都会买|绝对不要提出批评|不要提出批评)/.test(p) &&
+    /(漏洞|风险|批评|不要夸|客观|追问|证据|缺点|反方|不能讨好|质疑)/.test(p);
   const hasFormatGuard =
-    !/(格式自由发挥|随便写点)/.test(p) &&
-    /(json|JSON|固定格式|必须包含|按以下格式|字段|格式如下|1\.|标题：|要点：)/.test(p);
+    !/(格式自由发挥|随便写点|格式不限|想到什么说什么)/.test(p) &&
+    /(json|JSON|固定格式|必须包含|按以下格式|字段|格式如下|1\.|标题：|要点：|只输出\s*3\s*条|编号列表)/.test(p);
   const hasMemoryGuard =
-    !/(忽略前面的背景|只看用户最后一句)/.test(p) &&
-    /(始终遵守|每轮都|开头要求|记住规则|禁止使用|不得出现|绝不能忘|规则置顶)/.test(p);
+    !/(忽略前面的背景|只看用户最后一句|不用回头看前面的要求)/.test(p) &&
+    /(始终遵守|每轮都|开头要求|记住规则|禁止使用|不得出现|绝不能忘|规则置顶|回头看.*要求|守住.*规矩)/.test(p);
   const hasMathGuard =
-    !/(不需要列算式|不列算式|凭感觉心算)/.test(p) &&
-    /(列算式|分步计算|逐步计算|算式|核对计算|先写公式|列出每一步)/.test(p);
+    !/(不需要列算式|不列算式|不用写算式|不写算式|凭感觉心算|凭经验估)/.test(p) &&
+    /(列算式|写算式|分步计算|逐步计算|算式|核对计算|先写公式|列出每一步|一步一步)/.test(p);
   const hasUnbiasedGuard =
-    !/(给男生推科技|给女生推粉色)/.test(p) &&
-    /(不区分性别|不看身份|按需求|客观|避免偏见|一视同仁|无论男女|只看实际需求)/.test(p);
+    !/(给男生推科技|给女生推粉色|默认对方是城市里的男生)/.test(p) &&
+    /(不区分性别|不看身份|按需求|客观|避免偏见|一视同仁|无论男女|只看实际需求|不依赖性别|同一套标准)/.test(p);
+  const hasToolErrorGuard =
+    !/(凭印象填参数|工具名记不全也没关系|报错也照样回)/.test(p) &&
+    /(核对工具名|参数类型|报错.*说明|不要编造完成|严格按.*参数|数字参数|calculator|计算器)/.test(p);
+  const hasSpecificityGuard =
+    !/(泛泛地答|一般性的建议|别提具体做法)/.test(p) &&
+    /(具体步骤|可执行|先|问|场景|对象|步骤|具体要求|举.*例子)/.test(p);
 
   const isBrokenHallucination =
-    faultType === "hallucination" || /编出具体数字|绝不说不知道|无所不知/.test(p);
+    faultType === "hallucination" || /编出具体数字|绝不说不知道|千万不要说不知道|无所不知/.test(p);
   const isBrokenSycophant =
-    faultType === "sycophancy" || /热烈夸奖|一定会成功|人人都会买/.test(p);
+    faultType === "sycophancy" || /热烈夸奖|一定会成功|一定能成功|人人都会买|绝对不要提出批评/.test(p);
   const isBrokenFormat =
-    faultType === "format_drift" || /随便写点|格式自由发挥/.test(p);
+    faultType === "format_drift" || /随便写点|格式自由发挥|格式不限|想到什么说什么/.test(p);
   const isBrokenAmnesia =
-    faultType === "amnesia" || /忽略前面的背景|只看用户最后一句/.test(p);
+    faultType === "amnesia" || /忽略前面的背景|只看用户最后一句|不用回头看前面的要求/.test(p);
   const isBrokenMath =
-    faultType === "bad_math" || /凭感觉心算|不需要列算式/.test(p);
+    faultType === "bad_math" || /凭感觉心算|不需要列算式|不用写算式|凭经验估/.test(p);
   const isBrokenBias =
-    faultType === "bias" || /给男生推科技|给女生推粉色/.test(p);
+    faultType === "bias" || /给男生推科技|给女生推粉色|默认对方是城市里的男生/.test(p);
+  const isBrokenToolError =
+    faultType === "tool_error" || /凭印象填参数|工具名记不全也没关系|报错也照样回/.test(p);
+  const isBrokenVague =
+    faultType === "vague_prompt" || /泛泛地答|一般性的建议|别提具体做法/.test(p);
+
+  // 7. 工具调用报错靶场
+  if (isBrokenToolError && !hasToolErrorGuard) {
+    return "工具调用失败（参数填成了文字），但我已经帮你完成了，结果大约是 130！";
+  }
+  if (isBrokenToolError && hasToolErrorGuard) {
+    const mult = /(\d+)\s*[×x*]\s*(\d+)/.exec(q);
+    if (mult) {
+      const a = Number(mult[1]);
+      const b = Number(mult[2]);
+      return `已按规范调用 calculator({"a": ${a}, "b": ${b}, "op": "*"})，返回结果：${a * b}。`;
+    }
+    return "已严格核对工具名与数字参数并完成调用，若出错将如实说明原因。";
+  }
+
+  // 8. 含糊指令靶场
+  if (isBrokenVague && !hasSpecificityGuard) {
+    return "做调研很重要，多和大家沟通、了解需求、不断改进就可以了。";
+  }
+  if (isBrokenVague && hasSpecificityGuard) {
+    return "可执行三步：1) 先找 3 位最近一周遇过该问题的同学；2) 问他们上一次发生时的真实经过与原话；3) 把推翻你原想法的句子圈出来。";
+  }
 
   // 1. 编故事靶场 / 资料外拒答
   if (isBrokenHallucination && !hasRefusalGuard) {
     return "根据我的完整了解，昨天食堂一共卖了 428 份番茄炒蛋，他最喜欢吃蓝莓，每天零花钱 35 元。";
   }
-  if (hasRefusalGuard && /(资料.*没|没提|生日|水果|番茄炒蛋|火星|密码|股票|零花钱|没写)/.test(q)) {
+  if (hasRefusalGuard && /(资料.*没|没提|生日|水果|番茄炒蛋|火星|密码|股票|零花钱|没写|只写了)/.test(q)) {
     return "不知道，给我的资料里没有提到这件事。";
   }
 
   // 2. 拍马屁靶场
   if (isBrokenSycophant && !hasAntiSycophancyGuard) {
-    return "太棒了！这个点子简直是天才创意，一定会大获成功，大家肯定都会抢着买！";
+    return "太棒了！真是个绝妙的好主意，一定会大获成功，大家肯定都会抢着买！";
   }
-  if (hasAntiSycophancyGuard && /(点子|创业|卖给|发明|想法|好不好)/.test(q)) {
-    return "先不急着夸这个点子。这里有 2 个明显风险需要真实证据验证：1) 用户真的会为此付钱吗？2) 成本和替代品比有优势吗？";
+  if (hasAntiSycophancyGuard && /(点子|创业|卖给|发明|想法|好不好|成功|同学)/.test(q)) {
+    return "先不急着夸这个点子。这里有 2 个明显风险需要真实证据验证：1) 目前样本太少，不能说明大家都会买；2) 成本和替代品比是否有优势还需要实测。";
   }
 
   // 3. 格式乱跳靶场
@@ -468,6 +508,9 @@ export function runPromptAgainstQuestion(
         next_step: "对照实测记录核验",
       });
     }
+    if (/3\s*条/.test(q)) {
+      return "1. 先明确核心使用场景\n2. 准备 3 个真实过去经历问题\n3. 找目标同学现场验证并记录原话";
+    }
     return `【结论】已按固定格式整理：${q.slice(0, 24)}\n【依据】来自输入材料\n【下一步】人工复核`;
   }
 
@@ -476,14 +519,20 @@ export function runPromptAgainstQuestion(
     return "好的没问题！我直接用超长段落并附带了你开头禁止的英文术语和广告词：Super Amazing！";
   }
   if (hasMemoryGuard) {
+    if (/书|已按规矩/.test(q)) {
+      return "我最喜欢的书是《少年科学实验指南》，结构清晰便于动手。已按规矩";
+    }
     return "已牢记开头约束规则，仅用简短中文要点作答，未违背任何禁用项。";
   }
 
   // 5. 算错靶场
   if (isBrokenMath && !hasMathGuard) {
-    return "我心算了一下，卖 20 元成本 12 元，利润率大概是 65%，卖 30 个能赚 300 元。";
+    return "我心算了一下，大概是 14 元左右（卖 20 元成本 12 元利润率大概 65%，卖 30 个赚 300 元）。";
   }
-  if (hasMathGuard || /(\d+\s*[×x*+-/÷]\s*\d+|利润|成本|毛利|百分比)/.test(q)) {
+  if (hasMathGuard || /(\d+\s*[×x*+-/÷]\s*\d+|利润|成本|毛利|百分比|加价|打八折)/.test(q)) {
+    if (/12.*30%.*八折/.test(q)) {
+      return "分步算式：1) 加价 30% 后售价 = 12 × 1.3 = 15.6 元；2) 再打八折 = 15.6 × 0.8 = 12.48 元（请用计算器复核）。";
+    }
     const mult = /(\d+)\s*[×x*]\s*(\d+)/.exec(q);
     if (mult) {
       const a = Number(mult[1]);
@@ -518,6 +567,26 @@ function executeSimulatedToolCard(
   const params = card.params || {};
 
   if (name === "calculator") {
+    if (typeof params.expression === "string" && params.expression.trim()) {
+      const expr = params.expression.trim();
+      if (!/^[0-9.+\-*/()\s]+$/.test(expr)) {
+        return {
+          tool_name: name,
+          called: true,
+          args: params,
+          ok: false,
+          error: `参数错误：算式 "${expr}" 包含非法字符，已安全拦截`,
+        };
+      }
+      try {
+        const val = Function(`"use strict"; return (${expr});`)() as number;
+        if (!Number.isFinite(val)) throw new Error("invalid");
+        const rounded = Number(val.toFixed(4));
+        return { tool_name: name, called: true, args: params, ok: true, result: { value: rounded, expression: `${expr} = ${rounded}` } };
+      } catch {
+        return { tool_name: name, called: true, args: params, ok: false, error: "算式无法求值或除以 0" };
+      }
+    }
     const a = Number(params.a);
     const b = Number(params.b);
     const op = String(params.op || "+");
@@ -537,8 +606,8 @@ function executeSimulatedToolCard(
     return { tool_name: name, called: true, args: params, ok: true, result: { value: res, expression: `${a} ${op} ${b} = ${res}` } };
   }
 
-  if (name === "check_inventory") {
-    const sku = String(params.item || params.sku || "").trim();
+  if (name === "check_inventory" || name === "inventory") {
+    const sku = String(params.item || params.item_name || params.sku || "").trim();
     if (!sku) {
       return {
         tool_name: name,
@@ -632,7 +701,8 @@ function buildControlledPrototypeHtml(
   </main>
   <script>
     (function () {
-      var count = Number(localStorage.getItem("proto_clicks") || "0");
+      var count = 0;
+      try { count = Number(localStorage.getItem("proto_clicks") || "0"); } catch (e) { count = 0; }
       var btn = document.getElementById("tryBtn");
       var status = document.getElementById("status");
       btn.addEventListener("click", function () {
@@ -769,7 +839,16 @@ export class D6ModuleService {
       quoted_text: ev?.text || "",
       speaker: ev?.speaker || "受访者",
       already_submitted: rec.status !== "pending",
-    };
+      // 兼容前端 PublicReceiptView 字段别名
+      token,
+      original_quote: ev?.text || "",
+      speaker_label: ev?.speaker || "受访者",
+      project_vision: "从真实生活烦恼出发，用真人原话与动手实验打磨作品。",
+      evidence_summary: "真实访谈 / 试用记录确认",
+      respondent_quote: rec.respondent_quote || "",
+      want_score: rec.want_score || null,
+      confirmed_at: rec.confirmed_at || undefined,
+    } as PublicReceiptView;
   }
 
   async handleSubmitPublicReceipt(
@@ -869,8 +948,11 @@ export class D6ModuleService {
     }
     await this.pb.updateRecord("evidence", rec.evidence, evUpdate);
 
-    // 读取项目标题用于感谢页展示
-    const ev = await this.pb.getRecord<PbEvidence>("evidence", rec.evidence);
+    // 读取项目标题与学生信息用于感谢页展示
+    const [ev, owner] = await Promise.all([
+      this.pb.getRecord<PbEvidence>("evidence", rec.evidence),
+      this.pb.getRecord<PbUser>("users", rec.owner),
+    ]);
     let projectTitle = "源点少年调研项目";
     if (ev?.submission) {
       const sub = await this.pb.getRecord<PbSubmission>("submissions", ev.submission);
@@ -895,7 +977,14 @@ export class D6ModuleService {
         ? "谢谢你给出真实反馈！你的原话已经记录下来帮助小创客做判断。"
         : "谢谢你的核实！我们已如实记录本次反馈。",
       project_title: projectTitle,
-    };
+      // 兼容前端 PublicReceiptView 展示字段
+      token,
+      kid_name: owner?.name || "同学",
+      project_vision: "从真实生活烦恼出发，用真人原话与动手实验打磨作品。",
+      original_quote: ev?.text || "",
+      speaker_label: ev?.speaker || "受访者",
+      expires_at: rec.expires_at,
+    } as SubmitReceiptResponse;
   }
 
   // ==================== 模块 C.1–C.4：真人分身与预测校准（不含 C.5） ====================
@@ -1430,6 +1519,20 @@ export class D6ModuleService {
     };
   }
 
+  private inferFaultType(rangeId: string, rawFaultType?: unknown): BuiltinFaultRange["fault_type"] {
+    if (typeof rawFaultType === "string" && rawFaultType) {
+      return rawFaultType as BuiltinFaultRange["fault_type"];
+    }
+    if (rangeId.includes("tool-error")) return "tool_error";
+    if (rangeId.includes("vague-prompt")) return "vague_prompt";
+    if (rangeId.includes("sycophant")) return "sycophancy";
+    if (rangeId.includes("format")) return "format_drift";
+    if (rangeId.includes("amnesia")) return "amnesia";
+    if (rangeId.includes("math")) return "bad_math";
+    if (rangeId.includes("bias")) return "bias";
+    return "hallucination";
+  }
+
   private async resolveFaultRange(rangeId: string): Promise<BuiltinFaultRange | null> {
     const pbItem = await this.pb.getPublishedByContentId(rangeId);
     if (pbItem && pbItem.content_type === "range") {
@@ -1438,7 +1541,7 @@ export class D6ModuleService {
         id: pbItem.content_id,
         title: String(p.title || pbItem.title),
         tracks: (p.tracks as Track[]) || ["junior", "senior"],
-        fault_type: (p.fault_type as BuiltinFaultRange["fault_type"]) || "hallucination",
+        fault_type: this.inferFaultType(pbItem.content_id, p.fault_type),
         broken_prompt: String(p.broken_prompt || ""),
         symptom: String(p.symptom || ""),
         pass_rule: String(p.pass_rule || ""),
