@@ -33,7 +33,7 @@
     "text": "打开练习场和「客气的用户」练一次，再用同样的问题问 1 个真人。",
     "produces": "两边的回答对比：真人说了、AI 没说的一件事",
     "target_section_id": "interviews",
-    "tool": "工作台练习场（客气的用户）",
+    "tool": "练习场",
     "minutes": 12
   },
   "check_it": {

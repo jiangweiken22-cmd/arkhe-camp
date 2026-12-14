@@ -253,32 +253,32 @@
       {
         "id": "k-past-behavior",
         "trigger": "asks_past_behavior",
-        "requires_fact_ids": [
-          "f2"
+        "requires_categories": [
+          "real_behavior"
         ],
         "once": true
       },
       {
         "id": "k-address-concern",
         "trigger": "addresses_concern",
-        "requires_fact_ids": [
-          "f4"
+        "requires_categories": [
+          "concern"
         ],
         "once": true
       },
       {
         "id": "k-reflect-quote",
         "trigger": "reflects_quote",
-        "requires_fact_ids": [
-          "f2"
+        "requires_categories": [
+          "real_behavior"
         ],
         "once": true
       },
       {
         "id": "k-cost",
         "trigger": "asks_cost",
-        "requires_fact_ids": [
-          "f3"
+        "requires_categories": [
+          "workaround"
         ],
         "once": true
       }

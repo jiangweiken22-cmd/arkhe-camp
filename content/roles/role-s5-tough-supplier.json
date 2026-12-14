@@ -189,32 +189,32 @@
       {
         "id": "k-cost",
         "trigger": "asks_cost",
-        "requires_fact_ids": [
-          "f1"
+        "requires_categories": [
+          "cost"
         ],
         "once": true
       },
       {
         "id": "k-address-concern",
         "trigger": "addresses_concern",
-        "requires_fact_ids": [
-          "f3"
+        "requires_categories": [
+          "concern"
         ],
         "once": true
       },
       {
         "id": "k-past-behavior",
         "trigger": "asks_past_behavior",
-        "requires_fact_ids": [
-          "f2"
+        "requires_categories": [
+          "workaround"
         ],
         "once": true
       },
       {
         "id": "k-reflect-quote",
         "trigger": "reflects_quote",
-        "requires_fact_ids": [
-          "f1"
+        "requires_categories": [
+          "cost"
         ],
         "once": false
       }

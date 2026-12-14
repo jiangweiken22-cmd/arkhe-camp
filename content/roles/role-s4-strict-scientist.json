@@ -229,32 +229,32 @@
       {
         "id": "k-past-behavior",
         "trigger": "asks_past_behavior",
-        "requires_fact_ids": [
-          "f3"
+        "requires_categories": [
+          "real_behavior"
         ],
         "once": true
       },
       {
         "id": "k-address-concern",
         "trigger": "addresses_concern",
-        "requires_fact_ids": [
-          "f2"
+        "requires_categories": [
+          "concern"
         ],
         "once": true
       },
       {
         "id": "k-shows-real-evidence",
         "trigger": "shows_real_evidence",
-        "requires_fact_ids": [
-          "f1"
+        "requires_categories": [
+          "stated_vs_actual"
         ],
         "once": true
       },
       {
         "id": "k-reflect-quote",
         "trigger": "reflects_quote",
-        "requires_fact_ids": [
-          "f3"
+        "requires_categories": [
+          "real_behavior"
         ],
         "once": false
       }
