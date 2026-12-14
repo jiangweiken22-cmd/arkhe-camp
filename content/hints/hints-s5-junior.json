@@ -1,0 +1,93 @@
+{
+  "id": "hints-s5-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s5-missing-costs",
+      "label": "觉得“家里有纸/电脑，成本是 0 元”",
+      "signals": [
+        "unit_cost 写 0 元",
+        "cost_items 只有 1 项"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果明天有 50 个人都要买，家里那点纸还够免费用吗？"
+        },
+        {
+          "level": 2,
+          "text": "把做 1 份用到的每一样材料（纸、打印、挂绳、包装袋）都查一下商店单价，算一算哪怕只花 5 毛也要记上。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：做早餐卡的同学一开始觉得卡纸免费，后来按 50 套算才发现打印+磁铁一套要 4 块钱。你的小样如果做 50 份，要买哪几样东西？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-hidden-costs",
+        "card-s5-stall-ledger"
+      ]
+    },
+    {
+      "id": "s5-random-price",
+      "label": "卖价随便喊（太低亏本，或太高没人买）",
+      "signals": [
+        "sell_price 低于 unit_cost",
+        "孩子说“我就卖 99 元/卖 1 块钱吧”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "先看两条线：最低不能低于你的成本，最高不能贵过别人现在买替代品花的钱。"
+        },
+        {
+          "level": 2,
+          "text": "查一下市面上大家平时花多少钱解决类似麻烦，把你的卖价定在“成本之上、替代品附近”再去问真人。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：文具店一本手账卖 12 元，早餐卡成本 4 元，定 10 元既赚 6 元又比买手账便宜。你身边类似的替代品卖多少钱？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-price-anchor",
+        "card-x-price-value-story"
+      ]
+    },
+    {
+      "id": "s5-free-project",
+      "label": "项目打算免费给学校用，不知道怎么算账",
+      "signals": [
+        "孩子说“我是公益免费给班里用，不卖钱怎么填账本”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "哪怕同学们免费用，买材料和打印的钱是谁出？"
+        },
+        {
+          "level": 2,
+          "text": "免费项目也要算清每份成本，再在“怎么收费”里写清谁来赞助（比如班费、家长义卖、社团经费），并问他们愿不愿批这笔钱。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：校门口雨伞架免费给全校用，算出来做一个架子花 80 元，他去问班主任和家委会能不能出这 80 元班费。你的免费项目可以由谁来出材料费？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-who-pays",
+        "card-s5-stall-ledger"
+      ]
+    }
+  ]
+}

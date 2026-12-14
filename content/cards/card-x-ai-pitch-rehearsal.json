@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-pitch-rehearsal",
+  "title": "用 AI 当路演秒表与挑刺官",
+  "summary": "找真人试讲前，先让 AI 找出路演稿里最啰嗦的一段和最容易被追问的 3 个漏洞。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "真人试讲很贵，AI 试讲很便宜。先让它挑毛病，再拿去讲给人听。\n\n把稿子贴给它，让它做两件事：标出可以删掉的那两成废话；提出三个最尖锐的追问。\n\n它不许代写整稿。路演说的话必须是你自己的。",
+  "key_points": [
+    "先让 AI 挑刺，再找真人试讲",
+    "两件事：删两成废话、提三个追问",
+    "不许让它代写整稿"
+  ],
+  "do_it": {
+    "text": "打开本机 AI 对话工具，贴入路演稿，让它标出可删的句子（最多删五分之一）并列 3 个尖锐追问。",
+    "produces": "一份删改建议和三个追问",
+    "tool": "本机 AI 对话工具（模型网关里的文字模型）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "只采纳你自己认可的删改，再讲给 1 位真人听。",
+    "pass_signal": "对方能复述出你的重点，而且你没有被自己的稿子绕晕。"
+  },
+  "example": {
+    "bad": "我让它把整篇稿子重写了一遍，然后背下来",
+    "good": "它标出第三段太啰嗦，我自己删了两句，讲给妈妈听顺多了"
+  },
+  "related_cards": [
+    "card-s6-three-minute-structure",
+    "card-s6-evidence-in-pitch"
+  ]
+}

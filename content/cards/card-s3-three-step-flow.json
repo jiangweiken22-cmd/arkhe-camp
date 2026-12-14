@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s3-three-step-flow",
+  "title": "三步走完核心体验",
+  "summary": "好的原型能在 60 秒内让新手从“看见 → 动手 → 看到结果”走通一圈。",
+  "domain": "aesthetics",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "新手拿到原型，60 秒内要能走完一圈：看见了什么、点了哪里、得到什么。\n\n把他的动作写成三步，最多五步。每一步只写一个动词，不加形容词。\n\n写不出来，说明这一步还在你脑子里，没落到页面上。",
+  "key_points": [
+    "60 秒内走完看见、动手、看到结果",
+    "每一步只写一个动词",
+    "写不出步骤＝还没落到页面上"
+  ],
+  "do_it": {
+    "text": "把流程写成 3–5 步：第一步看哪、第二步点哪、第三步得到什么。",
+    "produces": "一份 3–5 步的核心流程图",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "让 1 位同学照着原型走一遍，你全程不插嘴。",
+    "pass_signal": "他不用问你，就自己走到了最后一步，并且知道事情办完了。"
+  },
+  "example": {
+    "bad": "点进去以后可以在这里这里还有这里随便看看",
+    "good": "第一步看还剩几个人，第二步点「我排上了」，第三步看到预计时间"
+  },
+  "related_cards": [
+    "card-s3-paper-prototype",
+    "card-x-prototype-clarity"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s6-handle-tough-qa",
+  "title": "评委追问卡壳时怎么接招",
+  "summary": "遇到答不上来的硬问题别硬杠、别编数据：先承认边界，再亮已有证据，最后给下一步验证计划。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "答不上来的时候，硬编数据是最快的死法。评委问三句就听出来了。\n\n三步接住：先承认这条我还没验证；再亮出手上已有的证据；最后说下一步怎么验证。\n\n承认边界不丢分，装懂才丢分。",
+  "key_points": [
+    "别编数据，评委三句就能问出来",
+    "三步：承认边界、亮已有证据、给下一步",
+    "承认边界不丢分"
+  ],
+  "do_it": {
+    "text": "挑出最怕被问的 2–3 个硬问题，用三步法写进问答预案。",
+    "produces": "一份三步法问答预案",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "让 1 位同学或家长专挑你最弱的地方追问 3 句。",
+    "pass_signal": "3 次追问里没有编出任何数字；每次答不上来，都说出了下一步怎么验证。"
+  },
+  "example": {
+    "bad": "这个数据大概是百分之八十吧",
+    "good": "这一条我还没测过，现在只有三个人的记录，下周我会补到十个人"
+  },
+  "related_cards": [
+    "card-s6-evidence-in-pitch",
+    "card-s4-set-pass-bar"
+  ]
+}

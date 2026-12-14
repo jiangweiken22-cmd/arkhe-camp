@@ -1,0 +1,103 @@
+{
+  "id": "tpl-s1-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "junior",
+  "title": "烦恼收集卡",
+  "intro": "画出或说出 3 个身边真发生过的烦恼，再挑出最值得解决的那 1 个。",
+  "sections": [
+    {
+      "id": "troubles",
+      "label": "我发现的 3 个烦恼",
+      "help": "别急着想发明，先记下谁在什么时候遇到过什么麻烦，拍张照或画张图更好。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 3,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "who_where",
+          "label": "谁在哪里遇到",
+          "field_type": "text",
+          "required": true,
+          "voice_input": true,
+          "placeholder": "比如：同学在操场、奶奶在小区门口"
+        },
+        {
+          "id": "what_happened",
+          "label": "发生了什么烦心事",
+          "field_type": "longtext",
+          "required": true,
+          "voice_input": true,
+          "placeholder": "说清楚上一次发生时是什么样子"
+        },
+        {
+          "id": "sketch_or_photo",
+          "label": "画一画或拍一张现场",
+          "field_type": "image",
+          "required": false
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "quote"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "chosen_trouble",
+      "label": "我决定先解决哪 1 个",
+      "help": "从上面 3 个里挑出最常发生、最让人头疼的那个。",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "写下你选中的那一个烦恼"
+    },
+    {
+      "id": "why_this_one",
+      "label": "为什么选它",
+      "help": "它一周发生几次？大家现在怎么凑合？",
+      "field_type": "longtext",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "我觉得这个最值得解决，因为……"
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "troubles",
+      "chosen_trouble",
+      "why_this_one"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "troubles": [
+      {
+        "who_where": "下雨天放学在校门口的同学",
+        "what_happened": "几十把雨伞堆在地上，常拿错还把走廊弄湿。"
+      },
+      {
+        "who_where": "中午在食堂打饭的四年级同学",
+        "what_happened": "队排到门口，不知道还要等多久。"
+      },
+      {
+        "who_where": "大课间去器材室借球的同学",
+        "what_happened": "跑过去才发现好篮球早借光了。"
+      }
+    ],
+    "chosen_trouble": "下雨天放学时校门口雨伞乱堆、经常拿错。",
+    "why_this_one": "只要一下雨全班都会遇到，门卫爷爷用粉笔写班号也被雨冲掉了。"
+  }
+}

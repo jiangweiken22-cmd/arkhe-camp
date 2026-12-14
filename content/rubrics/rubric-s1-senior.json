@@ -1,0 +1,238 @@
+{
+  "id": "rubric-s1-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "problem_clarity",
+      "name": "问题陈述与去方案化",
+      "weight": 0.3,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有明确问题，或把“想做一个 App”当成问题"
+        },
+        {
+          "level": 1,
+          "descriptor": "有对象和现象，但缺少场景或代价描述，仍夹带预设方案"
+        },
+        {
+          "level": 2,
+          "descriptor": "写清了谁、什么场景、什么痛点与代价，不含预设方案"
+        },
+        {
+          "level": 3,
+          "descriptor": "问题边界精准、可验证，明确量化了时间/金钱/情绪代价并淘汰了至少 2 个弱候选"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "纯凭感觉，无任何现场观察记录"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 条现场观察或原话"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≥2 条带时间地点的真实观察、照片或计时/计数记录"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "candidate_problems",
+        "problem_statement",
+        "field_observations"
+      ],
+      "missing_hint": {
+        "junior": "把问题改写成“谁在哪里遇到了什么麻烦”",
+        "senior": "补齐问题陈述的“对象/场景/代价”三要素，并附至少 2 条现场证据"
+      }
+    },
+    {
+      "id": "pain_severity",
+      "name": "真痛点判断（高频+代价）",
+      "weight": 0.25,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "属于偶发吐槽，没人真的受影响"
+        },
+        {
+          "level": 1,
+          "descriptor": "有不便但频率低或代价极小"
+        },
+        {
+          "level": 2,
+          "descriptor": "能说明高频发生，且已有明确时间或金钱损失"
+        },
+        {
+          "level": 3,
+          "descriptor": "证明用户已在用土办法或花钱应对，真痛点信号充分"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有代价或土办法的证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅有口头描述代价，无现场记录"
+          },
+          {
+            "level": 2,
+            "descriptor": "有现场照片、计时数据或真人原话证明真实代价或土办法"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "problem_statement",
+        "field_observations"
+      ],
+      "missing_hint": {
+        "junior": "看看大家现在为了这个烦恼花了多少时间或想了什么土办法",
+        "senior": "缺少频率或现状代价的真实证据，补一条现场计时、照片或土办法记录"
+      }
+    },
+    {
+      "id": "vision_focus",
+      "name": "一句话愿景",
+      "weight": 0.2,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "未写愿景或写成了空洞口号"
+        },
+        {
+          "level": 1,
+          "descriptor": "超过 40 字或只描述产品功能而非用户改变"
+        },
+        {
+          "level": 2,
+          "descriptor": "≤30 字，清楚描述用户问题解决后的状态改变"
+        },
+        {
+          "level": 3,
+          "descriptor": "克制、具体、有画面感，与问题陈述一一咬合"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "photo",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "愿景与现场观察脱节"
+          },
+          {
+            "level": 1,
+            "descriptor": "愿景回应了部分观察到的痛点"
+          },
+          {
+            "level": 2,
+            "descriptor": "愿景直指现场证据中暴露的核心代价"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "one_line_vision",
+        "field_observations"
+      ],
+      "missing_hint": {
+        "junior": "用一句话写下问题解决后大家会变得多轻松",
+        "senior": "把愿景压缩到 30 字内，聚焦用户状态改变并与现场证据对齐"
+      }
+    },
+    {
+      "id": "why_now_grounding",
+      "name": "为什么是现在",
+      "weight": 0.25,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "未写或只写“因为我现在参加项目”"
+        },
+        {
+          "level": 1,
+          "descriptor": "泛泛说“现在科技很发达”"
+        },
+        {
+          "level": 2,
+          "descriptor": "指出了 1 个具体的近期变化（场景变化、新工具或新习惯）"
+        },
+        {
+          "level": 3,
+          "descriptor": "把近期环境/技术变化与当前问题为什么突然可解建立了因果链"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "file",
+          "link",
+          "decision_summary"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无任何支撑事实"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 条定性说明"
+          },
+          {
+            "level": 2,
+            "descriptor": "有具体观察、公开数据或源策决策摘要支撑“现在”的时机"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "why_now",
+        "field_observations"
+      ],
+      "missing_hint": {
+        "junior": "想想最近是不是有什么新变化让这件事变得更重要了",
+        "senior": "“为什么是现在”缺少具体变化依据，补 1 条可查证的新变化事实"
+      }
+    }
+  ]
+}

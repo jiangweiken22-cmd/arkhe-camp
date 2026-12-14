@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-prototype-to-demo",
+  "title": "从跑得通到能给人看",
+  "summary": "自己机器上跑得通不等于能给人看；别人能打开、点了有反应、出错不白屏才算。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "自己机器上跑得通，不等于能拿给别人看。中间还差三件事：别人能打开、点了有反应、出错不白屏。\n\n先把能点的路径走一遍，再把报错页改成一句人话，然后让一个没看过的人自己点。\n\n他能自己走完，才算能演示。",
+  "key_points": [
+    "三件事：能打开、点了有反应、不白屏",
+    "报错页要改成一句人话",
+    "陌生人能自己走完，才算能演示"
+  ],
+  "do_it": {
+    "text": "把 Demo 给 1 位没看过的同学，全程不提示，记录他卡在哪。",
+    "produces": "一份陌生试用记录，和改好的报错提示",
+    "tool": "工作台里的 AI 编程工具（本机模型网关）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "让同学自己从打开走到最后一步。",
+    "pass_signal": "他不用你提示就走完了；卡住的地方，你记下了位置和他的原话。"
+  },
+  "example": {
+    "bad": "我这能跑，你来试试就知道",
+    "good": "同学点了三次才找到下一步，我把按钮挪到他第一眼看到的位置"
+  },
+  "related_cards": [
+    "card-s3-three-step-flow",
+    "card-x-ai-test-and-fix"
+  ]
+}

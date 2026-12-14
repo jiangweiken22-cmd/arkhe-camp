@@ -1,0 +1,118 @@
+{
+  "id": "hints-s6-senior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "senior",
+  "stuck_points": [
+    {
+      "id": "s6-over-three-minutes",
+      "label": "路演稿太长超过 3 分钟，重点被淹没",
+      "signals": [
+        "pitch_script 超过 750 字",
+        "试讲计时超过 3 分 15 秒"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果评委 3 分钟一到就切麦，你现在稿子里哪些铺垫删掉完全不影响别人懂你的价值？"
+        },
+        {
+          "level": 2,
+          "text": "按“15 秒钩子 + 30 秒问题证据 + 45 秒 Demo + 35 秒验证迭代 + 35 秒算账 + 20 秒行动请求”分配秒数，把文字压缩到 550 字以内。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂看板项目把 3 分钟开发心路删掉，只留“18 分钟盲排队 → 12 人试用把误读率从 42% 降到 8% → 2 家赞助回本”。你先删哪一段？"
+        }
+      ],
+      "card_ids": [
+        "card-s6-three-minute-structure",
+        "card-x-ai-pitch-rehearsal"
+      ]
+    },
+    {
+      "id": "s6-feature-dump",
+      "label": "把路演讲成功能说明书，画面文字堆满",
+      "signals": [
+        "pitch_script 通篇罗列按钮与技术栈",
+        "未讲清用户改动与商业闭环"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "投资人更关心你写了多少个页面，还是关心用户用完之后省了多少时间、愿不愿买单？"
+        },
+        {
+          "level": 2,
+          "text": "每页展示只留 1 个核心结论和 1 份视觉证据（原话/对比图/算账表），把功能细节留到追问再展开。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：不在一页里塞 8 个按钮说明，只放“v1 误读率 42% → v2 8%”前后两张界面对比图。你的路演能删掉哪几个次要功能？"
+        }
+      ],
+      "card_ids": [
+        "card-x-opening-hook",
+        "card-s6-evidence-in-pitch",
+        "card-x-slide-less-words"
+      ]
+    },
+    {
+      "id": "s6-defensive-qa",
+      "label": "面对尖锐追问急着辩解或编造数据",
+      "signals": [
+        "qa_defense 回答回避缺点或出现“未来肯定能卖一万份”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "当评委指出你样本还小或成本偏高时，硬杠“不是的”和拿出真实补测计划，哪个更让人放心？"
+        },
+        {
+          "level": 2,
+          "text": "按“认可问题边界 → 摆出已有最硬数据 → 给出下两周可验证方案”写应答，绝不编造没测过的数字。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：被问“怎么保证每天更新排队数据”，坦诚说目前靠值日生三键点击，已实测耗时 3 秒并准备试运行两周验证稳定性。"
+        }
+      ],
+      "card_ids": [
+        "card-s6-handle-tough-qa"
+      ]
+    },
+    {
+      "id": "s6-team-unbalanced",
+      "label": "团队分工含糊或出现搭便车/吵架",
+      "signals": [
+        "team_roles 只写“共同完成”",
+        "孩子说“队友不干活/不听我的”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "把“他不负责任”换成一件具体的事：哪个交付物、在什么时间点、缺了哪一块？"
+        },
+        {
+          "level": 2,
+          "text": "先去练习场找“闹别扭的队友”练一次非指责沟通，再把每人可独立验收的交付和截止时间写进分工表。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：不写“一起做宣传”，而是写“A 负责 6 份陌生访谈与计时，B 负责看板原型与 v2 迭代”。你们怎么拆清各自交付？"
+        }
+      ],
+      "card_ids": [
+        "card-s6-team-division-conflict"
+      ]
+    }
+  ]
+}

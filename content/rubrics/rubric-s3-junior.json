@@ -1,0 +1,183 @@
+{
+  "id": "rubric-s3-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 3,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "matches_insight",
+      "name": "对得上我的发现",
+      "weight": 0.35,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "小样和 ② 站的发现没有关系"
+        },
+        {
+          "level": 1,
+          "descriptor": "和烦恼沾边，但没有回应 ② 站最意外的发现"
+        },
+        {
+          "level": 2,
+          "descriptor": "小样直接冲着 ② 站的发现来解决"
+        },
+        {
+          "level": 3,
+          "descriptor": "小样紧紧抓住 ② 站发现，而且简单不贪多"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "video",
+          "link"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有小样照片、截图或链接"
+          },
+          {
+            "level": 1,
+            "descriptor": "有图但看不清和发现的关系"
+          },
+          {
+            "level": 2,
+            "descriptor": "有清晰小样照片/截图，一眼看出对应哪条发现"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "insight_from_s2",
+        "proto_media"
+      ],
+      "missing_hint": {
+        "junior": "先拍一张清楚的小样照片或网页截图传上来",
+        "senior": "补充原型截图/照片，并说明它如何回应 ② 站发现"
+      }
+    },
+    {
+      "id": "tangible_proto",
+      "name": "看得见、能拿去试",
+      "weight": 0.4,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "只写了一段想象，没有做出来"
+        },
+        {
+          "level": 1,
+          "descriptor": "只有草草几笔，别人看不出是什么"
+        },
+        {
+          "level": 2,
+          "descriptor": "画图、积木或网页完整清晰，可以直接拿给同学看"
+        },
+        {
+          "level": 3,
+          "descriptor": "小样清晰且有关键按钮/文字标注，别人不听解释也能猜出大概"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "video",
+          "link"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有上传原型文件或照片"
+          },
+          {
+            "level": 1,
+            "descriptor": "只有模糊照片或打不开的链接"
+          },
+          {
+            "level": 2,
+            "descriptor": "上传了清晰可辨的照片、截图或可打开网页"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "proto_form",
+        "proto_media",
+        "proto_link"
+      ],
+      "missing_hint": {
+        "junior": "把你画的图、搭的积木或做的网页拍清楚传上来",
+        "senior": "上传清晰可检验的原型图或有效链接"
+      }
+    },
+    {
+      "id": "clear_steps",
+      "name": "3 步讲清怎么用",
+      "weight": 0.25,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没写怎么用"
+        },
+        {
+          "level": 1,
+          "descriptor": "步骤跳来跳去，不知道第一步做什么"
+        },
+        {
+          "level": 2,
+          "descriptor": "按顺序列出至少 3 步，别人能跟着走完"
+        },
+        {
+          "level": 3,
+          "descriptor": "3 步简洁明了，每一步都能在小样图上找到对应位置"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "video",
+          "link"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "步骤和照片对不上"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分步骤能在小样图上看到"
+          },
+          {
+            "level": 2,
+            "descriptor": "每一步都能在小样图或演示里对应上"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "how_to_use",
+        "proto_media"
+      ],
+      "missing_hint": {
+        "junior": "用语音说出别人拿到小样后第 1、2、3 步怎么用",
+        "senior": "补齐 3 步使用说明并与原型界面一一对应"
+      }
+    }
+  ]
+}

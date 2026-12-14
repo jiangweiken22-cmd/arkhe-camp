@@ -1,0 +1,119 @@
+{
+  "id": "hints-s5-senior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "senior",
+  "stuck_points": [
+    {
+      "id": "s5-mix-fixed-variable",
+      "label": "固定成本与变动成本混在一起，回本线算错",
+      "signals": [
+        "fixed_costs 或 variable_costs 分类混淆",
+        "pricing_and_breakeven 缺少回本件数"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "问自己一句话：如果这个月 1 份都没卖出去，哪几笔钱还是得照付？"
+        },
+        {
+          "level": 2,
+          "text": "1 份不卖也要付的是固定成本（域名、服务器、打样）；每多卖 1 份才多花的是变动成本（材料、单次 API、包装）。回本件数 = 固定成本 ÷（定价 − 单件变动成本）。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂看板服务器和立牌 230 元是固定成本，每加 1 个档口贴纸 15 元是变动成本；收 199 元毛利 184 元，签 2 个档口回本。把你的成本按这两类拆开试试。"
+        }
+      ],
+      "card_ids": [
+        "card-s5-fixed-vs-variable",
+        "card-x-ai-unit-econ"
+      ]
+    },
+    {
+      "id": "s5-user-vs-payer",
+      "label": "没分清使用者和掏钱人",
+      "signals": [
+        "学生没零花钱却写直接向学生高价收费",
+        "bmc_payer_value 未区分用户与付费方"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "用你产品的人，口袋里有决定花这笔钱的权力吗？"
+        },
+        {
+          "level": 2,
+          "text": "把“谁用”和“谁掏钱”分开写：如果是家长或学校掏钱，你必须写出打动掏钱人的价值，而不是只写学生喜欢。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂看板是学生用，但学生不愿为查排队付钱，真正愿意为分流付钱的是食堂合作档口。你的项目谁最有动机掏钱？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-who-pays",
+        "card-s5-price-anchor"
+      ]
+    },
+    {
+      "id": "s5-cost-plus-only",
+      "label": "只会按“成本×2”定价，讲不出价值理由",
+      "signals": [
+        "pricing_rationale 只写“成本 5 块所以我卖 10 块”",
+        "顾客一砍价就立刻降价"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "顾客买单的时候，是在乎你花了多少成本，还是在乎你帮他省了多少麻烦？"
+        },
+        {
+          "level": 2,
+          "text": "成本只决定你不能亏的底线；定价上限要看“替代品花多少钱”加上“你帮对方省了多少时间/痛苦”。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂档口印促销海报要 200 元只用一周，看板虽然贴纸成本才 15 元，但能用一学期，定 199 元商户反而觉得超值。你的替代品参考价是多少？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-price-anchor",
+        "card-x-price-value-story"
+      ]
+    },
+    {
+      "id": "s5-ignore-supplier-moq",
+      "label": "按网购零售价或理想批发价算成本，忽略起订量与损耗",
+      "signals": [
+        "variable_costs 写了极低批发价却没算起订量资金和运费"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你写进表里的这个单价，只做 20 份的时候供应商真的肯按这个价卖吗？"
+        },
+        {
+          "level": 2,
+          "text": "去真实平台或和“较真的供应商”练一次询价，问清 20 份/100 份的阶梯价、打样费、运费和次品损耗，再更新损益表。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：定制徽章 1000 个单价 1.8 元，但只做 30 个加上开模费折合 9 元 1 个，差了五倍。你当前估算的销量对应哪一档报价？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-hidden-costs",
+        "card-s5-supplier-inquiry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-changelog-story",
+  "title": "把改版写成前后对比故事",
+  "summary": "评委和真人导师最爱看“因为发现 X，所以我们把 A 改成 B，改完变成 C”。",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    4,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "评委和导师最爱看的不是你现在多好，是你怎么一点点变好的。\n\n三句话就够：改前是什么样、哪句原话让你决定改、改完复测变成什么样。\n\n三句都要有东西可看：截图、原话、数字。",
+  "key_points": [
+    "别人看的是你怎么变好的，不是你现在多好",
+    "三句话：改前、触发原话、改后复测",
+    "每句都要配截图、原话或数字"
+  ],
+  "do_it": {
+    "text": "把一轮改动写成 3 句话：改前截图、触发原话、改后复测结果。",
+    "produces": "一段三句话的改版故事，带 2 张截图",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "拿给 1 位没参与测试的同学看 30 秒。",
+    "pass_signal": "他能一眼说出你为什么要这么改，不需要你补充解释。"
+  },
+  "example": {
+    "bad": "这版做了很多优化，体验更好了",
+    "good": "三个人的手都停在第二步，改成一个大按钮后，五个人都自己走完了"
+  },
+  "related_cards": [
+    "card-s4-signal-vs-noise",
+    "card-s6-evidence-in-pitch"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-one-sentence-web",
+  "title": "用 AI 一句话做出可点网页",
+  "summary": "把页面区块、示例数据和点击变化讲清楚，AI 几分钟就能给你做出可点 Demo。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "把页面拆成三块讲清楚：上面放什么、中间点什么、点完变成什么。再给它 3 条示例数据。\n\nAI 几分钟就能给你一个能点的单页。它做得快，也做得浅——功能一多，它就会漏。\n\n生成的页面你自己每个按钮都点一遍，点不通的就让它改。",
+  "key_points": [
+    "讲清三块：上面、中间、点完变成什么",
+    "给它 3 条示例数据，别让它自己编",
+    "生成后每个按钮都要自己点一遍"
+  ],
+  "do_it": {
+    "text": "打开工作台里的 AI 编程工具，把 3 步流程拆成区块发给它，生成可点单页并截图。",
+    "produces": "一个可点单页的链接和截图",
+    "tool": "工作台里的 AI 编程工具（本机模型网关）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "自己把页面上每个按钮都点一遍。",
+    "pass_signal": "核心路径 3 步都能真的变出东西来，没有点了没反应的死按钮。"
+  },
+  "example": {
+    "bad": "我让它做了一整个 App，结果到处都是点不动的按钮",
+    "good": "我只让它做一屏三块，点完自己逐个试了一遍，修好两个死按钮"
+  },
+  "related_cards": [
+    "card-s3-paper-prototype",
+    "card-x-ai-sketch-to-ui"
+  ]
+}

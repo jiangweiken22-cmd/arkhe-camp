@@ -1,0 +1,101 @@
+{
+  "id": "tpl-s3-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 3,
+  "track": "senior",
+  "title": "最小可点开原型（Demo）",
+  "intro": "针对 ② 站最核心的一条洞察，做出能让真实用户点开试用的最小 Demo，并写清刻意不做的范围。",
+  "sections": [
+    {
+      "id": "target_insight",
+      "label": "本次原型只验证哪条洞察",
+      "help": "从 ② 站带入。一个原型一次只验 1–2 个最关键假设，别贪大。",
+      "field_type": "text",
+      "required": true
+    },
+    {
+      "id": "demo_link",
+      "label": "可点开的 Demo 链接",
+      "help": "用 AI 编程工具、原型工具或静态网页部署的可点击地址；如为实体装置，请传可交互演示视频链接。",
+      "field_type": "link",
+      "required": true,
+      "evidence_slot": {
+        "accepted_types": [
+          "link",
+          "video",
+          "file"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "demo_screenshots",
+      "label": "核心界面或实物关键图",
+      "help": "上传首屏与核心操作页截图（供“第一次用的小白”多模态看图陪练）。",
+      "field_type": "image",
+      "required": true,
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "video"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "core_flow",
+      "label": "核心使用路径",
+      "help": "用户在 60 秒内如何从进入页面到完成核心动作？按步骤写。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 3,
+      "max_items": 6
+    },
+    {
+      "id": "not_doing",
+      "label": "这一版刻意不做的事",
+      "help": "列出至少 2 个先砍掉的功能（如登录注册、商城、积分），说明为什么现在不做。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 2,
+      "max_items": 5
+    },
+    {
+      "id": "build_notes",
+      "label": "制作工具与关键取舍",
+      "help": "用了什么 AI 工具或材料，花了多久，哪一步改过？",
+      "field_type": "longtext",
+      "required": false
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "target_insight",
+      "demo_link",
+      "demo_screenshots",
+      "core_flow",
+      "not_doing"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "target_insight": "食堂排队痛点不是队太长，而是不知道还要排多久。",
+    "core_flow": [
+      "打开单页看板，一眼看到 1 楼/2 楼 6 个窗口的红黄绿预计等待分钟数。",
+      "点击“刚排完报个时”，用 1 秒点选刚才排了 5/10/15 分钟。",
+      "页面自动刷新对应窗口的实时等待预估。"
+    ],
+    "not_doing": [
+      "不做学生账号登录（太慢，影响 1 秒报时）",
+      "不做菜品评分（与当前排队焦虑无关）"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "rubric-s5-senior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "senior",
+  "pass_score": 65,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "bmc_coherence",
+      "name": "商业模式闭环",
+      "weight": 0.25,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "说不清谁掏钱、怎么收钱"
+        },
+        {
+          "level": 1,
+          "descriptor": "混淆使用者和付费者，或渠道完全脱离现实（如“上央视广告”）"
+        },
+        {
+          "level": 2,
+          "descriptor": "明确区分使用者与掏钱人，价值主张、渠道与收费方式自洽"
+        },
+        {
+          "level": 3,
+          "descriptor": "商业模式极度贴近学生可执行范围，获客与交付路径可立即启动"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "file",
+          "decision_summary"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "收费逻辑无任何用户或渠道支撑"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 条定性依据"
+          },
+          {
+            "level": 2,
+            "descriptor": "掏钱人意愿或渠道可行性有真实访谈/询价证据支撑"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "bmc_payer_value",
+        "bmc_channel_revenue",
+        "price_evidence"
+      ],
+      "missing_hint": {
+        "junior": "写清楚到底是谁掏钱、怎么把东西送到他手上",
+        "senior": "明确区分使用者与付费者，并补充渠道与收费方式的真实支撑证据"
+      }
+    },
+    {
+      "id": "pnl_accuracy",
+      "name": "一页损益表与回本线",
+      "weight": 0.3,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "未区分固定与变动成本，或未算盈亏平衡点"
+        },
+        {
+          "level": 1,
+          "descriptor": "列了成本但漏掉明显隐性费用（AI API/运费/损耗/起订量）"
+        },
+        {
+          "level": 2,
+          "descriptor": "固定与变动成本分类正确，单件毛利与回本件数算术准确"
+        },
+        {
+          "level": 3,
+          "descriptor": "涵盖隐性成本与起订量约束，并能评估回本件数在校园/目标圈层内是否现实"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "file",
+          "link",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "所有成本数字均为拍脑袋估计"
+          },
+          {
+            "level": 1,
+            "descriptor": "部分成本有真实报价截图或链接"
+          },
+          {
+            "level": 2,
+            "descriptor": "核心成本项均有真实供应商/平台询价证据"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "fixed_costs",
+        "variable_costs",
+        "pricing_and_breakeven",
+        "price_evidence"
+      ],
+      "missing_hint": {
+        "junior": "把固定开销和单件成本分开算，再算卖几份回本",
+        "senior": "补齐固定/变动成本的真实报价截图，并核对单件毛利与盈亏平衡公式"
+      }
+    },
+    {
+      "id": "pricing_justification",
+      "name": "定价理由与替代品锚点",
+      "weight": 0.25,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "定价纯靠感觉或简单“成本翻倍”"
+        },
+        {
+          "level": 1,
+          "descriptor": "提到了价值但未对比用户现有的替代品价格"
+        },
+        {
+          "level": 2,
+          "descriptor": "锚定了真实替代品价格，并用具体价值点解释溢价或性价比理由"
+        },
+        {
+          "level": 3,
+          "descriptor": "结合替代品价格、用户省下的时间/痛苦与毛利底线三方校准定价"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "link",
+          "quote",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无替代品价格证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "口头提及替代品价格但无截图/链接"
+          },
+          {
+            "level": 2,
+            "descriptor": "附有真实替代品价格截图或可核验链接"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "pricing_rationale",
+        "price_evidence"
+      ],
+      "missing_hint": {
+        "junior": "查一查市面上类似的东西卖多少钱",
+        "senior": "补齐至少 1 份替代品真实价格截图，并说明你的定价为何合理"
+      }
+    },
+    {
+      "id": "market_price_proof",
+      "name": "真实愿付价验证",
+      "weight": 0.2,
+      "evidence_weight": 0.6,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有向真实掏钱人测试过价格"
+        },
+        {
+          "level": 1,
+          "descriptor": "只问了“10块钱贵不贵”，得到空洞客气话"
+        },
+        {
+          "level": 2,
+          "descriptor": "向目标掏钱人展示了原型并报出真实定价，记下具体接受度与顾虑原话"
+        },
+        {
+          "level": 3,
+          "descriptor": "拿到明确愿付区间或预购意向，并据此修正了定价或包装档位"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "photo",
+          "file"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "无掏钱人价格反馈证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "仅有 1 位掏钱人原话"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≥2 位真实掏钱人的原话或录音记录（含价格反应）"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "price_evidence"
+      ],
+      "missing_hint": {
+        "junior": "问问真正掏钱的大人或同学愿不愿意花这个价买",
+        "senior": "缺少真实掏钱人对当前定价的原话/录音验证，至少补 2 份"
+      }
+    }
+  ]
+}

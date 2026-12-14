@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-sketch-to-ui",
+  "title": "拍张手绘草图让 AI 变界面",
+  "summary": "嘴上说不清排版时，先在纸上画框框拍照发给多模态 AI，界面马上贴近你的想法。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "嘴上说不清排版，就画。画框框、画按钮、标上字，拍张照发给能看图的 AI。\n\n它会把你的方块变成像样的界面。但它会自己发挥：加它觉得好看的，改你画的顺序。\n\n所以要并排比对：核心按钮还在你画的那个位置吗？",
+  "key_points": [
+    "说不清就先画，画完拍照给它",
+    "AI 会自己发挥，顺序和位置会变",
+    "生成后并排比对核心按钮的位置"
+  ],
+  "do_it": {
+    "text": "拍一张手绘线框草图，传给多模态 AI 编程工具，生成第一版可点页面。",
+    "produces": "草图、生成的页面和差异记录",
+    "target_section_id": "demo_screenshots",
+    "tool": "能看图的 AI 编程工具（本机模型网关里的看图模型加编程模型）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把草图和生成的网页并排给 1 位同学看。",
+    "pass_signal": "同学指出核心按钮位置没跑偏，最多差一个屏幕的距离。"
+  },
+  "example": {
+    "bad": "它生成的挺好看，我就直接用它的版式了",
+    "good": "它把主按钮挪到了右上角，我改回中间，因为草图就是这么画的"
+  },
+  "related_cards": [
+    "card-x-ai-one-sentence-web",
+    "card-x-prototype-clarity"
+  ]
+}

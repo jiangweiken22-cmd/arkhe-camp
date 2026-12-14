@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-price-anchor",
+  "title": "定价看替代品，不只看成本",
+  "summary": "成本只定最低底线；顾客拿你和现有替代品比，讲清省下的时间或麻烦才能定出好价。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "成本只告诉你最低能卖多少，不告诉你该卖多少。\n\n顾客心里有把尺子：他现在花多少钱、花多少时间解决同一件事。那个价就是你的锚。\n\n先查出两个替代品的价，再决定你比它贵在哪、便宜在哪。",
+  "key_points": [
+    "成本只定底线，不定价格",
+    "顾客拿你和替代品比",
+    "先查两个替代品价，再定你贵在哪"
+  ],
+  "do_it": {
+    "text": "查出 2 个用户现在用的替代品价格，截图贴进证据，写清定价锚点。",
+    "produces": "两张替代品价格截图和一句定价理由",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "向 1 位目标掏钱人同时报出替代品价和你的价。",
+    "pass_signal": "他给出明确反应——嫌贵、觉得值、或直接问怎么买，而不是含糊过去。"
+  },
+  "example": {
+    "bad": "成本 1.5 元，那我卖 2 元就好",
+    "good": "他现在的替代品是每天多花 3 元买现成早餐，我卖 2 元还省时间"
+  },
+  "related_cards": [
+    "card-s5-stall-ledger",
+    "card-x-price-value-story"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-price-value-story",
+  "title": "被砍价时，怎么讲清值这个价",
+  "summary": "一听“太贵”就降价会越卖越亏；先问对方在对比什么，再用一句话讲清你值在哪。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    5,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "一听「太贵」就降价，会越卖越亏，还会让对方觉得你原来在乱开价。\n\n先问一句：你在拿它跟什么比？知道他在比什么，才知道该讲哪一段价值。\n\n然后用一句话讲清：你比那个东西多给了什么，或者少让他损失了什么。",
+  "key_points": [
+    "别一听见「太贵」就降价",
+    "先问他在跟什么比",
+    "用一句话讲清多给了什么、少损失什么"
+  ],
+  "do_it": {
+    "text": "写一句 30 字以内的价值回应句；先在练习场念一遍，再定稿。",
+    "produces": "一句价值回应句和一次试讲记录",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "找 1 位家长或目标掏钱人，试讲你的定价和回应句。",
+    "pass_signal": "不降价，对方也能说出「懂了，贵在哪儿」这类理解的话。"
+  },
+  "example": {
+    "bad": "那我便宜一块钱吧",
+    "good": "您是在跟校门口那家比吧？他们不含配送，我们送到教室"
+  },
+  "related_cards": [
+    "card-s5-price-anchor",
+    "card-s6-evidence-in-pitch"
+  ]
+}

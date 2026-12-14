@@ -1,0 +1,182 @@
+{
+  "id": "rubric-s4-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "real_trials",
+      "name": "真的请了 3 个人试",
+      "weight": 0.35,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没找真人试，只写了自己的想象"
+        },
+        {
+          "level": 1,
+          "descriptor": "只找了 1–2 个人，或全是自己最好的朋友/爸妈"
+        },
+        {
+          "level": 2,
+          "descriptor": "请了 3 个真人试用，记录了每人贴纸结果"
+        },
+        {
+          "level": 3,
+          "descriptor": "3 个真人里至少有 1 位不是好朋友，且全程没抢着教他们怎么用"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "photo",
+          "audio",
+          "video",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有任何现场照片、录音或原话"
+          },
+          {
+            "level": 1,
+            "descriptor": "只有 1–2 个人的试用证据"
+          },
+          {
+            "level": 2,
+            "descriptor": "3 个人每人都有试用原话、照片、录音或视频"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "trials"
+      ],
+      "missing_hint": {
+        "junior": "还差几个真人的试用照片或原话，记得让对方自己试着点一点",
+        "senior": "补齐至少 3 位真人的独立试用记录与现场证据"
+      }
+    },
+    {
+      "id": "honest_stickers",
+      "name": "记下了真实的“看不懂”",
+      "weight": 0.35,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "全写“都喜欢、都看懂了”，明显在报喜不报忧"
+        },
+        {
+          "level": 1,
+          "descriptor": "写了贴纸，但“看不懂”写得很敷衍（如“没有”）"
+        },
+        {
+          "level": 2,
+          "descriptor": "诚实记下了别人卡住或犹豫的地方，并附了原话"
+        },
+        {
+          "level": 3,
+          "descriptor": "清楚区分喜欢、看不懂与想不想要，原话能直接看出小样哪一块要改"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "video",
+          "photo"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有原话能说明对方到底卡在哪"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 句原话或照片指向卡点"
+          },
+          {
+            "level": 2,
+            "descriptor": "至少 2 人的原话或现场记录清楚呈现真实反应"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "trials"
+      ],
+      "missing_hint": {
+        "junior": "仔细回想他们停下来发呆的那一刻，把原话记进“看不懂”贴纸里",
+        "senior": "补充试用过程中的真实卡点原话，避免只记客气好评"
+      }
+    },
+    {
+      "id": "evidence_decision",
+      "name": "敢根据结果做决定",
+      "weight": 0.3,
+      "evidence_weight": 0.3,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没做决定或决定和试用结果完全相反"
+        },
+        {
+          "level": 1,
+          "descriptor": "做了决定，但没说清准备改哪一个地方"
+        },
+        {
+          "level": 2,
+          "descriptor": "决定与贴纸结果一致，写清了最先要改的地方"
+        },
+        {
+          "level": 3,
+          "descriptor": "根据多位试用者的共同卡点做出清醒决定（包括敢于绕回 ③ 或 ②）"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "photo",
+          "audio"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "修改打算在试用记录里找不到影子"
+          },
+          {
+            "level": 1,
+            "descriptor": "对应了 1 位试用者的反馈"
+          },
+          {
+            "level": 2,
+            "descriptor": "直接对应多位试用者的共同卡点或意愿结果"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "next_decision",
+        "what_to_change",
+        "trials"
+      ],
+      "missing_hint": {
+        "junior": "看看贴纸里大家最常卡住的是哪一块，写下你打算怎么改",
+        "senior": "让下一步决定与试用证据保持一致，明确改动点"
+      }
+    }
+  ]
+}

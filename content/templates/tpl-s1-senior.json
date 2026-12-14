@@ -1,0 +1,110 @@
+{
+  "id": "tpl-s1-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 1,
+  "track": "senior",
+  "title": "问题陈述与愿景",
+  "intro": "锁定一个真实、高频、有代价的问题，写清问题陈述、一句话愿景与为什么是现在。",
+  "sections": [
+    {
+      "id": "candidate_problems",
+      "label": "候选烦恼清单",
+      "help": "先列出 3 个观察到的真实问题，再淘汰假痛点。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 3,
+      "max_items": 5
+    },
+    {
+      "id": "problem_statement",
+      "label": "问题陈述",
+      "help": "用「谁 + 在什么场景 + 遇到了什么问题 + 付出了什么代价（时间/金钱/情绪）」写清，不要混入解决方案。",
+      "field_type": "longtext",
+      "required": true,
+      "placeholder": "谁在什么场景下……因此花了多少时间/钱……"
+    },
+    {
+      "id": "one_line_vision",
+      "label": "一句话愿景",
+      "help": "问题解决后，用户的生活会变成什么样（不超过 30 字，用来放进创刊号封面）。",
+      "field_type": "text",
+      "required": true,
+      "placeholder": "让……不再……，而是……"
+    },
+    {
+      "id": "why_now",
+      "label": "为什么是现在",
+      "help": "为什么过去没解决，或者现在有什么新变化（工具、习惯、环境）让这件事值得此刻动手？",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "field_observations",
+      "label": "初步现场证据",
+      "help": "至少 2 条真实观察：现场照片、计时记录、或听到的一句原话。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 2,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "scene",
+          "label": "观察时间与地点",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 周三 12:15 食堂一楼"
+        },
+        {
+          "id": "observation",
+          "label": "我看到或听到的事实",
+          "field_type": "longtext",
+          "required": true
+        },
+        {
+          "id": "current_cost",
+          "label": "现状付出的代价",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "如 平均排队 18 分钟"
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio",
+          "file"
+        ],
+        "min": 1
+      }
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "candidate_problems",
+      "problem_statement",
+      "one_line_vision",
+      "why_now",
+      "field_observations"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "candidate_problems": [
+      "中午食堂窗口排队看不到剩余时间",
+      "下雨天校门口雨伞混放拿错",
+      "操场借球不知道剩余数量"
+    ],
+    "problem_statement": "走读中学生在中午 12:05–12:25 食堂高峰期，不知道哪个窗口更快，平均浪费 18 分钟排队，导致午休时间被压缩。",
+    "one_line_vision": "让每个学生在走出教室前就知道去哪排、排多久。",
+    "why_now": "学校今年新开了二楼分流窗口但没有状态展示，而手机/低成本电子墨水屏已能低成本播报队列长度。"
+  }
+}

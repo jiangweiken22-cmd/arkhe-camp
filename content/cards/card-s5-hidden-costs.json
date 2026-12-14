@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-hidden-costs",
+  "title": "别漏掉藏起来的隐性成本",
+  "summary": "家里现成的纸、打印费、运费、AI 调用费和损耗，放大到 50 份时全都要掏钱。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "家里现成的纸不算免费——真要交 50 份，你得去买。运费、打印费、AI 调用费、做坏的损耗，也都会掏钱。\n\n小批量的时候这些看不见，一放大就全冒出来。\n\n算成本时先把量放大到 50 份，漏掉的东西自己会跳出来。",
+  "key_points": [
+    "家里现成的材料不等于免费",
+    "把量放大到 50 份，隐性成本才会冒出来",
+    "损耗和运费最容易被漏掉"
+  ],
+  "do_it": {
+    "text": "假设下周要交付 50 份，在成本清单里补上至少 2 项之前漏掉的开销。",
+    "produces": "补齐后的成本清单和前后对比",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "重新算一遍单份成本。",
+    "pass_signal": "写出补齐隐性开销前后差了多少元，差额不是 0。"
+  },
+  "example": {
+    "bad": "纸是家里的，这笔算 0 元",
+    "good": "按 50 份买纸要 40 元，单份多出 0.8 元，利润一下子薄了一半"
+  },
+  "related_cards": [
+    "card-s5-stall-ledger",
+    "card-s5-fixed-vs-variable"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-unit-econ",
+  "title": "用 AI 给损益表做压力测试",
+  "summary": "让 AI 扮演挑剔会计，测试“销量砍半”或“成本涨 30%”时你的账本还能不能撑住。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "账面算平了，不等于撑得住。销量砍半、成本涨三成，才是真实世界常给的题。\n\n把损益表贴给 AI，让它扮挑剔的会计，算这两种情况下回本线跑到哪儿。\n\n它算完，你拿计算器复核一遍。AI 会算错，尤其在百分比上。",
+  "key_points": [
+    "账面平了不等于扛得住",
+    "两种压力：销量砍半、成本涨三成",
+    "AI 算完必须自己复核"
+  ],
+  "do_it": {
+    "text": "打开本机 AI 对话工具，贴入损益表，让它算成本涨三成且销量减半时的回本线。",
+    "produces": "一份压力测试结果和最脆弱成本项",
+    "target_section_id": "pricing_and_breakeven",
+    "tool": "本机 AI 对话工具（模型网关里的文字模型）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "拿计算器复核 AI 算出的回本件数。",
+    "pass_signal": "你用计算器复算出回本件数，AI 算错的地方标出来，并标出最脆弱的那项成本。"
+  },
+  "example": {
+    "bad": "AI 说还能盈利，我就照它写的汇报了",
+    "good": "我复算发现它把 30% 算成了 3%，回本件数差了四倍"
+  },
+  "related_cards": [
+    "card-s5-supplier-inquiry",
+    "card-s5-fixed-vs-variable"
+  ]
+}

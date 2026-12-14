@@ -1,0 +1,122 @@
+{
+  "id": "tpl-s5-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "junior",
+  "title": "我的小摊账本",
+  "intro": "像开一个小摊一样算清三件事：做一份花多少、打算卖多少、卖一份能赚多少。",
+  "sections": [
+    {
+      "id": "cost_items",
+      "label": "做 1 份要花哪些钱（成本清单）",
+      "help": "把材料、打印、包装甚至爸妈帮忙买的小零件都写上，别漏掉。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 2,
+      "max_items": 10,
+      "voice_input": true,
+      "placeholder": "比如：彩色卡纸 1 元、挂绳 1.5 元"
+    },
+    {
+      "id": "unit_cost",
+      "label": "做 1 份总共花多少钱",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "比如：总共 3.5 元"
+    },
+    {
+      "id": "sell_price",
+      "label": "我打算卖多少钱（或怎么收费）",
+      "help": "如果是免费送给学校用，要写清谁来掏材料费。",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "比如：卖 8 元一份"
+    },
+    {
+      "id": "unit_profit",
+      "label": "卖 1 份能赚多少钱（卖价 − 成本）",
+      "field_type": "text",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "比如：8 − 3.5 = 赚 4.5 元"
+    },
+    {
+      "id": "price_checks",
+      "label": "查价和问价的真证据",
+      "help": "拍一张材料价格截图/小票，再问 2 个真人：这个价钱你真的会买吗？把原话记下来。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 2,
+      "max_items": 5,
+      "fields": [
+        {
+          "id": "source",
+          "label": "查价来源或问了谁",
+          "field_type": "text",
+          "required": true,
+          "placeholder": "比如：文具店标价、隔壁班妈妈"
+        },
+        {
+          "id": "fact_or_quote",
+          "label": "价格截图说明或对方原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 1,
+          "voice_input": true
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio"
+        ],
+        "min": 1
+      }
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "cost_items",
+      "unit_cost",
+      "sell_price",
+      "unit_profit",
+      "price_checks"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "cost_items": [
+      "防水卡片打印 1.5 元",
+      "磁铁挂钩 2 元",
+      "透明保护套 0.5 元"
+    ],
+    "unit_cost": "4 元 / 套",
+    "sell_price": "10 元 / 套",
+    "unit_profit": "10 − 4 = 赚 6 元",
+    "price_checks": [
+      {
+        "source": "校门口文具店",
+        "fact_or_quote": [
+          "拍了货架价签：磁铁挂钩 10 个装 20 元，折合 2 元 1 个。"
+        ]
+      },
+      {
+        "source": "同班同学妈妈",
+        "fact_or_quote": [
+          "10 块钱要是真能让娃早上不磨蹭，我愿意买一套试试。"
+        ]
+      }
+    ]
+  }
+}

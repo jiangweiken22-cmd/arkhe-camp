@@ -1,0 +1,117 @@
+{
+  "id": "hints-s4-senior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 4,
+  "track": "senior",
+  "stuck_points": [
+    {
+      "id": "s4-no-threshold",
+      "label": "没定通过门槛，试完怎么说都算“成了”",
+      "signals": [
+        "validation_goal 为空或只写“看看大家喜不喜欢”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果不先写下什么结果算“失败”，你会不会试完后不自觉地替自己找借口？"
+        },
+        {
+          "level": 2,
+          "text": "用数字写清两条线：独立完成率（几分之几在多少秒内自己走通）和真实意愿信号（几人愿留联系或复测）。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：食堂看板先定“5 人中 ≥4 人 30 秒内独立报时成功”，结果只成了 2 人，马上知道必须改按钮。你的两条数字线怎么定？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-set-pass-bar",
+        "card-x-ai-find-holes"
+      ]
+    },
+    {
+      "id": "s4-biased-sample",
+      "label": "样本有明显偏差（全是熟人/实验室演示而非现场）",
+      "signals": [
+        "trials 里 relation 全是“同学或朋友”",
+        "weakest_link 未识别出样本问题"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果一位较真的科学家看你的 5 份试用记录，他第一刀会砍在哪个漏洞上？"
+        },
+        {
+          "level": 2,
+          "text": "检查两个维度：受访关系里有没有 ≥2 位不熟的人？试用地点是不是问题真实发生的地方？"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：在宿舍里拿手机试食堂看板，大家都说顺手；搬到中午端餐盘的食堂现场，立刻暴露出单手没法打字。你的测试场景够真实吗？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-friends-not-enough",
+        "card-s4-hands-off-test"
+      ]
+    },
+    {
+      "id": "s4-random-iteration",
+      "label": "改版靠拍脑袋，没写出“为什么改”的证据链",
+      "signals": [
+        "iterations 为空或 change_why 没写试用者代号与原话"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你改的这一处，是因为自己看着不顺眼，还是因为多位试用者真的在这卡住了？"
+        },
+        {
+          "level": 2,
+          "text": "每条修改都按“改前 → 改后 → 哪几位试用者（代号+原话）触发了这次修改”来写。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：“把输入框改成三颗按钮，因为 T1/T3/T4 端餐盘无法双手打字”，这就是有据可依的迭代。你的改动对应哪几位试用者？"
+        }
+      ],
+      "card_ids": [
+        "card-x-changelog-story",
+        "card-s4-when-to-loop"
+      ]
+    },
+    {
+      "id": "s4-loop-hesitation",
+      "label": "验证未达门槛却犹豫要不要绕回 ②③",
+      "signals": [
+        "task_result 多数卡死但孩子纠结“进 ⑤ 还是回 ③”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "试用者卡住是因为“这个烦恼根本不痛”，还是因为“工具操作太绕”？"
+        },
+        {
+          "level": 2,
+          "text": "按归因分流：操作卡住但大家仍想要解决 → 绕回 ③ 改原型；操作懂了但大家压根不想用 → 绕回 ② 重挖需求。拿不准归因时可带去源策讨论。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：雨伞架原型大家看懂了却说“懒得放进格子”，说明需求假设错了，应绕回 ② 而不是继续美化界面。你的卡点属于哪一类？"
+        }
+      ],
+      "card_ids": [
+        "card-s4-when-to-loop",
+        "card-s4-signal-vs-noise"
+      ]
+    }
+  ]
+}

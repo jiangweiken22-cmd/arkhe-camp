@@ -1,0 +1,93 @@
+{
+  "id": "hints-s6-junior",
+  "type": "hints",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "junior",
+  "stuck_points": [
+    {
+      "id": "s6-boring-start",
+      "label": "开场干巴巴，直接念“我的项目叫……”",
+      "signals": [
+        "pitch_story 第一句只报项目名或“大家好今天我来介绍”",
+        "讲到一半观众走神"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "如果一上台只有 10 秒钟让台下同学抬起头看你，你会先说名字，还是先说一个他们也遇到过的尴尬画面？"
+        },
+        {
+          "level": 2,
+          "text": "把第一句改成一个问句或小场景，让听众心里默默点头“我也遇到过”，再亮出你的项目。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：不先说“我做了个荧光伞牌”，而是先问“下雨放学你拿错过别人家的黑雨伞吗？”。你的第一句怎么问？"
+        }
+      ],
+      "card_ids": [
+        "card-x-opening-hook",
+        "card-s6-one-minute-story"
+      ]
+    },
+    {
+      "id": "s6-no-evidence-in-talk",
+      "label": "只夸自己作品好，没带前五站真证据",
+      "signals": [
+        "pitch_story 里全是“很方便/很好玩/大家都会喜欢”",
+        "未引用任何真人原话或试用改动"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "台下听众没见过你的前五站作品，你用什么证明这不是你闭门想出来的？"
+        },
+        {
+          "level": 2,
+          "text": "从前几站里挑出 3 样“铁证”塞进故事：1 句真人原话、1 次试用后改掉的地方、1 组小摊账本数字。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：与其说“伞牌特别好用”，不如说“有同学吐槽黑伞拿错两次，我请 3 人试完后把字放大了一倍”。你选哪 3 样铁证？"
+        }
+      ],
+      "card_ids": [
+        "card-s6-evidence-in-pitch"
+      ]
+    },
+    {
+      "id": "s6-scared-of-qa",
+      "label": "怕被问倒，不敢准备难问题或不敢试讲",
+      "signals": [
+        "qa_prep 写的问题太水",
+        "孩子说“万一校长问我答不上来怎么办”"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "评委最喜欢的回答，是硬编一个完美答案，还是诚实说出“我试过 A，还没试过 B，打算下周试”？"
+        },
+        {
+          "level": 2,
+          "text": "用“先承认 + 亮已有证据 + 说下一步怎么验”三步法，提前把最担心的 2 个问题写成问答卡。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：被问“刮大风伞牌掉了怎么办”，答“上周还没遇到大风，所以我换了宽口防滑夹，这周下雨就去实测”。你最怕被问哪一题？"
+        }
+      ],
+      "card_ids": [
+        "card-s6-handle-tough-qa",
+        "card-x-ai-pitch-rehearsal"
+      ]
+    }
+  ]
+}

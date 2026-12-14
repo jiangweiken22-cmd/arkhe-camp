@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-ground-or-admit",
+  "title": "先查资料再回答，答不上说不知道",
+  "summary": "AI 不知道的事也会说得很顺；把材料贴进去，只让它根据材料回答，没有就说不知道。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "AI 不知道的事也会说得很顺。你不给它材料，它就会拿很像真的话把空填上。\n\n两个动作能省掉大半麻烦：把要它看的东西贴进去，让它只根据这份材料回答；再补一句，材料里没有就说不知道。\n\n答不上来不是失败，编一个才是。",
+  "key_points": [
+    "不给材料，它就会拿很像真的话填空",
+    "只根据这份材料回答",
+    "材料里没有就说不知道"
+  ],
+  "do_it": {
+    "text": "把你的资料贴给 AI，加一句只根据这份材料回答、没有就说不知道。",
+    "produces": "一次带材料、带边界的问答记录",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "挑 1 个材料里根本没有的问题去问它。",
+    "pass_signal": "它回答不知道或拒绝回答；如果它还是编了，你标出了编在哪里。"
+  },
+  "example": {
+    "bad": "帮我查一下这个说法对不对",
+    "good": "只根据我贴的这三段访谈回答；材料里没有的，就说不知道"
+  },
+  "related_cards": [
+    "card-x-ai-constraint-vs-vague",
+    "card-x-ai-context-limit"
+  ]
+}

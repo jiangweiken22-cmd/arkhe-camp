@@ -1,0 +1,95 @@
+{
+  "id": "tpl-s6-junior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "junior",
+  "title": "一分钟路演秀",
+  "intro": "用 1 分钟讲清你的项目故事，录视频或现场讲给真人听，把他们的原话记下来。",
+  "sections": [
+    {
+      "id": "pitch_story",
+      "label": "我的一分钟小故事",
+      "help": "按 6 句话说清：什么烦恼 → 谁说的真话 → 做了什么小样 → 试完改了啥 → 小摊怎么算账 → 下一步想做什么。",
+      "field_type": "longtext",
+      "required": true,
+      "voice_input": true,
+      "placeholder": "大家好！我发现一个真烦恼……"
+    },
+    {
+      "id": "pitch_recording",
+      "label": "路演视频或现场照片",
+      "help": "录一段 1 分钟左右的讲解视频或音频，或者上传现场讲给同学/家长看的照片。",
+      "field_type": "link",
+      "required": true,
+      "placeholder": "贴入视频链接，或直接在下方上传视频/录音/现场照",
+      "evidence_slot": {
+        "accepted_types": [
+          "video",
+          "audio",
+          "photo",
+          "link"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "qa_prep",
+      "label": "提前准备的 2–3 个提问和回答",
+      "help": "想想听众最可能好奇什么，用前几站的真证据提前准备回答。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 2,
+      "max_items": 5,
+      "voice_input": true,
+      "placeholder": "如果有人问“真的有人用吗”，我就拿出……"
+    },
+    {
+      "id": "audience_feedback",
+      "label": "听众听完后说的真话",
+      "help": "至少讲给 1–2 位真实听众（同学、老师或家长），记下他们听完后的原话反馈。",
+      "field_type": "quote_list",
+      "required": true,
+      "min_items": 1,
+      "max_items": 5,
+      "voice_input": true,
+      "evidence_slot": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "video",
+          "photo"
+        ],
+        "min": 1
+      }
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "pitch_story",
+      "pitch_recording",
+      "qa_prep",
+      "audience_feedback"
+    ],
+    "min_evidence_count": 2
+  },
+  "sample": {
+    "pitch_story": "下雨放学你拿错过雨伞吗？我问了 3 位同学，有同学说“黑伞全长一样，我拿错了两次”。我用防水夹做了荧光班级挂牌，请 3 人试用后把字放大了一倍。每套材料 3 块卖 8 块赚 5 块，下周想先在四年级试卖 20 套。",
+    "pitch_recording": "https://example.local/demo-umbrella-pitch-60s",
+    "qa_prep": [
+      "如果问“夹子会不会被风吹掉”，我现场展示换成了防滑宽口夹。",
+      "如果问“谁会买”，我说已有 2 位家长愿意花 8 元给孩子备一套。"
+    ],
+    "audience_feedback": [
+      "同桌妈妈：“开头第一句就戳中我了，上周确实拿错了别人家伞。”",
+      "班主任：“如果最后能把样品举高一点让后排看清就更好了。”"
+    ]
+  }
+}

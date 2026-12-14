@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s3-fake-door-data",
+  "title": "用假数据先跑通交互",
+  "summary": "不用先搭数据库和账号系统，填进 5 条逼真的示例数据就能让人试出真问题。",
+  "domain": "ai_tools",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 3,
+  "body_md": "别一上来就搭数据库和登录。让 AI 先把界面搭出来，填 5 条像真的示例数据，点到哪儿都有东西看就够了。\n\n示例数据要贴着访谈里的人写：他们的原话、真实的数量、常见的时间。假得太假，试用的人会看穿，反馈就变味。\n\n先把点击走通，再谈后台。",
+  "key_points": [
+    "先不搭数据库和登录",
+    "5 条贴近访谈的示例数据就够",
+    "假得太假，反馈会失真"
+  ],
+  "do_it": {
+    "text": "用工作台里的 AI 编程工具生成 Demo，删掉登录页，填进 5 条贴近访谈的示例数据。",
+    "produces": "一个能点通的 Demo，加 5 条示例数据",
+    "target_section_id": "demo_link",
+    "tool": "工作台里的 AI 编程工具（本机模型网关）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "从打开链接到完成核心动作，数一数要几步。",
+    "pass_signal": "点击步数不超过 4 步，全程没有空白页和报错。"
+  },
+  "example": {
+    "bad": "我花了两周做注册登录和数据库，界面还没做",
+    "good": "填了五条示例数据，同桌已经能点完一整轮并指出卡住的地方"
+  },
+  "related_cards": [
+    "card-s3-insight-to-proto",
+    "card-x-ai-sketch-to-ui"
+  ]
+}

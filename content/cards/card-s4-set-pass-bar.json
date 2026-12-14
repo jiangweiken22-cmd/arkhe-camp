@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s4-set-pass-bar",
+  "title": "试之前先定“不及格线”",
+  "summary": "不先定通过门槛，试完总能替自己找借口；先写数字线，结果才骗不了自己。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "不先定门槛，试完总能替自己找借口：这次人少、这次他心情不好。\n\n试之前写下两条带数字的线：几个人里几个人能独立走完，几个人里几个人愿意留联系方式或再用一次。\n\n试完只看数字，不看感觉。没过线就是没过线。",
+  "key_points": [
+    "不先定线，试完一定会找借口",
+    "两条线：能独立完成的比例、愿意再用的比例",
+    "试完只看数字，不看感觉"
+  ],
+  "do_it": {
+    "text": "在验证假设与通过门槛里写下 2 条带数字的过线标准。",
+    "produces": "两条可判定的通过门槛",
+    "target_section_id": "validation_goal",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ④ 站 senior 量规检查门槛。",
+    "pass_signal": "两条门槛都写成了数字和比例，别人拿你的记录能直接判过没过。",
+    "rubric_dimension_ids": [
+      "test_rigor"
+    ]
+  },
+  "example": {
+    "bad": "只要大家觉得还行就算通过",
+    "good": "5 个人里 4 个能自己走完，3 个愿意留联系方式，才算通过"
+  },
+  "related_cards": [
+    "card-s4-signal-vs-noise",
+    "card-s4-when-to-loop"
+  ]
+}

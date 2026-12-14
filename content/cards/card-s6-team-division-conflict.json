@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s6-team-division-conflict",
+  "title": "队友意见不合怎么谈分工",
+  "summary": "贴标签催促只会吵架；先听出对方的委屈和真实卡点，再按各自擅长重新约清交付物和截止时间。",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「你怎么又没做」只会吵起来。指责换来的是防御，不是按时交付。\n\n先说事实，再说卡点：这周你手上还有什么？哪一步卡住了？\n\n然后把分工写成三列：交付物、负责人、截止时间。写完双方各念一遍确认。",
+  "key_points": [
+    "指责换来防御，换不来交付",
+    "先问手上还有什么、哪步卡住了",
+    "分工写成三列，双方各念一遍"
+  ],
+  "do_it": {
+    "text": "把一次分工摩擦改写成交付物、负责人、截止时间三列；可先在练习场预演一遍。",
+    "produces": "双方确认的分工表",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "和真实队友当面核对这份分工，两人各念一遍确认。",
+    "pass_signal": "双方都口头确认能执行，没有人说「尽量吧」。"
+  },
+  "example": {
+    "bad": "你每次都拖，害我熬夜补",
+    "good": "这周你手上还有海报和问句，海报卡在哪儿？我们定周四晚上交"
+  },
+  "related_cards": [
+    "card-s6-one-minute-story",
+    "card-s6-handle-tough-qa"
+  ]
+}

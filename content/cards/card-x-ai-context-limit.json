@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-context-limit",
+  "title": "聊到后面它就忘了",
+  "summary": "对话一长 AI 会忘掉前面的要求；把结论压成 3 条贴回去，开个新对话接着做。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "对话一长，AI 会忘掉前面的要求。它不是故意的，是能记住的字数有限。\n\n发现它开始答非所问，先别急着重问。把最早那段要求再贴一遍，或者把已经定下的结论压成 3 条，开一个新对话接着做。\n\n重要要求放到最后再说一遍，它记得更牢。",
+  "key_points": [
+    "对话一长，它会忘掉早先的要求",
+    "把定下的结论压成 3 条，开新对话接着做",
+    "重要要求放最后再说一遍"
+  ],
+  "do_it": {
+    "text": "把一段长对话的结论压成 3 条，开新对话贴回去接着做。",
+    "produces": "一份 3 条结论卡，和一次新对话的接续记录",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "在新对话里问它还记得哪几条要求。",
+    "pass_signal": "它能复述出你贴的 3 条里至少 2 条；没记住的，你把那条挪到最前面再试一次。"
+  },
+  "example": {
+    "bad": "怎么前面说的你又忘了",
+    "good": "新对话第一条：记住这 3 条结论……现在继续做第 2 条"
+  },
+  "related_cards": [
+    "card-x-ai-prompt-four-parts",
+    "card-x-ai-ground-or-admit"
+  ]
+}

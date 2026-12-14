@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-debug-vague-prompt",
+  "title": "AI 答得空泛，怎么改问法",
+  "summary": "答得空泛多半是问得太宽；补上具体场景、具体对象、具体要求再问一次。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "答得空泛，多半是你问得太宽。「怎么做用户调研」只能给你教科书。\n\n换成三样东西再问：具体场景、具体对象、具体要求。把「怎么做调研」改成「我只问了 3 个同学，怎么问出不敷衍的话」。\n\n问得越具体，答得越像人话。",
+  "key_points": [
+    "答得空泛＝问得太宽",
+    "三样东西：场景、对象、具体要求",
+    "问得越具体，答得越像人话"
+  ],
+  "do_it": {
+    "text": "把一条空泛的问题改成带场景、对象、要求的具体问题，各跑一次对比。",
+    "produces": "两句问法和两次回答的对比",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对比两次回答，看哪次给出了你能照做的步骤。",
+    "pass_signal": "改过的那句，回答里出现了可执行的动作；空泛的那次，你标出了它缺什么。"
+  },
+  "example": {
+    "bad": "怎么做好一个产品",
+    "good": "我只问了 3 个同学，怎么问出不敷衍的话？给我 5 句能直接开口的问法"
+  },
+  "related_cards": [
+    "card-x-ai-constraint-vs-vague",
+    "card-x-ai-debug-format"
+  ]
+}

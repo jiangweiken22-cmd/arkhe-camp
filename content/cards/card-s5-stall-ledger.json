@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s5-stall-ledger",
+  "title": "一张表算清小摊账本",
+  "summary": "成本、卖价、赚多少三个数要对得上，卖一份亏一份的买卖越努力越亏。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "做一份东西要花多少钱，先一样一样拆开算。纸、笔、材料、打印、包装，各写一行。\n\n把每一行的钱加起来，就是一份的成本。卖价减成本，才是你赚的。\n\n卖一份亏一份的买卖，越努力越亏。",
+  "key_points": [
+    "成本要一样一样拆开写",
+    "一份成本 = 各行相加；利润 = 卖价 − 成本",
+    "亏本的产品，做得越多亏得越多"
+  ],
+  "do_it": {
+    "text": "照着你的小样拆出每样材料的单价，算出 1 份总成本和卖价减成本。",
+    "produces": "单价、总成本、利润三项齐全的账本",
+    "target_section_id": "unit_cost",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ⑤ 站 junior 量规检查账本。",
+    "pass_signal": "每一步算式都对得上；利润是负数时，写出你先改哪一项（降成本或调价）。",
+    "rubric_dimension_ids": [
+      "math_accuracy"
+    ]
+  },
+  "example": {
+    "bad": "大概算了一下，好像能赚",
+    "good": "卡纸 0.8 元、打印 0.5 元、包装 0.2 元，一份 1.5 元，卖 3 元，赚 1.5 元"
+  },
+  "related_cards": [
+    "card-s5-hidden-costs",
+    "card-s5-price-anchor"
+  ]
+}

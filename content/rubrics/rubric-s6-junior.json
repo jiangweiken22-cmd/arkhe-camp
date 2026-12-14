@@ -1,0 +1,184 @@
+{
+  "id": "rubric-s6-junior",
+  "type": "rubric",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 6,
+  "track": "junior",
+  "pass_score": 60,
+  "upgrade_hint_score": 85,
+  "display": {
+    "junior": "missing_evidence_only",
+    "senior": "ai_estimate"
+  },
+  "dimensions": [
+    {
+      "id": "story_complete",
+      "name": "一分钟故事讲得清",
+      "weight": 0.35,
+      "evidence_weight": 0.4,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "只说了项目名字，听完不知道要解决什么"
+        },
+        {
+          "level": 1,
+          "descriptor": "讲了点子和小样，但漏了烦恼、试用或算账里的好几环"
+        },
+        {
+          "level": 2,
+          "descriptor": "按顺序讲清了烦恼、小样、试用改动和小摊账本，时长约 1 分钟"
+        },
+        {
+          "level": 3,
+          "descriptor": "开头一句就能抓住人，6 个环节连成顺畅故事，不超 90 秒"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "video",
+          "audio",
+          "photo",
+          "link"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "只有文字，没有录视频、录音或现场展示照"
+          },
+          {
+            "level": 1,
+            "descriptor": "有视频/录音/现场照，但声音不清或未讲完"
+          },
+          {
+            "level": 2,
+            "descriptor": "有完整清晰的 1 分钟左右路演视频、录音或现场展示记录"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "pitch_story",
+        "pitch_recording"
+      ],
+      "missing_hint": {
+        "junior": "录一段 1 分钟左右的讲解视频或录音，按 6 句话把故事讲完整",
+        "senior": "补齐 1 分钟路演音视频或现场演示记录"
+      }
+    },
+    {
+      "id": "real_evidence_shown",
+      "name": "讲的时候亮出真证据",
+      "weight": 0.35,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "全是“我觉得很好用”的空口夸赞，没提真人反馈或真实小样"
+        },
+        {
+          "level": 1,
+          "descriptor": "提到做过采访或试用，但没说出具体的原话或改动"
+        },
+        {
+          "level": 2,
+          "descriptor": "在讲解中引用了至少 1 句真人原话并展示了自己的小样"
+        },
+        {
+          "level": 3,
+          "descriptor": "把真人原话、试用前后改动和真实账本数字自然融进故事，让人信服"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "video",
+          "audio",
+          "photo",
+          "quote"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "路演中未展示任何前站真实作品或证据"
+          },
+          {
+            "level": 1,
+            "descriptor": "展示了小样或提到 1 条真人反馈"
+          },
+          {
+            "level": 2,
+            "descriptor": "在视频/现场中清晰亮出了小样实物/截图及真人原话证据"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "pitch_story",
+        "pitch_recording"
+      ],
+      "missing_hint": {
+        "junior": "在讲解里加一句真人说过的话，再把你的小样举起来让大家看见",
+        "senior": "路演内容缺少前站真实原话与实物/原型证据支撑"
+      }
+    },
+    {
+      "id": "live_qa_and_feedback",
+      "name": "敢接提问并听真反馈",
+      "weight": 0.3,
+      "evidence_weight": 0.5,
+      "quality_levels": [
+        {
+          "level": 0,
+          "descriptor": "没有准备问答，也没讲给任何真人听"
+        },
+        {
+          "level": 1,
+          "descriptor": "准备了问答，但都是“你会喜欢吗”这类应付题"
+        },
+        {
+          "level": 2,
+          "descriptor": "准备了至少 2 个实在的提问和回答，并记录了真人听众的反馈"
+        },
+        {
+          "level": 3,
+          "descriptor": "回答敢承认还没解决的小缺口，并从真人听众反馈里记下 1 条可改进点"
+        }
+      ],
+      "evidence": {
+        "accepted_types": [
+          "quote",
+          "audio",
+          "video",
+          "photo"
+        ],
+        "levels": [
+          {
+            "level": 0,
+            "descriptor": "没有真人听众反馈原话（或错把练习场校长当听众）"
+          },
+          {
+            "level": 1,
+            "descriptor": "有 1 位真人听众的简短反馈"
+          },
+          {
+            "level": 2,
+            "descriptor": "有 ≥1 位真人听众的具体原话、录音或现场视频反馈"
+          }
+        ]
+      },
+      "template_section_ids": [
+        "qa_prep",
+        "audience_feedback"
+      ],
+      "missing_hint": {
+        "junior": "讲给 1–2 位同学、老师或家长听，把他们听完后的原话记下来（和练习场校长聊的不算哦）",
+        "senior": "补充真实听众的试讲反馈原话与问答准备"
+      }
+    }
+  ]
+}

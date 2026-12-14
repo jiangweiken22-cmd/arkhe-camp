@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-s3-paper-prototype",
+  "title": "拿纸画出第一个小样",
+  "summary": "纸笔和剪刀比写代码快十倍，画出 3 屏就能立刻拿给别人用手指点。",
+  "domain": "aesthetics",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "纸笔和剪刀比写代码快十倍。三张纸就能拿给别人用手指点了。\n\n第一张画打开就看到什么，第二张画他要点的地方，第三张画点完得到什么。画得丑没关系，字要写大。\n\n画完别解释。直接递过去。",
+  "key_points": [
+    "纸比代码快十倍，先画再写",
+    "三张纸：看到什么、点哪儿、得到什么",
+    "画完别解释，递过去看他手往哪点"
+  ],
+  "do_it": {
+    "text": "拿 3 张白纸画出首屏、核心动作页和结果页，拍照传到画布。",
+    "produces": "3 张手绘原型照片",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "递给 1 位同学，不说话，看他的手指先落在哪。",
+    "pass_signal": "他不问你，就点对了第一步；就算点错，你也能从手指看出他卡在哪。"
+  },
+  "example": {
+    "bad": "我先学了三天怎么做网页，才开始画界面",
+    "good": "三张纸上画完，同桌两分钟就指出第二步看不懂"
+  },
+  "related_cards": [
+    "card-s3-minimum-prototype",
+    "card-x-ai-one-sentence-web"
+  ]
+}

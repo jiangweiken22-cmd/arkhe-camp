@@ -1,0 +1,134 @@
+{
+  "id": "tpl-s5-senior",
+  "type": "template",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-13",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "station": 5,
+  "track": "senior",
+  "title": "商业模式画布与一页损益表",
+  "intro": "写清谁买单、值在哪、怎么收钱，算出一页损益表和回本线，并用真实询价与愿付证据支撑定价。",
+  "sections": [
+    {
+      "id": "bmc_payer_value",
+      "label": "商业模式画布 · 谁掏钱 & 核心价值",
+      "help": "分清“使用者”和“掏钱人”（例如学生用、家长掏钱或学校采购），写清对方愿付钱的理由。",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "bmc_channel_revenue",
+      "label": "商业模式画布 · 触达渠道 & 收费方式",
+      "help": "对方在哪看到你？按件买、按月订阅、还是学校/家委会团购？",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "fixed_costs",
+      "label": "一页损益表 · 固定成本（不卖也要花的钱）",
+      "help": "例如域名、服务器/AI API 月费、打样费、摊位费等，逐条列明金额。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 1,
+      "max_items": 8
+    },
+    {
+      "id": "variable_costs",
+      "label": "一页损益表 · 单件变动成本（每多卖 1 份多花的钱）",
+      "help": "材料、打印、单次 AI 调用费、包装、运费或损耗，逐条列明并算出合计。",
+      "field_type": "list",
+      "required": true,
+      "min_items": 1,
+      "max_items": 8
+    },
+    {
+      "id": "pricing_and_breakeven",
+      "label": "定价、单件毛利与盈亏平衡点",
+      "help": "写清定价、单件毛利（定价 − 单件变动成本）、以及回本件数（固定成本 ÷ 单件毛利）。",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "pricing_rationale",
+      "label": "定价理由与替代品对比",
+      "help": "用户现在花多少钱解决同类问题（替代品价格）？为什么你的定价高于或低于它？",
+      "field_type": "longtext",
+      "required": true
+    },
+    {
+      "id": "price_evidence",
+      "label": "成本询价与顾客愿付证据",
+      "help": "至少 3 份真实证据：供应商/平台报价截图、替代品价格截图、真实掏钱人愿付价访谈原话。",
+      "field_type": "repeat_group",
+      "required": true,
+      "min_items": 3,
+      "max_items": 6,
+      "fields": [
+        {
+          "id": "ev_type_label",
+          "label": "证据类别",
+          "field_type": "choice",
+          "required": true,
+          "options": [
+            "成本/供应商报价",
+            "替代品价格对比",
+            "真实掏钱人愿付价"
+          ]
+        },
+        {
+          "id": "source",
+          "label": "来源对象或平台",
+          "field_type": "text",
+          "required": true
+        },
+        {
+          "id": "detail",
+          "label": "具体价格与原话",
+          "field_type": "quote_list",
+          "required": true,
+          "min_items": 1
+        }
+      ],
+      "evidence_slot": {
+        "accepted_types": [
+          "photo",
+          "quote",
+          "audio",
+          "file",
+          "link"
+        ],
+        "min": 1
+      }
+    }
+  ],
+  "submit_rule": {
+    "required_section_ids": [
+      "bmc_payer_value",
+      "bmc_channel_revenue",
+      "fixed_costs",
+      "variable_costs",
+      "pricing_and_breakeven",
+      "pricing_rationale",
+      "price_evidence"
+    ],
+    "min_evidence_count": 3
+  },
+  "sample": {
+    "bmc_payer_value": "使用者为走读生，掏钱方为食堂合作商户/校园社团赞助；价值是高峰期分流减少 15% 放弃排队。",
+    "bmc_channel_revenue": "食堂入口贴二维码海报 + 公众号推送；采用按学期向食堂合作摊位收 199 元/档口的展示服务费。",
+    "fixed_costs": [
+      "云服务器与域名 35 元/月",
+      "二维码亚克力立牌 6 个共 90 元"
+    ],
+    "variable_costs": [
+      "每新增 1 个档口定制贴纸与维护约 15 元"
+    ],
+    "pricing_and_breakeven": "定价 199 元/学期，单档口毛利 184 元；单学期总固定成本约 230 元，签下 2 个档口即可回本。",
+    "pricing_rationale": "档口平时印一次促销海报也要 150–300 元，199 元低于其单次地推成本且整个学期有效。"
+  }
+}
