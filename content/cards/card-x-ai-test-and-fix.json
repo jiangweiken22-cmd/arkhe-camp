@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-test-and-fix",
+  "title": "自己先找三个 Bug 再交",
+  "summary": "交出去之前自己先找三个毛病：空着不填、乱填、连点两下，各试一次。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "交出去之前，自己先找三个毛病。找得到，说明你摸过自己的东西；找不到，多半是没试。\n\n三个最好找的地方：空着不填会怎样、乱填会怎样、连着点两下会怎样。\n\n找到了先记下来，再一个一个改。改完把同一个动作重做一遍。",
+  "key_points": [
+    "三个好找的地方：空着、乱填、连点两下",
+    "先记下来再改",
+    "改完把同一个动作重做一遍"
+  ],
+  "do_it": {
+    "text": "给你的小工具试这三种情况：空着提交、乱填提交、连点两下。",
+    "produces": "三条 Bug 记录，和修复后的复测结果",
+    "tool": "工作台里的 AI 编程工具（本机模型网关）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "重做那三个动作，看还犯不犯。",
+    "pass_signal": "三条里至少两条不再犯；还会犯的那条，写清在什么情况下犯。"
+  },
+  "example": {
+    "bad": "我测过了，挺正常的",
+    "good": "空着提交时它白屏了；乱填时它没提示；连点两下生成了两条"
+  },
+  "related_cards": [
+    "card-x-ai-role-split",
+    "card-x-ai-prototype-to-demo"
+  ]
+}

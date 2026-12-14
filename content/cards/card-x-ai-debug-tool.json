@@ -1,0 +1,48 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-debug-tool",
+  "title": "工具调用报错先查哪三步",
+  "summary": "报错先别重写整段；按三步查：参数对不对、名字对不对、这一步该不该调它。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "报错先别急着重写整段。按三步查：参数对不对、名字对不对、这一步到底该不该调它。\n\n顺着这条线索一条条看：报错说缺参数、报错说找不到工具、调通了但结果不对。\n\n查完把原因写下来，下次遇到同类错能省一半时间。",
+  "key_points": [
+    "三步：参数、名字、该不该调",
+    "通不通、对不对要分开看",
+    "把原因写下来，下次省一半时间"
+  ],
+  "do_it": {
+    "text": "故意把工具名写错一次，按三步排查，记下每一步查到了什么。",
+    "produces": "一份三步排查记录，和修好的调用",
+    "tool": "本机模型网关 + 你写的本地脚本（工作台里的 AI 编程工具）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "再调一次，确认修好了。",
+    "pass_signal": "再调时不再报同一个错；你把这次错归到了三步里的哪一步。"
+  },
+  "example": {
+    "bad": "它又报错了，我把整段删了重写",
+    "good": "报错说找不到工具，我查出是工具名少了一个下划线，补上就好了"
+  },
+  "related_cards": [
+    "card-x-ai-tool-call",
+    "card-x-ai-prototype-to-demo"
+  ]
+}

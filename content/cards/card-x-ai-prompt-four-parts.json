@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-prompt-four-parts",
+  "title": "一句话说清四件事",
+  "summary": "给 AI 派活说清四件事：你是谁、要做什么、能看什么材料、要什么格式的成品。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "给 AI 派活，说清四件事就够：你是谁、要它做什么、可以看什么材料、要什么格式的成品。\n\n四件事缺一件，它就会自己填空。空填错了，你以为是它笨，其实是没说。\n\n先写这四行，再往下补细节。",
+  "key_points": [
+    "四件套：角色、任务、材料、输出格式",
+    "缺一件它就会自己编",
+    "先写这四行，再补细节"
+  ],
+  "do_it": {
+    "text": "给你要做的小工具写一条指令，把角色、任务、材料、输出格式四行写全。",
+    "produces": "一条四要素齐全的指令",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把指令发给 AI 跑一次，数它问了你几个问题、有没有跑偏。",
+    "pass_signal": "AI 没有反问，产出的格式和你写的一致；有不一致的地方，你能指出缺了哪一行。"
+  },
+  "example": {
+    "bad": "帮我做一个整理笔记的工具",
+    "good": "你是整理助手。把我下面的笔记按科目分三栏，每条不超过 20 字。"
+  },
+  "related_cards": [
+    "card-x-ai-constraint-vs-vague",
+    "card-x-ai-json-output"
+  ]
+}

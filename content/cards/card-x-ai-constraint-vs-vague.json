@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-constraint-vs-vague",
+  "title": "随便问和带约束问差在哪",
+  "summary": "约束就是给 AI 划边界：几条、多长、给谁看、不要什么，越具体来回改的次数越少。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "「帮我总结一下」得到的是一大段话。要说「用 3 条、每条不超过 20 字、只讲原因」，得到的才是你要的。\n\n约束就是给 AI 划边界：几条、多长、给谁看、不要什么。约束越具体，来回改的次数越少。\n\n别怕要求多。写清楚，比反复重来省时间。",
+  "key_points": [
+    "约束四样：条数、长度、读者、不要什么",
+    "越具体，来回改的次数越少",
+    "写清楚比反复重来省时间"
+  ],
+  "do_it": {
+    "text": "把你上一版指令加上三条约束：条数、长度、不要什么。",
+    "produces": "改前改后两版指令，和两次输出的对比",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把两版指令各跑一次，逐项对比输出。",
+    "pass_signal": "加了约束的那版在条数、字数、内容三项上都符合要求；不符合的写明是哪条没写死。"
+  },
+  "example": {
+    "bad": "帮我总结一下这些访谈",
+    "good": "用 5 条总结，每条不超过 15 字，只用受访者原话里的词"
+  },
+  "related_cards": [
+    "card-x-ai-prompt-four-parts",
+    "card-x-ai-json-output"
+  ]
+}

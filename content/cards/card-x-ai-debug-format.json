@@ -1,0 +1,48 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-debug-format",
+  "title": "输出格式乱掉，怎么稳住",
+  "summary": "说好三条它给五条；把格式写成正确样例、写明只输出格式，再不行就在程序里挡。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "说好要三条，它给了五条；说好只要结果，它先写一段解释。这不是它笨，是边界没写死。\n\n三招：把格式写成一条正确样例；明确写只输出这个格式、不要解释；还不行，就在程序里把多出来的部分挡掉。\n\n别指望它一次不犯错，要让它能被你挡回来。",
+  "key_points": [
+    "格式乱掉＝边界没写死",
+    "三招：正确样例、写明只输出格式、程序里挡",
+    "别指望它不犯错，要能被挡回来"
+  ],
+  "do_it": {
+    "text": "给输出写一条样例加一句只输出这个格式不要解释，连续跑三次。",
+    "produces": "三次输出，和挡掉多余部分的处理",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "三次都看一遍，数有几次格式跑偏。",
+    "pass_signal": "跑偏的次数你记下来了，并说明了是样例不够，还是那句话没写死。"
+  },
+  "example": {
+    "bad": "给我列几个要点就行",
+    "good": "只输出以下格式，不要任何解释：①……②……③……（正好 3 条）"
+  },
+  "related_cards": [
+    "card-x-ai-json-output",
+    "card-x-ai-debug-vague-prompt"
+  ]
+}

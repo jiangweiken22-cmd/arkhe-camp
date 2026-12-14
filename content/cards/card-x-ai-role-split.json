@@ -1,0 +1,49 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-role-split",
+  "title": "拆解者、执行者、质检者",
+  "summary": "一个 AI 又出主意又干活又检查，等于自己批自己的卷子；拆成三次对话各跑一遍。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "一个 AI 又出主意、又干活、又检查，等于自己批自己的卷子。\n\n拆成三个角色：一个把任务拆成小步，一个照着做，一个专门挑毛病。三个角色可以是同一个模型，但要分三次对话。\n\n质检那一步最值钱，别省。",
+  "key_points": [
+    "自己批自己的卷子，挑不出真毛病",
+    "三个角色：拆解、执行、质检",
+    "分三次对话，质检那步别省"
+  ],
+  "do_it": {
+    "text": "把一个小任务拆给三个角色各跑一遍，留下三份记录。",
+    "produces": "拆解、执行、质检三份记录",
+    "tool": "本机模型网关里的文字模型（工作台 AI 对话工具）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "让 1 位同学看三份记录，问他哪一步挑出了真问题。",
+    "pass_signal": "他能指出质检那步找出的至少 1 个真问题，而不是客套话。"
+  },
+  "example": {
+    "bad": "我让 AI 做完然后它说很好，我就交了",
+    "good": "质检那轮它指出第二条没给证据，我回去补了一次"
+  },
+  "related_cards": [
+    "card-x-ai-tool-call",
+    "card-x-ai-test-and-fix"
+  ]
+}

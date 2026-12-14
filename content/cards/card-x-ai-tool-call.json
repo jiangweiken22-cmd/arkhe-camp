@@ -1,0 +1,48 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "id": "card-x-ai-tool-call",
+  "title": "让 AI 用上你的工具",
+  "summary": "AI 只会说话不会按按钮；写清工具的名字、参数和什么时候用，它才调得动。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "AI 只会说话，不会替你按按钮。要它干活，就得告诉它有什么工具、怎么用、用来干什么。\n\n写清三样：工具叫什么、要填哪几个参数、什么情况下该用它。\n\n它调错了別急着重来，先看是参数填错，还是你的说明不够清楚。",
+  "key_points": [
+    "工具说明写三样：名字、参数、何时用",
+    "调错先分清是参数问题还是说明不全",
+    "别替它编结果"
+  ],
+  "do_it": {
+    "text": "写一张工具说明卡：名字、参数、什么时候用，交给 AI 试着调一次。",
+    "produces": "一张工具说明卡，和一次调用记录",
+    "tool": "本机模型网关 + 你写的本地脚本（工作台里的 AI 编程工具）",
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "让它按说明调一次工具，检查结果。",
+    "pass_signal": "不论成功或报错，你都能说清是参数问题还是说明不全；报错时你改的是说明。"
+  },
+  "example": {
+    "bad": "你帮我运行一下那个脚本",
+    "good": "工具 run_check，参数 path（文件路径）。当用户给了文件才调用它。"
+  },
+  "related_cards": [
+    "card-x-ai-debug-tool",
+    "card-x-ai-role-split"
+  ]
+}
