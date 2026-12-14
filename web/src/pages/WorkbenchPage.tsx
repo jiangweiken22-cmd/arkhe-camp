@@ -8,6 +8,7 @@ import type {
   EvidenceReceiptRecord,
   ExplainMessage,
   KnowledgeCardData,
+  PanelRunRecord,
   PredictionRecord,
   ProjectRecord,
   RealPersonTwin,
@@ -20,6 +21,7 @@ import { MetroMap } from '@/components/MetroMap';
 import { WorkCanvas, type WorkSaveStatus } from '@/components/WorkCanvas';
 
 export interface WorkbenchPageProps {
+  ownerId: string;
   kidName: string;
   project: ProjectRecord;
   trackConfig: TrackConfig;
@@ -36,6 +38,7 @@ export interface WorkbenchPageProps {
   handRaised: boolean;
   twins: RealPersonTwin[];
   predictions: PredictionRecord[];
+  panelRuns: PanelRunRecord[];
   saveStatus?: WorkSaveStatus;
   saveError?: string | null;
   onRetrySave?: () => void;
@@ -48,6 +51,7 @@ export interface WorkbenchPageProps {
   onTwinCreated: (twin: RealPersonTwin) => void;
   onTwinUpdated: (twin: RealPersonTwin) => void;
   onPredictionSaved: (pred: PredictionRecord) => void;
+  onPanelRunSaved: (run: PanelRunRecord) => void;
   onOpenBuildBench: (zone: BuildBenchZone, card?: KnowledgeCardData) => void;
   onCreateNewVersion: () => void | Promise<void>;
   onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
@@ -62,6 +66,7 @@ export interface WorkbenchPageProps {
 }
 
 export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
+  ownerId,
   kidName,
   project,
   trackConfig,
@@ -78,6 +83,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   handRaised,
   twins,
   predictions,
+  panelRuns,
   saveStatus,
   saveError,
   onRetrySave,
@@ -90,6 +96,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   onTwinCreated,
   onTwinUpdated,
   onPredictionSaved,
+  onPanelRunSaved,
   onOpenBuildBench,
   onCreateNewVersion,
   onSubmitVersion,
@@ -107,6 +114,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   const [fullMapOpen, setFullMapOpen] = useState(false);
   const [highlightedSectionId, setHighlightedSectionId] = useState<string | null>(null);
   const [metroViewMode, setMetroViewMode] = useState<'kid' | 'parent'>('kid');
+  const [sandboxOpen, setSandboxOpen] = useState(false);
 
   const stationCfg = getStationConfig(trackConfig, currentStation);
   const template = getTemplateById(stationCfg.template_id);
@@ -139,8 +147,20 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
     setMobileTab('canvas');
   };
 
+  const handleOpenConsumerSandbox = () => {
+    setSandboxOpen(true);
+    setMobileTab('canvas');
+    setTimeout(() => {
+      document.getElementById('consumer-sandbox-section')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 60);
+  };
+
   const canvasEl = (
     <WorkCanvas
+      ownerId={ownerId}
       projectId={project.id}
       projectTitle={project.title}
       projectVision={project.vision}
@@ -148,8 +168,14 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       trackConfig={trackConfig}
       template={template}
       submissions={submissions}
+      projectSubmissions={allProjectSubmissions}
       activeSubmissionId={activeSubmissionId}
       highlightedSectionId={highlightedSectionId}
+      twins={twins}
+      panelRuns={panelRuns}
+      sandboxOpen={sandboxOpen}
+      onToggleSandbox={setSandboxOpen}
+      onPanelRunSaved={onPanelRunSaved}
       saveStatus={saveStatus}
       saveError={saveError}
       onRetrySave={onRetrySave}
@@ -192,6 +218,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       onHintLevelChange={onHintLevelChange}
       onGoDoIt={handleGoDoIt}
       onOpenBuildBench={(zone, card) => onOpenBuildBench(zone, card)}
+      onOpenConsumerSandbox={handleOpenConsumerSandbox}
       onToggleVerifyCard={onToggleVerifyCard}
       onRaiseHand={onRaiseHand}
     />

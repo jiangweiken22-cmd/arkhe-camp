@@ -24,12 +24,16 @@ import type {
   MentorFeedbackRecord,
   MentorKidRow,
   MentorMessageRecord,
+  PanelCalibrateResponse,
+  PanelRunRecord,
+  PanelSimulateSummary,
   PredictionActualItem,
   PredictionItem,
   PredictionRecord,
   ProjectRecord,
   RealPersonTwin,
   ReceiptStatus,
+  SimulatedConsumerReaction,
   StanceLevel,
   StationProgress,
   StationVisualState,
@@ -388,6 +392,7 @@ export interface HydratedKidWorkspace {
   contentItems: ContentItemWrapper[];
   twins: RealPersonTwin[];
   predictions: PredictionRecord[];
+  panelRuns: PanelRunRecord[];
 }
 
 export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<HydratedKidWorkspace> {
@@ -449,6 +454,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     receiptsRaw,
     twinsRaw,
     predictionsRaw,
+    panelRunsRaw,
   ] = await Promise.all([
     pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
     pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
@@ -471,6 +477,10 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       .catch(() => []),
     pb
       .collection('predictions')
+      .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' })
+      .catch(() => []),
+    pb
+      .collection('panel_runs')
       .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' })
       .catch(() => []),
   ]);
@@ -763,6 +773,10 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     };
   });
 
+  const panelRuns: PanelRunRecord[] = panelRunsRaw.map((raw) =>
+    mapPbPanelRun(raw as unknown as Record<string, unknown>, projectId, user.track),
+  );
+
   return {
     project,
     progressList,
@@ -775,6 +789,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     contentItems,
     twins,
     predictions,
+    panelRuns,
   };
 }
 
@@ -1328,4 +1343,149 @@ export async function updateContentItemStatusOnPb(
     status,
     review_note: reviewNote || '',
   });
+}
+
+// ==================== Module C.5: panel_runs 集合读写 ====================
+
+function mapPbPanelRun(
+  rec: Record<string, unknown>,
+  fallbackProjectId: string,
+  fallbackTrack: Track = 'senior',
+): PanelRunRecord {
+  const personasRaw = rec.personas_json ?? rec.personas;
+  const summaryRaw = rec.summary_json ?? rec.summary;
+  const calibrationRaw = rec.calibration_json ?? rec.calibration;
+
+  const personas = Array.isArray(personasRaw)
+    ? (personasRaw as SimulatedConsumerReaction[])
+    : [];
+  const defaultSummary: PanelSimulateSummary = {
+    cohort_size: personas.length,
+    simulated_try_rate: Number(rec.simulated_try_rate ?? 0),
+    simulated_pay_rate: Number(rec.simulated_pay_rate ?? 0),
+    kid_predicted_try_rate: Number(rec.kid_predicted_try_rate ?? 0.5),
+    kid_predicted_pay_rate:
+      typeof rec.kid_predicted_pay_rate === 'number' ? rec.kid_predicted_pay_rate : undefined,
+    prediction_optimism_gap: 0,
+    price_cliff: null,
+    price_curve: [],
+    top_objections: [],
+    actionable_real_world_tasks: [],
+    disclaimer: 'AI 试卖预测 · 待真人实测对撞（不可充当量规证据）',
+  };
+  const summary =
+    summaryRaw && typeof summaryRaw === 'object'
+      ? { ...defaultSummary, ...(summaryRaw as Partial<PanelSimulateSummary>) }
+      : defaultSummary;
+  const calibration =
+    calibrationRaw && typeof calibrationRaw === 'object'
+      ? (calibrationRaw as PanelCalibrateResponse)
+      : null;
+
+  return {
+    id: String(rec.id),
+    project_id: String(rec.project || fallbackProjectId),
+    station: (Number(rec.station) || 3) as StationNumber,
+    track: (rec.track === 'junior' || rec.track === 'senior' ? rec.track : fallbackTrack) as Track,
+    status: rec.status === 'calibrated' ? 'calibrated' : 'simulated',
+    offer_summary: String(rec.offer_summary || ''),
+    target_audience: rec.target_audience ? String(rec.target_audience) : undefined,
+    ask_price: typeof rec.ask_price === 'number' ? rec.ask_price : undefined,
+    kid_predicted_try_rate: Number(rec.kid_predicted_try_rate ?? summary.kid_predicted_try_rate),
+    kid_predicted_pay_rate:
+      typeof rec.kid_predicted_pay_rate === 'number'
+        ? rec.kid_predicted_pay_rate
+        : summary.kid_predicted_pay_rate,
+    personas,
+    summary,
+    locked_at: String(rec.locked_at || rec.created || new Date().toISOString()),
+    real_tested_count: typeof rec.real_tested_count === 'number' ? rec.real_tested_count : undefined,
+    real_try_count: typeof rec.real_try_count === 'number' ? rec.real_try_count : undefined,
+    real_pay_count: typeof rec.real_pay_count === 'number' ? rec.real_pay_count : undefined,
+    real_receipt_ids: Array.isArray(rec.real_receipt_ids)
+      ? (rec.real_receipt_ids as string[])
+      : undefined,
+    real_rejection_quotes: Array.isArray(rec.real_rejection_quotes)
+      ? (rec.real_rejection_quotes as string[])
+      : undefined,
+    calibration,
+    created_at: formatShortTime(String(rec.created || '')),
+    updated_at: formatShortTime(String(rec.updated || '')),
+    persisted_in_pb: true,
+  };
+}
+
+export async function loadLatestPanelRunsFromPb(
+  projectId: string,
+  fallbackTrack: Track = 'senior',
+): Promise<PanelRunRecord[]> {
+  if (!isPbAuthenticated()) return [];
+  const rows = await pb.collection('panel_runs').getFullList({
+    filter: `project = "${escapeFilter(projectId)}"`,
+    sort: '-created',
+  });
+  return rows.map((r) => mapPbPanelRun(r as unknown as Record<string, unknown>, projectId, fallbackTrack));
+}
+
+export async function createPanelRunOnPb(params: {
+  owner: string;
+  project: string;
+  station: StationNumber;
+  track: Track;
+  offer_summary: string;
+  target_audience?: string;
+  ask_price?: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  personas: SimulatedConsumerReaction[];
+  summary: PanelSimulateSummary;
+  locked_at: string;
+}): Promise<PanelRunRecord> {
+  if (!isPbAuthenticated()) {
+    throw new Error('未登录 PocketBase，无法写入 panel_runs');
+  }
+  const created = (await pb.collection('panel_runs').create({
+    owner: params.owner,
+    project: params.project,
+    station: params.station,
+    track: params.track,
+    offer_summary: params.offer_summary,
+    target_audience: params.target_audience || '',
+    ask_price: params.ask_price ?? 0,
+    kid_predicted_try_rate: params.kid_predicted_try_rate,
+    kid_predicted_pay_rate: params.kid_predicted_pay_rate ?? null,
+    personas_json: params.personas,
+    summary_json: params.summary,
+    status: 'simulated',
+    locked_at: params.locked_at,
+  })) as unknown as Record<string, unknown>;
+  return mapPbPanelRun(created, params.project, params.track);
+}
+
+export async function updatePanelRunCalibrationOnPb(
+  panelRunId: string,
+  params: {
+    projectId: string;
+    track: Track;
+    real_tested_count: number;
+    real_try_count: number;
+    real_pay_count: number;
+    real_receipt_ids?: string[];
+    real_rejection_quotes?: string[];
+    calibration_json: PanelCalibrateResponse;
+  },
+): Promise<PanelRunRecord> {
+  if (!isPbAuthenticated()) {
+    throw new Error('未登录 PocketBase，无法更新 panel_runs 校准记录');
+  }
+  const updated = (await pb.collection('panel_runs').update(panelRunId, {
+    real_tested_count: params.real_tested_count,
+    real_try_count: params.real_try_count,
+    real_pay_count: params.real_pay_count,
+    real_receipt_ids: params.real_receipt_ids ?? [],
+    real_rejection_quotes: params.real_rejection_quotes ?? [],
+    calibration_json: params.calibration_json,
+    status: 'calibrated',
+  })) as unknown as Record<string, unknown>;
+  return mapPbPanelRun(updated, params.projectId, params.track);
 }

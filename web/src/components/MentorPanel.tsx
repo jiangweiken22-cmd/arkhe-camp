@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { CARD_CITATION_PATTERN, type StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { streamExplain } from '@/services/tutorApi';
@@ -21,8 +21,14 @@ import {
   IconUserTwin,
 } from '@/components/Icons';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
-import { PracticeField } from '@/components/PracticeField';
-import { TwinCalibrationPanel } from '@/components/TwinCalibrationPanel';
+import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
+
+const PracticeField = lazy(() =>
+  import('@/components/PracticeField').then((m) => ({ default: m.PracticeField })),
+);
+const TwinCalibrationPanel = lazy(() =>
+  import('@/components/TwinCalibrationPanel').then((m) => ({ default: m.TwinCalibrationPanel })),
+);
 
 export type MentorTab = 'explain' | 'roleplay' | 'twin' | 'cards';
 
@@ -52,6 +58,7 @@ export interface MentorPanelProps {
   onHintLevelChange: (level: 0 | 1 | 2 | 3) => void;
   onGoDoIt: (sectionId: string | undefined, card: KnowledgeCardData) => void;
   onOpenBuildBench?: (zone: BuildBenchZone, card: KnowledgeCardData) => void;
+  onOpenConsumerSandbox?: () => void;
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;
 }
@@ -82,6 +89,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   onHintLevelChange,
   onGoDoIt,
   onOpenBuildBench,
+  onOpenConsumerSandbox,
   onToggleVerifyCard,
   onRaiseHand,
 }) => {
@@ -322,27 +330,39 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
         )}
 
         {activeTab === 'roleplay' && (
-          <PracticeField
-            projectId={projectId}
-            station={station}
-            trackConfig={trackConfig}
-            roleId={roleId}
-            onOpenCard={openCardById}
-          />
+          <Suspense fallback={<WarmPaperSkeleton compact label="正在准备练习场陪练舞台…" />}>
+            <PracticeField
+              projectId={projectId}
+              station={station}
+              trackConfig={trackConfig}
+              roleId={roleId}
+              onOpenCard={openCardById}
+              onOpenConsumerSandbox={
+                onOpenConsumerSandbox
+                  ? () => {
+                      setDrawerOpen(false);
+                      onOpenConsumerSandbox();
+                    }
+                  : undefined
+              }
+            />
+          </Suspense>
         )}
 
         {activeTab === 'twin' && (
-          <TwinCalibrationPanel
-            projectId={projectId}
-            station={station}
-            trackConfig={trackConfig}
-            submissions={projectSubmissions}
-            twins={twins}
-            predictions={predictions}
-            onTwinCreated={(t) => onTwinCreated?.(t)}
-            onTwinUpdated={(t) => onTwinUpdated?.(t)}
-            onPredictionSaved={(p) => onPredictionSaved?.(p)}
-          />
+          <Suspense fallback={<WarmPaperSkeleton compact label="正在加载真人分身与预言校准…" />}>
+            <TwinCalibrationPanel
+              projectId={projectId}
+              station={station}
+              trackConfig={trackConfig}
+              submissions={projectSubmissions}
+              twins={twins}
+              predictions={predictions}
+              onTwinCreated={(t) => onTwinCreated?.(t)}
+              onTwinUpdated={(t) => onTwinUpdated?.(t)}
+              onPredictionSaved={(p) => onPredictionSaved?.(p)}
+            />
+          </Suspense>
         )}
 
         {activeTab === 'cards' && (

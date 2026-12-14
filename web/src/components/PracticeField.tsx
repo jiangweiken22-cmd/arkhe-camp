@@ -18,6 +18,7 @@ export interface PracticeFieldProps {
   trackConfig: TrackConfig;
   roleId: string;
   onOpenCard?: (cardId: string) => void;
+  onOpenConsumerSandbox?: () => void;
 }
 
 const RoleAvatar: React.FC<{ mood: RoleplayPatienceMood; large?: boolean }> = ({
@@ -218,6 +219,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
   trackConfig,
   roleId,
   onOpenCard,
+  onOpenConsumerSandbox,
 }) => {
   const role = getRoleById(roleId);
   const override = role?.track_overrides?.[trackConfig.track];
@@ -484,6 +486,34 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
       <div className="practice-banner" role="status">
         {trackConfig.copy.practice_banner} · 对话仅作练习，不可作为真实访谈证据
       </div>
+
+      {onOpenConsumerSandbox && trackConfig.consumerSandbox.enabledStations.includes(station) && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 8,
+            padding: '8px 10px',
+            borderRadius: 'var(--r-sm)',
+            border: '1px dashed var(--practice-rule)',
+            background: 'var(--practice-bg-2)',
+          }}
+        >
+          <span className="xs" style={{ color: 'var(--practice-ink-2)' }}>
+            想提前听多位模拟顾客挑刺？（同样不计入证据）
+          </span>
+          <button
+            type="button"
+            className="btn btn-practice-outline btn-sm"
+            onClick={onOpenConsumerSandbox}
+            data-testid="practice-open-sandbox-btn"
+          >
+            打开{trackConfig.consumerSandbox.panelTitle}
+          </button>
+        </div>
+      )}
 
       {errorMsg && (
         <div className="chip chip-caution" role="alert" data-testid="practice-error">

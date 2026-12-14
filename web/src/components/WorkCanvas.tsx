@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   FORBIDDEN_EVIDENCE,
   type PreviewResponse,
@@ -11,6 +11,8 @@ import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
 import type {
   EvidenceItem,
   EvidenceReceiptRecord,
+  PanelRunRecord,
+  RealPersonTwin,
   SubmissionRecord,
   TemplateData,
   TemplateFieldDef,
@@ -24,14 +26,21 @@ import {
   IconMic,
   IconPlus,
   IconQr,
+  IconShieldCheck,
   IconSpark,
 } from '@/components/Icons';
 import { EvidenceReceiptBadge, ReceiptInviteModal } from '@/components/EvidenceReceiptBadge';
+import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 import { createReceiptInvite } from '@/services/d6Api';
+
+const ConsumerSandboxPanel = lazy(() =>
+  import('@/components/ConsumerSandboxPanel').then((m) => ({ default: m.ConsumerSandboxPanel })),
+);
 
 export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface WorkCanvasProps {
+  ownerId?: string;
   projectId?: string;
   projectTitle: string;
   projectVision?: string;
@@ -39,8 +48,14 @@ export interface WorkCanvasProps {
   trackConfig: TrackConfig;
   template: TemplateData;
   submissions: SubmissionRecord[];
+  projectSubmissions?: SubmissionRecord[];
   activeSubmissionId: string;
   highlightedSectionId: string | null;
+  twins?: RealPersonTwin[];
+  panelRuns?: PanelRunRecord[];
+  sandboxOpen?: boolean;
+  onToggleSandbox?: (open: boolean) => void;
+  onPanelRunSaved?: (run: PanelRunRecord) => void;
   saveStatus?: WorkSaveStatus;
   saveError?: string | null;
   onRetrySave?: () => void;
@@ -98,6 +113,7 @@ function formatDiffValue(val: unknown): string {
 }
 
 export const WorkCanvas: React.FC<WorkCanvasProps> = ({
+  ownerId = 'guest',
   projectId = 'proj-local',
   projectTitle,
   projectVision = '用真实访谈和动手验证，做出真正帮到人的作品。',
@@ -105,8 +121,14 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   trackConfig,
   template,
   submissions,
+  projectSubmissions = [],
   activeSubmissionId,
   highlightedSectionId,
+  twins = [],
+  panelRuns = [],
+  sandboxOpen = false,
+  onToggleSandbox,
+  onPanelRunSaved,
   saveStatus = 'idle',
   saveError = null,
   onRetrySave,
@@ -171,32 +193,96 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
     return () => clearTimeout(t);
   }, [toast]);
 
+  const sandboxEnabledHere = trackConfig.consumerSandbox.enabledStations.includes(template.station);
+  const latestPanelRun =
+    panelRuns.find((r) => r.station === template.station) ?? panelRuns[0] ?? null;
+
+  const renderConsumerSandboxSection = () => {
+    if (!sandboxEnabledHere) return null;
+    const cfg = trackConfig.consumerSandbox;
+    return (
+      <section
+        id="consumer-sandbox-section"
+        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}
+        data-testid="consumer-sandbox-entry"
+      >
+        <div className="sandbox-entry-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                <span className="chip chip-caution">
+                  <IconShieldCheck size={13} /> AI 试卖预测 · 不可充当量规证据
+                </span>
+                {latestPanelRun?.calibration?.reality_breaker_unlocked && (
+                  <span className="chip chip-evidence">已完成真人实测校准</span>
+                )}
+              </div>
+              <h2 className="h2" style={{ marginTop: 6 }}>
+                {cfg.panelTitle}
+              </h2>
+              <p className="xs muted" style={{ marginTop: 2 }}>
+                先猜会有多少人愿意试，再让 {cfg.cohortSize} 位虚拟顾客挑刺，最后拿线下真人实测回来对撞校准。
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-ink btn-sm"
+              onClick={() => onToggleSandbox?.(!sandboxOpen)}
+              data-testid="open-consumer-sandbox-btn"
+            >
+              <IconSpark size={16} />
+              {sandboxOpen ? '收起试卖沙盘' : '打开试卖沙盘'}
+            </button>
+          </div>
+        </div>
+
+        {sandboxOpen && (
+          <Suspense fallback={<WarmPaperSkeleton label="正在布置多消费者试卖沙盘…" />}>
+            <ConsumerSandboxPanel
+              ownerId={ownerId}
+              projectId={projectId}
+              station={template.station}
+              trackConfig={trackConfig}
+              twins={twins}
+              projectSubmissions={projectSubmissions.length > 0 ? projectSubmissions : submissions}
+              latestRun={latestPanelRun}
+              onPanelRunSaved={(run) => onPanelRunSaved?.(run)}
+            />
+          </Suspense>
+        )}
+      </section>
+    );
+  };
+
   if (!activeSub) {
     return (
-      <div className="paper-sheet" data-testid="station-template-preview">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-          <div>
-            <span className="chip">第 0{template.station} 站 · {trackConfig.label}</span>
-            <h2 className="h2" style={{ marginTop: 6 }}>{template.title}</h2>
-            <p className="small muted">{template.intro}</p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={onCreateNewVersion}
-            data-testid="create-v1-btn"
-          >
-            新建 v1 作品
-          </button>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
-          {template.sections.map((sec) => (
-            <div key={sec.id} className="section-card">
-              <strong className="small">{sec.label}</strong>
-              {sec.help && <p className="xs muted">{sec.help}</p>}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
+        <div className="paper-sheet" data-testid="station-template-preview">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <div>
+              <span className="chip">第 0{template.station} 站 · {trackConfig.label}</span>
+              <h2 className="h2" style={{ marginTop: 6 }}>{template.title}</h2>
+              <p className="small muted">{template.intro}</p>
             </div>
-          ))}
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={onCreateNewVersion}
+              data-testid="create-v1-btn"
+            >
+              新建 v1 作品
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+            {template.sections.map((sec) => (
+              <div key={sec.id} className="section-card">
+                <strong className="small">{sec.label}</strong>
+                {sec.help && <p className="xs muted">{sec.help}</p>}
+              </div>
+            ))}
+          </div>
         </div>
+        {renderConsumerSandboxSection()}
       </div>
     );
   }
@@ -1235,6 +1321,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
           </div>
         </footer>
       </div>
+
+      {/* Module C.5：第 ③④⑤ 站多消费者试卖沙盘（懒加载 + 配置驱动） */}
+      {renderConsumerSandboxSection()}
 
       {/* Module B：受访者 72h 一次性扫码回执弹窗 */}
       {receiptModalState && (
