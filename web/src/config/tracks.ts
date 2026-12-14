@@ -25,6 +25,22 @@ export interface ConsumerSandboxTrackConfig {
   showSsrMetricsDetail: boolean;
   offerPlaceholder: string;
   audiencePlaceholder: string;
+  sealText: string;
+  entrySubtitle: string;
+  headerSubtitle: string;
+  anchorsChipPrefix: string;
+  personaAnchorBadge: string;
+  step1Title: string;
+  step2Title: string;
+  step3Title: string;
+  receiptsChipPrefix: string;
+  calibrateBtnLabel: string;
+  threeBarsTitle: string;
+  threeBarsSubtitle: string;
+  threeBarsRealLabel: string;
+  threeBarsAiLabel: string;
+  reflectionTitle: string;
+  portfolioCardTitlePrefix: string;
 }
 
 export interface TrackConfig {
@@ -216,6 +232,22 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       showSsrMetricsDetail: false,
       offerPlaceholder: '用一两句话说说你要卖什么、能帮大家解决什么小烦恼……',
       audiencePlaceholder: '比如：同班同学、早上赶时间的家长',
+      sealText: 'AI 小顾客猜一猜 · 必须找真人试一试（不可充当量规证据）',
+      entrySubtitle: '先猜会有几个人愿意试，再听 8 位小顾客怎么说，最后找真人试一试比对结果。',
+      headerSubtitle: '先猜会有几个人喜欢，再听小顾客挑刺，最后找真人试一试比一比结果。',
+      anchorsChipPrefix: '已自动带入你访谈过的真人小伙伴',
+      personaAnchorBadge: '你访谈过的真人小伙伴',
+      step1Title: '先猜一猜再开市（锁住你的猜测，等会儿和真人比一比）',
+      step2Title: '小顾客第一反应墙',
+      step3Title: '找真人试一试（把真实结果填进来比一比）',
+      receiptsChipPrefix: '已关联扫码回执小纸条',
+      calibrateBtnLabel: '提交真人结果 · 看看我猜得准不准',
+      threeBarsTitle: '我猜的 vs 小顾客猜的 vs 真人结果',
+      threeBarsSubtitle: '三方比一比',
+      threeBarsRealLabel: '真人结果',
+      threeBarsAiLabel: '小顾客猜的',
+      reflectionTitle: '比一比，我发现了什么',
+      portfolioCardTitlePrefix: '试卖集市 × 真人试一试比对',
     },
     prompts: {
       explain: 'prompt-explain',
@@ -390,6 +422,22 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       showSsrMetricsDetail: true,
       offerPlaceholder: '写清核心卖点、交付形态与解决的具体痛点（请自己撰写，AI 不会代写）……',
       audiencePlaceholder: '比如：初二走读生、校门口通勤家长、班委等分层人群',
+      sealText: 'AI 试卖预测 · 待真人实测对撞（不可充当量规证据）',
+      entrySubtitle: '先猜会有多少人愿意试，再让 12 位虚拟顾客挑刺，最后拿线下真人实测回来对撞校准。',
+      headerSubtitle: '先押注你的判断，再听虚拟顾客挑刺，最后拿真实世界的数据回来打脸校准。',
+      anchorsChipPrefix: '已自动带入真人分身锚点',
+      personaAnchorBadge: '来自你访谈过的真人分身锚点',
+      step1Title: '先押注再开市（锁住你的预期，防止事后诸葛亮）',
+      step2Title: '虚拟顾客第一反应墙',
+      step3Title: '真人实测打脸对撞（用真实世界数据校准 AI 预测）',
+      receiptsChipPrefix: '已关联 72h 真人回执',
+      calibrateBtnLabel: '提交真人实测 · 开启三方对撞校准',
+      threeBarsTitle: '我猜的 vs AI 沙盘猜的 vs 真人实测',
+      threeBarsSubtitle: '三方对撞校准',
+      threeBarsRealLabel: '真人实测',
+      threeBarsAiLabel: 'AI 沙盘猜的',
+      reflectionTitle: '对撞反思',
+      portfolioCardTitlePrefix: '试卖沙盘 × 真人实测对撞校准',
     },
     prompts: {
       explain: 'prompt-explain',

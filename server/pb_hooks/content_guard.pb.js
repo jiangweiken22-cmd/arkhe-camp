@@ -156,7 +156,40 @@ onRecordUpdate((e) => {
   e.next();
 }, "evidence");
 
-// C.5 规则 ⑥：panel_runs 锁定后禁止篡改初始方案、价格、孩子预测与模拟结果（返回 HTTP 409）
+// C.5 规则 ⑥：panel_runs 防伪造现实破壁者徽章（create 时也拦截）
+onRecordCreateRequest((e) => {
+  const parseJsonObj = (rec, field) => {
+    const rawStr = rec.getString(field);
+    if (rawStr) {
+      try {
+        const parsed = JSON.parse(rawStr);
+        if (parsed && typeof parsed === "object") return parsed;
+      } catch (_err) {
+        // ignore
+      }
+    }
+    const val = rec.get(field);
+    if (val && typeof val === "object") {
+      try {
+        const parsed = JSON.parse(JSON.stringify(val));
+        if (parsed && typeof parsed === "object") return parsed;
+      } catch (_err) {
+        return val;
+      }
+    }
+    return null;
+  };
+  const calObj = parseJsonObj(e.record, "calibration_json");
+  if (calObj && calObj.reality_breaker_unlocked === true) {
+    const tested = Number(e.record.getFloat("real_tested_count") || 0);
+    if (tested < 3) {
+      throw new BadRequestError("REALITY_BREAKER_INVALID: 至少实测 3 位真人（real_tested_count >= 3）才允许解锁现实破壁者");
+    }
+  }
+  e.next();
+}, "panel_runs");
+
+// C.5 规则 ⑥：panel_runs 锁定后禁止篡改初始方案、价格、孩子预测与模拟结果（返回 HTTP 409），且防止前端直接 PATCH 伪造现实破壁者徽章
 onRecordUpdateRequest((e) => {
   const canonicalize = (v) => {
     if (v === null || v === undefined) return null;
@@ -239,6 +272,35 @@ onRecordUpdateRequest((e) => {
       });
     }
   }
+
+  // 防前端直接 PATCH 伪造 reality_breaker_unlocked：解锁时 real_tested_count 必须 >= 3
+  let nextCal = null;
+  const calStr = e.record.getString("calibration_json");
+  if (calStr) {
+    try {
+      const parsed = JSON.parse(calStr);
+      if (parsed && typeof parsed === "object") nextCal = parsed;
+    } catch (_err) {
+      nextCal = null;
+    }
+  }
+  if (!nextCal) {
+    const calRaw = e.record.get("calibration_json");
+    if (calRaw && typeof calRaw === "object") {
+      try {
+        nextCal = JSON.parse(JSON.stringify(calRaw));
+      } catch (_err) {
+        nextCal = calRaw;
+      }
+    }
+  }
+  if (nextCal && nextCal.reality_breaker_unlocked === true) {
+    const tested = Number(e.record.getFloat("real_tested_count") || 0);
+    if (tested < 3) {
+      throw new BadRequestError("REALITY_BREAKER_INVALID: 至少实测 3 位真人（real_tested_count >= 3）才允许解锁现实破壁者");
+    }
+  }
+
   e.next();
 }, "panel_runs");
 

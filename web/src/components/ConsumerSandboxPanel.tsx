@@ -511,7 +511,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
       {/* 置顶琥珀/暖墨防误判印章（严格零红色） */}
       <div className="sandbox-seal" role="status" data-testid="sandbox-ai-seal">
         <IconShieldCheck size={17} />
-        <span>AI 试卖预测 · 待真人实测对撞（不可充当量规证据）</span>
+        <span>{cfg.sealText}</span>
       </div>
 
       <header className="sandbox-header">
@@ -523,14 +523,14 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
             {cfg.panelTitle}
           </h2>
           <p className="xs muted" style={{ marginTop: 4 }}>
-            先押注你的判断，再听虚拟顾客挑刺，最后拿真实世界的数据回来打脸校准。
+            {cfg.headerSubtitle}
           </p>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
           {realTwinsPayload.length > 0 && (
             <span className="twin-badge" data-testid="sandbox-anchors-chip">
-              已自动带入 {realTwinsPayload.length} 位真人分身锚点
+              {cfg.anchorsChipPrefix} {realTwinsPayload.length} 位
             </span>
           )}
           {demoBuildAllowed && !isPbAuthenticated() && (
@@ -561,7 +561,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
       <form className="section-card sandbox-step-card" onSubmit={handleSimulate} data-testid="sandbox-step-1">
         <div className="sandbox-step-head">
           <span className="chip num">STEP 1</span>
-          <strong className="small">先押注再开市（锁住你的预期，防止事后诸葛亮）</strong>
+          <strong className="small">{cfg.step1Title}</strong>
         </div>
 
         <label className="sandbox-field">
@@ -699,7 +699,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span className="chip num">STEP 2</span>
                 <strong className="small">
-                  虚拟顾客第一反应墙（共 {activeRun.personas.length} 位 · 无衬线字体区分 AI 模拟）
+                  {cfg.step2Title}（共 {activeRun.personas.length} 位 · 无衬线字体区分 AI 模拟）
                 </strong>
               </div>
               <span className="chip chip-caution">非真人证据</span>
@@ -708,21 +708,21 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
             {/* 聚合概览指标 */}
             <div className="sandbox-metrics-grid">
               <div className="stat-tile" style={{ padding: 10 }}>
-                <div className="xs muted">你刚才押注</div>
-                <div className="h2 num">{ratePct(activeRun.summary.kid_predicted_try_rate)}%</div>
+                <div className="xs muted">你刚才猜的</div>
+                <div className="h2 num" data-testid="sandbox-metric-kid-try">{ratePct(activeRun.summary.kid_predicted_try_rate)}%</div>
                 <div className="xs muted">预期试用率</div>
               </div>
               <div className="stat-tile" style={{ padding: 10 }}>
-                <div className="xs muted">AI 沙盘估算试用率</div>
-                <div className="h2 num">{ratePct(activeRun.summary.simulated_try_rate)}%</div>
-                <div className="xs muted">
+                <div className="xs muted">{cfg.threeBarsAiLabel}试用率</div>
+                <div className="h2 num" data-testid="sandbox-metric-sim-try">{ratePct(activeRun.summary.simulated_try_rate)}%</div>
+                <div className="xs muted" data-testid="sandbox-metric-sim-pay">
                   模拟付费率 {ratePct(activeRun.summary.simulated_pay_rate)}%
                 </div>
               </div>
               {cfg.showSsrMetricsDetail && (
                 <div className="stat-tile" style={{ padding: 10 }}>
                   <div className="xs muted">乐观偏差（你 - AI）</div>
-                  <div className="h2 num">
+                  <div className="h2 num" data-testid="sandbox-metric-optimism-gap">
                     {activeRun.summary.prediction_optimism_gap >= 0 ? '+' : ''}
                     {Math.round(activeRun.summary.prediction_optimism_gap)}%
                   </div>
@@ -731,7 +731,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
               )}
             </div>
 
-            {activeRun.summary.disclaimer && (
+            {cfg.showSsrMetricsDetail && activeRun.summary.disclaimer && (
               <p className="xs muted" style={{ marginTop: 4 }}>
                 {activeRun.summary.disclaimer}
               </p>
@@ -765,7 +765,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
                           className="twin-badge"
                           data-testid="persona-twin-anchor-badge"
                         >
-                          来自你访谈过的真人分身锚点
+                          {cfg.personaAnchorBadge}
                         </span>
                       )}
                     </div>
@@ -893,10 +893,10 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
             <div className="sandbox-step-head" style={{ justifyContent: 'space-between' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span className="chip num">STEP 3</span>
-                <strong className="small">真人实测打脸对撞（用真实世界数据校准 AI 预测）</strong>
+                <strong className="small">{cfg.step3Title}</strong>
               </div>
               <span className="chip chip-evidence num">
-                已关联 72h 真人回执 {verifiedReceiptIds.length} 份
+                {cfg.receiptsChipPrefix} {verifiedReceiptIds.length} 份
               </span>
             </div>
 
@@ -988,7 +988,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
                 data-testid="sandbox-calibrate-btn"
               >
                 <IconTarget size={17} />
-                {calLoading ? '正在对撞校准…' : '提交真人实测 · 开启三方对撞校准'}
+                {calLoading ? '正在整理比对结果…' : cfg.calibrateBtnLabel}
               </button>
             </div>
           </form>
@@ -1014,16 +1014,20 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
                   simPayRate={activeRun.summary.simulated_pay_rate}
                   realPayRate={activeRun.calibration.real_pay_rate}
                   showPayMetric={cfg.showPayRateInput}
+                  title={cfg.threeBarsTitle}
+                  subtitle={cfg.threeBarsSubtitle}
+                  aiLabel={cfg.threeBarsAiLabel}
+                  realLabel={cfg.threeBarsRealLabel}
                 />
               )}
 
               <div className="sandbox-gap-row xs num">
-                <span className="chip">
-                  你与真人偏差：{activeRun.calibration.kid_vs_real_gap >= 0 ? '+' : ''}
+                <span className="chip" data-testid="sandbox-kid-real-gap">
+                  你与真人相差：{activeRun.calibration.kid_vs_real_gap >= 0 ? '+' : ''}
                   {Math.round(activeRun.calibration.kid_vs_real_gap)}%
                 </span>
-                <span className="chip chip-caution">
-                  AI 与真人偏差：{activeRun.calibration.ai_vs_real_gap >= 0 ? '+' : ''}
+                <span className="chip chip-caution" data-testid="sandbox-ai-real-gap">
+                  AI 与真人相差：{activeRun.calibration.ai_vs_real_gap >= 0 ? '+' : ''}
                   {Math.round(activeRun.calibration.ai_vs_real_gap)}%
                 </span>
               </div>
@@ -1031,7 +1035,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
               {activeRun.calibration.reflection_prompt && (
                 <div className="sandbox-reflection-box">
                   <div className="xs muted" style={{ fontWeight: 700 }}>
-                    对撞反思
+                    {cfg.reflectionTitle}
                   </div>
                   <p className="small">{activeRun.calibration.reflection_prompt}</p>
                 </div>

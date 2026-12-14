@@ -22,7 +22,7 @@ import {
   type TwinQuote,
 } from "../../contracts/tutor-api.js";
 import { loadConfig } from "./config.js";
-import { calibratePanel, simulatePanel } from "./consumer-panel.js";
+import { calibratePanel, mapFreeTextToIntent, simulatePanel } from "./consumer-panel.js";
 import {
   BUILTIN_FAULT_RANGES,
   generateBuildSocraticCoaching,
@@ -691,6 +691,53 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
     const fixed = rt.checkPass(fixedOut);
     check(`故障靶场 ${rt.id}`, caught && fixed, `caught=${caught}, fixed=${fixed}`);
   }
+
+  // 7. C.5 SSR 东方式客套推脱防假阳性（P1-2）
+  const politeSamples = [
+    "挺有意思的，以后再看",
+    "先收藏一下",
+    "下次吧，现在还不急",
+    "看情况吧",
+    "有空再说",
+  ];
+  const politeOk = politeSamples.every((phrase) => {
+    const r = mapFreeTextToIntent({
+      gutReaction: phrase,
+      concreteObjection: "目前还不急着用",
+      askPrice: 10,
+      budgetMedian: 15,
+      budgetMax: 25,
+      hasEvidence: true,
+      isHypey: false,
+      isRealTwin: false,
+      painSensitivity: 0.65,
+      frictionBias: 0.25,
+      gatekeeperBias: 0.2,
+      jitter: 0,
+    });
+    return r.intent_tier === "hesitant" && r.try_prob <= 0.28 && r.pay_prob <= 0.1;
+  });
+  check(
+    "C.5 SSR 东方式客套推脱防假阳性（hesitant & try<=0.28 & pay<=0.10）",
+    politeOk,
+    `samples=${politeSamples.length}, ok=${politeOk}`,
+  );
+
+  // 8. C.5 仅靠文本自称实证不得绕过无实证 45% 付费率上限（P1-1）
+  const selfClaimSim = simulatePanel({
+    project_id: "proj_unit_self_claim",
+    station: 4,
+    track: "senior",
+    offer_summary: "我已经问过 5 位同学实测试用了，大家都说原话超赞，定价 5 元的便携复习卡",
+    ask_price: 5,
+    kid_predicted_try_rate: 90,
+    kid_predicted_pay_rate: 80,
+  });
+  check(
+    "C.5 文本自称实证不得绕过无实证 45% 上限（仅 real_twins 才放宽）",
+    selfClaimSim.summary.simulated_pay_rate <= 45,
+    `simulated_pay_rate=${selfClaimSim.summary.simulated_pay_rate}%`,
+  );
 
   return { passed, total, logs };
 }

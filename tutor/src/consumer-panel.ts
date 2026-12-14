@@ -620,9 +620,11 @@ function analyzeOfferSignals(req: PanelSimulateRequest): OfferSignals {
   const combined = `${cleaned} ${targetAudience}`;
   const askPrice = typeof req.ask_price === "number" && Number.isFinite(req.ask_price) ? req.ask_price : 0;
 
+  // P1-1 防绕过：仅当请求真实带入非空 real_twins 锚点时才视作具备真实访谈实证，禁止仅凭文案自称“问过3位同学”绕过 45% 上限
   const hasEvidence =
-    /(访谈了|问过\s*\d+|实测|试用了|试用过|真人回执|原话|\d+\s*(位|个|名)(同学|家长|受访者|用户|人)(说|试|付|买|反馈)|已有\s*\d+\s*人|收集到\s*\d+)/i.test(
-      combined,
+    Array.isArray(req.real_twins) &&
+    req.real_twins.some(
+      (t) => Array.isArray(t.quotes) && t.quotes.some((q) => typeof q === "string" && q.trim().length > 0),
     );
   const hasConcreteMechanism =
     /(挂牌|清单|卡片|小册|模板|提醒|打卡|小程序|网页|手册|计时|分组|打印|手账|贴纸|表格|工具|盒|夹|闹钟|扫描|日历)/i.test(
@@ -724,7 +726,7 @@ const SSR_ANCHOR_LEXICON: Record<PanelIntentTier, RegExp[]> = {
   hesitant: [
     /再看看|犹豫|不好说|有点贵|还得问|原话里没提|当面问|先观望|不确定|容易忘|怕麻烦|持保留|再观望|肉疼/,
     /过我妈那一关|看口碑|没人用过/,
-    /以后再看|先收藏|看情况吧|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|改天再看/,
+    /以后再看|先收藏|下次吧|看情况吧|有空再说|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|改天再看/,
   ],
   try_free: [
     /免费.*试|先免费|不要钱.*试|试用看看|先拿来试试|借来试|帮.*试一次|好奇点开|粗糙草图版/,
@@ -773,7 +775,7 @@ export interface SsrMappingResult {
  * 输出 intent_tier、try_prob、pay_prob（保证 pay_prob <= try_prob）与 max_willing_price。
  */
 const EASTERN_POLITE_DEFLECTION_RE =
-  /以后再看|先收藏|看情况吧|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|听着还行.*暂时|挺好.*先不|不错.*再说|听起来.*再说|先了解一下/;
+  /以后再看|先收藏|下次吧|看情况吧|有空再说|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|听着还行.*暂时|挺好.*先不|不错.*再说|听起来.*再说|先了解一下/;
 
 export function mapFreeTextToIntent(input: SsrMappingInput): SsrMappingResult {
   const text = `${input.gutReaction} ${input.concreteObjection}`;
@@ -896,15 +898,23 @@ export function mapFreeTextToIntent(input: SsrMappingInput): SsrMappingResult {
     probs.strong_buy * 0.84 +
     input.jitter * 0.5;
 
-  const try_prob = round2(clamp(rawTry, 0.06, isPoliteDeflection ? 0.44 : 0.9));
-  const payCap = isPoliteDeflection ? Math.min(try_prob, 0.22) : Math.min(try_prob, 0.85);
+  const try_prob = isPoliteDeflection
+    ? round2(clamp(Math.min(rawTry, 0.28), 0.26, 0.28))
+    : round2(clamp(rawTry, 0.06, 0.9));
+  const payCap = isPoliteDeflection ? Math.min(try_prob, 0.1) : Math.min(try_prob, 0.85);
   const pay_prob = round2(
-    clamp(rawPayBase * priceElasticity * (input.hasEvidence ? 1.05 : 0.78), 0.01, payCap),
+    clamp(
+      rawPayBase * priceElasticity * (isPoliteDeflection ? 0.45 : input.hasEvidence ? 1.05 : 0.78),
+      0.01,
+      payCap,
+    ),
   );
 
   // 根据概率和分布确定最终离散 intent_tier
   let intent_tier: PanelIntentTier;
-  if (pay_prob >= 0.62 && input.hasEvidence && !input.isHypey && !input.isRealTwin) {
+  if (isPoliteDeflection) {
+    intent_tier = "hesitant";
+  } else if (pay_prob >= 0.62 && input.hasEvidence && !input.isHypey && !input.isRealTwin) {
     intent_tier = "strong_buy";
   } else if (pay_prob >= 0.34) {
     intent_tier = "pay_small";

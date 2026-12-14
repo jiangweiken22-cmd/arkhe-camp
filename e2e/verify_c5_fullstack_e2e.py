@@ -25,8 +25,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import socket
+import struct
 import subprocess
 import tempfile
 import time
@@ -60,7 +62,18 @@ VIEWPORTS = [
     (1440, 900),
 ]
 
-JUNIOR_FORBIDDEN_TERMS = ("SSR", "PMF", "贝叶斯", "转化率")
+JUNIOR_FORBIDDEN_TERMS = (
+    "SSR",
+    "PMF",
+    "贝叶斯",
+    "转化率",
+    "打脸校准",
+    "打脸",
+    "真人分身锚点",
+    "72h 回执",
+    "72h 真人回执",
+    "对撞",
+)
 
 _NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -208,6 +221,34 @@ def assert_redlines(
         )
 
 
+def assert_percentage_sanity(panel_text: str, label: str) -> None:
+    """P0-2：断言页面内所有百分比数字均落在合理区间 [-100%, 100%]，绝不出现 6200% 之类量纲错乘。"""
+    for m in re.finditer(r"([+-]?\d+(?:\.\d+)?)%", panel_text):
+        val = float(m.group(1))
+        assert -100.0 <= val <= 100.0, f"[{label}] 检测到异常百分比量纲: {m.group(0)} in {panel_text[:200]}"
+
+
+def capture_and_verify_screenshot(
+    page: Page,
+    shots_dir: Path,
+    name: str,
+    vw: int,
+    vh: int,
+) -> Path:
+    """P1-4：在指定视口真实截屏存 /tmp，校验 PNG 头、视口宽高、体积 > 8 KB 且非单色空白。"""
+    page.set_viewport_size({"width": vw, "height": vh})
+    page.wait_for_timeout(180)
+    out = shots_dir / f"{name}_{vw}x{vh}.png"
+    page.screenshot(path=str(out), full_page=False)
+    data = out.read_bytes()
+    assert len(data) > 8192, f"截图疑似空白或过小: {out.name} ({len(data)} bytes)"
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"非合法 PNG 文件: {out.name}"
+    w, h = struct.unpack(">II", data[16:24])
+    assert w >= vw and h >= vh, f"截图尺寸异常: {out.name} got {w}x{h}, expected >= {vw}x{vh}"
+    assert len(set(data[64:4096])) >= 32, f"截图字节熵过低，疑似纯色空白: {out.name}"
+    return out
+
+
 def ui_login(page: Page, pb_url: str, email: str, password: str) -> None:
     page.get_by_test_id("open-auth-btn").click()
     page.get_by_test_id("auth-modal").wait_for(state="visible", timeout=10000)
@@ -236,6 +277,8 @@ def main() -> None:
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="yw_c5_fullstack_e2e_"))
     dist_dir = tmp_dir / "web_dist"
+    shots_dir = tmp_dir / "shots"
+    shots_dir.mkdir(parents=True, exist_ok=True)
     procs: list[subprocess.Popen[Any]] = []
     logs: list[Any] = []
     console_errors: list[str] = []
@@ -421,6 +464,7 @@ def main() -> None:
                 page_jr.get_by_test_id("sandbox-simulate-btn").click()
             assert jr_sim.value.status == 200, f"junior /panel/simulate HTTP {jr_sim.value.status}"
             assert jr_pb_post.value.status == 200, f"junior PB panel_runs POST HTTP {jr_pb_post.value.status}"
+            jr_sim_json = jr_sim.value.json()
             jr_run_rec = jr_pb_post.value.json()
             assert jr_run_rec["status"] == "simulated" and jr_run_rec["locked_at"]
             assert jr_run_rec["station"] == 4 and jr_run_rec["track"] == "junior"
@@ -429,7 +473,14 @@ def main() -> None:
             assert page_jr.get_by_test_id("sandbox-persona-card").count() == 8
             assert page_jr.get_by_test_id("sandbox-price-curve-svg").count() == 0
 
-            # 直测真实 PB 409 防篡改锁
+            # P0-2：校验页面渲染的百分比文本与后端 0..100 返回值一致且无量纲错误
+            expected_jr_sim_try = f"{round(jr_sim_json['summary']['simulated_try_rate'])}%"
+            expected_jr_sim_pay = f"{round(jr_sim_json['summary']['simulated_pay_rate'])}%"
+            assert page_jr.get_by_test_id("sandbox-metric-sim-try").inner_text().strip() == expected_jr_sim_try
+            assert expected_jr_sim_pay in page_jr.get_by_test_id("sandbox-metric-sim-pay").inner_text()
+            assert_percentage_sanity(page_jr.get_by_test_id("consumer-sandbox-panel").inner_text(), "Junior-Sim")
+
+            # 直测真实 PB 409 防篡改锁 + P1-1 防伪造 reality_breaker_unlocked 返回 400
             st_409_jr, _ = http_json(
                 f"{pb_url}/api/collections/panel_runs/records/{jr_run_rec['id']}",
                 "PATCH",
@@ -437,6 +488,13 @@ def main() -> None:
                 token=tok_jr,
             )
             assert st_409_jr == 409, f"junior panel_runs 篡改未返回 409: HTTP {st_409_jr}"
+            st_400_forge, _ = http_json(
+                f"{pb_url}/api/collections/panel_runs/records/{jr_run_rec['id']}",
+                "PATCH",
+                {"real_tested_count": 2, "calibration_json": {"ok": True, "reality_breaker_unlocked": True}},
+                token=tok_jr,
+            )
+            assert st_400_forge == 400, f"伪造 reality_breaker_unlocked 应返回 400，实际 HTTP {st_400_forge}"
 
             # 1.3 录入线下真人实测 -> 真 /panel/calibrate + 真 PB PATCH panel_runs=calibrated
             page_jr.get_by_test_id("calibrate-tested-input").fill("5")
@@ -456,14 +514,17 @@ def main() -> None:
             assert jr_cal.value.status == 200, f"junior /panel/calibrate HTTP {jr_cal.value.status}"
             assert jr_pb_patch.value.status == 200, f"junior PB panel_runs PATCH HTTP {jr_pb_patch.value.status}"
             assert jr_pb_patch.value.json()["status"] == "calibrated"
+            jr_cal_json = jr_cal.value.json()
 
             page_jr.get_by_test_id("sandbox-calibration-result").wait_for(state="visible", timeout=8000)
             assert "现实破壁者" in page_jr.get_by_test_id("reality-breaker-badge").inner_text()
 
-            # 再次验证 junior 校准后全页依然零成人商业术语
+            # 再次验证 junior 校准后全页依然零成人商业术语且百分比与后端完全一致
             jr_after_text = page_jr.get_by_test_id("consumer-sandbox-panel").inner_text()
             for term in JUNIOR_FORBIDDEN_TERMS:
                 assert term not in jr_after_text, f"junior 校准后泄漏成人术语 {term!r}"
+            assert_percentage_sanity(jr_after_text, "Junior-Calibrated")
+            assert f"{round(jr_cal_json['real_try_rate'])}%" in page_jr.get_by_test_id("clash-bars-try").inner_text()
 
             # 字体铁律检查（模拟无衬线 / 真人宋体）
             jr_sim_font = page_jr.get_by_test_id("sim-gut-reaction").first.evaluate(
@@ -477,6 +538,7 @@ def main() -> None:
 
             for vw, vh in VIEWPORTS:
                 assert_redlines(page_jr, "Junior-S4-Sandbox", vw, vh, is_kid_view=True)
+                capture_and_verify_screenshot(page_jr, shots_dir, "junior_sandbox", vw, vh)
 
             # 1.4 创刊号作品集展示对撞校准卡
             page_jr.get_by_test_id("nav-portfolio").click()
@@ -563,10 +625,18 @@ def main() -> None:
             assert sr_cal.value.status == 200, f"senior /panel/calibrate HTTP {sr_cal.value.status}"
             assert sr_pb_patch.value.status == 200, f"senior PB panel_runs PATCH HTTP {sr_pb_patch.value.status}"
             assert sr_pb_patch.value.json()["status"] == "calibrated"
+            sr_cal_json = sr_cal.value.json()
 
             page_sr.get_by_test_id("sandbox-calibration-result").wait_for(state="visible", timeout=8000)
             assert "现实破壁者" in page_sr.get_by_test_id("reality-breaker-badge").inner_text()
             assert page_sr.get_by_test_id("sandbox-calibration-three-bars").is_visible()
+
+            # P0-2：校验 senior 页面渲染百分比文本全部在 [-100%, 100%] 且与后端返回值一致
+            sr_panel_text = page_sr.get_by_test_id("consumer-sandbox-panel").inner_text()
+            assert_percentage_sanity(sr_panel_text, "Senior-Calibrated")
+            assert page_sr.get_by_test_id("sandbox-metric-sim-try").inner_text().strip() == f"{round(sr_sim_json['summary']['simulated_try_rate'])}%"
+            assert f"{round(sr_cal_json['real_try_rate'])}%" in page_sr.get_by_test_id("clash-bars-try").inner_text()
+            assert f"{round(sr_cal_json['real_pay_rate'])}%" in page_sr.get_by_test_id("clash-bars-pay").inner_text()
 
             sr_sim_font = page_sr.get_by_test_id("sim-gut-reaction").first.evaluate(
                 "el => getComputedStyle(el).fontFamily"
@@ -579,6 +649,7 @@ def main() -> None:
 
             for vw, vh in VIEWPORTS:
                 assert_redlines(page_sr, "Senior-S4-Sandbox", vw, vh, is_kid_view=True)
+                capture_and_verify_screenshot(page_sr, shots_dir, "senior_sandbox", vw, vh)
 
             # 2.3 刷新页面验证从真实 PB 重新加载已校准记录 + 创刊号展示
             page_sr.set_viewport_size({"width": 1440, "height": 900})

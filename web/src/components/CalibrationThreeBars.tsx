@@ -16,6 +16,10 @@ export const CalibrationThreeBars: React.FC<{
   simPayRate?: number;
   realPayRate?: number;
   showPayMetric: boolean;
+  title?: string;
+  subtitle?: string;
+  aiLabel?: string;
+  realLabel?: string;
 }> = ({
   kidTryRate,
   simTryRate,
@@ -24,9 +28,13 @@ export const CalibrationThreeBars: React.FC<{
   simPayRate,
   realPayRate,
   showPayMetric,
+  title = '我猜的 vs AI 沙盘猜的 vs 真人实测',
+  subtitle = '三方对撞校准',
+  aiLabel = 'AI 沙盘猜的',
+  realLabel = '真人实测',
 }) => {
   const renderGroup = (
-    title: string,
+    groupTitle: string,
     kid: number,
     sim: number,
     real: number,
@@ -34,13 +42,13 @@ export const CalibrationThreeBars: React.FC<{
   ) => {
     const bars = [
       { key: 'kid', label: '我猜的', value: pct(kid), cls: 'is-kid' },
-      { key: 'ai', label: 'AI 沙盘猜的', value: pct(sim), cls: 'is-ai' },
-      { key: 'real', label: '真人实测', value: pct(real), cls: 'is-real' },
+      { key: 'ai', label: aiLabel, value: pct(sim), cls: 'is-ai' },
+      { key: 'real', label: realLabel, value: pct(real), cls: 'is-real' },
     ];
     return (
       <div className="sandbox-clash-group" data-testid={groupTestId}>
         <div className="xs muted" style={{ fontWeight: 700 }}>
-          {title}
+          {groupTitle}
         </div>
         <div className="sandbox-clash-bars">
           {bars.map((b) => (
@@ -63,8 +71,8 @@ export const CalibrationThreeBars: React.FC<{
   return (
     <div className="sandbox-clash-box" data-testid="sandbox-calibration-three-bars">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <strong className="small">我猜的 vs AI 沙盘猜的 vs 真人实测</strong>
-        <span className="xs muted">三方对撞校准</span>
+        <strong className="small">{title}</strong>
+        <span className="xs muted">{subtitle}</span>
       </div>
       <div className="sandbox-clash-grid">
         {renderGroup('试用愿意率', kidTryRate, simTryRate, realTryRate, 'clash-bars-try')}

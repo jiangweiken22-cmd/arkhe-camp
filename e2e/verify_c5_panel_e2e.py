@@ -370,6 +370,21 @@ def main() -> None:
             )
             assert st_t == 409, f"panel_runs 篡改 {fname} 应返回 409，实际 {st_t}: {res_t}"
 
+        # P1-1 防直接 PATCH 伪造 reality_breaker_unlocked（real_tested_count < 3）-> 必须返回 400
+        st_forge, res_forge = http_json(
+            f"{pb_url}/api/collections/panel_runs/records/{pr['id']}",
+            "PATCH",
+            {
+                "real_tested_count": 2,
+                "real_try_count": 1,
+                "real_pay_count": 0,
+                "calibration_json": {"ok": True, "reality_breaker_unlocked": True},
+                "status": "calibrated",
+            },
+            token=tok_jr,
+        )
+        assert st_forge == 400, f"伪造 reality_breaker_unlocked (tested=2) 应返回 400，实际 {st_forge}: {res_forge}"
+
         # ==================== [3] POST /panel/calibrate + 回写 panel_runs ====================
         print("\n=== [3] POST /panel/calibrate（非法入参 400 / 贝叶斯曲线 / 现实破壁者解锁）与 panel_runs 校准放行 ===")
         for bad_cal in (

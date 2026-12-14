@@ -221,7 +221,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                 {cfg.panelTitle}
               </h2>
               <p className="xs muted" style={{ marginTop: 2 }}>
-                先猜会有多少人愿意试，再让 {cfg.cohortSize} 位虚拟顾客挑刺，最后拿线下真人实测回来对撞校准。
+                {cfg.entrySubtitle}
               </p>
             </div>
             <button

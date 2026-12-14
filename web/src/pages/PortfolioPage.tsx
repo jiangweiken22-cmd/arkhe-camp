@@ -464,7 +464,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                     <strong className="small">
-                      试卖沙盘 × 真人实测对撞校准（第 {String(run.station).padStart(2, '0')} 站）
+                      {trackConfig.consumerSandbox.portfolioCardTitlePrefix}（第 {String(run.station).padStart(2, '0')} 站）
                     </strong>
                     <span className="chip chip-caution">AI 预测不计入量规证据</span>
                   </div>
@@ -487,6 +487,10 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                       simPayRate={run.summary.simulated_pay_rate}
                       realPayRate={run.calibration.real_pay_rate}
                       showPayMetric={trackConfig.consumerSandbox.showPayRateInput}
+                      title={trackConfig.consumerSandbox.threeBarsTitle}
+                      subtitle={trackConfig.consumerSandbox.threeBarsSubtitle}
+                      aiLabel={trackConfig.consumerSandbox.threeBarsAiLabel}
+                      realLabel={trackConfig.consumerSandbox.threeBarsRealLabel}
                     />
                   )}
 
