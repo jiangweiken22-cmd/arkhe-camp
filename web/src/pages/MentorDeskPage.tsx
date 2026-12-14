@@ -9,6 +9,7 @@ import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
 import { getRubricById } from '@/data/contentRegistry';
 import type { ContentItemWrapper, HandRaiseRecord, MentorKidRow } from '@/types/domain';
 import { IconCheck, IconHand, IconSend } from '@/components/Icons';
+import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
 import { MetroMap } from '@/components/MetroMap';
 
 const ContentReviewPane = lazy(() =>
@@ -72,6 +73,8 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   // 逐维打分表单状态
   const [dimScores, setDimScores] = useState<Record<string, { quality: 0 | 1 | 2 | 3; evidence: 0 | 1 | 2 }>>({});
   const [feedbackText, setFeedbackText] = useState('');
+  const [exemptReason, setExemptReason] = useState('');
+  const [exemptedKids, setExemptedKids] = useState<Record<string, string>>({});
   const [msgBody, setMsgBody] = useState('');
   const [meetingUrl, setMeetingUrl] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -396,17 +399,62 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="xs muted">
-                      已挂真人证据 {selectedKid.latest_submission.evidence.length} 条
+                    <div className="xs muted" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                      <span>
+                        已挂真人证据 {selectedKid.latest_submission.evidence.length} 条 · 已获真人回执{' '}
+                        <strong className="num">
+                          {selectedKid.latest_submission.evidence.filter((e) => e.receipt?.status === 'confirmed').length}
+                        </strong>{' '}
+                        条
+                      </span>
+                      {selectedKid.latest_submission.evidence.every((e) => e.receipt?.status !== 'confirmed') && (
+                        <span className="chip chip-caution">无回执证据分上限 1 分（可豁免留痕）</span>
+                      )}
                     </div>
                     {selectedKid.latest_submission.evidence.map((ev) => (
                       <div key={ev.id} className="quote-block">
-                        <span className="xs muted">
-                          {ev.speaker || ev.type}
-                        </span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          <span className="xs muted">
+                            {ev.speaker || ev.type}
+                          </span>
+                          <EvidenceReceiptBadge evidence={ev} showUnverifiedHint isMentorView />
+                        </div>
                         <span className="quote-text">{ev.text}</span>
+                        {ev.receipt?.respondent_quote && (
+                          <span className="xs" style={{ color: 'var(--evidence-ink)' }}>
+                            回执补充原话：“{ev.receipt.respondent_quote}”
+                          </span>
+                        )}
                       </div>
                     ))}
+                    {exemptedKids[selectedKid.kid_id] ? (
+                      <div className="chip chip-evidence">
+                        已豁免回执要求（{mentorName}留痕）：{exemptedKids[selectedKid.kid_id]}
+                      </div>
+                    ) : (
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <input
+                          type="text"
+                          className="field-input xs"
+                          style={{ flex: '1 1 180px', minHeight: 36 }}
+                          value={exemptReason}
+                          onChange={(e) => setExemptReason(e.target.value)}
+                          placeholder="受访者无手机等特殊情况可写豁免理由留痕……"
+                        />
+                        <button
+                          type="button"
+                          className="btn btn-outline btn-sm"
+                          onClick={() => {
+                            if (!exemptReason.trim()) return;
+                            setExemptedKids((prev) => ({ ...prev, [selectedKid.kid_id]: exemptReason.trim() }));
+                            setNotice(`已为 ${selectedKid.kid_name} 记录回执豁免理由`);
+                            setExemptReason('');
+                          }}
+                        >
+                          豁免回执留痕
+                        </button>
+                      </div>
+                    )}
                   </section>
 
                   <section className="section-card" data-testid="mentor-ai-conversation">

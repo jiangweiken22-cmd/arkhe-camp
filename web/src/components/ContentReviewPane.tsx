@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import type { ContentStatus, ContentType, Track } from '@contracts/tutor-api';
+import type { ContentStatus, Track } from '@contracts/tutor-api';
 import { TRACK_CONFIGS } from '@/config/tracks';
 import {
   evaluatePublishGate,
@@ -7,8 +7,11 @@ import {
 } from '@/data/contentRegistry';
 import type {
   ContentItemWrapper,
+  D6ContentType,
   HintsData,
   KnowledgeCardData,
+  LectureData,
+  RangeData,
   RoleData,
   RubricData,
   TemplateData,
@@ -35,7 +38,7 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
   mentorName,
   onUpdateStatus,
 }) => {
-  const [typeFilter, setTypeFilter] = useState<'all' | ContentType>('all');
+  const [typeFilter, setTypeFilter] = useState<'all' | D6ContentType>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ContentStatus>('all');
   const [selectedId, setSelectedId] = useState<string>(() => items[0]?.id ?? '');
   const [previewTrack, setPreviewTrack] = useState<Track>('senior');
@@ -119,6 +122,65 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
         </div>
       );
     }
+    if (item.content_type === 'lecture') {
+      const lec = item.payload as LectureData;
+      return (
+        <div className="kcard" data-testid="review-preview-lecture">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+            <span className="chip">
+              互动讲堂 · {previewConfig.d6_build_bench.lecture_style === 'blocks' ? '积木分镜态' : '工程链路态'}
+            </span>
+            <span className="xs muted num">{lec.acts.length} 幕（禁止自动连播）</span>
+          </div>
+          <h3 className="h3">{lec.title}</h3>
+          <p className="small muted">{lec.summary}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {lec.acts.map((act) => (
+              <div key={act.act_no} className="section-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <strong className="small">
+                    第 {act.act_no} 幕 · {act.title}
+                  </strong>
+                  <span className={`xs num ${act.narration.length > 120 ? 'stuck-pill-red' : 'muted'}`}>
+                    {act.narration.length}/120 字
+                  </span>
+                </div>
+                <p className="small">{act.narration}</p>
+                <div className="xs muted">好奇同学问：“{act.classmate_question}”</div>
+                <div className="xs" style={{ color: 'var(--evidence-ink)' }}>
+                  必停动手（{act.do_step.target_zone}）：{act.do_step.instruction}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (item.content_type === 'range') {
+      const rng = item.payload as RangeData;
+      return (
+        <div className="kcard" data-testid="review-preview-range">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+            <span className="chip">故障靶场 · 靶子预览</span>
+            <span className="xs muted">
+              适用档位：{rng.tracks.join(' / ')} · 提示阶梯 {rng.hint_ladder_id}
+            </span>
+          </div>
+          <h3 className="h3">{rng.title}</h3>
+          <p className="small muted">{rng.summary}</p>
+          <div className="section-card">
+            <div className="xs muted">初始故障提示词（broken_prompt）</div>
+            <div className="small">{rng.broken_prompt}</div>
+          </div>
+          <div className="chip chip-caution" style={{ whiteSpace: 'normal' }}>
+            典型故障现象：{rng.symptom}
+          </div>
+          <div className="xs" style={{ color: 'var(--evidence-ink)' }}>
+            过关规则：{rng.pass_rule}
+          </div>
+        </div>
+      );
+    }
     const role = item.payload as RoleData;
     return (
       <div className="practice-stage" style={{ minHeight: 'auto' }}>
@@ -151,12 +213,13 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {(['all', 'card', 'rubric', 'template', 'hints', 'role'] as const).map((t) => (
+            {(['all', 'card', 'lecture', 'range', 'rubric', 'template', 'hints', 'role'] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 className={`btn btn-sm ${typeFilter === t ? 'btn-ink' : 'btn-outline'}`}
                 onClick={() => setTypeFilter(t)}
+                data-testid={`content-filter-${t}`}
               >
                 {t === 'all' ? '全部类型' : getContentTypeLabel(t)}
               </button>

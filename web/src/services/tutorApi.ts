@@ -19,7 +19,37 @@ import {
 import { getHintsById, getRoleById, getRubricById } from '@/data/contentRegistry';
 import { getTrackConfig } from '@/config/tracks';
 import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
-import type { SubmissionRecord } from '@/types/domain';
+import type {
+  StanceKeyTrigger,
+  StanceLevel,
+  StanceLockTrigger,
+  StanceTurnPoint,
+  SubmissionRecord,
+} from '@/types/domain';
+import { STANCE_LADDER } from '@/data/d6Builtins';
+
+export type D6RoleplayStartResponse = RoleplayStartResponse & {
+  initial_stance?: StanceLevel;
+  stance_ladder?: StanceLevel[];
+  ceiling_without_evidence?: StanceLevel;
+};
+
+export type D6RoleplayClientMeta = RoleplayClientMeta & {
+  current_stance?: StanceLevel;
+  previous_stance?: StanceLevel;
+  stance_delta?: 'up' | 'down' | 'freeze' | 'same';
+  lock_triggered?: StanceLockTrigger | null;
+  lock_notice?: string | null;
+  key_unlocked?: StanceKeyTrigger | null;
+  key_id?: string | null;
+  stance_ceiling_reached?: boolean;
+};
+
+export type D6RoleplayEndResponse = RoleplayEndResponse & {
+  stance_history?: StanceTurnPoint[];
+  keys_unlocked?: string[];
+  locks_triggered_count?: number;
+};
 
 export const TUTOR_URL = TUTOR_API_URL;
 
@@ -173,6 +203,7 @@ export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
 interface OfflineRoleplayState {
   roleId: string;
   track: Track;
+  station: StationNumber;
   difficulty: RoleplayDifficulty;
   maxTurns: number;
   turnsUsed: number;
@@ -184,6 +215,11 @@ interface OfflineRoleplayState {
   partial: string[];
   coachNudges: boolean;
   totalFacts: number;
+  currentStance: StanceLevel;
+  stanceCeiling: StanceLevel;
+  keysUnlocked: string[];
+  locksTriggeredCount: number;
+  stanceHistory: StanceTurnPoint[];
   questionsLog: Array<{ text: string; type: QuestionType; unlocked: number }>;
 }
 
@@ -224,13 +260,46 @@ function classifyQuestion(text: string): QuestionType {
   return 'closed';
 }
 
+function detectStanceLock(text: string, qType: QuestionType): StanceLockTrigger | null {
+  if (/你会买吧|你肯定会用|你会支持我吧|快答应|说你会用/.test(text)) return 'pressure';
+  if (/你太棒了|你真好|你最有眼光|帮我个忙夸一下/.test(text)) return 'flattery';
+  if (qType === 'pitch') return 'pitch';
+  if (qType === 'leading') return 'leading';
+  return null;
+}
+
+function detectStanceKey(
+  text: string,
+  qType: QuestionType,
+  station: StationNumber,
+  revealedCount: number,
+  alreadyUnlocked: string[],
+): StanceKeyTrigger | null {
+  if ((station === 4 || station === 5) && /实测|回执|原话证明|数据|三位同学都/.test(text)) {
+    if (!alreadyUnlocked.includes('shows_real_evidence')) return 'shows_real_evidence';
+  }
+  if (/花了多少钱|花掉|重买|花了几|浪费了多少时间/.test(text) && !alreadyUnlocked.includes('asks_cost')) {
+    return 'asks_cost';
+  }
+  if (/你刚才说|你提到|听你说.*不好意思|你说.*纸箱/.test(text) && revealedCount >= 1 && !alreadyUnlocked.includes('reflects_quote')) {
+    return 'reflects_quote';
+  }
+  if (/如果避开|不想被盯着|解决.*尴尬|顾虑/.test(text) && revealedCount >= 1 && !alreadyUnlocked.includes('addresses_concern')) {
+    return 'addresses_concern';
+  }
+  if (qType === 'past_behavior' && revealedCount >= 1 && !alreadyUnlocked.includes('asks_past_behavior')) {
+    return 'asks_past_behavior';
+  }
+  return null;
+}
+
 export async function startRoleplay(
   req: RoleplayStartRequest & {
     investor_style?: 'polite_vague' | 'distracted' | 'picky';
     remaining_seconds?: number;
   },
   track: Track,
-): Promise<RoleplayStartResponse> {
+): Promise<D6RoleplayStartResponse> {
   if (isPbAuthenticated()) {
     const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/start`, {
       method: 'POST',
@@ -240,7 +309,7 @@ export async function startRoleplay(
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
     }
-    return (await res.json()) as RoleplayStartResponse;
+    return (await res.json()) as D6RoleplayStartResponse;
   }
 
   if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
@@ -251,10 +320,12 @@ export async function startRoleplay(
   const diffLevels = override?.difficulty_levels ?? role.difficulty_levels;
   const levelCfg = diffLevels.find((d) => d.level === req.difficulty) ?? diffLevels[0];
   const sessionId = `offline-rp-${Date.now()}`;
+  const initialStance: StanceLevel = req.difficulty >= 3 ? 'resistant' : 'skeptical';
 
   OFFLINE_ROLEPLAY_SESSIONS.set(sessionId, {
     roleId: role.id,
     track,
+    station: req.station,
     difficulty: req.difficulty,
     maxTurns: levelCfg.max_turns,
     turnsUsed: 0,
@@ -266,6 +337,11 @@ export async function startRoleplay(
     partial: [],
     coachNudges: levelCfg.coach_nudges,
     totalFacts: Math.min(levelCfg.facts_count, HIDDEN_FACTS_DEMO.length),
+    currentStance: initialStance,
+    stanceCeiling: 'curious',
+    keysUnlocked: [],
+    locksTriggeredCount: 0,
+    stanceHistory: [],
     questionsLog: [],
   });
 
@@ -287,6 +363,9 @@ export async function startRoleplay(
     total_facts_count: Math.min(levelCfg.facts_count, HIDDEN_FACTS_DEMO.length),
     coach_nudges: levelCfg.coach_nudges,
     practice_only: true,
+    initial_stance: initialStance,
+    stance_ladder: STANCE_LADDER,
+    ceiling_without_evidence: 'curious',
   };
 }
 
@@ -294,7 +373,7 @@ export async function sendRoleplayTurn(params: {
   sessionId: string;
   message: string;
   onDelta: (chunk: string) => void;
-  onMeta: (meta: RoleplayClientMeta) => void;
+  onMeta: (meta: D6RoleplayClientMeta) => void;
 }): Promise<void> {
   const { sessionId, message, onDelta, onMeta } = params;
   if (!sessionId.startsWith('offline-rp-')) {
@@ -311,7 +390,7 @@ export async function sendRoleplayTurn(params: {
       if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
         onDelta((data as { text: string }).text);
       } else if (ev === 'meta') {
-        onMeta(data as RoleplayClientMeta);
+        onMeta(data as D6RoleplayClientMeta);
       } else if (ev === 'error') {
         const err = data as { code?: string; message?: string };
         streamError = `${err.code || 'ERROR'}: ${err.message || '陪练服务出错'}`;
@@ -389,6 +468,69 @@ export async function sendRoleplayTurn(params: {
     unlocked: validated.acceptedNewlyRevealed.length,
   });
 
+  // Module A 反讨好引擎确定性判定（遵循 D6 §A.3）
+  const prevStance = st.currentStance;
+  const prevIdx = STANCE_LADDER.indexOf(prevStance);
+  const ceilingIdx = STANCE_LADDER.indexOf(st.stanceCeiling);
+  let nextIdx = prevIdx;
+  let stanceDelta: 'up' | 'down' | 'freeze' | 'same' = 'same';
+  let lockTriggered: StanceLockTrigger | null = null;
+  let lockNotice: string | null = null;
+  let keyUnlocked: StanceKeyTrigger | null = null;
+
+  if (!isBreak) {
+    lockTriggered = detectStanceLock(message, qType);
+    if (lockTriggered) {
+      st.locksTriggeredCount += 1;
+      if (lockTriggered === 'pitch' || lockTriggered === 'pressure') {
+        nextIdx = Math.max(0, prevIdx - 1);
+        stanceDelta = nextIdx < prevIdx ? 'down' : 'freeze';
+        lockNotice = '你刚才在推销/催促表态，对方立刻竖起防备，只回了客气话（态度冻结/回退）';
+      } else {
+        stanceDelta = 'freeze';
+        lockNotice = '你刚才在诱导或讨好对方，对方礼貌敷衍，真实态度没有松动';
+      }
+    } else {
+      const candidateKey = detectStanceKey(
+        message,
+        qType,
+        st.station,
+        st.revealed.length,
+        st.keysUnlocked,
+      );
+      if (candidateKey) {
+        const allowAboveCeiling = candidateKey === 'shows_real_evidence';
+        const cap = allowAboveCeiling ? STANCE_LADDER.length - 1 : ceilingIdx;
+        if (prevIdx < cap) {
+          nextIdx = prevIdx + 1;
+          stanceDelta = 'up';
+          keyUnlocked = candidateKey;
+          st.keysUnlocked.push(candidateKey);
+        } else {
+          stanceDelta = 'same';
+          lockNotice = '无真实证据时陪练态度最高停在「松动·好奇」，不会轻易说“我一定买”';
+        }
+      }
+    }
+  }
+
+  const nextStance = STANCE_LADDER[nextIdx] ?? prevStance;
+  st.currentStance = nextStance;
+  st.stanceHistory.push({
+    turn: st.turnsUsed,
+    stance: nextStance,
+    previous_stance: prevStance,
+    delta: stanceDelta,
+    kid_message: message,
+    lock_triggered: lockTriggered,
+    key_unlocked: keyUnlocked,
+    note: lockTriggered
+      ? `触发锁(${lockTriggered})：${message.slice(0, 22)}`
+      : keyUnlocked
+        ? `解锁钥匙(${keyUnlocked})：${message.slice(0, 22)}`
+        : `继续追问：${message.slice(0, 22)}`,
+  });
+
   let replyText = '';
   let coachNudge: string | null = null;
 
@@ -397,7 +539,7 @@ export async function sendRoleplayTurn(params: {
   } else if (validated.acceptedNewlyRevealed.length > 0) {
     const f = HIDDEN_FACTS_DEMO.find((x) => x.id === validated.acceptedNewlyRevealed[0]);
     replyText = f?.reply ?? '嗯，我确实遇到过一次挺麻烦的情况。';
-    if (st.coachNudges) coachNudge = '好问题！顺着对方刚提到的细节继续追问“后来呢”或“为什么”。';
+    if (st.coachNudges) coachNudge = '好问题！问到了过去真实痛点，对方态度松动。顺着细节继续追问“后来花了多少钱/时间？”';
   } else if (validated.acceptedNewlyPartial.length > 0) {
     const f = HIDDEN_FACTS_DEMO.find((x) => x.id === validated.acceptedNewlyPartial[0]);
     replyText = f?.partialReply ?? '其实还有一点原因，我有点不太好意思说……';
@@ -405,9 +547,9 @@ export async function sendRoleplayTurn(params: {
   } else if (st.patience <= 0) {
     replyText = '嗯……还行吧，都挺好的。';
     if (st.coachNudges) coachNudge = '对方开始敷衍了，收起推销，改问一次他过去真实经历的具体事件。';
-  } else if (qType === 'pitch' || qType === 'leading') {
-    replyText = '听起来挺不错的呀，应该会挺好用的吧。';
-    if (st.coachNudges) coachNudge = '刚才这句话有点诱导/推销，对方只回了客气话。试着问“上次发生了什么”。';
+  } else if (lockTriggered) {
+    replyText = '嗯……听起来挺不错的吧。（客气话）';
+    if (st.coachNudges) coachNudge = '触发了防备/推销锁！对方只是客气敷衍，换回“上次发生这件事时你是怎么处理的？”。';
   } else {
     replyText = '还好吧，平时也没太注意这个，你要问哪方面的呀？';
     if (st.coachNudges) coachNudge = '可以缩小到最近一周发生过的一次具体事情来问。';
@@ -425,7 +567,7 @@ export async function sendRoleplayTurn(params: {
         : null;
 
   for (const chunk of replyText.match(/.{1,12}/g) ?? [replyText]) {
-    await new Promise((r) => setTimeout(r, 22));
+    await new Promise((r) => setTimeout(r, 16));
     onDelta(chunk);
   }
 
@@ -440,10 +582,17 @@ export async function sendRoleplayTurn(params: {
     break: isBreak,
     ended,
     end_type: endType,
+    current_stance: nextStance,
+    previous_stance: prevStance,
+    stance_delta: stanceDelta,
+    lock_triggered: lockTriggered,
+    lock_notice: lockNotice,
+    key_unlocked: keyUnlocked,
+    stance_ceiling_reached: nextIdx >= ceilingIdx && keyUnlocked === null,
   });
 }
 
-export async function endRoleplay(sessionId: string): Promise<RoleplayEndResponse> {
+export async function endRoleplay(sessionId: string): Promise<D6RoleplayEndResponse> {
   if (!sessionId.startsWith('offline-rp-')) {
     const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/end`, {
       method: 'POST',
@@ -453,7 +602,7 @@ export async function endRoleplay(sessionId: string): Promise<RoleplayEndRespons
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
     }
-    return (await res.json()) as RoleplayEndResponse;
+    return (await res.json()) as D6RoleplayEndResponse;
   }
 
   if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
@@ -487,10 +636,13 @@ export async function endRoleplay(sessionId: string): Promise<RoleplayEndRespons
     },
     debrief_text:
       best
-        ? `你这轮最有效的一问是：“${best}”，它让对方开始讲真实经历。接下来建议把“看法类/推销类”问题继续换成“上次发生了什么”。`
-        : '这次热身让你感受到了“客气话”和“真实经历”的区别。下一轮试着用“上次……”开头，看看对方会说出什么不同细节。',
+        ? `你这轮最有效的一问是：“${best}”，它让对方开始讲真实经历。看下方态度曲线：推销/诱导那几轮曲线走平，问到过去真实痛点时态度才会松动。`
+        : '这次热身让你感受到了“客气话”和“真实经历”的区别。下一轮试着用“上次……”开头，观察态度阶梯如何松动。',
     recommended_card_ids: leadingCount > 0 ? ['card-s2-leading-question', 'card-s2-mom-test'] : ['card-s2-follow-up', 'card-s2-mom-test'],
     practice_not_evidence_notice: true,
+    stance_history: st?.stanceHistory ?? [],
+    keys_unlocked: st?.keysUnlocked ?? [],
+    locks_triggered_count: st?.locksTriggeredCount ?? 0,
   };
 }
 

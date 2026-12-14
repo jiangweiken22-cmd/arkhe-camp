@@ -2,8 +2,14 @@ import React, { useEffect, useState } from 'react';
 import type { RoleplayDifficulty, RoleplayPatienceMood, StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { getRoleById } from '@/data/contentRegistry';
+import {
+  KEY_TRIGGER_LABELS,
+  LOCK_TRIGGER_LABELS,
+  STANCE_LABELS,
+  STANCE_LADDER,
+} from '@/data/d6Builtins';
 import { endRoleplay, sendRoleplayTurn, startRoleplay } from '@/services/tutorApi';
-import type { RoleplaySessionState } from '@/types/domain';
+import type { RoleplaySessionState, StanceLevel, StanceTurnPoint } from '@/types/domain';
 import { IconSend } from '@/components/Icons';
 
 export interface PracticeFieldProps {
@@ -36,7 +42,6 @@ const RoleAvatar: React.FC<{ mood: RoleplayPatienceMood; large?: boolean }> = ({
         strokeWidth="2"
         strokeDasharray={mood === 'distracted' ? '4 4' : undefined}
       />
-      {/* 几何眼睛 */}
       {mood === 'focused' && (
         <>
           <circle cx="17" cy="20" r="2.6" fill="var(--practice-ink)" />
@@ -72,6 +77,141 @@ const StarCounter: React.FC<{ lit: number; total: number }> = ({ lit, total }) =
   </div>
 );
 
+/**
+ * Module A：陪练态度阶梯指示器（遵循零红色红线，仅用青色/琥珀色描边表达状态）
+ */
+const StanceLadderBar: React.FC<{
+  ladder: StanceLevel[];
+  current: StanceLevel;
+  ceiling: StanceLevel;
+}> = ({ ladder, current, ceiling }) => {
+  const curIdx = ladder.indexOf(current);
+  const ceilIdx = ladder.indexOf(ceiling);
+  return (
+    <div className="stance-ladder-box" data-testid="practice-stance-ladder">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <span className="xs" style={{ color: 'var(--practice-ink)', fontWeight: 700 }}>
+          对方当前态度：{STANCE_LABELS[current]}
+        </span>
+        <span className="xs" style={{ color: 'var(--practice-ink-2)' }}>
+          无真实证据上限：{STANCE_LABELS[ceiling]}
+        </span>
+      </div>
+      <div className="stance-steps">
+        {ladder.map((lv, idx) => {
+          const isCurrent = idx === curIdx;
+          const isReached = idx <= curIdx;
+          const isAboveCeiling = idx > ceilIdx;
+          return (
+            <div
+              key={lv}
+              className={`stance-step ${isCurrent ? 'is-current' : isReached ? 'is-reached' : ''} ${isAboveCeiling ? 'is-ceiling-locked' : ''}`}
+              title={STANCE_LABELS[lv]}
+            >
+              <span>{STANCE_LABELS[lv].split('·')[0]}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Module A §A.4：复盘态度变化折线图（横轴轮次，纵轴态度阶梯）
+ */
+const StanceCurveChart: React.FC<{
+  history: StanceTurnPoint[];
+  ladder: StanceLevel[];
+}> = ({ history, ladder }) => {
+  if (history.length === 0) return null;
+  const W = 320;
+  const H = 148;
+  const padL = 56;
+  const padR = 16;
+  const padT = 16;
+  const padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const yFor = (st: StanceLevel) => {
+    const idx = Math.max(0, ladder.indexOf(st));
+    const ratio = idx / Math.max(1, ladder.length - 1);
+    return padT + plotH * (1 - ratio);
+  };
+  const xFor = (i: number) => {
+    if (history.length <= 1) return padL + plotW / 2;
+    return padL + (i / (history.length - 1)) * plotW;
+  };
+
+  const points = history.map((pt, i) => `${xFor(i).toFixed(1)},${yFor(pt.stance).toFixed(1)}`).join(' ');
+
+  return (
+    <div className="stance-curve-card" data-testid="practice-stance-curve">
+      <div className="xs muted" style={{ fontWeight: 700, marginBottom: 6 }}>
+        态度变化曲线（推销/诱导那几轮曲线走平或回落）
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="陪练态度变化折线图">
+        {ladder.map((lv) => {
+          const y = yFor(lv);
+          return (
+            <g key={lv}>
+              <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--rule)" strokeWidth="1" strokeDasharray="3 3" />
+              <text x={padL - 6} y={y + 4} textAnchor="end" fontSize="10" fill="var(--ink-2)">
+                {STANCE_LABELS[lv].split('·')[0]}
+              </text>
+            </g>
+          );
+        })}
+        <polyline
+          fill="none"
+          stroke="var(--ink)"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          points={points}
+        />
+        {history.map((pt, i) => {
+          const cx = xFor(i);
+          const cy = yFor(pt.stance);
+          const fill =
+            pt.delta === 'up'
+              ? 'var(--evidence)'
+              : pt.lock_triggered
+                ? 'var(--caution)'
+                : 'var(--ink)';
+          return (
+            <g key={pt.turn}>
+              <circle cx={cx} cy={cy} r={5} fill={fill} stroke="var(--surface)" strokeWidth="1.5" />
+              <text x={cx} y={H - 8} textAnchor="middle" fontSize="10" fill="var(--ink-2)">
+                R{pt.turn}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6 }}>
+        {history.map((pt) => (
+          <div key={pt.turn} className="xs" style={{ display: 'flex', gap: 6, alignItems: 'baseline', flexWrap: 'wrap' }}>
+            <span className="num muted">R{pt.turn}</span>
+            <span
+              className={`chip ${pt.delta === 'up' ? 'chip-evidence' : pt.lock_triggered ? 'chip-caution' : ''}`}
+              style={{ padding: '1px 7px' }}
+            >
+              {pt.delta === 'up'
+                ? `↑ 解锁：${KEY_TRIGGER_LABELS[pt.key_unlocked || ''] || '有效追问'}`
+                : pt.lock_triggered
+                  ? `锁：${LOCK_TRIGGER_LABELS[pt.lock_triggered] || pt.lock_triggered}`
+                  : STANCE_LABELS[pt.stance]}
+            </span>
+            <span className="muted">“{pt.kid_message.slice(0, 24)}{pt.kid_message.length > 24 ? '…' : ''}”</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export const PracticeField: React.FC<PracticeFieldProps> = ({
   projectId,
   station,
@@ -80,8 +220,8 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
   onOpenCard,
 }) => {
   const role = getRoleById(roleId);
-  const override = role.track_overrides?.[trackConfig.track];
-  const diffLevels = override?.difficulty_levels ?? role.difficulty_levels;
+  const override = role?.track_overrides?.[trackConfig.track];
+  const diffLevels = override?.difficulty_levels ?? role?.difficulty_levels ?? [];
 
   const [difficulty, setDifficulty] = useState<RoleplayDifficulty>(
     trackConfig.stations.find((s) => s.station === station)?.recommended_roleplay_difficulty ?? 1,
@@ -92,7 +232,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
 
   const [state, setState] = useState<RoleplaySessionState>({
     session_id: null,
-    role_id: role.id,
+    role_id: role?.id ?? roleId,
     difficulty,
     active: false,
     paused: false,
@@ -104,6 +244,15 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
     total_facts_count: diffLevels[0]?.facts_count ?? 4,
     patience_mood: 'focused',
     coach_nudge: null,
+    current_stance: 'skeptical',
+    stance_ladder: STANCE_LADDER,
+    stance_ceiling: 'curious',
+    last_lock_triggered: null,
+    last_lock_notice: null,
+    last_key_unlocked: null,
+    stance_history: [],
+    keys_unlocked: [],
+    locks_triggered_count: 0,
     messages: [],
     debrief: null,
   });
@@ -112,16 +261,32 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
     setState((prev) => ({
       ...prev,
       session_id: null,
-      role_id: role.id,
+      role_id: role?.id ?? roleId,
       active: false,
       paused: false,
       ended: false,
       end_type: null,
+      current_stance: 'skeptical',
+      last_lock_triggered: null,
+      last_lock_notice: null,
+      last_key_unlocked: null,
+      stance_history: [],
+      keys_unlocked: [],
+      locks_triggered_count: 0,
       messages: [],
       debrief: null,
     }));
     setErrorMsg(null);
-  }, [projectId, station, role.id]);
+  }, [projectId, station, role?.id, roleId]);
+
+  if (!role) {
+    return (
+      <section className="practice-stage" data-testid="practice-field">
+        <div className="practice-banner">{trackConfig.copy.practice_banner}</div>
+        <p className="small">当前站点角色卡正在加载中…</p>
+      </section>
+    );
+  }
 
   const handleStart = async () => {
     setSending(true);
@@ -145,6 +310,15 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
         total_facts_count: resp.total_facts_count,
         patience_mood: 'focused',
         coach_nudge: resp.coach_nudges ? '试着用“上次……的时候发生了什么？”开启真实经历。' : null,
+        current_stance: resp.initial_stance ?? 'skeptical',
+        stance_ladder: resp.stance_ladder ?? STANCE_LADDER,
+        stance_ceiling: resp.ceiling_without_evidence ?? 'curious',
+        last_lock_triggered: null,
+        last_lock_notice: null,
+        last_key_unlocked: null,
+        stance_history: [],
+        keys_unlocked: [],
+        locks_triggered_count: 0,
         messages: [
           {
             id: `rp-open-${Date.now()}`,
@@ -201,17 +375,55 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
         },
         onMeta: (meta) => {
           endedAfterTurn = meta.ended;
-          setState((prev) => ({
-            ...prev,
-            paused: meta.break,
-            revealed_count: meta.revealed_count,
-            total_facts_count: meta.total_facts_count,
-            turns_left: meta.turns_left,
-            patience_mood: meta.patience_mood,
-            coach_nudge: meta.coach_nudge,
-            ended: meta.ended,
-            end_type: meta.end_type,
-          }));
+          setState((prev) => {
+            const nextStance = meta.current_stance ?? prev.current_stance;
+            const turnNo = prev.stance_history.length + 1;
+            const lockTrig = meta.lock_triggered ?? null;
+            const keyUnl = meta.key_unlocked ?? null;
+            const delta = meta.stance_delta ?? 'same';
+            const nextPoint: StanceTurnPoint = {
+              turn: turnNo,
+              stance: nextStance,
+              previous_stance: meta.previous_stance ?? prev.current_stance,
+              delta,
+              kid_message: trimmed,
+              lock_triggered: lockTrig,
+              key_unlocked: keyUnl,
+              note:
+                meta.lock_notice ||
+                (keyUnl
+                  ? `问到关键痛点（${KEY_TRIGGER_LABELS[keyUnl] || keyUnl}），对方态度松动`
+                  : '保持中立继续探索'),
+            };
+            const nextKeys =
+              keyUnl && !prev.keys_unlocked.includes(keyUnl)
+                ? [...prev.keys_unlocked, keyUnl]
+                : prev.keys_unlocked;
+            return {
+              ...prev,
+              paused: meta.break,
+              revealed_count: meta.revealed_count,
+              total_facts_count: meta.total_facts_count,
+              turns_left: meta.turns_left,
+              patience_mood: meta.patience_mood,
+              coach_nudge: meta.coach_nudge,
+              current_stance: nextStance,
+              last_lock_triggered: lockTrig,
+              last_lock_notice:
+                meta.lock_notice ??
+                (lockTrig
+                  ? `触发${LOCK_TRIGGER_LABELS[lockTrig] || '防备'}锁：你刚才在推销/诱导，对方立刻竖起防备`
+                  : keyUnl
+                    ? `问到过去真实痛点（${KEY_TRIGGER_LABELS[keyUnl] || keyUnl}），对方态度松动`
+                    : null),
+              last_key_unlocked: keyUnl,
+              stance_history: [...prev.stance_history, nextPoint],
+              keys_unlocked: nextKeys,
+              locks_triggered_count: prev.locks_triggered_count + (lockTrig ? 1 : 0),
+              ended: meta.ended,
+              end_type: meta.end_type,
+            };
+          });
         },
       });
       if (endedAfterTurn && state.session_id) {
@@ -223,6 +435,9 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
             stats: deb.stats,
             debrief_text: deb.debrief_text,
             recommended_card_ids: deb.recommended_card_ids,
+            stance_history: deb.stance_history?.length ? deb.stance_history : prev.stance_history,
+            keys_unlocked: deb.keys_unlocked?.length ? deb.keys_unlocked : prev.keys_unlocked,
+            locks_triggered_count: deb.locks_triggered_count ?? prev.locks_triggered_count,
           },
         }));
       }
@@ -247,6 +462,9 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
           stats: deb.stats,
           debrief_text: deb.debrief_text,
           recommended_card_ids: deb.recommended_card_ids,
+          stance_history: deb.stance_history?.length ? deb.stance_history : prev.stance_history,
+          keys_unlocked: deb.keys_unlocked?.length ? deb.keys_unlocked : prev.keys_unlocked,
+          locks_triggered_count: deb.locks_triggered_count ?? prev.locks_triggered_count,
         },
       }));
     } catch (err) {
@@ -292,12 +510,34 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
         )}
       </div>
 
+      {/* Module A：实时态度阶梯与反讨好锁定提示 */}
+      {state.active && (
+        <StanceLadderBar
+          ladder={state.stance_ladder}
+          current={state.current_stance}
+          ceiling={state.stance_ceiling}
+        />
+      )}
+
+      {state.active && state.last_lock_notice && !state.ended && (
+        <div
+          className={`stance-signal-strip ${state.last_lock_triggered ? 'is-locked' : 'is-unlocked'}`}
+          role="status"
+          data-testid="practice-stance-signal"
+        >
+          {state.last_lock_notice}
+        </div>
+      )}
+
       {/* 未开始：选三级难度并开练 */}
       {!state.active && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <p className="small" style={{ color: 'var(--practice-ink-2)' }}>
             {role.public_profile.one_liner}
           </p>
+          <div className="xs" style={{ color: 'var(--practice-accent)' }}>
+            反讨好规则已开启：推销点子会触发防备锁；只有问到过去真实痛点，对方态度才会松动。
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
             {diffLevels.map((lvl) => (
               <button
@@ -325,7 +565,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
       {/* 练习对话区 */}
       {state.active && (
         <>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 300, overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 280, overflowY: 'auto' }}>
             {state.messages.map((m) =>
               m.role === 'kid' ? (
                 <div key={m.id} className="practice-bubble-kid">
@@ -373,7 +613,7 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span className="xs" style={{ color: 'var(--practice-ink-2)' }}>
-                  问得越具体，越容易点亮右上角星星
+                  问过去真实经历才能松动态度，推销会触发防备锁
                 </span>
                 <button
                   type="button"
@@ -397,6 +637,27 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
                   />
                 </div>
 
+                {/* 解锁关键钥匙与触发推销锁汇总 */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  <span className="chip chip-evidence" data-testid="debrief-keys-count">
+                    解锁钥匙：{(state.debrief.keys_unlocked ?? []).length} 把
+                  </span>
+                  <span className="chip chip-caution" data-testid="debrief-locks-count">
+                    触发推销/防备锁：{state.debrief.locks_triggered_count ?? 0} 次
+                  </span>
+                  {(state.debrief.keys_unlocked ?? []).map((k) => (
+                    <span key={k} className="chip">
+                      {KEY_TRIGGER_LABELS[k] || k}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Module A：复盘态度变化曲线 */}
+                <StanceCurveChart
+                  history={state.debrief.stance_history ?? state.stance_history}
+                  ladder={state.stance_ladder}
+                />
+
                 {trackConfig.copy.debrief_style === 'stars_and_praise' ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <p className="small">{state.debrief.debrief_text}</p>
@@ -418,8 +679,10 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
                         </div>
                       </div>
                       <div className="stat-tile" style={{ padding: 10 }}>
-                        <div className="xs muted">诱导问题数</div>
-                        <div className="h2 num">{state.debrief.stats.leading_count}</div>
+                        <div className="xs muted">推销/诱导锁</div>
+                        <div className="h2 num">
+                          {state.debrief.locks_triggered_count ?? state.debrief.stats.leading_count}
+                        </div>
                       </div>
                       <div className="stat-tile" style={{ padding: 10 }}>
                         <div className="xs muted">挖出隐藏信息</div>
@@ -455,7 +718,15 @@ export const PracticeField: React.FC<PracticeFieldProps> = ({
                   type="button"
                   className="btn btn-ink btn-sm"
                   onClick={() =>
-                    setState((prev) => ({ ...prev, active: false, ended: false, debrief: null }))
+                    setState((prev) => ({
+                      ...prev,
+                      active: false,
+                      ended: false,
+                      debrief: null,
+                      stance_history: [],
+                      keys_unlocked: [],
+                      locks_triggered_count: 0,
+                    }))
                   }
                 >
                   再练一轮

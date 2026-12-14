@@ -9,10 +9,14 @@ import type {
 import { getStationConfig, getTrackConfig } from '@/config/tracks';
 import {
   getCardsForStationAndTrack,
+  getPublishedLectures,
+  getPublishedRanges,
   getTemplateById,
   loadOfflineContent,
   setLoadedContent,
 } from '@/data/contentRegistry';
+import { buildBuiltinD6ContentWrappers } from '@/data/d6Builtins';
+import { loadLocalPredictions, loadLocalTwins } from '@/services/d6Api';
 import {
   checkPocketBaseHealth,
   claimKidOnPb,
@@ -38,14 +42,19 @@ import {
   upsertCardUsageOnPb,
 } from '@/services/pb';
 import type {
+  BuildBenchZone,
+  BuildVersionRecord,
   CardUsageRecord,
   ContentItemWrapper,
   EvidenceItem,
+  EvidenceReceiptRecord,
   ExplainMessage,
   HandRaiseRecord,
   KnowledgeCardData,
   MentorKidRow,
+  PredictionRecord,
   ProjectRecord,
+  RealPersonTwin,
   StationProgress,
   SubmissionRecord,
   UserAccount,
@@ -60,6 +69,12 @@ const MentorDeskPage = lazy(() =>
 );
 const PortfolioPage = lazy(() =>
   import('@/pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })),
+);
+const BuildBenchPage = lazy(() =>
+  import('@/pages/BuildBenchPage').then((m) => ({ default: m.BuildBenchPage })),
+);
+const ReceiptPublicPage = lazy(() =>
+  import('@/pages/ReceiptPublicPage').then((m) => ({ default: m.ReceiptPublicPage })),
 );
 
 const OFFLINE_SUBMISSIONS_KEY = 'yuandian:offline:submissions:v1';
@@ -86,23 +101,38 @@ function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[
   return fallback;
 }
 
-type AppView = 'workbench' | 'mentor' | 'portfolio';
+type AppView = 'workbench' | 'build' | 'mentor' | 'portfolio';
 
-function readInitialRoute(): { view: AppView; accountId: string } {
+function readInitialRoute(): { view: AppView; accountId: string; receiptToken: string | null } {
+  const pathMatch = window.location.pathname.match(/^\/receipt\/([^/]+)$/);
   const params = new URLSearchParams(window.location.search);
+  const receiptToken = pathMatch
+    ? decodeURIComponent(pathMatch[1])
+    : params.get('receipt');
   const v = params.get('view');
   const view: AppView =
-    v === 'mentor' || v === 'portfolio' || v === 'workbench' ? v : 'workbench';
+    v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' ? v : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
-  return { view, accountId };
+  return { view, accountId, receiptToken };
+}
+
+function mergeD6BuiltinContent(items: ContentItemWrapper[]): ContentItemWrapper[] {
+  const existingIds = new Set(items.map((i) => i.id));
+  const extras = buildBuiltinD6ContentWrappers().filter((w) => !existingIds.has(w.id));
+  return [...items, ...extras];
 }
 
 export const App: React.FC = () => {
   const initRoute = readInitialRoute();
 
+  const [publicReceiptToken, setPublicReceiptToken] = useState<string | null>(initRoute.receiptToken);
   const [accounts, setAccounts] = useState<UserAccount[]>([GUEST_ACCOUNT]);
   const [activeAccountId, setActiveAccountId] = useState<string>(initRoute.accountId);
   const [activeView, setActiveView] = useState<AppView>(initRoute.view);
+  const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
+  const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
+  const [twins, setTwins] = useState<RealPersonTwin[]>([]);
+  const [predictions, setPredictions] = useState<PredictionRecord[]>([]);
   const [pbOnline, setPbOnline] = useState<boolean>(false);
   const [pbLoggedIn, setPbLoggedIn] = useState<boolean>(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -278,9 +308,13 @@ export const App: React.FC = () => {
         setCardUsages(seed.SEED_CARD_USAGES);
         setHandRaises(seed.SEED_HAND_RAISES);
         setMentorKids(seed.buildSeedMentorKids());
-        setLoadedContent(items);
-        setContentItems(items);
+        const merged = mergeD6BuiltinContent(items);
+        setLoadedContent(merged);
+        setContentItems(merged);
         setContentLoaded(true);
+        // 合并演示分身与预言校准记录
+        setTwins((prev) => (prev.length > 0 ? prev : seed.SEED_TWINS));
+        setPredictions((prev) => (prev.length > 0 ? prev : seed.SEED_PREDICTIONS));
       })
       .catch((err) => {
         console.warn('[content] 加载离线演示内容包失败', err);
@@ -304,8 +338,10 @@ export const App: React.FC = () => {
   }, [activeView, trackConfig.layout.typography_scale]);
 
   useEffect(() => {
+    if (publicReceiptToken) return;
+    if (!authModalOpen && !pbLoggedIn && !isPbAuthenticated()) return;
     checkPocketBaseHealth().then((st) => setPbOnline(st.online));
-  }, []);
+  }, [authModalOpen, pbLoggedIn, publicReceiptToken]);
 
   const currentProject: ProjectRecord = projectsByOwner[kidProfileForWorkspace.id] ?? {
     id: `proj-${kidProfileForWorkspace.id}`,
@@ -390,6 +426,36 @@ export const App: React.FC = () => {
     [contentItems, currentStation, kidProfileForWorkspace.track],
   );
 
+  const publishedLectures = useMemo(
+    () => getPublishedLectures(contentItems, kidProfileForWorkspace.track),
+    [contentItems, kidProfileForWorkspace.track],
+  );
+
+  const publishedRanges = useMemo(
+    () => getPublishedRanges(contentItems, kidProfileForWorkspace.track),
+    [contentItems, kidProfileForWorkspace.track],
+  );
+
+  const projectTwins = useMemo(() => {
+    const local = loadLocalTwins(currentProject.id);
+    const byId = new Map<string, RealPersonTwin>();
+    for (const t of twins) {
+      if (t.project_id === currentProject.id) byId.set(t.id, t);
+    }
+    for (const t of local) byId.set(t.id, t);
+    return Array.from(byId.values());
+  }, [twins, currentProject.id]);
+
+  const projectPredictions = useMemo(() => {
+    const local = loadLocalPredictions(currentProject.id);
+    const byId = new Map<string, PredictionRecord>();
+    for (const p of predictions) {
+      if (p.project_id === currentProject.id) byId.set(p.id, p);
+    }
+    for (const p of local) byId.set(p.id, p);
+    return Array.from(byId.values());
+  }, [predictions, currentProject.id]);
+
   const verifiedCardIds = useMemo(
     () =>
       new Set(
@@ -423,10 +489,11 @@ export const App: React.FC = () => {
 
     if (u.role === 'mentor' || u.role === 'admin') {
       const desk = await loadMentorDeskFromPb();
+      const merged = mergeD6BuiltinContent(desk.contentItems);
       setMentorKids(desk.kids);
       setHandRaises(desk.handRaises);
-      setLoadedContent(desk.contentItems);
-      setContentItems(desk.contentItems);
+      setLoadedContent(merged);
+      setContentItems(merged);
       setContentLoaded(true);
       setActiveView('mentor');
       return;
@@ -470,8 +537,9 @@ export const App: React.FC = () => {
     setHintLevelByProject((prev) => ({ ...prev, [ws.project.id]: ws.hintLevel }));
     setCardUsages(ws.cardUsages);
     setHandRaises(ws.handRaises);
-    setLoadedContent(ws.contentItems);
-    setContentItems(ws.contentItems);
+    const merged = mergeD6BuiltinContent(ws.contentItems);
+    setLoadedContent(merged);
+    setContentItems(merged);
     setContentLoaded(true);
     setActiveView('workbench');
   }, []);
@@ -709,6 +777,71 @@ export const App: React.FC = () => {
     setSubmissions(nextSubmissions);
     if (!isPbAuthenticated()) {
       persistOfflineSubmissions(nextSubmissions);
+    }
+  };
+
+  const handleAttachReceipt = (
+    subId: string,
+    evidenceId: string,
+    receipt: EvidenceReceiptRecord,
+  ) => {
+    const nextSubmissions = submissionsRef.current.map((s) =>
+      s.id === subId
+        ? {
+            ...s,
+            evidence: s.evidence.map((ev) => (ev.id === evidenceId ? { ...ev, receipt } : ev)),
+          }
+        : s,
+    );
+    submissionsRef.current = nextSubmissions;
+    setSubmissions(nextSubmissions);
+    if (!isPbAuthenticated()) {
+      persistOfflineSubmissions(nextSubmissions);
+    }
+  };
+
+  const handleOpenBuildBench = (zone: BuildBenchZone, card?: KnowledgeCardData) => {
+    setBuildZone(zone);
+    setBuildContextCard(card ?? null);
+    setActiveView('build');
+  };
+
+  const handleMountBuildToStation3 = (build: BuildVersionRecord) => {
+    const s3Subs = submissionsRef.current
+      .filter((s) => s.project_id === currentProject.id && s.station === 3)
+      .sort((a, b) => b.version - a.version);
+    const targetSub = s3Subs[0];
+    if (targetSub) {
+      const nextSubmissions = submissionsRef.current.map((s) =>
+        s.id === targetSub.id
+          ? {
+              ...s,
+              content: {
+                ...s.content,
+                ai_build_version: `v${build.version}`,
+                ai_build_summary: build.prompt_summary,
+              },
+              evidence: [
+                ...s.evidence,
+                {
+                  id: `ev-build-${build.id}`,
+                  submission_id: targetSub.id,
+                  type: 'file' as const,
+                  section: 'prototype',
+                  speaker: `AI 造物台原型 v${build.version}`,
+                  text: `单文件安全原型：${build.prompt_summary}`,
+                  file_name: `prototype-v${build.version}.html`,
+                  created_at: new Date().toISOString().slice(0, 10),
+                },
+              ],
+            }
+          : s,
+      );
+      submissionsRef.current = nextSubmissions;
+      setSubmissions(nextSubmissions);
+      if (!isPbAuthenticated()) {
+        persistOfflineSubmissions(nextSubmissions);
+      }
     }
   };
 
@@ -1056,6 +1189,22 @@ export const App: React.FC = () => {
   const effectiveMentorName =
     activeUser.role === 'mentor' || activeUser.role === 'admin' ? activeUser.name : '周老师';
 
+  // Module B：受访者免登录公开回执页（/receipt/:token），极简单屏、不显示任何工作台导航
+  if (publicReceiptToken) {
+    return (
+      <Suspense fallback={<main className="receipt-public-shell"><div className="receipt-public-card">正在加载回执确认卡…</div></main>}>
+        <ReceiptPublicPage
+          token={publicReceiptToken}
+          onExitPreview={
+            window.location.pathname.startsWith('/receipt/')
+              ? undefined
+              : () => setPublicReceiptToken(null)
+          }
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {import.meta.env.VITE_DEMO_CONTENT === '1' && !pbLoggedIn && (
@@ -1087,6 +1236,14 @@ export const App: React.FC = () => {
             data-testid="nav-workbench"
           >
             工作台
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'build' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('build')}
+            data-testid="nav-build"
+          >
+            AI 造物台
           </button>
           <button
             type="button"
@@ -1188,11 +1345,13 @@ export const App: React.FC = () => {
         <>
           {activeView === 'workbench' && (
             <WorkbenchPage
+              kidName={kidProfileForWorkspace.name}
               project={currentProject}
               trackConfig={trackConfig}
               progressList={currentProgressList}
               currentStation={currentStation}
               submissions={stationSubmissions}
+              allProjectSubmissions={submissions.filter((s) => s.project_id === currentProject.id)}
               activeSubmissionId={activeSubmissionId}
               cards={stationCards}
               verifiedCardIds={verifiedCardIds}
@@ -1202,6 +1361,8 @@ export const App: React.FC = () => {
               handRaised={handRaises.some(
                 (h) => h.owner === kidProfileForWorkspace.id && h.status !== 'resolved',
               )}
+              twins={projectTwins}
+              predictions={projectPredictions}
               saveStatus={saveStatus}
               saveError={saveError}
               onRetrySave={handleRetrySave}
@@ -1211,6 +1372,21 @@ export const App: React.FC = () => {
               }
               onUpdateContent={handleUpdateContent}
               onAddEvidence={handleAddEvidence}
+              onAttachReceipt={handleAttachReceipt}
+              onOpenPublicReceipt={(token) => setPublicReceiptToken(token)}
+              onTwinCreated={(twin) =>
+                setTwins((prev) => [twin, ...prev.filter((x) => x.id !== twin.id)])
+              }
+              onTwinUpdated={(twin) =>
+                setTwins((prev) => prev.map((x) => (x.id === twin.id ? twin : x)))
+              }
+              onPredictionSaved={(pred) =>
+                setPredictions((prev) => {
+                  const exists = prev.some((x) => x.id === pred.id);
+                  return exists ? prev.map((x) => (x.id === pred.id ? pred : x)) : [pred, ...prev];
+                })
+              }
+              onOpenBuildBench={handleOpenBuildBench}
               onCreateNewVersion={handleCreateNewVersion}
               onSubmitVersion={handleSubmitVersion}
               onSavePreview={(subId, preview: PreviewResponse) =>
@@ -1244,6 +1420,20 @@ export const App: React.FC = () => {
             />
           )}
 
+          {activeView === 'build' && (
+            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载 AI 造物台…</div>}>
+              <BuildBenchPage
+                project={currentProject}
+                trackConfig={trackConfig}
+                lectures={publishedLectures}
+                ranges={publishedRanges}
+                initialZone={buildZone}
+                contextCard={buildContextCard}
+                onMountBuildToStation3={handleMountBuildToStation3}
+              />
+            </Suspense>
+          )}
+
           {activeView === 'mentor' && (
             <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载导师台…</div>}>
               <MentorDeskPage
@@ -1272,6 +1462,7 @@ export const App: React.FC = () => {
                 progressList={currentProgressList}
                 submissions={submissions.filter((s) => s.project_id === currentProject.id)}
                 cardUsages={cardUsages.filter((u) => u.project_id === currentProject.id)}
+                predictions={projectPredictions}
               />
             </Suspense>
           )}

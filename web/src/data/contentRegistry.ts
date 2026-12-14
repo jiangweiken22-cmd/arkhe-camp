@@ -1,9 +1,12 @@
-import type { ContentType, Domain, StationNumber, Track } from '@contracts/tutor-api';
+import type { Domain, StationNumber, Track } from '@contracts/tutor-api';
 import type {
   ContentItemWrapper,
+  D6ContentType,
   HintsData,
   KnowledgeCardData,
+  LectureData,
   PublishGateResult,
+  RangeData,
   RoleData,
   RubricData,
   TemplateData,
@@ -41,11 +44,11 @@ export function setLoadedContent(items: ContentItemWrapper[]): void {
   loadedItems = items;
 }
 
-function payloadsOf<T>(type: ContentType): T[] {
+function payloadsOf<T>(type: D6ContentType): T[] {
   return loadedItems.filter((i) => i.content_type === type).map((i) => i.payload as T);
 }
 
-function pick<T extends { id: string }>(type: ContentType, id: string): T {
+function pick<T extends { id: string }>(type: D6ContentType, id: string): T {
   const list = payloadsOf<T>(type);
   return list.find((x) => x.id === id) ?? list[0];
 }
@@ -58,10 +61,10 @@ type RawContent = ContentItemWrapper['payload'] & {
 function toWrapper(obj: RawContent): ContentItemWrapper {
   const base = {
     id: obj.id,
-    content_type: obj.type as ContentType,
+    content_type: obj.type as D6ContentType,
     status: obj.status,
     authors: obj.authors ?? ['opus5.5'],
-    updated_at: obj.updated_at ?? '2026-12-13',
+    updated_at: obj.updated_at ?? '2026-12-14',
     payload: obj,
   };
   switch (obj.type) {
@@ -101,6 +104,26 @@ function toWrapper(obj: RawContent): ContentItemWrapper {
         stations: [obj.station],
         tracks: obj.tracks,
       };
+    case 'lecture':
+      return {
+        ...base,
+        title: obj.title,
+        summary: obj.summary,
+        stations: [3, 4],
+        tracks: obj.tracks,
+        domain: 'ai',
+        strand: 'ai_thread',
+      };
+    case 'range':
+      return {
+        ...base,
+        title: obj.title,
+        summary: obj.summary,
+        stations: [3, 4],
+        tracks: obj.tracks,
+        domain: 'ai',
+        strand: 'ai_thread',
+      };
   }
 }
 
@@ -135,6 +158,39 @@ export function evaluatePublishGate(item: ContentItemWrapper): PublishGateResult
     }
     if ((card.body_md || '').trim().length > 300) {
       reasons.push(`讲解正文共 ${(card.body_md || '').trim().length} 字，超过 300 字一屏上限`);
+    }
+  } else if (item.content_type === 'lecture') {
+    const lec = item.payload as LectureData;
+    const acts = Array.isArray(lec.acts) ? lec.acts : [];
+    if (acts.length === 0 || acts.length > 3) {
+      reasons.push(`互动讲堂应包含 1–3 幕，当前为 ${acts.length} 幕`);
+    }
+    acts.forEach((act, idx) => {
+      if (!act.narration || act.narration.trim().length === 0) {
+        reasons.push(`第 ${idx + 1} 幕缺少讲解词（narration）`);
+      } else if (act.narration.trim().length > 120) {
+        reasons.push(`第 ${idx + 1} 幕讲解词 ${act.narration.trim().length} 字，超过 120 字上限`);
+      }
+      if (!act.classmate_question || !act.classmate_question.trim()) {
+        reasons.push(`第 ${idx + 1} 幕缺少「会问傻问题的同学」追问（classmate_question）`);
+      }
+      if (!act.do_step || !act.do_step.instruction?.trim()) {
+        reasons.push(`第 ${idx + 1} 幕缺少造物台动手步骤（do_step），讲堂不得连续播放`);
+      }
+    });
+  } else if (item.content_type === 'range') {
+    const rng = item.payload as RangeData;
+    if (!rng.broken_prompt || !rng.broken_prompt.trim()) {
+      reasons.push('故障靶场缺少初始故障提示词（broken_prompt）');
+    }
+    if (!rng.symptom || !rng.symptom.trim()) {
+      reasons.push('故障靶场缺少典型故障现象描述（symptom）');
+    }
+    if (!rng.pass_rule || !rng.pass_rule.trim()) {
+      reasons.push('故障靶场缺少考卷过关条件（pass_rule）');
+    }
+    if (!rng.hint_ladder_id?.trim() && (!Array.isArray(rng.hints) || rng.hints.length < 3)) {
+      reasons.push('故障靶场缺少苏格拉底诊断提示阶梯（hint_ladder_id / hints）');
     }
   }
   if (item.publish_gate_ok === false && reasons.length === 0) {
@@ -182,7 +238,23 @@ export function getCardsForStationAndTrack(
     .map((item) => item.payload as KnowledgeCardData);
 }
 
-export function getContentTypeLabel(type: ContentType): string {
+export function getPublishedLectures(items: ContentItemWrapper[], track: Track): LectureData[] {
+  return items
+    .filter(
+      (i) => i.content_type === 'lecture' && i.status === 'published' && i.tracks.includes(track),
+    )
+    .map((i) => i.payload as LectureData);
+}
+
+export function getPublishedRanges(items: ContentItemWrapper[], track: Track): RangeData[] {
+  return items
+    .filter(
+      (i) => i.content_type === 'range' && i.status === 'published' && i.tracks.includes(track),
+    )
+    .map((i) => i.payload as RangeData);
+}
+
+export function getContentTypeLabel(type: D6ContentType): string {
   switch (type) {
     case 'card':
       return '知识卡';
@@ -194,5 +266,9 @@ export function getContentTypeLabel(type: ContentType): string {
       return '提示阶梯';
     case 'role':
       return '角色卡';
+    case 'lecture':
+      return '互动讲堂';
+    case 'range':
+      return '故障靶场';
   }
 }

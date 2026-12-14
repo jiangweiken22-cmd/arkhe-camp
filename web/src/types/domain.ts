@@ -47,6 +47,68 @@ export interface StationProgress {
   summary_note?: string;
 }
 
+export type D6ContentType = ContentType | 'lecture' | 'range';
+
+export type StanceLevel =
+  | 'resistant'
+  | 'skeptical'
+  | 'indifferent'
+  | 'curious'
+  | 'interested';
+
+export type StanceLockTrigger = 'pitch' | 'leading' | 'pressure' | 'flattery';
+
+export type StanceKeyTrigger =
+  | 'asks_past_behavior'
+  | 'asks_cost'
+  | 'reflects_quote'
+  | 'addresses_concern'
+  | 'shows_real_evidence';
+
+export interface StanceTurnPoint {
+  turn: number;
+  stance: StanceLevel;
+  previous_stance: StanceLevel;
+  delta: 'up' | 'down' | 'freeze' | 'same';
+  kid_message: string;
+  lock_triggered?: StanceLockTrigger | null;
+  key_unlocked?: string | null;
+  key_label?: string | null;
+  note: string;
+}
+
+export type ReceiptStatus = 'pending' | 'confirmed' | 'denied' | 'expired';
+
+export interface EvidenceReceiptRecord {
+  id: string;
+  evidence_id: string;
+  token?: string;
+  receipt_url?: string;
+  expires_at: string;
+  status: ReceiptStatus;
+  respondent_quote?: string;
+  want_score?: number | null;
+  confirmed_at?: string;
+  device_hint?: string;
+  suspicious?: boolean;
+  exempt_reason?: string;
+}
+
+export interface PublicReceiptView {
+  token: string;
+  status: ReceiptStatus;
+  kid_name: string;
+  project_title: string;
+  project_vision: string;
+  evidence_summary: string;
+  original_quote?: string;
+  speaker_label?: string;
+  expires_at: string;
+  respondent_quote?: string;
+  want_score?: number | null;
+  confirmed_at?: string;
+}
+
 export interface EvidenceItem {
   id: string;
   submission_id: string;
@@ -58,6 +120,7 @@ export interface EvidenceItem {
   file_name?: string;
   url?: string;
   created_at: string;
+  receipt?: EvidenceReceiptRecord | null;
 }
 
 export interface MentorFeedbackRecord {
@@ -135,12 +198,209 @@ export interface RoleplaySessionState {
   total_facts_count: number;
   patience_mood: RoleplayPatienceMood;
   coach_nudge: string | null;
+  current_stance: StanceLevel;
+  stance_ladder: StanceLevel[];
+  stance_ceiling: StanceLevel;
+  last_lock_triggered: StanceLockTrigger | null;
+  last_lock_notice: string | null;
+  last_key_unlocked: string | null;
+  stance_history: StanceTurnPoint[];
+  keys_unlocked: string[];
+  locks_triggered_count: number;
   messages: RoleplayMessage[];
   debrief: {
     stats: RoleplayDebriefStats;
     debrief_text: string;
     recommended_card_ids: string[];
+    stance_history?: StanceTurnPoint[];
+    keys_unlocked?: string[];
+    locks_triggered_count?: number;
   } | null;
+}
+
+// ==================== Module C.1-C.4: 1v1 真人分身与预测校准（不含 C.5） ====================
+
+export interface TwinQuote {
+  id: string;
+  text: string;
+  source_evidence_id?: string;
+  verified?: boolean;
+}
+
+export interface TwinFact {
+  id: string;
+  text: string;
+  quote_ids: string[];
+}
+
+export interface RealPersonTwin {
+  id: string;
+  project_id: string;
+  persona_label: string;
+  source_speaker: string;
+  quotes: TwinQuote[];
+  facts: TwinFact[];
+  unknowns: string[];
+  pending_questions: string[];
+  stance: StanceLevel;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TwinChatMessage {
+  id: string;
+  role: 'kid' | 'twin';
+  text: string;
+  cites?: string[];
+  refused?: boolean;
+  added_to_pending?: string | null;
+  stance?: StanceLevel;
+  created_at: string;
+}
+
+export type PredictionItemType = 'stuck_point' | 'want' | 'quote_guess' | 'pay';
+export type PredictionConfidence = 0.5 | 0.7 | 0.9;
+
+export interface PredictionItem {
+  id: string;
+  type: PredictionItemType;
+  claim: string;
+  predicted_want?: number;
+  predicted_pay?: boolean;
+  confidence: PredictionConfidence;
+}
+
+export interface PredictionActualItem {
+  item_id: string;
+  happened?: boolean;
+  actual_want?: number;
+  actual_quote?: string;
+  quote_hit?: boolean;
+  from_receipt?: boolean;
+  unverified_notice?: boolean;
+}
+
+export interface PredictionScore {
+  accuracy: number;
+  brier_avg: number | null;
+  overconfidence: number;
+  scored_count: number;
+  hit_count: number;
+}
+
+export interface PredictionRecord {
+  id: string;
+  project_id: string;
+  twin_id: string;
+  twin_label: string;
+  station: 3 | 4;
+  items: PredictionItem[];
+  locked_at: string | null;
+  actual: PredictionActualItem[] | null;
+  score: PredictionScore | null;
+  unsealed_at?: string | null;
+  created_at: string;
+}
+
+// ==================== Module D: AI 造物台 / 互动讲堂 / 故障靶场 ====================
+
+export type BuildBenchZone =
+  | 'prompt'
+  | 'compare'
+  | 'prototype'
+  | 'exam'
+  | 'tools'
+  | 'lecture'
+  | 'range';
+
+export interface PromptBlocks {
+  role: string;
+  task: string;
+  example: string;
+  format: string;
+  input_material: string;
+  variables?: string;
+}
+
+export interface BuildVersionRecord {
+  id: string;
+  project_id: string;
+  version: number;
+  prompt_summary: string;
+  prompt_cards: PromptBlocks;
+  html: string;
+  parent_id: string | null;
+  mounted_to_station3?: boolean;
+  created_at: string;
+}
+
+export interface ExamCaseItem {
+  id: string;
+  input: string;
+  expected: string;
+  is_refusal_case?: boolean;
+  keyword_rule?: string;
+  actual_output?: string;
+  kid_verdict?: 'pass' | 'fail' | null;
+  auto_verdict?: 'pass' | 'fail' | null;
+}
+
+export interface ToolCardSpec {
+  id: 'calculator' | 'inventory' | 'save_record';
+  name: string;
+  description: string;
+  parameters_spec: string;
+  when_to_use: string;
+  fallback_rule: string;
+  enabled: boolean;
+}
+
+export interface LectureAct {
+  act_no: number;
+  title: string;
+  narration: string;
+  classmate_question: string;
+  classmate_answer?: string;
+  do_step: {
+    label: string;
+    target_zone: 'prompt' | 'compare' | 'prototype' | 'exam' | 'tools';
+    instruction: string;
+  };
+  check: string;
+  diagram_steps: string[];
+}
+
+export interface LectureData {
+  id: string;
+  type: 'lecture';
+  version: string;
+  status: ContentStatus;
+  title: string;
+  summary: string;
+  tracks: Track[];
+  related_cards: string[];
+  acts: LectureAct[];
+  authors?: string[];
+  updated_at?: string;
+}
+
+export interface RangeData {
+  id: string;
+  type: 'range';
+  version: string;
+  status: ContentStatus;
+  title: string;
+  summary: string;
+  tracks: Track[];
+  broken_prompt: string;
+  symptom: string;
+  hint_ladder_id: string;
+  hints: string[];
+  pass_rule: string;
+  sample_trap_input: string;
+  expected_fix_keywords?: string[];
+  authors?: string[];
+  updated_at?: string;
 }
 
 export interface HandRaiseRecord {
@@ -345,7 +605,7 @@ export interface RoleData {
 export interface ContentItemWrapper {
   id: string;
   pb_id?: string;
-  content_type: ContentType;
+  content_type: D6ContentType;
   status: ContentStatus;
   title: string;
   summary: string;
@@ -358,7 +618,14 @@ export interface ContentItemWrapper {
   review_note?: string;
   reviewed_by?: string;
   publish_gate_ok?: boolean;
-  payload: KnowledgeCardData | TemplateData | RubricData | HintsData | RoleData;
+  payload:
+    | KnowledgeCardData
+    | TemplateData
+    | RubricData
+    | HintsData
+    | RoleData
+    | LectureData
+    | RangeData;
 }
 
 export interface PublishGateResult {

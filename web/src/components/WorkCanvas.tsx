@@ -10,6 +10,7 @@ import { assertEvidenceTypeAllowed } from '@/services/pb';
 import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
 import type {
   EvidenceItem,
+  EvidenceReceiptRecord,
   SubmissionRecord,
   TemplateData,
   TemplateFieldDef,
@@ -22,13 +23,19 @@ import {
   IconExternal,
   IconMic,
   IconPlus,
+  IconQr,
   IconSpark,
 } from '@/components/Icons';
+import { EvidenceReceiptBadge, ReceiptInviteModal } from '@/components/EvidenceReceiptBadge';
+import { createReceiptInvite } from '@/services/d6Api';
 
 export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface WorkCanvasProps {
+  projectId?: string;
   projectTitle: string;
+  projectVision?: string;
+  kidName?: string;
   trackConfig: TrackConfig;
   template: TemplateData;
   submissions: SubmissionRecord[];
@@ -40,6 +47,8 @@ export interface WorkCanvasProps {
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, nextContent: Record<string, unknown>) => void;
   onAddEvidence: (submissionId: string, evidence: EvidenceItem) => void | Promise<void>;
+  onAttachReceipt?: (submissionId: string, evidenceId: string, receipt: EvidenceReceiptRecord) => void;
+  onOpenPublicReceipt?: (token: string) => void;
   onCreateNewVersion: () => void | Promise<void>;
   onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
@@ -89,7 +98,10 @@ function formatDiffValue(val: unknown): string {
 }
 
 export const WorkCanvas: React.FC<WorkCanvasProps> = ({
+  projectId = 'proj-local',
   projectTitle,
+  projectVision = '用真实访谈和动手验证，做出真正帮到人的作品。',
+  kidName = '同学',
   trackConfig,
   template,
   submissions,
@@ -101,6 +113,8 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   onSelectVersion,
   onUpdateContent,
   onAddEvidence,
+  onAttachReceipt,
+  onOpenPublicReceipt,
   onCreateNewVersion,
   onSubmitVersion,
   onSavePreview,
@@ -126,6 +140,12 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const [newEvType, setNewEvType] = useState<string>('quote');
   const [newEvSpeaker, setNewEvSpeaker] = useState('');
   const [newEvText, setNewEvText] = useState('');
+  const [receiptModalState, setReceiptModalState] = useState<{
+    receipt: EvidenceReceiptRecord;
+    speakerLabel: string;
+    originalQuote: string;
+  } | null>(null);
+  const [creatingReceiptFor, setCreatingReceiptFor] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const audioInputRef = useRef<HTMLInputElement | null>(null);
@@ -292,6 +312,35 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
     showNotice(trackConfig.arkhe_integration.copied_hint);
   };
 
+  const handleInviteReceiptForEvidence = async (ev: EvidenceItem) => {
+    setCreatingReceiptFor(ev.id);
+    try {
+      const receipt =
+        ev.receipt && ev.receipt.status === 'pending' && ev.receipt.token
+          ? ev.receipt
+          : await createReceiptInvite({
+              evidenceId: ev.id,
+              submissionId: activeSub.id,
+              projectId,
+              kidName,
+              projectTitle,
+              projectVision,
+              originalQuote: ev.text || '受访者现场反馈记录',
+              speakerLabel: ev.speaker || '受访真人',
+            });
+      onAttachReceipt?.(activeSub.id, ev.id, receipt);
+      setReceiptModalState({
+        receipt,
+        speakerLabel: ev.speaker || '受访真人',
+        originalQuote: ev.text || '受访者现场反馈记录',
+      });
+    } catch (err) {
+      showNotice(err instanceof Error ? err.message : '生成回执二维码失败');
+    } finally {
+      setCreatingReceiptFor(null);
+    }
+  };
+
   const updateField = (sectionId: string, value: unknown) => {
     onUpdateContent(activeSub.id, { ...activeSub.content, [sectionId]: value });
   };
@@ -360,16 +409,47 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
           </div>
         </div>
 
-        {/* 证据列表 */}
+        {/* 证据列表（含 Module B 真人回执核验印章 + 扫码回执邀请入口） */}
         {sectionEvidence.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {sectionEvidence.map((ev) => (
-              <span key={ev.id} className="chip chip-evidence">
-                <IconCheck size={13} />
-                {EVIDENCE_TYPE_LABELS[ev.type]}
-                {ev.speaker ? ` · ${ev.speaker}` : ''}
-                {ev.file_name ? ` (${ev.file_name})` : ''}
-              </span>
+              <div
+                key={ev.id}
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 6,
+                  padding: '6px 10px',
+                  borderRadius: 'var(--r-sm)',
+                  background: 'var(--paper)',
+                  border: '1px solid var(--rule)',
+                }}
+              >
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <span className="chip chip-evidence">
+                    <IconCheck size={13} />
+                    {EVIDENCE_TYPE_LABELS[ev.type]}
+                    {ev.speaker ? ` · ${ev.speaker}` : ''}
+                    {ev.file_name ? ` (${ev.file_name})` : ''}
+                  </span>
+                  <EvidenceReceiptBadge evidence={ev} showUnverifiedHint />
+                </div>
+
+                {ev.receipt?.status !== 'confirmed' && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    disabled={creatingReceiptFor === ev.id}
+                    onClick={() => handleInviteReceiptForEvidence(ev)}
+                    data-testid={`invite-receipt-btn-${ev.id}`}
+                  >
+                    <IconQr size={14} />
+                    {creatingReceiptFor === ev.id ? '生成中…' : '邀请受访者扫码回执'}
+                  </button>
+                )}
+              </div>
             ))}
           </div>
         )}
@@ -1136,6 +1216,24 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
           </div>
         </footer>
       </div>
+
+      {/* Module B：受访者 72h 一次性扫码回执弹窗 */}
+      {receiptModalState && (
+        <ReceiptInviteModal
+          receipt={receiptModalState.receipt}
+          speakerLabel={receiptModalState.speakerLabel}
+          originalQuote={receiptModalState.originalQuote}
+          onClose={() => setReceiptModalState(null)}
+          onOpenPublicPreview={
+            onOpenPublicReceipt
+              ? (token) => {
+                  setReceiptModalState(null);
+                  onOpenPublicReceipt(token);
+                }
+              : undefined
+          }
+        />
+      )}
 
       {/* 示例弹窗（看看别人怎么做） */}
       {showSample && template.sample && (

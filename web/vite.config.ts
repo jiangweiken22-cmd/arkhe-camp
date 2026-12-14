@@ -18,8 +18,9 @@ function demoContentPlugin(enabled: boolean): Plugin {
       if (resolved !== `\0${id}`) return undefined;
       if (!enabled) return 'export default [];';
       const items: unknown[] = [];
-      for (const dir of ['cards', 'templates', 'rubrics', 'hints', 'roles']) {
+      for (const dir of ['cards', 'templates', 'rubrics', 'hints', 'roles', 'lectures', 'ranges']) {
         const abs = path.join(repoRoot, 'content', dir);
+        if (!fs.existsSync(abs)) continue;
         for (const f of fs.readdirSync(abs).filter((n) => n.endsWith('.json')).sort()) {
           const file = path.join(abs, f);
           this.addWatchFile(file);

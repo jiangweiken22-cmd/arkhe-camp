@@ -159,3 +159,42 @@ export const IconClip: React.FC<IconProps> = ({ size, className }) => (
     <path d="M15 7l-6.5 6.5a2.1 2.1 0 1 0 3 3L18 10a4.2 4.2 0 0 0-6-6L5.5 10.5a6.3 6.3 0 0 0 9 9L20 14" />
   </svg>
 );
+
+export const IconQr: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <rect x="3" y="3" width="7" height="7" rx="1" />
+    <rect x="14" y="3" width="7" height="7" rx="1" />
+    <rect x="3" y="14" width="7" height="7" rx="1" />
+    <path d="M14 14h3v3h-3zM19 14h2M14 19h2M18 19h3v2" />
+  </svg>
+);
+
+export const IconLock: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </svg>
+);
+
+export const IconCpu: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+    <rect x="9" y="9" width="6" height="6" />
+    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+  </svg>
+);
+
+export const IconTarget: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const IconUserTwin: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <circle cx="12" cy="8" r="3.5" strokeDasharray="3 2" />
+    <path d="M5 20a7 7 0 0 1 14 0" strokeDasharray="3 2" />
+  </svg>
+);
