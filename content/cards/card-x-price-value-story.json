@@ -10,8 +10,8 @@
   "id": "card-x-price-value-story",
   "title": "被砍价时，怎么讲清值这个价",
   "summary": "一听“太贵”就降价会越卖越亏；先问对方在对比什么，再用一句话讲清你值在哪。",
-  "domain": "aesthetics",
-  "strand": "aesthetics_thread",
+  "domain": "market",
+  "strand": "main",
   "stations": [
     5,
     6

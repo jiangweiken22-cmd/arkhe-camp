@@ -34,7 +34,7 @@
     "minutes": 12
   },
   "check_it": {
-    "method": "data",
+    "method": "real_person",
     "text": "挑出 AI 说的最扎心 1 条，补测 1 位真人。",
     "pass_signal": "补测结果写进了「证据最弱的一环」，不管是印证还是推翻。"
   },

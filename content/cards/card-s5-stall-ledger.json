@@ -36,7 +36,7 @@
   "check_it": {
     "method": "rubric",
     "text": "对照 ⑤ 站 junior 量规检查账本。",
-    "pass_signal": "算式每一步都能对上，减出来的利润是正数。",
+    "pass_signal": "每一步算式都对得上；利润是负数时，写出你先改哪一项（降成本或调价）。",
     "rubric_dimension_ids": [
       "math_accuracy"
     ]

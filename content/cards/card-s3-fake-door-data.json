@@ -27,10 +27,10 @@
     "假得太假，反馈会失真"
   ],
   "do_it": {
-    "text": "用 AI 编程工具生成 Demo，删掉登录页，填进 5 条贴近访谈的示例数据。",
+    "text": "用工作台里的 AI 编程工具生成 Demo，删掉登录页，填进 5 条贴近访谈的示例数据。",
     "produces": "一个能点通的 Demo，加 5 条示例数据",
     "target_section_id": "demo_link",
-    "tool": "AI 编程工具（Cursor 或 v0）",
+    "tool": "工作台里的 AI 编程工具（本机模型网关）",
     "minutes": 15
   },
   "check_it": {
