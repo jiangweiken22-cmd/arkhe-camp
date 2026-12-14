@@ -9,7 +9,7 @@
     "deepseek-flash"
   ],
   "title": "提示词的四块积木",
-  "summary": "用四块积木拼出给 AI 的指令：角色、任务、例子、格式。",
+  "summary": "用四块积木拼出给 AI 的指令：角色、任务、材料、输出格式。",
   "stations": [
     3
   ],
@@ -22,7 +22,7 @@
     {
       "act_no": 1,
       "title": "四块积木缺一不可",
-      "narration": "给 AI 下指令就像搭积木：你是谁、要你做什么、给你看什么材料、按什么样子交。缺一块，它就会自己乱补。",
+      "narration": "给 AI 下指令就像搭积木，四块：角色、任务、材料、输出格式。缺一块，它就会自己乱补。",
       "classmate_question": "少说一句会怎样？它能猜到吗？",
       "do_step": {
         "tool": "造物台·拼提示词",
@@ -36,11 +36,11 @@
     {
       "act_no": 2,
       "title": "把一句话拆成四行",
-      "narration": "现在给同一件事补齐四块：角色、任务、材料、格式。比如你是写文案的，把这段原话改写成 3 句，每句不超过 15 字。",
+      "narration": "现在给同一件事补齐四块：角色、任务、材料、输出格式。比如你是写文案的，把这段原话改写成 3 句，每句不超过 15 字。",
       "classmate_question": "四块都写了，它还会跑偏吗？",
       "do_step": {
         "tool": "造物台·拼提示词",
-        "instruction": "把刚才那句话拆成角色、任务、例子、格式四行，补全后同一件事再跑一次。"
+        "instruction": "把刚才那句话拆成角色、任务、材料、输出格式四行，补全后同一件事再跑一次。"
       },
       "check": {
         "text": "把四行指令和这次输出放在一起。",
@@ -68,5 +68,5 @@
     "card-x-ai-json-output",
     "card-x-ai-debug-vague-prompt"
   ],
-  "range_id": "range-ai-vague-prompt"
+  "range_id": "range-ai-format-drift"
 }

@@ -64,7 +64,6 @@
   ],
   "related_cards": [
     "card-x-ai-test-and-fix",
-    "card-x-ai-json-output",
-    "card-x-ai-debug-format"
+    "card-x-ai-ground-or-admit"
   ]
 }
