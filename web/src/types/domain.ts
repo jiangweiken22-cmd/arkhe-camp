@@ -302,6 +302,137 @@ export interface PredictionRecord {
   created_at: string;
 }
 
+// ==================== Module C.5: 多消费者试卖沙盘 + SSR 意愿映射 + 真人实测对撞校准 ====================
+
+export type ConsumerIntentTier =
+  | 'reject'
+  | 'hesitant'
+  | 'try_free'
+  | 'pay_small'
+  | 'strong_buy';
+
+export interface SimulatedConsumerReaction {
+  persona_id: string;
+  display_name: string;
+  archetype: string;
+  age_label: string;
+  budget_label: string;
+  source: 'synthetic_persona' | 'real_twin_anchor';
+  gut_reaction: string;
+  concrete_objection: string;
+  falsification_question: string;
+  intent_tier: ConsumerIntentTier;
+  try_prob: number;
+  pay_prob: number;
+  max_willing_price: number;
+}
+
+export interface PriceCurvePoint {
+  price: number;
+  expected_pay_rate: number;
+}
+
+export interface TopObjectionItem {
+  reason: string;
+  count: number;
+  example_persona: string;
+}
+
+export interface PanelSimulateSummary {
+  cohort_size: number;
+  simulated_try_rate: number;
+  simulated_pay_rate: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  prediction_optimism_gap: number;
+  price_cliff?: number | null;
+  price_curve: PriceCurvePoint[];
+  top_objections: TopObjectionItem[];
+  actionable_real_world_tasks: string[];
+  disclaimer: string;
+}
+
+export interface RealTwinAnchorInput {
+  id: string;
+  persona_label: string;
+  quotes: string[];
+}
+
+export interface PanelSimulateRequest {
+  project_id: string;
+  station: StationNumber;
+  track: Track;
+  offer_summary: string;
+  target_audience?: string;
+  ask_price?: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  real_twins?: RealTwinAnchorInput[];
+}
+
+export interface PanelSimulateResponse {
+  ok: boolean;
+  refused_ghostwrite?: boolean;
+  coach_prompt?: string;
+  is_simulated: true;
+  evidence_eligible: false;
+  personas: SimulatedConsumerReaction[];
+  summary: PanelSimulateSummary;
+}
+
+export interface PanelCalibrateRequest {
+  project_id: string;
+  panel_run_id?: string;
+  track: Track;
+  simulated_try_rate: number;
+  simulated_pay_rate: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  price_curve?: PriceCurvePoint[];
+  real_tested_count: number;
+  real_try_count: number;
+  real_pay_count: number;
+  verified_receipt_count?: number;
+  real_rejection_quotes?: string[];
+}
+
+export interface PanelCalibrateResponse {
+  ok: boolean;
+  real_try_rate: number;
+  real_pay_rate: number;
+  kid_vs_real_gap: number;
+  ai_vs_real_gap: number;
+  calibrated_price_curve: PriceCurvePoint[];
+  reality_breaker_unlocked: boolean;
+  badge_label: string;
+  reflection_prompt: string;
+}
+
+export interface PanelRunRecord {
+  id: string;
+  project_id: string;
+  station: StationNumber;
+  track: Track;
+  status: 'simulated' | 'calibrated';
+  offer_summary: string;
+  target_audience?: string;
+  ask_price?: number;
+  kid_predicted_try_rate: number;
+  kid_predicted_pay_rate?: number;
+  personas: SimulatedConsumerReaction[];
+  summary: PanelSimulateSummary;
+  locked_at: string;
+  real_tested_count?: number;
+  real_try_count?: number;
+  real_pay_count?: number;
+  real_receipt_ids?: string[];
+  real_rejection_quotes?: string[];
+  calibration?: PanelCalibrateResponse | null;
+  created_at?: string;
+  updated_at?: string;
+  persisted_in_pb?: boolean;
+}
+
 // ==================== Module D: AI 造物台 / 互动讲堂 / 故障靶场 ====================
 
 export type BuildBenchZone =

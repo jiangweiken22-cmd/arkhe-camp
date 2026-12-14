@@ -52,6 +52,7 @@ import type {
   HandRaiseRecord,
   KnowledgeCardData,
   MentorKidRow,
+  PanelRunRecord,
   PredictionRecord,
   ProjectRecord,
   RealPersonTwin,
@@ -61,6 +62,7 @@ import type {
 } from '@/types/domain';
 import { AuthModal } from '@/components/AuthModal';
 import { IconBrandMark, IconPlus } from '@/components/Icons';
+import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 import type { WorkSaveStatus } from '@/components/WorkCanvas';
 import { WorkbenchPage } from '@/pages/WorkbenchPage';
 
@@ -133,6 +135,7 @@ export const App: React.FC = () => {
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
   const [twins, setTwins] = useState<RealPersonTwin[]>([]);
   const [predictions, setPredictions] = useState<PredictionRecord[]>([]);
+  const [panelRuns, setPanelRuns] = useState<PanelRunRecord[]>([]);
   const [pbOnline, setPbOnline] = useState<boolean>(false);
   const [pbLoggedIn, setPbLoggedIn] = useState<boolean>(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -462,6 +465,11 @@ export const App: React.FC = () => {
     return Array.from(byId.values());
   }, [predictions, currentProject.id, pbLoggedIn]);
 
+  const projectPanelRuns = useMemo(
+    () => panelRuns.filter((r) => r.project_id === currentProject.id),
+    [panelRuns, currentProject.id],
+  );
+
   const verifiedCardIds = useMemo(
     () =>
       new Set(
@@ -544,6 +552,7 @@ export const App: React.FC = () => {
     setHandRaises(ws.handRaises);
     setTwins(ws.twins);
     setPredictions(ws.predictions);
+    setPanelRuns(ws.panelRuns);
     setLoadedContent(ws.contentItems);
     setContentItems(ws.contentItems);
     setContentLoaded(true);
@@ -1198,7 +1207,13 @@ export const App: React.FC = () => {
   // Module B：受访者免登录公开回执页（/receipt/:token），极简单屏、不显示任何工作台导航
   if (publicReceiptToken) {
     return (
-      <Suspense fallback={<main className="receipt-public-shell"><div className="receipt-public-card">正在加载回执确认卡…</div></main>}>
+      <Suspense
+        fallback={
+          <main className="receipt-public-shell">
+            <WarmPaperSkeleton compact label="正在加载受访者回执确认卡…" />
+          </main>
+        }
+      >
         <ReceiptPublicPage
           token={publicReceiptToken}
           onExitPreview={
@@ -1351,6 +1366,7 @@ export const App: React.FC = () => {
         <>
           {activeView === 'workbench' && (
             <WorkbenchPage
+              ownerId={kidProfileForWorkspace.id}
               kidName={kidProfileForWorkspace.name}
               project={currentProject}
               trackConfig={trackConfig}
@@ -1369,6 +1385,7 @@ export const App: React.FC = () => {
               )}
               twins={projectTwins}
               predictions={projectPredictions}
+              panelRuns={projectPanelRuns}
               saveStatus={saveStatus}
               saveError={saveError}
               onRetrySave={handleRetrySave}
@@ -1390,6 +1407,12 @@ export const App: React.FC = () => {
                 setPredictions((prev) => {
                   const exists = prev.some((x) => x.id === pred.id);
                   return exists ? prev.map((x) => (x.id === pred.id ? pred : x)) : [pred, ...prev];
+                })
+              }
+              onPanelRunSaved={(run) =>
+                setPanelRuns((prev) => {
+                  const exists = prev.some((x) => x.id === run.id);
+                  return exists ? prev.map((x) => (x.id === run.id ? run : x)) : [run, ...prev];
                 })
               }
               onOpenBuildBench={handleOpenBuildBench}
@@ -1427,7 +1450,7 @@ export const App: React.FC = () => {
           )}
 
           {activeView === 'build' && (
-            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载 AI 造物台…</div>}>
+            <Suspense fallback={<WarmPaperSkeleton label="正在加载 AI 造物台…" />}>
               <BuildBenchPage
                 project={currentProject}
                 trackConfig={trackConfig}
@@ -1441,7 +1464,7 @@ export const App: React.FC = () => {
           )}
 
           {activeView === 'mentor' && (
-            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载导师台…</div>}>
+            <Suspense fallback={<WarmPaperSkeleton label="正在加载导师台…" />}>
               <MentorDeskPage
                 mentorId={effectiveMentorId}
                 mentorName={effectiveMentorName}
@@ -1460,7 +1483,7 @@ export const App: React.FC = () => {
           )}
 
           {activeView === 'portfolio' && (
-            <Suspense fallback={<div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>正在加载个人创刊号…</div>}>
+            <Suspense fallback={<WarmPaperSkeleton label="正在排版个人创刊号…" />}>
               <PortfolioPage
                 user={kidProfileForWorkspace}
                 project={currentProject}
@@ -1469,6 +1492,7 @@ export const App: React.FC = () => {
                 submissions={submissions.filter((s) => s.project_id === currentProject.id)}
                 cardUsages={cardUsages.filter((u) => u.project_id === currentProject.id)}
                 predictions={projectPredictions}
+                panelRuns={projectPanelRuns}
               />
             </Suspense>
           )}

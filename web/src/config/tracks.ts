@@ -12,6 +12,21 @@ export interface TrackStationConfig {
   recommended_roleplay_difficulty: RoleplayDifficulty;
 }
 
+export interface ConsumerSandboxTrackConfig {
+  cohortSize: number;
+  panelTitle: string;
+  priceInputEnabled: boolean;
+  showPriceDemandCurve: boolean;
+  showCalibrationThreeBars: boolean;
+  enabledStations: StationNumber[];
+  predictPrompt: string;
+  predictInputMode: 'headcount' | 'percent';
+  showPayRateInput: boolean;
+  showSsrMetricsDetail: boolean;
+  offerPlaceholder: string;
+  audiencePlaceholder: string;
+}
+
 export interface TrackConfig {
   id: `track-${Track}`;
   track: Track;
@@ -92,6 +107,7 @@ export interface TrackConfig {
   d6_stance: {
     show_detailed_turn_table: boolean;
   };
+  consumerSandbox: ConsumerSandboxTrackConfig;
   prompts: {
     explain: string;
     roleplay: string;
@@ -186,6 +202,20 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     },
     d6_stance: {
       show_detailed_turn_table: false,
+    },
+    consumerSandbox: {
+      cohortSize: 8,
+      panelTitle: '8 位小顾客试卖集市',
+      priceInputEnabled: true,
+      showPriceDemandCurve: false,
+      showCalibrationThreeBars: true,
+      enabledStations: [3, 4, 5],
+      predictPrompt: '先猜一猜：8 个同学/家长里会有几个人愿意试？',
+      predictInputMode: 'headcount',
+      showPayRateInput: false,
+      showSsrMetricsDetail: false,
+      offerPlaceholder: '用一两句话说说你要卖什么、能帮大家解决什么小烦恼……',
+      audiencePlaceholder: '比如：同班同学、早上赶时间的家长',
     },
     prompts: {
       explain: 'prompt-explain',
@@ -346,6 +376,20 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     },
     d6_stance: {
       show_detailed_turn_table: true,
+    },
+    consumerSandbox: {
+      cohortSize: 12,
+      panelTitle: '12 人分层消费者试卖沙盘（SSR 意愿映射）',
+      priceInputEnabled: true,
+      showPriceDemandCurve: true,
+      showCalibrationThreeBars: true,
+      enabledStations: [3, 4, 5],
+      predictPrompt: '先锁定你的预期：预估试用率（%）与付费转化率（%）',
+      predictInputMode: 'percent',
+      showPayRateInput: true,
+      showSsrMetricsDetail: true,
+      offerPlaceholder: '写清核心卖点、交付形态与解决的具体痛点（请自己撰写，AI 不会代写）……',
+      audiencePlaceholder: '比如：初二走读生、校门口通勤家长、班委等分层人群',
     },
     prompts: {
       explain: 'prompt-explain',

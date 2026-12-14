@@ -5,12 +5,17 @@ import type {
   BuildVersionRecord,
   EvidenceReceiptRecord,
   ExamCaseItem,
+  PanelCalibrateRequest,
+  PanelCalibrateResponse,
+  PanelSimulateRequest,
+  PanelSimulateResponse,
   PredictionActualItem,
   PredictionItem,
   PredictionRecord,
   PromptBlocks,
   PublicReceiptView,
   RealPersonTwin,
+  SimulatedConsumerReaction,
   StanceLevel,
   ToolCardSpec,
   TwinChatMessage,
@@ -1133,5 +1138,247 @@ export function runMockToolChain(params: {
     status: 'ok',
     trace,
     finalOutput: `【工具返回】已模拟存入记录「${title}」（备注：${String(parsed.note ?? '无')}），未触碰真实系统。`,
+  };
+}
+
+// ==================== Module C.5: 多消费者试卖沙盘 + SSR 意愿映射 + 真人实测对撞校准 ====================
+
+async function parseErrorDetail(res: Response, fallback: string): Promise<string> {
+  try {
+    const raw = (await res.json()) as {
+      error?: { message?: string } | string;
+      message?: string;
+    };
+    if (typeof raw.error === 'string' && raw.error) return raw.error;
+    if (raw.error && typeof raw.error === 'object' && raw.error.message) return raw.error.message;
+    if (raw.message) return raw.message;
+  } catch {
+    // 非 JSON 错误体忽略
+  }
+  return `${fallback}（状态码 ${res.status}）`;
+}
+
+/**
+ * 调用导师服务 POST /panel/simulate（严格遵循非静默降级原则：连接失败直接抛出清晰温和提示，绝不伪造已入库数据）
+ */
+export async function runConsumerPanelSimulate(
+  req: PanelSimulateRequest,
+): Promise<PanelSimulateResponse> {
+  let res: Response;
+  try {
+    res = await fetch(`${TUTOR_API_URL}/panel/simulate`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(req),
+    });
+  } catch {
+    throw new Error(
+      `暂未连接到试卖沙盘后端（${TUTOR_API_URL}），请确认导师服务已启动后再试；本次未生成模拟记录。`,
+    );
+  }
+
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res, '试卖沙盘推演暂时无法完成');
+    throw new Error(detail);
+  }
+
+  const data = (await res.json()) as PanelSimulateResponse;
+  return {
+    ...data,
+    is_simulated: true,
+    evidence_eligible: false,
+    personas: Array.isArray(data.personas) ? data.personas : [],
+  };
+}
+
+/**
+ * 调用导师服务 POST /panel/calibrate（真人实测对撞校准，非静默降级）
+ */
+export async function calibrateConsumerPanel(
+  req: PanelCalibrateRequest,
+): Promise<PanelCalibrateResponse> {
+  let res: Response;
+  try {
+    res = await fetch(`${TUTOR_API_URL}/panel/calibrate`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(req),
+    });
+  } catch {
+    throw new Error(
+      `暂未连接到校准服务（${TUTOR_API_URL}），请确认导师服务在线后再提交真人实测对撞。`,
+    );
+  }
+
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res, '真人实测对撞校准暂时无法完成');
+    throw new Error(detail);
+  }
+
+  return (await res.json()) as PanelCalibrateResponse;
+}
+
+/**
+ * 仅在显式开启离线演示开关（VITE_DEMO_CONTENT=1）时供本地演示的试卖沙盘生成器，绝不用于生产失败降级。
+ */
+export function runOfflineDemoPanelSimulate(
+  req: PanelSimulateRequest,
+  cohortSize: number,
+): PanelSimulateResponse {
+  const ghostwritePattern = /(帮我|替我|直接).*(写|生成|想一个|做个).*(方案|卖点|计划|产品|点子)/;
+  if (ghostwritePattern.test(req.offer_summary)) {
+    return {
+      ok: true,
+      refused_ghostwrite: true,
+      coach_prompt:
+        '试卖沙盘只能帮你听“小顾客怎么挑刺”，不能替你编方案哦。试着先用你自己的话写 1 句：你要做什么给谁用？',
+      is_simulated: true,
+      evidence_eligible: false,
+      personas: [],
+      summary: {
+        cohort_size: cohortSize,
+        simulated_try_rate: 0,
+        simulated_pay_rate: 0,
+        kid_predicted_try_rate: req.kid_predicted_try_rate,
+        kid_predicted_pay_rate: req.kid_predicted_pay_rate,
+        prediction_optimism_gap: 0,
+        price_cliff: null,
+        price_curve: [],
+        top_objections: [],
+        actionable_real_world_tasks: [],
+        disclaimer: 'AI 试卖预测 · 待真人实测对撞（不可充当量规证据）',
+      },
+    };
+  }
+
+  const askPrice = Math.max(0, Number(req.ask_price ?? 10));
+  const archetypes = [
+    { name: '乐乐', archetype: '赶早自习同学', age: '10岁', budget: '零花钱 5-10 元' },
+    { name: '陈妈妈', archetype: '精打细算家长', age: '39岁', budget: '看重卫生与性价比' },
+    { name: '小航', archetype: '爱尝鲜同桌', age: '11岁', budget: '愿意先免费试' },
+    { name: '周同学', archetype: '挑剔班委', age: '14岁', budget: '怕麻烦、怕尴尬' },
+    { name: '林爸爸', archetype: '理性通勤家长', age: '42岁', budget: '看重省时 15 元内' },
+    { name: '小晴', archetype: '社恐走读生', age: '13岁', budget: '注重隐私不尴尬' },
+    { name: '阿凯', archetype: '运动社团成员', age: '14岁', budget: '只在急用时掏钱' },
+    { name: '李奶奶', archetype: '接送长辈', age: '65岁', budget: '习惯原有做法' },
+    { name: '高同学', archetype: '价格敏感学生', age: '15岁', budget: '超 8 元直接放弃' },
+    { name: '吴老师', archetype: '关注秩序班主任', age: '34岁', budget: '关心不添乱与安全' },
+    { name: '小豆', archetype: '三分钟热度同学', age: '12岁', budget: '新鲜劲过得快' },
+    { name: '赵妈妈', archetype: '口碑跟风家长', age: '37岁', budget: '先看别人用完反馈' },
+  ];
+
+  const anchors = req.real_twins ?? [];
+  const personas: SimulatedConsumerReaction[] = Array.from({ length: cohortSize }).map((_, idx) => {
+    const base = archetypes[idx % archetypes.length];
+    const anchor = idx < anchors.length ? anchors[idx] : null;
+    const maxPrice = Math.max(3, Math.round(6 + ((idx * 5) % 18)));
+    const payProb = Number(Math.max(0.06, Math.min(0.85, maxPrice >= askPrice ? 0.58 - idx * 0.03 : 0.16)).toFixed(2));
+    const tryProb = Number(Math.max(payProb, Math.min(0.92, 0.72 - idx * 0.04)).toFixed(2));
+    const intent_tier: SimulatedConsumerReaction['intent_tier'] =
+      payProb >= 0.65
+        ? 'strong_buy'
+        : payProb >= 0.42
+          ? 'pay_small'
+          : tryProb >= 0.5
+            ? 'try_free'
+            : tryProb >= 0.3
+              ? 'hesitant'
+              : 'reject';
+
+    return {
+      persona_id: `demo-p-${idx + 1}`,
+      display_name: anchor ? anchor.persona_label : base.name,
+      archetype: anchor ? '已访谈真人分身锚点' : base.archetype,
+      age_label: base.age,
+      budget_label: base.budget,
+      source: anchor ? 'real_twin_anchor' : 'synthetic_persona',
+      gut_reaction: anchor
+        ? `听上去有意思，但结合我之前提过的痛点，如果现场拿取不够顺手我还是会犹豫。`
+        : idx % 3 === 0
+          ? `东西听起来挺实用，不过如果标价 ${askPrice} 元，我会先观望一下值不值。`
+          : idx % 3 === 1
+            ? `免费试一次可以，但让我马上掏钱还得看实际用起来方不方便。`
+            : `我平时已经习惯老办法了，除非比现在省事很多，不然不会专门换。`,
+      concrete_objection:
+        idx % 3 === 0
+          ? `定价 ¥${askPrice} 偏高，超出心理上限 ¥${maxPrice}`
+          : idx % 3 === 1
+            ? '担心真实使用步骤太繁琐、坚持不了三天'
+            : '看不到可靠卫生或隐私保障，不敢轻易尝试',
+      falsification_question:
+        idx % 3 === 0
+          ? `如果把价格降到 ¥${Math.max(2, Math.floor(askPrice * 0.6))} 或先试后付，你当场愿意掏钱吗？`
+          : `上次你遇到这个麻烦时，最怕花时间在哪一步？`,
+      intent_tier,
+      try_prob: tryProb,
+      pay_prob: payProb,
+      max_willing_price: maxPrice,
+    };
+  });
+
+  const simTry = Number(
+    (personas.reduce((acc, p) => acc + p.try_prob, 0) / Math.max(1, personas.length)).toFixed(2),
+  );
+  const simPay = Number(
+    (personas.reduce((acc, p) => acc + p.pay_prob, 0) / Math.max(1, personas.length)).toFixed(2),
+  );
+  const basePrices = [0, 5, 8, 10, 15, 20, 30];
+  const priceCurve = basePrices.map((price) => ({
+    price,
+    expected_pay_rate: Number(
+      (
+        personas.filter((p) => p.max_willing_price >= price).length / Math.max(1, personas.length)
+      ).toFixed(2),
+    ),
+  }));
+
+  return {
+    ok: true,
+    is_simulated: true,
+    evidence_eligible: false,
+    personas,
+    summary: {
+      cohort_size: cohortSize,
+      simulated_try_rate: simTry,
+      simulated_pay_rate: simPay,
+      kid_predicted_try_rate: req.kid_predicted_try_rate,
+      kid_predicted_pay_rate: req.kid_predicted_pay_rate,
+      prediction_optimism_gap: Number((req.kid_predicted_try_rate - simTry).toFixed(2)),
+      price_cliff: 15,
+      price_curve: priceCurve,
+      top_objections: [
+        { reason: '定价超过学生/家长心理预期', count: Math.ceil(cohortSize * 0.42), example_persona: personas[0]?.display_name || '乐乐' },
+        { reason: '担心使用流程繁琐、难以持续', count: Math.ceil(cohortSize * 0.33), example_persona: personas[1]?.display_name || '陈妈妈' },
+        { reason: '缺少真实口碑与卫生/隐私保障', count: Math.max(1, Math.floor(cohortSize * 0.25)), example_persona: personas[2]?.display_name || '小航' },
+      ],
+      actionable_real_world_tasks: [
+        '拿实物草图去问至少 3 位不熟的同学或家长，记下他们最先皱眉的那句话。',
+        '用 2 个不同价格档做真实小额预购测试，观察对方是否真的愿意行动。',
+      ],
+      disclaimer: 'AI 试卖预测 · 待真人实测对撞（不可充当量规证据）',
+    },
+  };
+}
+
+export function runOfflineDemoPanelCalibrate(req: PanelCalibrateRequest): PanelCalibrateResponse {
+  const tested = Math.max(1, req.real_tested_count);
+  const realTry = Number(Math.min(1, Math.max(0, req.real_try_count / tested)).toFixed(2));
+  const realPay = Number(Math.min(1, Math.max(0, req.real_pay_count / tested)).toFixed(2));
+  const ratio = req.simulated_pay_rate > 0 ? realPay / req.simulated_pay_rate : 1;
+  const calibratedCurve = (req.price_curve ?? []).map((pt) => ({
+    price: pt.price,
+    expected_pay_rate: Number(Math.max(0, Math.min(1, pt.expected_pay_rate * (0.5 + 0.5 * ratio))).toFixed(2)),
+  }));
+  return {
+    ok: true,
+    real_try_rate: realTry,
+    real_pay_rate: realPay,
+    kid_vs_real_gap: Number((req.kid_predicted_try_rate - realTry).toFixed(2)),
+    ai_vs_real_gap: Number((req.simulated_try_rate - realTry).toFixed(2)),
+    calibrated_price_curve: calibratedCurve,
+    reality_breaker_unlocked: req.real_tested_count >= 3,
+    badge_label: '现实破壁者 · 用真人实测校准了 AI 预测',
+    reflection_prompt:
+      '对比「我猜的」「AI 沙盘猜的」和「真人实测」三根柱子：哪一条真人原话最出乎你的意料？下一步准备改哪一点？',
   };
 }

@@ -4,19 +4,18 @@ import type { TrackConfig } from '@/config/tracks';
 import { DOMAIN_LABELS, getCardById } from '@/data/contentRegistry';
 import type {
   CardUsageRecord,
+  PanelRunRecord,
   PredictionRecord,
   ProjectRecord,
   StationProgress,
   SubmissionRecord,
   UserAccount,
 } from '@/types/domain';
-import {
-  renderPortfolioLongImage,
-  type LongImageExportResult,
-} from '@/utils/portfolioExport';
-import { IconDoc, IconImage } from '@/components/Icons';
+import type { LongImageExportResult } from '@/utils/portfolioExport';
+import { IconDoc, IconImage, IconShieldCheck } from '@/components/Icons';
 import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
-import { CalibrationCurveSvg } from '@/components/TwinCalibrationPanel';
+import { CalibrationCurveSvg } from '@/components/CalibrationCurveSvg';
+import { CalibrationThreeBars } from '@/components/CalibrationThreeBars';
 import { RadarChart } from '@/components/RadarChart';
 
 export interface PortfolioPageProps {
@@ -27,6 +26,7 @@ export interface PortfolioPageProps {
   submissions: SubmissionRecord[];
   cardUsages: CardUsageRecord[];
   predictions?: PredictionRecord[];
+  panelRuns?: PanelRunRecord[];
 }
 
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({
@@ -37,6 +37,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   submissions,
   cardUsages,
   predictions = [],
+  panelRuns = [],
 }) => {
   const [longImageResult, setLongImageResult] = useState<LongImageExportResult | null>(null);
 
@@ -106,11 +107,17 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
     [predictions],
   );
 
+  const calibratedPanelRuns = useMemo(
+    () => panelRuns.filter((r) => r.status === 'calibrated' && Boolean(r.calibration)),
+    [panelRuns],
+  );
+
   const handleExportPdf = () => {
     window.print();
   };
 
-  const handleExportLongImage = () => {
+  const handleExportLongImage = async () => {
+    const { renderPortfolioLongImage } = await import('@/utils/portfolioExport');
     const activeSpreads = stationSpreads
       .filter((s) => s.subs.length > 0 || s.station <= 2)
       .map((s) => ({
@@ -445,6 +452,64 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           )}
 
           <CalibrationCurveSvg predictions={predictions} />
+
+          {/* Module C.5：若存在已校准的多消费者试卖沙盘记录，同步呈现真人对撞校准摘要卡 */}
+          {calibratedPanelRuns.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {calibratedPanelRuns.map((run) => (
+                <div
+                  key={run.id}
+                  className="section-card sandbox-calibrated-card"
+                  data-testid="portfolio-sandbox-calibration-card"
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <strong className="small">
+                      试卖沙盘 × 真人实测对撞校准（第 {String(run.station).padStart(2, '0')} 站）
+                    </strong>
+                    <span className="chip chip-caution">AI 预测不计入量规证据</span>
+                  </div>
+
+                  {run.calibration?.reality_breaker_unlocked && (
+                    <div className="reality-breaker-badge" data-testid="portfolio-reality-breaker-badge">
+                      <IconShieldCheck size={17} />
+                      <span>
+                        {run.calibration.badge_label || '现实破壁者 · 用真人实测校准了 AI 预测'}
+                      </span>
+                    </div>
+                  )}
+
+                  {run.calibration && (
+                    <CalibrationThreeBars
+                      kidTryRate={run.kid_predicted_try_rate}
+                      simTryRate={run.summary.simulated_try_rate}
+                      realTryRate={run.calibration.real_try_rate}
+                      kidPayRate={run.kid_predicted_pay_rate}
+                      simPayRate={run.summary.simulated_pay_rate}
+                      realPayRate={run.calibration.real_pay_rate}
+                      showPayMetric={trackConfig.consumerSandbox.showPayRateInput}
+                    />
+                  )}
+
+                  {run.real_rejection_quotes && run.real_rejection_quotes.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <div className="xs muted">线下真人实测吐槽原话（宋体 · 真实声音）</div>
+                      {run.real_rejection_quotes.map((q, idx) => (
+                        <div key={idx} className="quote-block">
+                          <span className="quote-text quote-serif" data-testid="portfolio-real-rejection-quote">
+                            “{q}”
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <p className="xs muted">
+                    方案摘要：{run.offer_summary}（实测 {run.real_tested_count ?? 0} 人，试用 {run.real_try_count ?? 0} 人，付费 {run.real_pay_count ?? 0} 人）
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
