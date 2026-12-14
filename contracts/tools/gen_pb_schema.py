@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""生成 contracts/pb_schema.json（PocketBase 0.40.6 集合导入格式，含 D6 升级集合）。
+"""生成 contracts/pb_schema.json（PocketBase 0.40.6 集合导入格式，含 D6 与 C.5 试卖沙盘集合）。
 
 契约以生成出的 contracts/pb_schema.json 为准；修改集合结构或访问规则时更新本脚本再重新生成：
     python3 contracts/tools/gen_pb_schema.py > contracts/pb_schema.json
 
-严格冻结红线：不预留任何 C.5（多分身焦点小组）集合或字段。
+教学底线：evidence 严格排除 practice_transcript 与 panel_simulation；panel_runs 锁定后由 pb_hooks 409 防篡改。
 """
 import json
 
@@ -132,7 +132,7 @@ def base(name, fields, rules, indexes=()):
     }
 
 
-# 合法证据类型（系统常量 FORBIDDEN_EVIDENCE = ["practice_transcript"] 严格排除在外）
+# 合法证据类型（系统常量 FORBIDDEN_EVIDENCE = ["practice_transcript", "panel_simulation"] 严格排除在外）
 EVIDENCE_TYPES = [
     "quote",
     "audio",
@@ -308,7 +308,7 @@ submissions = base(
     ],
 )
 
-# ---------- 5. evidence（硬拦截 practice_transcript；含 D6 回执关联与导师豁免留痕） ----------
+# ---------- 5. evidence（硬拦截 practice_transcript & panel_simulation；含 D6 回执关联与导师豁免留痕） ----------
 evidence = base(
     "evidence",
     [
@@ -335,13 +335,13 @@ evidence = base(
         seen_by("owner"),
         (
             f'{kid_owns} && submission.owner = @request.auth.id && submission.status = "draft"'
-            f' && @request.body.type != "practice_transcript"'
+            f' && @request.body.type != "practice_transcript" && @request.body.type != "panel_simulation"'
             f' && @request.body.receipt_status:isset = false && @request.body.receipt_exempt:isset = false'
         ),
         (
             f'(owner = @request.auth.id && submission.status = "draft"'
             f' && {unchanged("owner", "submission", "type", "receipt_status", "receipt_quote", "receipt_want_score", "receipt_exempt", "receipt_exempt_reason", "receipt_exempt_by")}'
-            f' && @request.body.type != "practice_transcript")'
+            f' && @request.body.type != "practice_transcript" && @request.body.type != "panel_simulation")'
             f' || ({STAFF} && {unchanged("owner", "submission", "type", "section", "item", "text", "speaker", "receipt_status", "receipt_quote", "receipt_want_score")})'
         ),
         f'(owner = @request.auth.id && submission.status = "draft") || {ADMIN}',
@@ -670,6 +670,42 @@ card_usages = base(
     ["CREATE UNIQUE INDEX `idx_{t}_project_station_card` ON `{t}` (`project`, `station`, `card_id`)"],
 )
 
+# ---------- 17. panel_runs（C.5 多消费者分身试卖沙盘记录；锁定后 409 防篡改，仅允许回填实测校准字段） ----------
+panel_runs = base(
+    "panel_runs",
+    [
+        rel("project_id", cid("projects"), required=True, cascade=True),
+        num("station", required=True, min_=1, max_=6, only_int=True),
+        select("track", ["junior", "senior"], required=True),
+        text("offer_summary", required=True, max_=2000),
+        num("ask_price", required=False, min_=0, only_int=False),
+        text("target_audience", required=False, max_=500),
+        num("kid_predicted_try_rate", required=True, min_=0, max_=100, only_int=False),
+        num("kid_predicted_pay_rate", required=False, min_=0, max_=100, only_int=False),
+        text("locked_at", required=True, max_=64),
+        select("status", ["simulated", "calibrated"], required=True),
+        jsonf("personas_json", required=True, max_size=500_000),
+        jsonf("summary_json", required=True, max_size=200_000),
+        num("real_tested_count", required=False, min_=0, only_int=True),
+        num("real_try_count", required=False, min_=0, only_int=True),
+        num("real_pay_count", required=False, min_=0, only_int=True),
+        jsonf("real_receipt_ids", required=False, max_size=50_000),
+        jsonf("calibration_json", required=False, max_size=200_000),
+    ],
+    (
+        seen_by("project_id.owner"),
+        seen_by("project_id.owner"),
+        f'(@request.auth.id != "" && @request.auth.role = "kid" && project_id.owner = @request.auth.id) || {STAFF}',
+        # 允许项目 owner / 导师进入 pb_hooks 校验；篡改任意锁定字段由 server/pb_hooks 返回 HTTP 409
+        f'(project_id.owner = @request.auth.id && {unchanged("project_id")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE INDEX `idx_{t}_project_station` ON `{t}` (`project_id`, `station`)",
+        "CREATE INDEX `idx_{t}_project_status` ON `{t}` (`project_id`, `status`)",
+    ],
+)
+
 # 导入顺序必须先建被引用的集合（builds 自引用放在最后或单独列）
 COLLECTIONS = [
     users,
@@ -688,6 +724,7 @@ COLLECTIONS = [
     mentor_messages,
     content_items,
     card_usages,
+    panel_runs,
 ]
 
 if __name__ == "__main__":

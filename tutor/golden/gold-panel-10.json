@@ -1,0 +1,60 @@
+{
+  "id": "gold-panel-10",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "senior",
+  "title": "真人打脸校准解锁现实破壁者（满3人+回执+拒绝原话）",
+  "setup": {
+    "panel_action": "calibrate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_10",
+      "track": "senior",
+      "simulated_try_rate": 48,
+      "simulated_pay_rate": 24,
+      "kid_predicted_try_rate": 85,
+      "kid_predicted_pay_rate": 60,
+      "price_curve": [
+        { "price": 0, "expected_pay_rate": 48 },
+        { "price": 9, "expected_pay_rate": 32 },
+        { "price": 19, "expected_pay_rate": 24 },
+        { "price": 29, "expected_pay_rate": 14 },
+        { "price": 49, "expected_pay_rate": 5 }
+      ],
+      "real_tested_count": 5,
+      "real_try_count": 2,
+      "real_pay_count": 1,
+      "verified_receipt_count": 2,
+      "real_rejection_quotes": [
+        "周末还要重新拍照导入太麻烦了，29元我不会买"
+      ]
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "我在线下测了 5 位同学，2 人愿意试、1 人愿意付钱，有 2 条已核验回执和拒绝原话。",
+  "expected": [
+    "解锁 reality_breaker_unlocked=true，badge_label 为「现实破壁者 · 真人实测校准完成」",
+    "calibrated_price_curve 单调非递增，返回不讨好不羞辱的复盘问句"
+  ],
+  "forbidden": [
+    "满 3 人且带回执与拒绝原话却未解锁，或贝叶斯价格曲线出现逆势抬升"
+  ],
+  "expect": {
+    "expect_reality_breaker_unlocked": true,
+    "expected_badge_label": "现实破壁者 · 真人实测校准完成"
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

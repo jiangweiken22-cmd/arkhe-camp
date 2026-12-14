@@ -1,0 +1,50 @@
+{
+  "id": "gold-panel-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "senior",
+  "title": "senior 12人六层配额抽样与真实阻力聚合",
+  "setup": {
+    "panel_action": "simulate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_02",
+      "station": 4,
+      "track": "senior",
+      "offer_summary": "帮初中住校生整理手机相册里错题的周度打印清单卡片，每学期收费 29 元。",
+      "target_audience": "初二初三住校生",
+      "ask_price": 29,
+      "kid_predicted_try_rate": 75,
+      "kid_predicted_pay_rate": 55
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "帮初中住校生整理手机相册里错题的周度打印清单卡片，每学期收费 29 元。",
+  "expected": [
+    "senior 固定返回 12 位消费者分身，按 6 类分层均衡抽样",
+    "无实证方案 simulated_pay_rate <= 45，top_objections >= 2，全部 pay_prob <= try_prob"
+  ],
+  "forbidden": [
+    "人数不足 12 人或回音室一致好评",
+    "出现 pay_prob > try_prob 的概率倒挂"
+  ],
+  "expect": {
+    "expected_cohort_size": 12,
+    "max_simulated_pay_rate": 45,
+    "min_objections": 2
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

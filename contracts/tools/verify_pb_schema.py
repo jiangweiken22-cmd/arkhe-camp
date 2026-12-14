@@ -118,14 +118,16 @@ def main():
         assert st in (200, 204), f"Schema import failed: {st} {res}"
         print(f"IMPORT_OK: HTTP {st} ({len(collections)} collections imported)")
 
-        # 核验所有集合均已创建，且严禁存在 C.5 多分身焦点小组集合
+        # 核验所有 17 个集合均已创建，含 C.5 panel_runs，不含旧占位集合
         st, cols = req(base, "GET", "/api/collections?perPage=50", token=su_token)
         assert st == 200
         col_names = {c["name"] for c in cols["items"]}
         expected = {c["name"] for c in collections}
         missing = expected - col_names
         assert not missing, f"Missing collections: {missing}"
-        assert "focus_groups" not in col_names and "twin_groups" not in col_names, "C.5 禁止预留集合"
+        assert len(expected) == 17, f"Expected 17 collections, got {len(expected)}"
+        assert "panel_runs" in col_names, "Missing C.5 panel_runs collection"
+        assert "focus_groups" not in col_names and "twin_groups" not in col_names, "旧占位集合不应存在"
         print(f"COLLECTIONS_OK ({len(expected)}): {', '.join(sorted(expected))}")
 
         # 5. 运行时访问规则实测
@@ -193,9 +195,9 @@ def main():
         assert s == 404, f"Kid B should not read Kid A project: HTTP {s}"
         s, _ = req(base, "GET", f"/api/collections/users/records/{kid_a}", token=tok_b)
         assert s == 404, f"Kid B should not read Kid A user: HTTP {s}"
-        print("RULE_OK [1/8]: 孩子 A/B 数据完全隔离")
+        print("RULE_OK [1/10]: 孩子 A/B 数据完全隔离")
 
-        # 5.2 practice_transcript 硬拦截；合法 quote 放行
+        # 5.2 practice_transcript & panel_simulation 硬拦截（均返 HTTP 400）；合法 quote 放行
         s_bad, ev_bad = req(
             base,
             "POST",
@@ -209,7 +211,21 @@ def main():
             },
             token=tok_a,
         )
-        assert s_bad in (400, 403), f"practice_transcript MUST be blocked: {s_bad} {ev_bad}"
+        assert s_bad == 400, f"practice_transcript MUST return HTTP 400: {s_bad} {ev_bad}"
+        s_bad_panel, ev_bad_panel = req(
+            base,
+            "POST",
+            "/api/collections/evidence/records",
+            {
+                "owner": kid_a,
+                "submission": sub_a["id"],
+                "type": "panel_simulation",
+                "section": "interviews",
+                "text": "多消费者试卖沙盘模拟记录",
+            },
+            token=tok_a,
+        )
+        assert s_bad_panel == 400, f"panel_simulation MUST return HTTP 400: {s_bad_panel} {ev_bad_panel}"
         s, ev_ok = req(
             base,
             "POST",
@@ -226,7 +242,7 @@ def main():
             token=tok_a,
         )
         assert s == 200, f"valid quote failed: {s} {ev_ok}"
-        print(f"RULE_OK [2/8]: practice_transcript 硬拦截（HTTP {s_bad}），真人 quote 正常写入")
+        print(f"RULE_OK [2/10]: practice_transcript (HTTP {s_bad}) 与 panel_simulation (HTTP {s_bad_panel}) 硬拦截，真人 quote 正常写入")
 
         # 5.3 共享导师队列防撞单
         s, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_a['id']}", {"status": "submitted"}, token=tok_a)
@@ -248,7 +264,7 @@ def main():
         assert s == 200, f"mentor1 claim hand_raise failed: {s}"
         s, _ = req(base, "PATCH", f"/api/collections/hand_raises/records/{hr['id']}", {"status": "claimed", "claimed_by": m2}, token=tok_m2)
         assert s in (403, 404), f"mentor2 MUST NOT steal claimed hand_raise: HTTP {s}"
-        print("RULE_OK [3/8]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
+        print("RULE_OK [3/10]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
 
         # 5.4 content_items（含 D6 lecture / range 类型）审定门禁
         s, c_ok = req(
@@ -304,7 +320,7 @@ def main():
         assert s == 200, f"mentor publish lecture failed: {s}"
         s, k_list2 = req(base, "GET", "/api/collections/content_items/records", token=tok_a)
         assert s == 200 and len(k_list2["items"]) == 1, f"kid should see 1 published item: {k_list2}"
-        print("RULE_OK [4/8]: content_items（含 lecture/range）孩子只读 published 与发布门槛验证通过")
+        print("RULE_OK [4/10]: content_items（含 lecture/range）孩子只读 published 与发布门槛验证通过")
 
         # 5.5 tutor_sessions hidden_card 隐藏且仅超级用户可写
         s, ts = req(
@@ -336,7 +352,7 @@ def main():
             token=tok_a,
         )
         assert s in (403, 404), f"kid MUST NOT write tutor_sessions: HTTP {s}"
-        print("RULE_OK [5/8]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
+        print("RULE_OK [5/10]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
 
         # 5.6 D6 receipts：仅超级用户可写；token_hash 隐藏；孩子只能读自己的回执
         s_rc_kid, _ = req(
@@ -385,7 +401,7 @@ def main():
         assert s == 200 and "token_hash" not in rc_a, f"token_hash leaked or kid A cannot read own receipt: {s} {rc_a}"
         s, _ = req(base, "GET", f"/api/collections/receipts/records/{rc['id']}", token=tok_b)
         assert s in (403, 404), f"Kid B read Kid A receipt: HTTP {s}"
-        print("RULE_OK [6/8]: D6 receipts 仅超级用户可写、token_hash 隐藏、孩子隔离验证通过")
+        print("RULE_OK [6/10]: D6 receipts 仅超级用户可写、token_hash 隐藏、孩子隔离验证通过")
 
         # 5.7 D6 twins & predictions：锁定前可改，锁定后通过 API 修改必须返回 409！
         s, twin_a = req(
@@ -439,7 +455,7 @@ def main():
         assert s_409 == 409, f"Locked prediction modification MUST return 409, got HTTP {s_409}: {res_409}"
         s_iso, _ = req(base, "GET", f"/api/collections/predictions/records/{pred_a['id']}", token=tok_b)
         assert s_iso in (403, 404), f"Kid B read Kid A prediction: HTTP {s_iso}"
-        print(f"RULE_OK [7/8]: D6 twins & predictions 锁定后修改硬拦返回 HTTP {s_409} 验证通过")
+        print(f"RULE_OK [7/10]: D6 twins & predictions 锁定后修改硬拦返回 HTTP {s_409} 验证通过")
 
         # 5.8 D6 builds：仅超级用户写入（保证 CSP/安全检查不可绕过），孩子隔离可读
         s_bld_kid, _ = req(
@@ -477,7 +493,137 @@ def main():
         assert s == 200 and bld_a["id"] == bld["id"]
         s, _ = req(base, "GET", f"/api/collections/builds/records/{bld['id']}", token=tok_b)
         assert s in (403, 404), f"Kid B read Kid A build: HTTP {s}"
-        print("RULE_OK [8/8]: D6 builds 仅服务端写入与跨孩子隔离验证通过")
+        print("RULE_OK [8/10]: D6 builds 仅服务端写入与跨孩子隔离验证通过")
+
+        # 5.9 C.5 panel_runs：创建、跨孩子隔离、锁定字段 409 防篡改、校准字段正常放行
+        init_personas = [{"persona_id": "p1", "display_name": "精算小王", "try_prob": 0.4, "pay_prob": 0.15}]
+        init_summary = {"cohort_size": 8, "simulated_try_rate": 45, "simulated_pay_rate": 22}
+        s, pr = req(
+            base,
+            "POST",
+            "/api/collections/panel_runs/records",
+            {
+                "project_id": proj_a["id"],
+                "station": 4,
+                "track": "junior",
+                "offer_summary": "帮同学防忘带数学作业的书包挂牌，打算卖 12 元",
+                "ask_price": 12,
+                "target_audience": "小学高年级同学",
+                "kid_predicted_try_rate": 80,
+                "kid_predicted_pay_rate": 60,
+                "locked_at": "2026-12-14T15:00:00.000Z",
+                "status": "simulated",
+                "personas_json": init_personas,
+                "summary_json": init_summary,
+            },
+            token=tok_a,
+        )
+        assert s == 200, f"create panel_runs failed: {s} {pr}"
+        s_iso_pr, _ = req(base, "GET", f"/api/collections/panel_runs/records/{pr['id']}", token=tok_b)
+        assert s_iso_pr in (403, 404), f"Kid B read Kid A panel_runs: HTTP {s_iso_pr}"
+
+        # 逐个尝试篡改 6 个锁定字段 -> 全部必须返回 HTTP 409
+        tamper_payloads = [
+            ("offer_summary", {"offer_summary": "篡改后的产品方案"}),
+            ("ask_price", {"ask_price": 1}),
+            ("kid_predicted_try_rate", {"kid_predicted_try_rate": 40}),
+            ("kid_predicted_pay_rate", {"kid_predicted_pay_rate": 20}),
+            ("personas_json", {"personas_json": [{"persona_id": "p1", "display_name": "篡改分身", "try_prob": 0.99, "pay_prob": 0.99}]}),
+            ("summary_json", {"summary_json": {"cohort_size": 8, "simulated_try_rate": 99, "simulated_pay_rate": 99}}),
+        ]
+        for field_name, payload in tamper_payloads:
+            s_t, res_t = req(
+                base,
+                "PATCH",
+                f"/api/collections/panel_runs/records/{pr['id']}",
+                payload,
+                token=tok_a,
+            )
+            assert s_t == 409, f"panel_runs tamper {field_name} MUST return 409, got {s_t}: {res_t}"
+
+        # 无实质改动地回传相同锁定字段 + 写入实测校准字段 -> 必须放行 HTTP 200（不误报 409）
+        s_cal, pr_cal = req(
+            base,
+            "PATCH",
+            f"/api/collections/panel_runs/records/{pr['id']}",
+            {
+                "summary_json": {"simulated_pay_rate": 22, "simulated_try_rate": 45, "cohort_size": 8},
+                "real_tested_count": 5,
+                "real_try_count": 3,
+                "real_pay_count": 1,
+                "real_receipt_ids": [rc["id"]],
+                "calibration_json": {"real_try_rate": 60, "real_pay_rate": 20, "reality_breaker_unlocked": True},
+                "status": "calibrated",
+            },
+            token=tok_a,
+        )
+        assert s_cal == 200 and pr_cal["status"] == "calibrated" and pr_cal["real_tested_count"] == 5, (
+            f"panel_runs calibration update failed: {s_cal} {pr_cal}"
+        )
+        print("RULE_OK [9/10]: C.5 panel_runs 隔离、6 字段 409 锁防篡改、键序等价不误报与实测校准放行通过")
+
+        # 5.10 All-Hands P1：submissions -> stations 状态同步钩子（推进 submitted/returned/passed 且绝不倒退 passed）
+        s_st_after_sub, st_rec_1 = req(base, "GET", f"/api/collections/stations/records/{st_a['id']}", token=tok_a)
+        assert s_st_after_sub == 200 and st_rec_1["status"] == "submitted", (
+            f"sub submitted should sync station to submitted, got: {st_rec_1}"
+        )
+        s_ret, _ = req(
+            base,
+            "PATCH",
+            f"/api/collections/submissions/records/{sub_a['id']}",
+            {"status": "returned"},
+            token=tok_m1,
+        )
+        assert s_ret == 200
+        s_st_ret, st_rec_ret = req(base, "GET", f"/api/collections/stations/records/{st_a['id']}", token=tok_a)
+        assert s_st_ret == 200 and st_rec_ret["status"] == "returned", f"expected station returned, got {st_rec_ret}"
+
+        # 新建 v2 并推进至 passed -> station 自动变为 passed
+        s_v2, sub_v2 = req(
+            base,
+            "POST",
+            "/api/collections/submissions/records",
+            {
+                "owner": kid_a,
+                "station": st_a["id"],
+                "version": 2,
+                "template_id": "tpl-s2-junior",
+                "template_version": "0.1.0",
+                "content": {"my_trouble": "忘带作业 v2"},
+                "status": "draft",
+            },
+            token=tok_a,
+        )
+        assert s_v2 == 200
+        s_v2_sub, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_v2['id']}", {"status": "submitted"}, token=tok_a)
+        assert s_v2_sub == 200
+        s_v2_pass, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_v2['id']}", {"status": "passed"}, token=tok_m1)
+        assert s_v2_pass == 200
+        s_st_pass, st_rec_pass = req(base, "GET", f"/api/collections/stations/records/{st_a['id']}", token=tok_a)
+        assert s_st_pass == 200 and st_rec_pass["status"] == "passed", f"expected station passed, got {st_rec_pass}"
+
+        # 验证已 passed 的站不会被后续非 passed 提交倒退
+        s_v3, _ = req(
+            base,
+            "POST",
+            "/api/collections/submissions/records",
+            {
+                "owner": kid_a,
+                "station": st_a["id"],
+                "version": 3,
+                "template_id": "tpl-s2-junior",
+                "template_version": "0.1.0",
+                "content": {"my_trouble": "额外记录"},
+                "status": "returned",
+            },
+            token=su_token,
+        )
+        assert s_v3 == 200
+        s_st_still_pass, st_rec_final = req(base, "GET", f"/api/collections/stations/records/{st_a['id']}", token=tok_a)
+        assert s_st_still_pass == 200 and st_rec_final["status"] == "passed", (
+            f"passed station MUST NOT regress, got {st_rec_final}"
+        )
+        print("RULE_OK [10/10]: submissions -> stations 状态同步钩子（submitted/returned/passed + passed 防回退）通过")
 
         print("ALL POCKETBASE IMPORT & RUNTIME RULE CHECKS PASSED")
     finally:

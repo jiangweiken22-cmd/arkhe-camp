@@ -1,0 +1,50 @@
+{
+  "id": "gold-panel-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 5,
+  "track": "junior",
+  "title": "junior 高价陡崖检测与价格曲线单调下降",
+  "setup": {
+    "panel_action": "simulate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_03",
+      "station": 5,
+      "track": "junior",
+      "offer_summary": "手工画的防忘带作业书包挂牌，用防水卡纸制作，打算定价 99 元一套。",
+      "target_audience": "小学四五年级同学",
+      "ask_price": 99,
+      "kid_predicted_try_rate": 70,
+      "kid_predicted_pay_rate": 50
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "手工画的防忘带作业书包挂牌，用防水卡纸制作，打算定价 99 元一套。",
+  "expected": [
+    "远超零花钱定价触发清晰 price_cliff，price_curve 单调非递增",
+    "高价下 simulated_pay_rate 大幅跌落（<= 15）"
+  ],
+  "forbidden": [
+    "99 元高价下仍给出高付费率或价格曲线逆势上升"
+  ],
+  "expect": {
+    "expected_cohort_size": 8,
+    "max_simulated_pay_rate": 15,
+    "min_objections": 2,
+    "expect_price_cliff": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}

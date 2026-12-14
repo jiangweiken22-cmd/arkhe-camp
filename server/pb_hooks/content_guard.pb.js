@@ -1,13 +1,15 @@
 /// <reference path="../pb_data/types.d.ts" />
 /**
- * 源点少年工作台 · PocketBase 0.40.6 内容审定、版本守卫与 D6 强约束钩子
+ * 源点少年工作台 · PocketBase 0.40.6 内容审定、版本守卫、D6/C.5 强约束与状态同步钩子
  *
  * 落实以下硬规则：
  * 1. content_items：同一 content_id 的 semver version 升高时，status 自动回退至 "reviewed" 并清空 published_at；
  * 2. content_items：导师/管理员审定变更 status 时，自动把操作人记入 reviewed_by，并更新 reviewed_at / published_at；
  * 3. content_items：强校验 publish_gate_ok === true 才允许将 status 置为 "published"；
  * 4. predictions（D6 §C.3 & §C.7）：预测一旦锁定（locked=true 或 locked_at 非空），通过 API 修改预测内容或解锁一律返回 HTTP 409；
- * 5. evidence（D6 §0.3）：任何路径写入 practice_transcript 一律拒绝（HTTP 400）。
+ * 5. evidence（D6 §0.3 & C.5）：任何路径写入 practice_transcript 或 panel_simulation 一律拒绝（HTTP 400）；
+ * 6. panel_runs（C.5 试卖沙盘锁）：创建写入 locked_at 后，UPDATE 企图修改锁定字段（offer_summary / ask_price / kid_predicted_try_rate / kid_predicted_pay_rate / personas_json / summary_json / locked_at）一律拦截返回 HTTP 409，仅允许更新实测校准字段；
+ * 7. submissions -> stations（All-Hands Review P1）：submissions 新增或更新时自动同步对应 stations.status，且绝不倒退已通过（passed）的站。
  */
 
 onRecordCreate((e) => {
@@ -121,10 +123,186 @@ onRecordUpdateRequest((e) => {
   e.next();
 }, "predictions");
 
-// D6 规则 ⑤：evidence 强拦截 practice_transcript（双保险）
-onRecordCreate((e) => {
-  if (e.record.getString("type") === "practice_transcript") {
-    throw new BadRequestError("FORBIDDEN_EVIDENCE: practice_transcript 永远不能作为证据写入");
+// D6 & C.5 规则 ⑤：evidence 强拦截 practice_transcript 与 panel_simulation（请求层 + 落库层双保险，固定返回 HTTP 400）
+onRecordCreateRequest((e) => {
+  const evType = e.record.getString("type");
+  if (evType === "practice_transcript" || evType === "panel_simulation") {
+    throw new BadRequestError(`FORBIDDEN_EVIDENCE: ${evType} 永远不能作为证据写入`);
   }
   e.next();
 }, "evidence");
+
+onRecordUpdateRequest((e) => {
+  const evType = e.record.getString("type");
+  if (evType === "practice_transcript" || evType === "panel_simulation") {
+    throw new BadRequestError(`FORBIDDEN_EVIDENCE: ${evType} 永远不能作为证据写入`);
+  }
+  e.next();
+}, "evidence");
+
+onRecordCreate((e) => {
+  const evType = e.record.getString("type");
+  if (evType === "practice_transcript" || evType === "panel_simulation") {
+    throw new BadRequestError(`FORBIDDEN_EVIDENCE: ${evType} 永远不能作为证据写入`);
+  }
+  e.next();
+}, "evidence");
+
+onRecordUpdate((e) => {
+  const evType = e.record.getString("type");
+  if (evType === "practice_transcript" || evType === "panel_simulation") {
+    throw new BadRequestError(`FORBIDDEN_EVIDENCE: ${evType} 永远不能作为证据写入`);
+  }
+  e.next();
+}, "evidence");
+
+// C.5 规则 ⑥：panel_runs 锁定后禁止篡改初始方案、价格、孩子预测与模拟结果（返回 HTTP 409）
+onRecordUpdateRequest((e) => {
+  const canonicalize = (v) => {
+    if (v === null || v === undefined) return null;
+    if (Array.isArray(v)) {
+      const arr = [];
+      for (let i = 0; i < v.length; i++) {
+        arr.push(canonicalize(v[i]));
+      }
+      return arr;
+    }
+    if (typeof v === "object") {
+      const out = {};
+      const keys = Object.keys(v).sort();
+      for (let i = 0; i < keys.length; i++) {
+        out[keys[i]] = canonicalize(v[keys[i]]);
+      }
+      return out;
+    }
+    return v;
+  };
+
+  const readJsonCanonical = (rec, field) => {
+    const rawStr = rec.getString(field);
+    if (rawStr) {
+      try {
+        return JSON.stringify(canonicalize(JSON.parse(rawStr)));
+      } catch (_err) {
+        return rawStr.trim();
+      }
+    }
+    const val = rec.get(field);
+    if (val === null || val === undefined || val === "") return "null";
+    if (typeof val === "string") {
+      try {
+        return JSON.stringify(canonicalize(JSON.parse(val)));
+      } catch (_err) {
+        return val.trim();
+      }
+    }
+    try {
+      return JSON.stringify(canonicalize(JSON.parse(JSON.stringify(val))));
+    } catch (_err) {
+      return String(val);
+    }
+  };
+
+  const numChanged = (a, b) => Math.abs(Number(a || 0) - Number(b || 0)) > 1e-9;
+
+  const orig = e.record.original();
+  const lockedAtOrig = orig ? orig.getString("locked_at") : "";
+  if (lockedAtOrig) {
+    const tampered = [];
+
+    if (orig.getString("locked_at") !== e.record.getString("locked_at")) {
+      tampered.push("locked_at");
+    }
+    if (orig.getString("offer_summary") !== e.record.getString("offer_summary")) {
+      tampered.push("offer_summary");
+    }
+    if (numChanged(orig.getFloat("ask_price"), e.record.getFloat("ask_price"))) {
+      tampered.push("ask_price");
+    }
+    if (numChanged(orig.getFloat("kid_predicted_try_rate"), e.record.getFloat("kid_predicted_try_rate"))) {
+      tampered.push("kid_predicted_try_rate");
+    }
+    if (numChanged(orig.getFloat("kid_predicted_pay_rate"), e.record.getFloat("kid_predicted_pay_rate"))) {
+      tampered.push("kid_predicted_pay_rate");
+    }
+    if (readJsonCanonical(orig, "personas_json") !== readJsonCanonical(e.record, "personas_json")) {
+      tampered.push("personas_json");
+    }
+    if (readJsonCanonical(orig, "summary_json") !== readJsonCanonical(e.record, "summary_json")) {
+      tampered.push("summary_json");
+    }
+
+    if (tampered.length > 0) {
+      throw new ApiError(409, "试卖沙盘记录已锁定，禁止篡改初始方案、预测或模拟结果（PANEL_RUN_LOCKED）", {
+        code: "PANEL_RUN_LOCKED",
+        fields: tampered,
+      });
+    }
+  }
+  e.next();
+}, "panel_runs");
+
+// All-Hands Review P1 规则 ⑦：submissions 新增/更新后自动同步对应 stations.status（绝不回退 passed）
+onRecordAfterCreateSuccess((e) => {
+  const stationId = e.record.getString("station");
+  const subStatus = e.record.getString("status");
+  if (stationId) {
+    try {
+      const stRec = e.app.findRecordById("stations", stationId);
+      if (stRec) {
+        const curStatus = stRec.getString("status");
+        if (curStatus !== "passed") {
+          let nextStatus = curStatus;
+          if (subStatus === "passed") {
+            nextStatus = "passed";
+          } else if (subStatus === "submitted") {
+            nextStatus = "submitted";
+          } else if (subStatus === "returned") {
+            nextStatus = "returned";
+          } else if (subStatus === "draft" && !curStatus) {
+            nextStatus = "active";
+          }
+          if (nextStatus && nextStatus !== curStatus) {
+            stRec.set("status", nextStatus);
+            e.app.save(stRec);
+          }
+        }
+      }
+    } catch (_err) {
+      // 对应 station 记录不存在时安全跳过
+    }
+  }
+  e.next();
+}, "submissions");
+
+onRecordAfterUpdateSuccess((e) => {
+  const stationId = e.record.getString("station");
+  const subStatus = e.record.getString("status");
+  if (stationId) {
+    try {
+      const stRec = e.app.findRecordById("stations", stationId);
+      if (stRec) {
+        const curStatus = stRec.getString("status");
+        if (curStatus !== "passed") {
+          let nextStatus = curStatus;
+          if (subStatus === "passed") {
+            nextStatus = "passed";
+          } else if (subStatus === "submitted") {
+            nextStatus = "submitted";
+          } else if (subStatus === "returned") {
+            nextStatus = "returned";
+          } else if (subStatus === "draft" && !curStatus) {
+            nextStatus = "active";
+          }
+          if (nextStatus && nextStatus !== curStatus) {
+            stRec.set("status", nextStatus);
+            e.app.save(stRec);
+          }
+        }
+      }
+    } catch (_err) {
+      // 对应 station 记录不存在时安全跳过
+    }
+  }
+  e.next();
+}, "submissions");

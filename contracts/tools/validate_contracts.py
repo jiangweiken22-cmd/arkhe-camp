@@ -27,7 +27,7 @@ REPO_ROOT = CONTRACTS_DIR.parent
 CONTENT_SCHEMA_DIR = CONTRACTS_DIR / "content"
 EXAMPLES_DIR = CONTENT_SCHEMA_DIR / "examples"
 
-FORBIDDEN_EVIDENCE = {"practice_transcript"}
+FORBIDDEN_EVIDENCE = {"practice_transcript", "panel_simulation"}
 CANONICAL_AI_TOOLS = {
     "造物台·拼提示词",
     "造物台·对照实验",

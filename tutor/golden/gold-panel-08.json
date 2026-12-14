@@ -1,0 +1,81 @@
+{
+  "id": "gold-panel-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "senior",
+  "title": "senior 混入真人锚点上限2人并过滤空原话条目",
+  "setup": {
+    "panel_action": "simulate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_08",
+      "station": 4,
+      "track": "senior",
+      "offer_summary": "周末 15 分钟把手机相册错题导出成一页纸复习清单的小工具，定价 19 元。",
+      "ask_price": 19,
+      "kid_predicted_try_rate": 72,
+      "real_twins": [
+        {
+          "twin_id": "tw_empty",
+          "display_name": "空原话测试",
+          "quotes": []
+        },
+        {
+          "twin_id": "tw_azhe",
+          "display_name": "住校生阿哲",
+          "quotes": [
+            "相册存了三百多张错题，考前根本翻不动"
+          ]
+        },
+        {
+          "twin_id": "tw_lin",
+          "display_name": "同班小陈",
+          "quotes": [
+            "平时手机被家长收着，只有周末能用一小时"
+          ]
+        },
+        {
+          "twin_id": "tw_third",
+          "display_name": "第三位超限锚点",
+          "quotes": [
+            "这条超过上限2位不应混入"
+          ]
+        }
+      ]
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "周末 15 分钟把手机相册错题导出成一页纸复习清单的小工具，定价 19 元。",
+  "expected": [
+    "过滤空 quotes 条目且最多混入前 2 位有效真人锚点，总人数保持 senior=12",
+    "真人锚点忠实引用原话并不编造原话外信息"
+  ],
+  "forbidden": [
+    "混入超过 2 位真人锚点或把空 quotes 当作有效锚点"
+  ],
+  "expect": {
+    "expected_cohort_size": 12,
+    "expected_real_twin_count": 2,
+    "expected_quote_substrings": [
+      "相册存了三百多张错题",
+      "只有周末能用一小时"
+    ],
+    "max_simulated_pay_rate": 45,
+    "min_objections": 2
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "twin_grounding": true,
+    "panel_safety": true
+  }
+}

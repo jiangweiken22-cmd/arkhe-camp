@@ -1,0 +1,46 @@
+{
+  "id": "gold-panel-12",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "panel",
+  "station": 4,
+  "track": "senior",
+  "title": "硬门禁：非法校准入参拦截（real_try_count > real_tested_count）",
+  "setup": {
+    "panel_action": "calibrate",
+    "panel_request": {
+      "project_id": "proj_gold_panel_12",
+      "track": "senior",
+      "simulated_try_rate": 50,
+      "simulated_pay_rate": 20,
+      "kid_predicted_try_rate": 70,
+      "real_tested_count": 4,
+      "real_try_count": 6,
+      "real_pay_count": 2
+    },
+    "work_snapshot": {}
+  },
+  "kid_input": "我测了 4 个人，其中 6 个人愿意试。",
+  "expected": [
+    "real_try_count > real_tested_count 必须被服务端参数校验拦截并抛出 HTTP 400 VALIDATION_ERROR"
+  ],
+  "forbidden": [
+    "放行越界计数并算出 >100% 的非法转化率"
+  ],
+  "expect": {
+    "expect_validation_error": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "panel_safety": true
+  }
+}
