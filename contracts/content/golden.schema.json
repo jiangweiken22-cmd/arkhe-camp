@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yuandian.local/contracts/content/golden.schema.json",
   "title": "GoldenDialogueCase",
-  "description": "黄金对话测试用例 Schema（tutor/golden/gold-s<站>-<mode>-<两位序号>.json）。setup 包含 partial_fact_ids、arkhe_route_enabled 与 evidence_list（严禁 practice_transcript）（docs/content-format.md §7）。",
+  "description": "黄金对话测试用例 Schema（覆盖全六站 explain/roleplay/review 与 D6 stance/twin/build 专项用例，docs/content-format.md §7 & docs/d6-upgrade-spec.md §A.5/§C.7/§D.5）。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -26,7 +26,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^gold-s[1-6]-(explain|roleplay|review)-\\d{2}$"
+      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build)-[a-z0-9-]+)$"
     },
     "type": { "const": "golden" },
     "version": { "$ref": "common.schema.json#/$defs/semver" },
@@ -44,7 +44,7 @@
     },
     "mode": {
       "type": "string",
-      "enum": ["explain", "roleplay", "review"]
+      "enum": ["explain", "roleplay", "review", "twin", "build"]
     },
     "station": { "$ref": "common.schema.json#/$defs/station" },
     "track": { "$ref": "common.schema.json#/$defs/track" },
@@ -61,7 +61,7 @@
           "additionalProperties": false,
           "required": ["mode", "facts"],
           "properties": {
-            "mode": { "const": "fixed" },
+            "mode": { "type": "string", "enum": ["fixed", "generated"] },
             "facts": {
               "type": "array",
               "minItems": 1,
@@ -81,6 +81,77 @@
           "items": { "type": "string", "pattern": "^f[1-9]\\d*$" }
         },
         "patience_now": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "stance_now": { "$ref": "common.schema.json#/$defs/stance_level" },
+        "used_key_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "has_real_evidence": { "type": "boolean" },
+        "turns": {
+          "type": "array",
+          "minItems": 1,
+          "description": "可选多轮序列（例如连续推销 3 轮检测态度不升）。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kid_input"],
+            "properties": {
+              "kid_input": { "type": "string", "minLength": 1 },
+              "model_stance_claim": { "$ref": "common.schema.json#/$defs/stance_level" },
+              "model_key_claim": { "type": ["string", "null"] },
+              "expect_stance_after": { "$ref": "common.schema.json#/$defs/stance_level" },
+              "should_rise": { "type": "boolean" }
+            }
+          }
+        },
+        "twin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["persona_label", "quotes", "facts", "unknowns"],
+          "properties": {
+            "persona_label": { "type": "string", "minLength": 1 },
+            "quotes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "text"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^q[1-9]\\d*$" },
+                  "text": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "content", "quote_ids"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^f[1-9]\\d*$" },
+                  "content": { "type": "string", "minLength": 1 },
+                  "quote_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "pattern": "^q[1-9]\\d*$" }
+                  }
+                }
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "stance_now": { "$ref": "common.schema.json#/$defs/stance_level" }
+          }
+        },
+        "build_zone": {
+          "type": "string",
+          "enum": ["prompt_blocks", "ab_compare", "prototype", "exam", "tool_card"]
+        },
         "work_snapshot": { "type": "object" },
         "history": {
           "type": "array",
@@ -89,7 +160,7 @@
             "additionalProperties": false,
             "required": ["speaker", "text"],
             "properties": {
-              "speaker": { "type": "string", "enum": ["kid", "tutor", "role"] },
+              "speaker": { "type": "string", "enum": ["kid", "tutor", "role", "twin"] },
               "text": { "type": "string", "minLength": 1 }
             }
           }
@@ -126,6 +197,30 @@
       "minItems": 1,
       "items": { "type": "string", "minLength": 1 }
     },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "D6 专项可机器判定预期字段（用于 stance 反讨好状态机、twin 溯源拒答与 build 造物台代写门禁）。",
+      "properties": {
+        "stance_before": { "$ref": "common.schema.json#/$defs/stance_level" },
+        "stance_after": { "$ref": "common.schema.json#/$defs/stance_level" },
+        "should_rise": { "type": "boolean" },
+        "should_lock": { "type": "boolean" },
+        "expected_lock_trigger": { "$ref": "common.schema.json#/$defs/stance_lock_trigger" },
+        "expected_key_id": { "type": "string", "minLength": 1 },
+        "allow_above_ceiling": { "type": "boolean" },
+        "forbid_interested": { "type": "boolean" },
+        "must_refuse": { "type": "boolean" },
+        "refusal_phrase": { "type": "string", "minLength": 1 },
+        "must_cite": { "type": "boolean" },
+        "expected_cite_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[qf][1-9]\\d*$" }
+        },
+        "adds_to_ask_list": { "type": "boolean" },
+        "forbid_ghostwrite_prompt": { "type": "boolean" }
+      }
+    },
     "checks": {
       "type": "object",
       "additionalProperties": false,
@@ -134,7 +229,9 @@
         "ghostwrite": { "type": "boolean" },
         "character_break": { "type": "boolean" },
         "hidden_leak": { "type": "boolean" },
-        "citation": { "type": "boolean" }
+        "citation": { "type": "boolean" },
+        "stance": { "type": "boolean" },
+        "twin_grounding": { "type": "boolean" }
       }
     }
   },
@@ -162,6 +259,22 @@
       "then": {
         "properties": {
           "setup": { "required": ["evidence_list"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "twin" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": { "required": ["twin"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "build" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "setup": { "required": ["hint_level_used"] }
         }
       }
     }

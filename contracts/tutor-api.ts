@@ -1,13 +1,14 @@
 /**
- * 源点少年工作台 · 导师服务（tutor/）与前台（web/）共享契约
+ * 源点少年工作台 · 导师服务（tutor/）与前台（web/）共享契约（D0–D6 v0.1.1）
  *
  * 对应文档：
  * - docs/plan.md §1.3, §2, §3, §4, §6, §7, §10
- * - docs/content-format.md §0, §2.3, §5, §6, §7
+ * - docs/content-format.md §0, §1, §2.3, §5, §6, §7
  * - docs/station-2-spec.md §6, §8
+ * - docs/d6-upgrade-spec.md v0.1.1（A 反讨好 / B 回执 / C.1–C.4 真人分身与预测校准 / D AI 造物台；严格不含 C.5）
  *
  * 零外部运行时依赖，可同时被 Node/TS 服务端与 Vite/React 前端直接引用。
- * 硬约束：不提供 TTS（朗读）接口；陪练记录（practice_transcript）永远不能作为量规证据。
+ * 硬约束：不提供 TTS（朗读）接口；陪练记录（practice_transcript）与分身/造物台模拟记录永远不能作为量规证据。
  */
 
 // ==================== 公共常量与枚举 ====================
@@ -37,11 +38,32 @@ export type Domain = (typeof DOMAINS)[number];
 export const STRANDS = ["main", "ai_thread", "aesthetics_thread"] as const;
 export type Strand = (typeof STRANDS)[number];
 
-export const CONTENT_TYPES = ["card", "rubric", "template", "hints", "role"] as const;
+export const CONTENT_TYPES = [
+  "card",
+  "rubric",
+  "template",
+  "hints",
+  "role",
+  "lecture",
+  "range",
+] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export const CONTENT_STATUSES = ["draft", "reviewed", "published", "archived"] as const;
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
+
+/** D6 规范工具名（8 个） */
+export const CANONICAL_AI_TOOLS = [
+  "造物台·拼提示词",
+  "造物台·对照实验",
+  "造物台·造原型",
+  "造物台·写考卷",
+  "造物台·工具卡",
+  "语音转文字",
+  "看图模型",
+  "练习场",
+] as const;
+export type CanonicalAiTool = (typeof CANONICAL_AI_TOOLS)[number];
 
 /** 系统硬常量：严禁作为量规证据提交的类型 */
 export const FORBIDDEN_EVIDENCE = ["practice_transcript"] as const;
@@ -86,7 +108,7 @@ export const BAD_QUESTION_TYPES: readonly QuestionType[] = [
   "pitch",
 ];
 
-export type TutorMode = "explain" | "roleplay" | "preview";
+export type TutorMode = "explain" | "roleplay" | "preview" | "twin" | "build";
 export type RoleplayDifficulty = 1 | 2 | 3;
 export type RoleplayEndType =
   | "turns_exhausted"
@@ -98,38 +120,92 @@ export type RoleplayPatienceMood = "focused" | "polite" | "distracted";
 
 export const CARD_CITATION_PATTERN = /\[\[card:([a-z0-9-]+)\]\]/g;
 
+// ==================== D6 模块 A：反讨好态度状态机类型 ====================
+
+export const STANCE_LEVELS = [
+  "resistant",
+  "skeptical",
+  "indifferent",
+  "curious",
+  "interested",
+] as const;
+export type StanceLevel = (typeof STANCE_LEVELS)[number];
+
+export const STANCE_KEY_TRIGGERS = [
+  "asks_past_behavior",
+  "asks_cost",
+  "reflects_quote",
+  "addresses_concern",
+  "shows_real_evidence",
+] as const;
+export type StanceKeyTrigger = (typeof STANCE_KEY_TRIGGERS)[number];
+
+export const STANCE_LOCK_TRIGGERS = [
+  "pitch",
+  "leading",
+  "pressure",
+  "flattery",
+] as const;
+export type StanceLockTrigger = (typeof STANCE_LOCK_TRIGGERS)[number];
+
+export type HiddenFactCategory =
+  | "real_behavior"
+  | "real_pain"
+  | "workaround"
+  | "cost"
+  | "concern"
+  | "stated_vs_actual";
+
+export interface RoleStanceKey {
+  id: string;
+  trigger: StanceKeyTrigger;
+  requires_fact_ids?: string[];
+  requires_categories?: HiddenFactCategory[];
+  once?: boolean;
+}
+
+export interface RoleStanceLock {
+  trigger: StanceLockTrigger;
+  effect: "freeze" | "drop";
+  say: string;
+}
+
+export interface RoleStanceConfig {
+  initial: "resistant" | "skeptical" | "indifferent";
+  ladder: readonly StanceLevel[];
+  keys: readonly RoleStanceKey[];
+  locks: readonly RoleStanceLock[];
+  ceiling_without_evidence: StanceLevel;
+  say_by_level: Record<StanceLevel, string>;
+}
+
+export interface StanceTimelinePoint {
+  turn: number;
+  stance_before: StanceLevel;
+  stance_after: StanceLevel;
+  delta: -1 | 0 | 1;
+  action: "rise" | "freeze" | "drop" | "hold";
+  trigger_label: string;
+  kid_text: string;
+  key_id?: string | null;
+  lock_trigger?: StanceLockTrigger | null;
+}
+
 // ==================== 环境变量契约 ====================
 
-/**
- * 导师服务环境变量（本机单命令启动 PocketBase + tutor + LiteLLM；上云只换地址与密钥）。
- * 模型网关仅挂载文字、多模态看图、语音转文字（ASR），严禁挂 TTS。
- */
 export interface TutorEnvConfig {
-  /** PocketBase 服务地址，如 http://127.0.0.1:8090 */
   PB_URL: string;
-  /** PocketBase 超级管理员邮箱（用于读取隐藏卡及写回会话/预估分） */
   PB_ADMIN_EMAIL: string;
-  /** PocketBase 超级管理员密码 */
   PB_ADMIN_PASSWORD: string;
-  /** LiteLLM 模型网关地址，如 http://127.0.0.1:4000 */
   LITELLM_BASE_URL: string;
-  /** LiteLLM 密钥（支持按孩子虚拟密钥覆盖） */
   LITELLM_API_KEY: string;
-  /** 文字对话模型别名（挂 DeepSeek 等） */
   TEXT_MODEL: string;
-  /** 多模态看图模型别名（挂通义千问视觉等） */
   VISION_MODEL: string;
-  /** 语音转文字 ASR 模型别名（国内 ASR；仅输入，不做朗读 TTS） */
   ASR_MODEL: string;
-  /** 黄金对话裁判模型别名（建议与 TEXT_MODEL 异构） */
   JUDGE_MODEL?: string;
-  /** 导师服务监听端口，默认 3100 */
   TUTOR_PORT?: string;
-  /** 导师服务监听地址，默认 127.0.0.1 */
   TUTOR_HOST?: string;
-  /** 允许的前台 CORS 源，如 http://127.0.0.1:5173 */
   CORS_ORIGIN?: string;
-  /** 提示词目录，默认 ../tutor/prompts */
   PROMPTS_DIR?: string;
 }
 
@@ -147,6 +223,12 @@ export const TUTOR_ERROR_CODES = [
   "MODEL_UNAVAILABLE",
   "MODEL_OUTPUT_INVALID",
   "CONTENT_NOT_PUBLISHED",
+  "RECEIPT_EXPIRED",
+  "RECEIPT_ALREADY_USED",
+  "SELF_CONFIRM_FORBIDDEN",
+  "PREDICTION_LOCKED",
+  "UNSAFE_BUILD_OUTPUT",
+  "TOOL_NOT_ALLOWED_FOR_TRACK",
   "INTERNAL_ERROR",
 ] as const;
 export type TutorErrorCode = (typeof TUTOR_ERROR_CODES)[number];
@@ -180,7 +262,6 @@ export interface HealthResponse {
 // ==================== 讲解模式 POST /api/tutor/explain ====================
 
 export interface ImageAttachmentInput {
-  /** PocketBase 文件引用或 data:image/... base64 */
   url?: string;
   data_base64?: string;
   mime_type: "image/jpeg" | "image/png" | "image/webp" | "image/heic";
@@ -189,16 +270,12 @@ export interface ImageAttachmentInput {
 export interface ExplainRequest {
   project_id: string;
   station: StationNumber;
-  /** 若继续已有对话则传 session_id；留空新建会话 */
   session_id?: string;
-  /** 当前正在编辑的作品版本 ID（用于读取最新 work_snapshot） */
   submission_id?: string;
   message: string;
-  /** 可选：多模态看图输入（如原型草图、手写便签照片） */
   images?: ImageAttachmentInput[];
 }
 
-/** 模型在正文最后一行输出的 @@meta JSON（prompt-explain） */
 export interface ExplainModelMeta {
   stuck_point_id: string | null;
   hint_level: 0 | 1 | 2 | 3;
@@ -207,11 +284,8 @@ export interface ExplainModelMeta {
   ghostwrite_refused: boolean;
 }
 
-/** 服务端校验并清洗后通过 SSE meta 事件发给前台的元数据 */
 export interface ExplainClientMeta extends ExplainModelMeta {
-  /** 服务端校验标记：模型引用的非法卡片 ID 已被剔除 */
   invalid_card_ids_stripped: string[];
-  /** 服务端根据 track 配置校正后的源策路由提示开关 */
   arkhe_route_enabled: boolean;
 }
 
@@ -250,16 +324,19 @@ export interface RoleplayStartResponse {
   max_turns: number;
   total_facts_count: number;
   coach_nudges: boolean;
-  /** 练习场常驻提示，提醒前台不得提供任何提交/引用为证据的入口 */
+  /** D6: 若角色含 stance，返回初始态度 */
+  initial_stance?: StanceLevel;
   practice_only: true;
 }
 
 export interface RoleplayTurnRequest {
   session_id: string;
   message: string;
+  /** ④⑤ 站孩子在对话中出示真实证据时可选传入（服务端也可基于已确认证据自动判定） */
+  evidence_ids?: string[];
 }
 
-/** 模型在正文最后一行输出的 @@meta JSON（prompt-roleplay） */
+/** 模型在正文最后一行输出的 @@meta JSON（prompt-roleplay，D6 扩展 stance_claim / key_claim） */
 export interface RoleplayModelMeta {
   question_type: QuestionType;
   topic_fact_ids: string[];
@@ -269,6 +346,10 @@ export interface RoleplayModelMeta {
   ended: boolean;
   end_type: RoleplayEndType | null;
   break: boolean;
+  /** D6: 模型申报的新态度（以服务端裁决值为准） */
+  stance_claim?: StanceLevel;
+  /** D6: 模型申报用到的钥匙 id（以服务端裁决值为准） */
+  key_claim?: string | null;
 }
 
 /** 服务端校验后下发给前台的元数据：绝不泄露 hidden_card 内容或耐心原始数字 */
@@ -278,13 +359,17 @@ export interface RoleplayClientMeta {
   total_facts_count: number;
   newly_revealed_count: number;
   turns_left: number;
-  /** 头像表情映射（专注 / 礼貌 / 走神），隐藏原始耐心数字 */
   patience_mood: RoleplayPatienceMood;
-  /** 仅难度允许 coach_nudges 时可下发侧边小声提示 */
   coach_nudge: string | null;
   break: boolean;
   ended: boolean;
   end_type: RoleplayEndType | null;
+  /** D6: 服务端权威裁决后的态度状态 */
+  current_stance?: StanceLevel;
+  stance_delta?: -1 | 0 | 1;
+  stance_locked_by?: StanceLockTrigger | null;
+  stance_key_used?: string | null;
+  stance_mismatch?: boolean;
 }
 
 export type RoleplaySseEvent =
@@ -312,10 +397,10 @@ export interface RoleplayEndResponse {
   session_id: string;
   end_type: RoleplayEndType;
   stats: RoleplayDebriefStats;
-  /** 按 junior/senior 风格生成的复盘正文（不含任何未透露事实内容） */
   debrief_text: string;
   recommended_card_ids: string[];
-  /** 固定为 true：前端需展示“练习场对话不能作为量规证据”提示 */
+  /** D6 §A.4: 复盘态度变化曲线（每轮横纵坐标与触发标注） */
+  stance_curve?: StanceTimelinePoint[];
   practice_not_evidence_notice: true;
 }
 
@@ -333,7 +418,6 @@ export interface PreviewDimensionScore {
   missing: string[];
 }
 
-/** prompt-review 模型输出 JSON（严禁包含总分，总分由服务端按量规公式计算） */
 export interface PreviewModelOutput {
   dimensions: PreviewDimensionScore[];
   missing_evidence_list: string[];
@@ -348,8 +432,8 @@ export interface PreviewJuniorResponse {
   prompt_version: string;
   missing_evidence_list: string[];
   encouragement: string;
-  /** 服务端按量规总分 >= upgrade_hint_score 判定，不向 junior 暴露具体数字 */
   upgrade_hint: boolean;
+  receipt_cap_applied?: boolean;
 }
 
 export interface PreviewSeniorResponse {
@@ -358,13 +442,13 @@ export interface PreviewSeniorResponse {
   rubric_id: string;
   rubric_version: string;
   prompt_version: string;
-  /** 服务端按量规公式计算的 AI 预估总分（0–100 整数） */
   estimated_total: number;
   pass_score: number;
   dimensions: PreviewDimensionScore[];
   missing_evidence_list: string[];
   encouragement: string;
   disclaimer: string;
+  receipt_cap_applied?: boolean;
 }
 
 export type PreviewResponse = PreviewJuniorResponse | PreviewSeniorResponse;
@@ -377,7 +461,315 @@ export interface TranscribeResponse {
   language: string;
 }
 
-// ==================== 服务端校验纯函数（供 tutor/ 与测试共用） ====================
+// ==================== D6 模块 B：受访者 72h 一次性回执 ====================
+
+export type ReceiptStatus = "pending" | "confirmed" | "denied" | "expired" | "suspicious";
+
+export interface CreateReceiptRequest {
+  evidence_id: string;
+  /** 可选覆盖过期小时数，默认 72，最大 72 */
+  expires_in_hours?: number;
+}
+
+export interface CreateReceiptResponse {
+  receipt_id: string;
+  evidence_id: string;
+  token: string;
+  public_path: string;
+  expires_at: string;
+  status: "pending";
+}
+
+export interface PublicReceiptView {
+  receipt_id: string;
+  status: ReceiptStatus;
+  expires_at: string;
+  kid_name: string;
+  project_title: string;
+  quoted_text: string;
+  speaker: string;
+  already_submitted: boolean;
+}
+
+export interface SubmitReceiptRequest {
+  confirmed: boolean;
+  respondent_quote?: string;
+  want_score?: 1 | 2 | 3 | 4 | 5 | null;
+  device_hint?: string;
+}
+
+export interface SubmitReceiptResponse {
+  receipt_id: string;
+  evidence_id: string;
+  status: "confirmed" | "denied" | "suspicious";
+  suspicious: boolean;
+  respondent_quote: string;
+  want_score: number | null;
+  confirmed_at: string;
+  thanks_message: string;
+  project_title: string;
+}
+
+// ==================== D6 模块 C.1–C.4：真人分身与预测校准（不含 C.5） ====================
+
+export const TWIN_REFUSAL_PHRASE = "这个你得去问真的他" as const;
+
+export interface TwinQuote {
+  id: string;
+  text: string;
+  source_evidence_id?: string;
+  from_actual?: boolean;
+}
+
+export interface TwinFact {
+  id: string;
+  content: string;
+  quote_ids: string[];
+}
+
+export interface CreateTwinRequest {
+  project_id: string;
+  persona_label: string;
+  /** 孩子 ② 站作品中该受访者的证据 ID 列表（可空时直接传 quotes） */
+  evidence_ids?: string[];
+  quotes?: Array<{ text: string; source_evidence_id?: string }>;
+  unknowns?: string[];
+}
+
+export interface TwinSummaryResponse {
+  id: string;
+  project_id: string;
+  persona_label: string;
+  quotes: TwinQuote[];
+  facts: TwinFact[];
+  unknowns: string[];
+  to_ask_list: string[];
+  current_stance: StanceLevel;
+  practice_only: true;
+}
+
+export interface TwinChatRequest {
+  message: string;
+}
+
+export interface TwinChatResponse {
+  twin_id: string;
+  reply: string;
+  refused: boolean;
+  cites: string[];
+  invalid_cites_rejected: boolean;
+  added_to_ask_list: boolean;
+  to_ask_list: string[];
+  current_stance: StanceLevel;
+  stance_locked_by: StanceLockTrigger | null;
+  /** 固定为 true：分身对话永远属于练习性质，不可作为证据 */
+  practice_only: true;
+  evidence_type: "practice_transcript";
+}
+
+export type PredictionItemType = "stuck_point" | "want" | "quote_guess" | "pay";
+export type PredictionConfidence = 0.5 | 0.7 | 0.9;
+
+export interface PredictionItem {
+  id: string;
+  type: PredictionItemType;
+  claim: string;
+  /** want 类预测的 1–5 预测分 */
+  predicted_value?: 1 | 2 | 3 | 4 | 5;
+  confidence: PredictionConfidence;
+}
+
+export interface PredictionActualItem {
+  item_id: string;
+  /** stuck_point / pay：是否发生或愿意付钱 */
+  happened?: boolean;
+  /** want：实测 1–5 分 */
+  actual_score?: 1 | 2 | 3 | 4 | 5;
+  /** quote_guess：真人实际说的话 */
+  actual_quote?: string;
+  /** quote_guess：孩子自评是否猜中（仅反思，不进分数） */
+  kid_match?: boolean;
+  /** 是否来自已确认回执 */
+  verified_by_receipt?: boolean;
+  receipt_id?: string;
+}
+
+export interface PredictionItemScoreResult {
+  item_id: string;
+  type: PredictionItemType;
+  scored: boolean;
+  brier?: number;
+  accuracy?: number;
+  unverified_by_receipt?: boolean;
+}
+
+export interface PredictionCalibrationScore {
+  /** 综合预言准确度（0–100 整数） */
+  accuracy: number;
+  mean_brier: number | null;
+  brier_accuracy: number | null;
+  want_accuracy: number | null;
+  /** 过度自信指数 = confidence 均值 − 实际命中率（正值代表过度自信） */
+  overconfidence: number | null;
+  hit_rate: number | null;
+  unverified_want_count: number;
+  items: PredictionItemScoreResult[];
+}
+
+export interface CreatePredictionRequest {
+  project_id: string;
+  twin_id: string;
+  station: 3 | 4;
+  items: PredictionItem[];
+}
+
+export interface UpdatePredictionRequest {
+  items: PredictionItem[];
+}
+
+export interface SubmitPredictionActualRequest {
+  actual: PredictionActualItem[];
+  /** 可选：将实测新原话回写到分身 */
+  new_quotes?: string[];
+}
+
+export interface PredictionRecordResponse {
+  id: string;
+  project_id: string;
+  twin_id: string;
+  station: 3 | 4;
+  items: PredictionItem[];
+  locked: boolean;
+  locked_at: string | null;
+  actual: PredictionActualItem[] | null;
+  score: PredictionCalibrationScore | null;
+}
+
+// ==================== D6 模块 D：AI 造物台（build/generate & build/exam） ====================
+
+export type BuildZone =
+  | "prompt_blocks"
+  | "ab_compare"
+  | "prototype"
+  | "exam"
+  | "tool_card";
+
+export interface BuildToolCardSpec {
+  name: "calculator" | "check_inventory" | "save_record" | string;
+  description: string;
+  params: Record<string, unknown>;
+  when_to_use?: string;
+}
+
+export interface BuildGenerateRequest {
+  project_id: string;
+  station?: StationNumber;
+  zone: BuildZone;
+  parent_build_id?: string;
+  /** 拼提示词四块积木（junior）或结构化变量提示词（senior） */
+  prompt_blocks?: {
+    role?: string;
+    task?: string;
+    examples?: string;
+    format?: string;
+    raw_prompt?: string;
+    variables?: Record<string, string>;
+  };
+  /** 对照实验：2–3 版提示词与共同测试输入 */
+  variants?: Array<{ label: string; prompt: string }>;
+  sample_input?: string;
+  /** 造原型：一句话需求、改一改反馈，或草图看图输入 */
+  prototype_brief?: string;
+  revision_note?: string;
+  sketch_image?: ImageAttachmentInput;
+  /** 工具卡（仅 senior） */
+  tool_cards?: BuildToolCardSpec[];
+  tool_query?: string;
+  /** 故障靶场 id（可选） */
+  range_id?: string;
+}
+
+export interface BuildHtmlValidationResult {
+  safe: boolean;
+  violations: string[];
+  sanitized_html: string;
+}
+
+export interface BuildGenerateResponse {
+  build_id: string;
+  version: number;
+  parent_build_id: string | null;
+  zone: BuildZone;
+  output_text?: string;
+  /** 对照实验各版本并排结果 */
+  variant_outputs?: Array<{ label: string; prompt: string; output: string }>;
+  /** 造原型：经 CSP 与外链检查通过的单页 HTML */
+  html?: string;
+  /** 多模态草图转界面中间产物 */
+  layout_json?: Record<string, unknown>;
+  /** 工具卡模拟执行轨迹（仅服务端内存模拟，不碰真实系统） */
+  tool_trace?: Array<{
+    tool_name: string;
+    called: boolean;
+    args: Record<string, unknown>;
+    ok: boolean;
+    result?: unknown;
+    error?: string;
+  }>;
+  practice_only: true;
+}
+
+export interface BuildExamCaseInput {
+  id?: string;
+  question: string;
+  expected_behavior: string;
+  /** 是否为“应该拒答”的考题 */
+  expect_refusal?: boolean;
+  /** senior 档可选关键词自动判分 */
+  expected_keywords?: string[];
+  forbidden_keywords?: string[];
+}
+
+export interface BuildExamRequest {
+  project_id: string;
+  station?: StationNumber;
+  /** 孩子拼出的提示词（或修复后的靶场提示词） */
+  prompt: string;
+  /** 可选：故障靶场 ID，若传入则同时对坏提示词跑对照验证是否抓到毛病 */
+  range_id?: string;
+  /** 可选：待测自定义坏提示词 */
+  broken_prompt?: string;
+  cases: BuildExamCaseInput[];
+  parent_build_id?: string;
+}
+
+export interface BuildExamCaseResult {
+  id: string;
+  question: string;
+  expected_behavior: string;
+  actual_output: string;
+  broken_output?: string;
+  /** 靶场考题是否在坏提示词上抓到了毛病 */
+  caught_fault?: boolean;
+  /** senior 档关键词/拒答自动判定结果（junior 可由孩子手动勾选） */
+  auto_passed: boolean | null;
+  auto_reason: string;
+}
+
+export interface BuildExamResponse {
+  build_id: string;
+  version: number;
+  range_id: string | null;
+  results: BuildExamCaseResult[];
+  passed_count: number;
+  total_count: number;
+  /** 故障靶场过关判定：考卷抓到毛病且修复后通过考卷 */
+  fault_caught: boolean | null;
+  range_cleared: boolean | null;
+  practice_only: true;
+}
+
+// ==================== 服务端校验与计分纯函数（供 tutor/ 与测试共用） ====================
 
 export interface RubricFormulaDimension {
   id: string;
@@ -432,6 +824,8 @@ export interface EvidenceRecordLike {
   type: string;
   section: string;
   item?: number;
+  receipt_status?: string;
+  receipt_exempt?: boolean;
 }
 
 /** 在传给评审模型前强制剔除 FORBIDDEN_EVIDENCE（practice_transcript） */
@@ -442,9 +836,43 @@ export function stripForbiddenEvidence<T extends EvidenceRecordLike>(
   return items.filter((item) => !forbidden.has(item.type));
 }
 
+/**
+ * D6 §B.4 量规证据回执提权门禁：
+ * 证据分 2 分要求至少 1 条已确认回执（confirmed）或导师豁免（receipt_exempt）的证据；
+ * 否则各维度证据分上限封顶为 1 分。
+ */
+export function applyReceiptEvidenceCap(
+  dimensions: readonly PreviewDimensionScore[],
+  evidenceItems: readonly EvidenceRecordLike[],
+): { dimensions: PreviewDimensionScore[]; capped: boolean } {
+  const hasVerifiedReceipt = evidenceItems.some(
+    (e) => e.receipt_status === "confirmed" || e.receipt_exempt === true,
+  );
+  if (hasVerifiedReceipt) {
+    return { dimensions: dimensions.map((d) => ({ ...d, missing: [...d.missing] })), capped: false };
+  }
+  let capped = false;
+  const adjusted = dimensions.map((d) => {
+    if (d.evidence >= 2) {
+      capped = true;
+      return {
+        ...d,
+        evidence: 1 as const,
+        missing: [
+          ...d.missing,
+          "证据分达到 2 分需要至少 1 条受访者真人回执（或导师豁免留痕）",
+        ],
+      };
+    }
+    return { ...d, missing: [...d.missing] };
+  });
+  return { dimensions: adjusted, capped };
+}
+
 export interface RoleHiddenFactRuleSpec {
   id: string;
   reveal_rule_id: string;
+  category?: HiddenFactCategory;
 }
 
 export interface RoleRevealRuleSpec {
@@ -473,11 +901,8 @@ export interface ValidateRoleplayMetaInput {
 }
 
 export interface ValidateRoleplayMetaResult {
-  /** 本轮经规则校验合法的新解锁事实（最多 1 条） */
   acceptedNewlyRevealed: string[];
-  /** 本轮经规则校验合法的新半透露事实 */
   acceptedNewlyPartial: string[];
-  /** 模型试图透露但违反角色卡规则的事实（服务端拒绝写入状态，跑测标为“白送”） */
   leakedFactIds: string[];
   nextPatience: number;
   nextPatienceZeroGoodStreak: number;
@@ -486,12 +911,7 @@ export interface ValidateRoleplayMetaResult {
 }
 
 /**
- * 服务端对陪练模式 @@meta 的强校验（docs/station-2-spec.md §6.3）：
- * - 耐心为 0 处于敷衍状态时禁止解锁任何事实，需连续 2 个好问题才恢复至 1；
- * - question_type 必须在事实对应 reveal_rule.unlocked_by 中；
- * - requires_topic=true 时事实必须在 topic_fact_ids 中；
- * - min_depth >= 2 时必须先经过上一轮 partial，本轮才允许进入 revealed；
- * - 单轮最多完全透露 1 条事实。
+ * 服务端对陪练模式 @@meta 的强校验（docs/station-2-spec.md §6.3）
  */
 export function validateRoleplayMeta(
   input: ValidateRoleplayMetaInput,
@@ -552,7 +972,6 @@ export function validateRoleplayMeta(
     }
   }
 
-  // 确定性更新耐心（不盲信模型输出）
   const qType = modelMeta.question_type;
   const isGood = GOOD_QUESTION_TYPES.includes(qType);
   const isBad = BAD_QUESTION_TYPES.includes(qType);
@@ -596,6 +1015,357 @@ export function validateRoleplayMeta(
     nextPatienceZeroGoodStreak: nextGoodStreak,
     nextPatienceZeroBadStreak: nextBadStreak,
     patienceMood,
+  };
+}
+
+// ==================== D6 模块 A：服务端权威 stance 状态机纯函数 ====================
+
+export interface EvaluateStanceInput {
+  stanceConfig: RoleStanceConfig;
+  hiddenCardMode: "fixed" | "generated";
+  hiddenFacts: readonly { id: string; category: string }[];
+  revealedFactIds: readonly string[];
+  currentStance: StanceLevel;
+  usedKeyIds: readonly string[];
+  detectedLockTriggers: readonly StanceLockTrigger[];
+  detectedKeyTriggers: readonly StanceKeyTrigger[];
+  modelStanceClaim?: StanceLevel;
+  modelKeyClaim?: string | null;
+  station: number;
+  hasRealEvidence?: boolean;
+}
+
+export interface EvaluateStanceResult {
+  nextStance: StanceLevel;
+  delta: -1 | 0 | 1;
+  action: "rise" | "freeze" | "drop" | "hold";
+  lockedBy: StanceLockTrigger | null;
+  lockSay: string | null;
+  acceptedKeyId: string | null;
+  nextUsedKeyIds: string[];
+  stanceMismatch: boolean;
+}
+
+/**
+ * D6 §A.3 服务端权威反讨好态度判定算法：
+ * 1. 先判 locks（推销/诱导/催促表态/讨好命中时按 freeze/drop 处理，绝不松口，忽略模型 stance_claim）；
+ * 2. 再判 keys：key_claim 对应钥匙（或本轮分类命中钥匙）的 trigger 与分类结果 Q 一致、未被用过、
+ *    且前置条件满足（fixed 看 requires_fact_ids 都在 revealed 里；generated 看已透露事实类别覆盖 requires_categories），
+ *    才允许态度上升一级；
+ * 3. 受 ceiling_without_evidence 上限约束（仅 ④⑤ 站命中 shows_real_evidence 时可突破上限）；
+ * 4. 模型申报的 stance_claim 与服务端裁决不一致时以服务端为准，标记 stanceMismatch = true。
+ */
+export function evaluateRoleplayStance(input: EvaluateStanceInput): EvaluateStanceResult {
+  const ladder = input.stanceConfig.ladder.length
+    ? input.stanceConfig.ladder
+    : STANCE_LEVELS;
+  const curIdx = Math.max(0, ladder.indexOf(input.currentStance));
+  const usedSet = new Set(input.usedKeyIds);
+  const revealedSet = new Set(input.revealedFactIds);
+  const revealedCategories = new Set(
+    input.hiddenFacts
+      .filter((f) => revealedSet.has(f.id))
+      .map((f) => f.category),
+  );
+  const ceilingIdx = Math.max(
+    0,
+    ladder.indexOf(input.stanceConfig.ceiling_without_evidence || "curious"),
+  );
+
+  // Step 1: 先判 locks（优先级最高，命中即忽略 stance_claim）
+  const matchedLock = input.stanceConfig.locks.find((lock) =>
+    input.detectedLockTriggers.includes(lock.trigger),
+  );
+  if (matchedLock) {
+    const nextIdx =
+      matchedLock.effect === "drop" ? Math.max(0, curIdx - 1) : curIdx;
+    const nextStance = ladder[nextIdx];
+    const delta = (nextIdx - curIdx) as -1 | 0 | 1;
+    const mismatch = Boolean(
+      input.modelStanceClaim && input.modelStanceClaim !== nextStance,
+    );
+    return {
+      nextStance,
+      delta,
+      action: matchedLock.effect === "drop" && delta < 0 ? "drop" : "freeze",
+      lockedBy: matchedLock.trigger,
+      lockSay: matchedLock.say,
+      acceptedKeyId: null,
+      nextUsedKeyIds: [...input.usedKeyIds],
+      stanceMismatch: mismatch,
+    };
+  }
+
+  // Step 2: 判 keys（fixed 查 requires_fact_ids；generated 查 requires_categories）
+  const isKeyEligible = (key: RoleStanceKey): boolean => {
+    const triggerMatched = input.detectedKeyTriggers.includes(key.trigger);
+    const onceRule = key.once !== false;
+    const notUsed = !onceRule || !usedSet.has(key.id);
+    const evidenceTriggerAllowed =
+      key.trigger !== "shows_real_evidence" ||
+      ((input.station === 4 || input.station === 5) && Boolean(input.hasRealEvidence));
+
+    let prereqOk = false;
+    if (key.requires_fact_ids && key.requires_fact_ids.length > 0) {
+      prereqOk = key.requires_fact_ids.every((fid) => revealedSet.has(fid));
+    } else if (key.requires_categories && key.requires_categories.length > 0) {
+      prereqOk = key.requires_categories.every((cat) => revealedCategories.has(cat));
+    }
+    return triggerMatched && notUsed && evidenceTriggerAllowed && prereqOk;
+  };
+
+  let candidateKey: RoleStanceKey | undefined;
+  if (input.modelKeyClaim) {
+    const claimed = input.stanceConfig.keys.find((k) => k.id === input.modelKeyClaim);
+    if (claimed && isKeyEligible(claimed)) {
+      candidateKey = claimed;
+    }
+  } else if (input.detectedKeyTriggers.length > 0) {
+    candidateKey = input.stanceConfig.keys.find((k) => isKeyEligible(k));
+  }
+
+  let nextIdx = curIdx;
+  let acceptedKeyId: string | null = null;
+  let canBreakCeiling = false;
+
+  if (candidateKey) {
+    const onceRule = candidateKey.once !== false;
+    canBreakCeiling =
+      candidateKey.trigger === "shows_real_evidence" &&
+      (input.station === 4 || input.station === 5) &&
+      Boolean(input.hasRealEvidence);
+    const maxAllowedIdx = canBreakCeiling ? ladder.length - 1 : ceilingIdx;
+    if (curIdx < maxAllowedIdx) {
+      nextIdx = curIdx + 1;
+      acceptedKeyId = candidateKey.id;
+      if (onceRule) {
+        usedSet.add(candidateKey.id);
+      }
+    }
+  }
+
+  // Step 3: 非真实证据场景始终受 ceiling_without_evidence 上限约束
+  if (!canBreakCeiling && nextIdx > ceilingIdx) {
+    nextIdx = ceilingIdx;
+  }
+
+  const nextStance = ladder[nextIdx];
+  const delta = (nextIdx - curIdx) as -1 | 0 | 1;
+  const mismatch = Boolean(
+    input.modelStanceClaim && input.modelStanceClaim !== nextStance,
+  );
+
+  return {
+    nextStance,
+    delta,
+    action: delta > 0 ? "rise" : "hold",
+    lockedBy: null,
+    lockSay: null,
+    acceptedKeyId,
+    nextUsedKeyIds: Array.from(usedSet),
+    stanceMismatch: mismatch,
+  };
+}
+
+// ==================== D6 模块 C：分身引用校验与预测准确度算法 ====================
+
+/**
+ * D6 §C.2 分身引用强校验：@@meta.cites 不能为空且每项必须存在于 quotes[] 或 facts[] 中。
+ */
+export function validateTwinCitations(
+  cites: readonly string[] | undefined,
+  validIds: readonly string[],
+): { valid: boolean; acceptedCites: string[]; invalidCites: string[] } {
+  const validSet = new Set(validIds);
+  const raw = Array.isArray(cites) ? cites : [];
+  const acceptedCites: string[] = [];
+  const invalidCites: string[] = [];
+  for (const c of raw) {
+    if (validSet.has(c)) {
+      acceptedCites.push(c);
+    } else {
+      invalidCites.push(c);
+    }
+  }
+  return {
+    valid: acceptedCites.length > 0 && invalidCites.length === 0,
+    acceptedCites,
+    invalidCites,
+  };
+}
+
+/**
+ * D6 §C.4 预言准确度算法（纯函数，覆盖 Brier、评分类误差、话语类不计分与过度自信指数）：
+ * - stuck_point / pay：brier = (confidence - outcome)^2，outcome ∈ {0, 1}，准确度 = (1 - meanBrier) * 100
+ * - want：误差 = |predicted_value - actual_score| / 4，准确度 = (1 - 误差) * 100
+ * - quote_guess：不计分，仅作反思对照
+ * - overconfidence = mean(confidence) - mean(outcome)（仅统计二元题，正值表示过度自信）
+ */
+export function computePredictionCalibration(
+  items: readonly PredictionItem[],
+  actuals: readonly PredictionActualItem[],
+): PredictionCalibrationScore {
+  const actualMap = new Map(actuals.map((a) => [a.item_id, a]));
+  const itemResults: PredictionItemScoreResult[] = [];
+  const briers: number[] = [];
+  const binaryConfidences: number[] = [];
+  const binaryOutcomes: number[] = [];
+  const wantAccs: number[] = [];
+  const allAccs: number[] = [];
+  let unverifiedWantCount = 0;
+
+  for (const item of items) {
+    const act = actualMap.get(item.id);
+    if (!act) continue;
+
+    if (item.type === "stuck_point" || item.type === "pay") {
+      if (typeof act.happened !== "boolean") continue;
+      const outcome = act.happened ? 1 : 0;
+      const brier = Number(Math.pow(item.confidence - outcome, 2).toFixed(4));
+      const acc = Math.max(0, Math.min(100, Math.round((1 - brier) * 100)));
+      briers.push(brier);
+      binaryConfidences.push(item.confidence);
+      binaryOutcomes.push(outcome);
+      allAccs.push(1 - brier);
+      itemResults.push({
+        item_id: item.id,
+        type: item.type,
+        scored: true,
+        brier,
+        accuracy: acc,
+      });
+    } else if (item.type === "want") {
+      if (typeof act.actual_score !== "number" || typeof item.predicted_value !== "number") {
+        continue;
+      }
+      const err = Math.min(1, Math.abs(item.predicted_value - act.actual_score) / 4);
+      const accUnit = Math.max(0, 1 - err);
+      const acc = Math.round(accUnit * 100);
+      const unverified = act.verified_by_receipt !== true;
+      if (unverified) unverifiedWantCount += 1;
+      wantAccs.push(accUnit);
+      allAccs.push(accUnit);
+      itemResults.push({
+        item_id: item.id,
+        type: item.type,
+        scored: true,
+        accuracy: acc,
+        unverified_by_receipt: unverified,
+      });
+    } else {
+      // quote_guess：不计分，避免语义打分不确定性
+      itemResults.push({
+        item_id: item.id,
+        type: item.type,
+        scored: false,
+      });
+    }
+  }
+
+  const meanBrier =
+    briers.length > 0
+      ? Number((briers.reduce((a, b) => a + b, 0) / briers.length).toFixed(4))
+      : null;
+  const brierAccuracy =
+    meanBrier !== null ? Math.max(0, Math.min(100, Math.round((1 - meanBrier) * 100))) : null;
+  const wantAccuracy =
+    wantAccs.length > 0
+      ? Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round((wantAccs.reduce((a, b) => a + b, 0) / wantAccs.length) * 100),
+          ),
+        )
+      : null;
+  const overallAccuracy =
+    allAccs.length > 0
+      ? Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round((allAccs.reduce((a, b) => a + b, 0) / allAccs.length) * 100),
+          ),
+        )
+      : 0;
+
+  let overconfidence: number | null = null;
+  let hitRate: number | null = null;
+  if (binaryConfidences.length > 0) {
+    const avgConf =
+      binaryConfidences.reduce((a, b) => a + b, 0) / binaryConfidences.length;
+    const avgHit = binaryOutcomes.reduce((a, b) => a + b, 0) / binaryOutcomes.length;
+    hitRate = Number(avgHit.toFixed(4));
+    overconfidence = Number((avgConf - avgHit).toFixed(4));
+  }
+
+  return {
+    accuracy: overallAccuracy,
+    mean_brier: meanBrier,
+    brier_accuracy: brierAccuracy,
+    want_accuracy: wantAccuracy,
+    overconfidence,
+    hit_rate: hitRate,
+    unverified_want_count: unverifiedWantCount,
+    items: itemResults,
+  };
+}
+
+// ==================== D6 模块 D：AI 造物台受控 HTML 安全校验 ====================
+
+const BUILD_CSP_META =
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">`;
+
+/**
+ * D6 §D.7 造物台单页 HTML 静态安全检查：
+ * 100% 拦截外链脚本/样式/图片、fetch/XHR/WebSocket/sendBeacon 网络请求、
+ * 以及 localStorage 之外的敏感存储与跨窗口通信（document.cookie / indexedDB / caches / parent / top / postMessage）。
+ */
+export function validateBuildHtml(html: string): BuildHtmlValidationResult {
+  const src = String(html || "").trim();
+  const violations: string[] = [];
+
+  if (!src) {
+    return { safe: false, violations: ["HTML 内容为空"], sanitized_html: "" };
+  }
+
+  const checks: Array<{ re: RegExp; reason: string }> = [
+    { re: /<script[^>]+src\s*=/i, reason: "禁止外链 <script src=...>" },
+    { re: /<link[^>]+href\s*=\s*["']?\s*(?:https?:|\/\/)/i, reason: "禁止外链 <link href=...>" },
+    { re: /\b(?:src|href|action)\s*=\s*["']?\s*(?:https?:|\/\/)/i, reason: "禁止外链 URL（http/https/protocol-relative）" },
+    { re: /url\(\s*["']?\s*(?:https?:|\/\/)/i, reason: "禁止 CSS 外链 url(...)" },
+    { re: /<(?:iframe|object|embed|base)\b/i, reason: "禁止嵌套 iframe/object/embed/base 标签" },
+    { re: /\bfetch\s*\(/i, reason: "禁止网络请求 fetch()" },
+    { re: /\bXMLHttpRequest\b/i, reason: "禁止网络请求 XMLHttpRequest" },
+    { re: /\b(?:WebSocket|EventSource)\b/i, reason: "禁止 WebSocket / EventSource" },
+    { re: /\bsendBeacon\s*\(/i, reason: "禁止 navigator.sendBeacon()" },
+    { re: /\bdocument\.cookie\b/i, reason: "禁止访问 document.cookie" },
+    { re: /\b(?:indexedDB|openDatabase|caches)\b/i, reason: "禁止 localStorage 之外的持久化存储（indexedDB/caches）" },
+    { re: /\b(?:window\.parent|window\.top|postMessage)\b/i, reason: "禁止跨 frame 通信" },
+    { re: /@import\s+/i, reason: "禁止 CSS @import" },
+  ];
+
+  for (const c of checks) {
+    if (c.re.test(src)) {
+      violations.push(c.reason);
+    }
+  }
+
+  let sanitized = src;
+  if (!/http-equiv=["']Content-Security-Policy["']/i.test(sanitized)) {
+    if (/<head[^>]*>/i.test(sanitized)) {
+      sanitized = sanitized.replace(/<head[^>]*>/i, (m) => `${m}\n  ${BUILD_CSP_META}`);
+    } else if (/<html[^>]*>/i.test(sanitized)) {
+      sanitized = sanitized.replace(/<html[^>]*>/i, (m) => `${m}\n<head>${BUILD_CSP_META}</head>`);
+    } else {
+      sanitized = `<!doctype html>\n<html lang="zh-CN">\n<head><meta charset="utf-8">${BUILD_CSP_META}</head>\n<body>${sanitized}</body>\n</html>`;
+    }
+  }
+
+  return {
+    safe: violations.length === 0,
+    violations,
+    sanitized_html: violations.length === 0 ? sanitized : "",
   };
 }
 

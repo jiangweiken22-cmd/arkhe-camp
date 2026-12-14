@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yuandian.local/contracts/content/common.schema.json",
   "title": "ContentCommonDefs",
-  "description": "源点少年工作台内容对象共用定义（对应 docs/content-format.md §0.2–§0.3）。",
+  "description": "源点少年工作台内容对象共用定义（对应 docs/content-format.md §0.2–§0.3 与 docs/d6-upgrade-spec.md v0.1.1）。",
   "$defs": {
     "semver": {
       "type": "string",
@@ -80,9 +80,68 @@
         "pitch"
       ]
     },
+    "fact_category": {
+      "type": "string",
+      "enum": [
+        "real_behavior",
+        "real_pain",
+        "workaround",
+        "cost",
+        "concern",
+        "stated_vs_actual"
+      ]
+    },
+    "ai_tool_name": {
+      "type": "string",
+      "description": "D6 规范化的工作台内置工具名（8 个规范名，严禁出现工作台外工具或开放聊天框）。",
+      "enum": [
+        "造物台·拼提示词",
+        "造物台·对照实验",
+        "造物台·造原型",
+        "造物台·写考卷",
+        "造物台·工具卡",
+        "语音转文字",
+        "看图模型",
+        "练习场"
+      ]
+    },
+    "stance_level": {
+      "type": "string",
+      "enum": ["resistant", "skeptical", "indifferent", "curious", "interested"]
+    },
+    "stance_initial_level": {
+      "type": "string",
+      "enum": ["resistant", "skeptical", "indifferent"]
+    },
+    "stance_key_trigger": {
+      "type": "string",
+      "enum": [
+        "asks_past_behavior",
+        "asks_cost",
+        "reflects_quote",
+        "addresses_concern",
+        "shows_real_evidence"
+      ]
+    },
+    "stance_lock_trigger": {
+      "type": "string",
+      "enum": ["pitch", "leading", "pressure", "flattery"]
+    },
     "card_id": {
       "type": "string",
       "pattern": "^card-(s[1-6]|x)-[a-z0-9-]+$"
+    },
+    "lecture_id": {
+      "type": "string",
+      "pattern": "^lec-ai-[a-z0-9-]+$"
+    },
+    "range_id": {
+      "type": "string",
+      "pattern": "^range-ai-[a-z0-9-]+$"
+    },
+    "hints_id": {
+      "type": "string",
+      "pattern": "^hints-(s[1-6]|ai)-[a-z0-9-]+$"
     },
     "stuck_point_id": {
       "type": "string",
@@ -98,17 +157,7 @@
       "required": ["id", "category", "content", "reveal_rule_id", "polite_cover"],
       "properties": {
         "id": { "type": "string", "pattern": "^f[1-9]\\d*$" },
-        "category": {
-          "type": "string",
-          "enum": [
-            "real_behavior",
-            "real_pain",
-            "workaround",
-            "cost",
-            "concern",
-            "stated_vs_actual"
-          ]
-        },
+        "category": { "$ref": "#/$defs/fact_category" },
         "content": { "type": "string", "minLength": 1 },
         "reveal_rule_id": { "type": "string", "minLength": 1 },
         "polite_cover": { "type": "string", "minLength": 1 }

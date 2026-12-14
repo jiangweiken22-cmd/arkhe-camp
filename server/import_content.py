@@ -34,8 +34,8 @@ sys.path.insert(0, str(REPO_ROOT / "contracts" / "tools"))
 
 from validate_contracts import build_validators, detect_kind, validate_object  # noqa: E402
 
-ALLOWED_SUBDIRS = ("cards", "templates", "rubrics", "hints", "roles")
-IMPORTABLE_TYPES = {"card", "template", "rubric", "hints", "role"}
+ALLOWED_SUBDIRS = ("cards", "templates", "rubrics", "hints", "roles", "lectures", "ranges")
+IMPORTABLE_TYPES = {"card", "template", "rubric", "hints", "role", "lecture", "range"}
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
 
@@ -93,7 +93,7 @@ def build_pb_record(kind: str, obj: dict[str, Any]) -> dict[str, Any]:
     tracks = list(tracks_raw or [])
 
     title = obj.get("title") or obj.get("name") or obj["id"]
-    summary = obj.get("summary") or obj.get("intro") or obj.get("skill") or ""
+    summary = obj.get("summary") or obj.get("intro") or obj.get("skill") or obj.get("symptom") or ""
 
     rec: dict[str, Any] = {
         "content_id": obj["id"],

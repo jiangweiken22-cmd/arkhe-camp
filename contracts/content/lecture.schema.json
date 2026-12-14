@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/lecture.schema.json",
+  "title": "AiStudioLecture",
+  "description": "AI 造物台微讲堂内容 Schema（content/lectures/lec-ai-<短名>.json，docs/d6-upgrade-spec.md §D.4 & §D.6）。不超过 3 幕，每幕含讲解（≤120字）、AI 同学傻问题、造物台动手步骤与检验；状态流转 draft -> reviewed -> published。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "title",
+    "tracks",
+    "acts",
+    "related_cards"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/lecture_id" },
+    "type": { "const": "lecture" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/station" }
+    },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "duration_minutes": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "range_id": { "$ref": "common.schema.json#/$defs/range_id" },
+    "acts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["narration", "classmate_question", "do_step", "check"],
+        "properties": {
+          "act_no": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "description": "讲解员台词，去空白字符 ≤120 字（由校验脚本精确复核）。"
+          },
+          "classmate_question": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "do_step": {
+            "description": "指向造物台的一个动手步骤，支持简洁文字或带 tool 的结构化对象。",
+            "oneOf": [
+              { "type": "string", "minLength": 1, "maxLength": 120 },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["tool", "instruction"],
+                "properties": {
+                  "tool": { "$ref": "common.schema.json#/$defs/ai_tool_name" },
+                  "instruction": { "type": "string", "minLength": 1, "maxLength": 120 }
+                }
+              }
+            ]
+          },
+          "check": {
+            "description": "本幕动手后的停顿检验条件（遵循不预设结果原则）。",
+            "oneOf": [
+              { "type": "string", "minLength": 1, "maxLength": 120 },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["pass_signal"],
+                "properties": {
+                  "text": { "type": "string", "minLength": 1, "maxLength": 100 },
+                  "pass_signal": { "type": "string", "minLength": 1, "maxLength": 120 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "related_cards": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/card_id" }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/range.schema.json",
+  "title": "AiFaultRange",
+  "description": "AI 造物台故障靶场内容 Schema（content/ranges/range-ai-<短名>.json，docs/d6-upgrade-spec.md §D.3 & §D.6）。状态流转 draft -> reviewed -> published。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "title",
+    "tracks",
+    "broken_prompt",
+    "symptom",
+    "hint_ladder_id",
+    "pass_rule"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/range_id" },
+    "type": { "const": "range" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "const": "zh-CN" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/station" }
+    },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "fault_type": {
+      "type": "string",
+      "enum": ["hallucination", "sycophancy", "format_drift", "amnesia", "bad_math", "bias"]
+    },
+    "broken_prompt": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "symptom": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "hint_ladder_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "pass_rule": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "lecture_id": { "$ref": "common.schema.json#/$defs/lecture_id" },
+    "related_cards": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/card_id" }
+    },
+    "sample_exam_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "expected_behavior"],
+        "properties": {
+          "question": { "type": "string", "minLength": 1 },
+          "expected_behavior": { "type": "string", "minLength": 1 },
+          "expect_refusal": { "type": "boolean" },
+          "expected_keywords": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

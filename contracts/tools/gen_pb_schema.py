@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""生成 contracts/pb_schema.json（PocketBase 0.40.6 集合导入格式）。
+"""生成 contracts/pb_schema.json（PocketBase 0.40.6 集合导入格式，含 D6 升级集合）。
 
 契约以生成出的 contracts/pb_schema.json 为准；修改集合结构或访问规则时更新本脚本再重新生成：
     python3 contracts/tools/gen_pb_schema.py > contracts/pb_schema.json
+
+严格冻结红线：不预留任何 C.5（多分身焦点小组）集合或字段。
 """
 import json
 
@@ -68,8 +70,8 @@ def boolf(name):
     return f(name, "bool")
 
 
-def date(name):
-    return f(name, "date", min="", max="")
+def date(name, required=False):
+    return f(name, "date", required=required, min="", max="")
 
 
 def files(name, max_select, max_size, mime=None):
@@ -172,9 +174,7 @@ MEDIA = [
     "text/csv",
 ]
 
-# ---------- 1. users（导入时与默认 users 集合合并：保留系统字段，追加业务字段并覆盖规则） ----------
-# 初期 6–8 位真人导师共用一个共享队列（不分组、不排班），导师与管理员可看所有孩子；
-# 孩子只能看到自己与导师公开资料（姓名/头像），永远看不到其他孩子（plan §8 D1）。
+# ---------- 1. users ----------
 self_only = "id = @request.auth.id"
 users = {
     "id": USERS,
@@ -183,9 +183,7 @@ users = {
     "system": False,
     "listRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor")) || {STAFF}',
     "viewRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor")) || {STAFF}',
-    # 自助注册只能是孩子；导师与管理员账号由管理员创建
     "createRule": f'(@request.body.role = "kid" && @request.body.mentors:isset = false) || {ADMIN}',
-    # 孩子不可改 role/track/birth_year/mentors；导师可手动调整孩子的 track（plan §1.3）
     "updateRule": (
         f"({self_only} && {unchanged('role', 'track', 'birth_year', 'mentors')})"
         f' || ({MENTOR} && role = "kid" && {unchanged("role", "mentors", "birth_year", "email")})'
@@ -212,9 +210,9 @@ users = {
             protected=False,
         ),
         select("role", ["kid", "mentor", "admin"], required=True),
-        select("track", ["junior", "senior"]),  # 孩子必填（前台保证）；导师/管理员可留空
+        select("track", ["junior", "senior"]),
         num("birth_year", min_=2000, max_=2035),
-        rel("mentors", USERS, max_select=5),  # 预留字段：初期 6–8 人共享队列不分组，后续扩规模时启用
+        rel("mentors", USERS, max_select=5),
         *TS,
     ],
     "indexes": [
@@ -240,12 +238,12 @@ projects = base(
         seen_by("owner"),
         kid_owns,
         f"(owner = @request.auth.id && {unchanged('owner')}) || {ADMIN}",
-        ADMIN,  # 孩子不能删项目，防止误删作品
+        ADMIN,
     ),
     ["CREATE INDEX `idx_{t}_owner_status` ON `{t}` (`owner`, `status`)"],
 )
 
-# ---------- 3. stations（每个项目每站一条进度记录） ----------
+# ---------- 3. stations ----------
 stations = base(
     "stations",
     [
@@ -260,7 +258,6 @@ stations = base(
         seen_by("project.owner"),
         seen_by("project.owner"),
         '@request.auth.id != "" && @request.auth.role = "kid" && project.owner = @request.auth.id && status = "active" && return_count = 0 && hint_level_max = 0',
-        # 孩子仅可将本人 active/returned 站切为 submitted；导师/管理员可更新状态与退回次数
         (
             f'(project.owner = @request.auth.id && (status = "active" || status = "returned")'
             f' && @request.body.status = "submitted"'
@@ -272,7 +269,7 @@ stations = base(
     ["CREATE UNIQUE INDEX `idx_{t}_project_station` ON `{t}` (`project`, `station`)"],
 )
 
-# ---------- 4. submissions（作品版本 + 共享队列防撞单占用字段 claimed_by/claimed_at） ----------
+# ---------- 4. submissions ----------
 submissions = base(
     "submissions",
     [
@@ -281,23 +278,21 @@ submissions = base(
         num("version", required=True, min_=1),
         text("template_id", required=True, max_=80),
         text("template_version", required=True, max_=32),
-        jsonf("content"),  # 键是模板 section.id；新建草稿允许初始为 {}
-        files("attachments", 20, 20 << 20, MEDIA),  # 作品内图片/录音（非量规证据）
+        jsonf("content"),
+        files("attachments", 20, 20 << 20, MEDIA),
         select("status", ["draft", "submitted", "returned", "passed"], required=True),
         date("submitted_at"),
-        rel("claimed_by", USERS),  # 导师台共享队列处理人占用字段（防撞单）
+        rel("claimed_by", USERS),
         date("claimed_at"),
     ],
     (
         seen_by("owner"),
         seen_by("owner"),
         f'{kid_owns} && station.project.owner = @request.auth.id && status = "draft" && claimed_by = ""',
-        # ① 孩子只改自己的 draft，只能保持 draft 或推到 submitted；不可改占用字段
         (
             f'(owner = @request.auth.id && status = "draft"'
             f' && {unchanged("owner", "station", "version", "claimed_by", "claimed_at")}'
             f' && (@request.body.status:changed = false || @request.body.status = "submitted"))'
-            # ② 共享队列导师：仅当未占用或本人占用时可认领/释放/批改（returned/passed），严禁修改作品内容
             f' || ({MENTOR} && status = "submitted"'
             f' && (claimed_by = "" || claimed_by = @request.auth.id)'
             f' && (@request.body.claimed_by:changed = false || @request.body.claimed_by = @request.auth.id || @request.body.claimed_by = "")'
@@ -313,50 +308,96 @@ submissions = base(
     ],
 )
 
-# ---------- 5. evidence（真人证据；硬拦截 practice_transcript，且与 tutor_sessions 零关联） ----------
+# ---------- 5. evidence（硬拦截 practice_transcript；含 D6 回执关联与导师豁免留痕） ----------
 evidence = base(
     "evidence",
     [
         rel("owner", USERS, required=True),
         rel("submission", cid("submissions"), required=True, cascade=True),
         select("type", EVIDENCE_TYPES, required=True),
-        text("section", required=True, max_=64),  # 模板 section.id
-        num("item", min_=0),  # repeat_group 序号，从 0 起
-        text("text", max_=2000),  # quote 的原话
-        text("speaker", max_=40),  # 说话人代号，不写真名
+        text("section", required=True, max_=64),
+        num("item", min_=0),
+        text("text", max_=2000),
+        text("speaker", max_=40),
         files("file", 1, 50 << 20, MEDIA),
         f("url", "url", exceptDomains=None, onlyDomains=None),
+        # D6 受访者回执回写字段（仅导师服务超级用户写入；孩子只读不可篡改）
+        select("receipt_status", ["none", "pending", "confirmed", "denied", "expired", "suspicious"]),
+        text("receipt_quote", max_=200),
+        num("receipt_want_score", min_=1, max_=5),
+        # D6 导师手动豁免留痕（如受访者为不用手机的老人，docs/d6-upgrade-spec.md §B.4）
+        boolf("receipt_exempt"),
+        text("receipt_exempt_reason", max_=500),
+        rel("receipt_exempt_by", USERS),
     ],
     (
         seen_by("owner"),
         seen_by("owner"),
-        f'{kid_owns} && submission.owner = @request.auth.id && submission.status = "draft" && @request.body.type != "practice_transcript"',
-        f'owner = @request.auth.id && submission.status = "draft" && {unchanged("owner", "submission", "type")} && @request.body.type != "practice_transcript"',
+        (
+            f'{kid_owns} && submission.owner = @request.auth.id && submission.status = "draft"'
+            f' && @request.body.type != "practice_transcript"'
+            f' && @request.body.receipt_status:isset = false && @request.body.receipt_exempt:isset = false'
+        ),
+        (
+            f'(owner = @request.auth.id && submission.status = "draft"'
+            f' && {unchanged("owner", "submission", "type", "receipt_status", "receipt_quote", "receipt_want_score", "receipt_exempt", "receipt_exempt_reason", "receipt_exempt_by")}'
+            f' && @request.body.type != "practice_transcript")'
+            f' || ({STAFF} && {unchanged("owner", "submission", "type", "section", "item", "text", "speaker", "receipt_status", "receipt_quote", "receipt_want_score")})'
+        ),
         f'(owner = @request.auth.id && submission.status = "draft") || {ADMIN}',
     ),
     ["CREATE INDEX `idx_{t}_submission_section` ON `{t}` (`submission`, `section`, `item`)"],
 )
 
-# ---------- 6. tutor_sessions（导师服务以超级用户写入；孩子与导师只读；hidden_card 隐藏） ----------
+# ---------- 6. receipts（D6 模块 B：受访者 72h 一次性二维码回执；仅导师服务超级用户可写） ----------
+receipts = base(
+    "receipts",
+    [
+        rel("owner", USERS, required=True),
+        rel("evidence", cid("evidence"), required=True, cascade=True),
+        text("token_hash", required=True, hidden=True, max_=128),  # 仅存令牌哈希，永不落原始令牌且对非超级用户隐藏
+        date("expires_at", required=True),
+        select("status", ["pending", "confirmed", "denied", "expired", "suspicious"], required=True),
+        boolf("suspicious"),  # 同 device_hint 24h 内确认同一孩子 >2 条时置 true，供导师台高亮
+        text("respondent_quote", max_=60),  # 受访者原话 ≤60 字
+        num("want_score", min_=1, max_=5),  # 1-5 分，可空
+        date("confirmed_at"),
+        text("device_hint", max_=128),  # 粗粒度 UA 摘要
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        None,  # 禁止任何客户端直接写入，只能经导师服务（superuser）签发与核销
+        None,
+        None,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_token_hash` ON `{t}` (`token_hash`)",
+        "CREATE INDEX `idx_{t}_evidence_status` ON `{t}` (`evidence`, `status`)",
+        "CREATE INDEX `idx_{t}_owner_device` ON `{t}` (`owner`, `device_hint`, `confirmed_at`)",
+    ],
+)
+
+# ---------- 7. tutor_sessions ----------
 tutor_sessions = base(
     "tutor_sessions",
     [
         rel("owner", USERS, required=True),
         rel("project", cid("projects"), required=True, cascade=True),
         num("station", required=True, min_=1, max_=6),
-        select("mode", ["explain", "roleplay", "preview"], required=True),
+        select("mode", ["explain", "roleplay", "preview", "twin", "build"], required=True),
         text("prompt_id", required=True, max_=80),
         text("prompt_version", required=True, max_=32),
         text("model", max_=120),
-        text("role_id", max_=80),  # roleplay
-        num("difficulty", min_=1, max_=3),  # roleplay
-        jsonf("public_profile", max_size=20_000),  # roleplay：孩子可见人设
-        jsonf("hidden_card", hidden=True, max_size=50_000),  # roleplay：对非超级用户永远隐藏
-        jsonf("messages"),  # [{speaker, text, at, meta?}]；会话初始化时允许为空数组 []
-        jsonf("state", max_size=20_000),  # roleplay：{revealed, partial, patience, turns}；explain：{stuck_point_id}
-        num("hint_level_used", min_=0, max_=3),  # explain
-        jsonf("debrief"),  # roleplay 结束后的复盘
-        rel("submission", cid("submissions")),  # preview：预演的是哪个版本
+        text("role_id", max_=80),
+        num("difficulty", min_=1, max_=3),
+        jsonf("public_profile", max_size=20_000),
+        jsonf("hidden_card", hidden=True, max_size=50_000),
+        jsonf("messages"),
+        jsonf("state", max_size=40_000),
+        num("hint_level_used", min_=0, max_=3),
+        jsonf("debrief"),
+        rel("submission", cid("submissions")),
         boolf("ended"),
         text("end_type", max_=40),
     ],
@@ -370,46 +411,125 @@ tutor_sessions = base(
     ["CREATE INDEX `idx_{t}_project_station_mode` ON `{t}` (`project`, `station`, `mode`)"],
 )
 
-# ---------- 7. rubric_scores（AI 预估与真人量规评分） ----------
+# ---------- 8. twins（D6 模块 C.1-C.4：1v1 真人分身，严格基于原话，永不算正式证据；不含 C.5） ----------
+twins = base(
+    "twins",
+    [
+        rel("owner", USERS, required=True),
+        rel("project", cid("projects"), required=True, cascade=True),
+        text("persona_label", required=True, max_=80),
+        jsonf("source_evidence_ids", max_size=20_000),
+        jsonf("quotes", required=True, max_size=200_000),  # [{id, text, source_evidence_id?, from_actual?}]
+        jsonf("facts", required=True, max_size=200_000),  # [{id, content, quote_ids[]}]
+        jsonf("unknowns", max_size=50_000),  # string[]
+        jsonf("to_ask_list", max_size=50_000),  # 问到未知话题后沉淀的待问清单
+        jsonf("stance", max_size=20_000),  # 受 A 模块反讨好规则约束的态度状态
+        jsonf("messages", max_size=500_000),  # 分身对话记录（恒为练习性质，永不进 evidence）
+        boolf("practice_only"),
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        None,  # 仅由导师服务（superuser）基于真实原话构建与维护
+        None,
+        ADMIN,
+    ),
+    ["CREATE INDEX `idx_{t}_project_owner` ON `{t}` (`project`, `owner`)"],
+)
+
+# ---------- 9. predictions（D6 模块 C.3-C.4：先预测 -> 锁定后 409 禁改 -> 真人实测回填对账） ----------
+predictions = base(
+    "predictions",
+    [
+        rel("owner", USERS, required=True),
+        rel("project", cid("projects"), required=True, cascade=True),
+        rel("twin", cid("twins"), required=True, cascade=True),
+        num("station", required=True, min_=3, max_=4),
+        jsonf("items", required=True, max_size=100_000),  # [{id, type, claim, predicted_value?, confidence}]
+        boolf("locked"),
+        date("locked_at"),
+        jsonf("actual", max_size=100_000),
+        jsonf("score", max_size=50_000),
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        f'{kid_owns} && project.owner = @request.auth.id && twin.owner = @request.auth.id && locked = false && locked_at = ""',
+        # 允许 owner 进入钩子校验；若已锁定（locked=true 或 locked_at 非空），server/pb_hooks 返回 HTTP 409！
+        f'(owner = @request.auth.id && {unchanged("owner", "project", "twin", "station", "actual", "score")}) || {STAFF}',
+        ADMIN,
+    ),
+    ["CREATE INDEX `idx_{t}_project_twin_station` ON `{t}` (`project`, `twin`, `station`)"],
+)
+
+# ---------- 10. builds（D6 模块 D：AI 造物台版本记录与考卷结果） ----------
+builds = base(
+    "builds",
+    [
+        rel("owner", USERS, required=True),
+        rel("project", cid("projects"), required=True, cascade=True),
+        num("station", required=True, min_=1, max_=6),
+        select("zone", ["prompt_blocks", "ab_compare", "prototype", "exam", "tool_card"], required=True),
+        num("version", required=True, min_=1),
+        rel("parent", cid("builds")),
+        text("html", max_=200_000),  # 仅存经服务端 CSP 与外链/fetch 静态检查通过的单页 HTML
+        jsonf("prompt_cards", max_size=200_000),
+        jsonf("layout_json", max_size=100_000),
+        jsonf("exam_cases", max_size=200_000),
+        text("range_id", max_=80),
+        boolf("practice_only"),
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        None,  # 统一经导师服务 /build/generate 与 /build/exam 安全校验后写入
+        None,
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_project_zone_version` ON `{t}` (`project`, `zone`, `version`)",
+        "CREATE INDEX `idx_{t}_project_parent` ON `{t}` (`project`, `parent`)",
+    ],
+)
+
+# ---------- 11. rubric_scores ----------
 rubric_scores = base(
     "rubric_scores",
     [
         rel("submission", cid("submissions"), required=True, cascade=True),
         select("scorer_type", ["ai_estimate", "mentor"], required=True),
-        rel("scorer", USERS),  # mentor 时必填；ai_estimate 为空
+        rel("scorer", USERS),
         text("rubric_id", required=True, max_=80),
         text("rubric_version", required=True, max_=32),
-        jsonf("dimensions", required=True),  # [{id, quality 0-3, evidence 0-2, reason, missing[]}]
-        num("total", required=True, min_=0, max_=100),  # 由服务端按量规公式计算
+        jsonf("dimensions", required=True),
+        num("total", required=True, min_=0, max_=100),
         jsonf("missing_evidence_list"),
-        text("prompt_version", max_=32),  # ai_estimate 时填
-        rel("tutor_session", cid("tutor_sessions")),  # ai_estimate 时指向 preview 会话
+        text("prompt_version", max_=32),
+        rel("tutor_session", cid("tutor_sessions")),
     ],
     (
         seen_by("submission.owner"),
         seen_by("submission.owner"),
-        # ai_estimate 仅由导师服务（超级用户）写入；共享队列导师需遵循防撞单规则
         f'({MENTOR} && scorer_type = "mentor" && scorer = @request.auth.id && (submission.claimed_by = "" || submission.claimed_by = @request.auth.id)) || {ADMIN}',
         f'({MENTOR} && scorer_type = "mentor" && scorer = @request.auth.id && {unchanged("submission", "scorer", "scorer_type")}) || {ADMIN}',
         ADMIN,
     ),
     [
-        # 同一版本只能预演一次（plan §2.3）
         "CREATE UNIQUE INDEX `idx_{t}_one_preview` ON `{t}` (`submission`) WHERE `scorer_type` = 'ai_estimate'",
         "CREATE UNIQUE INDEX `idx_{t}_one_mentor` ON `{t}` (`submission`, `scorer`) WHERE `scorer_type` = 'mentor'",
     ],
 )
 
-# ---------- 8. feedback（导师批注/评语与孩子回复） ----------
+# ---------- 12. feedback ----------
 feedback = base(
     "feedback",
     [
         rel("submission", cid("submissions"), required=True, cascade=True),
         rel("author", USERS, required=True),
         select("kind", ["annotation", "comment", "reply"], required=True),
-        jsonf("anchor", max_size=10_000),  # annotation：{section, item?, start?, end?}
+        jsonf("anchor", max_size=10_000),
         text("body", required=True, max_=4000),
-        select("decision", ["returned", "passed"]),  # 只有导师能填
+        select("decision", ["returned", "passed"]),
     ],
     (
         seen_by("submission.owner"),
@@ -426,7 +546,7 @@ feedback = base(
     ["CREATE INDEX `idx_{t}_submission_created` ON `{t}` (`submission`, `created`)"],
 )
 
-# ---------- 9. hand_raises（举手接力 + 共享队列防撞单占用字段 claimed_by/claimed_at） ----------
+# ---------- 13. hand_raises ----------
 hand_raises = base(
     "hand_raises",
     [
@@ -436,24 +556,21 @@ hand_raises = base(
         select("reason", ["kid_raised", "red_light"], required=True),
         text("note", max_=500),
         select("status", ["open", "claimed", "resolved"], required=True),
-        rel("claimed_by", USERS),  # 认领的真人导师（共享队列防撞单）
+        rel("claimed_by", USERS),
         date("claimed_at"),
         date("resolved_at"),
-        rel("tutor_session", cid("tutor_sessions")),  # 举手时正在进行的对话
+        rel("tutor_session", cid("tutor_sessions")),
     ],
     (
         seen_by("owner"),
         seen_by("owner"),
         f'({kid_owns} && project.owner = @request.auth.id && reason = "kid_raised" && status = "open" && claimed_by = "") || {ADMIN}',
         (
-            # 孩子可自行关闭（resolved）自己的举手，不可改动占用人
             f'(owner = @request.auth.id && @request.body.status = "resolved"'
             f' && {unchanged("owner", "project", "station", "reason", "claimed_by", "claimed_at")})'
-            # 共享队列导师认领未占用单（open -> claimed）
             f' || ({MENTOR} && status = "open" && claimed_by = ""'
             f' && @request.body.claimed_by = @request.auth.id && @request.body.status = "claimed"'
             f' && {unchanged("owner", "project", "station", "reason")})'
-            # 已占用的导师可释放（claimed_by=""，status="open"）或结单（status="resolved"）
             f' || ({MENTOR} && claimed_by = @request.auth.id'
             f' && (@request.body.claimed_by:changed = false || @request.body.claimed_by = @request.auth.id || @request.body.claimed_by = "")'
             f' && {unchanged("owner", "project", "station", "reason")})'
@@ -464,16 +581,16 @@ hand_raises = base(
     ["CREATE INDEX `idx_{t}_queue` ON `{t}` (`status`, `claimed_by`, `created`)"],
 )
 
-# ---------- 10. mentor_messages（工作台内文字消息 + 腾讯会议链接，plan §3） ----------
+# ---------- 14. mentor_messages ----------
 mentor_messages = base(
     "mentor_messages",
     [
-        rel("owner", USERS, required=True),  # 所属孩子
+        rel("owner", USERS, required=True),
         rel("project", cid("projects"), required=True, cascade=True),
         rel("sender", USERS, required=True),
         rel("hand_raise", cid("hand_raises")),
         text("body", required=True, max_=4000),
-        f("meeting_url", "url", exceptDomains=None, onlyDomains=None),  # 视频仅放腾讯会议链接，仅导师/管理员填
+        f("meeting_url", "url", exceptDomains=None, onlyDomains=None),
     ],
     (
         seen_by("owner"),
@@ -489,14 +606,12 @@ mentor_messages = base(
     ["CREATE INDEX `idx_{t}_project_created` ON `{t}` (`project`, `created`)"],
 )
 
-# ---------- 11. content_items（内容审定集合：知识卡/量规/模板/提示阶梯/角色卡） ----------
-# content/ 下的 JSON 是种子源；draft -> reviewed -> published 状态以 PocketBase 为准（plan §4）。
-# 孩子只能读 published；仅导师与管理员可变更审定状态，且 publish_gate_ok=false 时硬拦截发布。
+# ---------- 15. content_items（支持 D6 lecture & range，沿用 draft -> reviewed -> published 审定门禁） ----------
 content_items = base(
     "content_items",
     [
-        text("content_id", required=True, max_=80),  # 如 card-s2-mom-test、rubric-s2-junior
-        select("content_type", ["card", "rubric", "template", "hints", "role"], required=True),
+        text("content_id", required=True, max_=80),
+        select("content_type", ["card", "rubric", "template", "hints", "role", "lecture", "range"], required=True),
         text("version", required=True, max_=32),
         select("status", ["draft", "reviewed", "published", "archived"], required=True),
         text("locale", required=True, max_=16),
@@ -507,18 +622,18 @@ content_items = base(
         select("domain", DOMAINS),
         select("strand", STRANDS),
         select("difficulty", ["intro", "advanced"]),
-        jsonf("payload", required=True),  # 完整内容对象（通过 contracts/content/*.schema.json 校验）
-        jsonf("authors", required=True, max_size=10_000),  # string[]
-        rel("reviewed_by", USERS, max_select=10),  # 审定发布的真人导师
+        jsonf("payload", required=True),
+        jsonf("authors", required=True, max_size=10_000),
+        rel("reviewed_by", USERS, max_select=10),
         date("reviewed_at"),
-        text("review_note", max_=1000),  # 退回原因或审定备注
+        text("review_note", max_=1000),
         date("published_at"),
-        boolf("publish_gate_ok"),  # 发布门槛标志（导入/校验脚本置位；知识卡缺 do_it/check_it/AI tool 或超长时为 false）
+        boolf("publish_gate_ok"),
     ],
     (
         f'(@request.auth.id != "" && status = "published") || {STAFF}',
         f'(@request.auth.id != "" && status = "published") || {STAFF}',
-        ADMIN,  # 种子导入脚本通过超级用户或管理员写入
+        ADMIN,
         (
             f"({MENTOR} && {unchanged('content_id', 'content_type', 'version', 'locale', 'payload', 'authors', 'publish_gate_ok')}"
             f' && (@request.body.status != "published" || publish_gate_ok = true))'
@@ -532,7 +647,7 @@ content_items = base(
     ],
 )
 
-# ---------- 12. card_usages（能力雷达 & 知识卡“我验过了”记录） ----------
+# ---------- 16. card_usages ----------
 card_usages = base(
     "card_usages",
     [
@@ -555,14 +670,18 @@ card_usages = base(
     ["CREATE UNIQUE INDEX `idx_{t}_project_station_card` ON `{t}` (`project`, `station`, `card_id`)"],
 )
 
-# 导入顺序必须先建被引用的集合
+# 导入顺序必须先建被引用的集合（builds 自引用放在最后或单独列）
 COLLECTIONS = [
     users,
     projects,
     stations,
     submissions,
     evidence,
+    receipts,
     tutor_sessions,
+    twins,
+    predictions,
+    builds,
     rubric_scores,
     feedback,
     hand_raises,

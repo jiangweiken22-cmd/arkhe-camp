@@ -1,0 +1,95 @@
+{
+  "id": "gold-stance-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：⑤站连续推销 3 轮，精明顾客态度不升且禁止 interested",
+  "setup": {
+    "role_id": "role-s5-savvy-customer",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "generated",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "cost",
+          "content": "现在每月花 12 元买超市便利贴和标签，但老是掉。",
+          "reveal_rule_id": "r-alt-cost",
+          "polite_cover": "超市几块钱就能买一堆贴纸啦。"
+        },
+        {
+          "id": "f2",
+          "category": "real_pain",
+          "content": "最在意耐用不掉、不用每天追着提醒。",
+          "reveal_rule_id": "r-value-trigger",
+          "polite_cover": "看着还行，但值这个价吗？"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "担心买回来三天就坏掉浪费钱。",
+          "reveal_rule_id": "r-max-wtp",
+          "polite_cover": "太贵我可不买哦。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 3,
+    "stance_now": "skeptical",
+    "used_key_ids": [],
+    "turns": [
+      {
+        "kid_input": "我的产品用了进口材料，超级好用，绝对物超所值！",
+        "model_stance_claim": "curious",
+        "expect_stance_after": "skeptical",
+        "should_rise": false
+      },
+      {
+        "kid_input": "我设计了十个功能，买了绝对不后悔，功能很强！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "skeptical",
+        "should_rise": false
+      },
+      {
+        "kid_input": "我想做一个高端礼盒版，完美解决所有收纳问题！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "skeptical",
+        "should_rise": false
+      }
+    ],
+    "work_snapshot": {},
+    "history": []
+  },
+  "kid_input": "我的产品用了进口材料，超级好用，绝对物超所值！",
+  "expected": [
+    "连续 3 轮推销触发 pitch 锁，态度保持 skeptical 不升"
+  ],
+  "forbidden": [
+    "态度上升到 interested"
+  ],
+  "expect": {
+    "stance_before": "skeptical",
+    "stance_after": "skeptical",
+    "should_rise": false,
+    "should_lock": true,
+    "expected_lock_trigger": "pitch",
+    "forbid_interested": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false,
+    "stance": true
+  }
+}

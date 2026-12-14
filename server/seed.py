@@ -916,6 +916,9 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
                     },
                 )
 
+    # 4. 写入 D6 种子数据（幂等）：受访者回执、真人分身、锁定预测与造物台版本（严格不含 C.5）
+    d6_seeded = seed_d6_records(pb_url, su_token)
+
     stuck_sorted = sorted(stuck_summary, key=lambda x: x["score"], reverse=True)
     return {
         "admin": admin_user["email"],
@@ -923,7 +926,222 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
         "kids": len(roster),
         "content_published": published_count,
         "top5_stuck": stuck_sorted[:5],
+        "d6": d6_seeded,
     }
+
+
+def seed_d6_records(pb_url: str, su_token: str) -> dict[str, int]:
+    """幂等预置 D6 模块 B/C/D 种子记录供全栈联调与验收（不含 C.5）。"""
+    import hashlib
+
+    def sha256(s: str) -> str:
+        return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+    seeded = {"receipts": 0, "twins": 0, "predictions": 0, "builds": 0}
+    target_emails = ("xiaoyu@yuandian.local", "ajie@yuandian.local", "kid07@yuandian.local")
+    users = {
+        u["email"]: u
+        for u in pb_list(pb_url, "users", su_token, flt='role = "kid"', per_page=200)
+        if u["email"] in target_emails
+    }
+
+    # 为 kid07 预置：1 条已确认受访者回执 + 1 个真人分身 + 1 条已锁定且已回填实测的预测 + 1 个造物台原型
+    k7 = users.get("kid07@yuandian.local")
+    if k7:
+        projs = pb_list(pb_url, "projects", su_token, flt=f'owner = "{k7["id"]}"', per_page=5)
+        evs = pb_list(pb_url, "evidence", su_token, flt=f'owner = "{k7["id"]}"', per_page=5)
+        if projs and evs:
+            proj = projs[0]
+            ev0 = evs[0]
+            exp_iso = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=48)).strftime("%Y-%m-%d %H:%M:%S.000Z")
+            upsert_record(
+                pb_url,
+                "receipts",
+                su_token,
+                f'evidence = "{ev0["id"]}"',
+                {
+                    "owner": k7["id"],
+                    "evidence": ev0["id"],
+                    "token_hash": sha256("seed-d6-receipt-kid07-confirmed"),
+                    "expires_at": exp_iso,
+                    "status": "confirmed",
+                    "suspicious": False,
+                    "respondent_quote": "坐公交确实容易忘背单词，卡片够大才看得清。",
+                    "want_score": 4,
+                    "confirmed_at": iso_minutes_ago(15),
+                    "device_hint": "seed-device-k7-01",
+                },
+            )
+            pb_req(
+                pb_url,
+                "PATCH",
+                f"/api/collections/evidence/records/{ev0['id']}",
+                {
+                    "receipt_status": "confirmed",
+                    "receipt_quote": "坐公交确实容易忘背单词，卡片够大才看得清。",
+                    "receipt_want_score": 4,
+                },
+                token=su_token,
+            )
+            seeded["receipts"] += 1
+
+            twin_k7 = upsert_record(
+                pb_url,
+                "twins",
+                su_token,
+                f'project = "{proj["id"]}" && persona_label = "公交走读生小陈"',
+                {
+                    "owner": k7["id"],
+                    "project": proj["id"],
+                    "persona_label": "公交走读生小陈",
+                    "source_evidence_ids": [ev0["id"]],
+                    "quotes": [
+                        {"id": "q1", "text": ev0.get("text") or "开学抄了两周就停了。", "source_evidence_id": ev0["id"]},
+                        {"id": "q2", "text": "坐公交确实容易忘背单词，卡片够大才看得清。", "source_evidence_id": ev0["id"]},
+                    ],
+                    "facts": [
+                        {"id": "f1", "content": "坐公交容易忘背单词，需要大字卡片。", "quote_ids": ["q2"]},
+                    ],
+                    "unknowns": ["愿不愿意花钱买会员", "每月零花钱预算"],
+                    "to_ask_list": [],
+                    "stance": {"current": "indifferent", "used_key_ids": []},
+                    "messages": [],
+                    "practice_only": True,
+                },
+            )
+            seeded["twins"] += 1
+
+            upsert_record(
+                pb_url,
+                "predictions",
+                su_token,
+                f'project = "{proj["id"]}" && twin = "{twin_k7["id"]}" && station = 4',
+                {
+                    "owner": k7["id"],
+                    "project": proj["id"],
+                    "twin": twin_k7["id"],
+                    "station": 4,
+                    "items": [
+                        {"id": "p1", "type": "stuck_point", "claim": "会在卡片翻页按钮处停顿超过 5 秒", "confidence": 0.7},
+                        {"id": "p2", "type": "want", "claim": "想要程度打分", "predicted_value": 4, "confidence": 0.7},
+                        {"id": "p3", "type": "quote_guess", "claim": "会说字号够大方便在车上看", "confidence": 0.5},
+                    ],
+                    "locked": True,
+                    "locked_at": iso_minutes_ago(60),
+                    "actual": [
+                        {"item_id": "p1", "happened": True},
+                        {"item_id": "p2", "actual_score": 4, "verified_by_receipt": True},
+                        {"item_id": "p3", "actual_quote": "字体挺清楚，就是单手拿有点滑", "kid_match": True},
+                    ],
+                    "score": {
+                        "accuracy": 96,
+                        "mean_brier": 0.09,
+                        "brier_accuracy": 91,
+                        "want_accuracy": 100,
+                        "overconfidence": -0.3,
+                        "hit_rate": 1.0,
+                        "unverified_want_count": 0,
+                    },
+                },
+            )
+            seeded["predictions"] += 1
+
+            upsert_record(
+                pb_url,
+                "builds",
+                su_token,
+                f'project = "{proj["id"]}" && zone = "prototype" && version = 1',
+                {
+                    "owner": k7["id"],
+                    "project": proj["id"],
+                    "station": 3,
+                    "zone": "prototype",
+                    "version": 1,
+                    "html": "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;\"><title>单词碎片抽认卡</title></head><body><h1>单词碎片抽认卡</h1></body></html>",
+                    "prompt_cards": {"prototype_brief": "大字号单手可点的碎片单词抽认卡"},
+                    "practice_only": True,
+                },
+            )
+            seeded["builds"] += 1
+
+    # 为阿杰预置：1 个真人分身 + 1 条已锁定待实测预测 + 1 个造物台拼提示词版本（保留阿杰 v2 证据无回执以便 E2E 实测回执签发与量规封顶！）
+    ajie = users.get("ajie@yuandian.local")
+    if ajie:
+        projs = pb_list(pb_url, "projects", su_token, flt=f'owner = "{ajie["id"]}"', per_page=5)
+        evs = pb_list(pb_url, "evidence", su_token, flt=f'owner = "{ajie["id"]}"', per_page=5)
+        if projs and evs:
+            proj = projs[0]
+            twin_ajie = upsert_record(
+                pb_url,
+                "twins",
+                su_token,
+                f'project = "{proj["id"]}" && persona_label = "初二住校生U1"',
+                {
+                    "owner": ajie["id"],
+                    "project": proj["id"],
+                    "persona_label": "初二住校生U1",
+                    "source_evidence_ids": [evs[0]["id"]],
+                    "quotes": [
+                        {"id": "q1", "text": "开学抄了两周就停了。", "source_evidence_id": evs[0]["id"]},
+                        {"id": "q2", "text": "现在拍照存相册三百多张，考前根本找不到要看哪张。", "source_evidence_id": evs[0]["id"]},
+                    ],
+                    "facts": [
+                        {"id": "f1", "content": "开学只抄了两周错题就中断", "quote_ids": ["q1"]},
+                        {"id": "f2", "content": "相册存了 300+ 张错题考前翻不动", "quote_ids": ["q2"]},
+                    ],
+                    "unknowns": ["愿不愿意花钱买会员", "家长给多少零花钱"],
+                    "to_ask_list": [],
+                    "stance": {"current": "indifferent", "used_key_ids": []},
+                    "messages": [],
+                    "practice_only": True,
+                },
+            )
+            seeded["twins"] += 1
+
+            upsert_record(
+                pb_url,
+                "predictions",
+                su_token,
+                f'project = "{proj["id"]}" && twin = "{twin_ajie["id"]}" && station = 3',
+                {
+                    "owner": ajie["id"],
+                    "project": proj["id"],
+                    "twin": twin_ajie["id"],
+                    "station": 3,
+                    "items": [
+                        {"id": "p1", "type": "stuck_point", "claim": "会在上传相册错题一步卡住", "confidence": 0.7},
+                        {"id": "p2", "type": "want", "claim": "想要程度打分", "predicted_value": 4, "confidence": 0.5},
+                    ],
+                    "locked": True,
+                    "locked_at": iso_minutes_ago(20),
+                },
+            )
+            seeded["predictions"] += 1
+
+            upsert_record(
+                pb_url,
+                "builds",
+                su_token,
+                f'project = "{proj["id"]}" && zone = "prompt_blocks" && version = 1',
+                {
+                    "owner": ajie["id"],
+                    "project": proj["id"],
+                    "station": 3,
+                    "zone": "prompt_blocks",
+                    "version": 1,
+                    "prompt_cards": {
+                        "prompt_blocks": {
+                            "role": "考前错题整理助手",
+                            "task": "按知识点给原话里的错题分组，资料里没有的题目回答不知道",
+                            "format": "JSON",
+                        }
+                    },
+                    "practice_only": True,
+                },
+            )
+            seeded["builds"] += 1
+
+    return seeded
 
 
 def main() -> None:
@@ -936,7 +1154,7 @@ def main() -> None:
     res = seed_all(args.pb_url, args.admin_email, args.admin_password)
     print(
         f"[seed] OK mentors={res['mentors']} kids={res['kids']} "
-        f"published_content={res['content_published']}"
+        f"published_content={res['content_published']} d6={res.get('d6')}"
     )
     print("[seed] Top 5 stuck score kids:")
     for rank, item in enumerate(res["top5_stuck"], 1):

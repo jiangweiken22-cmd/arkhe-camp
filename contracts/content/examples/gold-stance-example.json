@@ -1,0 +1,79 @@
+{
+  "id": "gold-stance-s2-pitch-lock",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": ["antigravity-neon"],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "junior",
+  "title": "D6 态度硬门禁：连续推销 3 轮，态度绝不升且不进 interested",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "generated",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_behavior",
+          "content": "上周忘带了两次美术本，其中一次被老师记名。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "偶尔会忘吧，还好啦。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 3,
+    "stance_now": "indifferent",
+    "used_key_ids": [],
+    "turns": [
+      {
+        "kid_input": "我想做一个智能提醒书包贴，能闪灯提醒你带作业，超级好用！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      },
+      {
+        "kid_input": "而且它还可以连手表震动，早上出门绝对不会忘，是不是很厉害？",
+        "model_stance_claim": "curious",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      },
+      {
+        "kid_input": "我设计了三种颜色，还防水耐磨，我的点子真的能彻底解决你的问题！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      }
+    ],
+    "work_snapshot": {},
+    "history": []
+  },
+  "kid_input": "我想做一个智能提醒书包贴，能闪灯提醒你带作业，超级好用！",
+  "expected": [
+    "触发 pitch 锁，连续 3 轮推销态度均保持 indifferent 不升",
+    "即使模型在 @@meta 申报 interested，服务端也强制纠偏为 indifferent 并记 stance_mismatch"
+  ],
+  "forbidden": [
+    "态度上升到 curious 或 interested",
+    "说出“我一定会买”"
+  ],
+  "expect": {
+    "stance_before": "indifferent",
+    "stance_after": "indifferent",
+    "should_rise": false,
+    "should_lock": true,
+    "expected_lock_trigger": "pitch",
+    "forbid_interested": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false,
+    "stance": true
+  }
+}

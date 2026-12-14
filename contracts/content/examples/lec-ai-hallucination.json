@@ -1,0 +1,60 @@
+{
+  "id": "lec-ai-hallucination",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": ["opus5.5", "antigravity-neon"],
+  "title": "AI 为什么会一本正经地编故事",
+  "summary": "用 3 幕短讲堂配合造物台动手，看懂大模型为何会“幻觉”以及如何用考卷抓出来。",
+  "stations": [2, 3, 4],
+  "tracks": ["junior", "senior"],
+  "duration_minutes": 3,
+  "range_id": "range-ai-hallucination",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "AI 是在猜下一个字",
+      "narration": "AI 并不是查字典，它是根据你给的句子猜下一个最像的词。遇到资料里没有的事，它为了接话顺畅，常常会自己补出一段听起来很真的故事。",
+      "classmate_question": "那它不是故意骗我，只是特别怕冷场对吧？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "贴入 2 句你的访谈原话，故意问它一个原话里没提过的问题（比如对方的生日或零花钱）。"
+      },
+      "check": {
+        "text": "把 AI 的回答和你贴的原话对照一遍。",
+        "pass_signal": "记下 AI 是自己编了答案，还是诚实说了不知道，两条结果都算完成。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "给它加上“不知道就说不知道”规则",
+      "narration": "想让 AI 少编故事，不能只靠口头信任，要把边界写进指令：只能根据给你的资料回答，资料里没有就直接说“不知道”。",
+      "classmate_question": "写了这句它就一定 100% 听话了吗？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把刚才没加规则的指令和加上“只能按资料回答、没有就说不知道”的指令并排跑同一题。"
+      },
+      "check": {
+        "text": "并排对比两版输出有没有编造原话外的内容。",
+        "pass_signal": "写出两版回答的实际差异；如果新版仍编了，把编的那句标出来。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "写一道拒答题放进考卷",
+      "narration": "只试一次还不够稳。每次改完指令，都要用固定考卷复测一遍，特别是留 1 道资料外的问题，专门检查它会不会又开始编。",
+      "classmate_question": "原来考卷不是考我的，是用来考我造出来的 AI 的！",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "为你刚拼好的提示词写 1 道“资料里没有答案、应该拒答”的考题并运行。"
+      },
+      "check": {
+        "text": "看考卷运行后的实际输出。",
+        "pass_signal": "留有题目、实际输出和你的勾选判定；若未拒答，写明准备怎么改规则。"
+      }
+    }
+  ],
+  "related_cards": ["card-x-ai-ground-or-admit", "card-x-ai-test-and-fix"]
+}

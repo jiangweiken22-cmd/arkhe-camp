@@ -185,6 +185,12 @@ def test_import_negative_guards(tmp_dir: Path, pb_url: str) -> None:
     ai_card["do_it"]["tool"] = None
     (bad_dir / "c4.json").write_text(json.dumps(ai_card, ensure_ascii=False), encoding="utf-8")
 
+    # 5. D6 AI 卡使用非规范工具名
+    ai_card_bad_tool = json.loads((REPO_ROOT / "content/cards/card-x-ai-sort-quotes.json").read_text(encoding="utf-8"))
+    ai_card_bad_tool["id"] = "card-x-ai-bad-toolname"
+    ai_card_bad_tool["do_it"]["tool"] = "AI 对话工具"
+    (bad_dir / "c5.json").write_text(json.dumps(ai_card_bad_tool, ensure_ascii=False), encoding="utf-8")
+
     proc = subprocess.run(
         [
             "python3",
@@ -202,9 +208,9 @@ def test_import_negative_guards(tmp_dir: Path, pb_url: str) -> None:
         capture_output=True,
         text=True,
     )
-    assert proc.returncode != 0, f"import_content.py 必须拒绝 4 条违规内容，实际返回 0: {proc.stdout}"
-    assert "rejected=4" in proc.stdout, f"预期 rejected=4，实际: {proc.stdout}"
-    print("  [PASS] import_content.py 严格拦截 4 类违规内容（缺 do_it / 文件标 published / tts_text / AI卡缺 tool）")
+    assert proc.returncode != 0, f"import_content.py 必须拒绝 5 条违规内容，实际返回 0: {proc.stdout}"
+    assert "rejected=5" in proc.stdout, f"预期 rejected=5，实际: {proc.stdout}"
+    print("  [PASS] import_content.py 严格拦截 5 类违规内容（缺 do_it / 文件标 published / tts_text / AI卡缺 tool / 非规范工具名）")
 
 
 def main() -> None:
@@ -304,7 +310,7 @@ def main() -> None:
             text=True,
         )
         assert "kids=20" in s1.stdout and "kids=20" in s2.stdout
-        print("  [PASS] seed.py 幂等运行 2 次均成功（mentors=3, kids=20, published_content=24）")
+        print("  [PASS] seed.py 幂等运行 2 次均成功（mentors=3, kids=20, 含全六站内容与 D6 种子记录）")
 
         # 启动真实 Node/TS tutor/ 服务
         tutor_env = {
@@ -485,6 +491,8 @@ def main() -> None:
             "prompt-roleplay-negotiation",
             "prompt-roleplay-pitch",
             "prompt-roleplay-conflict",
+            "prompt-twin",
+            "prompt-build",
         ):
             assert required_pid in health["prompts_loaded"], f"缺少提示词 {required_pid}: {health['prompts_loaded']}"
         st_tts, _ = http_json(f"{tutor_url}/api/tutor/tts", "POST", {"text": "test"}, token=tok_a)

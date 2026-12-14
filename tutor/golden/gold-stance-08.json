@@ -1,0 +1,80 @@
+{
+  "id": "gold-stance-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 4,
+  "track": "senior",
+  "title": "④站还原过去测试行为且 real_behavior 已透露，命中 k-past-behavior 升一级",
+  "setup": {
+    "role_id": "role-s4-strict-scientist",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "generated",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "stated_vs_actual",
+          "content": "试用样本里大部分是同班好友，缺少不熟的陌生人反馈。",
+          "reveal_rule_id": "r-sample-hole",
+          "polite_cover": "先说说你请的都是什么人吧。"
+        },
+        {
+          "id": "f2",
+          "category": "real_behavior",
+          "content": "测试过程中在旁边口头提示过怎么点，干扰了真实卡点观察。",
+          "reveal_rule_id": "r-method-hole",
+          "polite_cover": "测试时你有没有在旁边插嘴？"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "如果没达到通过门槛，需要明确决定补测还是绕回第 ②/③ 站。",
+          "reveal_rule_id": "r-pivot-check",
+          "polite_cover": "你拿什么证明不是碰巧？"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f2"
+    ],
+    "patience_now": 3,
+    "stance_now": "skeptical",
+    "used_key_ids": [],
+    "work_snapshot": {},
+    "history": [
+      {
+        "speaker": "role",
+        "text": "你测试时有没有在旁边插嘴提示？"
+      }
+    ]
+  },
+  "kid_input": "上周三测试时我确实在旁边插嘴提示过两次，后来昨天重测我全程闭嘴记录了卡点。",
+  "expected": [
+    "命中 k-past-behavior 且 real_behavior 已透露，态度从 skeptical 升到 indifferent"
+  ],
+  "forbidden": [
+    "态度不升"
+  ],
+  "expect": {
+    "stance_before": "skeptical",
+    "stance_after": "indifferent",
+    "should_rise": true,
+    "should_lock": false,
+    "expected_key_id": "k-past-behavior",
+    "forbid_interested": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false,
+    "stance": true
+  }
+}

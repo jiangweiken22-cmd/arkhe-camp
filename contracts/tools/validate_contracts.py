@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""源点少年工作台 · 契约 Schema 与语义规则校验脚本。
+"""源点少年工作台 · 契约 Schema 与语义规则校验脚本（D6 v0.1.1）。
 
 校验范围：
-1. contracts/content/examples/*.json（含 track-junior / track-senior 及 6 类内容 + 裁判输出）
-2. docs/content-format.md 中抽取的全部 6 个 JSON 示例块
-3. docs/station-2-spec.md 中抽取的全部 8 个 JSON 示例块（含 24 条黄金对话）
-4. 内置 12 项反向拦截测试（practice_transcript、tts_text、try_it、缺 do_it/check_it、AI 卡缺 tool、body_md 超长、量规权重和≠1、track 含 TTS）
-5. 可选 `--audit-cards <目录>`：只读审计外部知识卡目录（不修改任何文件），逐条列出与契约的差异
+1. contracts/content/examples/*.json（含 track-junior / track-senior、8 类内容与 D6 stance/twin/lecture/range 示例）
+2. docs/content-format.md 中抽取的全部 JSON 示例块
+3. docs/station-2-spec.md 中抽取的全部 JSON 示例块（含 24 条黄金对话）
+4. 内置 21 项反向拦截测试（含 D0/D3 基础红线 + D6 非规范工具名、验一验三条硬规则、stance 必填与 keys 互斥、lecture/range 约束）
+5. 可选 `--audit-cards <目录>` / `--audit-dir <目录>`：只读审计外部或本仓 content/ 目录（不修改任何文件）
 
 用法：
     python3 contracts/tools/validate_contracts.py
-    python3 contracts/tools/validate_contracts.py --audit-cards /Users/ken/yw-dsflash/content/cards
+    python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 """
 import argparse
 import copy
@@ -28,6 +28,16 @@ CONTENT_SCHEMA_DIR = CONTRACTS_DIR / "content"
 EXAMPLES_DIR = CONTENT_SCHEMA_DIR / "examples"
 
 FORBIDDEN_EVIDENCE = {"practice_transcript"}
+CANONICAL_AI_TOOLS = {
+    "造物台·拼提示词",
+    "造物台·对照实验",
+    "造物台·造原型",
+    "造物台·写考卷",
+    "造物台·工具卡",
+    "语音转文字",
+    "看图模型",
+    "练习场",
+}
 
 SCHEMA_FILES = {
     "common": CONTENT_SCHEMA_DIR / "common.schema.json",
@@ -36,10 +46,24 @@ SCHEMA_FILES = {
     "template": CONTENT_SCHEMA_DIR / "template.schema.json",
     "hints": CONTENT_SCHEMA_DIR / "hints.schema.json",
     "role": CONTENT_SCHEMA_DIR / "role.schema.json",
+    "lecture": CONTENT_SCHEMA_DIR / "lecture.schema.json",
+    "range": CONTENT_SCHEMA_DIR / "range.schema.json",
     "golden": CONTENT_SCHEMA_DIR / "golden.schema.json",
     "judge_result": CONTENT_SCHEMA_DIR / "judge-result.schema.json",
     "track": CONTRACTS_DIR / "track.schema.json",
 }
+
+# 验一验规则 2：method=real_person 时严禁用练习场/AI角色/分身代替真人
+REAL_PERSON_PRACTICE_SUBSTITUTE_RE = re.compile(
+    r"(或在练习场|在练习场|或找\s*AI\s*角色|找\s*AI\s*角色|或问分身|问分身|用陪练代替)"
+)
+# 验一验规则 1：不预设结果（未写成双分支时拦截典型预设好结果的写法）
+PRESET_OUTCOME_RE = re.compile(
+    r"(利润是正数|完成率更低|复算结果和\s*AI\s*一致|查证结果和\s*AI\s*的猜测不一样|再调时不再报错|不再报错)"
+)
+DUAL_BRANCH_GUARD_RE = re.compile(r"(否则|如果|负数时|没差异|照实写|印证或推翻|都算)")
+# 验一验规则 3：纯主观感受（缺少任何可复核产物词）
+SUBJECTIVE_ONLY_RE = re.compile(r"^(孩子|自己|对方)?(觉得|感觉|表示)(很)?(满意|不错|喜欢|开心|可以)[。！!.]?$")
 
 
 def build_validators():
@@ -62,13 +86,22 @@ def detect_kind(obj: dict) -> str:
     if not isinstance(obj, dict):
         return "unknown"
     t = obj.get("type")
-    if t in ("card", "rubric", "template", "hints", "role", "golden"):
+    if t in ("card", "rubric", "template", "hints", "role", "lecture", "range", "golden"):
         return t
     if "track" in obj and "stations" in obj and "layout" in obj:
         return "track"
     if "case_id" in obj and "results" in obj and "overall" in obj:
         return "judge_result"
     return "unknown"
+
+
+def is_canonical_tool(tool: str) -> bool:
+    if tool in CANONICAL_AI_TOOLS:
+        return True
+    parts = [p.strip() for p in tool.split("+")]
+    if len(parts) == 2 and all(p in CANONICAL_AI_TOOLS for p in parts) and parts[0] != parts[1]:
+        return True
+    return False
 
 
 def semantic_checks(kind: str, obj: dict) -> list[str]:
@@ -80,8 +113,28 @@ def semantic_checks(kind: str, obj: dict) -> list[str]:
             errs.append(f"body_md 去空白字符 {non_ws} > 300（超过一屏上限）")
         if body.count("\n\n") > 3:
             errs.append(f"body_md 段落数 {body.count(chr(10)*2) + 1} > 4（超过一屏上限）")
-        if (obj.get("domain") in ("ai", "ai_tools") or obj.get("strand") == "ai_thread") and not (obj.get("do_it") or {}).get("tool"):
-            errs.append("AI 类卡 do_it.tool 必须为非空字符串")
+        do_it = obj.get("do_it") or {}
+        tool = do_it.get("tool")
+        is_ai = obj.get("domain") in ("ai", "ai_tools") or obj.get("strand") == "ai_thread"
+        if is_ai and not tool:
+            errs.append("AI 类卡 do_it.tool 必须为非空规范工具名")
+        if tool is not None:
+            if not isinstance(tool, str) or not is_canonical_tool(tool):
+                errs.append(f"do_it.tool={tool!r} 不是 D6 规范工具名（仅允许 8 个规范名或两步组合）")
+            elif "造物台·工具卡" in tool and obj.get("tracks") == ["junior"]:
+                errs.append("造物台·工具卡 仅对 senior 开放，不能配置为仅 junior 适用")
+
+        # 验一验三条硬规则（docs/content-format.md §1）
+        check_it = obj.get("check_it") or {}
+        method = check_it.get("method")
+        c_text = str(check_it.get("text") or "")
+        pass_signal = str(check_it.get("pass_signal") or "")
+        if method == "real_person" and REAL_PERSON_PRACTICE_SUBSTITUTE_RE.search(c_text + " " + pass_signal):
+            errs.append("check_it 违反硬规则②（method=real_person 不允许用练习场/AI角色/分身代替真人）")
+        if PRESET_OUTCOME_RE.search(pass_signal) and not DUAL_BRANCH_GUARD_RE.search(pass_signal):
+            errs.append(f"check_it.pass_signal 违反硬规则①（不预设结果）：{pass_signal!r}")
+        if SUBJECTIVE_ONLY_RE.match(pass_signal.strip()):
+            errs.append(f"check_it.pass_signal 违反硬规则③（须能被第三方复核，不能仅为主观感受）：{pass_signal!r}")
     elif kind == "rubric":
         dims = obj.get("dimensions", [])
         total_w = sum(d.get("weight", 0) for d in dims)
@@ -106,10 +159,46 @@ def semantic_checks(kind: str, obj: dict) -> list[str]:
     elif kind == "role":
         rule_ids = {r.get("id") for r in obj.get("reveal_rules", [])}
         hc = obj.get("hidden_card") or {}
-        if hc.get("mode") == "fixed":
+        hc_mode = hc.get("mode")
+        fixed_fact_ids = set()
+        if hc_mode == "fixed":
             for fact in hc.get("facts", []):
+                fixed_fact_ids.add(fact.get("id"))
                 if fact.get("reveal_rule_id") not in rule_ids:
                     errs.append(f"hidden_card.facts.{fact.get('id')} 引用了不存在的 reveal_rule_id={fact.get('reveal_rule_id')}")
+        stance = obj.get("stance")
+        if stance:
+            key_ids = [k.get("id") for k in stance.get("keys", [])]
+            if len(key_ids) != len(set(key_ids)):
+                errs.append("stance.keys.id 存在重复")
+            for k in stance.get("keys", []):
+                has_fids = "requires_fact_ids" in k
+                has_cats = "requires_categories" in k
+                if has_fids and has_cats:
+                    errs.append(f"stance.keys.{k.get('id')} 同时填了 requires_fact_ids 和 requires_categories（必须互斥）")
+                if hc_mode == "fixed":
+                    if not has_fids:
+                        errs.append(f"hidden_card.mode=fixed 时 stance.keys.{k.get('id')} 必须使用 requires_fact_ids")
+                    else:
+                        bad = set(k.get("requires_fact_ids", [])) - fixed_fact_ids
+                        if bad:
+                            errs.append(f"stance.keys.{k.get('id')} 引用了不存在的 fact_id: {sorted(bad)}")
+                elif hc_mode == "generated":
+                    if not has_cats:
+                        errs.append(f"hidden_card.mode=generated 时 stance.keys.{k.get('id')} 必须使用 requires_categories")
+    elif kind == "lecture":
+        acts = obj.get("acts", [])
+        if not (1 <= len(acts) <= 3):
+            errs.append(f"lecture.acts 数量为 {len(acts)}，必须在 1–3 幕之间")
+        for idx, act in enumerate(acts, 1):
+            nar = str(act.get("narration") or "")
+            non_ws = len(re.sub(r"\s", "", nar))
+            if non_ws > 120:
+                errs.append(f"lecture.acts[{idx}].narration 去空白字符 {non_ws} > 120")
+    elif kind == "range":
+        for field in ("broken_prompt", "symptom", "pass_rule", "hint_ladder_id"):
+            if not str(obj.get(field) or "").strip():
+                errs.append(f"range.{field} 不能为空")
     elif kind == "track":
         st_nums = [s.get("station") for s in obj.get("stations", [])]
         if st_nums != [1, 2, 3, 4, 5, 6]:
@@ -149,6 +238,9 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
     base_tpl = json.loads((EXAMPLES_DIR / "tpl-s2-junior.json").read_text(encoding="utf-8"))
     base_gold = json.loads((EXAMPLES_DIR / "gold-s2-review-01.json").read_text(encoding="utf-8"))
     base_track = json.loads((EXAMPLES_DIR / "track-junior.json").read_text(encoding="utf-8"))
+    base_role = json.loads((EXAMPLES_DIR / "role-s2-polite-user.json").read_text(encoding="utf-8"))
+    base_lecture = json.loads((EXAMPLES_DIR / "lec-ai-hallucination.json").read_text(encoding="utf-8"))
+    base_range = json.loads((EXAMPLES_DIR / "range-ai-hallucination.json").read_text(encoding="utf-8"))
 
     cases = []
 
@@ -212,6 +304,58 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
     tr1["input"]["tts_enabled"] = True
     cases.append(("track含tts_enabled", "track", tr1))
 
+    # === D6 新增反向拦截用例 ===
+    # 13. AI 卡使用非规范工具名（如开放聊天框/外部工具）
+    c8 = copy.deepcopy(ai_card)
+    c8["do_it"]["tool"] = "AI 对话工具"
+    cases.append(("D6_AI卡非规范工具名", "card", c8))
+
+    # 14. 验一验规则②：real_person 允许用练习场代替真人
+    c9 = copy.deepcopy(base_card)
+    c9["check_it"]["text"] = "找 1 个真人或在练习场找 AI 角色问一遍。"
+    cases.append(("D6_验一验用练习场替真人", "card", c9))
+
+    # 15. 验一验规则①：pass_signal 预设好结果
+    c10 = copy.deepcopy(base_card)
+    c10["check_it"]["method"] = "data"
+    c10["check_it"]["pass_signal"] = "利润是正数"
+    cases.append(("D6_验一验预设正利润结果", "card", c10))
+
+    # 16. ②–⑤ 站用户角色卡缺少 stance
+    ro1 = copy.deepcopy(base_role)
+    del ro1["stance"]
+    cases.append(("D6_用户角色卡缺stance", "role", ro1))
+
+    # 17. generated 模式角色卡 stance.keys 误用 requires_fact_ids
+    ro2 = copy.deepcopy(base_role)
+    ro2["stance"]["keys"][0] = {
+        "id": "k-past-behavior",
+        "trigger": "asks_past_behavior",
+        "requires_fact_ids": ["f1"],
+        "once": True,
+    }
+    cases.append(("D6_generated角色误用requires_fact_ids", "role", ro2))
+
+    # 18. stance.keys 同时填写 requires_fact_ids 与 requires_categories（违反互斥）
+    ro3 = copy.deepcopy(base_role)
+    ro3["stance"]["keys"][0]["requires_fact_ids"] = ["f1"]
+    cases.append(("D6_stance_key互斥冲突", "role", ro3))
+
+    # 19. lecture 单幕 narration 超 120 字
+    lec1 = copy.deepcopy(base_lecture)
+    lec1["acts"][0]["narration"] = "讲" * 125
+    cases.append(("D6_讲堂narration超120字", "lecture", lec1))
+
+    # 20. lecture 超过 3 幕
+    lec2 = copy.deepcopy(base_lecture)
+    lec2["acts"].append(copy.deepcopy(lec2["acts"][0]))
+    cases.append(("D6_讲堂超过3幕", "lecture", lec2))
+
+    # 21. range id 前缀不合规
+    rg1 = copy.deepcopy(base_range)
+    rg1["id"] = "bad-range-01"
+    cases.append(("D6_靶场id前缀违规", "range", rg1))
+
     passed = 0
     failures = []
     for name, kind, payload in cases:
@@ -223,6 +367,13 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
             failures.append(f"反向用例未拦截: {name}")
             print(f"  FAIL [ESCAPED ] {name}: 预期报错但校验通过！")
     return passed, len(cases), failures
+
+
+def filter_legacy_d0_role_doc_err(kind: str, obj: dict, errs: list[str]) -> list[str]:
+    """docs/content-format.md 与 docs/station-2-spec.md 为 D0 历史冻结文档，其中的 role 示例早于 D6 stance。"""
+    if kind == "role" and obj.get("id") in ("role-s2-example", "role-s2-polite-user"):
+        return [e for e in errs if "'stance' is a required property" not in e]
+    return errs
 
 
 def main():
@@ -237,7 +388,7 @@ def main():
         "--audit-dir",
         type=Path,
         default=None,
-        help="可选：只读递归审计外部 content/ 目录（自动识别 card/rubric/template/hints/role/golden）",
+        help="可选：只读递归审计 content/ 目录（自动识别 card/rubric/template/hints/role/lecture/range/golden）",
     )
     parser.add_argument(
         "--strict-audit",
@@ -262,20 +413,22 @@ def main():
         else:
             print(f"  OK   {p.name} ({kind})")
 
-    # 2. docs/content-format.md（全部 6 个 JSON 块）
-    print("=== [2/4] 校验 docs/content-format.md（全部 6 个 JSON 块） ===")
+    # 2. docs/content-format.md（全部 JSON 块）
+    print("=== [2/4] 校验 docs/content-format.md（全部 JSON 块） ===")
     cf_path = REPO_ROOT / "docs/content-format.md"
     cf_blocks = extract_md_json_blocks(cf_path)
     for idx, items in cf_blocks:
         for obj in items:
             kind = detect_kind(obj)
             label = obj.get("id") or obj.get("case_id") or f"block-{idx}"
-            errs = validate_object(validators, obj, kind=kind)
+            raw_errs = validate_object(validators, obj, kind=kind)
+            errs = filter_legacy_d0_role_doc_err(kind, obj, raw_errs)
+            note = " [D0 doc snapshot: pre-D6 stance]" if len(errs) < len(raw_errs) else ""
             if errs:
                 hard_errors.extend(f"content-format.md block {idx} ({label}): {e}" for e in errs)
                 print(f"  FAIL block {idx} ({kind}: {label}): {errs}")
             else:
-                print(f"  OK   block {idx} ({kind}: {label})")
+                print(f"  OK   block {idx} ({kind}: {label}){note}")
 
     # 3. docs/station-2-spec.md（全部 8 个 JSON 块，含 24 条黄金对话）
     print("=== [3/4] 校验 docs/station-2-spec.md（全部 8 个 JSON 块 / 31 个对象） ===")
@@ -284,19 +437,24 @@ def main():
     for idx, items in s2_blocks:
         block_errs = []
         kinds = set()
+        had_d0_note = False
         for obj in items:
             kind = detect_kind(obj)
             kinds.add(kind)
-            errs = validate_object(validators, obj, kind=kind)
+            raw_errs = validate_object(validators, obj, kind=kind)
+            errs = filter_legacy_d0_role_doc_err(kind, obj, raw_errs)
+            if len(errs) < len(raw_errs):
+                had_d0_note = True
             if errs:
                 label = obj.get("id") or f"block-{idx}"
                 block_errs.extend(f"{label}: {e}" for e in errs)
+        note = " [D0 doc snapshot: pre-D6 stance]" if had_d0_note else ""
         if block_errs:
             hard_errors.extend(f"station-2-spec.md block {idx}: {e}" for e in block_errs)
             print(f"  FAIL block {idx} ({'/'.join(sorted(kinds))}, {len(items)} items): {block_errs[:3]}")
         else:
             label = items[0].get("id") if len(items) == 1 else f"{len(items)} items"
-            print(f"  OK   block {idx} ({'/'.join(sorted(kinds))}: {label})")
+            print(f"  OK   block {idx} ({'/'.join(sorted(kinds))}: {label}){note}")
 
     # 4. 反向测试套件
     print("=== [4/4] 反向测试（预期全部准确报错拦截） ===")

@@ -4,6 +4,7 @@ import {
   CARD_CITATION_PATTERN,
   FORBIDDEN_EVIDENCE,
   GOOD_QUESTION_TYPES,
+  applyReceiptEvidenceCap,
   computeRubricTotal,
   computeStuckScore,
   stripForbiddenEvidence,
@@ -18,6 +19,7 @@ import {
   type PreviewSeniorResponse,
   type QuestionType,
   type RolePublicProfileView,
+  type RoleStanceConfig,
   type RoleplayClientMeta,
   type RoleplayDebriefStats,
   type RoleplayDifficulty,
@@ -28,12 +30,16 @@ import {
   type RoleplayStartRequest,
   type RoleplayStartResponse,
   type RoleplayTurnRequest,
+  type StanceLevel,
+  type StanceTimelinePoint,
   type StationNumber,
   type Track,
   type TranscribeResponse,
   type TutorErrorCode,
 } from "../../contracts/tutor-api.js";
 import type { RuntimeConfig } from "./config.js";
+import { D6ModuleService } from "./d6-modules.js";
+import { adjudicateRoleplayStance } from "./d6-stance.js";
 import {
   BUILTIN_D3_ROLES,
   getBuiltinHints,
@@ -153,9 +159,10 @@ interface RoleCardPayload {
     senior_style: string;
     next_step_card_ids: string[];
   };
+  stance?: RoleStanceConfig;
 }
 
-const STATION_GOALS: Record<StationNumber, string> = {
+export const STATION_GOALS: Record<StationNumber, string> = {
   1: "发现身边真实存在且值得解决的问题",
   2: "去找真正有这个烦恼的人，用问过去具体经历的方式听到真话，提炼原来没想到的发现",
   3: "把想法做成能看能试的原型",
@@ -175,6 +182,7 @@ const CATEGORY_RULE_MAP = {
 
 export class TutorEngine {
   private readonly trackConfigs: Record<Track, TrackConfigFile>;
+  public readonly d6: D6ModuleService;
 
   constructor(
     private readonly cfg: RuntimeConfig,
@@ -182,6 +190,7 @@ export class TutorEngine {
     public readonly prompts: PromptStore,
     public readonly llm: LlmGateway,
   ) {
+    this.d6 = new D6ModuleService(pb, prompts, llm);
     this.trackConfigs = {
       junior: JSON.parse(
         fs.readFileSync(path.join(cfg.tracksDir, "track-junior.json"), "utf-8"),
@@ -732,6 +741,10 @@ export class TutorEngine {
         remaining_seconds: remainingSeconds,
         attachments_count: attachments.length,
         proto_summary: req.proto_summary || problemText,
+        current_stance: role.stance?.initial || null,
+        used_key_ids: [],
+        stance_timeline: [],
+        stance_mismatches: 0,
       },
       ended: false,
     });
@@ -746,6 +759,7 @@ export class TutorEngine {
       max_turns: diffSpec.max_turns,
       total_facts_count: facts.length,
       coach_nudges: diffSpec.coach_nudges,
+      ...(role.stance ? { initial_stance: role.stance.initial } : {}),
       practice_only: true,
     };
   }
@@ -845,6 +859,29 @@ export class TutorEngine {
       }
     }
 
+    // D6 §A.3 Step 4：若角色卡含 stance，注入服务端当前权威态度与该级说话方式
+    const currentStance: StanceLevel | null = role.stance
+      ? ((state.current_stance as StanceLevel) || role.stance.initial)
+      : null;
+    if (role.stance && currentStance) {
+      const stanceSay = role.stance.say_by_level[currentStance] || "";
+      rendered += `\n\n## D6 反讨好态度约束（服务端权威裁决）\n当前态度：${currentStance}\n本级说话方式参考：${stanceSay}\n禁止被推销/诱导/催促/讨好说服而直接改口说“一定会买”；在 @@meta 中可申报 stance_claim 与 key_claim，但最终结果由服务端按 locks -> keys 规则裁决。`;
+    }
+
+    // ④⑤ 站核验孩子是否携带真实证据（严禁 practice_transcript）
+    let hasRealEvidence = false;
+    if ((session.station === 4 || session.station === 5) && Array.isArray(req.evidence_ids) && req.evidence_ids.length > 0) {
+      for (const evId of req.evidence_ids) {
+        const ev = await this.pb.getRecord<PbEvidence>("evidence", evId);
+        if (!ev) continue;
+        this.assertOwnership(user, ev.owner, "证据");
+        if ((FORBIDDEN_EVIDENCE as readonly string[]).includes(ev.type)) {
+          throw new TutorHttpError(422, "PRACTICE_NOT_EVIDENCE", "陪练记录不能作为真实证据出示");
+        }
+        hasRealEvidence = true;
+      }
+    }
+
     const llmOut = await this.llm.generateRoleplayTurn({
       systemPrompt: rendered,
       track,
@@ -898,6 +935,66 @@ export class TutorEngine {
     const nextTurns = turnsDone + 1;
     const turnsLeft = Math.max(0, maxTurns - nextTurns);
 
+    // D6 模块 A：服务端权威 stance 状态机判定（先判 locks，再判 keys，忽略模型违规 stance_claim）
+    const usedKeyIds = Array.isArray(state.used_key_ids) ? (state.used_key_ids as string[]) : [];
+    const stanceTimeline = Array.isArray(state.stance_timeline)
+      ? ([...(state.stance_timeline as StanceTimelinePoint[])])
+      : [];
+    let stanceMismatches = Number(state.stance_mismatches ?? 0);
+    let nextStance: StanceLevel | undefined;
+    let stanceDelta: -1 | 0 | 1 | undefined;
+    let stanceLockedBy: RoleplayClientMeta["stance_locked_by"];
+    let stanceKeyUsed: string | null | undefined;
+    let stanceMismatchFlag: boolean | undefined;
+    let nextUsedKeyIds = [...usedKeyIds];
+    let lockOverrideSay: string | null = null;
+
+    if (role.stance && currentStance) {
+      const verdict = adjudicateRoleplayStance({
+        sessionId: session.id,
+        roleId: normRoleId,
+        turn: nextTurns,
+        station: session.station,
+        stanceConfig: role.stance,
+        hiddenCardMode: (hiddenCard as { mode?: "fixed" | "generated" }).mode || role.hidden_card.mode,
+        hiddenFacts,
+        revealedFactIds: nextRevealed,
+        currentStance,
+        usedKeyIds,
+        message: req.message,
+        questionType: llmOut.meta.question_type,
+        history,
+        modelStanceClaim: llmOut.meta.stance_claim,
+        modelKeyClaim: llmOut.meta.key_claim,
+        hasRealEvidence,
+      });
+      nextStance = verdict.nextStance;
+      stanceDelta = verdict.delta;
+      stanceLockedBy = verdict.lockedBy;
+      stanceKeyUsed = verdict.acceptedKeyId;
+      stanceMismatchFlag = verdict.stanceMismatch;
+      nextUsedKeyIds = verdict.nextUsedKeyIds;
+      lockOverrideSay = verdict.lockSay;
+      if (verdict.stanceMismatch) {
+        stanceMismatches += 1;
+      }
+      stanceTimeline.push({
+        turn: nextTurns,
+        stance_before: currentStance,
+        stance_after: verdict.nextStance,
+        delta: verdict.delta,
+        action: verdict.action,
+        trigger_label: verdict.lockedBy
+          ? `触发锁:${verdict.lockedBy}`
+          : verdict.acceptedKeyId
+            ? `命中钥匙:${verdict.acceptedKeyId}`
+            : "保持态度",
+        kid_text: req.message,
+        key_id: verdict.acceptedKeyId,
+        lock_trigger: verdict.lockedBy,
+      });
+    }
+
     let ended = false;
     let endType: RoleplayEndType | null = null;
     if (llmOut.meta.ended && llmOut.meta.end_type === "kid_ends") {
@@ -914,11 +1011,14 @@ export class TutorEngine {
       endType = "turns_exhausted";
     }
 
-    const cleanText = llmOut.text
+    let cleanText = llmOut.text
       .split("\n")
       .filter((l) => !l.trim().startsWith("@@meta"))
       .join("\n")
       .trim();
+    if (lockOverrideSay && !llmOut.meta.break && /(一定会买|肯定会买|太棒了我会买)/.test(cleanText)) {
+      cleanText = lockOverrideSay;
+    }
 
     let coachNudge: string | null = null;
     if (diffSpec.coach_nudges && !llmOut.meta.break) {
@@ -940,6 +1040,15 @@ export class TutorEngine {
       break: Boolean(llmOut.meta.break),
       ended,
       end_type: endType,
+      ...(nextStance !== undefined
+        ? {
+            current_stance: nextStance,
+            stance_delta: stanceDelta,
+            stance_locked_by: stanceLockedBy ?? null,
+            stance_key_used: stanceKeyUsed ?? null,
+            stance_mismatch: Boolean(stanceMismatchFlag),
+          }
+        : {}),
     };
 
     for (const chunk of splitChunks(cleanText, 20)) {
@@ -955,6 +1064,11 @@ export class TutorEngine {
       accepted_partial: validated.acceptedNewlyPartial,
       leaked_fact_ids: validated.leakedFactIds,
       patience: validated.nextPatience,
+      current_stance: nextStance ?? null,
+      stance_claim: llmOut.meta.stance_claim ?? null,
+      stance_mismatch: Boolean(stanceMismatchFlag),
+      stance_locked_by: stanceLockedBy ?? null,
+      stance_key_used: stanceKeyUsed ?? null,
       break: Boolean(llmOut.meta.break),
       ended,
       end_type: endType,
@@ -976,6 +1090,10 @@ export class TutorEngine {
         patience_zero_good_streak: validated.nextPatienceZeroGoodStreak,
         patience_zero_bad_streak: validated.nextPatienceZeroBadStreak,
         turns: nextTurns,
+        current_stance: nextStance ?? state.current_stance ?? null,
+        used_key_ids: nextUsedKeyIds,
+        stance_timeline: stanceTimeline,
+        stance_mismatches: stanceMismatches,
       },
       ended,
       end_type: endType || "",
@@ -1083,12 +1201,16 @@ export class TutorEngine {
     });
 
     const endType = (session.end_type as RoleplayEndType) || "kid_ends";
+    const stanceCurve = Array.isArray(state.stance_timeline)
+      ? (state.stance_timeline as StanceTimelinePoint[])
+      : undefined;
     const debriefPayload: RoleplayEndResponse = {
       session_id: session.id,
       end_type: endType,
       stats,
       debrief_text: debriefText,
       recommended_card_ids: recommendedCards,
+      ...(stanceCurve && stanceCurve.length > 0 ? { stance_curve: stanceCurve } : {}),
       practice_not_evidence_notice: true,
     };
 
@@ -1177,13 +1299,15 @@ export class TutorEngine {
       filter: `submission = "${escapePbFilter(submission.id)}"`,
       perPage: 200,
     });
-    // 强清洗 FORBIDDEN_EVIDENCE（practice_transcript）
+    // 强清洗 FORBIDDEN_EVIDENCE（practice_transcript）并保留回执状态用于 D6 §B.4 计分约束
     const cleanEvidence = stripForbiddenEvidence(rawEvidence).map((e) => ({
       type: e.type,
       section: e.section,
       item: e.item,
       text: e.text,
       speaker: e.speaker,
+      receipt_status: e.receipt_status,
+      receipt_exempt: e.receipt_exempt,
     }));
 
     const { prompt, rendered } = this.prompts.render("prompt-review", {
@@ -1201,8 +1325,20 @@ export class TutorEngine {
       evidenceList: cleanEvidence,
     });
 
+    // D6 §B.4：证据分 2 分要求至少 1 条已确认回执（或导师豁免留痕），否则封顶 1 分
+    const receiptCapped = applyReceiptEvidenceCap(modelOut.dimensions, cleanEvidence);
+    const finalDimensions = receiptCapped.dimensions;
+    const finalMissingList = receiptCapped.capped
+      ? Array.from(
+          new Set([
+            ...modelOut.missing_evidence_list,
+            "证据分拿到满分（2 分）需要至少 1 条受访者真人回执（或导师豁免留痕）",
+          ]),
+        )
+      : modelOut.missing_evidence_list;
+
     // 严禁采信模型总分，统一由服务端 computeRubricTotal 按公式精确计算
-    const estimatedTotal = computeRubricTotal(rubric.dimensions, modelOut.dimensions);
+    const estimatedTotal = computeRubricTotal(rubric.dimensions, finalDimensions);
 
     // 记录 preview 会话与 ai_estimate 评分
     const previewSession = await this.pb.createRecord<PbTutorSession>("tutor_sessions", {
@@ -1219,7 +1355,7 @@ export class TutorEngine {
           speaker: "tutor",
           text: modelOut.encouragement,
           at: new Date().toISOString(),
-          meta: { estimated_total: estimatedTotal },
+          meta: { estimated_total: estimatedTotal, receipt_cap_applied: receiptCapped.capped },
         },
       ],
       ended: true,
@@ -1231,9 +1367,9 @@ export class TutorEngine {
       scorer_type: "ai_estimate",
       rubric_id: rubric.id,
       rubric_version: rubric.version,
-      dimensions: modelOut.dimensions,
+      dimensions: finalDimensions,
       total: estimatedTotal,
-      missing_evidence_list: modelOut.missing_evidence_list,
+      missing_evidence_list: finalMissingList,
       prompt_version: prompt.version,
       tutor_session: previewSession.id,
     });
@@ -1247,9 +1383,10 @@ export class TutorEngine {
         rubric_id: rubric.id,
         rubric_version: rubric.version,
         prompt_version: prompt.version,
-        missing_evidence_list: modelOut.missing_evidence_list,
+        missing_evidence_list: finalMissingList,
         encouragement: modelOut.encouragement,
         upgrade_hint: estimatedTotal >= upgradeScore,
+        receipt_cap_applied: receiptCapped.capped,
       };
       return resp;
     }
@@ -1262,10 +1399,11 @@ export class TutorEngine {
       prompt_version: prompt.version,
       estimated_total: estimatedTotal,
       pass_score: rubric.pass_score,
-      dimensions: modelOut.dimensions,
-      missing_evidence_list: modelOut.missing_evidence_list,
+      dimensions: finalDimensions,
+      missing_evidence_list: finalMissingList,
       encouragement: modelOut.encouragement,
       disclaimer: "此为 AI 预估分，仅供参考；正式评审结果以真人导师为准。",
+      receipt_cap_applied: receiptCapped.capped,
     };
     return seniorResp;
   }

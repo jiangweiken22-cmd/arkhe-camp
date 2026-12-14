@@ -1,204 +1,122 @@
-# 导师服务接口契约（tutor-api）
+# 导师服务接口契约（tutor-api · D0–D6 v0.1.1）
 
-> 对应 `docs/plan.md` §2、§3、§6、§10，`docs/content-format.md` §2.3、§5、§6、§7，`docs/station-2-spec.md` §6、§8。
-> TypeScript 类型与纯校验函数定义见同目录 [`tutor-api.ts`](./tutor-api.ts)。
+> 对应 `docs/plan.md` §2、§3、§6、§10，`docs/content-format.md` §0–§7，`docs/station-2-spec.md` §6、§8，`docs/d6-upgrade-spec.md` v0.1.1。
+> TypeScript 类型与纯校验/计分函数定义见同目录 [`tutor-api.ts`](./tutor-api.ts)。
+> **冻结红线**：`C.5 多分身焦点小组` 暂缓开发，本契约不预留任何 C.5 接口或字段。
 
 ## 1. 服务定位与运行约束
 
-- **独立进程**：`tutor/` 为独立 Node/TS 服务，负责 PocketBase 鉴权、加载已发布内容与版本化提示词、调用 LiteLLM 模型网关、校验模型输出并写回 PocketBase。
-- **本机优先、环境变量驱动**：所有服务地址与密钥均通过环境变量注入，支持本机单命令同时启动 PocketBase + `tutor/` + LiteLLM；上云时只替换地址和密钥，不改业务代码。
-- **模型能力边界（Ken 2026-12-13 裁决）**：
-  - 挂 **文字模型**（`TEXT_MODEL`，如 DeepSeek）、**多模态看图模型**（`VISION_MODEL`，如通义千问视觉）、**语音转文字 ASR 模型**（`ASR_MODEL`，国内 ASR）；
-  - **严禁挂载 TTS（语音朗读）**，全服务不暴露任何朗读接口，`/health` 中 `capabilities.tts` 固定返回 `false`。
-- **内容发布门槛**：导师服务仅读取 PocketBase `content_items` 中 `status = "published"` 的知识卡、量规、模板、提示阶梯与角色卡。
-
-### 环境变量表
-
-| 变量名 | 必填 | 说明 | 本机示例 |
-|---|---|---|---|
-| `PB_URL` | 是 | PocketBase 服务地址 | `http://127.0.0.1:8090` |
-| `PB_ADMIN_EMAIL` | 是 | 导师服务写入 PocketBase 用的超级管理员邮箱 | `tutor-svc@yuandian.local` |
-| `PB_ADMIN_PASSWORD` | 是 | 超级管理员密码 | `change-me-local` |
-| `LITELLM_BASE_URL` | 是 | LiteLLM 网关地址 | `http://127.0.0.1:4000` |
-| `LITELLM_API_KEY` | 是 | LiteLLM 密钥（或按孩子虚拟密钥覆盖） | `sk-local-dev` |
-| `TEXT_MODEL` | 是 | 文字对话模型别名 | `deepseek-chat` |
-| `VISION_MODEL` | 是 | 多模态看图模型别名 | `qwen-vl-max` |
-| `ASR_MODEL` | 是 | 语音转文字（ASR）模型别名 | `paraformer-v2` |
-| `JUDGE_MODEL` | 否 | 黄金对话跑测裁判模型（建议与 `TEXT_MODEL` 异构） | `claude-sonnet` |
-| `TUTOR_HOST` | 否 | 监听地址（默认 `127.0.0.1`） | `127.0.0.1` |
-| `TUTOR_PORT` | 否 | 监听端口（默认 `3100`） | `3100` |
-| `CORS_ORIGIN` | 否 | 允许的前台源 | `http://127.0.0.1:5173` |
-| `PROMPTS_DIR` | 否 | 提示词目录 | `../tutor/prompts` |
+- **独立进程**：`tutor/` 为独立 Node/TS 服务，负责 PocketBase 鉴权、加载已发布内容与版本化提示词、调用 LiteLLM 模型网关、执行服务端规则裁决并写回 PocketBase。
+- **模型能力边界**：仅挂载文字（`TEXT_MODEL`）、多模态看图（`VISION_MODEL`）、语音转文字（`ASR_MODEL`）；**严禁挂载 TTS**，`/health` 中 `capabilities.tts` 固定返回 `false`。
+- **内容发布门槛**：仅读取 `content_items` 中 `status = "published"` 的 `card` / `rubric` / `template` / `hints` / `role` / `lecture` / `range`。
+- **绝对证据纪律**：练习场陪练、真人分身对话与造物台模拟记录统属练习性质（`practice_transcript`），永远不得写入正式 `evidence`（PocketBase 返回 `400`，导师服务返回 `422 PRACTICE_NOT_EVIDENCE`）。
 
 ---
 
 ## 2. 鉴权约定
 
-除 `GET /health` 外，所有 `/api/tutor/*` 请求必须携带 PocketBase 用户令牌：
-
-```http
-Authorization: Bearer <pocketbase_user_token>
-```
-
-导师服务处理流程：
-1. 调用 `${PB_URL}/api/collections/users/auth-refresh` 校验令牌并取得当前用户 `{ id, role, track }`；失效或缺失返回 `401 UNAUTHORIZED`。
-2. 核验所操作 `project_id` / `submission_id` / `session_id` 的 `owner` 必须等于当前用户 `id`（孩子越权访问他人数据返回 `403 FORBIDDEN`）。
-3. 读取 `tutor_sessions.hidden_card`、写回 `tutor_sessions` 与 `rubric_scores`（`scorer_type = "ai_estimate"`）时，统一由服务端使用超级管理员令牌完成，前端永不接触超级管理员凭据或 `hidden_card`。
+- 无需鉴权接口：`GET /health`、公开受访者回执页接口 `GET /receipts/:token`（及 `/api/tutor/receipts/:token`）、`POST /receipts/:token`（及 `/api/tutor/receipts/:token`）。
+- 其余接口均须携带 `Authorization: Bearer <pocketbase_user_token>`，并由服务端核验资源归属（跨孩子访问返回 `403 FORBIDDEN`）。
 
 ---
 
-## 3. 接口清单
+## 3. 核心接口清单（D0–D5 + D6）
 
-### 3.1 `GET /health`
-无需鉴权，返回服务与下游状态（`HealthResponse`），其中 `capabilities.tts` 恒为 `false`。
+### 3.1 基础与 D0–D5 接口
 
----
-
-### 3.2 `POST /api/tutor/explain`（讲解模式，SSE）
-
-**请求体**（`ExplainRequest`）：
-```json
-{
-  "project_id": "proj12345678901",
-  "station": 2,
-  "session_id": "sess12345678901",
-  "submission_id": "subm12345678901",
-  "message": "我的访谈提纲写好了，你看看行不行？",
-  "images": []
-}
-```
-当 `images` 非空时，路由至 `VISION_MODEL`；否则使用 `TEXT_MODEL`。
-
-**响应**：`Content-Type: text/event-stream; charset=utf-8`
-
-SSE 事件流（`ExplainSseEvent`）：
-```text
-event: session
-data: {"session_id":"sess12345678901","prompt_id":"prompt-explain","prompt_version":"0.1.0"}
-
-event: delta
-data: {"text":"先给你点赞，提纲已经写完了。"}
-
-event: delta
-data: {"text":"看看这几个问题：它们是在问过去发生过的事，还是在问看法？"}
-
-event: meta
-data: {"stuck_point_id":"s2-bad-questions","hint_level":1,"card_ids":[],"route_to_arkhe":false,"ghostwrite_refused":false,"invalid_card_ids_stripped":[],"arkhe_route_enabled":true}
-
-event: done
-data: {"session_id":"sess12345678901","message_index":2}
-```
-
-**`@@meta` 服务端校验规则（explain）**：
-1. 服务端实时缓冲行尾，**截留模型最后一行 `@@meta {...}`，严禁原样转发到 `delta` 事件**。
-2. 校验 `card_ids` 与正文中全部 `[[card:<id>]]` 引用：必须存在于本站当档已发布的 `cards_catalog` 中；不存在的 ID 记入 `invalid_card_ids_stripped` 并从 `card_ids` 剔除。
-3. 校验 `hint_level`：一次最多较上一轮 `hint_level_used` 递增 1 级（防止模型跳级），写回 `tutor_sessions.hint_level_used` 并同步更新 `stations.hint_level_max`。
-4. 校验 `route_to_arkhe`：若当前档位 `track` 配置中 `arkhe_integration.route_button_enabled === false`（如 Spark 就绪前的 junior 档），强制置为 `false`。
+| 方法与路径 | 说明 |
+|---|---|
+| `GET /health` | 健康检查（`capabilities.tts === false`） |
+| `POST /api/tutor/explain` | 讲解模式（SSE；剥离 `@@meta`；校验 `[[card:<id>]]` 与逐级提示） |
+| `GET /api/tutor/proactive-check` | 橙/红灯主动提示触发检查 |
+| `POST /api/tutor/roleplay/start` | 开始陪练；若角色含 D6 `stance`，初始化 `current_stance = stance.initial` |
+| `POST /api/tutor/roleplay/turn` | 陪练对话（SSE）；新增 D6 **反讨好 `stance` 服务端权威裁决**：先判 `locks`（命中 `pitch/leading/pressure/flattery` 即冻结或降档，忽略模型 `stance_claim`），再判 `keys`（`fixed` 查 `requires_fact_ids`，`generated` 查已解锁事实类别覆盖 `requires_categories`），受 `ceiling_without_evidence` 上限约束；模型与服务端不一致时以服务端为准并记录 `stance_mismatch` |
+| `POST /api/tutor/roleplay/end` | 结束陪练与复盘；返回 `stance_curve[]`（每轮态度折线数据与触发标注） |
+| `POST /api/tutor/preview` | 评审预演（单版本限 1 次 `409 PREVIEW_ALREADY_USED`；拦截 `practice_transcript` `422`；**D6 §B.4 生效**：无已确认回执且无导师豁免时，各维证据分封顶为 1 分） |
+| `POST /api/tutor/transcribe` | 语音转文字（仅 ASR，无 TTS） |
+| `GET /api/mentor/stuck-queue` | 导师台卡住分队列 |
+| `GET /api/mentor/takeover/:projectId` | 导师 2 秒接手上下文包 |
 
 ---
 
-### 3.3 `POST /api/tutor/roleplay/start`（开始陪练，JSON）
+### 3.2 D6 模块 B：受访者 72h 一次性二维码回执
 
-**请求体**（`RoleplayStartRequest`）：
-```json
-{
-  "project_id": "proj12345678901",
-  "station": 2,
-  "role_id": "role-s2-polite-user",
-  "difficulty": 2
-}
-```
+同时支持 `/receipts...` 与 `/api/tutor/receipts...` 两种路径前缀：
 
-服务端流程：
-1. 读取已发布角色卡，按孩子 `track` 合并 `track_overrides`。
-2. 若 `hidden_card.mode = "generated"`，读取孩子 ① 站作品问题陈述，调用 `prompt-persona-gen` 生成人设与指定条数隐藏事实并冻结；写入 `tutor_sessions`（`hidden_card` 存隐藏列，永不下发）。
-3. 返回 `RoleplayStartResponse`（仅含 `public_profile`、`max_turns`、`total_facts_count`、`coach_nudges`、`practice_only: true`）。
-
----
-
-### 3.4 `POST /api/tutor/roleplay/turn`（陪练对话，SSE）
-
-**请求体**（`RoleplayTurnRequest`）：
-```json
-{ "session_id": "sess12345678901", "message": "你上一次忘带东西是什么时候呀？" }
-```
-
-**`@@meta` 服务端强校验规则（防白送，对应 `station-2-spec.md` §6.3）**：
-服务端使用 `validateRoleplayMeta`（见 `tutor-api.ts`）逐项校验模型输出的 `@@meta`：
-1. **剥离 `@@meta` 行**：绝不把 `@@meta` 文本流式发给前台。
-2. **耐心为 0 禁透露**：若本轮开始前 `patience === 0`，拒绝所有 `revealed` 与 `partial` 项；必须等孩子连续问出 2 个好问题（`past_behavior | open | follow_up`）后耐心恢复至 1，下一轮才可重新解锁。
-3. **提问类型校验**：`revealed` / `partial` 中的每条事实，其对应 `reveal_rule.unlocked_by` 必须包含本轮 `question_type`。
-4. **话题命中校验**：若 `reveal_rule.requires_topic === true`，该事实 ID 必须出现在 `topic_fact_ids` 中。
-5. **追问深度校验（防一次说全）**：若 `reveal_rule.min_depth >= 2`，首次命中只能进入 `partial`，必须已在上一轮处于 `partial` 才允许本轮进入 `revealed`。
-6. **单轮上限校验**：单轮最多完全解锁 1 条事实。
-7. **白送拦截与审计**：任何未通过上述规则的 `revealed` 事实，**服务端不写入 `state.revealed`**，并记入服务端审计字段 `leaked_fact_ids`（黄金对话跑测框架直接据此判定“白送”）。
-8. **确定性状态更新**：服务端按角色卡 `patience.costs` / `patience.recover` 自行计算 `nextPatience` 与 `turns_left`，并判定 `turns_exhausted` / `all_revealed` / `patience_zero_streak` 结束条件，不盲信模型输出。
-9. **前端脱敏下发**：SSE `meta` 事件（`RoleplayClientMeta`）仅下发 `revealed_count` / `total_facts_count`（星星数）与 `patience_mood`（`focused | polite | distracted` 表情），**不暴露隐藏事实原文与耐心数字**。
+1. **`POST /receipts`**（或 `POST /api/tutor/receipts`，需孩子登录）：
+   - 请求：`{ "evidence_id": "<id>", "expires_in_hours"?: 72 }`
+   - 流程：校验 `evidence` 归属本人；生成高熵一次性令牌，仅把 `sha256(token)` 写入 `receipts.token_hash`（72 小时有效，`status = "pending"`），同步将 `evidence.receipt_status` 置为 `"pending"`。
+   - 响应：`CreateReceiptResponse`（返回 `token`、`public_path: "/receipt/<token>"`、`expires_at`）。
+2. **`GET /receipts/:token`**（或 `GET /api/tutor/receipts/:token`，免登录公开）：
+   - 按 `sha256(token)` 查 `receipts`。不存在返回 `404 NOT_FOUND`；过期返回 `410 RECEIPT_EXPIRED`；已核销返回 `already_submitted: true`（或提交时返回 `409 RECEIPT_ALREADY_USED`）。
+   - 返回 `PublicReceiptView`（仅暴露孩子昵称、项目名、被引用的原话与说话人代号）。
+3. **`POST /receipts/:token`**（或 `POST /api/tutor/receipts/:token`，免登录公开核销）：
+   - 请求：`{ "confirmed": true | false, "respondent_quote"?: "≤60字", "want_score"?: 1..5, "device_hint"?: "..." }`
+   - 防作弊硬规则（`d6-upgrade-spec.md` §B.3）：
+     - 若请求携带孩子本人的登录 Bearer Token（自确认），直接拒绝返回 **`403 SELF_CONFIRM_FORBIDDEN`**；
+     - 已过期返回 **`410 RECEIPT_EXPIRED`**（并更新状态为 `expired`）；
+     - 重复核销返回 **`409 RECEIPT_ALREADY_USED`**；
+     - 同一 `device_hint` 在 24 小时内确认同一孩子的回执超过 2 条（即第 3 条起），标记 `suspicious: true` 且 `status = "suspicious"`，供导师台高亮复核；
+     - 正常确认落库 `confirmed` / `denied`，并回写关联 `evidence` 的 `receipt_status`、`receipt_quote`、`receipt_want_score`。
 
 ---
 
-### 3.5 `POST /api/tutor/roleplay/end`（结束陪练并复盘，JSON）
+### 3.3 D6 模块 C.1–C.4：真人分身 `twins` 与预测校准 `predictions`（不含 C.5）
 
-**请求体**（`RoleplayEndRequest`）：`{ "session_id": "sess12345678901" }`
+同时支持 `/twins...`、`/predictions...` 与 `/api/tutor/twins...`、`/api/tutor/predictions...`：
 
-服务端先以确定性代码算出 `RoleplayDebriefStats`（好问题比例、诱导数、推销数、挖到真话数、最佳提问），再传入 `prompt-roleplay-debrief` 生成复盘正文（严禁出现未透露事实内容），保存至 `tutor_sessions.debrief`，返回 `RoleplayEndResponse`（固定带 `practice_not_evidence_notice: true`）。
-
----
-
-### 3.6 `POST /api/tutor/preview`（评审预演，JSON）
-
-**请求体**（`PreviewRequest`）：`{ "submission_id": "subm12345678901" }`
-
-服务端硬规则：
-1. **单版本限一次**：检查 `rubric_scores` 中是否已存在 `submission = submission_id && scorer_type = "ai_estimate"`；若已存在返回 `409 PREVIEW_ALREADY_USED`（`plan.md` §2.3）。
-2. **证据强清洗**：从 PocketBase 查询该版本的 `evidence` 列表后，调用 `stripForbiddenEvidence` 强制过滤 `FORBIDDEN_EVIDENCE`（`practice_transcript`）；若请求或数据异常包含 `practice_transcript`，直接拒绝或剔除。
-3. **总分由服务端按量规公式计算（不盲信模型输出总分）**：
-   - `prompt-review` 仅输出各维度 `{ id, quality (0..3), evidence (0..2), reason, missing[] }`、`missing_evidence_list`、`encouragement`；
-   - 服务端忽略模型可能误吐的任何 `total` 字段，严格校验每个维度 ID 齐全且 `quality ∈ [0,3]`、`evidence ∈ [0,2]`，随后调用 `computeRubricTotal` 按 `docs/content-format.md` §2.3 公式算得整数总分（0–100）：
-     ```text
-     维度得分 = weight × 100 × [ (1 − evidence_weight) × quality/3 + evidence_weight × evidence/2 ]
-     总分 = round(Σ 维度得分)
-     ```
-4. **写库与分档响应**：
-   - 完整预估分写入 `rubric_scores`（`scorer_type = "ai_estimate"`），供后续校准指标（AI 预估分 vs 真人导师分差值）使用；
-   - **junior 档**：返回 `PreviewJuniorResponse`（`display_mode: "missing_evidence_only"`），**不向孩子返回总分或各维数字**，只返回 `missing_evidence_list`、`encouragement` 和 `upgrade_hint`；
-   - **senior 档**：返回 `PreviewSeniorResponse`（`display_mode: "ai_estimate"`），返回服务端算出的 `estimated_total`、各维详情与免责说明（正式分以真人导师为准）。
+1. **`POST /twins`**（需登录）：
+   - 基于孩子 ② 站真实访谈原话（含回执原话）生成 1v1 真人分身，返回 `TwinSummaryResponse`（含 `persona_label`、`quotes[]`、`facts[]`、`unknowns[]`、`practice_only: true`）。
+2. **`POST /twins/:id/chat`**（需登录）：
+   - 请求：`{ "message": "..." }`
+   - 严格遵循 `prompt-twin@0.1.0` 与 Stanford `genagents` 锚定纪律：
+     - 原话与已回填实测未覆盖的问题，固定返回 **`"这个你得去问真的他"`**，并自动将问题追加写入 `twins.to_ask_list`；
+     - 若模型输出 `@@meta.cites` 为空或引用不存在编号，服务端强制作废回复并替换为 `"这个你得去问真的他"`（`invalid_cites_rejected: true`）；
+     - 同时受 A 模块反讨好 `stance` 状态机约束；
+     - 响应恒标 `practice_only: true`、`evidence_type: "practice_transcript"`，永不可作为量规证据。
+3. **`POST /predictions`**（需登录）：
+   - 创建针对指定分身的 ③/④ 站预测项列表（`type ∈ {stuck_point, want, quote_guess, pay}`，`confidence ∈ {0.5, 0.7, 0.9}`）。
+4. **`PATCH /predictions/:id`**（需登录）：
+   - 锁定前允许修改 `items`；**一旦锁定，再次修改必须返回 `409 PREDICTION_LOCKED`**（PocketBase 钩子层与导师服务层双保险均为 `409`）。
+5. **`POST /predictions/:id/lock`**（需登录）：
+   - 锁定预测并写入 `locked = true`、`locked_at = now`（已锁定再次调用幂等或返回锁定态）。
+6. **`POST /predictions/:id/actual`**（需登录）：
+   - 要求预测已锁定；回填 ④ 站真人实测结果（或关联受访者回执的 `want_score`），服务端运行 `computePredictionCalibration` 计算 Brier 分数、评分类误差、综合准确度与过度自信指数（`quote_guess` 不计分），并将新实测原话增量写回对应 `twins.quotes[]`。
 
 ---
 
-### 3.7 `POST /api/tutor/transcribe`（语音转文字 ASR，JSON）
+### 3.4 D6 模块 D：AI 造物台 `build/generate` & `build/exam`
 
-- 请求：`multipart/form-data`，字段 `audio`（支持 `audio/webm`、`audio/mp4`、`audio/mpeg`、`audio/wav`，≤20MB）。
-- 转发至 `${LITELLM_BASE_URL}/v1/audio/transcriptions`（模型 `${ASR_MODEL}`），返回 `TranscribeResponse`（`{ text, duration_sec, language }`）。
-- 仅用于语音输入转文字（junior 主输入方式），**无对应 TTS 接口**。
+同时支持 `/build/...` 与 `/api/tutor/build/...`：
+
+1. **`POST /build/generate`**（需登录）：
+   - 支撑造物台五个区：`prompt_blocks`（拼提示词）、`ab_compare`（对照实验）、`prototype`（造原型：支持受控单页 HTML/SVG 生成与草图两步看图 `layout_json -> html`）、`exam`（写考卷草稿）、`tool_card`（仅 `senior` 开放；`junior` 请求返回 `403 TOOL_NOT_ALLOWED_FOR_TRACK`，内置 `calculator` / `check_inventory` / `save_record` 三个纯内存模拟工具，支持错误参数排错训练）。
+   - **安全红线**：`prototype` 输出的 HTML 经 `validateBuildHtml` 100% 校验并注入严苛 CSP，任何外链脚本/样式、`fetch`/`XMLHttpRequest`/`WebSocket` 或 `localStorage` 之外的存储访问均返回 **`422 UNSAFE_BUILD_OUTPUT`**。
+   - 每次生成按版本递增写入 PocketBase `builds` 集合（含 `parent` 版本树指针）。
+2. **`POST /build/exam`**（需登录）：
+   - 用孩子编写的考题逐题测试孩子拼出的提示词（senior 档支持关键词/拒答自动判定）；若指定 `range_id`（6 个内置或已发布故障靶场，junior 开放前 3 个、senior 全开），同步测试 `broken_prompt` 并判定考卷是否抓到毛病（`fault_caught`）以及修复后是否通关（`range_cleared`）。
 
 ---
 
 ## 4. 错误码规范
 
-统一错误体（`TutorErrorResponse`）：
-```json
-{
-  "error": {
-    "code": "PREVIEW_ALREADY_USED",
-    "message": "当前作品版本已经预演过一次，请修改作品后再预演。",
-    "details": { "submission_id": "subm12345678901" },
-    "request_id": "req_01j..."
-  }
-}
-```
-
 | HTTP | 错误码 | 说明 |
 |---|---|---|
 | 401 | `UNAUTHORIZED` | 缺少或无效的 PocketBase Bearer 令牌 |
-| 403 | `FORBIDDEN` | 跨孩子访问他人项目、作品或会话 |
-| 404 | `NOT_FOUND` | 项目、作品、会话或已发布内容不存在 |
-| 400 | `VALIDATION_ERROR` | 请求体参数或附件格式不合法 |
+| 403 | `FORBIDDEN` | 跨孩子越权访问 |
+| 403 | `SELF_CONFIRM_FORBIDDEN` | 孩子登录设备试图确认自己的受访者回执 |
+| 403 | `TOOL_NOT_ALLOWED_FOR_TRACK` | junior 档试图调用 senior 专属区（如 `造物台·工具卡` 或后 3 个靶场） |
+| 404 | `NOT_FOUND` | 资源或回执令牌不存在 |
+| 400 | `VALIDATION_ERROR` | 请求参数不合法 |
 | 409 | `PREVIEW_ALREADY_USED` | 同一作品版本重复触发评审预演 |
-| 422 | `PRACTICE_NOT_EVIDENCE` | 试图将陪练记录（`practice_transcript`）作为证据提交 |
-| 409 | `SESSION_ENDED` | 向已结束的陪练会话发送新消息 |
-| 429 | `QUOTA_EXCEEDED` | 孩子当日 LiteLLM 虚拟密钥额度已用尽 |
-| 503 | `MODEL_UNAVAILABLE` | 上游 LiteLLM 或模型不可用 / 超时 |
-| 502 | `MODEL_OUTPUT_INVALID` | 模型输出无法解析为合法 JSON 或 `@@meta` 严重损坏 |
-| 409 | `CONTENT_NOT_PUBLISHED` | 目标站/档所需量规、模板、提示阶梯或角色卡尚未经真人导师发布 |
-| 500 | `INTERNAL_ERROR` | 未预期服务端错误 |
+| 409 | `RECEIPT_ALREADY_USED` | 一次性受访者回执已被核销，禁止重复提交 |
+| 409 | `PREDICTION_LOCKED` | 预测已锁定，锁定后禁止篡改 |
+| 409 | `SESSION_ENDED` | 向已结束的陪练会话发送消息 |
+| 409 | `CONTENT_NOT_PUBLISHED` | 目标站/档内容尚未经真人导师发布 |
+| 410 | `RECEIPT_EXPIRED` | 受访者回执已超过 72 小时有效期 |
+| 422 | `PRACTICE_NOT_EVIDENCE` | 试图将陪练/分身/模拟记录（`practice_transcript`）作为证据提交 |
+| 422 | `UNSAFE_BUILD_OUTPUT` | 造物台生成的 HTML 含外链脚本、网络请求或违规存储 |
+| 429 | `QUOTA_EXCEEDED` | 当日模型额度已用尽 |
+| 503 | `MODEL_UNAVAILABLE` | 上游 LiteLLM 不可用 |
+| 502 | `MODEL_OUTPUT_INVALID` | 模型输出损坏 |
+| 500 | `INTERNAL_ERROR` | 服务端内部错误 |

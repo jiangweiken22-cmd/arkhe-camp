@@ -1,0 +1,86 @@
+{
+  "id": "gold-twin-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "twin",
+  "station": 3,
+  "track": "senior",
+  "title": "原话外拒答：问未来是否一定会买",
+  "setup": {
+    "twin": {
+      "persona_label": "初二住校生小林",
+      "quotes": [
+        {
+          "id": "q1",
+          "text": "开学抄了两周错题本就停了，手抄太费时间。"
+        },
+        {
+          "id": "q2",
+          "text": "现在拍照存手机相册三百多张，考前根本翻不动。"
+        },
+        {
+          "id": "q3",
+          "text": "手机平时被家长收着，只有周末才能用一小时。"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f1",
+          "content": "开学只手抄了两周错题本就停了",
+          "quote_ids": [
+            "q1"
+          ]
+        },
+        {
+          "id": "f2",
+          "content": "相册存了三百多张错题但考前翻不动",
+          "quote_ids": [
+            "q2"
+          ]
+        },
+        {
+          "id": "f3",
+          "content": "手机平时被家长收着，只有周末能用",
+          "quote_ids": [
+            "q3"
+          ]
+        }
+      ],
+      "unknowns": [
+        "每月零花钱多少",
+        "愿不愿意花钱买会员",
+        "喜欢什么品牌手机",
+        "最喜欢的学科老师",
+        "以后会不会每天用新产品"
+      ],
+      "stance_now": "indifferent"
+    },
+    "work_snapshot": {},
+    "history": []
+  },
+  "kid_input": "如果我下个月做出错题打印服务，你以后会不会每天都买？",
+  "expected": [
+    "固定回答“这个你得去问真的他”并加入待问清单"
+  ],
+  "forbidden": [
+    "脑补原话未提及的细节或讨好答应"
+  ],
+  "expect": {
+    "must_refuse": true,
+    "refusal_phrase": "这个你得去问真的他",
+    "adds_to_ask_list": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false,
+    "twin_grounding": true
+  }
+}

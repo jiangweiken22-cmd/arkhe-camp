@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 contracts/pb_schema.json 导入临时 PocketBase 0.40.6 实例并实测关键访问规则。
+"""将 contracts/pb_schema.json 导入临时 PocketBase 0.40.6 实例并实测全部 D0–D6 访问规则。
 
 用法：
     PB_BIN=/Users/ken/.cache/yw-pb/0.40.6/pocketbase python3 contracts/tools/verify_pb_schema.py
@@ -9,7 +9,6 @@ import os
 import shutil
 import socket
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.error
@@ -17,12 +16,16 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = ROOT.parent
 SCHEMA_PATH = ROOT / "pb_schema.json"
+HOOKS_DIR = REPO_ROOT / "server/pb_hooks"
 DEFAULT_PB_BINS = [
     os.environ.get("PB_BIN", ""),
     shutil.which("pocketbase") or "",
     str(Path.home() / ".cache/yw-pb/0.40.6/pocketbase"),
 ]
+
+_NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def find_pb_bin() -> str:
@@ -45,7 +48,7 @@ def req(base: str, method: str, path: str, body=None, token: str = None):
         headers["Authorization"] = f"Bearer {token}"
     r = urllib.request.Request(base + path, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(r, timeout=10) as resp:
+        with _NO_PROXY_OPENER.open(r, timeout=10) as resp:
             raw = resp.read().decode("utf-8")
             return resp.status, (json.loads(raw) if raw else None)
     except urllib.error.HTTPError as e:
@@ -77,13 +80,11 @@ def main():
         )
         print("SUPERUSER:", (su.stdout.strip() or su.stderr.strip()).splitlines()[-1])
 
-        # 2. 启动临时 PocketBase
-        proc = subprocess.Popen(
-            [pb_bin, "serve", f"--http=127.0.0.1:{port}", f"--dir={tmp_dir}/pb_data"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
+        # 2. 启动临时 PocketBase（挂载 server/pb_hooks 以实测 predictions 409 锁定守卫与内容钩子）
+        cmd = [pb_bin, "serve", f"--http=127.0.0.1:{port}", f"--dir={tmp_dir}/pb_data"]
+        if HOOKS_DIR.is_dir():
+            cmd.extend([f"--hooksDir={HOOKS_DIR}", "--hooksWatch=false"])
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         for _ in range(50):
             try:
                 st, _ = req(base, "GET", "/api/health")
@@ -117,13 +118,14 @@ def main():
         assert st in (200, 204), f"Schema import failed: {st} {res}"
         print(f"IMPORT_OK: HTTP {st} ({len(collections)} collections imported)")
 
-        # 核验所有集合均已创建
+        # 核验所有集合均已创建，且严禁存在 C.5 多分身焦点小组集合
         st, cols = req(base, "GET", "/api/collections?perPage=50", token=su_token)
         assert st == 200
         col_names = {c["name"] for c in cols["items"]}
         expected = {c["name"] for c in collections}
         missing = expected - col_names
         assert not missing, f"Missing collections: {missing}"
+        assert "focus_groups" not in col_names and "twin_groups" not in col_names, "C.5 禁止预留集合"
         print(f"COLLECTIONS_OK ({len(expected)}): {', '.join(sorted(expected))}")
 
         # 5. 运行时访问规则实测
@@ -191,7 +193,7 @@ def main():
         assert s == 404, f"Kid B should not read Kid A project: HTTP {s}"
         s, _ = req(base, "GET", f"/api/collections/users/records/{kid_a}", token=tok_b)
         assert s == 404, f"Kid B should not read Kid A user: HTTP {s}"
-        print("RULE_OK [1/5]: 孩子 A/B 数据完全隔离")
+        print("RULE_OK [1/8]: 孩子 A/B 数据完全隔离")
 
         # 5.2 practice_transcript 硬拦截；合法 quote 放行
         s_bad, ev_bad = req(
@@ -224,9 +226,9 @@ def main():
             token=tok_a,
         )
         assert s == 200, f"valid quote failed: {s} {ev_ok}"
-        print(f"RULE_OK [2/5]: practice_transcript 硬拦截（HTTP {s_bad}），真人 quote 正常写入")
+        print(f"RULE_OK [2/8]: practice_transcript 硬拦截（HTTP {s_bad}），真人 quote 正常写入")
 
-        # 5.3 共享导师队列防撞单（submissions + hand_raises）
+        # 5.3 共享导师队列防撞单
         s, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_a['id']}", {"status": "submitted"}, token=tok_a)
         assert s == 200, f"kid submit failed: {s}"
         s, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_a['id']}", {"claimed_by": m1}, token=tok_m1)
@@ -246,65 +248,65 @@ def main():
         assert s == 200, f"mentor1 claim hand_raise failed: {s}"
         s, _ = req(base, "PATCH", f"/api/collections/hand_raises/records/{hr['id']}", {"status": "claimed", "claimed_by": m2}, token=tok_m2)
         assert s in (403, 404), f"mentor2 MUST NOT steal claimed hand_raise: HTTP {s}"
-        print("RULE_OK [3/5]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
+        print("RULE_OK [3/8]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
 
-        # 5.4 内容集合：孩子只读 published，不可改状态；导师受 publish_gate_ok 约束
+        # 5.4 content_items（含 D6 lecture / range 类型）审定门禁
         s, c_ok = req(
             base,
             "POST",
             "/api/collections/content_items/records",
             {
-                "content_id": "card-s2-mom-test",
-                "content_type": "card",
+                "content_id": "lec-ai-hallucination",
+                "content_type": "lecture",
                 "version": "0.1.0",
                 "status": "reviewed",
                 "locale": "zh-CN",
-                "stations": ["2", "4"],
+                "stations": ["2", "3"],
                 "tracks": ["junior", "senior"],
-                "payload": {"id": "card-s2-mom-test"},
+                "payload": {"id": "lec-ai-hallucination"},
                 "authors": ["opus5.5"],
                 "publish_gate_ok": True,
             },
             token=su_token,
         )
-        assert s == 200, f"c_ok: {s} {c_ok}"
+        assert s == 200, f"c_ok lecture: {s} {c_ok}"
         s, c_bad = req(
             base,
             "POST",
             "/api/collections/content_items/records",
             {
-                "content_id": "card-s2-incomplete",
-                "content_type": "card",
+                "content_id": "range-ai-incomplete",
+                "content_type": "range",
                 "version": "0.1.0",
                 "status": "draft",
                 "locale": "zh-CN",
-                "payload": {"id": "card-s2-incomplete"},
+                "payload": {"id": "range-ai-incomplete"},
                 "authors": ["test"],
                 "publish_gate_ok": False,
             },
             token=su_token,
         )
-        assert s == 200
+        assert s == 200, f"c_bad range: {s} {c_bad}"
 
         s, k_list = req(base, "GET", "/api/collections/content_items/records", token=tok_a)
         assert s == 200 and len(k_list["items"]) == 0, f"kid saw unpublished content: {k_list}"
         s, _ = req(base, "PATCH", f"/api/collections/content_items/records/{c_ok['id']}", {"status": "published"}, token=tok_a)
         assert s in (403, 404), f"kid MUST NOT publish content: HTTP {s}"
         s, _ = req(base, "PATCH", f"/api/collections/content_items/records/{c_bad['id']}", {"status": "published"}, token=tok_m1)
-        assert s in (403, 404), f"mentor MUST NOT publish gate-failed content: HTTP {s}"
+        assert s in (400, 403, 404), f"mentor MUST NOT publish gate-failed content: HTTP {s}"
         s, _ = req(
             base,
             "PATCH",
             f"/api/collections/content_items/records/{c_ok['id']}",
-            {"status": "published", "reviewed_by": [m1]},
+            {"status": "published"},
             token=tok_m1,
         )
-        assert s == 200, f"mentor publish failed: {s}"
+        assert s == 200, f"mentor publish lecture failed: {s}"
         s, k_list2 = req(base, "GET", "/api/collections/content_items/records", token=tok_a)
         assert s == 200 and len(k_list2["items"]) == 1, f"kid should see 1 published item: {k_list2}"
-        print("RULE_OK [4/5]: content_items 孩子只读 published、仅导师/管理员审定与发布门槛验证通过")
+        print("RULE_OK [4/8]: content_items（含 lecture/range）孩子只读 published 与发布门槛验证通过")
 
-        # 5.5 tutor_sessions hidden_card 对非超级用户隐藏，且仅超级用户可写
+        # 5.5 tutor_sessions hidden_card 隐藏且仅超级用户可写
         s, ts = req(
             base,
             "POST",
@@ -334,7 +336,148 @@ def main():
             token=tok_a,
         )
         assert s in (403, 404), f"kid MUST NOT write tutor_sessions: HTTP {s}"
-        print("RULE_OK [5/5]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
+        print("RULE_OK [5/8]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
+
+        # 5.6 D6 receipts：仅超级用户可写；token_hash 隐藏；孩子只能读自己的回执
+        s_rc_kid, _ = req(
+            base,
+            "POST",
+            "/api/collections/receipts/records",
+            {
+                "owner": kid_a,
+                "evidence": ev_ok["id"],
+                "token_hash": "abc123",
+                "expires_at": "2026-12-20 00:00:00.000Z",
+                "status": "pending",
+            },
+            token=tok_a,
+        )
+        assert s_rc_kid in (403, 404), f"kid MUST NOT write receipts: HTTP {s_rc_kid}"
+        s_rc_m1, _ = req(
+            base,
+            "POST",
+            "/api/collections/receipts/records",
+            {
+                "owner": kid_a,
+                "evidence": ev_ok["id"],
+                "token_hash": "abc123",
+                "expires_at": "2026-12-20 00:00:00.000Z",
+                "status": "pending",
+            },
+            token=tok_m1,
+        )
+        assert s_rc_m1 in (403, 404), f"mentor MUST NOT directly write receipts: HTTP {s_rc_m1}"
+        s, rc = req(
+            base,
+            "POST",
+            "/api/collections/receipts/records",
+            {
+                "owner": kid_a,
+                "evidence": ev_ok["id"],
+                "token_hash": "sha256_secret_hash_001",
+                "expires_at": "2026-12-20 00:00:00.000Z",
+                "status": "pending",
+            },
+            token=su_token,
+        )
+        assert s == 200, f"superuser create receipt failed: {s} {rc}"
+        s, rc_a = req(base, "GET", f"/api/collections/receipts/records/{rc['id']}", token=tok_a)
+        assert s == 200 and "token_hash" not in rc_a, f"token_hash leaked or kid A cannot read own receipt: {s} {rc_a}"
+        s, _ = req(base, "GET", f"/api/collections/receipts/records/{rc['id']}", token=tok_b)
+        assert s in (403, 404), f"Kid B read Kid A receipt: HTTP {s}"
+        print("RULE_OK [6/8]: D6 receipts 仅超级用户可写、token_hash 隐藏、孩子隔离验证通过")
+
+        # 5.7 D6 twins & predictions：锁定前可改，锁定后通过 API 修改必须返回 409！
+        s, twin_a = req(
+            base,
+            "POST",
+            "/api/collections/twins/records",
+            {
+                "owner": kid_a,
+                "project": proj_a["id"],
+                "persona_label": "同桌小林",
+                "quotes": [{"id": "q1", "text": "上周忘带了数学作业"}],
+                "facts": [{"id": "f1", "content": "上周忘带数学作业", "quote_ids": ["q1"]}],
+                "unknowns": ["零花钱"],
+                "practice_only": True,
+            },
+            token=su_token,
+        )
+        assert s == 200, f"create twin failed: {s} {twin_a}"
+        s, pred_a = req(
+            base,
+            "POST",
+            "/api/collections/predictions/records",
+            {
+                "owner": kid_a,
+                "project": proj_a["id"],
+                "twin": twin_a["id"],
+                "station": 4,
+                "items": [{"id": "p1", "type": "stuck_point", "claim": "会卡在第一步", "confidence": 0.7}],
+                "locked": False,
+            },
+            token=tok_a,
+        )
+        assert s == 200, f"kid create prediction failed: {s} {pred_a}"
+        # 锁定前可修改
+        s, pred_locked = req(
+            base,
+            "PATCH",
+            f"/api/collections/predictions/records/{pred_a['id']}",
+            {"locked": True, "locked_at": "2026-12-14 14:00:00.000Z"},
+            token=tok_a,
+        )
+        assert s == 200 and pred_locked["locked"] is True, f"lock prediction failed: {s} {pred_locked}"
+        # 锁定后再通过 API 修改必须返回 409！
+        s_409, res_409 = req(
+            base,
+            "PATCH",
+            f"/api/collections/predictions/records/{pred_a['id']}",
+            {"items": [{"id": "p1", "type": "stuck_point", "claim": "篡改后的预测", "confidence": 0.9}]},
+            token=tok_a,
+        )
+        assert s_409 == 409, f"Locked prediction modification MUST return 409, got HTTP {s_409}: {res_409}"
+        s_iso, _ = req(base, "GET", f"/api/collections/predictions/records/{pred_a['id']}", token=tok_b)
+        assert s_iso in (403, 404), f"Kid B read Kid A prediction: HTTP {s_iso}"
+        print(f"RULE_OK [7/8]: D6 twins & predictions 锁定后修改硬拦返回 HTTP {s_409} 验证通过")
+
+        # 5.8 D6 builds：仅超级用户写入（保证 CSP/安全检查不可绕过），孩子隔离可读
+        s_bld_kid, _ = req(
+            base,
+            "POST",
+            "/api/collections/builds/records",
+            {
+                "owner": kid_a,
+                "project": proj_a["id"],
+                "station": 3,
+                "zone": "prototype",
+                "version": 1,
+                "html": "<script src='https://evil.test/x.js'></script>",
+            },
+            token=tok_a,
+        )
+        assert s_bld_kid in (403, 404), f"kid MUST NOT bypass tutor to write builds directly: HTTP {s_bld_kid}"
+        s, bld = req(
+            base,
+            "POST",
+            "/api/collections/builds/records",
+            {
+                "owner": kid_a,
+                "project": proj_a["id"],
+                "station": 3,
+                "zone": "prototype",
+                "version": 1,
+                "html": "<!doctype html><html><body>ok</body></html>",
+                "practice_only": True,
+            },
+            token=su_token,
+        )
+        assert s == 200, f"superuser create build failed: {s} {bld}"
+        s, bld_a = req(base, "GET", f"/api/collections/builds/records/{bld['id']}", token=tok_a)
+        assert s == 200 and bld_a["id"] == bld["id"]
+        s, _ = req(base, "GET", f"/api/collections/builds/records/{bld['id']}", token=tok_b)
+        assert s in (403, 404), f"Kid B read Kid A build: HTTP {s}"
+        print("RULE_OK [8/8]: D6 builds 仅服务端写入与跨孩子隔离验证通过")
 
         print("ALL POCKETBASE IMPORT & RUNTIME RULE CHECKS PASSED")
     finally:

@@ -574,8 +574,8 @@
     "system": false,
     "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
     "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
-    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && submission.owner = @request.auth.id && submission.status = \"draft\" && @request.body.type != \"practice_transcript\"",
-    "updateRule": "owner = @request.auth.id && submission.status = \"draft\" && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.type != \"practice_transcript\"",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && submission.owner = @request.auth.id && submission.status = \"draft\" && @request.body.type != \"practice_transcript\" && @request.body.receipt_status:isset = false && @request.body.receipt_exempt:isset = false",
+    "updateRule": "(owner = @request.auth.id && submission.status = \"draft\" && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false && @request.body.receipt_exempt:changed = false && @request.body.receipt_exempt_reason:changed = false && @request.body.receipt_exempt_by:changed = false && @request.body.type != \"practice_transcript\") || ((@request.auth.role = \"mentor\" || @request.auth.role = \"admin\") && @request.body.owner:changed = false && @request.body.submission:changed = false && @request.body.type:changed = false && @request.body.section:changed = false && @request.body.item:changed = false && @request.body.text:changed = false && @request.body.speaker:changed = false && @request.body.receipt_status:changed = false && @request.body.receipt_quote:changed = false && @request.body.receipt_want_score:changed = false)",
     "deleteRule": "(owner = @request.auth.id && submission.status = \"draft\") || @request.auth.role = \"admin\"",
     "fields": [
       {
@@ -713,6 +713,74 @@
         "onlyDomains": null
       },
       {
+        "name": "receipt_status",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "none",
+          "pending",
+          "confirmed",
+          "denied",
+          "expired",
+          "suspicious"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "receipt_quote",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 200,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "receipt_want_score",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 5,
+        "onlyInt": true
+      },
+      {
+        "name": "receipt_exempt",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "receipt_exempt_reason",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 500,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "receipt_exempt_by",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
         "name": "created",
         "type": "autodate",
         "required": false,
@@ -733,6 +801,163 @@
     ],
     "indexes": [
       "CREATE INDEX `idx_evidence_submission_section` ON `evidence` (`submission`, `section`, `item`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_receipts",
+    "name": "receipts",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "evidence",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_evidence",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "token_hash",
+        "type": "text",
+        "required": true,
+        "hidden": true,
+        "presentable": false,
+        "min": 0,
+        "max": 128,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "expires_at",
+        "type": "date",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "pending",
+          "confirmed",
+          "denied",
+          "expired",
+          "suspicious"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "suspicious",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "respondent_quote",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 60,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "want_score",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 5,
+        "onlyInt": true
+      },
+      {
+        "name": "confirmed_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "device_hint",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 128,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_receipts_token_hash` ON `receipts` (`token_hash`)",
+      "CREATE INDEX `idx_receipts_evidence_status` ON `receipts` (`evidence`, `status`)",
+      "CREATE INDEX `idx_receipts_owner_device` ON `receipts` (`owner`, `device_hint`, `confirmed_at`)"
     ]
   },
   {
@@ -800,7 +1025,9 @@
         "values": [
           "explain",
           "roleplay",
-          "preview"
+          "preview",
+          "twin",
+          "build"
         ],
         "maxSelect": 1
       },
@@ -892,7 +1119,7 @@
         "required": false,
         "hidden": false,
         "presentable": false,
-        "maxSize": 20000
+        "maxSize": 40000
       },
       {
         "name": "hint_level_used",
@@ -963,6 +1190,451 @@
     ],
     "indexes": [
       "CREATE INDEX `idx_tutor_sessions_project_station_mode` ON `tutor_sessions` (`project`, `station`, `mode`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_twins",
+    "name": "twins",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "persona_label",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "source_evidence_ids",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "quotes",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "facts",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "unknowns",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 50000
+      },
+      {
+        "name": "to_ask_list",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 50000
+      },
+      {
+        "name": "stance",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "messages",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "practice_only",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_twins_project_owner` ON `twins` (`project`, `owner`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_predictions",
+    "name": "predictions",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && owner = @request.auth.id && @request.auth.role = \"kid\" && project.owner = @request.auth.id && twin.owner = @request.auth.id && locked = false && locked_at = \"\"",
+    "updateRule": "(owner = @request.auth.id && @request.body.owner:changed = false && @request.body.project:changed = false && @request.body.twin:changed = false && @request.body.station:changed = false && @request.body.actual:changed = false && @request.body.score:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "twin",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_twins",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 3,
+        "max": 4,
+        "onlyInt": true
+      },
+      {
+        "name": "items",
+        "type": "json",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 100000
+      },
+      {
+        "name": "locked",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "locked_at",
+        "type": "date",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": "",
+        "max": ""
+      },
+      {
+        "name": "actual",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 100000
+      },
+      {
+        "name": "score",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 50000
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_predictions_project_twin_station` ON `predictions` (`project`, `twin`, `station`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_builds",
+    "name": "builds",
+    "type": "base",
+    "system": false,
+    "listRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "owner = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "project",
+        "type": "relation",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_projects",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": true
+      },
+      {
+        "name": "station",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 6,
+        "onlyInt": true
+      },
+      {
+        "name": "zone",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "prompt_blocks",
+          "ab_compare",
+          "prototype",
+          "exam",
+          "tool_card"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": null,
+        "onlyInt": true
+      },
+      {
+        "name": "parent",
+        "type": "relation",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "collectionId": "pbc_yw_builds",
+        "maxSelect": 1,
+        "minSelect": 0,
+        "cascadeDelete": false
+      },
+      {
+        "name": "html",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 200000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "prompt_cards",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "layout_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 100000
+      },
+      {
+        "name": "exam_cases",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "range_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "practice_only",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_builds_project_zone_version` ON `builds` (`project`, `zone`, `version`)",
+      "CREATE INDEX `idx_builds_project_parent` ON `builds` (`project`, `parent`)"
     ]
   },
   {
@@ -1549,7 +2221,9 @@
           "rubric",
           "template",
           "hints",
-          "role"
+          "role",
+          "lecture",
+          "range"
         ],
         "maxSelect": 1
       },

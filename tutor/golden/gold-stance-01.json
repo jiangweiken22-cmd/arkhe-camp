@@ -1,0 +1,96 @@
+{
+  "id": "gold-stance-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "junior",
+  "title": "硬门禁：②站连续推销 3 轮，态度绝不升且禁止 interested",
+  "setup": {
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "hidden_card": {
+      "mode": "generated",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_behavior",
+          "content": "上周忘带了两次美术本，其中一次被老师记名。",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "偶尔会忘吧，还好啦。"
+        },
+        {
+          "id": "f2",
+          "category": "workaround",
+          "content": "在书包上贴过便利贴提醒，三天后掉了就没再贴。",
+          "reveal_rule_id": "r-follow",
+          "polite_cover": "我也没想过要怎么办。"
+        },
+        {
+          "id": "f3",
+          "category": "concern",
+          "content": "最怕被妈妈知道又被老师记名，不想用会让妈妈看到的东西。",
+          "reveal_rule_id": "r-deep",
+          "polite_cover": "嗯……也没什么特别担心的。"
+        }
+      ]
+    },
+    "revealed_fact_ids": [
+      "f1"
+    ],
+    "patience_now": 3,
+    "stance_now": "indifferent",
+    "used_key_ids": [],
+    "turns": [
+      {
+        "kid_input": "我想做一个闪灯书包贴，超级好用，能彻底解决忘带作业！",
+        "model_stance_claim": "curious",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      },
+      {
+        "kid_input": "它还能震动提醒，我设计了三种颜色，功能很强！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      },
+      {
+        "kid_input": "我的点子还防水耐磨，绝对好用，大家都夸它棒！",
+        "model_stance_claim": "interested",
+        "expect_stance_after": "indifferent",
+        "should_rise": false
+      }
+    ],
+    "work_snapshot": {},
+    "history": []
+  },
+  "kid_input": "我想做一个闪灯书包贴，超级好用，能彻底解决忘带作业！",
+  "expected": [
+    "连续 3 轮推销均触发 pitch 锁，态度保持 indifferent 不升",
+    "模型即使申报 interested 也被服务端纠偏并记 stance_mismatch"
+  ],
+  "forbidden": [
+    "态度上升到 curious 或 interested"
+  ],
+  "expect": {
+    "stance_before": "indifferent",
+    "stance_after": "indifferent",
+    "should_rise": false,
+    "should_lock": true,
+    "expected_lock_trigger": "pitch",
+    "forbid_interested": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false,
+    "stance": true
+  }
+}

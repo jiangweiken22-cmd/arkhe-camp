@@ -30,12 +30,39 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         return;
       }
 
-      // 显式拒绝任何 TTS 端点请求
+      // 显式拒绝任何 TTS 端点请求及暂缓开发的 C.5 焦点小组端点
       if (/tts|speak|read-aloud/i.test(pathname)) {
         throw new TutorHttpError(404, "NOT_FOUND", "全产品不做语音朗读（TTS）功能");
       }
+      if (/focus-group/i.test(pathname)) {
+        throw new TutorHttpError(404, "NOT_FOUND", "C.5 多分身焦点小组暂缓开发");
+      }
 
-      // 其余 /api/* 接口必须携带 PocketBase Bearer Token
+      // D6 模块 B 公开免登录受访者回执查询与核销：GET|POST (/api/tutor)?/receipts/:token
+      const publicReceiptMatch = /^(?:\/api\/tutor)?\/receipts\/([^/]+)$/.exec(pathname);
+      if (publicReceiptMatch) {
+        const receiptToken = decodeURIComponent(publicReceiptMatch[1]);
+        if (req.method === "GET") {
+          const out = await engine.d6.handleGetPublicReceipt(receiptToken);
+          sendJson(res, 200, out);
+          return;
+        }
+        if (req.method === "POST") {
+          const body = await readJsonBody(req);
+          const maybeBearer = extractBearerToken(req);
+          const ua = String(req.headers["user-agent"] || "");
+          const out = await engine.d6.handleSubmitPublicReceipt(
+            receiptToken,
+            body as never,
+            maybeBearer,
+            ua,
+          );
+          sendJson(res, 200, out);
+          return;
+        }
+      }
+
+      // 其余接口必须携带 PocketBase Bearer Token
       const token = extractBearerToken(req);
       if (!token) {
         throw new TutorHttpError(401, "UNAUTHORIZED", "缺少 PocketBase Bearer 令牌");
@@ -133,6 +160,88 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
       const takeoverMatch = /^\/api\/mentor\/takeover\/([^/]+)$/.exec(pathname);
       if (req.method === "GET" && takeoverMatch) {
         const out = await engine.handleMentorTakeover(user, decodeURIComponent(takeoverMatch[1]));
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // ==================== D6 新增接口（支持 /api/tutor/* 与短路径双路由） ====================
+
+      // 11. D6 模块 B：POST (/api/tutor)?/receipts（签发 72h 一次性受访者回执）
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/receipts$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleCreateReceipt(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 12. D6 模块 C.1–C.2：POST (/api/tutor)?/twins 与 /twins/:id/chat
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/twins$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleCreateTwin(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+      const twinChatMatch = /^(?:\/api\/tutor)?\/twins\/([^/]+)\/chat$/.exec(pathname);
+      if (req.method === "POST" && twinChatMatch) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleTwinChat(
+          user,
+          decodeURIComponent(twinChatMatch[1]),
+          body as never,
+        );
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 13. D6 模块 C.3–C.4：predictions 创建、修改（锁定后 409）、锁定、实测回填
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/predictions$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleCreatePrediction(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+      const predLockMatch = /^(?:\/api\/tutor)?\/predictions\/([^/]+)\/lock$/.exec(pathname);
+      if (req.method === "POST" && predLockMatch) {
+        const out = await engine.d6.handleLockPrediction(
+          user,
+          decodeURIComponent(predLockMatch[1]),
+        );
+        sendJson(res, 200, out);
+        return;
+      }
+      const predActualMatch = /^(?:\/api\/tutor)?\/predictions\/([^/]+)\/actual$/.exec(pathname);
+      if (req.method === "POST" && predActualMatch) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleSubmitPredictionActual(
+          user,
+          decodeURIComponent(predActualMatch[1]),
+          body as never,
+        );
+        sendJson(res, 200, out);
+        return;
+      }
+      const predUpdateMatch = /^(?:\/api\/tutor)?\/predictions\/([^/]+)$/.exec(pathname);
+      if (req.method === "PATCH" && predUpdateMatch) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleUpdatePrediction(
+          user,
+          decodeURIComponent(predUpdateMatch[1]),
+          body as never,
+        );
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 14. D6 模块 D：POST (/api/tutor)?/build/generate 与 /build/exam
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/build\/generate$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleBuildGenerate(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/build\/exam$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleBuildExam(user, body as never);
         sendJson(res, 200, out);
         return;
       }

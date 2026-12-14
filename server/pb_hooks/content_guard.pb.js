@@ -1,11 +1,13 @@
 /// <reference path="../pb_data/types.d.ts" />
 /**
- * 源点少年工作台 · PocketBase 0.40.6 内容审定与版本守卫钩子
+ * 源点少年工作台 · PocketBase 0.40.6 内容审定、版本守卫与 D6 强约束钩子
  *
- * 落实 docs/content-format.md §0.2 与 docs/plan.md §4 三项硬规则：
- * 1. 同一 content_id 重新导入且 semver version 升高时，status 自动回退至 "reviewed" 并清空 published_at；
- * 2. 导师/管理员审定变更 status 时，自动把操作人（非 superuser 的 users 记录）追加记入 reviewed_by，并更新 reviewed_at / published_at；
- * 3. 强校验 publish_gate_ok === true 才允许将 status 置为 "published"（无论普通导师、管理员还是超级用户）。
+ * 落实以下硬规则：
+ * 1. content_items：同一 content_id 的 semver version 升高时，status 自动回退至 "reviewed" 并清空 published_at；
+ * 2. content_items：导师/管理员审定变更 status 时，自动把操作人记入 reviewed_by，并更新 reviewed_at / published_at；
+ * 3. content_items：强校验 publish_gate_ok === true 才允许将 status 置为 "published"；
+ * 4. predictions（D6 §C.3 & §C.7）：预测一旦锁定（locked=true 或 locked_at 非空），通过 API 修改预测内容或解锁一律返回 HTTP 409；
+ * 5. evidence（D6 §0.3）：任何路径写入 practice_transcript 一律拒绝（HTTP 400）。
  */
 
 onRecordCreate((e) => {
@@ -91,3 +93,38 @@ onRecordUpdateRequest((e) => {
 
   e.next();
 }, "content_items");
+
+// D6 规则 ④：predictions 锁定后通过 API 修改必须返回 HTTP 409
+onRecordUpdateRequest((e) => {
+  const orig = e.record.original();
+  const wasLocked = Boolean(orig && (orig.getBool("locked") || orig.getString("locked_at")));
+  if (wasLocked) {
+    const isSuper = Boolean(e.auth && e.auth.isSuperuser());
+    if (!isSuper) {
+      throw new ApiError(409, "预测已锁定，锁定后禁止修改（PREDICTION_LOCKED）", {
+        code: "PREDICTION_LOCKED",
+      });
+    }
+    // 即使超级用户回填 actual/score，也不得篡改已锁定的 items 或解锁
+    const oldItems = JSON.stringify(orig.get("items"));
+    const newItems = JSON.stringify(e.record.get("items"));
+    if (oldItems !== newItems || !e.record.getBool("locked") || !e.record.getString("locked_at")) {
+      throw new ApiError(409, "已锁定的预测项不可篡改或解锁（PREDICTION_LOCKED）", {
+        code: "PREDICTION_LOCKED",
+      });
+    }
+  } else if (e.record.getBool("locked") && !e.record.getString("locked_at")) {
+    e.record.set("locked_at", new Date().toISOString());
+  } else if (e.record.getString("locked_at") && !e.record.getBool("locked")) {
+    e.record.set("locked", true);
+  }
+  e.next();
+}, "predictions");
+
+// D6 规则 ⑤：evidence 强拦截 practice_transcript（双保险）
+onRecordCreate((e) => {
+  if (e.record.getString("type") === "practice_transcript") {
+    throw new BadRequestError("FORBIDDEN_EVIDENCE: practice_transcript 永远不能作为证据写入");
+  }
+  e.next();
+}, "evidence");

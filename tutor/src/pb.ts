@@ -63,12 +63,84 @@ export interface PbEvidence {
   speaker?: string;
   url?: string;
   file?: string;
+  receipt_status?: string;
+  receipt_quote?: string;
+  receipt_want_score?: number;
+  receipt_exempt?: boolean;
+  receipt_exempt_reason?: string;
+  receipt_exempt_by?: string;
+}
+
+export interface PbReceipt {
+  id: string;
+  owner: string;
+  evidence: string;
+  token_hash: string;
+  expires_at: string;
+  status: "pending" | "confirmed" | "denied" | "expired" | "suspicious";
+  suspicious?: boolean;
+  respondent_quote?: string;
+  want_score?: number;
+  confirmed_at?: string;
+  device_hint?: string;
+  created: string;
+  updated: string;
+}
+
+export interface PbTwin {
+  id: string;
+  owner: string;
+  project: string;
+  persona_label: string;
+  source_evidence_ids?: string[];
+  quotes: Array<{ id: string; text: string; source_evidence_id?: string; from_actual?: boolean }>;
+  facts: Array<{ id: string; content: string; quote_ids: string[] }>;
+  unknowns?: string[];
+  to_ask_list?: string[];
+  stance?: Record<string, unknown>;
+  messages?: Array<Record<string, unknown>>;
+  practice_only?: boolean;
+  created: string;
+  updated: string;
+}
+
+export interface PbPrediction {
+  id: string;
+  owner: string;
+  project: string;
+  twin: string;
+  station: 3 | 4;
+  items: Array<Record<string, unknown>>;
+  locked: boolean;
+  locked_at?: string;
+  actual?: Array<Record<string, unknown>>;
+  score?: Record<string, unknown>;
+  created: string;
+  updated: string;
+}
+
+export interface PbBuild {
+  id: string;
+  owner: string;
+  project: string;
+  station: StationNumber;
+  zone: "prompt_blocks" | "ab_compare" | "prototype" | "exam" | "tool_card";
+  version: number;
+  parent?: string;
+  html?: string;
+  prompt_cards?: Record<string, unknown>;
+  layout_json?: Record<string, unknown>;
+  exam_cases?: Record<string, unknown>;
+  range_id?: string;
+  practice_only?: boolean;
+  created: string;
+  updated: string;
 }
 
 export interface PbContentItem {
   id: string;
   content_id: string;
-  content_type: "card" | "rubric" | "template" | "hints" | "role";
+  content_type: "card" | "rubric" | "template" | "hints" | "role" | "lecture" | "range";
   version: string;
   status: "draft" | "reviewed" | "published" | "archived";
   locale: string;
@@ -88,7 +160,7 @@ export interface PbTutorSession {
   owner: string;
   project: string;
   station: StationNumber;
-  mode: "explain" | "roleplay" | "preview";
+  mode: "explain" | "roleplay" | "preview" | "twin" | "build";
   prompt_id: string;
   prompt_version: string;
   model?: string;
