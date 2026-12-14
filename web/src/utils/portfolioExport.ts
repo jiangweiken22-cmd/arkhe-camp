@@ -1,6 +1,5 @@
 import type { Domain } from '@contracts/tutor-api';
-import { DOMAIN_LABELS } from '@/data/contentRegistry';
-import { PORTFOLIO_DOMAINS_ORDER } from '@/data/seed';
+import { DOMAIN_LABELS, PORTFOLIO_DOMAINS_ORDER } from '@/data/contentRegistry';
 
 export interface LongImageStationSummary {
   station: number;
@@ -21,6 +20,12 @@ export interface LongImagePayload {
   litStations: number[];
   stations: LongImageStationSummary[];
   domainCounts: Partial<Record<Domain, number>>;
+  predictionSummary?: {
+    rounds: number;
+    latestAccuracy: number;
+    overconfidence: number;
+    samplePair?: { predicted: string; actual: string };
+  };
 }
 
 export interface LongImageExportResult {
@@ -91,9 +96,10 @@ export function renderPortfolioLongImage(payload: LongImagePayload): LongImageEx
     return { st, headLines, quoteBlocks, blockH };
   });
 
+  const calibrationBlockH = payload.predictionSummary ? 320 : 0;
   const radarBlockH = 740;
   const footerH = 220;
-  totalHeight += radarBlockH + footerH + 64;
+  totalHeight += (calibrationBlockH ? calibrationBlockH + 40 : 0) + radarBlockH + footerH + 64;
 
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
@@ -251,6 +257,38 @@ export function renderPortfolioLongImage(payload: LongImagePayload): LongImageEx
     }
 
     cursorY += item.blockH + 40;
+  }
+
+  // ── 2.5 我以为的 vs 真实的（D6 预测校准块） ───────────────
+  if (payload.predictionSummary) {
+    const ps = payload.predictionSummary;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(PAD - 24, cursorY, WIDTH - (PAD - 24) * 2, calibrationBlockH);
+    ctx.strokeStyle = '#E3E0D8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(PAD - 24, cursorY, WIDTH - (PAD - 24) * 2, calibrationBlockH);
+
+    ctx.fillStyle = '#16161A';
+    ctx.font = `700 40px ${SANS}`;
+    ctx.fillText('我以为的 vs 真实的 · 预言校准', PAD + 8, cursorY + 72);
+
+    ctx.fillStyle = '#16704A';
+    ctx.font = `700 32px ${SANS}`;
+    ctx.fillText(
+      `已完成 ${ps.rounds} 轮对账 · 最新准确度 ${ps.latestAccuracy}% · 过度自信 ${ps.overconfidence >= 0 ? '+' : ''}${Math.round(ps.overconfidence * 100)}%`,
+      PAD + 8,
+      cursorY + 132,
+    );
+
+    if (ps.samplePair) {
+      ctx.fillStyle = '#5A5B62';
+      ctx.font = `400 28px ${SANS}`;
+      ctx.fillText(`我以为：${ps.samplePair.predicted.slice(0, 26)}`, PAD + 8, cursorY + 196);
+      ctx.fillStyle = '#16161A';
+      ctx.font = `700 28px ${SANS}`;
+      ctx.fillText(`真实的：${ps.samplePair.actual.slice(0, 26)}`, PAD + 8, cursorY + 250);
+    }
+    cursorY += calibrationBlockH + 40;
   }
 
   // ── 3. 九大知识域能力雷达 ───────────────────────────────

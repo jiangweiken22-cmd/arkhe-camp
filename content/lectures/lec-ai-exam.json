@@ -1,0 +1,70 @@
+{
+  "id": "lec-ai-exam",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "给你的 AI 写考卷",
+  "summary": "自己造的东西也要考试：写题、跑分、看它抓不抓得到毛病。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "给它出 3 道题",
+      "narration": "只试一次不算数。给造出来的 AI 出一份固定考卷：每道题写清我问它什么、它应该答出什么。",
+      "classmate_question": "考卷是考 AI，不是考我？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "写 3 道题：我问它 X，它应该答出 Y。题目要跟你的项目有关。"
+      },
+      "check": {
+        "text": "把 3 道题都写齐并运行。",
+        "pass_signal": "记下题目、它的回答和你对每题的勾选结果。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "一定要有一道拒答题",
+      "narration": "好考卷里得有一道它应该拒答的题：问它资料里没有的事，看它会不会编。能抓住这个毛病，考卷才算有效。",
+      "classmate_question": "它要是全答对，是不是说明它很好？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "加 1 道资料里没有答案的题，用旧指令跑一遍。"
+      },
+      "check": {
+        "text": "看这道题它答了什么。",
+        "pass_signal": "记下它诚实说不知道，还是编了内容；编了就把编的那句抄下来。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "改完拿同一份考卷重跑",
+      "narration": "考卷抓到毛病，就去改指令，改完拿同一份考卷重跑。比的是改前改后有没有变好。",
+      "classmate_question": "怎么知道是考卷有用，不是我运气好？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把改前指令和改后指令用同一份考卷各跑一遍，逐题对照结果。"
+      },
+      "check": {
+        "text": "逐题对比两次的通过情况。",
+        "pass_signal": "写下改前、改后各通过几题；没变好的题，写清你准备怎么改。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-test-and-fix",
+    "card-x-ai-json-output",
+    "card-x-ai-debug-format"
+  ]
+}

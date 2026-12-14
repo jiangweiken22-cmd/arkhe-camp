@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import type { Domain } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
-import { ALL_CARDS, DOMAIN_LABELS } from '@/data/contentRegistry';
+import { DOMAIN_LABELS, getCardById } from '@/data/contentRegistry';
 import type {
   CardUsageRecord,
+  PredictionRecord,
   ProjectRecord,
   StationProgress,
   SubmissionRecord,
@@ -14,6 +15,8 @@ import {
   type LongImageExportResult,
 } from '@/utils/portfolioExport';
 import { IconDoc, IconImage } from '@/components/Icons';
+import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
+import { CalibrationCurveSvg } from '@/components/TwinCalibrationPanel';
 import { RadarChart } from '@/components/RadarChart';
 
 export interface PortfolioPageProps {
@@ -23,6 +26,7 @@ export interface PortfolioPageProps {
   progressList: StationProgress[];
   submissions: SubmissionRecord[];
   cardUsages: CardUsageRecord[];
+  predictions?: PredictionRecord[];
 }
 
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({
@@ -32,6 +36,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   progressList,
   submissions,
   cardUsages,
+  predictions = [],
 }) => {
   const [longImageResult, setLongImageResult] = useState<LongImageExportResult | null>(null);
 
@@ -89,10 +94,17 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         latest,
         quotes,
         headline,
+        evidenceList: latest?.evidence ?? [],
         evidenceCount: latest?.evidence.length ?? 0,
+        verifiedCount: latest?.evidence.filter((e) => e.receipt?.status === 'confirmed').length ?? 0,
       };
     });
   }, [submissions, trackConfig.stations]);
+
+  const unsealedPredictions = useMemo(
+    () => predictions.filter((p) => Boolean(p.actual && p.score)),
+    [predictions],
+  );
 
   const handleExportPdf = () => {
     window.print();
@@ -109,6 +121,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         evidenceCount: s.evidenceCount,
       }));
 
+    const latestPred = unsealedPredictions[unsealedPredictions.length - 1];
     const result = renderPortfolioLongImage({
       issueNo: 'No.01',
       projectTitle: project.title,
@@ -120,6 +133,19 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
       litStations,
       stations: activeSpreads,
       domainCounts,
+      predictionSummary: latestPred?.score
+        ? {
+            rounds: unsealedPredictions.length,
+            latestAccuracy: latestPred.score.accuracy,
+            overconfidence: latestPred.score.overconfidence,
+            samplePair: latestPred.items[0]
+              ? {
+                  predicted: latestPred.items[0].claim,
+                  actual: latestPred.actual?.[0]?.happened ? '真人实测命中' : '真人实测未发生（推翻假设）',
+                }
+              : undefined,
+          }
+        : undefined,
     });
     setLongImageResult(result);
 
@@ -131,7 +157,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   };
 
   const usedCards = cardUsages
-    .map((u) => ALL_CARDS.find((c) => c.id === u.card_id))
+    .map((u) => getCardById(u.card_id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (
@@ -271,10 +297,22 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             <div className="spread-station-num">{String(sp.station).padStart(2, '0')}</div>
             <h3 className="h2">{sp.name}</h3>
             <span className="chip chip-evidence">真人证据 {sp.evidenceCount} 条</span>
+            {sp.verifiedCount > 0 && (
+              <span className="chip chip-evidence">真人回执已核验 {sp.verifiedCount} 条</span>
+            )}
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
             <p className="small">{sp.headline}</p>
+
+            {/* Module B：创刊号可点开证据溯源 chip（直观区分“实证”与“想法”） */}
+            {sp.evidenceList.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }} data-testid={`portfolio-evidence-chips-s${sp.station}`}>
+                {sp.evidenceList.map((ev) => (
+                  <EvidenceReceiptBadge key={ev.id} evidence={ev} showUnverifiedHint />
+                ))}
+              </div>
+            )}
 
             {/* 版本演进时间线 */}
             {sp.subs.length > 0 && (
@@ -340,6 +378,75 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           </div>
         </section>
       ))}
+
+      {/* Module C.6：瑞士网格跨页「我以为的 vs 真实的」+ 预言准确度成长折线 */}
+      <section className="issue-spread" data-testid="portfolio-prediction-spread">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="xs muted">CALIBRATION SPREAD</div>
+          <h3 className="h2">我以为的 vs 真实的</h3>
+          <p className="xs muted">
+            先预测并封存，再用真人实测开封对账，记录少年判断力如何被真实世界校准。
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
+          {unsealedPredictions.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {unsealedPredictions.map((pred) => (
+                <div key={pred.id} className="section-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <strong className="small">实测对象：{pred.twin_label}</strong>
+                    <span className="chip chip-evidence num">
+                      本轮预言准确度 {pred.score?.accuracy ?? 0}%
+                    </span>
+                  </div>
+                  <div className="prediction-compare-grid">
+                    {pred.items.map((it) => {
+                      const act = pred.actual?.find((a) => a.item_id === it.id);
+                      const isQuote = it.type === 'quote_guess';
+                      const isHit =
+                        it.type === 'want'
+                          ? Math.abs((it.predicted_want ?? 3) - (act?.actual_want ?? 3)) <= 1
+                          : it.type === 'pay'
+                            ? Boolean(act?.happened) === Boolean(it.predicted_pay)
+                            : Boolean(act?.happened);
+                      return (
+                        <div key={it.id} className="prediction-compare-row">
+                          <div className="xs">
+                            <span className="muted">我以为：</span>
+                            {it.claim}
+                          </div>
+                          <div className="xs">
+                            <span className="muted">真实的：</span>
+                            {isQuote ? (
+                              <span className="quote-serif">“{act?.actual_quote || '（未记录）'}”</span>
+                            ) : it.type === 'want' ? (
+                              <span className="num">{act?.actual_want}/5 分</span>
+                            ) : (
+                              <span>{act?.happened ? '发生了 / 愿意' : '没发生 / 不愿意'}</span>
+                            )}
+                          </div>
+                          <span className={`chip ${isQuote ? '' : isHit ? 'chip-evidence' : 'chip-caution'}`}>
+                            {isQuote ? (act?.quote_hit ? '反思·猜中' : '反思对照') : isHit ? '命中' : '落空'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="section-card">
+              <p className="small muted">
+                在工作台「分身校准」页签完成首轮先预测后实测后，这里将自动呈现“我以为的 vs 真实的”对照栏。
+              </p>
+            </div>
+          )}
+
+          <CalibrationCurveSvg predictions={predictions} />
+        </div>
+      </section>
 
       {/* 尾页：九大知识域能力雷达 + 用到的知识卡 + 导师寄语 */}
       <section className="issue-spread">

@@ -215,6 +215,19 @@ select {
   color: var(--ink-2);
 }
 
+/* ==================== 演示构建顶部提示条 ==================== */
+
+.demo-content-banner {
+  width: 100%;
+  padding: 6px 12px;
+  background: var(--caution-wash);
+  border-bottom: var(--bw-hair) dashed var(--caution);
+  color: var(--caution-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
 /* ==================== 顶部栏 ==================== */
 
 .topbar {
@@ -840,6 +853,10 @@ select {
   border-bottom: var(--bw-hair) solid var(--rule);
 }
 
+.panel-tabs.panel-tabs-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .panel-tab {
   min-height: max(38px, calc(var(--tap) - 6px));
   border: none;
@@ -1408,5 +1425,331 @@ select {
   .issue-spread {
     break-inside: avoid;
     box-shadow: none;
+  }
+}
+
+/* ==================== D6 新增模块样式（严格遵循零红/零溢出/克制动效） ==================== */
+
+/* Module A: 练习场反讨好态度阶梯与曲线 */
+.stance-ladder-box {
+  background: var(--practice-bg-2);
+  border: var(--bw-hair) solid var(--practice-rule);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stance-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.stance-step {
+  padding: 4px 2px;
+  border-radius: var(--r-sm);
+  border: var(--bw-hair) solid var(--practice-rule);
+  background: var(--practice-bg);
+  color: var(--practice-ink-2);
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stance-step.is-reached {
+  border-color: var(--practice-accent);
+  color: var(--practice-ink);
+}
+
+.stance-step.is-current {
+  background: var(--practice-accent);
+  border-color: var(--practice-accent);
+  color: var(--on-practice-accent);
+  font-weight: var(--fw-bold);
+}
+
+.stance-step.is-ceiling-locked {
+  border-style: dashed;
+  opacity: 0.65;
+}
+
+.stance-signal-strip {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.stance-signal-strip.is-locked {
+  border: var(--bw-hair) dashed var(--caution);
+  background: rgba(232, 163, 23, 0.14);
+  color: var(--practice-ink);
+}
+
+.stance-signal-strip.is-unlocked {
+  border: var(--bw-hair) solid var(--practice-accent);
+  background: rgba(79, 195, 181, 0.14);
+  color: var(--practice-ink);
+}
+
+.stance-curve-card {
+  border: var(--bw-hair) solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--sp-3);
+  background: var(--paper);
+}
+
+/* Module B: 受访者免登录公开回执页 & 证据锁徽章 */
+.receipt-seal-btn {
+  cursor: pointer;
+}
+
+.receipt-public-shell {
+  min-height: 100vh;
+  background: var(--paper);
+  padding: var(--sp-4) var(--gutter) var(--sp-8);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.receipt-public-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border: var(--bw-hair) solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.receipt-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.receipt-decision-grid .btn {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+.receipt-score-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.receipt-score-row .btn {
+  min-width: 0;
+  padding: 0 4px;
+}
+
+@media (max-width: 480px) {
+  .receipt-public-card {
+    padding: var(--sp-4);
+  }
+}
+
+/* Module C.1-C.4: 1v1 真人分身 & 先预测后实测封存/开封 */
+.twin-card {
+  border: var(--bw-dash) dashed var(--rule-2);
+  border-radius: var(--r-card);
+  padding: var(--sp-3);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.twin-avatar-dashed {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px dashed var(--ink);
+  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.twin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  border: var(--bw-hair) dashed var(--ink);
+  background: var(--paper-2);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.prediction-card {
+  border: var(--bw-hair) solid var(--rule);
+  border-radius: var(--r-card);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.prediction-card.is-sealed {
+  background: var(--paper-2);
+  border-style: dashed;
+  border-color: var(--rule-2);
+}
+
+.prediction-card.is-unsealed {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+@keyframes prediction-unseal {
+  from {
+    opacity: 0.45;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.prediction-card.unseal-anim {
+  animation: prediction-unseal 480ms var(--ease) 1;
+}
+
+.prediction-compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prediction-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: var(--bw-hair) solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  .prediction-compare-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Module D: AI 造物台 / 互动讲堂 / 沙盒预览 */
+.prompt-block-card {
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
+  border: var(--bw-hair) solid var(--rule);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.build-sandbox-iframe {
+  width: 100%;
+  min-height: 360px;
+  border: var(--bw-hair) solid var(--rule-2);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.lecture-flow-blocks,
+.lecture-flow-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: var(--bw-hair) solid var(--rule);
+}
+
+.lecture-flow-node {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  border: var(--bw-strong) solid var(--ink);
+}
+
+.lecture-flow-pipeline .lecture-flow-node {
+  border-width: var(--bw-hair);
+  border-radius: var(--r-sm);
+  font-family: var(--font-num);
+}
+
+.lecture-flow-arrow {
+  color: var(--ink-2);
+  font-weight: var(--fw-bold);
+}
+
+@media (max-width: 900px) {
+  .compare-responsive-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@keyframes reduced-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-property: opacity !important;
+    transition-duration: 150ms !important;
+  }
+
+  /* 关掉位移、缩放与路径描边类动画 */
+  .station-fill-anim,
+  .station-halo-anim,
+  .loop-draw-anim,
+  .prediction-card.unseal-anim {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-view='mentor'] .kid-marker.is-red {
+    transform: none !important;
+  }
+
+  /* 位移入场改为纯透明度淡入 */
+  .task-card {
+    animation: reduced-fade-in 150ms var(--ease) 1 !important;
+    transform: none !important;
+  }
+
+  /* 纯透明度变化保留 */
+  .star-lit {
+    animation: star-on 150ms var(--ease) 1 !important;
   }
 }

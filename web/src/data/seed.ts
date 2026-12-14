@@ -5,7 +5,9 @@ import type {
   HandRaiseRecord,
   MentorKidRow,
   MentorMessageRecord,
+  PredictionRecord,
   ProjectRecord,
+  RealPersonTwin,
   StationProgress,
   SubmissionRecord,
   UserAccount,
@@ -302,6 +304,16 @@ export const SEED_SUBMISSIONS: SubmissionRecord[] = [
         text: '当面访谈录音 02:18（含 3 句原话）',
         file_name: 'u1-interview.m4a',
         created_at: '2026-12-12',
+        receipt: {
+          id: 'rcpt-seed-u1',
+          evidence_id: 'ev-s2-v2-1',
+          token: 'demo-receipt-u1',
+          expires_at: '2026-12-17T23:59:59Z',
+          status: 'confirmed',
+          respondent_quote: '确实聊过，讲台纸箱太脏我真没好意思拿，走廊透明挂钩靠谱多了。',
+          want_score: 4,
+          confirmed_at: '2026-12-12 20:15',
+        },
       },
       {
         id: 'ev-s2-v2-2',
@@ -774,6 +786,114 @@ export function buildSeedMentorKids(): MentorKidRow[] {
   // 按卡住分严格降序排列
   return rows.sort((a, b) => b.stuck_score - a.stuck_score);
 }
+
+export const SEED_TWINS: RealPersonTwin[] = [
+  {
+    id: 'twin-seed-u1',
+    project_id: 'proj-senior-01',
+    persona_label: 'U1 · 初二走读生（同班）',
+    source_speaker: 'U1',
+    quotes: [
+      {
+        id: 'Q1',
+        text: '上周二我把保温杯忘在窗台，第二天看到它在讲台纸箱最底下，旁边全是黑板擦灰，我就没好意思拿。',
+        source_evidence_id: 'ev-s2-v2-1',
+        verified: true,
+      },
+      {
+        id: 'Q2',
+        text: '下课讲台边围着一圈人，走过去翻纸箱感觉像在捡垃圾，太尴尬了。',
+        source_evidence_id: 'ev-s2-v2-1',
+        verified: true,
+      },
+      {
+        id: 'Q3',
+        text: '后来让我妈网上 39 块钱又买了一个一模一样的。',
+      },
+    ],
+    facts: [
+      { id: 'F1', text: '依据 Q1：因为讲台纸箱太脏放弃认领保温杯', quote_ids: ['Q1'] },
+      { id: 'F2', text: '依据 Q2：讲台众目睽睽造成社交尴尬', quote_ids: ['Q2'] },
+      { id: 'F3', text: '依据 Q3：实际付出 39 元重买成本', quote_ids: ['Q3'] },
+    ],
+    unknowns: ['是否愿意为挂钩贴纸付费', '寒暑假是否带水杯去补习班'],
+    pending_questions: ['如果透明挂钩装在后门走廊，你下课路过敢直接顺手拿吗？'],
+    stance: 'skeptical',
+    created_at: '2026-12-12',
+    updated_at: '2026-12-13',
+  },
+];
+
+export const SEED_PREDICTIONS: PredictionRecord[] = [
+  {
+    id: 'pred-seed-r1',
+    project_id: 'proj-senior-01',
+    twin_id: 'twin-seed-u1',
+    twin_label: 'U1 · 初二走读生（同班）',
+    station: 3,
+    items: [
+      { id: 'p-stuck', type: 'stuck_point', claim: '他会卡在找不到扫码入口', confidence: 0.9 },
+      { id: 'p-want', type: 'want', claim: '想要程度 5/5 分', predicted_want: 5, confidence: 0.9 },
+      { id: 'p-pay', type: 'pay', claim: '愿意花 5 元买定制挂牌', predicted_pay: true, confidence: 0.7 },
+      { id: 'p-quote', type: 'quote_guess', claim: '他会说扫码小程序很方便', confidence: 0.5 },
+    ],
+    locked_at: '2026-12-11T16:00:00Z',
+    actual: [
+      { item_id: 'p-stuck', happened: false, from_receipt: true },
+      { item_id: 'p-want', actual_want: 3, from_receipt: true },
+      { item_id: 'p-pay', happened: false, from_receipt: true },
+      {
+        item_id: 'p-quote',
+        actual_quote: '学校根本不让带手机，小程序用不了，不如放走廊挂钩。',
+        quote_hit: false,
+        from_receipt: true,
+      },
+    ],
+    score: {
+      accuracy: 40,
+      brier_avg: 0.65,
+      overconfidence: 0.5,
+      scored_count: 3,
+      hit_count: 0,
+    },
+    unsealed_at: '2026-12-12',
+    created_at: '2026-12-11',
+  },
+  {
+    id: 'pred-seed-r2',
+    project_id: 'proj-senior-01',
+    twin_id: 'twin-seed-u1',
+    twin_label: 'U1 · 初二走读生（同班）',
+    station: 4,
+    items: [
+      { id: 'p-stuck', type: 'stuck_point', claim: '会在后门透明挂钩 5 秒内认出自己水杯', confidence: 0.7 },
+      { id: 'p-want', type: 'want', claim: '想要程度 4/5 分', predicted_want: 4, confidence: 0.7 },
+      { id: 'p-pay', type: 'pay', claim: '不愿意额外付费，但愿意顺手挂回同学水杯', predicted_pay: false, confidence: 0.7 },
+      { id: 'p-quote', type: 'quote_guess', claim: '他会说不用翻脏箱子舒服多了', confidence: 0.5 },
+    ],
+    locked_at: '2026-12-13T10:00:00Z',
+    actual: [
+      { item_id: 'p-stuck', happened: true, from_receipt: true },
+      { item_id: 'p-want', actual_want: 4, from_receipt: true },
+      { item_id: 'p-pay', happened: false, from_receipt: true },
+      {
+        item_id: 'p-quote',
+        actual_quote: '确实聊过，讲台纸箱太脏我真没好意思拿，走廊透明挂钩靠谱多了。',
+        quote_hit: true,
+        from_receipt: true,
+      },
+    ],
+    score: {
+      accuracy: 94,
+      brier_avg: 0.09,
+      overconfidence: -0.3,
+      scored_count: 3,
+      hit_count: 3,
+    },
+    unsealed_at: '2026-12-13',
+    created_at: '2026-12-13',
+  },
+];
 
 export const PORTFOLIO_DOMAINS_ORDER: Domain[] = [
   'market',

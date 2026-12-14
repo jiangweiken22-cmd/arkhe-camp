@@ -3,24 +3,30 @@ import { computeStuckScore, type PreviewResponse, type StationNumber } from '@co
 import { getStationConfig, type TrackConfig } from '@/config/tracks';
 import { getTemplateById } from '@/data/contentRegistry';
 import type {
+  BuildBenchZone,
   EvidenceItem,
+  EvidenceReceiptRecord,
   ExplainMessage,
   KnowledgeCardData,
+  PredictionRecord,
   ProjectRecord,
+  RealPersonTwin,
   StationProgress,
   SubmissionRecord,
 } from '@/types/domain';
 import { IconChat, IconClose, IconDoc, IconMap } from '@/components/Icons';
 import { MentorPanel, type MentorTab } from '@/components/MentorPanel';
 import { MetroMap } from '@/components/MetroMap';
-import { WorkCanvas } from '@/components/WorkCanvas';
+import { WorkCanvas, type WorkSaveStatus } from '@/components/WorkCanvas';
 
 export interface WorkbenchPageProps {
+  kidName: string;
   project: ProjectRecord;
   trackConfig: TrackConfig;
   progressList: StationProgress[];
   currentStation: StationNumber;
   submissions: SubmissionRecord[];
+  allProjectSubmissions: SubmissionRecord[];
   activeSubmissionId: string;
   cards: KnowledgeCardData[];
   verifiedCardIds: Set<string>;
@@ -28,12 +34,23 @@ export interface WorkbenchPageProps {
   explainSessionId?: string;
   hintLevel: 0 | 1 | 2 | 3;
   handRaised: boolean;
+  twins: RealPersonTwin[];
+  predictions: PredictionRecord[];
+  saveStatus?: WorkSaveStatus;
+  saveError?: string | null;
+  onRetrySave?: () => void;
   onSelectStation: (station: StationNumber) => void;
   onSelectVersion: (submissionId: string) => void;
   onUpdateContent: (submissionId: string, content: Record<string, unknown>) => void;
   onAddEvidence: (submissionId: string, ev: EvidenceItem) => void | Promise<void>;
+  onAttachReceipt: (submissionId: string, evidenceId: string, receipt: EvidenceReceiptRecord) => void;
+  onOpenPublicReceipt: (token: string) => void;
+  onTwinCreated: (twin: RealPersonTwin) => void;
+  onTwinUpdated: (twin: RealPersonTwin) => void;
+  onPredictionSaved: (pred: PredictionRecord) => void;
+  onOpenBuildBench: (zone: BuildBenchZone, card?: KnowledgeCardData) => void;
   onCreateNewVersion: () => void | Promise<void>;
-  onSubmitVersion: (submissionId: string) => void | Promise<void>;
+  onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onExplainSessionId?: (sessionId: string) => void;
   onAppendExplain: (msg: ExplainMessage) => void;
@@ -45,11 +62,13 @@ export interface WorkbenchPageProps {
 }
 
 export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
+  kidName,
   project,
   trackConfig,
   progressList,
   currentStation,
   submissions,
+  allProjectSubmissions,
   activeSubmissionId,
   cards,
   verifiedCardIds,
@@ -57,10 +76,21 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   explainSessionId,
   hintLevel,
   handRaised,
+  twins,
+  predictions,
+  saveStatus,
+  saveError,
+  onRetrySave,
   onSelectStation,
   onSelectVersion,
   onUpdateContent,
   onAddEvidence,
+  onAttachReceipt,
+  onOpenPublicReceipt,
+  onTwinCreated,
+  onTwinUpdated,
+  onPredictionSaved,
+  onOpenBuildBench,
   onCreateNewVersion,
   onSubmitVersion,
   onSavePreview,
@@ -80,6 +110,13 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
 
   const stationCfg = getStationConfig(trackConfig, currentStation);
   const template = getTemplateById(stationCfg.template_id);
+  if (!template) {
+    return (
+      <div className="paper-sheet" style={{ margin: '24px auto', maxWidth: 680 }}>
+        正在加载站点模板…
+      </div>
+    );
+  }
   const stationProgress = progressList.find((p) => p.station === currentStation);
   const stuck = computeStuckScore(
     stationProgress?.elapsed_minutes ?? 30,
@@ -104,15 +141,23 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
 
   const canvasEl = (
     <WorkCanvas
+      projectId={project.id}
       projectTitle={project.title}
+      projectVision={project.vision}
+      kidName={kidName}
       trackConfig={trackConfig}
       template={template}
       submissions={submissions}
       activeSubmissionId={activeSubmissionId}
       highlightedSectionId={highlightedSectionId}
+      saveStatus={saveStatus}
+      saveError={saveError}
+      onRetrySave={onRetrySave}
       onSelectVersion={onSelectVersion}
       onUpdateContent={onUpdateContent}
       onAddEvidence={onAddEvidence}
+      onAttachReceipt={onAttachReceipt}
+      onOpenPublicReceipt={onOpenPublicReceipt}
       onCreateNewVersion={onCreateNewVersion}
       onSubmitVersion={onSubmitVersion}
       onSavePreview={onSavePreview}
@@ -134,12 +179,19 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       showProactiveHint={showProactiveHint}
       handRaised={handRaised}
       activeTab={mentorTab}
+      projectSubmissions={allProjectSubmissions}
+      twins={twins}
+      predictions={predictions}
+      onTwinCreated={onTwinCreated}
+      onTwinUpdated={onTwinUpdated}
+      onPredictionSaved={onPredictionSaved}
       onChangeTab={setMentorTab}
       onExplainSessionId={onExplainSessionId}
       onAppendMessage={onAppendExplain}
       onUpdateMessageText={onUpdateExplainText}
       onHintLevelChange={onHintLevelChange}
       onGoDoIt={handleGoDoIt}
+      onOpenBuildBench={(zone, card) => onOpenBuildBench(zone, card)}
       onToggleVerifyCard={onToggleVerifyCard}
       onRaiseHand={onRaiseHand}
     />

@@ -2,7 +2,6 @@ import PocketBase from 'pocketbase';
 import {
   FORBIDDEN_EVIDENCE,
   type ContentStatus,
-  type ContentType,
   type Domain,
   type EvidenceType,
   type PreviewDimensionScore,
@@ -17,13 +16,16 @@ import { getTrackConfig } from '@/config/tracks';
 import type {
   CardUsageRecord,
   ContentItemWrapper,
+  D6ContentType,
   EvidenceItem,
+  EvidenceReceiptRecord,
   ExplainMessage,
   HandRaiseRecord,
   MentorFeedbackRecord,
   MentorKidRow,
   MentorMessageRecord,
   ProjectRecord,
+  ReceiptStatus,
   StationProgress,
   StationVisualState,
   SubmissionRecord,
@@ -55,6 +57,20 @@ export async function checkPocketBaseHealth(): Promise<PbStatus> {
 
 export function isPbAuthenticated(): boolean {
   return Boolean(pb.authStore.isValid && pb.authStore.token);
+}
+
+export function getPbAuthUser(): UserAccount | null {
+  if (!isPbAuthenticated() || !pb.authStore.record) return null;
+  const rec = pb.authStore.record as Record<string, unknown>;
+  if (!rec.id) return null;
+  return {
+    id: String(rec.id),
+    email: String(rec.email || ''),
+    name: String(rec.name || String(rec.email || '').split('@')[0] || '用户'),
+    role: (rec.role as UserRole) || 'kid',
+    track: (rec.track as Track) || 'senior',
+    birth_year: rec.birth_year ? Number(rec.birth_year) : undefined,
+  };
 }
 
 export function logoutPocketBase(): void {
@@ -122,7 +138,7 @@ function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
     ? rec.payload
     : {}) as Record<string, unknown>;
   const contentId = String(rec.content_id || rec.id);
-  const contentType = String(rec.content_type || 'card') as ContentType;
+  const contentType = String(rec.content_type || 'card') as D6ContentType;
   const domain = (rec.domain || rawPayload.domain || 'market') as Domain;
   const strand = (rec.strand || rawPayload.strand || 'main') as Strand;
 
@@ -293,7 +309,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     created_at: formatShortTime(String(projRec.created || '')).slice(0, 10) || '2026-12-13',
   };
 
-  const [stationsRaw, submissionsRaw, evidenceRaw, feedbackRaw, scoresRaw, sessionsRaw, usagesRaw, handRaisesRaw] =
+  const [stationsRaw, submissionsRaw, evidenceRaw, feedbackRaw, scoresRaw, sessionsRaw, usagesRaw, handRaisesRaw, receiptsRaw] =
     await Promise.all([
       pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
       pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
@@ -306,7 +322,33 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       }),
       pb.collection('card_usages').getFullList({ filter: `project = "${escapeFilter(projectId)}"` }),
       pb.collection('hand_raises').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' }),
+      pb
+        .collection('receipts')
+        .getFullList({ sort: '-created' })
+        .catch((err) => {
+          console.warn('[pb] receipts 集合暂不可用，降级为无远端回执态', err);
+          return [];
+        }),
     ]);
+
+  const receiptByEv = new Map<string, EvidenceReceiptRecord>();
+  for (const raw of receiptsRaw) {
+    const r = raw as unknown as Record<string, unknown>;
+    const evId = String(r.evidence || '');
+    if (!evId || receiptByEv.has(evId)) continue;
+    receiptByEv.set(evId, {
+      id: String(r.id),
+      evidence_id: evId,
+      expires_at: String(r.expires_at || ''),
+      status: String(r.status || 'pending') as ReceiptStatus,
+      respondent_quote: r.respondent_quote ? String(r.respondent_quote) : undefined,
+      want_score: typeof r.want_score === 'number' ? r.want_score : null,
+      confirmed_at: r.confirmed_at ? formatShortTime(String(r.confirmed_at)) : undefined,
+      device_hint: r.device_hint ? String(r.device_hint) : undefined,
+      suspicious: Boolean(r.suspicious),
+      exempt_reason: r.exempt_reason ? String(r.exempt_reason) : undefined,
+    });
+  }
 
   const stationById = new Map<string, Record<string, unknown>>();
   const stationByNum = new Map<number, Record<string, unknown>>();
@@ -354,6 +396,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       speaker: e.speaker ? String(e.speaker) : undefined,
       url: e.url ? String(e.url) : undefined,
       created_at: formatShortTime(String(e.created || '')).slice(0, 10),
+      receipt: receiptByEv.get(String(e.id)) ?? null,
     });
     evBySub.set(subId, list);
   }
@@ -538,17 +581,49 @@ export async function updateSubmissionContentOnPb(
   return pb.collection('submissions').update(submissionId, { content });
 }
 
+/**
+ * 页面卸载或切后台时使用 keepalive 立即发出未落库的草稿保存请求。
+ */
+export async function flushSubmissionContentKeepaliveOnPb(
+  submissionId: string,
+  content: Record<string, unknown>,
+): Promise<boolean> {
+  if (!isPbAuthenticated()) return false;
+  const resp = await fetch(
+    `${PB_URL}/api/collections/submissions/records/${encodeURIComponent(submissionId)}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${pb.authStore.token}`,
+      },
+      body: JSON.stringify({ content }),
+      keepalive: true,
+    },
+  );
+  if (!resp.ok) {
+    throw new Error(`自动保存失败 (HTTP ${resp.status})`);
+  }
+  return true;
+}
+
+export interface SubmitSubmissionResult {
+  record: Record<string, unknown>;
+  stationWarning?: string;
+}
+
 export async function submitSubmissionOnPb(
   submissionId: string,
   content: Record<string, unknown>,
   pbStationId?: string,
-) {
+): Promise<SubmitSubmissionResult | null> {
   if (!isPbAuthenticated()) return null;
-  const updated = await pb.collection('submissions').update(submissionId, {
+  const updated = (await pb.collection('submissions').update(submissionId, {
     content,
     status: 'submitted',
     submitted_at: new Date().toISOString(),
-  });
+  })) as unknown as Record<string, unknown>;
+  let stationWarning: string | undefined;
   if (pbStationId) {
     try {
       const stRec = await pb.collection('stations').getOne(pbStationId);
@@ -556,11 +631,13 @@ export async function submitSubmissionOnPb(
       if (curStatus === 'active' || curStatus === 'returned') {
         await pb.collection('stations').update(pbStationId, { status: 'submitted' });
       }
-    } catch {
-      // 如果站记录不可更新则跳过
+    } catch (err) {
+      // 提交本身已成功；记录日志并返回可见提示，不静默吞错
+      console.warn('[submit] 更新站状态失败', pbStationId, err);
+      stationWarning = '作品已提交，但站点状态同步失败，请刷新页面或联系导师确认。';
     }
   }
-  return updated;
+  return { record: updated, stationWarning };
 }
 
 export async function createEvidenceOnPb(payload: {

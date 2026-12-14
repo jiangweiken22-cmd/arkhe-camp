@@ -73,6 +73,25 @@ export interface TrackConfig {
     button_label: string;
     copied_hint: string;
   };
+  d6_build_bench: {
+    prompt_mode: 'blocks' | 'structured_editor';
+    compare_slots: 2 | 3;
+    prototype_edit_mode: 'chat_only' | 'html_and_tree';
+    prototype_max_rounds: number;
+    exam_question_count: 3 | 5;
+    exam_require_refusal: boolean;
+    exam_auto_keyword_check: boolean;
+    tool_cards_enabled: boolean;
+    range_limit: number;
+    lecture_style: 'blocks' | 'pipeline';
+  };
+  d6_prediction: {
+    confidence_labels: Record<'0.5' | '0.7' | '0.9', string>;
+    show_brier_formula_note: boolean;
+  };
+  d6_stance: {
+    show_detailed_turn_table: boolean;
+  };
   prompts: {
     explain: string;
     roleplay: string;
@@ -144,6 +163,29 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       route_button_enabled: false,
       button_label: '带去源策讨论',
       copied_hint: '',
+    },
+    d6_build_bench: {
+      prompt_mode: 'blocks',
+      compare_slots: 2,
+      prototype_edit_mode: 'chat_only',
+      prototype_max_rounds: 5,
+      exam_question_count: 3,
+      exam_require_refusal: false,
+      exam_auto_keyword_check: false,
+      tool_cards_enabled: false,
+      range_limit: 3,
+      lecture_style: 'blocks',
+    },
+    d6_prediction: {
+      confidence_labels: {
+        '0.5': '有点把握',
+        '0.7': '挺有把握',
+        '0.9': '非常有把握',
+      },
+      show_brier_formula_note: false,
+    },
+    d6_stance: {
+      show_detailed_turn_table: false,
     },
     prompts: {
       explain: 'prompt-explain',
@@ -281,6 +323,29 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       route_button_enabled: true,
       button_label: '带去源策讨论',
       copied_hint: '已复制结构化讨论问题到剪贴板，请切到本机 Arkhe-OS 粘贴推演，完成后可将决策摘要上传为证据。',
+    },
+    d6_build_bench: {
+      prompt_mode: 'structured_editor',
+      compare_slots: 3,
+      prototype_edit_mode: 'html_and_tree',
+      prototype_max_rounds: 12,
+      exam_question_count: 5,
+      exam_require_refusal: true,
+      exam_auto_keyword_check: true,
+      tool_cards_enabled: true,
+      range_limit: 6,
+      lecture_style: 'pipeline',
+    },
+    d6_prediction: {
+      confidence_labels: {
+        '0.5': '50% 把握',
+        '0.7': '70% 把握',
+        '0.9': '90% 把握',
+      },
+      show_brier_formula_note: true,
+    },
+    d6_stance: {
+      show_detailed_turn_table: true,
     },
     prompts: {
       explain: 'prompt-explain',

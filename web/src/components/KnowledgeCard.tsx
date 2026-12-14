@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { DOMAIN_LABELS } from '@/data/contentRegistry';
-import type { KnowledgeCardData } from '@/types/domain';
-import { IconCheck, IconShieldCheck, IconTool } from '@/components/Icons';
+import { resolveBuildBenchZoneFromCard } from '@/data/d6Builtins';
+import type { BuildBenchZone, KnowledgeCardData } from '@/types/domain';
+import { IconCheck, IconCpu, IconShieldCheck, IconTool } from '@/components/Icons';
 
 export interface KnowledgeCardProps {
   card: KnowledgeCardData;
   verifiedByKid?: boolean;
   onGoDoIt?: (targetSectionId: string | undefined, card: KnowledgeCardData) => void;
+  onOpenBuildBench?: (zone: BuildBenchZone, card: KnowledgeCardData) => void;
   onToggleVerify?: (card: KnowledgeCardData) => void;
   compact?: boolean;
 }
@@ -20,7 +22,8 @@ const CHECK_METHOD_LABELS: Record<'real_person' | 'data' | 'rubric', string> = {
 export const DoItBlock: React.FC<{
   card: KnowledgeCardData;
   onGoDoIt?: (targetSectionId: string | undefined, card: KnowledgeCardData) => void;
-}> = ({ card, onGoDoIt }) => {
+  onOpenBuildBench?: (zone: BuildBenchZone, card: KnowledgeCardData) => void;
+}> = ({ card, onGoDoIt, onOpenBuildBench }) => {
   if (!card.do_it) {
     return (
       <div className="chip chip-caution" role="note">
@@ -28,6 +31,7 @@ export const DoItBlock: React.FC<{
       </div>
     );
   }
+  const buildZone = resolveBuildBenchZoneFromCard(card);
   return (
     <div className="do-it-block" data-testid={`do-it-${card.id}`}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
@@ -42,16 +46,29 @@ export const DoItBlock: React.FC<{
       </div>
       <p className="small">{card.do_it.text}</p>
       <div className="xs muted">产出：{card.do_it.produces}</div>
-      {onGoDoIt && (
-        <div>
-          <button
-            type="button"
-            className="btn btn-ink btn-sm"
-            onClick={() => onGoDoIt(card.do_it?.target_section_id, card)}
-            data-testid={`go-do-it-${card.id}`}
-          >
-            去做
-          </button>
+      {(onGoDoIt || (buildZone && onOpenBuildBench)) && (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {buildZone && onOpenBuildBench && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onOpenBuildBench(buildZone, card)}
+              data-testid={`go-build-bench-${card.id}`}
+            >
+              <IconCpu size={15} />
+              去造物台做一做
+            </button>
+          )}
+          {onGoDoIt && (
+            <button
+              type="button"
+              className="btn btn-ink btn-sm"
+              onClick={() => onGoDoIt(card.do_it?.target_section_id, card)}
+              data-testid={`go-do-it-${card.id}`}
+            >
+              去做
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -103,6 +120,7 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
   card,
   verifiedByKid = false,
   onGoDoIt,
+  onOpenBuildBench,
   onToggleVerify,
   compact = false,
 }) => {
@@ -158,7 +176,7 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
       </div>
 
       {/* 做一做与验一验始终首屏可见 */}
-      <DoItBlock card={card} onGoDoIt={onGoDoIt} />
+      <DoItBlock card={card} onGoDoIt={onGoDoIt} onOpenBuildBench={onOpenBuildBench} />
       <CheckItBlock
         card={card}
         verifiedByKid={verifiedByKid}

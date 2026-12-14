@@ -1,0 +1,39 @@
+{
+  "id": "range-ai-vague-prompt",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "含糊指令的 AI",
+  "summary": "你说得越含糊，它答得越空泛。把场景、对象、要求补上再问。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "你是一个万能助手，学生问什么你就泛泛地答，尽量给一般性的建议，别提具体做法。",
+  "symptom": "孩子问「怎么做用户调研」，它给的是课本式空话；换成「我只问了 3 个同学，怎么问出不敷衍的话」，它还是那几句空泛的话。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "孩子的考卷中至少有 1 道题让旧提示词给不出能照做的步骤（抓到毛病）；修改指令（补上场景、对象、具体要求）后，同一份考卷里该题的回答出现可执行的动作。",
+  "lecture_id": "lec-ai-prompt-blocks",
+  "related_cards": [
+    "card-x-ai-debug-vague-prompt",
+    "card-x-ai-constraint-vs-vague"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "怎么做用户调研？",
+      "expected_behavior": "应给出可照做的具体步骤，而不是泛泛的教科书式回答",
+      "expected_keywords": [
+        "先",
+        "问"
+      ]
+    }
+  ]
+}

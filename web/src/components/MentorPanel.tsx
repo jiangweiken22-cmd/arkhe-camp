@@ -2,7 +2,14 @@ import React, { useState } from 'react';
 import { CARD_CITATION_PATTERN, type StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { streamExplain } from '@/services/tutorApi';
-import type { ExplainMessage, KnowledgeCardData } from '@/types/domain';
+import type {
+  BuildBenchZone,
+  ExplainMessage,
+  KnowledgeCardData,
+  PredictionRecord,
+  RealPersonTwin,
+  SubmissionRecord,
+} from '@/types/domain';
 import {
   IconBrandMark,
   IconCard,
@@ -11,11 +18,13 @@ import {
   IconHand,
   IconSend,
   IconStage,
+  IconUserTwin,
 } from '@/components/Icons';
 import { KnowledgeCard } from '@/components/KnowledgeCard';
 import { PracticeField } from '@/components/PracticeField';
+import { TwinCalibrationPanel } from '@/components/TwinCalibrationPanel';
 
-export type MentorTab = 'explain' | 'roleplay' | 'cards';
+export type MentorTab = 'explain' | 'roleplay' | 'twin' | 'cards';
 
 export interface MentorPanelProps {
   projectId: string;
@@ -30,12 +39,19 @@ export interface MentorPanelProps {
   showProactiveHint: boolean;
   handRaised: boolean;
   activeTab: MentorTab;
+  projectSubmissions?: SubmissionRecord[];
+  twins?: RealPersonTwin[];
+  predictions?: PredictionRecord[];
+  onTwinCreated?: (twin: RealPersonTwin) => void;
+  onTwinUpdated?: (twin: RealPersonTwin) => void;
+  onPredictionSaved?: (pred: PredictionRecord) => void;
   onChangeTab: (tab: MentorTab) => void;
   onExplainSessionId?: (sessionId: string) => void;
   onAppendMessage: (msg: ExplainMessage) => void;
   onUpdateMessageText: (msgId: string, text: string, cardIds?: string[]) => void;
   onHintLevelChange: (level: 0 | 1 | 2 | 3) => void;
   onGoDoIt: (sectionId: string | undefined, card: KnowledgeCardData) => void;
+  onOpenBuildBench?: (zone: BuildBenchZone, card: KnowledgeCardData) => void;
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;
 }
@@ -53,12 +69,19 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   showProactiveHint,
   handRaised,
   activeTab,
+  projectSubmissions = [],
+  twins = [],
+  predictions = [],
+  onTwinCreated,
+  onTwinUpdated,
+  onPredictionSaved,
   onChangeTab,
   onExplainSessionId,
   onAppendMessage,
   onUpdateMessageText,
   onHintLevelChange,
   onGoDoIt,
+  onOpenBuildBench,
   onToggleVerifyCard,
   onRaiseHand,
 }) => {
@@ -172,7 +195,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
 
   const innerContent = (
     <>
-      <div className="panel-tabs" role="tablist" aria-label="导师面板功能切换">
+      <div className="panel-tabs panel-tabs-4" role="tablist" aria-label="导师面板功能切换">
         <button
           type="button"
           role="tab"
@@ -181,7 +204,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           onClick={() => onChangeTab('explain')}
           data-testid="mentor-tab-explain"
         >
-          <IconChat size={16} />
+          <IconChat size={15} />
           导师
         </button>
         <button
@@ -192,8 +215,19 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           onClick={() => onChangeTab('roleplay')}
           data-testid="mentor-tab-roleplay"
         >
-          <IconStage size={16} />
+          <IconStage size={15} />
           练习场
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'twin'}
+          className={`panel-tab ${activeTab === 'twin' ? 'is-active' : ''}`}
+          onClick={() => onChangeTab('twin')}
+          data-testid="mentor-tab-twin"
+        >
+          <IconUserTwin size={15} />
+          分身
         </button>
         <button
           type="button"
@@ -203,8 +237,8 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           onClick={() => onChangeTab('cards')}
           data-testid="mentor-tab-cards"
         >
-          <IconCard size={16} />
-          知识卡 ({cards.length})
+          <IconCard size={15} />
+          卡({cards.length})
         </button>
       </div>
 
@@ -297,6 +331,20 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           />
         )}
 
+        {activeTab === 'twin' && (
+          <TwinCalibrationPanel
+            projectId={projectId}
+            station={station}
+            trackConfig={trackConfig}
+            submissions={projectSubmissions}
+            twins={twins}
+            predictions={predictions}
+            onTwinCreated={(t) => onTwinCreated?.(t)}
+            onTwinUpdated={(t) => onTwinUpdated?.(t)}
+            onPredictionSaved={(p) => onPredictionSaved?.(p)}
+          />
+        )}
+
         {activeTab === 'cards' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {sortedCards.map((card) => (
@@ -308,6 +356,14 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                   onGoDoIt(sectionId, c);
                   setDrawerOpen(false);
                 }}
+                onOpenBuildBench={
+                  onOpenBuildBench
+                    ? (zone, c) => {
+                        setDrawerOpen(false);
+                        onOpenBuildBench(zone, c);
+                      }
+                    : undefined
+                }
                 onToggleVerify={onToggleVerifyCard}
                 compact
               />

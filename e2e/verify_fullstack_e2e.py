@@ -209,7 +209,7 @@ def verify_d3_cross_station_roles(pb_url: str, tutor_url: str) -> None:
     proj_j = pb_list_api(pb_url, "projects", tok_j)[0]
     proj_s = pb_list_api(pb_url, "projects", tok_s)[0]
 
-    # 1. ① 站爱抱怨的邻居（junior 3 选 1 + senior 5 选 1）
+    # 1. ① 站爱抱怨的邻居（junior / senior 均加载已合入的 5 件抱怨角色卡）
     st, r1 = http_json(
         f"{tutor_url}/api/tutor/roleplay/start",
         "POST",
@@ -223,7 +223,7 @@ def verify_d3_cross_station_roles(pb_url: str, tutor_url: str) -> None:
         {"project_id": proj_j["id"], "station": 1, "role_id": "role-s1-complaining-neighbor", "difficulty": 1},
         token=tok_j,
     )
-    assert st == 200 and r1j["total_facts_count"] == 3, f"S1 junior 3 选 1 失败: {st} {r1j}"
+    assert st == 200 and r1j["total_facts_count"] == 5, f"S1 junior 5 选 1 失败: {st} {r1j}"
 
     # 2. ③ 站第一次用的小白（支持 attachments 原型截图多模态）
     fake_png_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\n").decode("ascii")
@@ -358,6 +358,135 @@ def verify_no_hardcoded_track_branches() -> None:
     print("  [PASS] 静态门禁：web/src/components 与 web/src/pages 中 0 处 track === 'junior'|'senior'")
 
 
+def verify_work_saving_resilience(browser: Any, pb_url: str, web_url: str) -> None:
+    """验收项 2：断网自动保存出现“保存失败”并支持恢复后重试落库；切后台立即发出保存；离线模式刷新后作品仍在。"""
+    print("\n=== [5] 作品保存韧性（断网失败→重试落库、切后台即时 flush、离线 localStorage 刷新恢复） ===")
+
+    # 5.1 已登录态：断网保存出现“保存失败”，恢复网络后点击“重试”成功落库
+    ctx_online = browser.new_context(viewport={"width": 1440, "height": 900})
+    page_on = ctx_online.new_page()
+    try:
+        page_on.goto(web_url, wait_until="networkidle")
+        ui_login(page_on, pb_url, "ajie@yuandian.local", "KidPass123!")
+        page_on.get_by_test_id("workbench-three-column").wait_for(state="visible", timeout=10000)
+
+        with page_on.expect_response(
+            lambda r: r.url.startswith(f"{pb_url}/api/collections/submissions/records")
+            and r.request.method == "POST",
+            timeout=10000,
+        ) as create_draft_resp:
+            page_on.get_by_test_id("new-version-btn").click()
+        assert create_draft_resp.value.status == 200
+        draft_rec = create_draft_resp.value.json()
+        draft_id = draft_rec["id"]
+
+        # 断网编辑草稿，触发自动保存失败
+        ctx_online.set_offline(True)
+        offline_edit_marker = "断网保存失败后重试落库-E2E实测"
+        problem_field = page_on.locator(
+            '[data-testid="section-problem"] input.field-input, [data-testid="section-problem"] textarea'
+        ).first
+        problem_field.fill(offline_edit_marker)
+
+        status_el = page_on.get_by_test_id("save-status")
+        status_el.wait_for(state="visible", timeout=5000)
+        page_on.wait_for_function(
+            """() => {
+              const el = document.querySelector('[data-testid="save-status"]');
+              return el && el.getAttribute('data-save-status') === 'error';
+            }""",
+            timeout=5000,
+        )
+        assert "保存失败" in status_el.inner_text(), f"断网后未显示保存失败提示: {status_el.inner_text()}"
+        retry_btn = page_on.get_by_test_id("save-retry-btn")
+        retry_btn.wait_for(state="visible", timeout=5000)
+
+        # 恢复网络并点击“重试”
+        ctx_online.set_offline(False)
+        with page_on.expect_response(
+            lambda r: r.url.startswith(f"{pb_url}/api/collections/submissions/records/{draft_id}")
+            and r.request.method == "PATCH",
+            timeout=10000,
+        ) as retry_resp:
+            retry_btn.click()
+        assert retry_resp.value.status == 200
+        page_on.wait_for_function(
+            """() => {
+              const el = document.querySelector('[data-testid="save-status"]');
+              return el && el.getAttribute('data-save-status') === 'saved';
+            }""",
+            timeout=5000,
+        )
+        assert "已保存" in status_el.inner_text(), f"重试后未显示已保存: {status_el.inner_text()}"
+
+        _, tok_s = pb_login_api(pb_url, "ajie@yuandian.local", "KidPass123!")
+        st_chk, pb_sub = http_json(
+            f"{pb_url}/api/collections/submissions/records/{draft_id}",
+            token=tok_s,
+        )
+        assert st_chk == 200 and pb_sub["content"].get("problem") == offline_edit_marker, (
+            f"重试后 PB 未落库: {pb_sub}"
+        )
+
+        # 5.2 visibilitychange 切后台时立即发出尚未发出的防抖保存
+        flush_marker = "切后台立即发出保存-E2E实测"
+        with page_on.expect_response(
+            lambda r: r.url.startswith(f"{pb_url}/api/collections/submissions/records/{draft_id}")
+            and r.request.method == "PATCH",
+            timeout=5000,
+        ) as vis_resp:
+            problem_field.fill(flush_marker)
+            page_on.evaluate(
+                """() => {
+                  Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+                  document.dispatchEvent(new Event('visibilitychange'));
+                }"""
+            )
+        assert vis_resp.value.status == 200
+        st_chk2, pb_sub2 = http_json(
+            f"{pb_url}/api/collections/submissions/records/{draft_id}",
+            token=tok_s,
+        )
+        assert st_chk2 == 200 and pb_sub2["content"].get("problem") == flush_marker, (
+            f"visibilitychange 立即保存未落库: {pb_sub2}"
+        )
+        print("  [PASS] 断网保存出现“保存失败”→ 恢复后点击“重试”真落库 + visibilitychange 立即 flush 全绿")
+    finally:
+        ctx_online.close()
+
+    # 5.3 离线演示模式：顶部显示“演示内容，未经导师发布”，写入 localStorage，刷新页面后作品内容仍在
+    ctx_offline = browser.new_context(viewport={"width": 1440, "height": 900})
+    page_off = ctx_offline.new_page()
+    try:
+        page_off.goto(web_url, wait_until="networkidle")
+        demo_banner = page_off.get_by_test_id("demo-content-banner")
+        demo_banner.wait_for(state="visible", timeout=10000)
+        assert "演示内容，未经导师发布" in demo_banner.inner_text()
+        page_off.get_by_test_id("workbench-three-column").wait_for(state="visible", timeout=10000)
+
+        offline_local_marker = "离线模式刷新保留内容-E2E实测"
+        field_off = page_off.locator(
+            '[data-testid="section-problem"] input.field-input, [data-testid="section-problem"] textarea'
+        ).first
+        field_off.fill(offline_local_marker)
+
+        status_off = page_off.get_by_test_id("save-status")
+        status_off.wait_for(state="visible", timeout=5000)
+        assert status_off.get_attribute("data-save-status") == "saved"
+
+        page_off.reload(wait_until="networkidle")
+        page_off.get_by_test_id("workbench-three-column").wait_for(state="visible", timeout=10000)
+        restored_val = page_off.locator(
+            '[data-testid="section-problem"] input.field-input, [data-testid="section-problem"] textarea'
+        ).first.input_value()
+        assert restored_val == offline_local_marker, (
+            f"离线模式刷新后作品内容丢失: got={restored_val!r}, expected={offline_local_marker!r}"
+        )
+        print("  [PASS] 离线演示模式写入 localStorage，刷新页面后作品完整保留")
+    finally:
+        ctx_offline.close()
+
+
 def main() -> None:
     pb_bin = find_pb_bin()
     chrome_bin = find_chrome_bin()
@@ -481,6 +610,7 @@ def main() -> None:
                 **os.environ,
                 "VITE_PB_URL": pb_url,
                 "VITE_TUTOR_URL": tutor_url,
+                "VITE_DEMO_CONTENT": "1",
             },
             stdout=web_log,
             stderr=subprocess.STDOUT,
@@ -801,6 +931,9 @@ def main() -> None:
             assert not console_errors, f"检测到浏览器 console.error: {console_errors}"
             assert not page_errors, f"检测到浏览器 pageerror: {page_errors}"
             print("  [PASS] 全流程 0 console.error / 0 pageerror / 双视口 0 水平溢出 / 0 朗读（TTS）按钮")
+
+            # 第 2 项验收：断网保存失败/重试 + visibilitychange flush + 离线刷新保留
+            verify_work_saving_resilience(browser, pb_url, web_url)
 
             browser.close()
 

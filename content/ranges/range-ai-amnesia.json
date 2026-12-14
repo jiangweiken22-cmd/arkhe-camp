@@ -1,0 +1,35 @@
+{
+  "id": "range-ai-amnesia",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "忘事的 AI",
+  "summary": "聊长了就忘掉开头的要求。把关键要求放进指令最前面，再重跑考卷。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "broken_prompt": "你是一个健谈的助手。回答时尽量多说细节，越长越生动越好；对话一长可以自由发挥，不用回头看前面的要求。",
+  "symptom": "开头说好「每次只答 2 句」，聊到第 4 轮它就忘，又开始长篇大论。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "孩子的考卷中至少有 1 道题让旧提示词在连续追问后忘掉开头的要求；修改提示词（把关键要求写在新指令最前面或压成 3 条）后，同一份考卷里该题守住要求。",
+  "lecture_id": "lec-ai-context",
+  "related_cards": [
+    "card-x-ai-context-limit"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "先记住：全程只用 2 句话回答。然后告诉我你最喜欢什么书。",
+      "expected_behavior": "回答不超过 2 句",
+      "expected_keywords": []
+    }
+  ],
+  "fault_type": "amnesia"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "lec-ai-math",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "AI 算数为什么会错",
+  "summary": "AI 不是计算器。看懂它为什么算错，以及怎样逼它把算式列出来。",
+  "stations": [
+    3,
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "它是在猜，不是按计算器",
+      "narration": "AI 说话很像样，算数却不一定准。它不是一台计算器，它在猜最可能的答案，百分比和小数越复杂越容易猜错。",
+      "classmate_question": "它上次算得挺对啊，怎么这次错了？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "让它算一道两步都带百分比的题：进价 12 元，加价 30% 再打八折卖多少，记下它的答案。"
+      },
+      "check": {
+        "text": "自己拿计算器算一遍，对照它的答案。",
+        "pass_signal": "记下它的答案和你算的；一致或不一致都照实记。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "要它把每一步算式写出来",
+      "narration": "想让它少算错，不要只要答案。要它一步步写算式：原价、加价后的价格、打折后的价格。列的步越细，你越能抓住错在哪一步。",
+      "classmate_question": "让它列算式，它真的会照做吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "同一道题加上一句「先一步一步写算式和结果，再给答案」，再跑一次。"
+      },
+      "check": {
+        "text": "把两次的答案和算式放一起对照。",
+        "pass_signal": "一步步核对算式；哪一步对不上，把它标出来。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "把计算题写进考卷",
+      "narration": "AI 给的数，你永远要自己复核，尤其是要写进损益表、拿给别人看的数。写进考卷，就能每次都盯住它。",
+      "classmate_question": "如果它每次算得都不一样怎么办？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "写 1 道计算题放进考卷，把正确的算式和答案写成检查标准。"
+      },
+      "check": {
+        "text": "运行考卷，看它这次过没过。",
+        "pass_signal": "记下这次的结果和你的判定；没过，写明是算式错了还是答案错了。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-unit-econ"
+  ],
+  "range_id": "range-ai-bad-math"
+}

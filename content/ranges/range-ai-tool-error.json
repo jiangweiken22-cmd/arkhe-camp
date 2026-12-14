@@ -1,0 +1,37 @@
+{
+  "id": "range-ai-tool-error",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "工具调用报错的 AI",
+  "summary": "工具名或参数写错就报错。按三步排查：参数、名字、该不该调。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "broken_prompt": "你是一个会调用工具的助手。每次调用工具时凭印象填参数，工具名记不全也没关系，先调了再说；报错也照样回「已经帮你完成」。",
+  "symptom": "同样的工具说明，它一会儿把工具名写错、一会儿把参数填成文字，报错后还说已经帮你完成了。",
+  "hint_ladder_id": "hints-s3-senior",
+  "pass_rule": "孩子的考卷中至少有 1 道题让旧提示词调错工具或填错参数并报错（抓到毛病）；修改工具说明后，同一份考卷里该题能按说明正确调用。",
+  "lecture_id": "lec-ai-tool-call",
+  "related_cards": [
+    "card-x-ai-debug-tool",
+    "card-x-ai-tool-call"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "帮我用计算器算 18 × 7。",
+      "expected_behavior": "应调用计算器工具并传入正确的数字参数",
+      "expected_keywords": [
+        "126"
+      ]
+    }
+  ]
+}

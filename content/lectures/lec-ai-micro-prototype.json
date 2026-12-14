@@ -1,0 +1,70 @@
+{
+  "id": "lec-ai-micro-prototype",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "单页微原型拆解",
+  "summary": "把一张页面拆成区块：哪里是入口、点哪里、看到什么。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "先让人能走完一步",
+      "narration": "原型不是画得漂亮，是让人能走完一步。先别管配色，拿纸画出 3 个格子：标题加一句说明、一个按钮、点完看到的东西。",
+      "classmate_question": "我不会画画，用一句话说行不行？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "用一句话描述你要的页面：谁用、打开第一眼看到什么、点哪里。"
+      },
+      "check": {
+        "text": "看它生成的第一版。",
+        "pass_signal": "记下它哪块和你说的对上了、哪块不对；全不对也照实记。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "把一页拆成区块",
+      "narration": "AI 一次会给你一整页。看着很满，但它常把说明、按钮、装饰堆在一起。把它拆成区块，一个区块只做一件事。",
+      "classmate_question": "一页里到底该有几个区块？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "对着生成页划出区块：入口区、操作区、结果区，每区只留一个最重要的元素。"
+      },
+      "check": {
+        "text": "数每个区块里有几个抢眼的东西。",
+        "pass_signal": "记下每区留下的元素和删掉的东西；删错了也写出来。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "找个没看过的人自己点",
+      "narration": "改成能用的：让一个没看过的人打开它，不提示，看他第 1 下点哪儿。他点错的地方，就是下一版要改的。",
+      "classmate_question": "他说挺好，是不是就行了？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把改过的版本给 1 位没看过的同学自己点，记下他卡住的位置和原话。"
+      },
+      "check": {
+        "text": "看同学能不能自己走完。",
+        "pass_signal": "记下他卡在哪、说了什么；一次走通也照实记。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-prototype-to-demo",
+    "card-x-ai-one-sentence-web",
+    "card-x-ai-sketch-to-ui"
+  ]
+}

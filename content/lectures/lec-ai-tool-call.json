@@ -1,0 +1,69 @@
+{
+  "id": "lec-ai-tool-call",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "工具调用与失败兜底",
+  "summary": "让 AI 接上工具：写清名字、参数和时机，出错按三步排查。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "工具说明卡写三样",
+      "narration": "AI 只会说话，不会按键。要它干活，得给它一张工具说明卡：工具叫什么、要填哪些参数、什么情况下该调它。",
+      "classmate_question": "光说帮我算一下，它能调对工具吗？",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "选一个内置工具（计算器、查库存、存一条记录），让它调用一次。"
+      },
+      "check": {
+        "text": "看它这一下有没有调对。",
+        "pass_signal": "记下它调了哪个工具、填了什么参数；没调对，照实记下它做了什么。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "漏写一条会怎样",
+      "narration": "写工具说明卡，三样缺一不可：名字、参数、什么时候用。再加一句参数不确定就先问，别猜。",
+      "classmate_question": "写清楚了，它还会调错吗？",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "写一张工具说明卡，故意漏掉「什么时候用」那一条，看它会不会乱调。"
+      },
+      "check": {
+        "text": "记下它乱调的地方。",
+        "pass_signal": "写下漏写的那条和它乱调的表现；没乱调也照实记。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "报错按三步查",
+      "narration": "出了错别急着重写整段。按三步查：参数对不对、名字对不对、这一步该不该调它。改完再调一次，结果照实记。",
+      "classmate_question": "报错了，怎么知道是哪一步的错？",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "故意把工具名或参数写错一次，按三步排查，改完再调一次。"
+      },
+      "check": {
+        "text": "把这次错归到三步里的哪一步。",
+        "pass_signal": "写下这次错属于三步里的哪一步，以及修改后再调的结果（修好了，或出现了什么新错误）。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-tool-call",
+    "card-x-ai-debug-tool"
+  ],
+  "range_id": "range-ai-tool-error"
+}
