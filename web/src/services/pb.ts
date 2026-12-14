@@ -481,7 +481,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       .catch(() => []),
     pb
       .collection('panel_runs')
-      .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: '-created' })
+      .getFullList({ filter: `project_id = "${escapeFilter(projectId)}"`, sort: '-created' })
       .catch(() => []),
   ]);
 
@@ -1363,7 +1363,7 @@ function mapPbPanelRun(
     cohort_size: personas.length,
     simulated_try_rate: Number(rec.simulated_try_rate ?? 0),
     simulated_pay_rate: Number(rec.simulated_pay_rate ?? 0),
-    kid_predicted_try_rate: Number(rec.kid_predicted_try_rate ?? 0.5),
+    kid_predicted_try_rate: Number(rec.kid_predicted_try_rate ?? 50),
     kid_predicted_pay_rate:
       typeof rec.kid_predicted_pay_rate === 'number' ? rec.kid_predicted_pay_rate : undefined,
     prediction_optimism_gap: 0,
@@ -1377,14 +1377,18 @@ function mapPbPanelRun(
     summaryRaw && typeof summaryRaw === 'object'
       ? { ...defaultSummary, ...(summaryRaw as Partial<PanelSimulateSummary>) }
       : defaultSummary;
-  const calibration =
+  const calibrationObj =
     calibrationRaw && typeof calibrationRaw === 'object'
-      ? (calibrationRaw as PanelCalibrateResponse)
+      ? (calibrationRaw as Record<string, unknown>)
       : null;
+  const calibration = calibrationObj ? (calibrationObj as unknown as PanelCalibrateResponse) : null;
+  const embeddedQuotes = Array.isArray(calibrationObj?.real_rejection_quotes)
+    ? (calibrationObj.real_rejection_quotes as string[])
+    : undefined;
 
   return {
     id: String(rec.id),
-    project_id: String(rec.project || fallbackProjectId),
+    project_id: String(rec.project_id || rec.project || fallbackProjectId),
     station: (Number(rec.station) || 3) as StationNumber,
     track: (rec.track === 'junior' || rec.track === 'senior' ? rec.track : fallbackTrack) as Track,
     status: rec.status === 'calibrated' ? 'calibrated' : 'simulated',
@@ -1407,7 +1411,7 @@ function mapPbPanelRun(
       : undefined,
     real_rejection_quotes: Array.isArray(rec.real_rejection_quotes)
       ? (rec.real_rejection_quotes as string[])
-      : undefined,
+      : embeddedQuotes,
     calibration,
     created_at: formatShortTime(String(rec.created || '')),
     updated_at: formatShortTime(String(rec.updated || '')),
@@ -1421,7 +1425,7 @@ export async function loadLatestPanelRunsFromPb(
 ): Promise<PanelRunRecord[]> {
   if (!isPbAuthenticated()) return [];
   const rows = await pb.collection('panel_runs').getFullList({
-    filter: `project = "${escapeFilter(projectId)}"`,
+    filter: `project_id = "${escapeFilter(projectId)}"`,
     sort: '-created',
   });
   return rows.map((r) => mapPbPanelRun(r as unknown as Record<string, unknown>, projectId, fallbackTrack));
@@ -1444,21 +1448,23 @@ export async function createPanelRunOnPb(params: {
   if (!isPbAuthenticated()) {
     throw new Error('未登录 PocketBase，无法写入 panel_runs');
   }
-  const created = (await pb.collection('panel_runs').create({
-    owner: params.owner,
-    project: params.project,
+  const createPayload: Record<string, unknown> = {
+    project_id: params.project,
     station: params.station,
     track: params.track,
     offer_summary: params.offer_summary,
     target_audience: params.target_audience || '',
     ask_price: params.ask_price ?? 0,
     kid_predicted_try_rate: params.kid_predicted_try_rate,
-    kid_predicted_pay_rate: params.kid_predicted_pay_rate ?? null,
     personas_json: params.personas,
     summary_json: params.summary,
     status: 'simulated',
     locked_at: params.locked_at,
-  })) as unknown as Record<string, unknown>;
+  };
+  if (typeof params.kid_predicted_pay_rate === 'number') {
+    createPayload.kid_predicted_pay_rate = params.kid_predicted_pay_rate;
+  }
+  const created = (await pb.collection('panel_runs').create(createPayload)) as unknown as Record<string, unknown>;
   return mapPbPanelRun(created, params.project, params.track);
 }
 
@@ -1478,13 +1484,17 @@ export async function updatePanelRunCalibrationOnPb(
   if (!isPbAuthenticated()) {
     throw new Error('未登录 PocketBase，无法更新 panel_runs 校准记录');
   }
+  // 严格只更新实测校准允许字段，绝不触碰 6 个锁定字段与 locked_at，避免误触 409 PANEL_RUN_LOCKED
+  const calibrationPayload =
+    params.real_rejection_quotes && params.real_rejection_quotes.length > 0
+      ? { ...params.calibration_json, real_rejection_quotes: params.real_rejection_quotes }
+      : params.calibration_json;
   const updated = (await pb.collection('panel_runs').update(panelRunId, {
     real_tested_count: params.real_tested_count,
     real_try_count: params.real_try_count,
     real_pay_count: params.real_pay_count,
     real_receipt_ids: params.real_receipt_ids ?? [],
-    real_rejection_quotes: params.real_rejection_quotes ?? [],
-    calibration_json: params.calibration_json,
+    calibration_json: calibrationPayload,
     status: 'calibrated',
   })) as unknown as Record<string, unknown>;
   return mapPbPanelRun(updated, params.projectId, params.track);

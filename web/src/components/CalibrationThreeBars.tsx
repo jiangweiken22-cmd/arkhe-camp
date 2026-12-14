@@ -2,7 +2,7 @@ import React from 'react';
 
 function pct(rate: number | undefined | null): number {
   if (typeof rate !== 'number' || Number.isNaN(rate)) return 0;
-  return Math.round(Math.max(0, Math.min(1, rate)) * 100);
+  return Math.round(Math.max(0, Math.min(100, rate)));
 }
 
 /**

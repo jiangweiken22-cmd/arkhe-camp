@@ -1287,7 +1287,7 @@ export function runOfflineDemoPanelSimulate(
 
     return {
       persona_id: `demo-p-${idx + 1}`,
-      display_name: anchor ? anchor.persona_label : base.name,
+      display_name: anchor ? anchor.display_name : base.name,
       archetype: anchor ? '已访谈真人分身锚点' : base.archetype,
       age_label: base.age,
       budget_label: base.budget,
@@ -1317,18 +1317,18 @@ export function runOfflineDemoPanelSimulate(
   });
 
   const simTry = Number(
-    (personas.reduce((acc, p) => acc + p.try_prob, 0) / Math.max(1, personas.length)).toFixed(2),
+    ((personas.reduce((acc, p) => acc + p.try_prob, 0) / Math.max(1, personas.length)) * 100).toFixed(1),
   );
   const simPay = Number(
-    (personas.reduce((acc, p) => acc + p.pay_prob, 0) / Math.max(1, personas.length)).toFixed(2),
+    ((personas.reduce((acc, p) => acc + p.pay_prob, 0) / Math.max(1, personas.length)) * 100).toFixed(1),
   );
   const basePrices = [0, 5, 8, 10, 15, 20, 30];
   const priceCurve = basePrices.map((price) => ({
     price,
     expected_pay_rate: Number(
       (
-        personas.filter((p) => p.max_willing_price >= price).length / Math.max(1, personas.length)
-      ).toFixed(2),
+        (personas.filter((p) => p.max_willing_price >= price).length / Math.max(1, personas.length)) * 100
+      ).toFixed(1),
     ),
   }));
 
@@ -1343,7 +1343,7 @@ export function runOfflineDemoPanelSimulate(
       simulated_pay_rate: simPay,
       kid_predicted_try_rate: req.kid_predicted_try_rate,
       kid_predicted_pay_rate: req.kid_predicted_pay_rate,
-      prediction_optimism_gap: Number((req.kid_predicted_try_rate - simTry).toFixed(2)),
+      prediction_optimism_gap: Number((req.kid_predicted_try_rate - simTry).toFixed(1)),
       price_cliff: 15,
       price_curve: priceCurve,
       top_objections: [
@@ -1362,19 +1362,19 @@ export function runOfflineDemoPanelSimulate(
 
 export function runOfflineDemoPanelCalibrate(req: PanelCalibrateRequest): PanelCalibrateResponse {
   const tested = Math.max(1, req.real_tested_count);
-  const realTry = Number(Math.min(1, Math.max(0, req.real_try_count / tested)).toFixed(2));
-  const realPay = Number(Math.min(1, Math.max(0, req.real_pay_count / tested)).toFixed(2));
+  const realTry = Number(Math.min(100, Math.max(0, (req.real_try_count / tested) * 100)).toFixed(1));
+  const realPay = Number(Math.min(100, Math.max(0, (req.real_pay_count / tested) * 100)).toFixed(1));
   const ratio = req.simulated_pay_rate > 0 ? realPay / req.simulated_pay_rate : 1;
   const calibratedCurve = (req.price_curve ?? []).map((pt) => ({
     price: pt.price,
-    expected_pay_rate: Number(Math.max(0, Math.min(1, pt.expected_pay_rate * (0.5 + 0.5 * ratio))).toFixed(2)),
+    expected_pay_rate: Number(Math.max(0, Math.min(100, pt.expected_pay_rate * (0.5 + 0.5 * ratio))).toFixed(1)),
   }));
   return {
     ok: true,
     real_try_rate: realTry,
     real_pay_rate: realPay,
-    kid_vs_real_gap: Number((req.kid_predicted_try_rate - realTry).toFixed(2)),
-    ai_vs_real_gap: Number((req.simulated_try_rate - realTry).toFixed(2)),
+    kid_vs_real_gap: Number((req.kid_predicted_try_rate - realTry).toFixed(1)),
+    ai_vs_real_gap: Number((req.simulated_try_rate - realTry).toFixed(1)),
     calibrated_price_curve: calibratedCurve,
     reality_breaker_unlocked: req.real_tested_count >= 3,
     badge_label: '现实破壁者 · 用真人实测校准了 AI 预测',

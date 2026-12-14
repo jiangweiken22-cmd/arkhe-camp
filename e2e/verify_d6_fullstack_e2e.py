@@ -144,7 +144,7 @@ def assert_redlines(
           const bodyText = document.body.innerText || '';
           const hasTtsText = bodyText.includes('朗读');
           const hasTtsAttr = Boolean(document.querySelector('[aria-label*="朗读"], [title*="朗读"]'));
-          const hasC5 = bodyText.includes('焦点小组') || bodyText.includes('多分身');
+          const hasC5 = bodyText.includes('焦点小组');
           let kidRedViolations = [];
           if (isKidView) {
             // 检查孩子端不允许出现红灯/红色告警 class 或纯红文字/背景
@@ -231,7 +231,7 @@ def main() -> None:
     page_errors: list[str] = []
 
     try:
-        print("=== [0] 启动隔离 D6 全栈三进程（PB 0.40.6 + 132 份真实内容 + Node tutor + Vite web 正式态） ===")
+        print("=== [0] 启动隔离 D6 全栈三进程（PB 0.40.6 + 137 份真实内容 + Node tutor + Vite web 正式态） ===")
         if not (REPO_ROOT / "tutor/dist/tutor/src/index.js").is_file():
             subprocess.run(["npm", "run", "build"], cwd=str(REPO_ROOT / "tutor"), check=True)
 
@@ -293,7 +293,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=132 valid=132 rejected=0" in imp.stdout, f"132 份内容导入异常: {imp.stdout}"
+        assert "total=137 valid=137 rejected=0" in imp.stdout, f"137 份内容导入异常: {imp.stdout}"
 
         seed_out = subprocess.run(
             ["python3", str(REPO_ROOT / "server/seed.py"), "--pb-url", pb_url],
@@ -301,7 +301,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "published_content=130" in seed_out.stdout, f"seed 发布数量异常: {seed_out.stdout}"
+        assert "published_content=133" in seed_out.stdout, f"seed 发布数量异常: {seed_out.stdout}"
 
         tutor_log = open(tmp_dir / "tutor.log", "w", encoding="utf-8")
         logs.append(tutor_log)

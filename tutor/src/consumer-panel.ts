@@ -724,6 +724,7 @@ const SSR_ANCHOR_LEXICON: Record<PanelIntentTier, RegExp[]> = {
   hesitant: [
     /再看看|犹豫|不好说|有点贵|还得问|原话里没提|当面问|先观望|不确定|容易忘|怕麻烦|持保留|再观望|肉疼/,
     /过我妈那一关|看口碑|没人用过/,
+    /以后再看|先收藏|看情况吧|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|改天再看/,
   ],
   try_free: [
     /免费.*试|先免费|不要钱.*试|试用看看|先拿来试试|借来试|帮.*试一次|好奇点开|粗糙草图版/,
@@ -771,8 +772,12 @@ export interface SsrMappingResult {
  * 先按自由文本匹配 5 档语义锚点得到软分布，再结合定价/预算比值、无实证反讨好惩罚与迁移摩擦，
  * 输出 intent_tier、try_prob、pay_prob（保证 pay_prob <= try_prob）与 max_willing_price。
  */
+const EASTERN_POLITE_DEFLECTION_RE =
+  /以后再看|先收藏|看情况吧|暂时不用|改天再说|回头再看|回头看看|有需要再说|先放着|以后有空|听着还行.*暂时|挺好.*先不|不错.*再说|听起来.*再说|先了解一下/;
+
 export function mapFreeTextToIntent(input: SsrMappingInput): SsrMappingResult {
   const text = `${input.gutReaction} ${input.concreteObjection}`;
+  const isPoliteDeflection = EASTERN_POLITE_DEFLECTION_RE.test(text);
   const rawScores: Record<PanelIntentTier, number> = {
     reject: 0.4,
     hesitant: 0.6,
@@ -787,6 +792,14 @@ export function mapFreeTextToIntent(input: SsrMappingInput): SsrMappingResult {
         rawScores[tier] += 1.25;
       }
     }
+  }
+
+  // 东方式客套推脱反讨好惩罚：把“以后再看/先收藏/看情况吧/听着还行但暂时不用”一律压制为观望/婉拒
+  if (isPoliteDeflection) {
+    rawScores.hesitant += 2.2;
+    rawScores.reject += 0.65;
+    rawScores.pay_small *= 0.2;
+    rawScores.strong_buy *= 0.05;
   }
 
   // 预算比值与价格断崖调制
@@ -883,9 +896,10 @@ export function mapFreeTextToIntent(input: SsrMappingInput): SsrMappingResult {
     probs.strong_buy * 0.84 +
     input.jitter * 0.5;
 
-  const try_prob = round2(clamp(rawTry, 0.06, 0.9));
+  const try_prob = round2(clamp(rawTry, 0.06, isPoliteDeflection ? 0.44 : 0.9));
+  const payCap = isPoliteDeflection ? Math.min(try_prob, 0.22) : Math.min(try_prob, 0.85);
   const pay_prob = round2(
-    clamp(rawPayBase * priceElasticity * (input.hasEvidence ? 1.05 : 0.78), 0.01, Math.min(try_prob, 0.85)),
+    clamp(rawPayBase * priceElasticity * (input.hasEvidence ? 1.05 : 0.78), 0.01, payCap),
   );
 
   // 根据概率和分布确定最终离散 intent_tier
@@ -1209,6 +1223,40 @@ export function validateSimulateRequest(req: unknown): PanelSimulateRequest {
     throw new TutorHttpError(400, "VALIDATION_ERROR", "real_twins 必须为数组");
   }
 
+  const normalizedTwins: PanelRealTwinInput[] | undefined = Array.isArray(r.real_twins)
+    ? r.real_twins
+        .map((item, idx): PanelRealTwinInput | null => {
+          if (!item || typeof item !== "object") return null;
+          const obj = item as Record<string, unknown>;
+          const twinId =
+            typeof obj.twin_id === "string" && obj.twin_id.trim()
+              ? obj.twin_id.trim()
+              : typeof obj.id === "string" && obj.id.trim()
+                ? obj.id.trim()
+                : `twin_${idx + 1}`;
+          const displayName =
+            typeof obj.display_name === "string" && obj.display_name.trim()
+              ? obj.display_name.trim()
+              : typeof obj.persona_label === "string" && obj.persona_label.trim()
+                ? obj.persona_label.trim()
+                : `真人分身 ${idx + 1}`;
+          const quotes = Array.isArray(obj.quotes)
+            ? obj.quotes.filter((q): q is string => typeof q === "string" && q.trim().length > 0)
+            : [];
+          if (quotes.length === 0) return null;
+          const tags = Array.isArray(obj.tags)
+            ? obj.tags.filter((t): t is string => typeof t === "string" && t.trim().length > 0)
+            : undefined;
+          return {
+            twin_id: twinId,
+            display_name: displayName,
+            quotes,
+            ...(tags && tags.length > 0 ? { tags } : {}),
+          };
+        })
+        .filter((x): x is PanelRealTwinInput => x !== null)
+    : undefined;
+
   return {
     project_id: projectId,
     station,
@@ -1219,7 +1267,7 @@ export function validateSimulateRequest(req: unknown): PanelSimulateRequest {
     kid_predicted_try_rate: r.kid_predicted_try_rate,
     kid_predicted_pay_rate:
       typeof r.kid_predicted_pay_rate === "number" ? r.kid_predicted_pay_rate : undefined,
-    real_twins: Array.isArray(r.real_twins) ? (r.real_twins as PanelRealTwinInput[]) : undefined,
+    real_twins: normalizedTwins && normalizedTwins.length > 0 ? normalizedTwins : undefined,
   };
 }
 

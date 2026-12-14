@@ -158,7 +158,7 @@ def build_mock_personas(track: str, ask_price: float, real_twins: list[dict[str,
         out.append(
             {
                 "persona_id": f"sim-{track}-{idx + 1}",
-                "display_name": anchor["persona_label"] if anchor else name,
+                "display_name": (anchor.get("display_name") or anchor.get("persona_label")) if anchor else name,
                 "archetype": "已访谈真人分身锚点" if anchor else archetype,
                 "age_label": age,
                 "budget_label": budget,
@@ -437,15 +437,15 @@ class PersonaBackendStub:
             ask_price = float(body.get("ask_price") or 10)
             real_twins = body.get("real_twins") or []
             personas = build_mock_personas(track, ask_price, real_twins)
-            sim_try = round(sum(p["try_prob"] for p in personas) / len(personas), 2)
-            sim_pay = round(sum(p["pay_prob"] for p in personas) / len(personas), 2)
-            kid_try = float(body.get("kid_predicted_try_rate") or 0.5)
+            sim_try = round((sum(p["try_prob"] for p in personas) / len(personas)) * 100, 1)
+            sim_pay = round((sum(p["pay_prob"] for p in personas) / len(personas)) * 100, 1)
+            kid_try = float(body.get("kid_predicted_try_rate") or 50)
             price_curve = [
-                {"price": 0, "expected_pay_rate": 0.88},
-                {"price": 5, "expected_pay_rate": 0.67},
-                {"price": 10, "expected_pay_rate": 0.42},
-                {"price": 15, "expected_pay_rate": 0.17},
-                {"price": 20, "expected_pay_rate": 0.08},
+                {"price": 0, "expected_pay_rate": 88.0},
+                {"price": 5, "expected_pay_rate": 67.0},
+                {"price": 10, "expected_pay_rate": 42.0},
+                {"price": 15, "expected_pay_rate": 17.0},
+                {"price": 20, "expected_pay_rate": 8.0},
             ]
             self._json_response(
                 route,
@@ -461,7 +461,7 @@ class PersonaBackendStub:
                         "simulated_pay_rate": sim_pay,
                         "kid_predicted_try_rate": kid_try,
                         "kid_predicted_pay_rate": body.get("kid_predicted_pay_rate"),
-                        "prediction_optimism_gap": round(kid_try - sim_try, 2),
+                        "prediction_optimism_gap": round(kid_try - sim_try, 1),
                         "price_cliff": 15,
                         "price_curve": price_curve,
                         "top_objections": [
@@ -484,12 +484,12 @@ class PersonaBackendStub:
             tested = max(1, int(body.get("real_tested_count") or 1))
             tried = int(body.get("real_try_count") or 0)
             paid = int(body.get("real_pay_count") or 0)
-            real_try = round(tried / tested, 2)
-            real_pay = round(paid / tested, 2)
-            kid_try = float(body.get("kid_predicted_try_rate") or 0.5)
-            sim_try = float(body.get("simulated_try_rate") or 0.5)
+            real_try = round((tried / tested) * 100, 1)
+            real_pay = round((paid / tested) * 100, 1)
+            kid_try = float(body.get("kid_predicted_try_rate") or 50)
+            sim_try = float(body.get("simulated_try_rate") or 50)
             cal_curve = [
-                {"price": pt["price"], "expected_pay_rate": round(max(0.02, pt["expected_pay_rate"] * 0.72), 2)}
+                {"price": pt["price"], "expected_pay_rate": round(max(2.0, pt["expected_pay_rate"] * 0.72), 1)}
                 for pt in (body.get("price_curve") or [])
             ]
             self._json_response(
@@ -498,8 +498,8 @@ class PersonaBackendStub:
                     "ok": True,
                     "real_try_rate": real_try,
                     "real_pay_rate": real_pay,
-                    "kid_vs_real_gap": round(kid_try - real_try, 2),
-                    "ai_vs_real_gap": round(sim_try - real_try, 2),
+                    "kid_vs_real_gap": round(kid_try - real_try, 1),
+                    "ai_vs_real_gap": round(sim_try - real_try, 1),
                     "calibrated_price_curve": cal_curve,
                     "reality_breaker_unlocked": tested >= 3,
                     "badge_label": "现实破壁者 · 用真人实测校准了 AI 预测",

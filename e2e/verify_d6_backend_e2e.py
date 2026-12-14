@@ -228,7 +228,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=132 valid=132 rejected=0" in imp.stdout, f"132 内容导入异常: {imp.stdout}"
+        assert "total=137 valid=137 rejected=0" in imp.stdout, f"137 内容导入异常: {imp.stdout}"
         print(" ", imp.stdout.strip())
 
         # 验证 lectures/ 与 ranges/ 幂等重复导入（用临时目录承载示例文件，不修改 repo content/）
@@ -264,7 +264,7 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "published_content=130" in seed_out.stdout, f"预期发布 130 份（132 份中保留 2 份 reviewed 供导师台审定）: {seed_out.stdout}"
+        assert "published_content=133" in seed_out.stdout, f"预期发布 133 份（137 份中保留 4 份 reviewed 供导师台审定）: {seed_out.stdout}"
         print(" ", seed_out.stdout.splitlines()[0])
 
         # 启动真实 Node tutor 服务

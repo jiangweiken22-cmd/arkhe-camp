@@ -42,9 +42,14 @@ const INTENT_TIER_META: Record<ConsumerIntentTier, { label: string; chipClass: s
   strong_buy: { label: '明确想买', chipClass: 'chip-evidence' },
 };
 
-function pct(rate: number | undefined | null): number {
+function ratePct(rate: number | undefined | null): number {
   if (typeof rate !== 'number' || Number.isNaN(rate)) return 0;
-  return Math.round(Math.max(0, Math.min(1, rate)) * 100);
+  return Math.round(Math.max(0, Math.min(100, rate)));
+}
+
+function probPct(prob: number | undefined | null): number {
+  if (typeof prob !== 'number' || Number.isNaN(prob)) return 0;
+  return Math.round(Math.max(0, Math.min(1, prob)) * 100);
 }
 
 /**
@@ -72,7 +77,7 @@ const PriceDemandCurveSvg: React.FC<{
   const maxP = Math.max(...prices, minP + 1);
 
   const xFor = (price: number) => padL + ((price - minP) / (maxP - minP)) * plotW;
-  const yFor = (rate: number) => padT + plotH * (1 - Math.max(0, Math.min(1, rate)));
+  const yFor = (rate: number) => padT + plotH * (1 - Math.max(0, Math.min(100, rate)) / 100);
 
   const simPoly = simulatedCurve
     .map((pt) => `${xFor(pt.price).toFixed(1)},${yFor(pt.expected_pay_rate).toFixed(1)}`)
@@ -104,7 +109,7 @@ const PriceDemandCurveSvg: React.FC<{
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="价格敏感度需求曲线图">
-        {[0, 0.5, 1].map((r) => {
+        {[0, 50, 100].map((r) => {
           const y = yFor(r);
           return (
             <g key={r}>
@@ -118,7 +123,7 @@ const PriceDemandCurveSvg: React.FC<{
                 strokeDasharray="3 3"
               />
               <text x={padL - 6} y={y + 4} textAnchor="end" fontSize="10" fill="var(--ink-2)">
-                {Math.round(r * 100)}%
+                {r}%
               </text>
             </g>
           );
@@ -234,13 +239,13 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
     latestRun?.ask_price !== undefined ? String(latestRun.ask_price) : '10',
   );
   const [predTryHeadcount, setPredTryHeadcount] = useState<number>(() =>
-    Math.round((latestRun?.kid_predicted_try_rate ?? 0.625) * cfg.cohortSize),
+    Math.round(((latestRun?.kid_predicted_try_rate ?? 62.5) / 100) * cfg.cohortSize),
   );
   const [predTryPercent, setPredTryPercent] = useState<number>(() =>
-    pct(latestRun?.kid_predicted_try_rate ?? 0.65),
+    ratePct(latestRun?.kid_predicted_try_rate ?? 65),
   );
   const [predPayPercent, setPredPayPercent] = useState<number>(() =>
-    pct(latestRun?.kid_predicted_pay_rate ?? 0.35),
+    ratePct(latestRun?.kid_predicted_pay_rate ?? 35),
   );
   const [offlineDemoToggle, setOfflineDemoToggle] = useState(false);
 
@@ -290,24 +295,29 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
     return ids;
   }, [projectSubmissions]);
 
-  // 自动带入 ② 站真人分身作为锚点
+  // 自动带入 ② 站真人分身作为锚点（严格对齐 contracts/tutor-api.ts PanelRealTwinInput）
   const realTwinsPayload = useMemo(
     () =>
-      twins.map((t) => ({
-        id: t.id,
-        persona_label: t.persona_label,
-        quotes: t.quotes.map((q) => q.text).filter(Boolean),
-      })),
+      twins
+        .map((t) => ({
+          twin_id: t.id,
+          display_name: t.persona_label,
+          quotes: t.quotes.map((q) => q.text).filter(Boolean),
+        }))
+        .filter((t) => t.quotes.length > 0),
     [twins],
   );
 
+  // 严格遵循契约：kid_predicted_try_rate / kid_predicted_pay_rate 为 0..100 百分数
   const computedKidTryRate =
     cfg.predictInputMode === 'headcount'
-      ? Number(Math.min(1, Math.max(0, predTryHeadcount / Math.max(1, cfg.cohortSize))).toFixed(2))
-      : Number(Math.min(1, Math.max(0, predTryPercent / 100)).toFixed(2));
+      ? Number(
+          Math.min(100, Math.max(0, (predTryHeadcount / Math.max(1, cfg.cohortSize)) * 100)).toFixed(1),
+        )
+      : Math.min(100, Math.max(0, predTryPercent));
 
   const computedKidPayRate = cfg.showPayRateInput
-    ? Number(Math.min(1, Math.max(0, predPayPercent / 100)).toFixed(2))
+    ? Math.min(100, Math.max(0, predPayPercent))
     : undefined;
 
   const handleSimulate = async (e: React.FormEvent) => {
@@ -444,7 +454,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
       real_tested_count: tested,
       real_try_count: tried,
       real_pay_count: paid,
-      verified_receipt_count: verifiedReceiptIds.length,
+      verified_receipt_count: Math.min(tested, verifiedReceiptIds.length),
       real_rejection_quotes: finalQuotes,
     };
 
@@ -616,7 +626,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
                 data-testid="sandbox-predict-try-slider"
               />
               <span className="chip num" data-testid="sandbox-predict-try-val">
-                我猜 {predTryHeadcount} / {cfg.cohortSize} 人愿意试（{pct(computedKidTryRate)}%）
+                我猜 {predTryHeadcount} / {cfg.cohortSize} 人愿意试（{ratePct(computedKidTryRate)}%）
               </span>
             </div>
           ) : (
@@ -699,14 +709,14 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
             <div className="sandbox-metrics-grid">
               <div className="stat-tile" style={{ padding: 10 }}>
                 <div className="xs muted">你刚才押注</div>
-                <div className="h2 num">{pct(activeRun.summary.kid_predicted_try_rate)}%</div>
+                <div className="h2 num">{ratePct(activeRun.summary.kid_predicted_try_rate)}%</div>
                 <div className="xs muted">预期试用率</div>
               </div>
               <div className="stat-tile" style={{ padding: 10 }}>
                 <div className="xs muted">AI 沙盘估算试用率</div>
-                <div className="h2 num">{pct(activeRun.summary.simulated_try_rate)}%</div>
+                <div className="h2 num">{ratePct(activeRun.summary.simulated_try_rate)}%</div>
                 <div className="xs muted">
-                  模拟付费率 {pct(activeRun.summary.simulated_pay_rate)}%
+                  模拟付费率 {ratePct(activeRun.summary.simulated_pay_rate)}%
                 </div>
               </div>
               {cfg.showSsrMetricsDetail && (
@@ -714,7 +724,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
                   <div className="xs muted">乐观偏差（你 - AI）</div>
                   <div className="h2 num">
                     {activeRun.summary.prediction_optimism_gap >= 0 ? '+' : ''}
-                    {Math.round(activeRun.summary.prediction_optimism_gap * 100)}%
+                    {Math.round(activeRun.summary.prediction_optimism_gap)}%
                   </div>
                   <div className="xs muted">正值代表你比沙盘更乐观</div>
                 </div>
@@ -772,7 +782,7 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
 
                     {cfg.showSsrMetricsDetail && (
                       <div className="xs muted num">
-                        试用 {pct(p.try_prob)}% · 付费 {pct(p.pay_prob)}% · 心理上限 ¥{p.max_willing_price}
+                        试用 {probPct(p.try_prob)}% · 付费 {probPct(p.pay_prob)}% · 心理上限 ¥{p.max_willing_price}
                       </div>
                     )}
 
@@ -1010,11 +1020,11 @@ export const ConsumerSandboxPanel: React.FC<ConsumerSandboxPanelProps> = ({
               <div className="sandbox-gap-row xs num">
                 <span className="chip">
                   你与真人偏差：{activeRun.calibration.kid_vs_real_gap >= 0 ? '+' : ''}
-                  {Math.round(activeRun.calibration.kid_vs_real_gap * 100)}%
+                  {Math.round(activeRun.calibration.kid_vs_real_gap)}%
                 </span>
                 <span className="chip chip-caution">
                   AI 与真人偏差：{activeRun.calibration.ai_vs_real_gap >= 0 ? '+' : ''}
-                  {Math.round(activeRun.calibration.ai_vs_real_gap * 100)}%
+                  {Math.round(activeRun.calibration.ai_vs_real_gap)}%
                 </span>
               </div>
 

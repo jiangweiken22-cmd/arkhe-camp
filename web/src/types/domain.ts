@@ -353,9 +353,10 @@ export interface PanelSimulateSummary {
 }
 
 export interface RealTwinAnchorInput {
-  id: string;
-  persona_label: string;
+  twin_id: string;
+  display_name: string;
   quotes: string[];
+  tags?: string[];
 }
 
 export interface PanelSimulateRequest {

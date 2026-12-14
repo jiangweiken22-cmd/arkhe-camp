@@ -297,7 +297,7 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
     mentor1, mentor1_tok = mentors[0]
     mentor2, _ = mentors[1]
 
-    # 2. 审定发布核心已导入的 content_items（保留 2 条种子卡 + 1 篇 reviewed 讲堂 + 1 个 reviewed 靶场供导师台审定发布测试）
+    # 2. 审定发布核心已导入的 content_items（保留 2 条种子卡 + 2 篇 reviewed 讲堂 + 2 个 reviewed 靶场供导师台审定发布测试）
     all_content = pb_list(pb_url, "content_items", su_token, per_page=200)
     published_count = 0
     keep_unpublished = {
@@ -305,6 +305,8 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
         "card-s2-draft-missing-gate",
         "lec-ai-role-split",
         "range-ai-vague-prompt",
+        "lec-ai-consumer-sandbox",
+        "range-ai-fake-market-praise",
     }
     for item in all_content:
         cid = item["content_id"]
