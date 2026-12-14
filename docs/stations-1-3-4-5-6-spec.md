@@ -777,7 +777,7 @@
 | `card-s1-frequency-check` | 一周发生几次才算真 | 一年遇一次的小倒霉不用创业；每周都在发生的麻烦才值得花力气做。 | market | main | [1] | junior, senior | intro | 给 3 个候选烦恼各标出“每周大概发生几次”和“影响多少人”，圈出最高的 | data：选中的烦恼发生频率高于被淘汰的另外两个，并有现场记录佐证 |
 | `card-s1-narrow-scope` | 把大问题缩到能动手 | “改善学习”太大没法起步，把人群、时间、地点缩到这周就能亲眼见到。 | strategy | main | [1] | senior | intro | 给你的问题陈述加上“具体人群 + 具体时间段 + 具体地点”三个限定词 | real_person：问自己和 1 位同学，看能否立刻说出明天去哪儿拍到现场照片 |
 | `card-s1-why-now` | 为什么偏偏是现在 | 很多老问题以前没解，是因为条件没熟；找到最近的变化，机会才站得住。 | strategy | main | [1] | senior | advanced | 写出 1 个近一年发生在你问题场景里的具体变化（环境、习惯或新工具成本） | rubric：对照 ① 站 senior 量规“为什么是现在”，删掉“科技发达”类空话并附 1 条可查证事实 |
-| `card-x-ai-trouble-radar` | 用 AI 给烦恼做体检 | 把 3 个候选烦恼交给 AI 挑刺，让它追问频率和代价，帮你淘汰假痛点。 | ai_tools | ai_thread | [1] | junior, senior | intro | 打开本机 AI 对话工具，贴入你的 3 个烦恼，让它逐个挑出最像假痛点的地方（tool 必填具体工具） | data：对照 AI 挑出的疑问，去现实中查证至少 1 条并写下核实结果 |
+| `card-x-ai-trouble-radar` | 用 AI 给烦恼做体检 | 把 3 个候选烦恼交给 AI 挑刺，让它追问频率和代价，帮你淘汰假痛点。 | ai_tools | ai_thread | [1] | junior, senior | intro | 打开造物台·拼提示词，贴入你的 3 个烦恼，让它逐个挑出最像假痛点的地方（tool 必填具体工具） | data：对照 AI 挑出的疑问，去现实中查证至少 1 条并写下核实结果 |
 | `card-x-one-line-vision` | 一句话画出改变后的画面 | 愿景不是吹牛口号，是用 ≤30 字写出问题解决后用户生活变轻松的画面。 | vision | aesthetics_thread | [1, 6] | senior | intro | 用“让……不再……，而是……”把你的项目愿景压进 30 字以内 | real_person：念给 1 位没听过你项目的人听，他能复述出“帮谁变好了什么” |
 
 > 注：① 站清单实际共 8 张卡（含 1 张 AI 工具卡 `card-x-ai-trouble-radar`、1 张愿景表达卡 `card-x-one-line-vision`）。
@@ -2295,7 +2295,7 @@
 | `card-s4-set-pass-bar` | 试之前先定“不及格线” | 不先定通过门槛，试完总能替自己找借口；先写数字线，结果才骗不了自己。 | strategy | main | [4] | senior | intro | 在 ④ 站“验证假设与通过门槛”里写下 2 条带数字的过线标准（完成率 + 复用/留联意愿） | rubric：对照 ④ 站 senior 量规“验证设计与样本质量”，门槛可判定真假不含糊 |
 | `card-s4-when-to-loop` | 什么时候该绕回 ② 或 ③ | 绕回不是失败，是省大钱；操作卡住回 ③ 改原型，压根不想用回 ② 重问人。 | strategy | main | [4] | junior, senior | intro | 对照你的试用记录，给卡点分类为“看不懂操作”或“不需要解决”，选出对应的去向 | rubric：对照 ④ 站量规“决策与证据短板自查”，去向决定与试用数据完全一致 |
 | `card-s4-signal-vs-noise` | 谁的话该改，谁的话先放着 | 1 个人随口提的功能别急着全加；2 人以上卡在同一个地方才是必改信号。 | strategy | main | [4] | senior | advanced | 把所有试用反馈列成表，圈出被 ≥2 位试用者同时踩中的卡点作为本轮必改项 | data：本轮迭代的每条改动背后都能标出 ≥2 位试用者的代号（或单人致命阻塞证据） |
-| `card-x-ai-find-holes` | 让 AI 当反方挑你证据漏洞 | 自己看自己永远顺眼，把试用记录贴给 AI 让它扮演挑刺审稿人，提前发现短板。 | ai_tools | ai_thread | [4] | junior, senior | intro | 打开本机 AI 对话工具，贴入你的 ④ 站试用记录，让它列出 3 个最可能被质疑的证据漏洞（tool 必填具体工具） | data：挑出 AI 说的最扎心 1 条，写进“证据最弱的一环”并补测 1 位真人回应它 |
+| `card-x-ai-find-holes` | 让 AI 当反方挑你证据漏洞 | 自己看自己永远顺眼，把试用记录贴给 AI 让它扮演挑刺审稿人，提前发现短板。 | ai_tools | ai_thread | [4] | junior, senior | intro | 打开造物台·拼提示词，贴入你的 ④ 站试用记录，让它列出 3 个最可能被质疑的证据漏洞（tool 必填具体工具） | data：挑出 AI 说的最扎心 1 条，写进“证据最弱的一环”并补测 1 位真人回应它 |
 | `card-x-changelog-story` | 把改版写成前后对比故事 | 评委和真人导师最爱看“因为发现 X，所以我们把 A 改成 B，改完变成 C”。 | aesthetics | aesthetics_thread | [4, 6] | senior | intro | 把你的一轮改动写成 3 句话“改前截图 → 触发原话 → 改后截图与复测结果” | real_person：拿给 1 位没参与过测试的同学看 30 秒，他能一眼说出你为什么要这么改 |
 
 > 注：④ 站清单共 8 张卡（含 1 张 AI 工具贯穿卡 `card-x-ai-find-holes` 及 1 张表达贯穿卡 `card-x-changelog-story`）。
@@ -3269,7 +3269,7 @@
 | `card-s5-fixed-vs-variable` | 固定成本、变动成本与回本线 | 1 份不卖也要付的是固定成本；多卖 1 份才多花的是变动成本，算清卖几份回本。 | business_plan | main | [5] | senior | intro | 把你的所有开支分成固定与变动两栏，用公式算出“固定成本 ÷ 单件毛利 = 回本件数” | rubric：对照 ⑤ 站 senior 量规“一页损益表与回本线”，分类无混且回本件数算对 |
 | `card-s5-price-anchor` | 定价看替代品，不只看成本 | 成本只定最低底线；顾客拿你和现有替代品比，讲清省下的时间或麻烦才能定出好价。 | market | main | [5] | junior, senior | intro | 查出 2 个用户现在用来解决同类问题的替代品价格，截图贴进证据并写清你的定价锚点 | real_person：向 1 位目标掏钱人同时报出替代品价和你的价，记录他的原话反应 |
 | `card-s5-supplier-inquiry` | 小批量询价避坑三问 | 别拿 1000 件的网价算 30 件的账；问清阶梯价、开机打样费和公版替代工艺。 | business | main | [5] | senior | advanced | 找 1 家真实网店/本地印店客服（或材料商），按你首批预计销量发去“三问”并截报价图 | data：把截到的真实小批量综合单价填回损益表，核对毛利是否仍为正 |
-| `card-x-ai-unit-econ` | 用 AI 给损益表做压力测试 | 让 AI 扮演挑剔会计，测试“销量砍半”或“成本涨 30%”时你的账本还能不能撑住。 | ai_tools | ai_thread | [5] | senior | advanced | 打开本机 AI 对话工具，贴入你的一页损益表，让它算“成本涨 30% 且销量减半”的回本线（tool 必填具体工具） | data：自己拿计算器核验 AI 算出的回本件数是否准确，并标出最脆弱的一项成本 |
+| `card-x-ai-unit-econ` | 用 AI 给损益表做压力测试 | 让 AI 扮演挑剔会计，测试“销量砍半”或“成本涨 30%”时你的账本还能不能撑住。 | ai_tools | ai_thread | [5] | senior | advanced | 打开造物台·拼提示词，贴入你的一页损益表，让它算“成本涨 30% 且销量减半”的回本线（tool 必填具体工具） | data：自己拿计算器核验 AI 算出的回本件数是否准确，并标出最脆弱的一项成本 |
 | `card-x-price-value-story` | 被砍价时，怎么讲清值这个价 | 一听“太贵”就降价会越卖越亏；先问对方在对比什么，再用一句话讲清你值在哪。 | aesthetics | aesthetics_thread | [5, 6] | junior, senior | intro | 写一句不超过 30 字的“价值回应句”，说明你的定价为什么比省掉的麻烦更划算 | real_person：在练习场或找 1 位家长试讲定价与回应句，不降价也能让对方点头理解 |
 
 ---
@@ -4435,7 +4435,7 @@
 | `card-s6-three-minute-structure` | 三分钟路演的六拍节奏 | 给钩子、问题、Demo、验证、算账、请求各自划死秒数，3 分钟一到刚好收尾。 | business_plan | main | [6] | senior | intro | 在你的 `pitch_script` 每一拍旁标上目标秒数（合计 ≤180 秒），删掉超时的功能罗列 | data：拿手机秒表按正常语速完整读并演示一遍，记录实测用时在 2 分 40 秒至 3 分 10 秒之间 |
 | `card-s6-handle-tough-qa` | 评委追问卡壳时怎么接招 | 遇到答不上来的硬问题别硬杠、别编数据：先承认边界，再亮已有证据，最后给下一步验证计划。 | strategy | main | [6] | junior, senior | advanced | 挑出你最怕被问的 2–3 个硬问题，用“承认边界 + 已有证据 + 下步计划”三步法写进问答预案 | real_person：让 1 位同学或家长专门挑你最弱的地方追问 3 句，看对方是否觉得你的回答诚实可信 |
 | `card-s6-team-division-conflict` | 队友意见不合怎么谈分工 | 贴标签催促只会吵架；先听出对方的委屈和真实卡点，再按各自擅长重新约清交付物和截止时间。 | people | main | [6] | junior, senior | intro | 把一次真实协作摩擦（或分工表）改写成“具体交付物 + 负责人 + 截止时间”，去掉所有指责词 | real_person：和真实队友（或在练习场找“闹别扭的队友”）核对这份分工，双方都口头确认可执行 |
-| `card-x-ai-pitch-rehearsal` | 用 AI 当路演秒表与挑刺官 | 找真人试讲前，先让 AI 找出路演稿里最啰嗦的一段和最容易被追问的 3 个漏洞。 | ai_tools | ai_thread | [6] | junior, senior | intro | 打开本机 AI 对话工具，贴入你的路演稿，让它标出可删掉的 20% 废话并提 3 个尖锐问题（tool 必填具体工具，不许让它代写整稿） | real_person：只采纳你自己认可的删改，再去讲给 1 位真人听，对比对方能否听懂重点 |
+| `card-x-ai-pitch-rehearsal` | 用 AI 当路演秒表与挑刺官 | 找真人试讲前，先让 AI 找出路演稿里最啰嗦的一段和最容易被追问的 3 个漏洞。 | ai_tools | ai_thread | [6] | junior, senior | intro | 打开造物台·拼提示词，贴入你的路演稿，让它标出可删掉的 20% 废话并提 3 个尖锐问题（tool 必填具体工具，不许让它代写整稿） | real_person：只采纳你自己认可的删改，再去讲给 1 位真人听，对比对方能否听懂重点 |
 | `card-x-opening-hook` | 前 15 秒抓住所有人的开场钩子 | 别用“大家好我今天介绍……”浪费前 15 秒；用一个让听众心头一紧的真实生活画面或数字开场。 | aesthetics | aesthetics_thread | [6] | junior, senior | intro | 为你的路演写出 3 个不同版本的第一句话（提问式 / 数字式 / 现场故事式），删掉最平淡的 2 个 | real_person：对 2 位真人分别念出你的开场第一句，观察他们有没有立刻抬头问“然后呢？” |
 | `card-x-slide-less-words` | 路演展示页：一页只放一个重点 | 幻灯片不是提词器；满屏小字没人看，一页只放一句大标题加一张图或一个核心数字。 | aesthetics | aesthetics_thread | [6] | senior | advanced | 挑出你路演里字最多的一页展示材料，把正文压到 ≤25 字，其余换成原型图或前后对比数据 | real_person：退后两米让同学看这页 3 秒钟，问他记住的唯一信息是不是你最想讲的那一句 |
 

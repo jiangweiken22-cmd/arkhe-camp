@@ -1,6 +1,6 @@
 # D6 升级规格：反讨好、真人回执、真人分身、AI 造物台
 
-版本 0.1.0 · 2026-12-14 · 作者 Antigravity-Opus 5.5 · 状态：待 Carbon 确认后派单
+版本 0.1.1 · 2026-12-14（0.1.1：A.2 钥匙支持按类别、工具规范名加“练习场”） · 作者 Antigravity-Opus 5.5 · 状态：待 Carbon 确认后派单
 
 本文是 D6 迭代的可执行规格。Neon（后端、导师服务）、M4（前端）、DeepSeek Flash（内容批量）直接按本文开工。字段命名沿用 `content-format.md`，计分沿用 `station-2-spec.md`。
 
@@ -59,7 +59,8 @@
 |---|---|
 | `id` | 如 `k-past-behavior` |
 | `trigger` | enum：`asks_past_behavior`（问到过去的实际行为）/ `asks_cost`（问到已经花掉的钱或时间）/ `reflects_quote`（准确复述角色说过的原话）/ `addresses_concern`（回应了已透露的顾虑）/ `shows_real_evidence`（拿出真实证据，只在 ④⑤ 站有效） |
-| `requires_fact_ids` | string[]：必须已透露这些隐藏事实，钥匙才生效（防止孩子乱撞） |
+| `requires_fact_ids` | string[]：隐藏卡 `mode = fixed` 时使用，必须已透露这些事实，钥匙才生效（防止孩子乱撞） |
+| `requires_categories` | enum[]：隐藏卡 `mode = generated` 时使用（事实 id 由模型生成，且条数随难度变化，不能写死 id）。已透露的事实里，每个列出的类别至少有一条，钥匙才生效。类别取值同 `hidden_card.facts[].category` |
 | `once` | bool：同一把钥匙只能用一次，默认 true |
 
 `locks[]`：
@@ -78,7 +79,7 @@
 2. 模型回复末尾的 `@@meta` 新增 `stance_claim`（模型申报的新态度）和 `key_claim`（申报用到的钥匙 id）。
 3. 服务计算：
    - 若 `Q` 命中任一 `locks[].trigger`，按 `effect` 处理，**忽略** `stance_claim`。
-   - 否则，若 `key_claim` 存在、`trigger` 与 `Q` 一致、`requires_fact_ids` 都已在 `revealed` 里，并且这把钥匙未被用过，态度上升一级。
+   - 否则，若 `key_claim` 存在、`trigger` 与 `Q` 一致、前置条件满足（见下），并且这把钥匙未被用过，态度上升一级。前置条件：`mode = fixed` 时看 `requires_fact_ids` 是否都在 `revealed` 里；`mode = generated` 时看已透露事实的类别是否覆盖 `requires_categories`。每把钥匙按隐藏卡模式只填其中一个字段，Schema 用条件校验保证。
    - 态度不得超过 `ceiling_without_evidence`（④⑤ 站有 `shows_real_evidence` 时除外）。
    - 其他情况态度不变。模型申报的态度如果和服务算出的不同，**以服务为准**，记一条 `stance_mismatch` 日志。
 4. 下一轮提示词注入服务算出的 `current_stance` 和 `say_by_level[current_stance]`，让模型按这一级说话。
@@ -264,7 +265,7 @@ Ken 要强化“人工智能与 AI 应用开发”的教学和实践。我的判
 | 写考卷 | 给自己造的 AI 工具写测试题 | 写 3 道题：“我问它 X，它应该答出 Y” | 写 5 道题，含 1 道“它应该拒答”的题，一键跑分 |
 | 工具卡 | 给 AI 接上工具，让它调用 | 不开放 | 内置 3 个模拟工具（计算器、查库存、存一条记录），孩子写工具说明卡（名字、参数、何时用），看 AI 是否调对；可故意写错参数练排错。工具在服务端模拟执行，不碰真实系统 |
 
-**工具规范名**：知识卡 `do_it.tool` 只用“造物台·拼提示词 / 对照实验 / 造原型 / 写考卷 / 工具卡”和“语音转文字”“看图模型”（已写进 `content-format.md` §1）。类似“把试用记录贴给 AI，让它挑漏洞”的用法，在“拼提示词”区完成：孩子拼好指令、贴入材料、运行，结果和指令一起留档。工作台**不提供开放式聊天框**，这是和“24/7 AI 创业导师”类竞品的同质化红线。
+**工具规范名**：知识卡 `do_it.tool` 只用“造物台·拼提示词 / 对照实验 / 造原型 / 写考卷 / 工具卡”和“语音转文字”“看图模型”“练习场”（已写进 `content-format.md` §1）。类似“把试用记录贴给 AI，让它挑漏洞”的用法，在“拼提示词”区完成：孩子拼好指令、贴入材料、运行，结果和指令一起留档。工作台**不提供开放式聊天框**，这是和“24/7 AI 创业导师”类竞品的同质化红线。
 
 “写考卷”是本模块的升维点：这是我们自己的 131 条黄金集纪律降维给孩子，教会他们 AI 产品最重要的一件事：**AI 的输出要被检验，不能凭感觉**。
 

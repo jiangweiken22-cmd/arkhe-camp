@@ -1268,7 +1268,7 @@ output_contract: 只输出 JSON，结构见 docs/content-format.md §7.3
 | `card-s2-insight` | 洞察 = 意外 + 证据 + 下一步 | 洞察不是复述问题，而是你没想到、有多人支撑、能改变下一步做法的发现。 | strategy | main | [2] | senior | advanced | 按“意外的发现 + 来自谁 + 对原型的影响”写出 1 条洞察 | real_person：讲给一位没参与访谈的人听，他能复述出“意外在哪” |
 | `card-s2-assumption-check` | 先写“我以为”，再推翻它 | 访谈前写下猜测，访谈后逐条对照，被推翻的那条往往最值钱。 | strategy | main | [2] | senior | intro | 访谈前写 2–4 条“我以为”；访谈后给每条标上“证实 / 推翻 / 不确定” | data：至少 1 条被推翻或修正，并能指出是哪几句原话推翻的 |
 | `card-x-ai-transcribe` | 用 AI 把录音变成文字 | AI 转写能省时间，但要对照录音改错，原话一个字都不能被 AI 改。 | ai_tools | ai_thread | [2, 4, 6] | junior, senior | intro | 打开工作台的语音转文字（或手机自带的录音转文字），把一段访谈录音转出来 | data：对照录音抽查 5 句，数出 AI 转错几处并改正 |
-| `card-x-ai-sort-quotes` | 用 AI 给原话分组 | 可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。 | ai_tools | ai_thread | [2] | senior | advanced | 打开一个 AI 对话工具，把全部原话贴进去让它按意思分组 | rubric：自己检查每组至少来自 2 位受访者，删掉 AI 分错的句子，再对照量规“关键洞察” |
+| `card-x-ai-sort-quotes` | 用 AI 给原话分组 | 可以让 AI 帮忙把原话按意思分组，但哪组是洞察要你自己判断。 | ai_tools | ai_thread | [2] | senior | advanced | 打开造物台·拼提示词，把全部原话贴进去让它按意思分组 | rubric：自己检查每组至少来自 2 位受访者，删掉 AI 分错的句子，再对照量规“关键洞察” |
 | `card-x-ai-is-not-user` | AI 扮演的用户不是真用户 | 练习场能帮你练怎么问，但 AI 说的话不能当证据，真话只能去问真人。 | ai | ai_thread | [2, 3, 4] | junior, senior | intro | 打开练习场和“客气的用户”练一次，再用同样的问题问 1 个真人 | real_person：对比两边的回答，写出真人说了、AI 没说的一件事 |
 | `card-x-quote-wall` | 把原话贴成一面墙 | 把原话写成便签贴在一起，相同的意思自然会聚成一堆，发现一眼可见。 | aesthetics | aesthetics_thread | [2] | junior, senior | intro | 把所有原话抄成便签（纸上或屏幕上），按意思挪成几堆，拍照上传 | data：最大的一堆来自几个人？≥2 人才算一个发现 |
 | `card-x-one-sentence-insight` | 一句话讲清你的发现 | 把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。 | aesthetics | aesthetics_thread | [2, 6] | junior, senior | intro | 用“我原来以为……，其实……”写出你的发现，不超过 30 字 | real_person：念给一个人听，他能用自己的话说回来 |
