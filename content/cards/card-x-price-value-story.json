@@ -1,7 +1,7 @@
 {
   "type": "card",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "reviewed",
   "locale": "zh-CN",
   "updated_at": "2026-12-13",
   "authors": [
@@ -29,14 +29,14 @@
     "用一句话讲清多给了什么、少损失什么"
   ],
   "do_it": {
-    "text": "写一句 30 字以内的价值回应句，说明定价为什么划算。",
+    "text": "写一句 30 字以内的价值回应句；先在练习场念一遍，再定稿。",
     "produces": "一句价值回应句和一次试讲记录",
     "tool": null,
     "minutes": 12
   },
   "check_it": {
     "method": "real_person",
-    "text": "在练习场或找 1 位家长试讲你的定价和回应句。",
+    "text": "找 1 位家长或目标掏钱人，试讲你的定价和回应句。",
     "pass_signal": "不降价，对方也能说出「懂了，贵在哪儿」这类理解的话。"
   },
   "example": {
