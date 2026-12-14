@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -87,7 +87,8 @@
       ],
       "card_ids": [
         "card-s5-price-anchor",
-        "card-x-price-value-story"
+        "card-x-price-value-story",
+        "card-s5-price-reaction-test"
       ]
     },
     {

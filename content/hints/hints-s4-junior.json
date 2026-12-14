@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -60,7 +60,9 @@
       ],
       "card_ids": [
         "card-s4-friends-not-enough",
-        "card-s4-sticker-record"
+        "card-s4-sticker-record",
+        "card-s4-consumer-sandbox",
+        "card-x-ai-simulation-not-evidence"
       ]
     },
     {

@@ -1,0 +1,52 @@
+{
+  "id": "card-x-ai-simulation-not-evidence",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "title": "AI 夸百句，不如真人说“不买”",
+  "summary": "AI 夸你一百句，不如真人一句“我不买”；模拟只帮你找盲区，工作台绝不把模拟记录当证据。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "练习场里的虚拟集市再热闹，里面每一位顾客都是 AI 算出来的角色，不是真会掏零花钱的真人。AI 夸你一百句“肯定买”，也顶不上真人当面一句“我不买”。\n\n所以工作台定了一条铁律：禁止把任何模拟对话和沙盘预测塞进量规证据库。拿 AI 的猜测当证据，就像拿自己画的纸币去结账。\n\n模拟真正的用处，是帮你提前练抗打击、抓出没想到的盲区。把 AI 挑出的阻力写成线下访谈问题，去拿真人的原话、真掏钱或 72 小时回执，才算真证据。",
+  "key_points": [
+    "AI 顾客说会买不算证据，工作台禁止模拟对话和沙盘预测入库",
+    "模拟的价值是提前练抗打击和找盲区，不是替真人投票",
+    "把 AI 挑出的阻力改成线下访谈问题，真人掏钱或 72h 回执才算数"
+  ],
+  "do_it": {
+    "text": "在练习场跑完模拟后，挑出 1 条虚拟顾客的反对理由，改写成给真人的访谈问题。",
+    "produces": "1 条由 AI 模拟阻力改写出的线下真访谈问题，及真人实测原话记录",
+    "tool": "练习场",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "拿改写后的问题去问至少 2 位线下真人，对比他们和模拟顾客的差别。",
+    "pass_signal": "记下 2 位真人的原话或真实选择，并写清 AI 挑出的阻力是被真人印证还是推翻，两种结果都算过关。"
+  },
+  "example": {
+    "bad": "把沙盘里 75% 虚拟顾客愿意借课间跳绳的截图贴进验证证据，证明大家都想要",
+    "good": "不贴沙盘截图，只把 AI 挑出的“怕跳绳打结来不及还”拿去问 3 位同学，记下他们的原话和真实借用意愿"
+  },
+  "related_cards": [
+    "card-s4-consumer-sandbox",
+    "card-x-ai-is-not-user",
+    "card-x-ai-find-holes"
+  ]
+}
