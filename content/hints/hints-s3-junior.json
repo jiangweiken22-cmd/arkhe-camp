@@ -35,7 +35,9 @@
       ],
       "card_ids": [
         "card-s3-paper-prototype",
-        "card-x-ai-one-sentence-web"
+        "card-x-ai-one-sentence-web",
+        "card-x-ai-prompt-four-parts",
+        "card-x-ai-constraint-vs-vague"
       ]
     },
     {
@@ -61,7 +63,8 @@
       ],
       "card_ids": [
         "card-s3-minimum-prototype",
-        "card-x-prototype-clarity"
+        "card-x-prototype-clarity",
+        "card-x-ai-constraint-vs-vague"
       ]
     },
     {
@@ -86,7 +89,9 @@
       ],
       "card_ids": [
         "card-s3-three-step-flow",
-        "card-x-prototype-clarity"
+        "card-x-prototype-clarity",
+        "card-x-ai-prototype-to-demo",
+        "card-x-ai-test-and-fix"
       ]
     }
   ]

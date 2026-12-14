@@ -30,7 +30,7 @@
     "text": "拍一张手绘线框草图，在造物台·造原型里上传（走看图模型），生成第一版可点页面。",
     "produces": "草图、生成的页面和差异记录",
     "target_section_id": "demo_screenshots",
-    "tool": "看图模型",
+    "tool": "看图模型 + 造物台·造原型",
     "minutes": 15
   },
   "check_it": {

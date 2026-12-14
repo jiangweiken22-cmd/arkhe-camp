@@ -1,7 +1,7 @@
 {
   "type": "card",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "reviewed",
   "locale": "zh-CN",
   "updated_at": "2026-12-14",
   "authors": [
@@ -35,7 +35,7 @@
   "check_it": {
     "method": "data",
     "text": "再调一次，看还犯不犯。",
-    "pass_signal": "把这次错归到三步的哪一步、改了什么写下来；再调一次的结果照实记，通没通都记。"
+    "pass_signal": "写下这次错误属于三步里的哪一步，以及修改后再调的结果（修好了，或出现了什么新错误）"
   },
   "example": {
     "bad": "它又报错了，我把整段删了重写",

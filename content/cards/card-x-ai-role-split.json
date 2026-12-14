@@ -1,7 +1,7 @@
 {
   "type": "card",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "reviewed",
   "locale": "zh-CN",
   "updated_at": "2026-12-14",
   "authors": [
@@ -36,7 +36,7 @@
   "check_it": {
     "method": "real_person",
     "text": "让 1 位同学看三份记录，问他哪一步挑出了真问题。",
-    "pass_signal": "同学能说出质检那步挑出的具体问题，并说明它成立不成立；一条都没挑出也照实记。"
+    "pass_signal": "同学判断质检挑出的问题是真问题还是客套话，你记下他的判断和理由"
   },
   "example": {
     "bad": "我让 AI 做完然后它说很好，我就交了",

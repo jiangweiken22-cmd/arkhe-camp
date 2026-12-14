@@ -1,7 +1,7 @@
 {
   "type": "card",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "reviewed",
   "locale": "zh-CN",
   "updated_at": "2026-12-14",
   "authors": [
@@ -37,7 +37,7 @@
   "check_it": {
     "method": "data",
     "text": "重做那三个动作，看还犯不犯。",
-    "pass_signal": "重做那三个动作，逐条记下还犯不犯；还犯的写清在什么情况下犯。"
+    "pass_signal": "三种情况都重做一遍，每条写下改好了还是还会犯；还会犯的写清在什么情况下犯"
   },
   "example": {
     "bad": "我测过了，挺正常的",

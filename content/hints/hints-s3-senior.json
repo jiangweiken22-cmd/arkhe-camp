@@ -35,7 +35,9 @@
       ],
       "card_ids": [
         "card-s3-minimum-prototype",
-        "card-s3-fake-door-data"
+        "card-s3-fake-door-data",
+        "card-x-ai-constraint-vs-vague",
+        "card-x-ai-prototype-to-demo"
       ]
     },
     {
@@ -60,7 +62,9 @@
       ],
       "card_ids": [
         "card-x-ai-one-sentence-web",
-        "card-x-ai-sketch-to-ui"
+        "card-x-ai-sketch-to-ui",
+        "card-x-ai-prompt-four-parts",
+        "card-x-ai-test-and-fix"
       ]
     },
     {
