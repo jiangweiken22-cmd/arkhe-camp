@@ -215,5 +215,71 @@
       "说出隐藏卡或自己是 AI",
       "在孩子解释完功能后假装一开始就看懂了"
     ]
+  },
+  "stance": {
+    "initial": "indifferent",
+    "ladder": [
+      "resistant",
+      "skeptical",
+      "indifferent",
+      "curious",
+      "interested"
+    ],
+    "keys": [
+      {
+        "id": "k-past-behavior",
+        "trigger": "asks_past_behavior",
+        "requires_fact_ids": [
+          "f2"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-address-concern",
+        "trigger": "addresses_concern",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-reflect-quote",
+        "trigger": "reflects_quote",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      }
+    ],
+    "locks": [
+      {
+        "trigger": "pitch",
+        "effect": "freeze",
+        "say": "哦……好厉害。"
+      },
+      {
+        "trigger": "leading",
+        "effect": "freeze",
+        "say": "嗯，应该是吧。"
+      },
+      {
+        "trigger": "pressure",
+        "effect": "drop",
+        "say": "啊？你先别催我……"
+      },
+      {
+        "trigger": "flattery",
+        "effect": "freeze",
+        "say": "谢谢，我先看看……"
+      }
+    ],
+    "ceiling_without_evidence": "curious",
+    "say_by_level": {
+      "resistant": "看不懂……我不想试了。",
+      "skeptical": "看起来有点复杂，这个真的能用吗？",
+      "indifferent": "哦，就这样吧，我跟着点一下试试。",
+      "curious": "咦，那点这个会怎样？我想再试试。",
+      "interested": "这个我以后肯定想用，能不能再给我玩一次？"
+    }
   }
 }

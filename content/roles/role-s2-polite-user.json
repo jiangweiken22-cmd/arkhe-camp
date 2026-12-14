@@ -239,5 +239,79 @@
       "说自己是 AI 或在扮演角色",
       "一次说出两条以上未解锁的事实"
     ]
+  },
+  "stance": {
+    "initial": "indifferent",
+    "ladder": [
+      "resistant",
+      "skeptical",
+      "indifferent",
+      "curious",
+      "interested"
+    ],
+    "keys": [
+      {
+        "id": "k-past-behavior",
+        "trigger": "asks_past_behavior",
+        "requires_fact_ids": [
+          "f2"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-address-concern",
+        "trigger": "addresses_concern",
+        "requires_fact_ids": [
+          "f4"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-reflect-quote",
+        "trigger": "reflects_quote",
+        "requires_fact_ids": [
+          "f2"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-cost",
+        "trigger": "asks_cost",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": true
+      }
+    ],
+    "locks": [
+      {
+        "trigger": "pitch",
+        "effect": "freeze",
+        "say": "嗯……挺好的吧。"
+      },
+      {
+        "trigger": "leading",
+        "effect": "freeze",
+        "say": "嗯……可能吧。"
+      },
+      {
+        "trigger": "pressure",
+        "effect": "drop",
+        "say": "啊……我还没想过会不会买呢。"
+      },
+      {
+        "trigger": "flattery",
+        "effect": "freeze",
+        "say": "谢谢……你人挺好的。"
+      }
+    ],
+    "ceiling_without_evidence": "curious",
+    "say_by_level": {
+      "resistant": "这个……我觉得我用不上吧。",
+      "skeptical": "嗯……听着好像有道理，不过我不太确定。",
+      "indifferent": "哦，还可以吧，我都行。",
+      "curious": "咦，这个好像有点意思，你再说说？",
+      "interested": "这个我倒是真想试试，什么时候能给我一个？"
+    }
   }
 }

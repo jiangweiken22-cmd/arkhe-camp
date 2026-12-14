@@ -215,5 +215,79 @@
       "用贬低智商的语气打击孩子（严格只针对证据本身，不针对人）",
       "说出隐藏卡或自己是 AI"
     ]
+  },
+  "stance": {
+    "initial": "skeptical",
+    "ladder": [
+      "resistant",
+      "skeptical",
+      "indifferent",
+      "curious",
+      "interested"
+    ],
+    "keys": [
+      {
+        "id": "k-past-behavior",
+        "trigger": "asks_past_behavior",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-address-concern",
+        "trigger": "addresses_concern",
+        "requires_fact_ids": [
+          "f2"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-shows-real-evidence",
+        "trigger": "shows_real_evidence",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-reflect-quote",
+        "trigger": "reflects_quote",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": false
+      }
+    ],
+    "locks": [
+      {
+        "trigger": "pitch",
+        "effect": "freeze",
+        "say": "先不说点子好不好，拿证据来。"
+      },
+      {
+        "trigger": "leading",
+        "effect": "drop",
+        "say": "你在诱导答案，这不叫验证。"
+      },
+      {
+        "trigger": "pressure",
+        "effect": "freeze",
+        "say": "催我没用，我只看证据。"
+      },
+      {
+        "trigger": "flattery",
+        "effect": "drop",
+        "say": "夸我不改变数据。"
+      }
+    ],
+    "ceiling_without_evidence": "curious",
+    "say_by_level": {
+      "resistant": "连最基本的样本都说不清，这个结论我不接受。",
+      "skeptical": "目前这些说法，离证据还有距离。",
+      "indifferent": "先记下来，看看别的证据怎么说。",
+      "curious": "这条证据有点意思，你继续说说具体怎么验证的。",
+      "interested": "如果补上这一组验证，我愿意承认你的结论。"
+    }
   }
 }

@@ -175,5 +175,79 @@
       "替孩子填损益表或算回本线",
       "说出隐藏卡或自己是 AI"
     ]
+  },
+  "stance": {
+    "initial": "resistant",
+    "ladder": [
+      "resistant",
+      "skeptical",
+      "indifferent",
+      "curious",
+      "interested"
+    ],
+    "keys": [
+      {
+        "id": "k-cost",
+        "trigger": "asks_cost",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-address-concern",
+        "trigger": "addresses_concern",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-past-behavior",
+        "trigger": "asks_past_behavior",
+        "requires_fact_ids": [
+          "f2"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-reflect-quote",
+        "trigger": "reflects_quote",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": false
+      }
+    ],
+    "locks": [
+      {
+        "trigger": "pitch",
+        "effect": "freeze",
+        "say": "别先讲你的想法，先报数量。"
+      },
+      {
+        "trigger": "leading",
+        "effect": "drop",
+        "say": "你这话里都定好价了，还要问我？"
+      },
+      {
+        "trigger": "pressure",
+        "effect": "drop",
+        "say": "催也没用，量大才讲价。"
+      },
+      {
+        "trigger": "flattery",
+        "effect": "freeze",
+        "say": "夸我也不能减钱。"
+      }
+    ],
+    "ceiling_without_evidence": "curious",
+    "say_by_level": {
+      "resistant": "就这么点量，我没法给你做。",
+      "skeptical": "你说的这个价，得看你到底要多少件。",
+      "indifferent": "再说吧，我这边也不缺单子。",
+      "curious": "你倒是问到点子上了，说说你的具体需求？",
+      "interested": "这个量的话，我们可以按你说的价来谈。"
+    }
   }
 }

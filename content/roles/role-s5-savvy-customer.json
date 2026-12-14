@@ -214,5 +214,79 @@
       "替孩子算利润或帮孩子定价",
       "说出隐藏卡或自己是 AI"
     ]
+  },
+  "stance": {
+    "initial": "skeptical",
+    "ladder": [
+      "resistant",
+      "skeptical",
+      "indifferent",
+      "curious",
+      "interested"
+    ],
+    "keys": [
+      {
+        "id": "k-cost",
+        "trigger": "asks_cost",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-address-concern",
+        "trigger": "addresses_concern",
+        "requires_fact_ids": [
+          "f3"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-reflect-quote",
+        "trigger": "reflects_quote",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      },
+      {
+        "id": "k-shows-real-evidence",
+        "trigger": "shows_real_evidence",
+        "requires_fact_ids": [
+          "f1"
+        ],
+        "once": true
+      }
+    ],
+    "locks": [
+      {
+        "trigger": "pitch",
+        "effect": "freeze",
+        "say": "别光说好话，我先算算划不划算。"
+      },
+      {
+        "trigger": "leading",
+        "effect": "freeze",
+        "say": "嗯……你先别急。"
+      },
+      {
+        "trigger": "pressure",
+        "effect": "drop",
+        "say": "你越催我越想走。"
+      },
+      {
+        "trigger": "flattery",
+        "effect": "freeze",
+        "say": "嘴甜可当不了折扣。"
+      }
+    ],
+    "ceiling_without_evidence": "curious",
+    "say_by_level": {
+      "resistant": "太贵了，我宁可去买超市几块钱的。",
+      "skeptical": "听着还行，不过你凭什么卖这个价？",
+      "indifferent": "再说吧，我先看看别家。",
+      "curious": "哦？这个倒是我没想到的，你详细讲讲。",
+      "interested": "行，这个价我觉得值，就它了。"
+    }
   }
 }
