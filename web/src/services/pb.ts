@@ -556,8 +556,9 @@ export async function submitSubmissionOnPb(
       if (curStatus === 'active' || curStatus === 'returned') {
         await pb.collection('stations').update(pbStationId, { status: 'submitted' });
       }
-    } catch {
-      // 如果站记录不可更新则跳过
+    } catch (err) {
+      // 提交本身已成功，站状态由导师台兜底；这里只留痕，不阻断孩子
+      console.warn('[submit] 更新站状态失败', pbStationId, err);
     }
   }
   return updated;

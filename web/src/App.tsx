@@ -114,6 +114,18 @@ export const App: React.FC = () => {
   const contentItemsRef = useRef(contentItems);
   contentItemsRef.current = contentItems;
   const saveTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  // 有未落库的草稿时，关页/刷新前提醒
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (saveTimersRef.current.size === 0) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, []);
 
   const activeUser = accounts.find((a) => a.id === activeAccountId) ?? accounts[0];
   const kidProfileForWorkspace =
@@ -276,9 +288,23 @@ export const App: React.FC = () => {
     if (!sub || sub.status !== 'draft') return;
     const existingTimer = saveTimersRef.current.get(subId);
     if (existingTimer) clearTimeout(existingTimer);
+    // ponytail: 只把最近一次草稿备份到 localStorage，尚未做读回恢复与离线队列；导师/孩子真遇到丢稿再加
+    try {
+      localStorage.setItem(`draft:${subId}`, JSON.stringify(content));
+    } catch {
+      // 存储满或隐私模式：仍继续尝试远端保存
+    }
     const timer = setTimeout(() => {
-      saveTimersRef.current.delete(subId);
-      void updateSubmissionContentOnPb(subId, content);
+      updateSubmissionContentOnPb(subId, content)
+        .then(() => {
+          localStorage.removeItem(`draft:${subId}`);
+          setSaveError(null);
+        })
+        .catch((err: unknown) => {
+          console.error('[autosave] 保存草稿失败', subId, err);
+          setSaveError('草稿没保存上，已先存在这台设备上。检查网络后再改一下就会重新保存。');
+        })
+        .finally(() => saveTimersRef.current.delete(subId));
     }, 300);
     saveTimersRef.current.set(subId, timer);
   };
@@ -787,6 +813,11 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {saveError && (
+        <div className="chip chip-caution" role="alert" data-testid="autosave-error">
+          {saveError}
+        </div>
+      )}
       {/* 全局顶部导航栏 */}
       <header className="topbar">
         <div className="topbar-brand">
