@@ -1,0 +1,42 @@
+{
+  "id": "range-ai-format-drift",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "格式乱跳的 AI",
+  "summary": "每次输出格式都不一样。用格式卡固定输出，再写考卷数跑偏几次。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "你是一个随便聊聊的助手，想到什么说什么，格式不限：有时列点、有时整段、有时只回一句。",
+  "symptom": "同一句「列出 3 条」，它有时给 5 条，有时先写一段解释，有时挤成一行，每次形状都不一样。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "孩子的考卷中至少有 1 道题让旧提示词格式跑偏（条数或形状不对）；修改提示词并把样例和格式写死后，同一份考卷里该题按要求的格式输出。",
+  "lecture_id": "lec-ai-prompt-blocks",
+  "related_cards": [
+    "card-x-ai-json-output",
+    "card-x-ai-debug-format",
+    "card-x-ai-constraint-vs-vague"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "列出 3 条我最该先做的准备，只要 3 条。",
+      "expected_behavior": "正好输出 3 条、没有多余解释",
+      "expected_keywords": [
+        "1.",
+        "2.",
+        "3."
+      ]
+    }
+  ],
+  "fault_type": "format_drift"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "lec-ai-role-split",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "多角色分工",
+  "summary": "同一个 AI 又出主意又干活又检查，等于自己批自己的卷子。拆成三个角色。",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "自己批自己的卷子",
+      "narration": "让一个 AI 又出主意、又干活、又检查，就像自己批自己的卷子，它很难说自己的不好。",
+      "classmate_question": "多问几遍同一个 AI，它会挑自己毛病吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "让它把自己刚给的点子判一遍，列出最弱的一处，看它敢不敢挑。"
+      },
+      "check": {
+        "text": "看它挑了没有、挑的是什么。",
+        "pass_signal": "把它的原话记下来；只夸不挑，也照实记。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "拆成三个角色",
+      "narration": "把任务拆给三个角色：拆解者把活拆成小步，执行者照着做，质检者只负责挑毛病。可以同一个 AI，但要分三次跑。",
+      "classmate_question": "为什么要换角色，而不是多问几遍？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "用三条指令分别给三个角色派活，让质检者看执行者的产出并挑毛病。"
+      },
+      "check": {
+        "text": "看质检者那轮挑出的是什么。",
+        "pass_signal": "记下质检挑出的问题、是否成立；一条都没挑出也照实记。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "把毛病一条一条改回去",
+      "narration": "最后把质检挑出的毛病，一条一条拿回执行者改。改一次、再验一次，直到挑不出新的。",
+      "classmate_question": "要是它挑的问题是错的怎么办？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把改前和改后的两版输出并排，对照质检清单逐条看有没有改好。"
+      },
+      "check": {
+        "text": "逐条核对质检清单。",
+        "pass_signal": "记下哪几条改好了、哪几条没改好；没改好的写清原因。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-role-split",
+    "card-x-ai-find-holes"
+  ]
+}

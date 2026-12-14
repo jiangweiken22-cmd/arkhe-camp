@@ -1,0 +1,72 @@
+{
+  "id": "lec-ai-prompt-blocks",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "提示词的四块积木",
+  "summary": "用四块积木拼出给 AI 的指令：角色、任务、例子、格式。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "四块积木缺一不可",
+      "narration": "给 AI 下指令就像搭积木：你是谁、要你做什么、给你看什么材料、按什么样子交。缺一块，它就会自己乱补。",
+      "classmate_question": "少说一句会怎样？它能猜到吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "只用一句「帮我写个介绍页」就跑一次，不加任何限定，看它自己补了什么。"
+      },
+      "check": {
+        "text": "记下它交回来的东西长什么样。",
+        "pass_signal": "记下它写了什么、缺了什么；觉得还行也照实记。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "把一句话拆成四行",
+      "narration": "现在给同一件事补齐四块：角色、任务、材料、格式。比如你是写文案的，把这段原话改写成 3 句，每句不超过 15 字。",
+      "classmate_question": "四块都写了，它还会跑偏吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把刚才那句话拆成角色、任务、例子、格式四行，补全后同一件事再跑一次。"
+      },
+      "check": {
+        "text": "把四行指令和这次输出放在一起。",
+        "pass_signal": "四行都写齐了；对照两次输出，写下哪里变好、哪里仍不对。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "把格式写死，再用考卷盯住",
+      "narration": "格式这一块最容易漏。它可能多写解释、少写条数。把你要的样子先写出来，再加一句只输出这个格式，然后拿考卷试。",
+      "classmate_question": "写了只输出这个格式它还乱跳吗？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "写 1 道题测它会不会按三条的格式回答，运行后逐条核对。"
+      },
+      "check": {
+        "text": "核对输出条数和格式。",
+        "pass_signal": "记下它照没照格式来；没照的，把差在哪一处写清楚。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-prompt-four-parts",
+    "card-x-ai-constraint-vs-vague",
+    "card-x-ai-json-output",
+    "card-x-ai-debug-vague-prompt"
+  ],
+  "range_id": "range-ai-vague-prompt"
+}

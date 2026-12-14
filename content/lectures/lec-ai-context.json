@@ -1,0 +1,69 @@
+{
+  "id": "lec-ai-context",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-14",
+  "authors": [
+    "deepseek-flash"
+  ],
+  "title": "上下文是什么",
+  "summary": "AI 的记忆有多长？聊久了它为什么会忘掉开头的要求。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "它只看得见这一屏",
+      "narration": "AI 没有长期记忆。它看得见的只有这一屏里当前的字，这叫上下文。字越多，它越容易把开头那句要求挤掉。",
+      "classmate_question": "那它聊久了忘事，是不是坏了？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "先写一句「全程只用 2 句话回答」，然后连续追问 5 个问题，看它最后还记不记得。"
+      },
+      "check": {
+        "text": "数它从第几个回答开始变长。",
+        "pass_signal": "记下它从第几问起破例；一直守规矩也照实记。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "把关键话放到最前面",
+      "narration": "想让它记住要求，就把关键话放在眼皮底下：把结论压成 3 条，写在新一条提示词的最前面，再让它接着做。",
+      "classmate_question": "把要求再说一遍，它就能记住吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把前 5 轮的结论压成 3 条，写在一条新指令最前面，再问它：你还记得哪几条？"
+      },
+      "check": {
+        "text": "看它复述出几条。",
+        "pass_signal": "记下它复述出几条；没记住的，把那条挪到最前面再问一次，比较前后。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "材料也要管住",
+      "narration": "资料也得管：要它只根据你贴的材料回答，并补一句材料里没有就说不知道。贴多少、贴哪段，同样是上下文的事。",
+      "classmate_question": "把整本书都贴进去，它就不会忘了吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "对照贴一大段资料和只贴关键 3 句，同一个问题各问一次，看回答差在哪。"
+      },
+      "check": {
+        "text": "并排写下两次回答。",
+        "pass_signal": "写下两次回答各自的依据；哪次编了，把编的那句标出来。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-context-limit",
+    "card-x-ai-ground-or-admit"
+  ],
+  "range_id": "range-ai-amnesia"
+}
