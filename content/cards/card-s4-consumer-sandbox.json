@@ -1,0 +1,53 @@
+{
+  "id": "card-s4-consumer-sandbox",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "title": "先过虚拟集市，再找真人打脸",
+  "summary": "出门试卖前先锁猜测、逛一圈虚拟集市听挑刺，再把最扎心的 1 个疑问带去问线下真人。",
+  "domain": "market",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "拿着小样第一次出门试卖，最怕被真人问住，更怕自己盲目乐观。先去练习场的虚拟集市跑一轮，就像登台前的抗打击热身。\n\n开市前先锁住你的猜测，比如“我觉得 10 个人里会有 6 个愿意来换旧书”。再听 8 到 12 位预算、习惯不同的虚拟顾客自由挑刺，盯住他们为什么摇头，别只看谁点头。\n\n但 AI 顾客说会买绝不算证据，模拟只帮你提前练抗打击和找盲区。挑出最扎心的 1 个阻力，带去问线下真人——真人掏钱或给 72 小时回执才算数。",
+  "key_points": [
+    "开市前先锁定自己的预期比例，再看模拟落差",
+    "从 8–12 位虚拟顾客的反对意见里挑最扎心的 1 个问题",
+    "模拟不算证据，必须带问题找线下真人实测对撞"
+  ],
+  "do_it": {
+    "text": "在练习场先锁预期比例，跑一轮虚拟集市听 8–12 位虚拟顾客挑刺，挑出最扎心 1 问。",
+    "produces": "一份猜测锁定记录、1 个最扎心阻力问题，以及带去线下问真人的实测对撞条",
+    "target_section_id": "trials",
+    "tool": "练习场",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "带这 1 个问题实测至少 3 位线下真人，填回对撞条对比 AI 预测。",
+    "pass_signal": "写清 3 位真人的真实反应与对撞记录：AI 哪点猜中、哪点被真人推翻，印证或推翻都算过关。"
+  },
+  "example": {
+    "bad": "虚拟集市里 8 位顾客都夸周末旧书漂流角有创意，我就直接当验证通过",
+    "good": "先锁猜测 60%，虚拟顾客吐槽“背厚书太沉”，我带这问题实测 3 位真人，2 人真嫌重，立刻改成只换轻薄绘本"
+  },
+  "related_cards": [
+    "card-x-ai-simulation-not-evidence",
+    "card-x-ai-is-not-user",
+    "card-s4-friends-not-enough"
+  ]
+}

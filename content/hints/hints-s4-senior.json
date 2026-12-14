@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -34,7 +34,8 @@
       ],
       "card_ids": [
         "card-s4-set-pass-bar",
-        "card-x-ai-find-holes"
+        "card-x-ai-find-holes",
+        "card-s4-consumer-sandbox"
       ]
     },
     {
@@ -60,7 +61,8 @@
       ],
       "card_ids": [
         "card-s4-friends-not-enough",
-        "card-s4-hands-off-test"
+        "card-s4-hands-off-test",
+        "card-x-ai-simulation-not-evidence"
       ]
     },
     {
