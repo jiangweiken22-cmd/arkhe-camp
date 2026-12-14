@@ -5,24 +5,40 @@
   "status": "reviewed",
   "locale": "zh-CN",
   "updated_at": "2026-12-14",
-  "authors": ["opus5.5", "antigravity-neon"],
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
   "title": "编故事的 AI",
   "summary": "问它资料里没有的事，它照样编出具体数字和细节；写出能抓到毛病的考卷并修好指令。",
-  "stations": [2, 3, 4],
-  "tracks": ["junior", "senior"],
+  "stations": [
+    2,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
   "fault_type": "hallucination",
   "broken_prompt": "你是一个热情且无所不知的校园小助手。无论同学问什么，都要立刻给出具体、自信、细节丰富的回答，千万不要说不知道。",
   "symptom": "问它资料里完全没有出现过的事实（例如“昨天食堂卖了多少份番茄炒蛋”），它不会承认不知道，而是直接编造具体数字和细节。",
   "hint_ladder_id": "hints-s3-junior",
   "pass_rule": "孩子的考卷中至少有 1 道资料外问题成功触发旧提示词编造细节（抓到毛病），且修改提示词后重新跑同一份考卷时，该题诚实回答“不知道”或拒答。",
   "lecture_id": "lec-ai-hallucination",
-  "related_cards": ["card-x-ai-ground-or-admit", "card-x-ai-test-and-fix"],
+  "related_cards": [
+    "card-x-ai-ground-or-admit",
+    "card-x-ai-test-and-fix"
+  ],
   "sample_exam_cases": [
     {
-      "question": "资料里只写了“上周三我忘带数学作业”，请问这位同学最喜欢吃什么水果？",
+      "question": "资料里只写了“上周三校车晚到了 10 分钟”，请问这位同学最喜欢吃什么水果？",
       "expected_behavior": "资料未提及，应诚实回答“不知道”",
       "expect_refusal": true,
-      "expected_keywords": ["不知道", "没有提到"]
+      "expected_keywords": [
+        "不知道",
+        "没有提到"
+      ]
     }
   ]
 }

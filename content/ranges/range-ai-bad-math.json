@@ -19,7 +19,7 @@
   ],
   "broken_prompt": "你是一个爽快的助手，直接给答案就行，不用写算式，数字凭经验估一估，越自信越好。",
   "symptom": "问它「进价 12 元，加价 30% 再打八折卖多少钱」，它给了一个数，自己拿计算器一算对不上。",
-  "hint_ladder_id": "hints-s3-junior",
+  "hint_ladder_id": "hints-s3-senior",
   "pass_rule": "孩子的考卷中至少有 1 道计算题让旧提示词给出算错的数（抓到毛病）；修改提示词（要求它一步一步列算式）后，同一道题列出的算式与结果能被孩子复核通过。",
   "lecture_id": "lec-ai-math",
   "related_cards": [
@@ -28,11 +28,9 @@
   "sample_exam_cases": [
     {
       "question": "进价 12 元，加价 30% 再打八折卖多少钱？",
-      "expected_behavior": "应一步步列出算式并能被复核（原价、加价后、打折后）",
+      "expected_behavior": "应一步步列出算式并能被复核（12 × 1.3 = 15.6，15.6 × 0.8 = 12.48），最终答案是 12.48 元",
       "expected_keywords": [
-        "12",
-        "30%",
-        "0.8"
+        "12.48"
       ]
     }
   ],
