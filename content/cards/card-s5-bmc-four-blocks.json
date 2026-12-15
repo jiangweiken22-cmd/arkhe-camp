@@ -1,0 +1,50 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "minimax-m4",
+    "opus5.5"
+  ],
+  "id": "card-s5-bmc-four-blocks",
+  "title": "小画布四块积木拼闭环",
+  "summary": "低龄版商业模式画布：用“帮谁忙、给什么、怎么送到、怎么收花”四块积木拼出完整小生意。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "开一个小摊不能只管东西好不好玩，还要把四块积木拼在一起：帮谁忙、给什么、怎么送到、花多少与收多少。\n\n四块积木必须互相咬合。东西很好但送不到同学手里，或者大家喜欢却没人肯掏钱，积木就会散架。\n\n每块只写一句大白话，拿去问真人，哪块被摇头像就改哪块。",
+  "key_points": [
+    "四块积木：帮谁忙、给什么、怎么送到、怎么收与花",
+    "四块必须互相咬合，缺一块就跑不通",
+    "每块先当猜想，拿真人反应回来改积木"
+  ],
+  "do_it": {
+    "text": "用四句话分别填出帮谁忙、给什么、怎么送到、花多少与收多少。",
+    "produces": "一份四块积木小画布草图及 1 处最待验证的积木块",
+    "target_section_id": "unit_profit",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把四句话读给 1 位同学或家长听，请对方挑出最不放心的一块。",
+    "pass_signal": "记下对方质疑的是哪一块积木以及原话理由，没挑出毛病也照实记录对方追问。"
+  },
+  "example": {
+    "bad": "我要卖好玩的手工贴纸，大家肯定都喜欢",
+    "good": "帮忘带校牌的同学，给防水挂牌，在教室门口发，材料 1.5 元卖 4 元"
+  },
+  "related_cards": [
+    "card-s5-who-pays",
+    "card-s5-stall-ledger"
+  ]
+}

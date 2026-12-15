@@ -1,0 +1,51 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "minimax-m4",
+    "opus5.5"
+  ],
+  "id": "card-s5-repeat-vs-oneoff",
+  "title": "分清人情捧场与真实复购",
+  "summary": "熟人第一次买单常是给面子；不提醒也主动回头用第二次，才算商业模式成立的信号。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    4,
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "第一批顾客往往是好朋友或同桌家长，他们掏钱常带着鼓励成分，不能直接推算成稳定销量。\n\n真正的留存看两件事：陌生人会不会买单，以及用完第一次后隔几天还会不会主动回来。\n\n在画布客户关系格里，写清驱动第二次使用的自然触发点，而不是靠你天天追着催。",
+  "key_points": [
+    "熟人首单包含人情分，不能直接外推成长期需求",
+    "陌生人转化与隔周主动回头才是硬指标",
+    "设计不靠人工催促的二次使用触发点"
+  ],
+  "do_it": {
+    "text": "盘点已有试用者中的熟人与陌生人比例，并写出 1 条二次回访或耗材复购触发设计。",
+    "produces": "熟人/陌生人分层统计与留存触发机制说明",
+    "target_section_id": "bmc_channel_revenue",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "隔 3 天回访 2 位非亲友试用者，看他们是否还在继续使用或愿意续购。",
+    "pass_signal": "记下 2 位非亲友的实际留存状态与原话原因，继续使用或放弃使用都如实记录。"
+  },
+  "example": {
+    "bad": "班里 10 个好朋友都买了，说明每月能稳定卖 100 份",
+    "good": "10 个买家中有 7 个是熟人，3 个陌生买家里有 2 人一周后主动来补买替换芯"
+  },
+  "related_cards": [
+    "card-s4-friends-not-enough",
+    "card-s5-bmc-nine-boxes"
+  ]
+}

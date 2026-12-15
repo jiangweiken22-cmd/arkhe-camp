@@ -1,0 +1,51 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "minimax-m4",
+    "opus5.5"
+  ],
+  "id": "card-s5-channel-touchpoint",
+  "title": "渠道要卡在痛点发生的路口",
+  "summary": "别写“线上线下全渠道”；找到用户刚好遇上麻烦的具体时间、地点与第一眼动作。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "很多方案死在“东西做好了，但用户根本没看见”。有效渠道不是喊口号，而是卡在痛点刚发生的那一秒。\n\n比如雨伞容易拿错，最好的位置就是放学走廊伞架旁，而不是回家后再发消息提醒。\n\n写出具体地点、出现时间和对方 5 秒内能做的动作，再去试点测转化。",
+  "key_points": [
+    "有效渠道卡在痛点刚发生的时间与地点",
+    "拒绝“全网推广”式空话，锁定 1 个本周可测点位",
+    "用路过、停下、试用三步漏斗检验渠道效果"
+  ],
+  "do_it": {
+    "text": "锁定 1 个用户痛点现场点位，写出 5 秒触达动作并做一次小试点统计。",
+    "produces": "点位触达方案及一次真实路过/试用人数记录",
+    "target_section_id": "bmc_channel_revenue",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "data",
+    "text": "统计一次试点中路过人数、停下了解人数与实际试用/询问人数。",
+    "pass_signal": "记录真实三层漏斗数字（即使只有 1 人停下也照实写），并写出 1 条改进摆放或开场白的调整。"
+  },
+  "example": {
+    "bad": "通过微信群和学校广播大力宣传",
+    "good": "周三午休 12:15 在二楼食堂楼梯口立牌，观察 20 位走读生中有 6 人扫码查看排队情况"
+  },
+  "related_cards": [
+    "card-s5-bmc-four-blocks",
+    "card-s5-bmc-nine-boxes"
+  ]
+}

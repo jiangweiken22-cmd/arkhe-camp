@@ -1,0 +1,54 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-15",
+  "authors": [
+    "minimax-m4",
+    "opus5.5"
+  ],
+  "id": "card-s5-bmc-nine-boxes",
+  "title": "九宫格画布是证据账本",
+  "summary": "商业模式画布不是填漂亮话的海报，每个格子都要挂真实证据来源与证伪红线。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    5,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 3,
+  "body_md": "商业模式画布把生意拆成九格：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作与成本结构。\n\n新手最容易把九宫格写成作文比赛。严谨的做法是：每一格都标注「已有证据」还是「未验证猜想」。\n\n为最关键的两格写下证伪红线——遇到什么反馈就承认假设不成立并重改。",
+  "key_points": [
+    "九宫格必须区分为「已验证证据」与「待验证猜想」",
+    "前后两端要对齐：价值主张与收入、关键业务与成本必须咬合",
+    "为高风险格子设定明确的证伪红线"
+  ],
+  "do_it": {
+    "text": "完成九宫格填写，逐格标注证据状态，并为前 2 格高风险假设写证伪红线。",
+    "produces": "一份带证据标记与证伪红线的九宫格商业模式画布",
+    "target_section_id": "bmc_payer_value",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ⑤ 站 senior 量规核查九宫格与损益表一致性。",
+    "pass_signal": "每格均标注证据或猜想状态，且成本结构/收入来源与损益表数字完全一致。",
+    "rubric_dimension_ids": [
+      "bmc_coherence"
+    ]
+  },
+  "example": {
+    "bad": "渠道写“全网社交媒体传播”，合作写“与各大厂商合作”",
+    "good": "渠道写“食堂一楼立牌（已获值日组长口头同意）”，收入写“商户赞助 199 元/学期（待 2 家签约验证）”"
+  },
+  "related_cards": [
+    "card-s5-who-pays",
+    "card-s5-fixed-vs-variable"
+  ]
+}
