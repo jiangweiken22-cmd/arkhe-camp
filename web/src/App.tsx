@@ -489,8 +489,12 @@ export const App: React.FC = () => {
     setSaveError(null);
 
     setAccounts((prev) => {
-      const exists = prev.some((x) => x.id === u.id);
-      return exists ? prev.map((x) => (x.id === u.id ? u : x)) : [u, ...prev];
+      const withoutGuest =
+        import.meta.env.VITE_DEMO_CONTENT === '1'
+          ? prev
+          : prev.filter((x) => x.id !== GUEST_ACCOUNT.id);
+      const exists = withoutGuest.some((x) => x.id === u.id);
+      return exists ? withoutGuest.map((x) => (x.id === u.id ? u : x)) : [u, ...withoutGuest];
     });
     setActiveAccountId(u.id);
     const liveAuth = isPbAuthenticated();
@@ -557,6 +561,38 @@ export const App: React.FC = () => {
     setContentItems(ws.contentItems);
     setContentLoaded(true);
     setActiveView('workbench');
+  }, []);
+
+  const handleLogout = useCallback(() => {
+    for (const timer of saveTimersRef.current.values()) clearTimeout(timer);
+    saveTimersRef.current.clear();
+    pendingSavesRef.current.clear();
+    failedSavesRef.current.clear();
+    logoutPocketBase();
+    setPbLoggedIn(false);
+    setSaveStatus('idle');
+    setSaveError(null);
+    setProjectsByOwner({});
+    setProgressByProject({});
+    setSubmissions([]);
+    setActiveSubmissionByKey({});
+    setExplainByProject({});
+    setExplainSessionByKey({});
+    setHintLevelByProject({});
+    setCardUsages([]);
+    setHandRaises([]);
+    setMentorKids([]);
+    setTwins([]);
+    setPredictions([]);
+    setPanelRuns([]);
+    setActiveView('workbench');
+    if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
+      setAccounts([GUEST_ACCOUNT]);
+      setActiveAccountId(GUEST_ACCOUNT.id);
+      setLoadedContent([]);
+      setContentItems([]);
+      setContentLoaded(false);
+    }
   }, []);
 
   // 启动时恢复已登录 PocketBase 会话（若失效则回退离线演示模式）
@@ -1332,6 +1368,17 @@ export const App: React.FC = () => {
           >
             登录/注册
           </button>
+
+          {pbLoggedIn && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={handleLogout}
+              data-testid="logout-btn"
+            >
+              退出登录
+            </button>
+          )}
         </div>
       </header>
 

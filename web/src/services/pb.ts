@@ -96,6 +96,194 @@ export function assertEvidenceTypeAllowed(type: EvidenceType | string): void {
   }
 }
 
+export interface FormattedPbError {
+  message: string;
+  isDuplicateEmail?: boolean;
+  isNetworkError?: boolean;
+}
+
+const PB_FIELD_LABELS: Record<string, string> = {
+  email: '邮箱',
+  password: '密码',
+  passwordConfirm: '确认密码',
+  birth_year: '出生年份',
+  name: '姓名 / 昵称',
+  role: '账号身份',
+  track: '工作台档位',
+  title: '项目名称',
+};
+
+function extractPbStatusAndData(err: unknown): {
+  status: number;
+  rawMessage: string;
+  fieldErrors: Record<string, { code?: string; message?: string }>;
+} {
+  if (!err || typeof err !== 'object') {
+    return { status: 0, rawMessage: typeof err === 'string' ? err : '', fieldErrors: {} };
+  }
+  const obj = err as Record<string, unknown>;
+  const response =
+    (obj.response && typeof obj.response === 'object'
+      ? (obj.response as Record<string, unknown>)
+      : null) ??
+    (obj.data && typeof obj.data === 'object' ? (obj.data as Record<string, unknown>) : null);
+  const status = Number(obj.status ?? response?.status ?? 0) || 0;
+  const rawMessage = String(response?.message ?? obj.message ?? '').trim();
+  const nestedData =
+    response?.data && typeof response.data === 'object' && !Array.isArray(response.data)
+      ? (response.data as Record<string, unknown>)
+      : {};
+  const fieldErrors: Record<string, { code?: string; message?: string }> = {};
+  for (const [k, v] of Object.entries(nestedData)) {
+    if (v && typeof v === 'object') {
+      const fv = v as Record<string, unknown>;
+      fieldErrors[k] = {
+        code: typeof fv.code === 'string' ? fv.code : undefined,
+        message: typeof fv.message === 'string' ? fv.message : undefined,
+      };
+    }
+  }
+  return { status, rawMessage, fieldErrors };
+}
+
+export function isPocketBaseHttpError(err: unknown): boolean {
+  const { status } = extractPbStatusAndData(err);
+  return status > 0;
+}
+
+/**
+ * 将 PocketBase ClientResponseError（含 response.data.<field>.code/message）映射为友好中文提示，
+ * 避免向用户暴露笼统英文 "Failed to create record."。
+ */
+export function formatPocketBaseError(
+  err: unknown,
+  context: 'login' | 'register' | 'general' = 'general',
+): FormattedPbError {
+  const { status, rawMessage, fieldErrors } = extractPbStatusAndData(err);
+  const messages: string[] = [];
+  let isDuplicateEmail = false;
+
+  for (const [field, detail] of Object.entries(fieldErrors)) {
+    const code = detail.code || '';
+    const msg = detail.message || '';
+    if (field === 'email') {
+      if (
+        code === 'validation_not_unique' ||
+        /already in use|unique|already exists/i.test(msg)
+      ) {
+        isDuplicateEmail = true;
+        messages.push('该邮箱已注册，请直接切换到「登录」页签登录');
+      } else if (
+        code === 'validation_is_email' ||
+        code === 'validation_invalid_email' ||
+        /valid email/i.test(msg)
+      ) {
+        messages.push('邮箱格式不正确，请检查后再试');
+      } else if (code === 'validation_required') {
+        messages.push('请填写邮箱地址');
+      } else {
+        messages.push('邮箱填写有误，请检查后重试');
+      }
+      continue;
+    }
+
+    if (field === 'password') {
+      if (
+        code === 'validation_min_text_constraint' ||
+        code === 'validation_length_out_of_range' ||
+        /at least|minimum|length/i.test(msg)
+      ) {
+        messages.push('密码至少需要 8 位字符，请重新输入');
+      } else if (code === 'validation_required') {
+        messages.push('请填写密码（至少 8 位）');
+      } else {
+        messages.push('密码不符合要求，请使用至少 8 位字符');
+      }
+      continue;
+    }
+
+    if (field === 'passwordConfirm') {
+      messages.push('两次输入的密码不一致，请重试');
+      continue;
+    }
+
+    if (field === 'birth_year') {
+      messages.push('出生年份需在 1920–2025 年之间');
+      continue;
+    }
+
+    if (field === 'name') {
+      if (code === 'validation_max_text_constraint' || code === 'validation_length_out_of_range') {
+        messages.push('姓名 / 昵称过长，请控制在 255 字以内');
+      } else {
+        messages.push('请填写有效的姓名或昵称');
+      }
+      continue;
+    }
+
+    if (field === 'role') {
+      messages.push('当前账号身份配置不受支持，请刷新页面后重试');
+      continue;
+    }
+
+    if (field === 'track') {
+      messages.push('工作台档位选择无效，请重新选择');
+      continue;
+    }
+
+    const label = PB_FIELD_LABELS[field] || field;
+    messages.push(`${label}填写有误，请检查后重试`);
+  }
+
+  const deduped = Array.from(new Set(messages));
+  if (deduped.length > 0) {
+    return { message: deduped.join('；'), isDuplicateEmail };
+  }
+
+  if (
+    status === 0 ||
+    /failed to fetch|networkerror|load failed|fetch failed|abort/i.test(rawMessage)
+  ) {
+    return {
+      message: '无法连接到本地服务，请确认 PocketBase 服务已启动',
+      isNetworkError: true,
+    };
+  }
+
+  if (context === 'login' && (status === 400 || /failed to authenticate/i.test(rawMessage))) {
+    return { message: '邮箱或密码不正确，请检查后重试' };
+  }
+
+  if (status === 403) {
+    return { message: '当前操作未获授权，请检查账号权限后再试' };
+  }
+
+  if (status === 404) {
+    return { message: '未找到对应记录，请刷新页面后重试' };
+  }
+
+  if (status === 429) {
+    return { message: '操作过于频繁，请稍等片刻后再试' };
+  }
+
+  if (status >= 500) {
+    return { message: `服务暂时不可用（HTTP ${status}），请稍后重试` };
+  }
+
+  // 若服务端返回的是已中文化的业务提示则保留，否则回退为友好中文，严禁裸露英文 "Failed to create record."
+  if (rawMessage && /[\u4e00-\u9fa5]/.test(rawMessage)) {
+    return { message: rawMessage };
+  }
+
+  if (context === 'register') {
+    return { message: '注册未能完成，请检查邮箱、出生年份（1920–2025）和至少 8 位密码后重试' };
+  }
+  if (context === 'login') {
+    return { message: '登录未能完成，请检查邮箱和密码后重试' };
+  }
+  return { message: '操作未能完成，请检查输入后重试' };
+}
+
 export async function loginPocketBase(email: string, password: string) {
   return pb.collection('users').authWithPassword(email, password);
 }
@@ -406,9 +594,10 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
 
   let projRec = projectsRaw[0] as Record<string, unknown> | undefined;
   if (!projRec) {
+    const safeOwnerName = (user.name || '新用户').trim().slice(0, 50) || '新用户';
     projRec = (await pb.collection('projects').create({
       owner: user.id,
-      title: `${user.name}的创业项目`,
+      title: `${safeOwnerName}的创业项目`,
       current_station: 1,
       status: 'active',
     })) as unknown as Record<string, unknown>;

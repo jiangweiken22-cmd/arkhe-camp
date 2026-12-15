@@ -137,8 +137,8 @@
         "required": false,
         "hidden": false,
         "presentable": false,
-        "min": 2000,
-        "max": 2035,
+        "min": 1920,
+        "max": 2025,
         "onlyInt": true
       },
       {

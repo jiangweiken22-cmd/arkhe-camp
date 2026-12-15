@@ -211,7 +211,7 @@ users = {
         ),
         select("role", ["kid", "mentor", "admin"], required=True),
         select("track", ["junior", "senior"]),
-        num("birth_year", min_=2000, max_=2035),
+        num("birth_year", min_=1920, max_=2025),
         rel("mentors", USERS, max_select=5),
         *TS,
     ],

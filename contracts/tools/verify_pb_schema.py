@@ -195,7 +195,7 @@ def main():
         assert s == 404, f"Kid B should not read Kid A project: HTTP {s}"
         s, _ = req(base, "GET", f"/api/collections/users/records/{kid_a}", token=tok_b)
         assert s == 404, f"Kid B should not read Kid A user: HTTP {s}"
-        print("RULE_OK [1/10]: 孩子 A/B 数据完全隔离")
+        print("RULE_OK [1/11]: 孩子 A/B 数据完全隔离")
 
         # 5.2 practice_transcript & panel_simulation 硬拦截（均返 HTTP 400）；合法 quote 放行
         s_bad, ev_bad = req(
@@ -242,7 +242,7 @@ def main():
             token=tok_a,
         )
         assert s == 200, f"valid quote failed: {s} {ev_ok}"
-        print(f"RULE_OK [2/10]: practice_transcript (HTTP {s_bad}) 与 panel_simulation (HTTP {s_bad_panel}) 硬拦截，真人 quote 正常写入")
+        print(f"RULE_OK [2/11]: practice_transcript (HTTP {s_bad}) 与 panel_simulation (HTTP {s_bad_panel}) 硬拦截，真人 quote 正常写入")
 
         # 5.3 共享导师队列防撞单
         s, _ = req(base, "PATCH", f"/api/collections/submissions/records/{sub_a['id']}", {"status": "submitted"}, token=tok_a)
@@ -264,7 +264,7 @@ def main():
         assert s == 200, f"mentor1 claim hand_raise failed: {s}"
         s, _ = req(base, "PATCH", f"/api/collections/hand_raises/records/{hr['id']}", {"status": "claimed", "claimed_by": m2}, token=tok_m2)
         assert s in (403, 404), f"mentor2 MUST NOT steal claimed hand_raise: HTTP {s}"
-        print("RULE_OK [3/10]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
+        print("RULE_OK [3/11]: 共享导师队列 submissions & hand_raises 防撞单验证通过")
 
         # 5.4 content_items（含 D6 lecture / range 类型）审定门禁
         s, c_ok = req(
@@ -320,7 +320,7 @@ def main():
         assert s == 200, f"mentor publish lecture failed: {s}"
         s, k_list2 = req(base, "GET", "/api/collections/content_items/records", token=tok_a)
         assert s == 200 and len(k_list2["items"]) == 1, f"kid should see 1 published item: {k_list2}"
-        print("RULE_OK [4/10]: content_items（含 lecture/range）孩子只读 published 与发布门槛验证通过")
+        print("RULE_OK [4/11]: content_items（含 lecture/range）孩子只读 published 与发布门槛验证通过")
 
         # 5.5 tutor_sessions hidden_card 隐藏且仅超级用户可写
         s, ts = req(
@@ -352,7 +352,7 @@ def main():
             token=tok_a,
         )
         assert s in (403, 404), f"kid MUST NOT write tutor_sessions: HTTP {s}"
-        print("RULE_OK [5/10]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
+        print("RULE_OK [5/11]: tutor_sessions 只读及 hidden_card 隐藏字段验证通过")
 
         # 5.6 D6 receipts：仅超级用户可写；token_hash 隐藏；孩子只能读自己的回执
         s_rc_kid, _ = req(
@@ -401,7 +401,7 @@ def main():
         assert s == 200 and "token_hash" not in rc_a, f"token_hash leaked or kid A cannot read own receipt: {s} {rc_a}"
         s, _ = req(base, "GET", f"/api/collections/receipts/records/{rc['id']}", token=tok_b)
         assert s in (403, 404), f"Kid B read Kid A receipt: HTTP {s}"
-        print("RULE_OK [6/10]: D6 receipts 仅超级用户可写、token_hash 隐藏、孩子隔离验证通过")
+        print("RULE_OK [6/11]: D6 receipts 仅超级用户可写、token_hash 隐藏、孩子隔离验证通过")
 
         # 5.7 D6 twins & predictions：锁定前可改，锁定后通过 API 修改必须返回 409！
         s, twin_a = req(
@@ -455,7 +455,7 @@ def main():
         assert s_409 == 409, f"Locked prediction modification MUST return 409, got HTTP {s_409}: {res_409}"
         s_iso, _ = req(base, "GET", f"/api/collections/predictions/records/{pred_a['id']}", token=tok_b)
         assert s_iso in (403, 404), f"Kid B read Kid A prediction: HTTP {s_iso}"
-        print(f"RULE_OK [7/10]: D6 twins & predictions 锁定后修改硬拦返回 HTTP {s_409} 验证通过")
+        print(f"RULE_OK [7/11]: D6 twins & predictions 锁定后修改硬拦返回 HTTP {s_409} 验证通过")
 
         # 5.8 D6 builds：仅超级用户写入（保证 CSP/安全检查不可绕过），孩子隔离可读
         s_bld_kid, _ = req(
@@ -493,7 +493,7 @@ def main():
         assert s == 200 and bld_a["id"] == bld["id"]
         s, _ = req(base, "GET", f"/api/collections/builds/records/{bld['id']}", token=tok_b)
         assert s in (403, 404), f"Kid B read Kid A build: HTTP {s}"
-        print("RULE_OK [8/10]: D6 builds 仅服务端写入与跨孩子隔离验证通过")
+        print("RULE_OK [8/11]: D6 builds 仅服务端写入与跨孩子隔离验证通过")
 
         # 5.9 C.5 panel_runs：创建、跨孩子隔离、锁定字段 409 防篡改、校准字段正常放行
         init_personas = [{"persona_id": "p1", "display_name": "精算小王", "try_prob": 0.4, "pay_prob": 0.15}]
@@ -560,7 +560,7 @@ def main():
         assert s_cal == 200 and pr_cal["status"] == "calibrated" and pr_cal["real_tested_count"] == 5, (
             f"panel_runs calibration update failed: {s_cal} {pr_cal}"
         )
-        print("RULE_OK [9/10]: C.5 panel_runs 隔离、6 字段 409 锁防篡改、键序等价不误报与实测校准放行通过")
+        print("RULE_OK [9/11]: C.5 panel_runs 隔离、6 字段 409 锁防篡改、键序等价不误报与实测校准放行通过")
 
         # 5.10 All-Hands P1：submissions -> stations 状态同步钩子（推进 submitted/returned/passed 且绝不倒退 passed）
         s_st_after_sub, st_rec_1 = req(base, "GET", f"/api/collections/stations/records/{st_a['id']}", token=tok_a)
@@ -623,7 +623,159 @@ def main():
         assert s_st_still_pass == 200 and st_rec_final["status"] == "passed", (
             f"passed station MUST NOT regress, got {st_rec_final}"
         )
-        print("RULE_OK [10/10]: submissions -> stations 状态同步钩子（submitted/returned/passed + passed 防回退）通过")
+        print("RULE_OK [10/11]: submissions -> stations 状态同步钩子（submitted/returned/passed + passed 防回退）通过")
+
+        # 5.11 成人出生年份（1985）自助注册、登录、建项、防自提 mentor 权限与跨用户隔离
+        # 5.11.1 超界出生年份与 7 位短密码被字段级校验拦截并返回详细 data.<field>
+        s_short_pw, res_short_pw = req(
+            base,
+            "POST",
+            "/api/collections/users/records",
+            {
+                "email": "adult_shortpw@test.local",
+                "password": "Short7!",
+                "passwordConfirm": "Short7!",
+                "name": "短密码测试",
+                "role": "kid",
+                "track": "senior",
+                "birth_year": 1985,
+            },
+        )
+        assert s_short_pw == 400 and "password" in (res_short_pw.get("data") or {}), (
+            f"7-char password MUST fail with data.password: {s_short_pw} {res_short_pw}"
+        )
+
+        s_bad_yr, res_bad_yr = req(
+            base,
+            "POST",
+            "/api/collections/users/records",
+            {
+                "email": "adult_badyear@test.local",
+                "password": "AdultPass123!",
+                "passwordConfirm": "AdultPass123!",
+                "name": "越界年份测试",
+                "role": "kid",
+                "track": "senior",
+                "birth_year": 1910,
+            },
+        )
+        assert s_bad_yr == 400 and "birth_year" in (res_bad_yr.get("data") or {}), (
+            f"birth_year=1910 MUST fail with data.birth_year: {s_bad_yr} {res_bad_yr}"
+        )
+
+        # 5.11.2 严禁自助注册自提 mentor / admin 权限
+        for forbidden_role in ("mentor", "admin"):
+            s_esc, res_esc = req(
+                base,
+                "POST",
+                "/api/collections/users/records",
+                {
+                    "email": f"adult_escalate_{forbidden_role}@test.local",
+                    "password": "AdultPass123!",
+                    "passwordConfirm": "AdultPass123!",
+                    "name": "越权测试",
+                    "role": forbidden_role,
+                    "track": "senior",
+                    "birth_year": 1985,
+                },
+            )
+            assert s_esc in (400, 403), (
+                f"self-register as {forbidden_role} MUST be blocked: {s_esc} {res_esc}"
+            )
+
+        # 5.11.3 成人出生年份（1985）以标准学习者身份自助注册 -> 登录 -> 建项/建站/建草稿
+        s_ad_reg, ad_user = req(
+            base,
+            "POST",
+            "/api/collections/users/records",
+            {
+                "email": "adult1985@test.local",
+                "password": "AdultPass123!",
+                "passwordConfirm": "AdultPass123!",
+                "name": "成年体验者Ken",
+                "role": "kid",
+                "track": "senior",
+                "birth_year": 1985,
+            },
+        )
+        assert s_ad_reg == 200 and ad_user["birth_year"] == 1985 and ad_user["role"] == "kid", (
+            f"adult self-register failed: {s_ad_reg} {ad_user}"
+        )
+
+        # 重复邮箱注册返回 HTTP 400 + data.email
+        s_dup, res_dup = req(
+            base,
+            "POST",
+            "/api/collections/users/records",
+            {
+                "email": "adult1985@test.local",
+                "password": "AdultPass123!",
+                "passwordConfirm": "AdultPass123!",
+                "name": "重复邮箱",
+                "role": "kid",
+                "track": "senior",
+                "birth_year": 1985,
+            },
+        )
+        assert s_dup == 400 and "email" in (res_dup.get("data") or {}), (
+            f"duplicate email MUST fail with data.email: {s_dup} {res_dup}"
+        )
+
+        s_ad_login, ad_auth = req(
+            base,
+            "POST",
+            "/api/collections/users/auth-with-password",
+            {"identity": "adult1985@test.local", "password": "AdultPass123!"},
+        )
+        assert s_ad_login == 200 and ad_auth.get("token"), f"adult login failed: {s_ad_login} {ad_auth}"
+        tok_ad = ad_auth["token"]
+        ad_id = ad_user["id"]
+
+        s_ad_proj, ad_proj = req(
+            base,
+            "POST",
+            "/api/collections/projects/records",
+            {"owner": ad_id, "title": "成年体验者Ken的创业项目", "current_station": 1, "status": "active"},
+            token=tok_ad,
+        )
+        assert s_ad_proj == 200, f"adult create project failed: {s_ad_proj} {ad_proj}"
+        s_ad_st, ad_st = req(
+            base,
+            "POST",
+            "/api/collections/stations/records",
+            {"project": ad_proj["id"], "station": 1, "status": "active", "return_count": 0, "hint_level_max": 0},
+            token=tok_ad,
+        )
+        assert s_ad_st == 200, f"adult create station failed: {s_ad_st} {ad_st}"
+        s_ad_sub, ad_sub = req(
+            base,
+            "POST",
+            "/api/collections/submissions/records",
+            {
+                "owner": ad_id,
+                "station": ad_st["id"],
+                "version": 1,
+                "template_id": "tpl-s1-senior",
+                "template_version": "0.1.0",
+                "content": {"problem": "社区咖啡店早高峰排队久"},
+                "status": "draft",
+            },
+            token=tok_ad,
+        )
+        assert s_ad_sub == 200, f"adult create submission failed: {s_ad_sub} {ad_sub}"
+
+        # 5.11.4 跨用户隔离：成人账号绝对不可读取孩子 A 的账号/项目/提交/证据，且孩子 A 不可读成人项目
+        for path in (
+            f"/api/collections/users/records/{kid_a}",
+            f"/api/collections/projects/records/{proj_a['id']}",
+            f"/api/collections/submissions/records/{sub_a['id']}",
+            f"/api/collections/evidence/records/{ev_ok['id']}",
+        ):
+            s_iso, _ = req(base, "GET", path, token=tok_ad)
+            assert s_iso in (403, 404), f"Adult user MUST NOT read Kid A resource {path}: HTTP {s_iso}"
+        s_kid_iso, _ = req(base, "GET", f"/api/collections/projects/records/{ad_proj['id']}", token=tok_a)
+        assert s_kid_iso in (403, 404), f"Kid A MUST NOT read Adult project: HTTP {s_kid_iso}"
+        print("RULE_OK [11/11]: 成人出生年份(1985)自助注册、登录、建项、防自提 mentor 权限与跨用户隔离验证通过")
 
         print("ALL POCKETBASE IMPORT & RUNTIME RULE CHECKS PASSED")
     finally:

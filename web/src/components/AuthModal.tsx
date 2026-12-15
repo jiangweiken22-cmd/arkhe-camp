@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
 import type { Track } from '@contracts/tutor-api';
 import { TRACK_CONFIGS } from '@/config/tracks';
-import { loginPocketBase, registerPocketBase } from '@/services/pb';
+import {
+  formatPocketBaseError,
+  isPocketBaseHttpError,
+  loginPocketBase,
+  registerPocketBase,
+} from '@/services/pb';
 import type { UserAccount } from '@/types/domain';
 
 export interface AuthModalProps {
@@ -10,98 +15,191 @@ export interface AuthModalProps {
   onAuthenticated: (user: UserAccount) => void | Promise<void>;
 }
 
+const MIN_BIRTH_YEAR = 1920;
+const MAX_BIRTH_YEAR = 2025;
+const MIN_PASSWORD_LENGTH = 8;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const TRACK_OPTIONS = Object.values(TRACK_CONFIGS);
+
+function inferTrackByBirthYear(year: number): Track {
+  const currentYear = new Date().getFullYear();
+  return currentYear - year >= 13 ? 'senior' : 'junior';
+}
+
+function formatTrackOptionLabel(track: Track): string {
+  if (track === 'junior') {
+    return '探索模式（9–12 岁）';
+  }
+  return '工作室模式（13 岁及以上 / 成人适用）';
+}
 
 export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose, onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [birthYear, setBirthYear] = useState(2013);
+  const [birthYearInput, setBirthYearInput] = useState('2013');
   const [track, setTrack] = useState<Track>('senior');
+  const [trackManuallyChosen, setTrackManuallyChosen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [duplicateEmailHint, setDuplicateEmailHint] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  const parsedBirthYear = /^\d{4}$/.test(birthYearInput.trim())
+    ? Number(birthYearInput.trim())
+    : Number.NaN;
+  const isBirthYearValid =
+    Number.isInteger(parsedBirthYear) &&
+    parsedBirthYear >= MIN_BIRTH_YEAR &&
+    parsedBirthYear <= MAX_BIRTH_YEAR;
+  const currentYear = new Date().getFullYear();
+  const isAdultYear = isBirthYearValid && currentYear - parsedBirthYear >= 18;
+
+  const switchMode = (nextMode: 'login' | 'register') => {
+    setMode(nextMode);
+    setError(null);
+    setDuplicateEmailHint(false);
+  };
+
+  const handleBirthYearChange = (raw: string) => {
+    setBirthYearInput(raw);
+    const trimmed = raw.trim();
+    if (/^\d{4}$/.test(trimmed)) {
+      const yr = Number(trimmed);
+      if (yr >= MIN_BIRTH_YEAR && yr <= MAX_BIRTH_YEAR) {
+        if (!trackManuallyChosen) {
+          setTrack(inferTrackByBirthYear(yr));
+        }
+      }
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setBusy(true);
-    try {
-      if (mode === 'login') {
+    setDuplicateEmailHint(false);
+
+    const trimmedEmail = email.trim();
+
+    if (mode === 'login') {
+      if (!trimmedEmail) {
+        setError('请输入邮箱地址');
+        return;
+      }
+      if (!EMAIL_RE.test(trimmedEmail)) {
+        setError('邮箱格式不正确，请检查后再试');
+        return;
+      }
+      if (!password) {
+        setError('请输入登录密码');
+        return;
+      }
+
+      setBusy(true);
+      try {
         try {
-          const auth = await loginPocketBase(email.trim(), password);
+          const auth = await loginPocketBase(trimmedEmail, password);
           const rec = auth.record as Record<string, unknown>;
           await onAuthenticated({
             id: String(rec.id),
             email: String(rec.email),
-            name: String(rec.name || email.split('@')[0]),
+            name: String(rec.name || trimmedEmail.split('@')[0]),
             role: (rec.role as UserAccount['role']) || 'kid',
             track: (rec.track as Track) || 'senior',
-            birth_year: Number(rec.birth_year || 2013),
+            birth_year: rec.birth_year ? Number(rec.birth_year) : undefined,
           });
           onClose();
           return;
         } catch (err) {
-          if (pbOnline) {
-            setError(err instanceof Error ? `登录失败：${err.message}` : '邮箱或密码不正确');
-            return;
-          }
-          // 仅在无运行中的 PocketBase 时允许离线本地账号体验
-          if (!email.trim()) {
-            setError('请输入邮箱地址');
+          const formatted = formatPocketBaseError(err, 'login');
+          const canOfflineFallback =
+            import.meta.env.VITE_DEMO_CONTENT === '1' &&
+            !pbOnline &&
+            !isPocketBaseHttpError(err) &&
+            Boolean(formatted.isNetworkError);
+          if (!canOfflineFallback) {
+            setError(formatted.message);
             return;
           }
           await onAuthenticated({
             id: `local-${Date.now()}`,
-            email: email.trim(),
-            name: email.split('@')[0] || '新同学',
+            email: trimmedEmail,
+            name: trimmedEmail.split('@')[0] || '新用户',
             role: 'kid',
             track,
-            birth_year: birthYear,
+            birth_year: isBirthYearValid ? parsedBirthYear : 2013,
           });
           onClose();
           return;
         }
-      } else {
-        if (!name.trim() || !email.trim() || password.length < 6) {
-          setError('请填写姓名、邮箱和至少 6 位密码');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // 注册模式前置友好中文校验
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      setError('请填写姓名或昵称');
+      return;
+    }
+    if (!trimmedEmail || !EMAIL_RE.test(trimmedEmail)) {
+      setError('请填写正确的邮箱地址');
+      return;
+    }
+    if (!isBirthYearValid) {
+      setError(`出生年份需在 ${MIN_BIRTH_YEAR}–${MAX_BIRTH_YEAR} 年之间`);
+      return;
+    }
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`密码至少需要 ${MIN_PASSWORD_LENGTH} 位字符（当前 ${password.length} 位）`);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      try {
+        const auth = await registerPocketBase({
+          email: trimmedEmail,
+          password,
+          name: trimmedName,
+          role: 'kid',
+          track,
+          birth_year: parsedBirthYear,
+        });
+        const rec = auth.record as Record<string, unknown>;
+        await onAuthenticated({
+          id: String(rec.id),
+          email: String(rec.email),
+          name: String(rec.name || trimmedName),
+          role: 'kid',
+          track: (rec.track as Track) || track,
+          birth_year: rec.birth_year ? Number(rec.birth_year) : parsedBirthYear,
+        });
+        onClose();
+        return;
+      } catch (err) {
+        const formatted = formatPocketBaseError(err, 'register');
+        const canOfflineFallback =
+          import.meta.env.VITE_DEMO_CONTENT === '1' &&
+          !pbOnline &&
+          !isPocketBaseHttpError(err) &&
+          Boolean(formatted.isNetworkError);
+        if (!canOfflineFallback) {
+          setError(formatted.message);
+          setDuplicateEmailHint(Boolean(formatted.isDuplicateEmail));
           return;
         }
-        try {
-          const auth = await registerPocketBase({
-            email: email.trim(),
-            password,
-            name: name.trim(),
-            role: 'kid',
-            track,
-            birth_year: birthYear,
-          });
-          const rec = auth.record as Record<string, unknown>;
-          await onAuthenticated({
-            id: String(rec.id),
-            email: String(rec.email),
-            name: String(rec.name),
-            role: 'kid',
-            track,
-            birth_year: birthYear,
-          });
-          onClose();
-          return;
-        } catch (err) {
-          if (pbOnline) {
-            setError(err instanceof Error ? `注册失败：${err.message}` : '注册失败，请检查输入');
-            return;
-          }
-          await onAuthenticated({
-            id: `local-kid-${Date.now()}`,
-            email: email.trim(),
-            name: name.trim(),
-            role: 'kid',
-            track,
-            birth_year: birthYear,
-          });
-          onClose();
-        }
+        await onAuthenticated({
+          id: `local-kid-${Date.now()}`,
+          email: trimmedEmail,
+          name: trimmedName,
+          role: 'kid',
+          track,
+          birth_year: parsedBirthYear,
+        });
+        onClose();
       }
     } finally {
       setBusy(false);
@@ -122,20 +220,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
           <button
             type="button"
             className={`btn btn-sm ${mode === 'login' ? 'btn-ink' : 'btn-outline'}`}
-            onClick={() => setMode('login')}
+            onClick={() => switchMode('login')}
+            data-testid="auth-tab-login"
           >
             登录
           </button>
           <button
             type="button"
             className={`btn btn-sm ${mode === 'register' ? 'btn-ink' : 'btn-outline'}`}
-            onClick={() => setMode('register')}
+            onClick={() => switchMode('register')}
+            data-testid="auth-tab-register"
           >
-            注册新同学
+            注册新账号
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+        >
           {mode === 'register' && (
             <>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -145,39 +249,61 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                   className="field-input"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="比如：林小满"
+                  placeholder="比如：林小满 或 Ken"
+                  data-testid="auth-name-input"
                   required
                 />
               </label>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span className="xs muted">出生年份</span>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                  gap: 10,
+                }}
+              >
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                  <span className="xs muted">出生年份（{MIN_BIRTH_YEAR}–{MAX_BIRTH_YEAR}）</span>
                   <input
                     type="number"
-                    className="field-input"
-                    min={2009}
-                    max={2019}
-                    value={birthYear}
-                    onChange={(e) => setBirthYear(Number(e.target.value))}
+                    className="field-input num"
+                    style={{ width: '100%', minWidth: 0 }}
+                    min={MIN_BIRTH_YEAR}
+                    max={MAX_BIRTH_YEAR}
+                    step={1}
+                    value={birthYearInput}
+                    onChange={(e) => handleBirthYearChange(e.target.value)}
+                    placeholder="如 1985 或 2013"
+                    data-testid="auth-birth-year-input"
                   />
                 </label>
 
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
                   <span className="xs muted">初始工作台档位</span>
                   <select
                     className="field-input"
+                    style={{ width: '100%', minWidth: 0 }}
                     value={track}
-                    onChange={(e) => setTrack(e.target.value as Track)}
+                    onChange={(e) => {
+                      setTrack(e.target.value as Track);
+                      setTrackManuallyChosen(true);
+                    }}
+                    data-testid="auth-track-select"
                   >
                     {TRACK_OPTIONS.map((cfg) => (
                       <option key={cfg.track} value={cfg.track}>
-                        {cfg.label}（{cfg.age_range.min}–{cfg.age_range.max} 岁）
+                        {formatTrackOptionLabel(cfg.track)}
                       </option>
                     ))}
                   </select>
                 </label>
               </div>
+
+              <span className="xs muted" data-testid="auth-track-hint">
+                {isAdultYear
+                  ? '欢迎成人体验者：已默认推荐「工作室模式」，完整开放工作台与 AI 造物台，也可手动切换。'
+                  : '支持 9–15 岁青少年与成人学习体验，注册后即可自动创建个人工作台项目。'}
+              </span>
             </>
           )}
 
@@ -188,26 +314,67 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
               className="field-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="kid@yuandian.local"
+              placeholder="name@example.com"
               data-testid="auth-email-input"
               required
             />
           </label>
 
           <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span className="xs muted">密码</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="xs muted">密码</span>
+              {mode === 'register' && (
+                <span className="xs muted" data-testid="auth-password-hint">
+                  {password.length === 0
+                    ? `至少 ${MIN_PASSWORD_LENGTH} 位字符`
+                    : password.length < MIN_PASSWORD_LENGTH
+                      ? `还差 ${MIN_PASSWORD_LENGTH - password.length} 位（至少 ${MIN_PASSWORD_LENGTH} 位）`
+                      : `已满 ${password.length} 位，符合要求`}
+                </span>
+              )}
+            </div>
             <input
               type="password"
               className="field-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="至少 6 位"
+              placeholder={mode === 'register' ? `至少 ${MIN_PASSWORD_LENGTH} 位密码` : '请输入登录密码'}
+              minLength={mode === 'register' ? MIN_PASSWORD_LENGTH : undefined}
               data-testid="auth-password-input"
               required
             />
           </label>
 
-          {error && <div className="chip chip-caution" data-testid="auth-error">{error}</div>}
+          {error && (
+            <div
+              className="chip chip-caution"
+              role="alert"
+              data-testid="auth-error"
+              style={{
+                whiteSpace: 'normal',
+                borderRadius: 'var(--r-btn)',
+                padding: '8px 12px',
+                lineHeight: 1.5,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
+              }}
+            >
+              <span>{error}</span>
+              {duplicateEmailHint && mode === 'register' && (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => switchMode('login')}
+                  data-testid="auth-switch-login-btn"
+                >
+                  去登录
+                </button>
+              )}
+            </div>
+          )}
 
           <button type="submit" className="btn btn-primary" disabled={busy} data-testid="auth-submit-btn">
             {busy ? '处理中…' : mode === 'login' ? '登录进入工作台' : '完成注册并建项'}
