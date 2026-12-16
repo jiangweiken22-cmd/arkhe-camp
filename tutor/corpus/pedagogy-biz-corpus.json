@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated_at": "2026-12-16",
-  "description": "源点少年工作台 D10 六维权威教研、经管创业理论、青少年微创业案例与智能体 RSI 知识语料库",
+  "description": "源点少年工作台 D10 六维权威教研、经管创业理论、青少年微创业案例与智能体 RSI 融合知识语料库（整合全网六维调研去重补给）",
   "pillars": [
     "open_tutor_systems",
     "ai_literacy_training",
@@ -2296,6 +2296,942 @@
       "counter_case": "学生选题“解决全球气候变暖与城市交通拥堵”，无法现场取证也找不到具体访谈对象，第一站就陷入空谈停滞。",
       "socratic_question": "如果现在拿手机或画本去现场，你在今天放学前能拍到哪一张照片，一眼就能让别人看出“这里真的很麻烦”？",
       "source_citation": "Stanford d.school (Hasso Plattner Institute of Design). Bootcamp Bootleg: Empathy & Field Observation."
+    },
+    {
+      "id": "corpus-ext-tutor-socratteach-67",
+      "pillar": "open_tutor_systems",
+      "title": "苏格拉底式启发提问：用追问帮学生说出自己的理由",
+      "stations": [
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "socratic",
+        "open_tutor",
+        "formative_feedback",
+        "anti_ghostwrite"
+      ],
+      "keywords": [
+        "老师老直接讲答案",
+        "我想要问题不要结论",
+        "不知道自己在想什么",
+        "不会就卡住",
+        "不知道从哪开始",
+        "苏格拉底",
+        "只提问",
+        "启发提问",
+        "说出理由",
+        "不要直接给结论",
+        "SocratTeachLLM"
+      ],
+      "theory_anchor": "SocratTeachLLM（Hugging Face，LoRA 微调 GLM4-9B Chat）· 苏格拉底式启发提问",
+      "junior_guidance": "有人不停地问你好问题不是为难你——是在帮你想出自己的答案。",
+      "senior_guidance": "苏格拉底式导师只给启发问题与形成性反馈，不替学生下结论；逐步检查学生能不能说出理由。",
+      "counter_case": "反例：他问一句我就只回「不知道」。 正例：我试着说出理由，被追问一遍后自己改了。",
+      "socratic_question": "如果只能用一句话说出你的理由，你会怎么说？",
+      "source_citation": "SocratTeachLLM — Hugging Face ulises-c/SocratTeachLLM"
+    },
+    {
+      "id": "corpus-ext-tutor-scorpio-68",
+      "pillar": "open_tutor_systems",
+      "title": "可验证追问护栏：先问假设与证据，拦截越界给答案",
+      "stations": [
+        1,
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "socratic",
+        "guardrail",
+        "scaffolding",
+        "anti_ghostwrite"
+      ],
+      "keywords": [
+        "他直接告诉我答案了",
+        "分不清是提示还是答案",
+        "聊着聊着偏题",
+        "不会就卡住",
+        "不知道从哪开始",
+        "直接告诉我答案",
+        "提示还是答案",
+        "偏题",
+        "追问护栏",
+        "Scorpio",
+        "推理规则"
+      ],
+      "theory_anchor": "Scorpio: A Verifiable Framework for Enforcing Socratic Scaffolding（推理时规则层）",
+      "junior_guidance": "好的 AI 老师先不给结论，只问你自己怎么想；发现它直接给答案就提醒它只提问。",
+      "senior_guidance": "推理时规则层强制 Socratic 脚手架：先问假设、证据、推理链再揭示；越界给结论要被拦截。",
+      "counter_case": "反例：AI 一下把完整解法说完，我只能照着抄。 正例：我请它先只追问，等我说完再让它检查。",
+      "socratic_question": "它是先问你，还是先告诉你？把欠你的那个问题要回来。",
+      "source_citation": "Scorpio: A Verifiable Framework for Enforcing Socratic Scaffolding in Physics LLMs (Zenodo 2026); github.com/RushilMahadevu/scorpio-research-artifacts"
+    },
+    {
+      "id": "corpus-ext-tutor-freecanvas-69",
+      "pillar": "open_tutor_systems",
+      "title": "便利贴式敏捷商业画布：撕改重贴不怕写错",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "bmc",
+        "lean_canvas",
+        "iteration",
+        "canvas_blank"
+      ],
+      "keywords": [
+        "画布空白不敢下笔",
+        "写完不敢改",
+        "怕一改全乱",
+        "不会就卡住",
+        "不知道从哪开始",
+        "画布空白",
+        "不敢下笔",
+        "便利贴",
+        "freecanvas",
+        "画布迭代"
+      ],
+      "theory_anchor": "harishkotra/freecanvas（本地 Lean Canvas 便签应用）· Lean Canvas CC BY-SA 3.0",
+      "junior_guidance": "先用便利贴写，每块一张；贴错撕下来重贴就好，画布不是试卷。",
+      "senior_guidance": "把 Lean Canvas 九块当可拖动便签：一块一张、可随时重排、自动保存版本；先写假设不写作文。",
+      "counter_case": "反例：一次写完交差，再也不改。 正例：第 1 周写 9 张便签，第 2 周撕掉 3 张换成访谈原话。",
+      "socratic_question": "哪一张便签你现在最想撕掉？为什么？",
+      "source_citation": "github.com/harishkotra/freecanvas (Lean Canvas 内容需遵守 CC BY-SA 3.0)"
+    },
+    {
+      "id": "corpus-ext-tutor-leancanvasai-70",
+      "pillar": "open_tutor_systems",
+      "title": "AI 一键画布反面警示：写得漂亮不等于生意成立",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "bmc",
+        "lean_canvas",
+        "anti_ghostwrite",
+        "evidence_grounding"
+      ],
+      "keywords": [
+        "让 AI 把画布填好了",
+        "AI 给的全是标准答案",
+        "不知道怎么证明",
+        "不会就卡住",
+        "不知道从哪开始",
+        "一键生成画布",
+        "AI填画布",
+        "假完美",
+        "leancanvasai",
+        "画布没证据",
+        "凭什么成立"
+      ],
+      "theory_anchor": "SidU/leancanvasai（AI 一键 Lean Canvas）· 反面参照",
+      "junior_guidance": "AI 帮你把画布填得漂亮，不等于你的生意成立；每一格问它凭啥。",
+      "senior_guidance": "AI 一键生成 Lean Canvas 是反模式：九格没有一条真实证据。把每格改写成验证卡，写证伪红线。",
+      "counter_case": "反例：把 AI 生成的画布直接当作业交。 正例：AI 初稿只当假设清单，挑一格去访谈回来改。",
+      "socratic_question": "这一格是 AI 猜的，还是谁亲眼见过？",
+      "source_citation": "github.com/SidU/leancanvasai (AI Lean Canvas generator, 反面教材); Strategyzer Testing Business Ideas"
+    },
+    {
+      "id": "corpus-ext-ai-or-not-ai-71",
+      "pillar": "ai_literacy_training",
+      "title": "分辨真 AI 与普通程序：先认清边界再动手设计",
+      "stations": [
+        1,
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "demystify",
+        "mit_raise",
+        "stanford_craft"
+      ],
+      "keywords": [
+        "什么都叫AI",
+        "分不清哪个是AI",
+        "觉得AI很神秘",
+        "对AI一知半解",
+        "学过就忘",
+        "算不算AI",
+        "是不是AI",
+        "按按钮",
+        "判断依据",
+        "Day of AI",
+        "AI or not AI"
+      ],
+      "theory_anchor": "MIT RAISE Day of AI · 'AI or not AI?'（Stanford CRAFT 也有同类活动）",
+      "junior_guidance": "先给身边的东西分分类：哪个像 AI 在动脑，哪个只是按按钮。",
+      "senior_guidance": "用「AI／非 AI／边界」三栏给日常技术分类并说理由，讨论为什么没有标准答案。",
+      "counter_case": "反例：凡是带电的都算 AI。 正例：自动门、计算器、推荐算法分三栏写并说出依据。",
+      "socratic_question": "你为什么觉得它算 AI？换一条判据还成立吗？",
+      "source_citation": "MIT RAISE Day of AI; Stanford CRAFT 'AI or not AI?' https://craft.stanford.edu/resource/ai-or-not-ai/"
+    },
+    {
+      "id": "corpus-ext-ai-daily-break-72",
+      "pillar": "ai_literacy_training",
+      "title": "故意考倒 AI：通过找错实验看清模型能力边界",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "fault_finding",
+        "hallucination",
+        "mit_raise"
+      ],
+      "keywords": [
+        "AI 像魔法一样",
+        "不知道 AI 会出错",
+        "不敢问蠢问题",
+        "对AI一知半解",
+        "学过就忘",
+        "把AI弄错",
+        "AI错在哪",
+        "找错测试",
+        "露出马脚",
+        "DAILy",
+        "不是万能"
+      ],
+      "theory_anchor": "MIT RAISE · DAILy (Developing AI Literacy) 课程",
+      "junior_guidance": "故意把 AI 弄错一次，看看它错在哪，你就知道它不是神仙。",
+      "senior_guidance": "DAILy 主张动手造/测一个会犯错的模型：找偏例、记录错因、再改设计——过程重于结果。",
+      "counter_case": "反例：AI 说啥我都信。 正例：我故意问了它一个没见过的题，抓到它编答案。",
+      "socratic_question": "你做了什么测试，让它露出马脚？",
+      "source_citation": "MIT RAISE, Day of AI / DAILy — raise.mit.edu; dayofai.org"
+    },
+    {
+      "id": "corpus-ext-ai-five-big-ideas-73",
+      "pillar": "ai_literacy_training",
+      "title": "AI 五大核心观念：感知、推理、学习、互动与社会影响",
+      "stations": [
+        2,
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "ai4k12",
+        "mental_model",
+        "societal_impact"
+      ],
+      "keywords": [
+        "AI 有哪几块知识",
+        "只会用不懂为什么",
+        "不知道还有什么可学",
+        "对AI一知半解",
+        "学过就忘",
+        "五大观念",
+        "AI4K12",
+        "会看会听",
+        "社会影响",
+        "AI怎么工作",
+        "拆解AI"
+      ],
+      "theory_anchor": "AI4K12 · Five Big Ideas in AI（五大观念）",
+      "junior_guidance": "AI 有五个大话题：会看会听、会想、会学、会聊、对社会的影响。",
+      "senior_guidance": "AI4K12 五大观念：感知、表征与推理、学习、自然交互、社会影响——用它给每张卡标注覆盖到哪一块。",
+      "counter_case": "反例：只学怎么下提示词。 正例：我给每个项目标上它用到了五大观念里的哪两块。",
+      "socratic_question": "这件事该归到五大观念里的哪一块？",
+      "source_citation": "AI4K12 Guidelines — https://ai4k12.org"
+    },
+    {
+      "id": "corpus-ext-ai-codedotorg-discoveries-74",
+      "pillar": "ai_literacy_training",
+      "title": "数据找规律与样本偏差：喂的例子歪了结果就歪",
+      "stations": [
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "bias",
+        "training_data",
+        "code_org"
+      ],
+      "keywords": [
+        "AI 怎么学会的",
+        "为什么总推我喜欢的",
+        "不懂训练数据",
+        "对AI一知半解",
+        "学过就忘",
+        "写死规则",
+        "例子歪了",
+        "样本缺了谁",
+        "数据规律",
+        "Code.org",
+        "AI Discoveries"
+      ],
+      "theory_anchor": "Code.org · AI Discoveries（中学段 AI 素养课程）",
+      "junior_guidance": "AI 不是被写死规则，是看很多例子后自己找规律——例子歪了它就歪。",
+      "senior_guidance": "Code.org AI Discoveries 强调用数据训练/检验模型：变输入看输出，记录哪些数据会带来偏见。",
+      "counter_case": "反例：以为 AI 什么都知道。 正例：我换两种数据喂它，看推荐结果怎么变。",
+      "socratic_question": "你喂它的例子里，还缺哪一类人？",
+      "source_citation": "Code.org AI Foundations / AI Discoveries — https://code.org/zh-Hans"
+    },
+    {
+      "id": "corpus-ext-ai-codedotorg-decisions-75",
+      "pillar": "ai_literacy_training",
+      "title": "动手拆解 AI 猜答案：预测靠见过的例子而非魔法",
+      "stations": [
+        1,
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "prediction",
+        "junior_friendly",
+        "code_org"
+      ],
+      "keywords": [
+        "不知道 AI 怎么判断",
+        "它怎么猜的",
+        "为什么它认错了",
+        "对AI一知半解",
+        "学过就忘",
+        "AI怎么猜",
+        "预测模型",
+        "见过这样的题",
+        "不是魔法",
+        "动手预测",
+        "Code.org"
+      ],
+      "theory_anchor": "Code.org · How AI Makes Decisions（3–5 年级动手预测数据模型）",
+      "junior_guidance": "AI 像用一堆积木猜答案：多看几个例子，它就猜得像一点。",
+      "senior_guidance": "用简单预测模型做动手活动：给一组特征猜结果，比较「训练见过的」和「没见过的题」。",
+      "counter_case": "反例：以为它一眼就看穿。 正例：我改了几个猜测规则，它这次猜错了。",
+      "socratic_question": "它猜对是因为聪明，还是因为见过这样的题？",
+      "source_citation": "Code.org, How AI Makes Decisions (grades 3-5) — code.org"
+    },
+    {
+      "id": "corpus-ext-ai-unesco-ethics-76",
+      "pillar": "ai_literacy_training",
+      "title": "AI 作品影响核查：发布前先问会不会让谁不舒服",
+      "stations": [
+        3,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_literacy",
+        "ethics",
+        "unesco",
+        "human_agency"
+      ],
+      "keywords": [
+        "只想着做作品",
+        "没想过对别人有什么影响",
+        "不懂AI伦理",
+        "对AI一知半解",
+        "学过就忘",
+        "会不会让人不舒服",
+        "隐私",
+        "安全边界",
+        "影响到谁",
+        "UNESCO",
+        "AI伦理"
+      ],
+      "theory_anchor": "UNESCO · AI Competency Framework for Students (2024)",
+      "junior_guidance": "做 AI 小作品前问一句：它会不会让谁不舒服？怎么改？",
+      "senior_guidance": "UNESCO 学生 AI 能力框架：以人为本的心态、AI 伦理、AI 技术与应用、AI 系统设计四维，各分理解/应用/创造三级。",
+      "counter_case": "反例：只谈功能不谈谁受影响。 正例：我的作品多了一页「谁会被影响、怎么补救」。",
+      "socratic_question": "这个作品会影响到身边哪些人？如果有人觉得不舒服，你打算怎么改？",
+      "source_citation": "UNESCO, AI competency framework for students (2024) — https://www.unesco.org/en/articles/ai-competency-framework-students"
+    },
+    {
+      "id": "corpus-ext-ai-anti-ghostwrite-evidence-77",
+      "pillar": "ai_literacy_training",
+      "title": "AI 辅助与代写分界线：作品里必须留存本人证据",
+      "stations": [
+        3,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "anti_ghostwrite",
+        "evidence_grounding",
+        "stanford_craft",
+        "ai_literacy"
+      ],
+      "keywords": [
+        "让AI帮我写整篇",
+        "抄一段交上去",
+        "反正老师看不出",
+        "对AI一知半解",
+        "学过就忘",
+        "AI代写",
+        "算不算自己做",
+        "交卷",
+        "可核证据",
+        "过程记录",
+        "自己想的"
+      ],
+      "theory_anchor": "国内生成式 AI 实训高频反例 · AI 代写 vs 可核证据",
+      "junior_guidance": "AI 可以帮你提笔，但不能替你交卷；作品里得有你自己的证据。",
+      "senior_guidance": "课堂反例：一键生成海报/论文当作品。改为「AI 过程留痕 + 可复核证据」：记录提示、版本与真人反馈。",
+      "counter_case": "反例：整篇让 AI 写好，一个字不改。 正例：我让 AI 给 2 版，留下四版改法和自己的决定。",
+      "socratic_question": "这份作品里，哪一句话能指出是你自己想的？",
+      "source_citation": "常见生成式 AI 教学反例；参照 Stanford CRAFT 过程重于结果原则"
+    },
+    {
+      "id": "corpus-ext-univ-mollick-tutor-78",
+      "pillar": "university_ai_pedagogy",
+      "title": "单步讲解老师角色：一次只学一小步并立刻动手复述",
+      "stations": [
+        2,
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "mollick",
+        "scaffolding",
+        "self_explanation",
+        "active_learning"
+      ],
+      "keywords": [
+        "不会就问它",
+        "它讲得太快",
+        "我听懂了不会做",
+        "学了用不上",
+        "不知道怎么验证",
+        "一次讲一小步",
+        "马上自己练",
+        "用自己的话复述",
+        "AI-Tutor",
+        "Assigning AI",
+        "听懂了不会做"
+      ],
+      "theory_anchor": "Mollick & Mollick (2023) Assigning AI · AI-Tutor",
+      "junior_guidance": "把它当只会讲一步的老师：一次只问一小步，听懂了马上自己练。",
+      "senior_guidance": "AI-Tutor 提示：一次只解释一个概念/一道步骤，解释完必出 1 道轻量自测；不继续讲先看你做完。",
+      "counter_case": "反例：把它当自动播放的课。 正例：听完 1 段我停下来做 1 题，做对再继续。",
+      "socratic_question": "刚才那个概念，用你自己的话再说一遍？",
+      "source_citation": "Mollick & Mollick, Assigning AI: Seven Approaches for Students, with Prompts (arXiv:2306.10052)"
+    },
+    {
+      "id": "corpus-ext-univ-mollick-mentor-79",
+      "pillar": "university_ai_pedagogy",
+      "title": "战略顾问角色：帮看反面代价，最终拍板留给自己",
+      "stations": [
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "mollick",
+        "decision_making",
+        "pitch",
+        "human_agency"
+      ],
+      "keywords": [
+        "不知道怎么选方向",
+        "想有人给点经验",
+        "怕自己选错",
+        "学了用不上",
+        "不知道怎么验证",
+        "怎么选路线",
+        "最坏会怎样",
+        "AI-Mentor",
+        "路演权衡",
+        "自己拿主意",
+        "备选方案"
+      ],
+      "theory_anchor": "Mollick & Mollick (2023) · AI-Mentor",
+      "junior_guidance": "老前辈给的是经验和好问题，主意得你自己拿。",
+      "senior_guidance": "AI-Mentor 提供长期视角、走法与反面案例，但明说这是建议不是答案；最后让学生写下自己的判断依据。",
+      "counter_case": "反例：AI 说选 A 我就选 A。 正例：它给了两条路的利弊，我写下我为什么选这条。",
+      "socratic_question": "如果走另一条路，最坏会怎样？",
+      "source_citation": "Assigning AI · AI-Mentor (arXiv:2306.10052)"
+    },
+    {
+      "id": "corpus-ext-univ-mollick-simulator-80",
+      "pillar": "university_ai_pedagogy",
+      "title": "模拟演练角色：先和虚拟用户排练，但绝不当真证据",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "mollick",
+        "roleplay",
+        "simulation_boundary",
+        "evidence_grounding"
+      ],
+      "keywords": [
+        "没人陪我练访谈",
+        "不知道真人怎么想",
+        "一开口就忘词",
+        "学了用不上",
+        "不知道怎么验证",
+        "假用户排练",
+        "模拟不算证据",
+        "AI-Simulator",
+        "练完问真人",
+        "排练边界",
+        "真人说过吗"
+      ],
+      "theory_anchor": "Mollick & Mollick (2023) · AI-Simulator",
+      "junior_guidance": "先和假用户练一遍，再去问真人——练得再多也不能当证据。",
+      "senior_guidance": "AI-Simulator 用于低风险演练（访谈、砍价、路演），须明说是模拟；真实现场原话与回执才算证据。",
+      "counter_case": "反例：跟 AI 练完就说用户都同意。 正例：练完把最扎心的问题带去问 3 个真人。",
+      "socratic_question": "这是 AI 猜的，还是真人说过的？",
+      "source_citation": "Assigning AI · AI-Simulator (arXiv:2306.10052)"
+    },
+    {
+      "id": "corpus-ext-univ-cmu-cognitive-tutor-81",
+      "pillar": "university_ai_pedagogy",
+      "title": "步骤级错因追踪：说清卡在哪一步比背标准答案更关键",
+      "stations": [
+        2,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "cmu_learnlab",
+        "debugging",
+        "metacognition",
+        "scaffolding"
+      ],
+      "keywords": [
+        "错了不知道为什么",
+        "总在同一个坑上摔",
+        "老师讲完就忘",
+        "学了用不上",
+        "不知道怎么验证",
+        "错在哪一步",
+        "只记答案",
+        "步骤追踪",
+        "Cognitive Tutor",
+        "LearnLab",
+        "下次不摔"
+      ],
+      "theory_anchor": "CMU LearnLab / PSLC · Cognitive Tutor（model tracing + 反馈/帮助/反思对话）",
+      "junior_guidance": "错的时候别只记答案——把错在哪一步说出来，下次才不摔。",
+      "senior_guidance": "认知导师三步：反馈（错在哪）、帮助（提示）、反思对话（为什么）；追踪学步不只看最终答案。",
+      "counter_case": "反例：只看总分和排名。 正例：我把错的那一步圈出来，再说出我误以为的是什么。",
+      "socratic_question": "你是卡在哪一步，还是把哪一条当成了对的？",
+      "source_citation": "CMU LearnLab / PSLC, Koedinger cognitive tutor approach — https://learnlab.org"
+    },
+    {
+      "id": "corpus-ext-univ-stanford-hai-critique-82",
+      "pillar": "university_ai_pedagogy",
+      "title": "批判性核验 AI 结论：先问凭什么这么说再采纳",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "stanford_hai",
+        "critical_thinking",
+        "hallucination",
+        "evidence_grounding"
+      ],
+      "keywords": [
+        "AI 说的一定对",
+        "不想验证它",
+        "不会问凭什么",
+        "学了用不上",
+        "不知道怎么验证",
+        "先别点头",
+        "凭什么这么说",
+        "核查一条",
+        "Stanford HAI",
+        "批判性评价",
+        "验证AI结论"
+      ],
+      "theory_anchor": "Stanford HAI AI Literacy Framework · 批判性评价与设计",
+      "junior_guidance": "看到 AI 的答案先别点头，问一句：它凭什么这么说？",
+      "senior_guidance": "用批判性 AI 素养评估四域：知道它是什么、知道它怎么做、会评估它、会用它创作；每条都配证据。",
+      "counter_case": "反例：它回得又快又像样，我就信了。 正例：我找了一条它引用的原话，没找到，标它待验证。",
+      "socratic_question": "这条答案你核过哪一条？",
+      "source_citation": "Stanford HAI / Stanford AI literacy framework (four domains of understanding)"
+    },
+    {
+      "id": "corpus-ext-biz-affordable-loss-83",
+      "pillar": "biz_mgmt_theory",
+      "title": "可承受损失止损线：先定最多亏多少零花钱与工时",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "effectuation",
+        "affordable_loss",
+        "risk_control",
+        "unit_economics"
+      ],
+      "keywords": [
+        "不怕亏",
+        "先做着看",
+        "没想过最多亏多少",
+        "拍脑袋决定",
+        "不会算账",
+        "最多亏多少",
+        "止损线",
+        "零花钱上限",
+        "投入工时",
+        "Affordable Loss",
+        "不敢开始"
+      ],
+      "theory_anchor": "Sarasvathy · Effectuation 可承受损失原则（Affordable Loss）",
+      "junior_guidance": "先说自己最多愿意亏多少零花钱、多少时间，超过就不玩了。",
+      "senior_guidance": "Affordable loss：先锁死可承受的损失上限（零花钱×天数、小时数）再决定试多大，而不是预测赚多少。",
+      "counter_case": "反例：我先投 500 元买材料再说。 正例：这次试卖最多花 20 元、最多 3 小时，超了就停。",
+      "socratic_question": "这次试卖，你最多愿意亏掉多少？",
+      "source_citation": "Sarasvathy (2001) Effectuation — affordable loss principle"
+    },
+    {
+      "id": "corpus-ext-biz-crazy-quilt-84",
+      "pillar": "biz_mgmt_theory",
+      "title": "早期共创伙伴承诺：别憋大招，先找第一位同行者",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "effectuation",
+        "crazy_quilt",
+        "co_creation",
+        "early_commitment"
+      ],
+      "keywords": [
+        "怕别人偷走点子",
+        "一个人干不完",
+        "不敢去找合作方",
+        "拍脑袋决定",
+        "不会算账",
+        "找谁一起做",
+        "怕被人抄",
+        "小小承诺",
+        "合作伙伴",
+        "Crazy Quilt",
+        "疯狂被子"
+      ],
+      "theory_anchor": "Sarasvathy · Effectuation 疯狂被子原则（Crazy Quilt）",
+      "junior_guidance": "别怕跟人说你的点子：早点找一个愿意帮你的人一起做。",
+      "senior_guidance": "Crazy Quilt：用真实承诺把伙伴卷进来——先找愿意当场帮忙/承诺的小合作，而非闭门竞争分析。",
+      "counter_case": "反例：谁也不告诉，一个人憋着做。 正例：我先找打印店老板问价，他愿意先印 20 份后付。",
+      "socratic_question": "谁能现在给你一个小小的真实承诺？",
+      "source_citation": "Sarasvathy · Effectuation — crazy quilt principle"
+    },
+    {
+      "id": "corpus-ext-biz-breakeven-fixed-var-85",
+      "pillar": "biz_mgmt_theory",
+      "title": "固定与变动成本分摊：算清卖到第几份才真正回本",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "unit_economics",
+        "breakeven",
+        "fixed_cost",
+        "variable_cost"
+      ],
+      "keywords": [
+        "卖多少不亏",
+        "成本怎么算",
+        "定价怎么来",
+        "拍脑袋决定",
+        "不会算账",
+        "卖到第几份不亏",
+        "盈亏平衡",
+        "固定成本",
+        "变动成本",
+        "回本件数",
+        "算账公式"
+      ],
+      "theory_anchor": "Unit Economics · 盈亏平衡与固定/变动成本",
+      "junior_guidance": "还没卖出去就得先掏的钱（比如租桌、做模具），和每多做一份才多花的材料钱，要分开算清楚，再算卖到第几份才不亏。",
+      "senior_guidance": "固定成本÷（单价−单件变动成本）= 回本件数；低销量时平均成本被固定成本抬高，别看高销量单价。",
+      "counter_case": "反例：只算材料 0.5 元，卖 2 元就以为稳赚。 正例：摊位费 60 元算固定，每份毛利 1.5 元，要卖 40 份才回本。",
+      "socratic_question": "卖到第几份你才不亏？算式写给我看。",
+      "source_citation": "Unit Economics 基础；lemonade stand 成本分摊研究 (Văduva et al., 2025)"
+    },
+    {
+      "id": "corpus-ext-case-nfte-scaling-hidden-86",
+      "pillar": "youth_venture_cases",
+      "title": "校园扩容算账坑：做到 50 份时冒出来的材料与运费",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "hidden_costs",
+        "unit_economics",
+        "bad_math",
+        "scaling"
+      ],
+      "keywords": [
+        "家里有纸不要钱",
+        "没算运费",
+        "没算自己时间",
+        "拍脑袋决定",
+        "不会算账",
+        "做到50份",
+        "家里的纸",
+        "打印费",
+        "运费",
+        "时间成本",
+        "隐性成本",
+        "NFTE"
+      ],
+      "theory_anchor": "Unit Economics · 隐性成本（hidden costs）",
+      "junior_guidance": "家里现成的纸做到 50 份也要买；打印、运费、你的时间都要算。",
+      "senior_guidance": "隐性成本：耗材/打印/包装/运费/起订量/次品损耗/履约工时；放大到目标量再算一遍。",
+      "counter_case": "反例：成本写 0 元，因为纸是家里的。 正例：做到 50 份，纸+打印+运费共 35 元，每份 0.7 元。",
+      "socratic_question": "如果做 50 份，哪一笔钱突然冒出来？",
+      "source_citation": "Unit Economics 实务；NFTE 青少年创业课程材料"
+    },
+    {
+      "id": "corpus-ext-case-favor-first-order-87",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局：熟人捧场首单幻觉不代表陌生人会买单",
+      "stations": [
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "selection_bias",
+        "non_friends",
+        "vanity_metrics",
+        "real_validation"
+      ],
+      "keywords": [
+        "同学都说买",
+        "朋友说肯定要",
+        "熟人买了就算需求",
+        "拍脑袋决定",
+        "不会算账",
+        "熟人捧场",
+        "人情首单",
+        "亲戚买单",
+        "陌生人会买吗",
+        "假销量",
+        "熟人偏见"
+      ],
+      "theory_anchor": "微创业反面案例 · 人情首单幻觉",
+      "junior_guidance": "熟人捧场不叫有人想买；去问不认识的人还是否会买？",
+      "senior_guidance": "人情首单不能算需求验证：样本全是熟人、缺真实支付意愿；要找陌生目标用户重复测试。",
+      "counter_case": "反例：邻居阿姨买了 3 份，我说需求验证通过。 正例：我请 5 位陌生同学来买，只有 1 位掏钱。",
+      "socratic_question": "如果他不认识你，还会掏这个钱吗？",
+      "source_citation": "微创业常见败局；The Mom Test 熟人偏见 + Lean 指标体系"
+    },
+    {
+      "id": "corpus-ext-rsi-evoprompt-88",
+      "pillar": "agent_rsi_evolution",
+      "title": "进化式提示词多版择优：写 3 版对照筛选更好问法",
+      "stations": [
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "prompt_optimization",
+        "ab_testing",
+        "evoprompt"
+      ],
+      "keywords": [
+        "提示词改来改去",
+        "不知道怎么起头",
+        "想多试几种写法",
+        "重复劳动",
+        "不会复盘",
+        "三种问法",
+        "比一比哪版好",
+        "提示词择优",
+        "EvoPrompt",
+        "进化优化",
+        "改哪一个词"
+      ],
+      "theory_anchor": "EvoPrompt（ICLR 2024）· 进化算法优化提示词",
+      "junior_guidance": "同时写 3 种问法，比一比哪个答得好，留下好的再改一点。",
+      "senior_guidance": "EvoPrompt：从提示词种群出发，用 LLM 做交叉/变异，按验证集分数选优，循环进化。",
+      "counter_case": "反例：只写一版，好不了就算。 正例：写了 3 版问法，选最高分的再变异两版。",
+      "socratic_question": "这三版里哪一版答得最好，好在哪一个词？",
+      "source_citation": "EvoPrompt: Connecting LLMs with Evolutionary Algorithms (ICLR 2024, arXiv:2309.08532)"
+    },
+    {
+      "id": "corpus-ext-rsi-trace-loop-89",
+      "pillar": "agent_rsi_evolution",
+      "title": "读练测项目微循环：每小步都落到真实作品改动",
+      "stations": [
+        1,
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "scaffolding",
+        "micro_iteration",
+        "trace_school"
+      ],
+      "keywords": [
+        "不知道从哪开始学",
+        "这个课学了能干嘛",
+        "学了没进展",
+        "重复劳动",
+        "不会复盘",
+        "读练测",
+        "一小步一小步",
+        "回到项目",
+        "自己做的改动",
+        "trace.school",
+        "微循环"
+      ],
+      "theory_anchor": "Trace · 教学资源（trace.school：读-练-测-项目路径）",
+      "junior_guidance": "一小步一小步：读一点、改一改、答一题，再回到项目上。",
+      "senior_guidance": "Trace 按「阅读→实验→小测→项目」组织，不把点击/时长当掌握度分数；用做出的具体选择判断会不会。",
+      "counter_case": "反例：一口气看完一整套视频。 正例：读 1 小节，改 1 个实验参数，答 2 题，再回项目试。",
+      "socratic_question": "这一小节，你能拿出哪一个自己做的改动？",
+      "source_citation": "Trace teaching resources — https://trace.school/teaching-resources"
+    },
+    {
+      "id": "corpus-ext-rsi-memory-reflection-90",
+      "pillar": "agent_rsi_evolution",
+      "title": "记忆流与周期反思：把关键发现记成下次决策依据",
+      "stations": [
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "reflection",
+        "memory_stream",
+        "generative_agents"
+      ],
+      "keywords": [
+        "上次访谈说的忘了",
+        "每次都从零开始",
+        "记不住之前的发现",
+        "重复劳动",
+        "不会复盘",
+        "记住关键发现",
+        "翻看旧记录",
+        "记忆流",
+        "周期反思",
+        "Generative Agents",
+        "下次决策"
+      ],
+      "theory_anchor": "Park et al.（2023）· Generative Agents 记忆流 + 反思",
+      "junior_guidance": "把每天发现一件重要的事写下来；下次做决定前先翻一翻。",
+      "senior_guidance": "记忆流按新鲜度/重要性/相关度检索，定期反思缩写成更高层结论——不然上下文很快塞满。",
+      "counter_case": "反例：聊完就忘，下次重头说。 正例：把上一位原话和结论记成 1 条摘要，下次先读它。",
+      "socratic_question": "上次的关键那句，你现在能背出来吗？",
+      "source_citation": "Generative Agents: Interactive Simulacra of Human Behavior (arXiv:2304.03442)"
+    },
+    {
+      "id": "corpus-ext-rsi-multiagent-workflow-91",
+      "pillar": "agent_rsi_evolution",
+      "title": "多角色分工与验收回环：写清谁做、怎么验、不过回哪",
+      "stations": [
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "multi_agent",
+        "acceptance_gate",
+        "workflow"
+      ],
+      "keywords": [
+        "智能体是啥",
+        "AI怎么自己干活",
+        "好几个AI怎么分工",
+        "重复劳动",
+        "不会复盘",
+        "一个AI干一件事",
+        "多AI分工",
+        "怎么算过关",
+        "验收检查",
+        "Agentic AI",
+        "不过回哪一步"
+      ],
+      "theory_anchor": "2025 Agentic AI 综述（The Rise of Agentic AI, MDPI）· 单/多智能体架构",
+      "junior_guidance": "一个 AI 干一件事；几个 AI 分工时要写清谁做什么、怎么检查。",
+      "senior_guidance": "Agentic 架构四块：规划、工具、记忆、多智能体协作；评价看任务完成与可审计。",
+      "counter_case": "反例：一句「帮我做好」就丢给它。 正例：我拆成三步，每步写清谁做、哪步检查、不过怎么回退。",
+      "socratic_question": "这一步谁来做、怎么算过关、不过了回哪一步？",
+      "source_citation": "The Rise of Agentic AI: A Review of Definitions, Frameworks, Architectures, Applications, Evaluation Metrics, and Challenges (MDPI, 2025)"
     }
   ]
 }

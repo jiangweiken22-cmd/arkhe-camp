@@ -4,9 +4,9 @@
 
 面向 **9–15 岁**少年创业者（及成年学习者体验）的全栈项目工作台（分 **junior 9–12 岁探险模式** 与 **senior 13+ 工作室模式**），与 Arkhe-OS 完全独立（独立仓库、独立服务、独立数据库、零接口耦合）。全产品严格遵循**不做 TTS 语音朗读**（保留语音转文字 ASR 与拍照上传）、**陪练与分身记录永不当真人证据**、**不替孩子代写**与**孩子视角零红色/零卡住分**四大铁律。
 
-- **教学资产**：`155/155` 份结构化内容（83 知识卡 / 12 模板 / 12 量规 / 12 提示阶梯 / 9 陪练角色 / 16 互动讲堂 / 11 故障靶场），交叉引用 100% 闭合
-- **黄金回归评测**：`183/183`（100.0% 达标，含高校 AI 协同、效应推理 Effectuation 与验证卡专项用例）
-- **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、Human-in-the-Loop RSI 递归自迭代教研飞轮
+- **教学资产**：`155/155` 份结构化内容（83 知识卡 / 12 模板 / 12 量规 / 12 提示阶梯 / 9 陪练角色 / 16 互动讲堂 / 11 故障靶场），交叉引用 100% 闭合；另内置 **91 条** D10 六维全网教研·经管·开源融合语料库（全六站、六大支柱全覆盖）
+- **黄金回归评测**：`207/207`（100.0% 达标，含 D9 高校 AI/经管用例及 24 条 D10 精准度 RAG 溯源与启蒙档零黑话专项用例）
+- **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、运行时混合 RAG 导师溯源微卡片与 `rsi-reflexion-dspy@0.2.0` Human-in-the-Loop 全源 RSI 进化台
 
 ---
 
@@ -74,7 +74,7 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 
 ---
 
-## 三、D0–D9 & C.5 核心差异化能力导览
+## 三、D0–D10 & C.5 核心差异化能力导览
 
 | 阶段 / 模块 | 核心能力 | 关键实现与硬边界 |
 |---|---|---|
@@ -87,6 +87,7 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 | **D9-1 Human-in-the-Loop RSI 自迭代飞轮** | `GET /rsi/telemetry`、`POST /rsi/harvest`、`npm run rsi:iterate` + 导师台「RSI 自迭代教研雷达」 | 聚合卡点 → Reflexion 诊断 → 自动产出通过 `contracts/` 强校验的 `draft` 提案与对抗黄金样本；导师采纳入库 `reviewed` 后经「内容审定」终审发布 `published`，绝不自动直发学生端 |
 | **D9-2 高校 AI 与经管教研包（155 资产）** | 新增效应推理（手头鸟、可承受损失）、验证卡/学习卡、商业交换与收入模型、防 AI 代填画布/虚荣指标靶场等 18 份结构化资产 | 155/155 严格通过 `validate_contracts.py --strict-audit` 与交叉引用闭合检查（0 孤岛卡） |
 | **D9-3 Editorial UI v2 + 双档交互商业画布** | 编辑部暖纸赤陶视觉升级（主按钮纯白文字 WCAG AA `>= 4.5`、磨砂暖白登录遮罩零露边）+ 第 ⑤ 站双档交互式商业模式假设画布（BMC Studio） | `junior` 四块活力积木 + 可承受损失底线；`senior` 九宫格 + 假设三态胶囊 + 48h 过关线 + 真人证据挂接，双向同步 PocketBase 草稿；主入口 JS `< 250 kB`、0 `draft` 泄漏 |
+| **D10 六维融合语料 + 混合 RAG 溯源 + RSI v2 (`0.2.0`)** | 91 条六维权威语料库（`open_tutor_systems` 15 / `ai_literacy_training` 18 / `university_ai_pedagogy` 15 / `biz_mgmt_theory` 17 / `youth_venture_cases` 12 / `agent_rsi_evolution` 14）+ 零重依赖 BM25 混合检索 + 导师回答可折叠溯源微卡片 + `rsi-reflexion-dspy@0.2.0` 全源进化台 | 导师 `explain`/`preview`/`roleplay/end` 动态召回 `retrieved_anchors`（`junior` 显示「小锦囊来源」且 100% 零成人黑话，`senior` 显示「经管与教研理论依据」）；RSI v2 自动收割 PB 真轨迹、诊断六站覆盖盲区并输出 Before/After 精准度净提升与黄金集 100% 零退化门禁；采纳草稿严格锁定 `status='draft'` & `human_gate_required=true` |
 
 ---
 
@@ -95,7 +96,7 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 全部 8 项自动化验收均可在本机一键复跑（均要求退出码 `0`）：
 
 ```bash
-# 门禁 1：数据契约 + 全量 155 份教学资产与 183 条黄金集严格审计
+# 门禁 1：数据契约 + 全量 155 份教学资产与 207 条黄金集严格审计
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
@@ -104,17 +105,17 @@ python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-
 # 门禁 3：PocketBase 0.40.6 Schema（17 集合）隔离导入与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4：独立导师服务类型检查 + 编译 + 183/183 黄金对话回归 + RSI 自迭代流水线
-(cd tutor && npm run typecheck && npm run build && npm run eval:golden && npm run rsi:iterate)
+# 门禁 4：独立导师服务类型检查 + 编译 + 207/207 黄金对话回归 + RSI v2 自迭代流水线
+(cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
 
 # 门禁 5：前台 TypeScript 严格检查 + Vite 生产构建（主入口 < 250 kB、全 chunk <= 500 kB、0 draft 泄漏）
-(cd web && npm run build)
+(cd web && npm run typecheck && npm run build)
 
-# 门禁 6：全套后端 E2E 终验（主干 + D6 + C.5 + D9 RSI 引擎）
-python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py
+# 门禁 6：全套后端 E2E 终验（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
+python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py && python3 e2e/verify_d10_precision_rsi_e2e.py
 
-# 门禁 7：全套 Playwright 浏览器 E2E 终验（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9 零 Mock 三进程全栈）
-python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py
+# 门禁 7：全套 Playwright 浏览器 E2E 终验（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10 零 Mock 双视口全栈）
+python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py
 
 # 门禁 8：全套设计线框双视口截图巡检与密钥扫描
 node design/tools/shoot.mjs
@@ -128,7 +129,7 @@ node design/tools/shoot.mjs
 |---|---|
 | `contracts/` | PocketBase `0.40.6` Schema（`pb_schema.json`）、前后端共享 TS 契约与纯校验函数（`tutor-api.ts`）、内容 JSON Schema 与校验工具 |
 | `server/` | PocketBase 启动脚本（`start-pb.sh`）、全栈一键启动（`dev-up.sh`）、PB Hooks、内容导入（`import_content.py`）与种子脚本（`seed.py`） |
-| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + D6 + C.5 试卖沙盘 + D9 Agentic RSI 自迭代引擎 + 183 条黄金集评测） |
+| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + D6 + C.5 试卖沙盘 + D10 91 条六维语料混合 RAG 检索与 `rsi-reflexion-dspy@0.2.0` 引擎 + 207 条黄金集评测） |
 | `web/` | React 19 + Vite + TypeScript 工作台前台（Editorial UI v2、`React.lazy` 按需分包、双档交互商业画布 BMC Studio、导师台 RSI 雷达等） |
 | `content/` | 全部 155 份教研结构化内容（83 知识卡、12 模板、12 量规、12 提示阶梯、9 陪练角色、16 互动讲堂、11 故障靶场） |
 | `design/` | 设计令牌（`tokens.css`）、组件规范、5 份可交互静态线框（`wireframes/`）与双尺寸截图巡检脚本（`tools/shoot.mjs`） |

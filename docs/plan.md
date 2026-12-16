@@ -193,3 +193,8 @@
 - **正式决议**：2026-12-14 主人（Ken）正式解冻 C.5「多消费者分身试卖沙盘」，明确双产品边界——**源点少年工作台模拟“用户和市场怎么反应”，源策（Arkhe-OS）专注“创始人该怎么决定”**。
 - **核心机制**：采用 TinyTroupe 结构化消费者人设（junior 8 人 / senior 12 人配额抽样，支持混入最多 2 位真人分身锚点且绝不编造原话外事实）+ SSR（Semantic Similarity Rating）自由文本优先购买意愿映射（先生成自然反应与具体拒绝卡点，再映射意向概率与价格断崖曲线，无实证裸吹方案 `simulated_pay_rate <= 45`）+ 真人实测打脸对撞与贝叶斯校准（`panel_runs` 锁定后 409 防篡改，真人对撞达标解锁「现实破壁者」）。
 - **硬底线**：模拟结果恒标 `is_simulated: true`、`evidence_eligible: false`，**永远禁止充当量规证据**（`panel_simulation` 与 `practice_transcript` 均被 PocketBase 与导师服务硬拦截），零 `tts_text`，且严禁替孩子代写产品方案。
+
+### 11.7 D10 六维全网语料融合、混合 RAG 溯源与 RSI v2（`rsi-reflexion-dspy@0.2.0`）里程碑（2026-12-16）
+- **六维权威语料库（91 条）**：整合开源导师系统（15 条）、AI 素养与实训（18 条）、高校 AI 教研（15 条）、经管创业理论（17 条）、青少年微创业案例（12 条）与智能体 RSI 自迭代（14 条）六大支柱（`tutor/corpus/pedagogy-biz-corpus.json`，调研底稿归档于 `docs/d10-six-pillars-global-radar.md`），全覆盖 ①–⑥ 六站并严格满足启蒙档 `junior` 100% 零成人黑话门禁。
+- **运行时混合 RAG 与学生端溯源微卡片**：零重依赖 BM25 + 关键词/标签/站点/档位加权检索引擎（`tutor/src/knowledge-retriever.ts`）接入 `explain`、`preview` 与 `roleplay/end`，动态返回 `retrieved_anchors`；学生端气泡下方按档位配置渲染可折叠溯源微卡片（`junior` 显示「小锦囊来源」，`senior` 显示「经管与教研理论依据」，零散落档位硬编码）。
+- **真轨迹 RSI v2 全源进化台**：升级至 `rsi-reflexion-dspy@0.2.0`，自动收割 PocketBase 实时会话轨迹（`pocketbase_live`）并融合种子基线与六维外部语料，提供六维信源状态栏、①–⑥ 站知识覆盖与盲区矩阵、权威出处引用、Before/After 精准度净提升与黄金集（**207/207，100.0%**）零退化回归门禁；采纳草稿入审阅队列严格锁定 `status='draft'` 与 `human_gate_required=true`，未过真人导师终审绝不向学生端可见。

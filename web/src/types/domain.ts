@@ -167,15 +167,19 @@ export interface SubmissionRecord {
 
 export interface ExplainRetrievedAnchor {
   id: string;
+  pillar?: string;
   title?: string;
   theory_anchor?: string;
+  plain_summary?: string;
   summary?: string;
+  socratic_question?: string;
   guidance?: string;
   source_citation?: string;
   source?: string;
   domain?: string;
   station?: StationNumber;
   case_example?: string;
+  score?: number;
   kind?: 'theory' | 'case' | 'card' | 'framework' | string;
 }
 
@@ -230,6 +234,7 @@ export interface RoleplaySessionState {
     stance_history?: StanceTurnPoint[];
     keys_unlocked?: string[];
     locks_triggered_count?: number;
+    retrieved_anchors?: ExplainRetrievedAnchor[];
   } | null;
 }
 
@@ -858,6 +863,13 @@ export type RsiDataSourcesUsed =
 export interface RsiCoverageGapItem {
   station: StationNumber;
   station_name?: string;
+  track?: Track;
+  domain?: string;
+  content_cards?: number;
+  corpus_anchors?: number;
+  density_score?: number;
+  severity?: 'high' | 'medium' | 'low';
+  recommended_topic?: string;
   card_count?: number;
   case_count?: number;
   range_count?: number;
@@ -886,6 +898,13 @@ export type RsiSourceCitation =
     };
 
 export interface RsiPrecisionBenchmark {
+  baseline_precision?: number;
+  augmented_precision?: number;
+  delta_precision?: number;
+  anchor_hit_rate?: number;
+  evaluated_cases?: number;
+  schema_valid?: boolean;
+  benchmark_passed?: boolean;
   before_score?: number;
   after_score?: number;
   delta?: number;
@@ -902,6 +921,12 @@ export interface RsiPrecisionBenchmark {
   summary?: string;
 }
 
+export interface RsiCorpusInventory {
+  total_entries: number;
+  by_pillar: Record<string, number>;
+  by_station: Record<string, number>;
+}
+
 export interface RsiTelemetrySummary {
   ok: boolean;
   engine_version?: string;
@@ -913,6 +938,7 @@ export interface RsiTelemetrySummary {
   golden_baseline?: {
     total_cases?: number;
     d9_academic_cases?: number;
+    d10_precision_cases?: number;
     pass_gate_min_rate?: number;
   };
   content_inventory?: {
@@ -922,6 +948,7 @@ export interface RsiTelemetrySummary {
     hints?: number;
     rubrics?: number;
   };
+  corpus_inventory?: RsiCorpusInventory;
   default_signal_snapshot?: {
     total_signals_analyzed?: number;
     clusters?: RsiHarvestCluster[];

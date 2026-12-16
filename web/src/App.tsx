@@ -1227,7 +1227,7 @@ export const App: React.FC = () => {
         id: assetId,
         type: 'range',
         version: String(draft.version || '0.1.0'),
-        status: 'reviewed',
+        status: 'draft',
         title,
         summary,
         tracks,
@@ -1261,7 +1261,7 @@ export const App: React.FC = () => {
         id: assetId,
         type: 'card',
         version: String(draft.version || '0.1.0'),
-        status: 'reviewed',
+        status: 'draft',
         locale: 'zh-CN',
         updated_at: today,
         authors: ['rsi-engine', reviewer],
@@ -1301,11 +1301,11 @@ export const App: React.FC = () => {
       };
     }
 
-    const reviewNote = `RSI 提案 ${proposal.proposal_id} 由 ${reviewer} 采纳送审｜诊断：${proposal.reflexion_diagnosis}`;
+    const reviewNote = `RSI 提案 ${proposal.proposal_id} 由 ${reviewer} 采纳写入待审草稿（status=draft，待真人导师终审）｜诊断：${proposal.reflexion_diagnosis}`;
     let wrapper: ContentItemWrapper = {
       id: assetId,
       content_type: isRange ? 'range' : 'card',
-      status: 'reviewed',
+      status: 'draft',
       title,
       summary,
       stations: [proposal.station],

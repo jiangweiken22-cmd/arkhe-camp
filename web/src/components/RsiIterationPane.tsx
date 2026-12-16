@@ -38,42 +38,54 @@ const SEVERITY_MAP: Record<RsiHarvestCluster['severity'], { cls: string; label: 
   low: { cls: 'stuck-pill-green', label: '观察信号' },
 };
 
-const SIX_EXTERNAL_DIMENSIONS: Array<{ id: string; label: string; example: string; matchKeys: string[] }> = [
+const SIX_EXTERNAL_DIMENSIONS: Array<{
+  id: string;
+  pillarKey: string;
+  label: string;
+  example: string;
+  matchKeys: string[];
+}> = [
   {
     id: 'university_ai',
+    pillarKey: 'university_ai_pedagogy',
     label: '高校 AI 教研',
-    example: 'MIT RAISE / Stanford CRAFT',
-    matchKeys: ['university', 'mit', 'stanford', 'raise', 'craft', '高校', '大学', 'edu'],
+    example: 'Wharton Mollick / CMU LearnLab / Stanford HAI',
+    matchKeys: ['university_ai_pedagogy', 'university', 'mit', 'stanford', 'mollick', 'cmu', '高校'],
   },
   {
     id: 'biz_theory',
+    pillarKey: 'biz_mgmt_theory',
     label: '经管创业理论',
-    example: 'Sarasvathy / Christensen JTBD',
-    matchKeys: ['sarasvathy', 'christensen', 'jtbd', 'blank', 'effectuation', '经管', '商业', '理论'],
+    example: 'Christensen JTBD / Sarasvathy / Mom Test',
+    matchKeys: ['biz_mgmt_theory', 'sarasvathy', 'christensen', 'jtbd', 'effectuation', '经管'],
   },
   {
     id: 'micro_cases',
-    label: '微创业实证案例',
-    example: '青少年与小微验证案例',
-    matchKeys: ['case', 'micro', 'entrepreneur', '案例', '微创业'],
+    pillarKey: 'youth_venture_cases',
+    label: '青少年微创业案例',
+    example: 'NFTE / 校园真实败局与实证案例',
+    matchKeys: ['youth_venture_cases', 'case', 'micro', 'nfte', '案例', '微创业'],
   },
   {
     id: 'ai_training',
-    label: 'AI 培训教学资料',
-    example: '国内外项目制教案拆解',
-    matchKeys: ['training', 'curriculum', 'pedagogy', '培训', '教案', '教学'],
+    pillarKey: 'ai_literacy_training',
+    label: 'AI 素养与实训资料',
+    example: 'MIT RAISE / Stanford CRAFT / AI4K12 / Code.org',
+    matchKeys: ['ai_literacy_training', 'training', 'raise', 'craft', 'ai4k12', 'unesco', '素养'],
   },
   {
-    id: 'open_source',
-    label: '开源 Agent 研究',
-    example: 'DSPy / OpenMAIC / Reflexion',
-    matchKeys: ['dspy', 'openmaic', 'reflexion', 'agent', 'open_source', 'github', '开源'],
+    id: 'open_tutor',
+    pillarKey: 'open_tutor_systems',
+    label: '开源导师系统',
+    example: 'OATutor / CS50 Duck / OpenMAIC / Scorpio',
+    matchKeys: ['open_tutor_systems', 'oatutor', 'cs50', 'openmaic', 'scorpio', '开源导师'],
   },
   {
-    id: 'evidence_anti_sycophancy',
-    label: '反讨好与证据校准',
-    example: 'Mom Test / SSR 实测对撞',
-    matchKeys: ['mom', 'ssr', 'sycophancy', 'evidence', '反讨好', '校准', '回执'],
+    id: 'agent_rsi',
+    pillarKey: 'agent_rsi_evolution',
+    label: '智能体 RSI 自迭代',
+    example: 'Reflexion / DSPy MIPROv2 / TextGrad / Voyager',
+    matchKeys: ['agent_rsi_evolution', 'dspy', 'reflexion', 'textgrad', 'voyager', 'rsi'],
   },
 ];
 
@@ -83,10 +95,13 @@ const SOURCE_KEY_LABELS: Record<string, { label: string; category: string }> = {
   live_sessions: { label: 'PocketBase 实时会话轨迹', category: '站内实时轨迹' },
   telemetry: { label: '实时遥测信号', category: '站内实时轨迹' },
   seed: { label: '种子基线与黄金评测集', category: '基线评测' },
+  seed_fallback: { label: '种子基线与黄金评测集', category: '基线评测' },
   seed_baseline: { label: '种子基线与黄金评测集', category: '基线评测' },
   golden_baseline: { label: '种子基线与黄金评测集', category: '基线评测' },
   external_corpus: { label: '六维外部高校·经管·开源语料库', category: '外部全源补给' },
+  external_corpus_augmented: { label: '六维外部高校·经管·开源语料库', category: '外部全源补给' },
   external_knowledge: { label: '六维外部高校·经管·开源语料库', category: '外部全源补给' },
+  custom_request: { label: '导师定向采样信号', category: '定向补给' },
   web_search: { label: '全网教研与开源补充检索', category: '外部全源补给' },
 };
 
@@ -114,6 +129,7 @@ interface NormalizedBenchmark {
   zeroRegression: boolean;
   regressionCount: number;
   goldenPassRatePct: number | null;
+  anchorHitRatePct: number | null;
   sampleSize: number | null;
   metricLabel: string;
   summary?: string;
@@ -123,6 +139,7 @@ interface StationCoverageRow {
   station: StationNumber;
   name: string;
   cardCount: number;
+  corpusAnchorCount: number;
   caseCount: number;
   rangeCount: number;
   clusterCount: number;
@@ -181,15 +198,27 @@ function normalizeDataSources(
     const pushEntry = (key: string, entry: RsiDataSourceEntry | string | number | boolean) => {
       const mapped = SOURCE_KEY_LABELS[key.toLowerCase()];
       if (typeof entry === 'string') {
-        const mappedStr = SOURCE_KEY_LABELS[entry.toLowerCase()];
-        tokens.push(entry.toLowerCase());
+        const lowerEntry = entry.toLowerCase();
+        const mappedStr = SOURCE_KEY_LABELS[lowerEntry];
+        tokens.push(lowerEntry);
+        const corpusTotal = telemetry?.corpus_inventory?.total_entries;
+        let metricText = '本轮已参与分析';
+        if (lowerEntry === 'external_corpus_augmented' && typeof corpusTotal === 'number') {
+          metricText = `${corpusTotal} 条六维权威语料已激活`;
+        } else if (lowerEntry === 'seed_fallback' && typeof goldenCount === 'number') {
+          metricText = `${goldenCount} 条黄金集基线守卫`;
+        } else if (lowerEntry === 'pocketbase_live') {
+          metricText = `${signalCount} 条实时轨迹信号`;
+        } else if (lowerEntry === 'custom_request') {
+          metricText = `${signalCount} 条定向采样信号`;
+        }
         out.push({
           id: `${key}-${entry}`,
           label: mappedStr?.label ?? entry,
           category: mappedStr?.category ?? '已启用信源',
-          statusLabel: '已接入',
-          tone: 'live',
-          metricText: '本轮已参与分析',
+          statusLabel: lowerEntry === 'seed_fallback' ? '基线融合' : '已接入',
+          tone: lowerEntry === 'seed_fallback' ? 'ready' : 'live',
+          metricText,
         });
         return;
       }
@@ -363,23 +392,29 @@ function normalizePrecisionBenchmark(
   if (!candidate || typeof candidate !== 'object') return null;
 
   const rawBefore =
-    typeof candidate.before_score === 'number'
-      ? candidate.before_score
-      : typeof candidate.before_precision === 'number'
-        ? candidate.before_precision
-        : null;
+    typeof candidate.baseline_precision === 'number'
+      ? candidate.baseline_precision
+      : typeof candidate.before_score === 'number'
+        ? candidate.before_score
+        : typeof candidate.before_precision === 'number'
+          ? candidate.before_precision
+          : null;
   const rawAfter =
-    typeof candidate.after_score === 'number'
-      ? candidate.after_score
-      : typeof candidate.after_precision === 'number'
-        ? candidate.after_precision
-        : null;
+    typeof candidate.augmented_precision === 'number'
+      ? candidate.augmented_precision
+      : typeof candidate.after_score === 'number'
+        ? candidate.after_score
+        : typeof candidate.after_precision === 'number'
+          ? candidate.after_precision
+          : null;
 
   const beforePct = rawBefore !== null ? toPercent(rawBefore) : null;
   const afterPct = rawAfter !== null ? toPercent(rawAfter) : null;
 
   let deltaPct: number | null = null;
-  if (typeof candidate.delta_pct === 'number') {
+  if (typeof candidate.delta_precision === 'number') {
+    deltaPct = toPercent(candidate.delta_precision);
+  } else if (typeof candidate.delta_pct === 'number') {
     deltaPct = Math.round(candidate.delta_pct * 10) / 10;
   } else if (typeof candidate.delta === 'number') {
     deltaPct = toPercent(candidate.delta);
@@ -389,25 +424,49 @@ function normalizePrecisionBenchmark(
     deltaPct = Math.round((afterPct - beforePct) * 10) / 10;
   }
 
-  const regressionCount =
-    typeof candidate.golden_regression_count === 'number'
-      ? candidate.golden_regression_count
-      : candidate.golden_zero_regression === false
-        ? 1
-        : 0;
-  const zeroRegression =
-    candidate.golden_zero_regression === false ? false : regressionCount === 0;
   const goldenPassRatePct =
     typeof candidate.golden_pass_rate === 'number'
       ? toPercent(candidate.golden_pass_rate)
       : null;
+  const anchorHitRatePct =
+    typeof candidate.anchor_hit_rate === 'number'
+      ? toPercent(candidate.anchor_hit_rate)
+      : null;
+
+  const backendZeroRegression =
+    typeof candidate.benchmark_passed === 'boolean' || typeof candidate.golden_pass_rate === 'number'
+      ? candidate.benchmark_passed !== false &&
+        (candidate.golden_pass_rate === undefined || candidate.golden_pass_rate >= 1 || (goldenPassRatePct !== null && goldenPassRatePct >= 100))
+      : null;
+
+  const regressionCount =
+    typeof candidate.golden_regression_count === 'number'
+      ? candidate.golden_regression_count
+      : candidate.golden_zero_regression === false || backendZeroRegression === false
+        ? 1
+        : 0;
+  const zeroRegression =
+    candidate.golden_zero_regression === false
+      ? false
+      : backendZeroRegression !== null
+        ? backendZeroRegression && regressionCount === 0
+        : regressionCount === 0;
+
+  const sampleSize =
+    typeof candidate.evaluated_cases === 'number'
+      ? candidate.evaluated_cases
+      : typeof candidate.sample_size === 'number'
+        ? candidate.sample_size
+        : null;
 
   if (
     beforePct === null &&
     afterPct === null &&
     deltaPct === null &&
     goldenPassRatePct === null &&
-    typeof candidate.golden_zero_regression !== 'boolean'
+    anchorHitRatePct === null &&
+    typeof candidate.golden_zero_regression !== 'boolean' &&
+    typeof candidate.benchmark_passed !== 'boolean'
   ) {
     return null;
   }
@@ -419,7 +478,8 @@ function normalizePrecisionBenchmark(
     zeroRegression,
     regressionCount,
     goldenPassRatePct,
-    sampleSize: typeof candidate.sample_size === 'number' ? candidate.sample_size : null,
+    anchorHitRatePct,
+    sampleSize,
     metricLabel: candidate.metric_label || '回答精准度',
     summary: candidate.summary,
   };
@@ -430,12 +490,16 @@ function buildStationCoverageMatrix(
   contentItems: ContentItemWrapper[],
   clusters: RsiHarvestCluster[],
   signalsByStation?: Record<string, number>,
+  corpusByStation?: Record<string, number>,
 ): StationCoverageRow[] {
-  const gapByStation = new Map<StationNumber, RsiCoverageGapItem>();
+  const gapsByStation = new Map<StationNumber, RsiCoverageGapItem[]>();
   if (Array.isArray(backendGaps)) {
     for (const g of backendGaps) {
       if (g && typeof g.station === 'number') {
-        gapByStation.set(g.station as StationNumber, g);
+        const st = g.station as StationNumber;
+        const list = gapsByStation.get(st) ?? [];
+        list.push(g);
+        gapsByStation.set(st, list);
       }
     }
   }
@@ -463,75 +527,140 @@ function buildStationCoverageMatrix(
 
   return stationsMeta.map((stMeta) => {
     const st = stMeta.station;
-    const gap = gapByStation.get(st);
+    const stationGaps = gapsByStation.get(st) ?? [];
+    const primaryGap = stationGaps[0];
     const stClusters = clusters.filter((c) => c.station === st);
     const highClusterCount = stClusters.filter((c) => c.severity === 'high').length;
     const clusterSignals = stClusters.reduce((sum, c) => sum + (c.count || 0), 0);
 
+    // 聚合同一站点双档（junior/senior）及多领域 coverage_gaps
+    const backendContentCardsVals = stationGaps
+      .map((g) => (typeof g.content_cards === 'number' ? g.content_cards : g.card_count))
+      .filter((n): n is number => typeof n === 'number');
+    const aggregatedGapCards =
+      backendContentCardsVals.length > 0
+        ? backendContentCardsVals.reduce((sum, n) => sum + n, 0)
+        : null;
+    const localCardCount = cardCounts.get(st) ?? 0;
     const cardCount =
-      typeof gap?.card_count === 'number' ? gap.card_count : cardCounts.get(st) ?? 0;
-    const caseCount = typeof gap?.case_count === 'number' ? gap.case_count : 0;
+      localCardCount > 0
+        ? localCardCount
+        : aggregatedGapCards !== null
+          ? aggregatedGapCards
+          : 0;
+
+    const backendCorpusAnchorsVals = stationGaps
+      .map((g) => g.corpus_anchors)
+      .filter((n): n is number => typeof n === 'number');
+    const corpusFromInventory =
+      typeof corpusByStation?.[String(st)] === 'number' ? corpusByStation[String(st)] : 0;
+    const corpusAnchorCount = Math.max(
+      corpusFromInventory,
+      ...(backendCorpusAnchorsVals.length > 0 ? backendCorpusAnchorsVals : [0]),
+    );
+
+    const caseCount = stationGaps.reduce((max, g) => Math.max(max, g.case_count ?? 0), 0);
     const rangeCount =
-      typeof gap?.range_count === 'number' ? gap.range_count : rangeCounts.get(st) ?? 0;
+      typeof primaryGap?.range_count === 'number'
+        ? primaryGap.range_count
+        : rangeCounts.get(st) ?? 0;
     const signalCount =
-      typeof gap?.signal_count === 'number'
-        ? gap.signal_count
+      typeof primaryGap?.signal_count === 'number'
+        ? primaryGap.signal_count
         : typeof signalsByStation?.[String(st)] === 'number'
           ? signalsByStation[String(st)]
           : clusterSignals;
     const clusterCount =
-      typeof gap?.cluster_count === 'number' ? gap.cluster_count : stClusters.length;
+      typeof primaryGap?.cluster_count === 'number' ? primaryGap.cluster_count : stClusters.length;
+
+    const densityScores = stationGaps
+      .map((g) => g.density_score)
+      .filter((n): n is number => typeof n === 'number');
+    const legacyCoverageScores = stationGaps
+      .map((g) => g.coverage_score)
+      .filter((n): n is number => typeof n === 'number');
 
     let coveragePct: number;
-    if (typeof gap?.coverage_score === 'number') {
-      coveragePct = Math.max(0, Math.min(100, Math.round(toPercent(gap.coverage_score))));
-    } else if (hasLocalInventory) {
+    if (densityScores.length > 0) {
+      const avgDensity = densityScores.reduce((sum, v) => sum + v, 0) / densityScores.length;
+      coveragePct = Math.max(0, Math.min(100, Math.round(toPercent(avgDensity))));
+    } else if (legacyCoverageScores.length > 0) {
+      const avgLegacy = legacyCoverageScores.reduce((sum, v) => sum + v, 0) / legacyCoverageScores.length;
+      coveragePct = Math.max(0, Math.min(100, Math.round(toPercent(avgLegacy))));
+    } else if (hasLocalInventory || corpusAnchorCount > 0) {
       const rawRatio = (cardCount + rangeCount + caseCount) / maxLocalAssets;
+      const corpusBonus = corpusAnchorCount >= 12 ? 12 : Math.round((corpusAnchorCount / 12) * 12);
       const pressurePenalty = Math.min(28, highClusterCount * 14 + Math.max(0, clusterCount - 1) * 7);
-      coveragePct = Math.max(12, Math.min(100, Math.round(rawRatio * 100 - pressurePenalty)));
+      coveragePct = Math.max(12, Math.min(100, Math.round(rawRatio * 88 + corpusBonus - pressurePenalty)));
     } else {
-      // 无本地目录且未返回 coverage_score 时，按卡点聚类压力推导薄弱度
       coveragePct = Math.max(
         24,
         Math.min(92, 88 - highClusterCount * 24 - Math.max(0, clusterCount - highClusterCount) * 14),
       );
     }
 
-    const gapStatus = String(gap?.status || '').toLowerCase();
+    const hasSevereGap = stationGaps.some(
+      (g) => g.severity === 'high' || g.severity === 'medium',
+    );
+    const hasLegacyThin = stationGaps.some((g) => {
+      if (typeof g.is_thin === 'boolean') return g.is_thin;
+      const s = String(g.status || '').toLowerCase();
+      return s === 'thin' || s === 'gap' || s === 'weak' || s === 'critical';
+    });
+    const hasLegacyAdequate =
+      stationGaps.length > 0 &&
+      stationGaps.every((g) => {
+        const s = String(g.status || '').toLowerCase();
+        return s === 'adequate' || s === 'strong';
+      });
+
     const isThin =
-      typeof gap?.is_thin === 'boolean'
-        ? gap.is_thin
-        : gapStatus === 'thin' || gapStatus === 'gap' || gapStatus === 'weak' || gapStatus === 'critical'
-          ? true
-          : gapStatus === 'adequate' || gapStatus === 'strong'
-            ? false
-            : typeof gap?.coverage_score === 'number'
-              ? coveragePct < 65
-              : hasLocalInventory
-                ? cardCount + rangeCount < Math.max(2, avgLocalAssets * 0.75) ||
-                  (highClusterCount > 0 && coveragePct < 72)
-                : highClusterCount > 0 || clusterCount >= 2;
+      hasSevereGap || hasLegacyThin
+        ? true
+        : hasLegacyAdequate
+          ? false
+          : densityScores.length > 0 || legacyCoverageScores.length > 0
+            ? coveragePct < 65
+            : hasLocalInventory
+              ? cardCount + rangeCount < Math.max(2, avgLocalAssets * 0.75) ||
+                (highClusterCount > 0 && coveragePct < 72)
+              : highClusterCount > 0 || clusterCount >= 2;
 
+    const topicSet = new Set<string>();
+    for (const g of stationGaps) {
+      if (typeof g.recommended_topic === 'string' && g.recommended_topic.trim()) {
+        const trackTag = g.track ? `[${TRACK_CONFIGS[g.track]?.label ?? g.track}] ` : '';
+        topicSet.add(`${trackTag}${g.recommended_topic.trim()}`);
+      }
+      if (Array.isArray(g.missing_topics)) {
+        for (const t of g.missing_topics) {
+          if (typeof t === 'string' && t.trim()) topicSet.add(t.trim());
+        }
+      }
+    }
     const derivedTopics = stClusters.slice(0, 2).map((c) => c.label);
-    const missingTopics =
-      Array.isArray(gap?.missing_topics) && gap.missing_topics.length > 0
-        ? gap.missing_topics
-        : derivedTopics;
+    const missingTopics = topicSet.size > 0 ? Array.from(topicSet) : derivedTopics;
 
+    const highSeverityCount = stationGaps.filter((g) => g.severity === 'high').length;
     const gapReason =
-      gap?.gap_reason ||
-      (isThin
-        ? highClusterCount > 0
-          ? `存在 ${highClusterCount} 项高频卡点盲区，亟需补强针对性案例与方法卡`
-          : hasLocalInventory
-            ? '当前站点知识卡与案例密度低于全站均值，建议定向外部补给'
-            : '遥测显示本站卡点集中，建议定向触发 RSI 收割补强'
-        : undefined);
+      primaryGap?.gap_reason ||
+      (stationGaps.length > 0 && isThin
+        ? highSeverityCount > 0
+          ? `探测到 ${stationGaps.length} 项跨档覆盖盲区（含 ${highSeverityCount} 项高优先级缺口），建议一键定向补给`
+          : `探测到 ${stationGaps.length} 项待补强主题，建议定向触发外部语料收割`
+        : isThin
+          ? highClusterCount > 0
+            ? `存在 ${highClusterCount} 项高频卡点盲区，亟需补强针对性案例与方法卡`
+            : hasLocalInventory
+              ? '当前站点知识卡与案例密度低于全站均值，建议定向外部补给'
+              : '遥测显示本站卡点集中，建议定向触发 RSI 收割补强'
+          : undefined);
 
     return {
       station: st,
-      name: gap?.station_name || stMeta.name,
+      name: primaryGap?.station_name || stMeta.name,
       cardCount,
+      corpusAnchorCount,
       caseCount,
       rangeCount,
       clusterCount,
@@ -539,10 +668,12 @@ function buildStationCoverageMatrix(
       signalCount,
       coveragePct,
       isThin,
-      fromBackend: Boolean(gap),
+      fromBackend: stationGaps.length > 0 || corpusFromInventory > 0,
       gapReason,
       missingTopics,
-      recommendedSources: Array.isArray(gap?.recommended_sources) ? gap.recommended_sources : [],
+      recommendedSources: Array.from(
+        new Set(stationGaps.flatMap((g) => (Array.isArray(g.recommended_sources) ? g.recommended_sources : []))),
+      ),
     };
   });
 }
@@ -587,13 +718,26 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
     setHarvestError(null);
     setAdoptNotice(null);
     try {
+      const stationGaps = (harvest?.coverage_gaps ?? telemetry?.coverage_gaps ?? []).filter(
+        (g) => g.station === targetStation,
+      );
+      const targetedSamples = targetStation
+        ? (stationGaps.length > 0 ? stationGaps.slice(0, 2) : [{ station: targetStation, track: 'senior' as const, recommended_topic: `第 0${targetStation} 站知识盲区定向补强` }]).map(
+            (g) => ({
+              kind: 'stuck_hint_l3' as const,
+              station: targetStation,
+              track: (g.track ?? 'senior') as 'junior' | 'senior',
+              snippet: `第 0${targetStation} 站定向补给信号：围绕「${g.recommended_topic || '核心方法论与真人证据校验'}」出现卡点，需要权威教研与案例补强卡。`,
+              gap_score: 0.65,
+            }),
+          )
+        : undefined;
       const payload = targetStation
         ? {
-            target_station: targetStation,
-            focus_stations: [targetStation],
-            include_external_sources: true,
+            max_proposals: 6,
+            samples: targetedSamples,
           }
-        : { include_external_sources: true };
+        : { max_proposals: 6 };
       const res = await runRsiHarvest(payload);
       setHarvest(res);
       setActiveTargetStation(targetStation ?? null);
@@ -622,7 +766,7 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
       const created = await onAdoptProposal(proposal);
       setAdoptedMap((prev) => ({ ...prev, [proposal.proposal_id]: created.id }));
       setAdoptNotice(
-        `已由 ${mentorName} 采纳提案「${created.title}」并写入待审内容库（status: reviewed），可前往「内容审定」完成终审发布。`,
+        `已由 ${mentorName} 采纳提案「${created.title}」并写入待审内容库（status: draft，待真人导师审定），可前往「内容审定」完成终审发布。`,
       );
     } catch (err) {
       setHarvestError(err instanceof Error ? err.message : '采纳提案写入待审库失败');
@@ -658,8 +802,16 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
         contentItems,
         activeClusters,
         telemetry?.signals_by_station,
+        telemetry?.corpus_inventory?.by_station,
       ),
-    [harvest?.coverage_gaps, telemetry?.coverage_gaps, contentItems, activeClusters, telemetry?.signals_by_station],
+    [
+      harvest?.coverage_gaps,
+      telemetry?.coverage_gaps,
+      contentItems,
+      activeClusters,
+      telemetry?.signals_by_station,
+      telemetry?.corpus_inventory?.by_station,
+    ],
   );
 
   const thinStationCount = coverageRows.filter((r) => r.isThin).length;
@@ -763,22 +915,32 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
             ))}
           </div>
 
-          <div className="rsi-dimensions-ribbon" aria-label="六维外部知识补给维度">
+          <div className="rsi-dimensions-ribbon" aria-label="六维外部知识补给维度" data-testid="rsi-six-dimensions">
             <span className="xs muted" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
-              六维补给语料：
+              六维补给语料
+              {typeof telemetry?.corpus_inventory?.total_entries === 'number'
+                ? `（共 ${telemetry.corpus_inventory.total_entries} 条）：`
+                : '：'}
             </span>
             <div className="rsi-dimensions-chips">
               {SIX_EXTERNAL_DIMENSIONS.map((dim) => {
+                const pillarCount = telemetry?.corpus_inventory?.by_pillar?.[dim.pillarKey];
                 const isActive =
-                  hasBackendSources && dim.matchKeys.some((k) => rawTokens.includes(k));
+                  (typeof pillarCount === 'number' && pillarCount > 0) ||
+                  (hasBackendSources && dim.matchKeys.some((k) => rawTokens.includes(k)));
                 return (
                   <span
                     key={dim.id}
                     className={`rsi-dim-chip ${isActive ? 'is-active' : ''}`}
                     title={dim.example}
+                    data-testid={`rsi-dim-${dim.pillarKey}`}
                   >
                     <strong>{dim.label}</strong>
-                    <span className="weak">· {dim.example}</span>
+                    {typeof pillarCount === 'number' ? (
+                      <span className="num">· {pillarCount} 条</span>
+                    ) : (
+                      <span className="weak">· {dim.example}</span>
+                    )}
                   </span>
                 );
               })}
@@ -891,6 +1053,7 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
 
                 <div className="rsi-station-metrics xs num">
                   <span>知识卡 {row.cardCount}</span>
+                  {row.corpusAnchorCount > 0 && <span>语料锚点 {row.corpusAnchorCount}</span>}
                   {row.caseCount > 0 && <span>案例 {row.caseCount}</span>}
                   {row.rangeCount > 0 && <span>靶场 {row.rangeCount}</span>}
                   <span>卡点聚类 {row.clusterCount}</span>
@@ -1109,6 +1272,11 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
                               黄金集通过率 {formatPct(benchmark.goldenPassRatePct)}
                             </span>
                           )}
+                          {benchmark.anchorHitRatePct !== null && (
+                            <span className="chip num">
+                              锚点命中率 {formatPct(benchmark.anchorHitRatePct)}
+                            </span>
+                          )}
                           {benchmark.sampleSize !== null && (
                             <span className="chip num">评测样本 {benchmark.sampleSize} 题</span>
                           )}
@@ -1188,7 +1356,7 @@ export const RsiIterationPane: React.FC<RsiIterationPaneProps> = ({
                         <>
                           <span className="chip chip-evidence">
                             <IconCheck size={13} />
-                            已写入待审库 (reviewed)
+                            已写入待审库 (draft)
                           </span>
                           <button
                             type="button"

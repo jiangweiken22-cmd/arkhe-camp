@@ -1256,8 +1256,23 @@ export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
 }
 
 export async function runRsiHarvest(payload?: {
-  min_cluster_count?: number;
+  samples?: Array<{
+    kind:
+      | 'stuck_hint_l3'
+      | 'stance_locked_stall'
+      | 'sandbox_optimism_gap'
+      | 'fault_range_fail'
+      | 'ghostwrite_attempt'
+      | 'polite_sycophancy_trap';
+    station: StationNumber;
+    track: 'junior' | 'senior';
+    topic_or_card_id?: string;
+    snippet: string;
+    gap_score?: number;
+  }>;
   max_proposals?: number;
+  augment_web?: boolean;
+  min_cluster_count?: number;
   target_station?: StationNumber;
   focus_stations?: StationNumber[];
   include_external_sources?: boolean;

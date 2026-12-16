@@ -9,10 +9,11 @@
 [![Python >= 3.10](https://img.shields.io/badge/Python-%3E%3D%203.10-3776AB)](https://www.python.org/)
 [![PocketBase 0.40.6](https://img.shields.io/badge/PocketBase-0.40.6-1e293b)](https://pocketbase.io/)
 [![Learning Assets: 155/155](https://img.shields.io/badge/Learning%20Assets-155%2F155-2563eb)](./content)
-[![Golden Eval: 183/183](https://img.shields.io/badge/Golden%20Eval-183%2F183-7c3aed)](./tutor/golden)
+[![Corpus Anchors: 91](https://img.shields.io/badge/Six--Pillar%20Corpus-91%20Entries-0d9488)](./tutor/corpus/pedagogy-biz-corpus.json)
+[![Golden Eval: 207/207](https://img.shields.io/badge/Golden%20Eval-207%2F207-7c3aed)](./tutor/golden)
 [![Modes: Explorer 9-12 | Studio 13+](https://img.shields.io/badge/Modes-Explorer%209--12%20%7C%20Studio%2013%2B-ea580c)](./contracts/track.schema.json)
 
-> 本仓库是一套独立完整的项目制教学与造物系统（自带前后端服务、本地数据库、155 份结构化教学资产与 183 条黄金回归集），与姐妹项目 `ArkheOS` 在代码仓库、运行服务和数据库上完全独立，互不依赖。
+> 本仓库是一套独立完整的项目制教学与造物系统（自带前后端服务、本地数据库、155 份结构化教学资产、91 条六维全网教研·经管·开源融合语料库与 207 条黄金回归集），与姐妹项目 `ArkheOS` 在代码仓库、运行服务和数据库上完全独立，互不依赖。
 
 ---
 
@@ -76,11 +77,11 @@
 - **完全断网的安全造物台**：用提示词做出的可点击小网页原型经静态安全检查与严格 CSP 注入后，在 `<iframe sandbox="allow-scripts">` 隔离沙盒内运行，发不出任何外网请求。
 - **孩子眼前无红灯，老师后台不撞单**：孩子屏幕永无红色警告；后台按停留时长、提示级别、退回次数计算卡住分排进**真人导师共享队列**，接手即数据库层锁单，防撞单。
 
-### 5. Human-in-the-Loop RSI 递归自迭代教研飞轮
+### 5. D10 运行时混合 RAG 精准溯源与 Human-in-the-Loop RSI v2（`rsi-reflexion-dspy@0.2.0`）进化飞轮
 
-- 独立导师服务提供 `GET /rsi/telemetry`、`POST /rsi/harvest` 与 `npm run rsi:iterate` 流水线，导师台内置「**RSI 自迭代教研雷达**」。
-- 自动聚合全站高频卡点、陪练反讨好盲区与实测偏差信号 → 通过 Reflexion 语言反思生成严格满足 `contracts/` Schema 与安全铁律的候选 `draft` 补强知识卡/故障靶场及对抗黄金回归样本。
-- **人类在环硬护栏**：RSI 提案绝不自动发布给学生；必须由真人导师点击采纳写入 PocketBase 待审库（`status: reviewed`），再在「内容审定」页签逐项核对「做一做/验一验」门槛后人工终审发布为 `published`。
+- **91 条六维融合语料与运行时精准溯源**：内置覆盖六大支柱（开源导师系统 15、AI 素养实训 18、高校 AI 教研 15、经管创业理论 17、青少年微创业案例 12、智能体 RSI 14）与全六站的权威语料库，在讲解、预演与陪练复盘中动态召回 Top-2 `retrieved_anchors`，并于学生端气泡下方展示可折叠溯源微卡片（`junior` 显示「小锦囊来源」且 100% 零成人经管黑话，`senior` 显示「经管与教研理论依据」与出处）。
+- **RSI v2 全源进化台**：独立导师服务提供 `GET /rsi/telemetry`、`POST /rsi/harvest`（兼容 `/api/tutor/rsi/*` 与 `/v1/tutor/rsi/*`）及 `npm run rsi:iterate`，优先自动收割 PocketBase 真实课堂轨迹（`pocketbase_live`）并联动六站覆盖盲区矩阵、权威出处引用与 Before/After 精准度回归门禁（207/207 黄金集 100% 零退化）。
+- **人类在环硬护栏**：RSI 生成提案与采纳入库草稿严格锁定 `status='draft'` 且 `human_gate_required=true`，绝不自动发布给学生；必须由真人导师在「内容审定」页签逐项核对「做一做/验一验」门槛后人工终审发布为 `published`。
 
 ---
 
@@ -156,8 +157,8 @@ flowchart LR
   Respondent["受访者手机扫码页 (/receipt/:token 72h 单次免登录回执)"]
   Web["网页工作台 web/ (React 19 + Vite + TypeScript, :5173)"]
   Sandbox["断网隔离原型沙盒 (严格 CSP + iframe sandbox=allow-scripts)"]
-  Tutor["独立导师服务 tutor/ (Node/TS HTTP + SSE + RSI 自迭代引擎, :8787)"]
-  Engine["规则与评测引擎 (183 条黄金集 / RSI Reflexion / SSR 意愿校准 / 态度阶梯)"]
+  Tutor["独立导师服务 tutor/ (Node/TS HTTP + SSE + 混合 RAG + RSI v2 0.2.0, :8787)"]
+  Engine["规则与评测引擎 (91 条六维语料 / 207 条黄金集 / RSI Reflexion / SSR 校准 / 态度阶梯)"]
   PB["PocketBase 0.40.6 (17 张表 + 内容/锁单/证据隔离钩子, :8090)"]
   LLM["可选大模型接口 (文字 / 看图 / ASR 语音输入, 禁用 TTS)"]
 
@@ -174,7 +175,7 @@ flowchart LR
 ### 2. 八大自动化验收门禁
 
 ```bash
-# 门禁 1: 校验数据契约 + 全量 155 份教学资产与 183 条黄金回归集严格审计
+# 门禁 1: 校验数据契约 + 全量 155 份教学资产与 207 条黄金回归集严格审计
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
@@ -183,17 +184,17 @@ python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-
 # 门禁 3: PocketBase 0.40.6 导入 17 集合与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4: 导师服务类型检查 + 编译 + 183/183 黄金回归 + RSI 自迭代流水线
-(cd tutor && npm run typecheck && npm run build && npm run eval:golden && npm run rsi:iterate)
+# 门禁 4: 导师服务类型检查 + 编译 + 207/207 黄金回归 + RSI v2 自迭代流水线
+(cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
 
 # 门禁 5: 前端类型检查 + Vite 生产打包（主入口 < 250 kB、全 chunk <= 500 kB、0 draft 泄漏）
-(cd web && npm run build)
+(cd web && npm run typecheck && npm run build)
 
-# 门禁 6: 全套后端 E2E（主干 + D6 + C.5 + D9 RSI 引擎）
-python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py
+# 门禁 6: 全套后端 E2E（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
+python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py && python3 e2e/verify_d10_precision_rsi_e2e.py
 
-# 门禁 7: 全套 Playwright 浏览器 E2E（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9 零 Mock 三进程全栈）
-python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py
+# 门禁 7: 全套 Playwright 浏览器 E2E（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10 零 Mock 双视口全栈）
+python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py
 
 # 门禁 8: 密钥扫描 0 泄漏 + 5 张设计线框双视口截图巡检
 node design/tools/shoot.mjs

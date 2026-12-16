@@ -377,15 +377,23 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                             <ul className="mentor-anchors-list">
                               {anchors.map((anchor, idx) => {
                                 const heading = anchor.title || anchor.theory_anchor || anchor.id;
-                                const detailText =
-                                  anchor.summary || anchor.guidance || anchor.case_example || '';
+                                const summaryText =
+                                  anchor.summary || anchor.plain_summary || anchor.case_example || '';
+                                const guidanceText =
+                                  anchor.guidance || anchor.socratic_question || '';
                                 const citation = anchor.source_citation || anchor.source;
                                 const isCase =
                                   anchor.kind === 'case' ||
+                                  anchor.pillar === 'youth_venture_cases' ||
+                                  anchor.domain === 'youth_venture_cases' ||
                                   Boolean(anchor.case_example && !anchor.theory_anchor);
                                 const matchedCard = cards.find((c) => c.id === anchor.id);
                                 return (
-                                  <li key={`${anchor.id}-${idx}`} className="mentor-anchor-item">
+                                  <li
+                                    key={`${anchor.id}-${idx}`}
+                                    className="mentor-anchor-item"
+                                    data-testid={`mentor-anchor-item-${anchor.id}`}
+                                  >
                                     <div className="mentor-anchor-head">
                                       <span className="mentor-anchor-tag">
                                         {isCase
@@ -404,11 +412,18 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                                         </button>
                                       )}
                                     </div>
-                                    {detailText && (
-                                      <p className="mentor-anchor-summary">{detailText}</p>
+                                    {summaryText && (
+                                      <p className="mentor-anchor-summary" data-testid="mentor-anchor-summary">
+                                        {summaryText}
+                                      </p>
+                                    )}
+                                    {guidanceText && guidanceText !== summaryText && (
+                                      <p className="mentor-anchor-summary xs muted" data-testid="mentor-anchor-guidance">
+                                        启发追问：{guidanceText}
+                                      </p>
                                     )}
                                     {citation && (
-                                      <div className="mentor-anchor-citation">
+                                      <div className="mentor-anchor-citation" data-testid="mentor-anchor-citation">
                                         <span className="mentor-anchor-source-label">
                                           {anchorsCfg.sourcePrefix}：
                                         </span>

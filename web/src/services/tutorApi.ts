@@ -46,10 +46,11 @@ export type D6RoleplayClientMeta = Omit<RoleplayClientMeta, 'stance_delta'> & {
   stance_ceiling_reached?: boolean;
 };
 
-export type D6RoleplayEndResponse = RoleplayEndResponse & {
+export type D6RoleplayEndResponse = Omit<RoleplayEndResponse, 'retrieved_anchors'> & {
   stance_history?: StanceTurnPoint[];
   keys_unlocked?: string[];
   locks_triggered_count?: number;
+  retrieved_anchors?: ExplainRetrievedAnchor[];
 };
 
 export const TUTOR_URL = TUTOR_API_URL;
@@ -108,7 +109,7 @@ async function parseSseStream(
   }
 }
 
-export type D10ExplainClientMeta = ExplainClientMeta & {
+export type D10ExplainClientMeta = Omit<ExplainClientMeta, 'retrieved_anchors'> & {
   retrieved_anchors?: ExplainRetrievedAnchor[];
 };
 
@@ -121,45 +122,48 @@ export interface StreamExplainOptions {
   onMeta: (meta: D10ExplainClientMeta) => void;
 }
 
-function normalizeRetrievedAnchors(raw: unknown): ExplainRetrievedAnchor[] | undefined {
+function readNonEmptyString(val: unknown): string | undefined {
+  return typeof val === 'string' && val.trim() ? val.trim() : undefined;
+}
+
+export function normalizeRetrievedAnchors(raw: unknown): ExplainRetrievedAnchor[] | undefined {
   if (!Array.isArray(raw) || raw.length === 0) return undefined;
   const list: ExplainRetrievedAnchor[] = [];
   for (let i = 0; i < raw.length; i += 1) {
     const item = raw[i];
     if (!item || typeof item !== 'object') continue;
     const obj = item as Record<string, unknown>;
-    const id = typeof obj.id === 'string' && obj.id.trim() ? obj.id.trim() : `anchor-${i + 1}`;
-    const title = typeof obj.title === 'string' && obj.title.trim() ? obj.title.trim() : undefined;
-    const theoryAnchor =
-      typeof obj.theory_anchor === 'string' && obj.theory_anchor.trim()
-        ? obj.theory_anchor.trim()
-        : undefined;
-    const summary =
-      typeof obj.summary === 'string' && obj.summary.trim() ? obj.summary.trim() : undefined;
-    const guidance =
-      typeof obj.guidance === 'string' && obj.guidance.trim() ? obj.guidance.trim() : undefined;
+    const id = readNonEmptyString(obj.id) ?? `anchor-${i + 1}`;
+    const title = readNonEmptyString(obj.title);
+    const theoryAnchor = readNonEmptyString(obj.theory_anchor);
+    const summary = readNonEmptyString(obj.plain_summary) ?? readNonEmptyString(obj.summary);
+    const guidance = readNonEmptyString(obj.socratic_question) ?? readNonEmptyString(obj.guidance);
     const sourceCitation =
-      typeof obj.source_citation === 'string' && obj.source_citation.trim()
-        ? obj.source_citation.trim()
-        : typeof obj.source === 'string' && obj.source.trim()
-          ? obj.source.trim()
-          : undefined;
-    const caseExample =
-      typeof obj.case_example === 'string' && obj.case_example.trim()
-        ? obj.case_example.trim()
-        : undefined;
+      readNonEmptyString(obj.source_citation) ?? readNonEmptyString(obj.source);
+    const pillar = readNonEmptyString(obj.pillar);
+    const domain = pillar ?? readNonEmptyString(obj.domain);
+    const caseExample = readNonEmptyString(obj.case_example);
+    const kind =
+      readNonEmptyString(obj.kind) ??
+      (pillar === 'youth_venture_cases' ? 'case' : pillar);
+    const score = typeof obj.score === 'number' && Number.isFinite(obj.score) ? obj.score : undefined;
+
     if (!title && !theoryAnchor && !summary && !guidance && !sourceCitation) continue;
     list.push({
       id,
+      pillar,
       title,
       theory_anchor: theoryAnchor,
+      plain_summary: summary,
       summary,
+      socratic_question: guidance,
       guidance,
       source_citation: sourceCitation,
-      domain: typeof obj.domain === 'string' ? obj.domain : undefined,
+      domain,
       station: typeof obj.station === 'number' ? (obj.station as StationNumber) : undefined,
       case_example: caseExample,
-      kind: typeof obj.kind === 'string' ? obj.kind : undefined,
+      score,
+      kind,
     });
   }
   return list.length > 0 ? list : undefined;
@@ -732,6 +736,7 @@ export async function endRoleplay(sessionId: string): Promise<D6RoleplayEndRespo
       stance_history: stanceHistory,
       keys_unlocked: keysUnlocked,
       locks_triggered_count: locksCount,
+      retrieved_anchors: normalizeRetrievedAnchors(raw.retrieved_anchors),
     };
   }
 
@@ -789,7 +794,24 @@ export async function runReviewPreview(
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
     }
-    return (await res.json()) as PreviewResponse;
+    const rawPreview = (await res.json()) as PreviewResponse & { retrieved_anchors?: unknown };
+    const normalizedAnchors = normalizeRetrievedAnchors(rawPreview.retrieved_anchors);
+    return {
+      ...rawPreview,
+      ...(normalizedAnchors
+        ? {
+            retrieved_anchors: normalizedAnchors.map((a) => ({
+              id: a.id,
+              pillar: a.pillar || a.domain || 'open_tutor_systems',
+              title: a.title || a.id,
+              plain_summary: a.plain_summary || a.summary || '',
+              socratic_question: a.socratic_question || a.guidance,
+              source_citation: a.source_citation || a.source || '',
+              score: a.score ?? 0,
+            })),
+          }
+        : {}),
+    };
   }
 
   if (import.meta.env.VITE_DEMO_CONTENT !== '1') {

@@ -9,6 +9,7 @@
     "build": "tsc",
     "start": "node dist/tutor/src/index.js",
     "dev": "npm run build && node dist/tutor/src/index.js",
+    "test": "npm run eval:golden",
     "eval:golden": "npm run build && node dist/tutor/src/eval-golden.js",
     "rsi:iterate": "npm run build && node dist/tutor/src/rsi-cli.js"
   },

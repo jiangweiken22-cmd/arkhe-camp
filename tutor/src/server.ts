@@ -71,8 +71,8 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         }
       }
 
-      // D9 Track 1：Agentic RSI 自迭代引擎端点（支持导师/管理员鉴权或本地开发联调；严禁 kid 越权）
-      if (req.method === "GET" && /^(?:\/api\/tutor)?\/rsi\/telemetry$/.test(pathname)) {
+      // D9/D10：Agentic RSI 自迭代引擎端点（支持导师/管理员鉴权或本地开发联调；兼容 /rsi/*、/api/tutor/rsi/*、/v1/tutor/rsi/*；严禁 kid 越权）
+      if (req.method === "GET" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/telemetry$/.test(pathname)) {
         const maybeToken = extractBearerToken(req);
         if (maybeToken) {
           const authUser = await engine.pb.verifyUserToken(maybeToken);
@@ -88,7 +88,7 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         return;
       }
 
-      if (req.method === "POST" && /^(?:\/api\/tutor)?\/rsi\/harvest$/.test(pathname)) {
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/harvest$/.test(pathname)) {
         const maybeToken = extractBearerToken(req);
         if (maybeToken) {
           const authUser = await engine.pb.verifyUserToken(maybeToken);
