@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "id": "card-s4-test-and-learning-card",
+  "title": "四行验证卡：先定过关线",
+  "summary": "实验前先填“我猜/怎么测/数哪个真动作/多少算猜对”，测完填观察与转向决定，绝不事后找借口。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "没有提前定好检验标准的试错，结束后总能替自己找借口。跑每次实验前，先花 5 分钟填一张四行验证卡：\n\n1. 我猜……（写清最没把握的一条假设）；2. 我准备怎么测……（具体测试动作）；3. 数哪个真动作……（只数扫码、预约、付钱等可核对行为，不数客气夸奖）；4. 达到多少算猜对（提前定死数字过关线）。\n\n测完立刻翻面填学习卡：实际观察到什么？所以接下来是继续、改原型还是换方向？",
+  "key_points": [
+    "测前四行：我猜、怎么测、数哪个真动作、达到多少算猜对",
+    "只数扫码、预付、复购等真实动作，不数口头夸奖",
+    "测完立刻记录真实观察与转向决定，杜绝事后改标准"
+  ],
+  "do_it": {
+    "text": "挑最关键的 1 条假设，按四行验证卡写清测前过关线，测完补全观察与转向决定。",
+    "produces": "一张完整的四行验证卡及测后学习决策记录",
+    "target_section_id": "trials",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "拿实测数字对照测前写死的过关线，检查有没有事后找借口改线。",
+    "pass_signal": "测前过关线、测后实测数字与最终转向决定三栏齐全；达到过关线或被证伪转向都算过关。"
+  },
+  "example": {
+    "bad": "试完后只有 1 个人扫了码，我觉得大家只是害羞，所以还是算通过",
+    "good": "测前定「10 位路过同学里 ≥3 人愿填预约单」，实测仅 1 人，照实记录原因并修改摊位标语重测"
+  },
+  "related_cards": [
+    "card-s4-friends-not-enough",
+    "card-s4-when-to-loop",
+    "card-s5-affordable-loss"
+  ]
+}

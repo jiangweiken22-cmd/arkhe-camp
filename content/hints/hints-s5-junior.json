@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -35,7 +35,8 @@
       ],
       "card_ids": [
         "card-s5-hidden-costs",
-        "card-s5-stall-ledger"
+        "card-s5-stall-ledger",
+        "card-s5-affordable-loss"
       ]
     },
     {
@@ -87,6 +88,34 @@
       "card_ids": [
         "card-s5-who-pays",
         "card-s5-stall-ledger"
+      ]
+    },
+    {
+      "id": "s5-canvas-no-evidence",
+      "label": "小画布全靠空想，没和真人核对交换条件",
+      "signals": [
+        "画布四块积木里只写“大家都会买”“随便宣传”，缺少具体地点和真人原话",
+        "孩子把单方免费送当成能长久运转的生意"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "你画布里写的“帮谁、给啥、怎么送到、怎么收花”，哪一块是猜的、还没问过真人？"
+        },
+        {
+          "level": 2,
+          "text": "挑出最没把握的那一块积木，定好这周末最多亏得起多少钱，找 1 位真人直接核对愿不愿意交换。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：卖防水校牌的同学本来猜“大家肯定买”，问完同学才发现只在开学第一周有人忘带，于是改成开学前校门口试卖 5 份。你先核对哪一块？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-bmc-four-blocks",
+        "card-x-biz-exchange",
+        "card-s5-channel-touchpoint",
+        "card-s5-affordable-loss"
       ]
     }
   ]

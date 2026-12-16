@@ -1,0 +1,55 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "deepseek-flash",
+    "antigravity-neon"
+  ],
+  "id": "card-s6-canvas-pitch",
+  "title": "用画布串起三分钟路演",
+  "summary": "别把九宫格当流水账念完：挑四条主线串成故事，每句挂真证据，其余留给答问。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "三分钟路演不是把商业模式画布九格从头背到尾。听众注意力有限，挑四条主线串成紧凑故事：帮谁解决什么真麻烦、给出什么核心价值、靠哪个路口送到手上、怎么收钱并盖住成本。\n\n每一拍后面立刻挂一条前站真证据——访谈原话、试用前后对比数字或供应商实价，绝不空口断言。\n\n关键合作、备用方案等其余格子放进追问预案，评委一问就能掏出底牌。",
+  "key_points": [
+    "主线只串四拍：客户痛点、核心价值、触达渠道、收钱回本",
+    "每一拍紧跟一条可核对的前站真证据",
+    "其余画布细节放进追问预案，不塞满三分钟正文"
+  ],
+  "do_it": {
+    "text": "用画布四条主线写成 4 拍路演骨架，每拍后紧跟 1 条前站真实证据。",
+    "produces": "一版四拍画布路演骨架及对应的证据挂接清单",
+    "target_section_id": "pitch_script",
+    "tool": null,
+    "minutes": 15
+  },
+  "check_it": {
+    "method": "rubric",
+    "text": "对照 ⑥ 站 senior 量规核查叙事节奏与全链路真证据支撑两项维度。",
+    "pass_signal": "四拍齐全且每拍挂有真实原话或数字；缺证据的那一拍已标出待补项或诚实写明边界。",
+    "rubric_dimension_ids": [
+      "narrative_and_pacing",
+      "evidence_backed_claims"
+    ]
+  },
+  "example": {
+    "bad": "照着九宫格从第一格念到第九格，讲满 4 分钟却没报一个真实数字",
+    "good": "四拍串出「18 分钟食堂盲排队 → 12 人试用把误读率从 42% 降到 8% → 2 家赞助回本」，合作细节留作答问"
+  },
+  "related_cards": [
+    "card-s5-bmc-nine-boxes",
+    "card-s6-evidence-in-pitch",
+    "card-s6-three-minute-structure"
+  ]
+}

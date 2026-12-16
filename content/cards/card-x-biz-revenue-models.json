@@ -1,0 +1,51 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "deepseek-flash",
+    "antigravity-neon"
+  ],
+  "id": "card-x-biz-revenue-models",
+  "title": "收钱的四种办法",
+  "summary": "单次买断、定期订阅、拼团集采、基础免费+增值：按使用频率和拍板人挑一种先试。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "收钱不只有「做一件卖一件」。常见有四种：单次买断（一次性解决）、定期订阅（按月或按学期持续用）、拼团集采（学校、社团或家委会统一拍板）、基础免费+增值（免费款先体验，进阶服务再付费）。\n\n挑法看两条：用户多久用一次？谁真正手握预算？低频选买断，高频选订阅，学生没钱但集体受益可试集采。\n\n先只锁定一种模式，写清谁在何时、为哪项价值掏这笔钱。",
+  "key_points": [
+    "四种收法：单次买断、定期订阅、拼团集采、基础免费+增值",
+    "按使用频率与实际拍板人挑选适用模式",
+    "一次只先验一种，写清谁何时为什么付"
+  ],
+  "do_it": {
+    "text": "从四种收钱办法里选定 1 种，写清付费方、触发时机与定价依据。",
+    "produces": "一条可核验的收费模式假设（含适用理由与替代备选）",
+    "target_section_id": "bmc_channel_revenue",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "找 1 位真实掏钱人确认：这种收法他在什么条件下肯付？",
+    "pass_signal": "原话记下他对这种收费方式的真实反应；愿意付、嫌麻烦要求换按次或拒绝都照实记录。"
+  },
+  "example": {
+    "bad": "先全部免费攒人脉，以后肯定自然能想到赚钱办法",
+    "good": "面向社团按学期集采 180 元，因为每周活动签到都用得上，社长能用社团经费直接拍板"
+  },
+  "related_cards": [
+    "card-s5-channel-touchpoint",
+    "card-s5-price-anchor",
+    "card-s5-bmc-nine-boxes"
+  ]
+}

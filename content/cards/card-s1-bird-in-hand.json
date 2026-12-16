@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "id": "card-s1-bird-in-hand",
+  "title": "手头鸟盘点：现在就能干",
+  "summary": "别等大资金或别人开发大软件；先盘点我是谁、我会啥、我认识谁，用现有资源立刻启动。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "很多点子死在「等我以后有钱、会写大 App 再说」。其实好项目往往从此刻抓在手里的三样宝开始：我是谁（兴趣与日常经历）、我会什么（画图、拍视频、做表格等现成小本事）、我认识谁（同学、老师、邻居、校门口店老板）。\n\n这叫「手头鸟」思路：先用已有资源拼出这周末就能试错的第一步，而不是画一个必须等别人先投钱才转得动的大饼。\n\n把需要「等别人先帮我……」的前置条件一条条划掉，只留靠自己马上能干的动作。",
+  "key_points": [
+    "盘点手头三样宝：我是谁、我会啥、我能直接触达谁",
+    "砍掉“等别人投钱/等开发大 App”的空想前置条件",
+    "把第一步缩到 48 小时内靠现有工具就能启动"
+  ],
+  "do_it": {
+    "text": "列出已有技能、现成工具和身边可触达人群，砍掉 1 条空想前置条件，改写本周起步动作。",
+    "produces": "一份手头三样宝清单及改写后的 48 小时起步动作",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把你的 48 小时起步动作念给 1 位同伴或家长听，请他挑出“还得等别人”的地方。",
+    "pass_signal": "记下对方指出的外部依赖项或确认原话；若挑出新依赖就砍掉重写，没挑出也照实记录。"
+  },
+  "example": {
+    "bad": "等我凑齐 5000 元找外包公司开发校园拼单 App 再开始验证",
+    "good": "我周末会排版、认识 2 位社团长，先印 10 张纸质拼单卡在周三午休直接试跑"
+  },
+  "related_cards": [
+    "card-s1-trouble-hunt",
+    "card-s3-paper-prototype",
+    "card-s5-affordable-loss"
+  ]
+}

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -59,7 +59,8 @@
         }
       ],
       "card_ids": [
-        "card-s1-problem-not-solution"
+        "card-s1-problem-not-solution",
+        "card-s1-bird-in-hand"
       ]
     },
     {
@@ -85,7 +86,8 @@
       ],
       "card_ids": [
         "card-s1-real-pain-signal",
-        "card-s1-frequency-check"
+        "card-s1-frequency-check",
+        "card-x-biz-exchange"
       ]
     }
   ]

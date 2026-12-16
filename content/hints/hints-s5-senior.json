@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -113,7 +113,63 @@
       ],
       "card_ids": [
         "card-s5-hidden-costs",
-        "card-s5-supplier-inquiry"
+        "card-s5-supplier-inquiry",
+        "card-x-biz-key-partners"
+      ]
+    },
+    {
+      "id": "s5-canvas-no-evidence",
+      "label": "九宫格画布全是空想漂亮话，缺少证据与止损线",
+      "signals": [
+        "bmc_payer_value 或 bmc_channel_revenue 出现“全网推广”“与大厂合作”等无证据空话",
+        "未标注哪些格子是猜想，也未设可承受损失上限"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "把你的商业模式画布逐格扫一遍：哪几格背后有访谈原话或报价截图，哪几格只是你拍脑袋猜的？"
+        },
+        {
+          "level": 2,
+          "text": "把无证据格子标成“待验猜想”，画清自建与外部合作边界，并锁死首轮试错最多亏得起多少钱和时间。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：把“全校推广”改成“周三午休在食堂二楼楼梯口放立牌测 20 人”，把“大厂印刷”改成“校门口图文店 30 张起印单价 0.4 元”。你先落地哪两格？"
+        }
+      ],
+      "card_ids": [
+        "card-s5-bmc-nine-boxes",
+        "card-x-biz-exchange",
+        "card-x-biz-key-partners",
+        "card-s5-affordable-loss"
+      ]
+    },
+    {
+      "id": "s5-single-revenue-model",
+      "label": "收费方式单一，只会按件硬卖或盲目全免费",
+      "signals": [
+        "bmc_channel_revenue 只写“每份卖 X 元”却卖不动，或干脆写“先全部免费”",
+        "未根据使用频率和实际拍板人匹配收费模式"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "text": "除了按件买断，用户是高频反复用还是集体受益？能不能换按学期订阅、社团集采或免费+增值来收？"
+        },
+        {
+          "level": 2,
+          "text": "从买断、订阅、拼团集采、基础免费+增值四种里挑 1 种最贴合拍板人的收法，并找 1 位真实掏钱人核对愿不愿付。"
+        },
+        {
+          "level": 3,
+          "text": "换个例子：活动签到工具向单个学生收 5 元没人掏，改成向社团按学期集采 180 元后社长立刻愿意试用。你的项目更适合哪种收法？"
+        }
+      ],
+      "card_ids": [
+        "card-x-biz-revenue-models",
+        "card-s5-channel-touchpoint",
+        "card-s5-repeat-vs-oneoff"
       ]
     }
   ]

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -61,6 +61,7 @@
       "card_ids": [
         "card-s4-friends-not-enough",
         "card-s4-sticker-record",
+        "card-s4-test-and-learning-card",
         "card-s4-consumer-sandbox",
         "card-x-ai-simulation-not-evidence"
       ]
@@ -87,7 +88,8 @@
         }
       ],
       "card_ids": [
-        "card-s4-when-to-loop"
+        "card-s4-when-to-loop",
+        "card-s5-affordable-loss"
       ]
     }
   ]
