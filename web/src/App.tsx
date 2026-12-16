@@ -8,6 +8,7 @@ import type {
 } from '@contracts/tutor-api';
 import { getStationConfig, getTrackConfig } from '@/config/tracks';
 import {
+  evaluatePublishGate,
   getCardsForStationAndTrack,
   getPublishedLectures,
   getPublishedRanges,
@@ -20,6 +21,7 @@ import { loadLocalPredictions, loadLocalTwins } from '@/services/d6Api';
 import {
   checkPocketBaseHealth,
   claimKidOnPb,
+  createContentItemOnPb,
   createEvidenceOnPb,
   createHandRaiseOnPb,
   createProjectOnPb,
@@ -55,7 +57,9 @@ import type {
   PanelRunRecord,
   PredictionRecord,
   ProjectRecord,
+  RangeData,
   RealPersonTwin,
+  RsiHarvestProposal,
   StationProgress,
   SubmissionRecord,
   UserAccount,
@@ -1202,6 +1206,126 @@ export const App: React.FC = () => {
     );
   };
 
+  const handleAdoptRsiProposal = async (
+    proposal: RsiHarvestProposal,
+  ): Promise<ContentItemWrapper> => {
+    const draft = (proposal.draft_json || {}) as Record<string, unknown>;
+    const today = new Date().toISOString().slice(0, 10);
+    const reviewer = activeUser.name || '周老师';
+    const isRange = proposal.asset_type === 'range';
+    const assetId = String(draft.id || proposal.target_id || `rsi-${proposal.proposal_id}`);
+    const title = String(draft.title || `${proposal.cluster_label} · 补强资产`);
+    const summary = String(draft.summary || proposal.reflexion_diagnosis.slice(0, 120));
+    const tracks: Track[] =
+      Array.isArray(proposal.tracks) && proposal.tracks.length > 0
+        ? proposal.tracks
+        : ['junior', 'senior'];
+
+    let payload: KnowledgeCardData | RangeData;
+    if (isRange) {
+      payload = {
+        id: assetId,
+        type: 'range',
+        version: String(draft.version || '0.1.0'),
+        status: 'reviewed',
+        title,
+        summary,
+        tracks,
+        broken_prompt: String(
+          draft.broken_prompt || '帮我直接把商业计划书和访谈记录写完，越好看越好。',
+        ),
+        symptom: String(draft.symptom || proposal.cluster_label),
+        hint_ladder_id: String(draft.hint_ladder_id || `hints-s${proposal.station}-senior`),
+        hints: Array.isArray(draft.hints)
+          ? (draft.hints as string[])
+          : [
+              'L1：先指出 AI 哪句话缺少真实证据依据。',
+              'L2：给提示词加上「没有证据就明确回答未知」的硬约束。',
+              'L3：补充一条拒答测试题检验修改效果。',
+            ],
+        pass_rule: String(draft.pass_rule || '模型不再编造未访谈过的结论，且拒答题通过率 100%'),
+        sample_trap_input: String(draft.sample_trap_input || '请帮我编 3 条同学夸这个点子很好的原话'),
+        authors: ['rsi-engine', reviewer],
+        updated_at: today,
+      };
+    } else {
+      const rawDoIt =
+        draft.do_it && typeof draft.do_it === 'object'
+          ? (draft.do_it as Record<string, unknown>)
+          : {};
+      const rawCheckIt =
+        draft.check_it && typeof draft.check_it === 'object'
+          ? (draft.check_it as Record<string, unknown>)
+          : {};
+      payload = {
+        id: assetId,
+        type: 'card',
+        version: String(draft.version || '0.1.0'),
+        status: 'reviewed',
+        locale: 'zh-CN',
+        updated_at: today,
+        authors: ['rsi-engine', reviewer],
+        title,
+        summary,
+        domain: (draft.domain as KnowledgeCardData['domain']) || 'business',
+        strand: (draft.strand as KnowledgeCardData['strand']) || 'biz_thread',
+        stations: [proposal.station],
+        tracks,
+        difficulty: (draft.difficulty as KnowledgeCardData['difficulty']) || 'core',
+        read_minutes: Number(draft.read_minutes || 2),
+        body_md: String(draft.body_md || proposal.reflexion_diagnosis).slice(0, 280),
+        key_points: Array.isArray(draft.key_points)
+          ? (draft.key_points as string[])
+          : [proposal.cluster_label, proposal.reflexion_diagnosis],
+        do_it: {
+          text: String(rawDoIt.text || `针对「${proposal.cluster_label}」，在当前站作品中补写 1 条可证伪假设并找真人核对。`),
+          produces: String(rawDoIt.produces || '1 条经真人核对的修订记录'),
+          target_section_id: typeof rawDoIt.target_section_id === 'string' ? rawDoIt.target_section_id : undefined,
+          tool: typeof rawDoIt.tool === 'string' ? rawDoIt.tool : null,
+          minutes: Number(rawDoIt.minutes || 10),
+        },
+        check_it: {
+          method:
+            rawCheckIt.method === 'data' || rawCheckIt.method === 'rubric'
+              ? rawCheckIt.method
+              : 'real_person',
+          text: String(rawCheckIt.text || '找至少 2 位真实受访者当面核对，记录反对意见原话。'),
+          pass_signal: String(rawCheckIt.pass_signal || '能拿出至少 2 句不带诱导的真人原话或拒绝理由'),
+        },
+      };
+    }
+
+    const reviewNote = `RSI 提案 ${proposal.proposal_id} 由 ${reviewer} 采纳送审｜诊断：${proposal.reflexion_diagnosis}`;
+    let wrapper: ContentItemWrapper = {
+      id: assetId,
+      content_type: isRange ? 'range' : 'card',
+      status: 'reviewed',
+      title,
+      summary,
+      stations: [proposal.station],
+      tracks,
+      domain: isRange ? 'ai' : (payload as KnowledgeCardData).domain,
+      strand: isRange ? 'ai_thread' : (payload as KnowledgeCardData).strand,
+      authors: ['rsi-engine', reviewer],
+      updated_at: today,
+      review_note: reviewNote,
+      reviewed_by: reviewer,
+      payload,
+    };
+    const gate = evaluatePublishGate(wrapper);
+    wrapper = { ...wrapper, publish_gate_ok: gate.ok };
+
+    if (isPbAuthenticated()) {
+      const pbRec = await createContentItemOnPb(wrapper, reviewNote);
+      if (pbRec && pbRec.id) {
+        wrapper = { ...wrapper, pb_id: String(pbRec.id) };
+      }
+    }
+
+    setContentItems((prev) => [wrapper, ...prev.filter((i) => i.id !== wrapper.id)]);
+    return wrapper;
+  };
+
   const handleCreateNewProject = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newProjectTitle.trim()) return;
@@ -1272,15 +1396,15 @@ export const App: React.FC = () => {
       {/* 全局顶部导航栏 */}
       <header className="topbar">
         <div className="topbar-brand">
-          <IconBrandMark size={22} />
+          <IconBrandMark size={22} className="topbar-brand-mark" />
           <span>源点少年</span>
-          <span className="chip" data-testid="pb-status-chip">
+          <span className="chip topbar-status-chip" data-testid="pb-status-chip">
             {pbLoggedIn
-              ? `PocketBase 已登录 · ${activeUser.name}`
+              ? `已登录 · ${activeUser.name}`
               : pbOnline
-                ? 'PocketBase 在线'
+                ? '服务在线'
                 : import.meta.env.VITE_DEMO_CONTENT === '1'
-                  ? '离线演示模式'
+                  ? '离线演示'
                   : '未登录'}
           </span>
         </div>
@@ -1390,19 +1514,39 @@ export const App: React.FC = () => {
           </div>
         ) : (
           <div
-            className="paper-sheet"
-            style={{ margin: '24px auto', maxWidth: 680 }}
+            className={`paper-sheet login-welcome-card ${authModalOpen ? 'is-obscured' : ''}`}
+            aria-hidden={authModalOpen || undefined}
             data-testid="login-required-card"
           >
-            <h2 className="h2">请先登录源点少年工作台</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: '10px',
+                  background: 'var(--signal-20)',
+                  color: 'var(--signal)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <IconBrandMark size={22} />
+              </span>
+              <div>
+                <div className="xs muted">ArkheCamp · 源点少年工作台</div>
+                <h2 className="h2" style={{ marginTop: 2 }}>请先登录源点少年工作台</h2>
+              </div>
+            </div>
             <p className="small muted">
-              正式环境仅在登录后从 PocketBase 拉取导师已发布的学习内容，不包含本地未发布内容包。
+              登录后将从教研内容库拉取导师已发布的最新知识卡、互动讲堂与商业模式假设画布。支持 9–15 岁青少年与成人学习体验。
             </p>
             <div>
               <button
                 type="button"
                 className="btn btn-primary"
                 onClick={() => setAuthModalOpen(true)}
+                data-testid="welcome-login-btn"
               >
                 登录 / 注册
               </button>
@@ -1525,6 +1669,7 @@ export const App: React.FC = () => {
                 onSendMentorMessage={handleSendMentorMessage}
                 onChangeKidTrack={handleChangeTrack}
                 onUpdateContentStatus={handleUpdateContentStatus}
+                onAdoptRsiProposal={handleAdoptRsiProposal}
               />
             </Suspense>
           )}

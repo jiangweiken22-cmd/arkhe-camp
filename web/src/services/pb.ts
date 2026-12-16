@@ -1534,6 +1534,30 @@ export async function updateContentItemStatusOnPb(
   });
 }
 
+export async function createContentItemOnPb(
+  item: ContentItemWrapper,
+  reviewNote?: string,
+) {
+  if (!isPbAuthenticated()) return null;
+  return pb.collection('content_items').create({
+    content_id: item.id,
+    content_type: item.content_type,
+    version: '0.1.0',
+    status: item.status,
+    locale: 'zh-CN',
+    title: item.title,
+    summary: item.summary,
+    stations: item.stations.map((s) => String(s)),
+    tracks: item.tracks,
+    domain: item.domain || 'business',
+    strand: item.strand || 'biz_thread',
+    authors: item.authors,
+    review_note: reviewNote || item.review_note || '',
+    publish_gate_ok: item.publish_gate_ok ?? true,
+    payload: item.payload,
+  });
+}
+
 // ==================== Module C.5: panel_runs 集合读写 ====================
 
 function mapPbPanelRun(

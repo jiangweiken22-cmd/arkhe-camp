@@ -800,3 +800,69 @@ export interface MentorKidRow {
   takeover_loaded?: boolean;
   takeover_ms?: number;
 }
+
+// ==================== D9: 交互式商业模式假设画布（BMC Studio） ====================
+
+export type BmcHypothesisStatus = 'assumption' | 'verified' | 'falsified';
+
+export interface BmcBlockState {
+  text: string;
+  status: BmcHypothesisStatus;
+  falsification_threshold: string;
+  evidence_ids: string[];
+}
+
+export interface BmcAffordableLossState {
+  max_money: string;
+  max_hours: string;
+}
+
+export interface BmcCanvasState {
+  blocks: Record<string, BmcBlockState>;
+  affordable_loss: BmcAffordableLossState;
+  updated_at: string;
+}
+
+// ==================== D9: 导师台 RSI 自迭代教研雷达 ====================
+
+export interface RsiTelemetrySummary {
+  ok: boolean;
+  engine_version?: string;
+  total_signals?: number;
+  pending_clusters?: number;
+  last_harvest_at?: string | null;
+  safety_invariant?: string;
+  signals_by_station?: Record<string, number>;
+}
+
+export interface RsiHarvestCluster {
+  kind: string;
+  label: string;
+  count: number;
+  station: StationNumber;
+  severity: 'low' | 'medium' | 'high';
+  reflexion_note?: string;
+}
+
+export interface RsiHarvestProposal {
+  proposal_id: string;
+  asset_type: 'card' | 'range' | string;
+  target_id: string;
+  station: StationNumber;
+  tracks: Track[];
+  cluster_label: string;
+  trigger_count: number;
+  reflexion_diagnosis: string;
+  draft_json: Record<string, unknown>;
+  human_gate_required: boolean;
+}
+
+export interface RsiHarvestResponse {
+  ok: boolean;
+  engine_version: string;
+  total_signals_analyzed: number;
+  clusters: RsiHarvestCluster[];
+  proposals: RsiHarvestProposal[];
+  golden_candidates: Array<Record<string, unknown>>;
+  safety_invariant: string;
+}

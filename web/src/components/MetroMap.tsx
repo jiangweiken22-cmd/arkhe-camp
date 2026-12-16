@@ -107,14 +107,14 @@ export const MetroMap: React.FC<MetroMapProps> = ({
           strokeWidth={4}
           strokeLinecap="round"
         />
-        {/* 已走过的主线 */}
+        {/* 已走过的主线（温润墨绿） */}
         {currentStation > 1 && (
           <line
             x1={lineX}
             y1={yOf(0)}
             x2={lineX}
             y2={yOf(currentStation - 1)}
-            stroke="var(--ink)"
+            stroke="var(--evidence)"
             strokeWidth={4}
             strokeLinecap="round"
           />
@@ -155,7 +155,9 @@ export const MetroMap: React.FC<MetroMapProps> = ({
                   cy={cy}
                   r={14}
                   fill="var(--signal-20)"
-                  className="station-halo-anim"
+                  stroke="var(--signal-edge)"
+                  strokeWidth={1.5}
+                  className="station-breathe-halo"
                 />
               )}
               {isInsufficient && (
@@ -176,18 +178,23 @@ export const MetroMap: React.FC<MetroMapProps> = ({
                 fill={
                   isCurrent
                     ? 'var(--signal)'
-                    : isPassed || isInsufficient
-                      ? 'var(--ink)'
-                      : 'var(--surface)'
+                    : isPassed
+                      ? 'var(--evidence)'
+                      : isInsufficient
+                        ? 'var(--caution-wash)'
+                        : 'var(--surface)'
                 }
                 stroke={
                   isCurrent
                     ? 'var(--signal)'
-                    : isLocked
-                      ? 'var(--rule-2)'
-                      : 'var(--ink)'
+                    : isPassed
+                      ? 'var(--evidence)'
+                      : isLocked
+                        ? 'var(--rule-2)'
+                        : 'var(--rule-2)'
                 }
-                strokeWidth={2.5}
+                strokeWidth={2.2}
+                strokeDasharray={!isCurrent && !isPassed && !isInsufficient ? '3 2.5' : undefined}
               />
               {isPassed && !isCurrent && (
                 <path
@@ -302,10 +309,11 @@ export const MetroMap: React.FC<MetroMapProps> = ({
               ) : (
                 <button
                   type="button"
-                  className="metro-row"
+                  className={`metro-row ${isCurrent ? 'is-current-row' : ''}`}
                   disabled={view === 'parent' || isLocked}
                   onClick={() => onSelectStation?.(st.station)}
                   aria-current={isCurrent ? 'step' : undefined}
+                  data-testid={`metro-station-btn-${st.station}`}
                 >
                   {rowInner}
                 </button>

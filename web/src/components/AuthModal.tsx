@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Track } from '@contracts/tutor-api';
 import { TRACK_CONFIGS } from '@/config/tracks';
+import { IconBrandMark, IconClose, IconEye, IconEyeOff } from '@/components/Icons';
 import {
   formatPocketBaseError,
   isPocketBaseHttpError,
@@ -27,17 +28,11 @@ function inferTrackByBirthYear(year: number): Track {
   return currentYear - year >= 13 ? 'senior' : 'junior';
 }
 
-function formatTrackOptionLabel(track: Track): string {
-  if (track === 'junior') {
-    return '探索模式（9–12 岁）';
-  }
-  return '工作室模式（13 岁及以上 / 成人适用）';
-}
-
 export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose, onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState('');
   const [birthYearInput, setBirthYearInput] = useState('2013');
   const [track, setTrack] = useState<Track>('senior');
@@ -207,19 +202,51 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()} data-testid="auth-modal">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 className="h2">{mode === 'login' ? '登录源点少年工作台' : '注册新账号'}</h2>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
-            关闭
+    <div className="modal-backdrop modal-backdrop-auth" onClick={onClose} data-testid="auth-modal-backdrop">
+      <div className="modal-card auth-modal-card" onClick={(e) => e.stopPropagation()} data-testid="auth-modal">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: '10px',
+                background: 'var(--signal-20)',
+                color: 'var(--signal)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flex: 'none',
+              }}
+            >
+              <IconBrandMark size={20} />
+            </span>
+            <div>
+              <h2 className="h2">{mode === 'login' ? '登录源点少年工作台' : '注册新账号'}</h2>
+              <p className="xs muted" style={{ marginTop: 2 }}>
+                {mode === 'login'
+                  ? '用真实访谈与实证推演，打造属于你的第一件作品'
+                  : '支持 9–15 岁少年与成人体验者，注册后自动创建工作台'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onClose}
+            aria-label="关闭登录弹窗"
+            style={{ minWidth: 36, padding: '0 8px' }}
+          >
+            <IconClose size={17} />
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="auth-segmented" role="tablist" aria-label="登录或注册">
           <button
             type="button"
-            className={`btn btn-sm ${mode === 'login' ? 'btn-ink' : 'btn-outline'}`}
+            role="tab"
+            aria-selected={mode === 'login'}
+            className={`auth-seg-btn ${mode === 'login' ? 'is-active' : ''}`}
             onClick={() => switchMode('login')}
             data-testid="auth-tab-login"
           >
@@ -227,7 +254,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
           </button>
           <button
             type="button"
-            className={`btn btn-sm ${mode === 'register' ? 'btn-ink' : 'btn-outline'}`}
+            role="tab"
+            aria-selected={mode === 'register'}
+            className={`auth-seg-btn ${mode === 'register' ? 'is-active' : ''}`}
             onClick={() => switchMode('register')}
             data-testid="auth-tab-register"
           >
@@ -238,11 +267,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
         <form
           onSubmit={handleSubmit}
           noValidate
-          style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+          style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
         >
           {mode === 'register' && (
             <>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <span className="xs muted">姓名 / 昵称</span>
                 <input
                   type="text"
@@ -262,7 +291,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                   gap: 10,
                 }}
               >
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
                   <span className="xs muted">出生年份（{MIN_BIRTH_YEAR}–{MAX_BIRTH_YEAR}）</span>
                   <input
                     type="number"
@@ -278,7 +307,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                   />
                 </label>
 
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
                   <span className="xs muted">初始工作台档位</span>
                   <select
                     className="field-input"
@@ -292,7 +321,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                   >
                     {TRACK_OPTIONS.map((cfg) => (
                       <option key={cfg.track} value={cfg.track}>
-                        {formatTrackOptionLabel(cfg.track)}
+                        {cfg.auth_option_label}
                       </option>
                     ))}
                   </select>
@@ -307,7 +336,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
             </>
           )}
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             <span className="xs muted">邮箱</span>
             <input
               type="email"
@@ -320,11 +349,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
             />
           </label>
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <span className="xs muted">密码</span>
               {mode === 'register' && (
-                <span className="xs muted" data-testid="auth-password-hint">
+                <span
+                  className="xs"
+                  style={{
+                    color:
+                      password.length >= MIN_PASSWORD_LENGTH
+                        ? 'var(--evidence-ink)'
+                        : 'var(--ink-2)',
+                    fontWeight: password.length >= MIN_PASSWORD_LENGTH ? 600 : 400,
+                  }}
+                  data-testid="auth-password-hint"
+                >
                   {password.length === 0
                     ? `至少 ${MIN_PASSWORD_LENGTH} 位字符`
                     : password.length < MIN_PASSWORD_LENGTH
@@ -333,16 +372,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                 </span>
               )}
             </div>
-            <input
-              type="password"
-              className="field-input"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === 'register' ? `至少 ${MIN_PASSWORD_LENGTH} 位密码` : '请输入登录密码'}
-              minLength={mode === 'register' ? MIN_PASSWORD_LENGTH : undefined}
-              data-testid="auth-password-input"
-              required
-            />
+            <div className="password-input-wrap">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                className="field-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={mode === 'register' ? `至少 ${MIN_PASSWORD_LENGTH} 位密码` : '请输入登录密码'}
+                minLength={mode === 'register' ? MIN_PASSWORD_LENGTH : undefined}
+                data-testid="auth-password-input"
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle-btn"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? '隐藏密码' : '显示密码'}
+                data-testid="auth-password-toggle"
+              >
+                {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+              </button>
+            </div>
           </label>
 
           {error && (
@@ -353,7 +403,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
               style={{
                 whiteSpace: 'normal',
                 borderRadius: 'var(--r-btn)',
-                padding: '8px 12px',
+                padding: '9px 12px',
                 lineHeight: 1.5,
                 display: 'flex',
                 flexWrap: 'wrap',
