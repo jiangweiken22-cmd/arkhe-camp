@@ -15,6 +15,8 @@ import type {
   PromptBlocks,
   PublicReceiptView,
   RealPersonTwin,
+  RsiHarvestResponse,
+  RsiTelemetrySummary,
   SimulatedConsumerReaction,
   StanceLevel,
   ToolCardSpec,
@@ -1216,6 +1218,56 @@ export async function calibrateConsumerPanel(
   }
 
   return (await res.json()) as PanelCalibrateResponse;
+}
+
+// ==================== D9: 导师台 RSI 自迭代教研雷达 API ====================
+
+export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
+  let res: Response;
+  try {
+    res = await fetch(`${TUTOR_API_URL}/rsi/telemetry`, {
+      method: 'GET',
+      headers: authHeaders(),
+    });
+  } catch {
+    throw new Error(
+      `暂未连接到 RSI 教研雷达后端（${TUTOR_API_URL}/rsi/telemetry），请确认导师服务已启动；当前未伪造离线指标。`,
+    );
+  }
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res, '获取 RSI 遥测摘要失败');
+    throw new Error(detail);
+  }
+  return (await res.json()) as RsiTelemetrySummary;
+}
+
+export async function runRsiHarvest(payload?: {
+  min_cluster_count?: number;
+  max_proposals?: number;
+}): Promise<RsiHarvestResponse> {
+  let res: Response;
+  try {
+    res = await fetch(`${TUTOR_API_URL}/rsi/harvest`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(payload ?? {}),
+    });
+  } catch {
+    throw new Error(
+      `暂未连接到 RSI 教研自迭代引擎（${TUTOR_API_URL}/rsi/harvest），请确认导师服务在线后再触发扫描；本次未写入待审库。`,
+    );
+  }
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res, 'RSI 教研自迭代扫描暂时无法完成');
+    throw new Error(detail);
+  }
+  const data = (await res.json()) as RsiHarvestResponse;
+  return {
+    ...data,
+    clusters: Array.isArray(data.clusters) ? data.clusters : [],
+    proposals: Array.isArray(data.proposals) ? data.proposals : [],
+    golden_candidates: Array.isArray(data.golden_candidates) ? data.golden_candidates : [],
+  };
 }
 
 /**

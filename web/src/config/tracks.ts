@@ -43,12 +43,49 @@ export interface ConsumerSandboxTrackConfig {
   portfolioCardTitlePrefix: string;
 }
 
+export interface BmcBlockConfig {
+  id: string;
+  indexLabel: string;
+  title: string;
+  prompt: string;
+  placeholder: string;
+  gridArea: string;
+  hasAffordableLoss?: boolean;
+}
+
+export interface BusinessCanvasTrackConfig {
+  enabledStations: StationNumber[];
+  mode: 'four_blocks' | 'nine_grid';
+  title: string;
+  subtitle: string;
+  badgeText: string;
+  showHypothesisStatus: boolean;
+  showTestCardThreshold: boolean;
+  showEvidencePicker: boolean;
+  evidenceGuardNotice: string;
+  thresholdLabel: string;
+  thresholdPlaceholder: string;
+  affordableLoss: {
+    enabled: boolean;
+    title: string;
+    moneyLabel: string;
+    moneyPlaceholder: string;
+    hoursLabel: string;
+    hoursPlaceholder: string;
+    hint: string;
+  };
+  syncButtonLabel: string;
+  syncSuccessText: string;
+  blocks: BmcBlockConfig[];
+}
+
 export interface TrackConfig {
   id: `track-${Track}`;
   track: Track;
   version: string;
   locale: 'zh-CN';
   label: string;
+  auth_option_label: string;
   age_range: { min: number; max: number };
   layout: {
     mode: 'single_column' | 'three_column';
@@ -124,6 +161,7 @@ export interface TrackConfig {
     show_detailed_turn_table: boolean;
   };
   consumerSandbox: ConsumerSandboxTrackConfig;
+  businessCanvas: BusinessCanvasTrackConfig;
   prompts: {
     explain: string;
     roleplay: string;
@@ -141,6 +179,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     version: '0.1.0',
     locale: 'zh-CN',
     label: '探险模式',
+    auth_option_label: '探索模式（9–12 岁）',
     age_range: { min: 9, max: 12 },
     layout: {
       mode: 'single_column',
@@ -249,6 +288,65 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       reflectionTitle: '比一比，我发现了什么',
       portfolioCardTitlePrefix: '试卖集市 × 真人试一试比对',
     },
+    businessCanvas: {
+      enabledStations: [5],
+      mode: 'four_blocks',
+      title: '四块积木小生意画布',
+      subtitle: '不用背大词，把这四块积木拼清楚，再去问真人愿不愿意掏零花钱！',
+      badgeText: '探索版 · 4 块活力积木',
+      showHypothesisStatus: false,
+      showTestCardThreshold: false,
+      showEvidencePicker: true,
+      evidenceGuardNotice: '只能挂接真实访谈/查价证据；AI 陪练和试卖集市结果不可充当证据。',
+      thresholdLabel: '本周末怎么验证',
+      thresholdPlaceholder: '例如：问 3 位同学愿不愿意花 8 元买',
+      affordableLoss: {
+        enabled: true,
+        title: '可承受损失底线（Sarasvathy 止损线）',
+        moneyLabel: '本周末最多花（元）',
+        moneyPlaceholder: '例如 20',
+        hoursLabel: '本周末最多投入（小时）',
+        hoursPlaceholder: '例如 3',
+        hint: '先想好最多愿意花多少零花钱和时间，绝不超出自己能承受的范围。',
+      },
+      syncButtonLabel: '一键同步到第 ⑤ 站账本草稿',
+      syncSuccessText: '已把四块积木画布与可承受损失底线同步进第 ⑤ 站草稿！',
+      blocks: [
+        {
+          id: 'who_trouble',
+          indexLabel: '①',
+          title: '帮谁解决什么真麻烦',
+          prompt: '写出具体的人，以及他最近一次真的头疼的事',
+          placeholder: '比如：早上赶校车的同班同学，总来不及吃热乎早饭……',
+          gridArea: 'b1',
+        },
+        {
+          id: 'my_solution',
+          indexLabel: '②',
+          title: '我给什么好办法',
+          prompt: '你的作品帮他省了什么时间、少了什么尴尬？',
+          placeholder: '比如：5 分钟保温便携早餐盒，进校门前顺手带走……',
+          gridArea: 'b2',
+        },
+        {
+          id: 'how_deliver',
+          indexLabel: '③',
+          title: '怎么交到他手里试',
+          prompt: '他怎么看到你？怎么拿到第一份试用？',
+          placeholder: '比如：周五放学在班级门口摆小桌，让 3 位同学先试背试用……',
+          gridArea: 'b3',
+        },
+        {
+          id: 'loss_and_price',
+          indexLabel: '④',
+          title: '最多亏多少 & 怎么收点钱',
+          prompt: '算清材料费、打算卖几块钱，并设好本周末止损线',
+          placeholder: '比如：做 1 份成本 4 元，试卖 8 元/份，卖 1 份赚 4 元……',
+          gridArea: 'b4',
+          hasAffordableLoss: true,
+        },
+      ],
+    },
     prompts: {
       explain: 'prompt-explain',
       roleplay: 'prompt-roleplay',
@@ -331,6 +429,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     version: '0.1.0',
     locale: 'zh-CN',
     label: '工作室模式',
+    auth_option_label: '工作室模式（13 岁及以上 / 成人适用）',
     age_range: { min: 13, max: 15 },
     layout: {
       mode: 'three_column',
@@ -438,6 +537,105 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       threeBarsAiLabel: 'AI 沙盘猜的',
       reflectionTitle: '对撞反思',
       portfolioCardTitlePrefix: '试卖沙盘 × 真人实测对撞校准',
+    },
+    businessCanvas: {
+      enabledStations: [5],
+      mode: 'nine_grid',
+      title: '商业模式假设与实证九宫格账本',
+      subtitle: '商业模式画布不是拍脑袋填表——每一格都是待证伪的商业假设，必须标明风险状态、48h 过关线并挂接真人证据。',
+      badgeText: '工作室版 · 九宫格假设账本',
+      showHypothesisStatus: true,
+      showTestCardThreshold: true,
+      showEvidencePicker: true,
+      evidenceGuardNotice: '真实证据闸门：仅允许挂接项目内真人访谈/询价/回执证据，AI 陪练与试卖沙盘模拟结果不可挂接为证据。',
+      thresholdLabel: '48h 证伪过关线（Test Card）',
+      thresholdPlaceholder: '例：48h 内 5 位目标掏钱人中至少 2 人愿意预付 ¥10',
+      affordableLoss: {
+        enabled: true,
+        title: '可承受损失止损线（Sarasvathy Affordable Loss）',
+        moneyLabel: '单轮验证最高投入（元）',
+        moneyPlaceholder: '例如 150',
+        hoursLabel: '单轮最高投入工时（小时）',
+        hoursPlaceholder: '例如 8',
+        hint: '在验证核心假设前锁死可承受损失上限，避免沉没成本失控。',
+      },
+      syncButtonLabel: '一键同步九宫格摘要到第 ⑤ 站草稿',
+      syncSuccessText: '已将九宫格假设摘要、证据计数与止损线同步写入第 ⑤ 站作品草稿！',
+      blocks: [
+        {
+          id: 'key_partners',
+          indexLabel: 'KP',
+          title: '重要合作',
+          prompt: '谁帮你供货、背书或提供场地？',
+          placeholder: '例：校门口文具店老板、班主任/家委会、校园打印店',
+          gridArea: 'kp',
+        },
+        {
+          id: 'key_activities',
+          indexLabel: 'KA',
+          title: '关键业务',
+          prompt: '为了交付价值，必须稳定做好的核心动作',
+          placeholder: '例：批量采购组装、每晚清点补货、收集反馈迭代',
+          gridArea: 'ka',
+        },
+        {
+          id: 'key_resources',
+          indexLabel: 'KR',
+          title: '核心资源',
+          prompt: '支撑运转的物理/数字/人脉资产',
+          placeholder: '例：透明编号挂架模具、已验证的同学信任口碑',
+          gridArea: 'kr',
+        },
+        {
+          id: 'value_propositions',
+          indexLabel: 'VP',
+          title: '价值主张',
+          prompt: '替用户消除什么具体痛点？比替代品强在哪？',
+          placeholder: '例：不用翻脏纸箱，5 秒匿名找回水杯外套，减少尴尬与重买损失',
+          gridArea: 'vp',
+        },
+        {
+          id: 'customer_relationships',
+          indexLabel: 'CR',
+          title: '客户关系',
+          prompt: '如何建立信任、促成复购或口碑转介绍？',
+          placeholder: '例：72h 扫码回执满意度追踪、损坏免费换新承诺',
+          gridArea: 'cr',
+        },
+        {
+          id: 'channels',
+          indexLabel: 'CH',
+          title: '渠道通路',
+          prompt: '掏钱人在哪里发现你、试用你、完成交易？',
+          placeholder: '例：教室后墙实物展示 + 家长群小程序接龙预订',
+          gridArea: 'ch',
+        },
+        {
+          id: 'customer_segments',
+          indexLabel: 'CS',
+          title: '客户细分',
+          prompt: '区分「使用者」与「真正掏钱人」',
+          placeholder: '例：使用者为走读初中生；掏钱方为重效率家长或班费采购',
+          gridArea: 'cs',
+        },
+        {
+          id: 'cost_structure',
+          indexLabel: 'C$',
+          title: '成本结构（含可承受损失止损线）',
+          prompt: '固定成本 + 单件变动成本 + 验证期止损上限',
+          placeholder: '例：固定成本打样 90 元；单件变动成本 4.5 元/套',
+          gridArea: 'cost',
+          hasAffordableLoss: true,
+        },
+        {
+          id: 'revenue_streams',
+          indexLabel: 'R$',
+          title: '收入来源',
+          prompt: '定价机制、收款方式与回本件数测算',
+          placeholder: '例：按套售价 15 元（单件毛利 10.5 元），卖出 9 套回本',
+          gridArea: 'rev',
+        },
+      ],
     },
     prompts: {
       explain: 'prompt-explain',

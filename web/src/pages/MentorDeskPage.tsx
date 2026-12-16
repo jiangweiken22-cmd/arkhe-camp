@@ -7,13 +7,23 @@ import {
 } from '@contracts/tutor-api';
 import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
 import { getRubricById } from '@/data/contentRegistry';
-import type { ContentItemWrapper, HandRaiseRecord, MentorKidRow } from '@/types/domain';
-import { IconCheck, IconHand, IconSend } from '@/components/Icons';
+import type {
+  ContentItemWrapper,
+  HandRaiseRecord,
+  MentorKidRow,
+  RsiHarvestProposal,
+} from '@/types/domain';
+import { IconCheck, IconHand, IconRadar, IconSend } from '@/components/Icons';
 import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
 import { MetroMap } from '@/components/MetroMap';
+import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 
 const ContentReviewPane = lazy(() =>
   import('@/components/ContentReviewPane').then((m) => ({ default: m.ContentReviewPane })),
+);
+
+const RsiIterationPane = lazy(() =>
+  import('@/components/RsiIterationPane').then((m) => ({ default: m.RsiIterationPane })),
 );
 
 export interface MentorDeskPageProps {
@@ -35,6 +45,7 @@ export interface MentorDeskPageProps {
   onSendMentorMessage: (kidId: string, body: string, meetingUrl?: string) => void | Promise<void>;
   onChangeKidTrack: (kidId: string, nextTrack: Track) => void | Promise<void>;
   onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void | Promise<void>;
+  onAdoptRsiProposal?: (proposal: RsiHarvestProposal) => Promise<ContentItemWrapper>;
 }
 
 const ALL_TRACKS = Object.values(TRACK_CONFIGS);
@@ -52,8 +63,10 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   onSendMentorMessage,
   onChangeKidTrack,
   onUpdateContentStatus,
+  onAdoptRsiProposal,
 }) => {
-  const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content'>('queue');
+  const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content' | 'rsi'>('queue');
+  const [focusContentId, setFocusContentId] = useState<string | null>(null);
   const sortedKids = useMemo(
     () => [...kids].sort((a, b) => b.stuck_score - a.stuck_score),
     [kids],
@@ -149,6 +162,15 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             data-testid="mentor-desk-tab-content"
           >
             内容审定 ({contentItems.length})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'rsi' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('rsi')}
+            data-testid="mentor-desk-tab-rsi"
+          >
+            <IconRadar size={15} />
+            RSI 自迭代雷达
           </button>
         </div>
       </header>
@@ -703,10 +725,11 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
 
       {/* 页签 3：内容审定页签（独立分包懒加载，可看 draft / reviewed / published） */}
       {deskTab === 'content' && (
-        <Suspense fallback={<div className="paper-sheet">正在加载内容审定页…</div>}>
+        <Suspense fallback={<WarmPaperSkeleton label="正在加载内容审定页…" />}>
           <ContentReviewPane
             items={contentItems}
             mentorName={mentorName}
+            initialSelectedId={focusContentId}
             onUpdateStatus={async (id, status, reviewNote) => {
               setErrorBanner(null);
               try {
@@ -715,6 +738,27 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
               } catch (err) {
                 setErrorBanner(err instanceof Error ? err.message : '更新内容状态失败');
               }
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* 页签 4：RSI 自迭代教研雷达（独立分包懒加载，Human-in-the-Loop 闭环） */}
+      {deskTab === 'rsi' && (
+        <Suspense fallback={<WarmPaperSkeleton label="正在加载 RSI 自迭代教研雷达…" />}>
+          <RsiIterationPane
+            mentorName={mentorName}
+            onAdoptProposal={async (proposal) => {
+              if (!onAdoptRsiProposal) {
+                throw new Error('当前页面未接入待审内容写入通道');
+              }
+              const created = await onAdoptRsiProposal(proposal);
+              setNotice(`已采纳 RSI 提案「${created.title}」并写入待审库`);
+              return created;
+            }}
+            onOpenContentReview={(contentId) => {
+              setFocusContentId(contentId);
+              setDeskTab('content');
             }}
           />
         </Suspense>

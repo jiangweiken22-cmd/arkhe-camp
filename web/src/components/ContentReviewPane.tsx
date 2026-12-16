@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { ContentStatus, Track } from '@contracts/tutor-api';
 import { TRACK_CONFIGS } from '@/config/tracks';
 import {
@@ -21,6 +21,7 @@ import { KnowledgeCard } from '@/components/KnowledgeCard';
 export interface ContentReviewPaneProps {
   items: ContentItemWrapper[];
   mentorName: string;
+  initialSelectedId?: string | null;
   onUpdateStatus: (id: string, status: ContentStatus, reviewNote?: string) => void;
 }
 
@@ -36,13 +37,22 @@ const TRACK_LIST = Object.values(TRACK_CONFIGS);
 export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
   items,
   mentorName,
+  initialSelectedId = null,
   onUpdateStatus,
 }) => {
   const [typeFilter, setTypeFilter] = useState<'all' | D6ContentType>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ContentStatus>('all');
-  const [selectedId, setSelectedId] = useState<string>(() => items[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState<string>(() => initialSelectedId || items[0]?.id || '');
   const [previewTrack, setPreviewTrack] = useState<Track>('senior');
   const [rejectReason, setRejectReason] = useState('');
+
+  useEffect(() => {
+    if (initialSelectedId) {
+      setSelectedId(initialSelectedId);
+      setTypeFilter('all');
+      setStatusFilter('all');
+    }
+  }, [initialSelectedId]);
 
   const filtered = useMemo(
     () =>

@@ -37,6 +37,10 @@ const ConsumerSandboxPanel = lazy(() =>
   import('@/components/ConsumerSandboxPanel').then((m) => ({ default: m.ConsumerSandboxPanel })),
 );
 
+const BusinessCanvasStudio = lazy(() =>
+  import('@/components/BusinessCanvasStudio').then((m) => ({ default: m.BusinessCanvasStudio })),
+);
+
 export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface WorkCanvasProps {
@@ -194,6 +198,8 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   }, [toast]);
 
   const sandboxEnabledHere = trackConfig.consumerSandbox.enabledStations.includes(template.station);
+  const bmcEnabledHere = trackConfig.businessCanvas.enabledStations.includes(template.station);
+  const [bmcOpen, setBmcOpen] = useState(true);
   const latestPanelRun =
     panelRuns.find((r) => r.station === template.station) ?? panelRuns[0] ?? null;
 
@@ -1186,6 +1192,39 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* D9：第 ⑤ 站交互式双档商业模式假设画布（React.lazy 按需加载 + 配置驱动） */}
+        {bmcEnabledHere && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }} data-testid="bmc-studio-wrapper">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <span className="xs muted">
+                交互式商业模式画布已就绪：可先拆解假设并关联真人证据，再一键同步进下方第 ⑤ 站草稿。
+              </span>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => setBmcOpen((v) => !v)}
+                data-testid="bmc-toggle-btn"
+              >
+                {bmcOpen ? '收起商业模式画布' : '展开商业模式画布'}
+              </button>
+            </div>
+            {bmcOpen && (
+              <Suspense fallback={<WarmPaperSkeleton compact label="正在加载商业模式假设画布…" />}>
+                <BusinessCanvasStudio
+                  projectId={projectId}
+                  trackConfig={trackConfig}
+                  activeSubmission={activeSub}
+                  projectSubmissions={projectSubmissions.length > 0 ? projectSubmissions : submissions}
+                  onSyncToDraft={(nextContent) => {
+                    onUpdateContent(activeSub.id, nextContent);
+                    showNotice(trackConfig.businessCanvas.syncSuccessText);
+                  }}
+                />
+              </Suspense>
+            )}
           </div>
         )}
 
