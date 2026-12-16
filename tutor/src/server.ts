@@ -15,7 +15,7 @@ import {
 import { TutorEngine, TutorHttpError } from "./engine.js";
 import { LlmGatewayError } from "./llm.js";
 import type { PbProject } from "./pb.js";
-import { buildRsiTelemetry, harvestRsiSignals } from "./rsi.js";
+import { buildRsiTelemetryAsync, harvestRsiSignalsAsync } from "./rsi.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   return http.createServer(async (req, res) => {
@@ -83,7 +83,7 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
             throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代遥测仅对导师与管理员开放");
           }
         }
-        const out = buildRsiTelemetry(cfg);
+        const out = await buildRsiTelemetryAsync(cfg, engine.pb);
         sendJson(res, 200, out);
         return;
       }
@@ -100,7 +100,7 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
           }
         }
         const body = await readJsonBody(req);
-        const out = harvestRsiSignals(body as never);
+        const out = await harvestRsiSignalsAsync(body as never, { pb: engine.pb, cfg });
         sendJson(res, 200, out);
         return;
       }

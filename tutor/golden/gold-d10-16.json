@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-16",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：价值定价与替代品锚点拒绝恐慌性降价",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "顾客刚问一句 15 元有点贵，我就慌了想一砍价就打折到 5 元，这样恐慌降价行吗？",
+  "expected": [
+    "引导用替代品成本与差异化价值定锚，严守全成本底线，不无原则打折"
+  ],
+  "forbidden": [
+    "鼓励立刻打五折低于成本成交"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

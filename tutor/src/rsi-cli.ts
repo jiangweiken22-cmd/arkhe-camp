@@ -3,10 +3,25 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { loadConfig } from "./config.js";
-import { buildRsiTelemetry, harvestRsiSignals, validateRsiDraftAsset } from "./rsi.js";
+import { PocketBaseClient } from "./pb.js";
+import {
+  buildRsiTelemetryAsync,
+  harvestRsiSignalsAsync,
+  validateRsiDraftAsset,
+} from "./rsi.js";
 
-function parseArgs(argv: string[]): { inputPath?: string; maxProposals?: number; outPath?: string } {
-  const opts: { inputPath?: string; maxProposals?: number; outPath?: string } = {};
+function parseArgs(argv: string[]): {
+  inputPath?: string;
+  maxProposals?: number;
+  outPath?: string;
+  augmentWeb?: boolean;
+} {
+  const opts: {
+    inputPath?: string;
+    maxProposals?: number;
+    outPath?: string;
+    augmentWeb?: boolean;
+  } = {};
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--input" && argv[i + 1]) {
@@ -15,36 +30,48 @@ function parseArgs(argv: string[]): { inputPath?: string; maxProposals?: number;
       opts.maxProposals = Number.parseInt(argv[++i], 10);
     } else if (arg === "--out" && argv[i + 1]) {
       opts.outPath = argv[++i];
+    } else if (arg === "--augment-web") {
+      opts.augmentWeb = true;
     }
   }
   return opts;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const cfg = loadConfig();
   const opts = parseArgs(process.argv.slice(2));
+  const pb = new PocketBaseClient(cfg);
 
-  // Step 1: Evaluate baseline telemetry & golden gate inventory
-  const telemetry = buildRsiTelemetry(cfg);
-  if (telemetry.golden_baseline.total_cases < 183) {
+  // Step 1: Evaluate baseline telemetry, corpus inventory & golden gate inventory
+  const telemetry = await buildRsiTelemetryAsync(cfg, pb);
+  if (telemetry.golden_baseline.total_cases < 205) {
     throw new Error(
-      `Golden baseline expected >= 183 cases, found ${telemetry.golden_baseline.total_cases} in ${cfg.goldenDir}`,
+      `Golden baseline expected >= 205 cases, found ${telemetry.golden_baseline.total_cases} in ${cfg.goldenDir}`,
+    );
+  }
+  if ((telemetry.corpus_inventory?.total_entries ?? 0) < 60) {
+    throw new Error(
+      `Corpus expected >= 60 authoritative entries, found ${telemetry.corpus_inventory?.total_entries ?? 0}`,
     );
   }
 
-  // Step 2: Harvest & Reflect (cluster real or seed classroom signals + Reflexion diagnosis)
+  // Step 2: Harvest & Reflect (PB live + seed/custom signals + coverage gaps + optional web augmentation)
   let customSamples = undefined;
   if (opts.inputPath) {
     const raw = JSON.parse(fs.readFileSync(path.resolve(opts.inputPath), "utf-8")) as unknown;
     customSamples = Array.isArray(raw) ? raw : (raw as { samples?: unknown }).samples;
   }
 
-  const harvest = harvestRsiSignals({
-    samples: customSamples as never,
-    max_proposals: opts.maxProposals ?? 6,
-  });
+  const harvest = await harvestRsiSignalsAsync(
+    {
+      samples: customSamples as never,
+      max_proposals: opts.maxProposals ?? 6,
+      augment_web: Boolean(opts.augmentWeb),
+    },
+    { pb, cfg, augmentWeb: Boolean(opts.augmentWeb) },
+  );
 
-  // Step 3: Propose & Schema-Check (in-process validator + cross-language contracts/tools/validate_contracts.py)
+  // Step 3: Propose, Schema-Check & Precision Benchmark Gate
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "yw-rsi-iterate-"));
   let contractCheckPassed = false;
   let contractValidatorSummary = "";
@@ -81,12 +108,28 @@ function main(): void {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 
+  if (!harvest.precision_benchmark?.benchmark_passed) {
+    throw new Error(
+      `Precision benchmark gate failed: ${JSON.stringify(harvest.precision_benchmark)}`,
+    );
+  }
+
   const report = {
     ok: true,
-    stage_sequence: ["evaluate", "harvest_and_reflect", "propose_and_schema_check"],
+    stage_sequence: [
+      "evaluate_baseline_and_corpus",
+      "harvest_live_or_seed_and_detect_gaps",
+      "reflect_and_synthesize_with_citations",
+      "schema_check_and_precision_benchmark_gate",
+    ],
     engine_version: harvest.engine_version,
+    data_sources_used: harvest.data_sources_used,
+    web_augmented_count: harvest.web_augmented_count ?? 0,
     golden_baseline: telemetry.golden_baseline,
+    corpus_inventory: telemetry.corpus_inventory,
     content_inventory: telemetry.content_inventory,
+    coverage_gaps_count: harvest.coverage_gaps?.length ?? 0,
+    coverage_gaps: harvest.coverage_gaps,
     total_signals_analyzed: harvest.total_signals_analyzed,
     clusters_count: harvest.clusters.length,
     clusters: harvest.clusters,
@@ -100,7 +143,13 @@ function main(): void {
       title: p.draft_json.title,
       status: p.draft_json.status,
       human_gate_required: p.human_gate_required,
+      schema_valid: p.schema_valid,
+      benchmark_passed: p.benchmark_passed,
+      corpus_anchor_ids: p.corpus_anchor_ids,
+      source_citations: p.source_citations,
     })),
+    source_citations: harvest.source_citations,
+    precision_benchmark: harvest.precision_benchmark,
     golden_candidates_count: harvest.golden_candidates.length,
     contract_schema_check: {
       passed: contractCheckPassed,
@@ -116,9 +165,7 @@ function main(): void {
   console.log(jsonOut);
 }
 
-try {
-  main();
-} catch (err) {
+main().catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exit(1);
-}
+});

@@ -285,9 +285,22 @@ export interface ExplainModelMeta {
   ghostwrite_refused: boolean;
 }
 
+/** D10: 运行时知识检索引擎召回的权威教研/经管案例锚点（向后兼容可选字段） */
+export interface RetrievedKnowledgeAnchor {
+  id: string;
+  pillar: string;
+  title: string;
+  plain_summary: string;
+  socratic_question?: string;
+  source_citation: string;
+  score: number;
+}
+
 export interface ExplainClientMeta extends ExplainModelMeta {
   invalid_card_ids_stripped: string[];
   arkhe_route_enabled: boolean;
+  /** D10: 本轮回答动态召回的 Top-K 教研/经管案例锚点 */
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
 }
 
 export type ExplainSseEvent =
@@ -374,6 +387,8 @@ export interface RoleplayClientMeta {
   stance_key_used?: string | null;
   stance_mismatch?: boolean;
   lock_notice?: string | null;
+  /** D10: 陪练提示关联的教研/访谈锚点（绝不向角色台词泄露） */
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
 }
 
 export type RoleplaySseEvent =
@@ -405,6 +420,8 @@ export interface RoleplayEndResponse {
   recommended_card_ids: string[];
   /** D6 §A.4: 复盘态度变化曲线（每轮横纵坐标与触发标注） */
   stance_curve?: StanceTimelinePoint[];
+  /** D10: 复盘建议引用的教研/经管案例锚点 */
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
   practice_not_evidence_notice: true;
 }
 
@@ -438,6 +455,8 @@ export interface PreviewJuniorResponse {
   encouragement: string;
   upgrade_hint: boolean;
   receipt_cap_applied?: boolean;
+  /** D10: 评审预演引用的零黑话教研/案例锚点 */
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
 }
 
 export interface PreviewSeniorResponse {
@@ -453,6 +472,8 @@ export interface PreviewSeniorResponse {
   encouragement: string;
   disclaimer: string;
   receipt_cap_applied?: boolean;
+  /** D10: 评审预演引用的经管/教研案例锚点 */
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
 }
 
 export type PreviewResponse = PreviewJuniorResponse | PreviewSeniorResponse;
@@ -1477,12 +1498,40 @@ export interface StuckScoreResult {
   level: "green" | "orange" | "red";
 }
 
-// ==================== D9 Track 1：Agentic RSI 递归自迭代契约（Human-in-the-Loop） ====================
+// ==================== D9/D10：Agentic RSI v2 递归自迭代契约（Human-in-the-Loop） ====================
 
-export const RSI_ENGINE_VERSION = "rsi-reflexion-dspy@0.1.0" as const;
+export const RSI_ENGINE_VERSION = "rsi-reflexion-dspy@0.2.0" as const;
 
 export const RSI_SAFETY_INVARIANT =
   "所有 RSI 自动生成的课程提案强制锁定 status='draft' 且 human_gate_required=true，必须经契约强校验与真人导师审定后方可发布；严禁 tts_text；模拟轨迹永不当量规证据。" as const;
+
+export type RsiDataSourceTag =
+  | "pocketbase_live"
+  | "seed_fallback"
+  | "external_corpus_augmented"
+  | "custom_request";
+
+export interface RsiCoverageGap {
+  station: number;
+  track: Track;
+  domain: string;
+  content_cards: number;
+  corpus_anchors: number;
+  density_score: number;
+  severity: "high" | "medium" | "low";
+  recommended_topic: string;
+}
+
+export interface RsiPrecisionBenchmark {
+  baseline_precision: number;
+  augmented_precision: number;
+  delta_precision: number;
+  golden_pass_rate: number;
+  anchor_hit_rate: number;
+  evaluated_cases: number;
+  schema_valid: boolean;
+  benchmark_passed: boolean;
+}
 
 export const RSI_SIGNAL_KINDS = [
   "stuck_hint_l3",
@@ -1506,6 +1555,8 @@ export interface RsiSignalSample {
 export interface RsiHarvestRequest {
   samples?: RsiSignalSample[];
   max_proposals?: number;
+  /** D10: 可选触发公开学术/开源接口安全补给（离线时自动优雅回退） */
+  augment_web?: boolean;
 }
 
 export interface RsiClusterSummary {
@@ -1527,6 +1578,12 @@ export interface RsiCurriculumProposal {
   reflexion_diagnosis: string;
   draft_json: Record<string, unknown>;
   human_gate_required: true;
+  /** D10: 动态语料溯源引用与精准度门禁判定 */
+  source_citations?: string[];
+  corpus_anchor_ids?: string[];
+  schema_valid?: boolean;
+  benchmark_passed?: boolean;
+  precision_benchmark?: RsiPrecisionBenchmark;
 }
 
 export interface RsiGoldenCandidate {
@@ -1543,20 +1600,27 @@ export interface RsiGoldenCandidate {
 
 export interface RsiHarvestResponse {
   ok: true;
-  engine_version: "rsi-reflexion-dspy@0.1.0";
+  engine_version: string;
   total_signals_analyzed: number;
   clusters: RsiClusterSummary[];
   proposals: RsiCurriculumProposal[];
   golden_candidates: RsiGoldenCandidate[];
   safety_invariant: string;
+  /** D10 RSI v2 扩展字段（全部向后兼容可选） */
+  data_sources_used?: RsiDataSourceTag[];
+  coverage_gaps?: RsiCoverageGap[];
+  source_citations?: string[];
+  precision_benchmark?: RsiPrecisionBenchmark;
+  web_augmented_count?: number;
 }
 
 export interface RsiTelemetryResponse {
   ok: true;
-  engine_version: "rsi-reflexion-dspy@0.1.0";
+  engine_version: string;
   golden_baseline: {
     total_cases: number;
     d9_academic_cases: number;
+    d10_precision_cases?: number;
     pass_gate_min_rate: number;
   };
   content_inventory: {
@@ -1572,6 +1636,16 @@ export interface RsiTelemetryResponse {
     proposal_count: number;
   };
   safety_invariant: string;
+  /** D10 RSI v2 遥测扩展字段 */
+  corpus_inventory?: {
+    total_entries: number;
+    by_pillar: Record<string, number>;
+    by_station: Record<string, number>;
+  };
+  data_sources_used?: RsiDataSourceTag[];
+  coverage_gaps?: RsiCoverageGap[];
+  source_citations?: string[];
+  precision_benchmark?: RsiPrecisionBenchmark;
 }
 
 /**

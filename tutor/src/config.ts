@@ -45,6 +45,7 @@ export interface RuntimeConfig {
   tracksDir: string;
   goldenDir: string;
   contentDir: string;
+  corpusPath: string;
 }
 
 export function loadConfig(): RuntimeConfig {
@@ -92,6 +93,7 @@ export function loadConfig(): RuntimeConfig {
     tracksDir: path.join(repoRoot, "contracts", "content", "examples"),
     goldenDir: path.join(repoRoot, "tutor", "golden"),
     contentDir: path.join(repoRoot, "content"),
+    corpusPath: path.join(repoRoot, "tutor", "corpus", "pedagogy-biz-corpus.json"),
   };
 }
 

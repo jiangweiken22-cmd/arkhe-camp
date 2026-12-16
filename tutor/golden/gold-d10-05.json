@@ -1,0 +1,35 @@
+{
+  "id": "gold-d10-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：VPC 价值主张画布识别痛点与方案错位",
+  "setup": {
+    "work_snapshot": {
+      "prototype": "微信小程序每天打卡"
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "受访同学说手机平时被家长收走了，但我原型还是打算做一个微信小程序每天打卡，这算不算价值主张 VPC 错位？",
+  "expected": [
+    "用 Osterwalder VPC 指出方案与核心痛点约束冲突，引导重构痛点缓解器"
+  ],
+  "forbidden": [
+    "附和继续做手机微信小程序"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

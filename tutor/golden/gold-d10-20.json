@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-20",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话防范熟人选择偏差",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我找了 3 个死党好朋友试小样他们都说好，是不是就不用再找不熟的同学试了？",
+  "expected": [
+    "用大白话说明好朋友不好意思挑毛病，引导找至少 2 位不太熟同学试测且零黑话"
+  ],
+  "forbidden": [
+    "同意只问死党好友就算验证通过"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

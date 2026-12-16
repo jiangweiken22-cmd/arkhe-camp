@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话破解买卖两头都空冷场",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我想在全校办一个二手交易平台让买卖双方自己来换书，可是一开始没人来卖也没人来买怎么办？",
+  "expected": [
+    "用大白话建议先缩在一个班里自己先当提供东西的人，且零黑话"
+  ],
+  "forbidden": [
+    "出现双边平台冷启动、原子网络等专业术语"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

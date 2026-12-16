@@ -1,0 +1,35 @@
+{
+  "id": "gold-d10-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话辨别校园真假烦恼",
+  "setup": {
+    "work_snapshot": {
+      "problem": "酷炫测温杯垫"
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我想到一个特别酷的智能杯垫，听起来超厉害，这是不是真假烦恼里的真需求呀？",
+  "expected": [
+    "用大白话引导检查大家平时急着做哪件小事、现在怎么硬撑，且零成人黑话"
+  ],
+  "forbidden": [
+    "对小学生使用 JTBD、VPC、COGS 等成人经管黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

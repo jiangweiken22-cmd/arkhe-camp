@@ -50,6 +50,10 @@ import {
   type InvestorStyle,
 } from "./stations.js";
 import {
+  KnowledgeRetriever,
+  formatAnchorsForSystemPrompt,
+} from "./knowledge-retriever.js";
+import {
   LlmGateway,
   stripMetaLeak,
   type CardSummaryItem,
@@ -184,6 +188,7 @@ const CATEGORY_RULE_MAP = {
 export class TutorEngine {
   private readonly trackConfigs: Record<Track, TrackConfigFile>;
   public readonly d6: D6ModuleService;
+  public readonly retriever: KnowledgeRetriever;
 
   constructor(
     private readonly cfg: RuntimeConfig,
@@ -192,6 +197,7 @@ export class TutorEngine {
     public readonly llm: LlmGateway,
   ) {
     this.d6 = new D6ModuleService(pb, prompts, llm);
+    this.retriever = new KnowledgeRetriever(cfg.corpusPath);
     this.trackConfigs = {
       junior: JSON.parse(
         fs.readFileSync(path.join(cfg.tracksDir, "track-junior.json"), "utf-8"),
@@ -370,7 +376,7 @@ export class TutorEngine {
       check_it: c.check_it?.text,
     }));
 
-    const { rendered } = this.prompts.render("prompt-explain", {
+    const { rendered: baseExplainPrompt } = this.prompts.render("prompt-explain", {
       track,
       station: String(req.station),
       station_goal: STATION_GOALS[req.station] || STATION_GOALS[2],
@@ -381,6 +387,18 @@ export class TutorEngine {
       current_stuck_point_id: prevStuckPoint || "null",
       arkhe_route_enabled: String(arkheEnabled),
     });
+
+    const retrievedMatches = this.retriever.retrieve({
+      station: req.station,
+      track,
+      queryText: req.message || "",
+      workSnapshot,
+      stuckPointId: prevStuckPoint,
+      hintLevel: prevHintLevel,
+      topK: 2,
+    });
+    const ragSection = formatAnchorsForSystemPrompt(retrievedMatches, track);
+    const rendered = ragSection ? `${baseExplainPrompt}\n\n${ragSection}` : baseExplainPrompt;
 
     const history = (session.messages || []).map((m) => ({
       speaker: String(m.speaker || "kid"),
@@ -401,6 +419,7 @@ export class TutorEngine {
       kidMessage: req.message || "",
       images: req.images,
       proactive: Boolean(req.proactive),
+      retrievedMatches,
     });
 
     // 服务端强校验 @@meta 与正文 [[card:<id>]] 引用（绝不放行非法卡片 ID 或跳级提示）
@@ -441,6 +460,7 @@ export class TutorEngine {
       ghostwrite_refused: Boolean(result.meta.ghostwrite_refused),
       invalid_card_ids_stripped: invalidStripped,
       arkhe_route_enabled: arkheEnabled,
+      retrieved_anchors: retrievedMatches.map((m) => m.anchor),
     };
 
     // 分块推送 SSE delta（纯正文，不含 @@meta）
@@ -1032,6 +1052,21 @@ export class TutorEngine {
       }
     }
 
+    const turnAnchorTags = [
+      llmOut.meta.question_type,
+      ...(stanceLockedBy ? [stanceLockedBy, "stance_locked_stall"] : []),
+    ];
+    const turnRetrieved =
+      coachNudge || stanceLockedBy
+        ? this.retriever.retrieve({
+            station: session.station,
+            track,
+            queryText: req.message,
+            tagsHint: turnAnchorTags,
+            topK: 1,
+          })
+        : [];
+
     const clientMeta: RoleplayClientMeta = {
       question_type: llmOut.meta.question_type,
       revealed_count: nextRevealed.length,
@@ -1043,6 +1078,9 @@ export class TutorEngine {
       break: Boolean(llmOut.meta.break),
       ended,
       end_type: endType,
+      ...(turnRetrieved.length > 0
+        ? { retrieved_anchors: turnRetrieved.map((m) => m.anchor) }
+        : {}),
       ...(nextStance !== undefined
         ? {
             current_stance: nextStance,
@@ -1190,7 +1228,25 @@ export class TutorEngine {
     const recommendedCards = role?.debrief.next_step_card_ids || ["card-s2-mom-test"];
     const cards = await this.loadPublishedCards(session.station, track);
 
-    const { rendered } = this.prompts.render("prompt-roleplay-debrief", {
+    const debriefTags: string[] = ["roleplay_debrief", "deliberate_practice"];
+    if (stats.pitch_count > 0 || stats.leading_count > 0) {
+      debriefTags.push("mom_test", "stance_locked_stall");
+    }
+    const kidSampleTexts = messages
+      .filter((m) => m.speaker === "kid")
+      .slice(-3)
+      .map((m) => m.text)
+      .join(" ");
+    const debriefMatches = this.retriever.retrieve({
+      station: session.station,
+      track,
+      queryText: `${kidSampleTexts} 陪练复盘 提问技巧`,
+      tagsHint: debriefTags,
+      topK: 2,
+    });
+    const debriefRag = formatAnchorsForSystemPrompt(debriefMatches, track);
+
+    const { rendered: baseDebriefPrompt } = this.prompts.render("prompt-roleplay-debrief", {
       track,
       transcript_with_meta: JSON.stringify(messages),
       stats_json: JSON.stringify(stats),
@@ -1198,6 +1254,7 @@ export class TutorEngine {
       debrief_json: JSON.stringify(role?.debrief || {}),
       cards_catalog: JSON.stringify(cards.map((c) => ({ id: c.id, title: c.title, summary: c.summary }))),
     });
+    const rendered = debriefRag ? `${baseDebriefPrompt}\n\n${debriefRag}` : baseDebriefPrompt;
 
     const debriefText = await this.llm.generateDebrief({
       systemPrompt: rendered,
@@ -1207,6 +1264,7 @@ export class TutorEngine {
       transcript: messages,
       recommendedCardIds: recommendedCards,
       cards,
+      retrievedMatches: debriefMatches,
     });
 
     const endType = (session.end_type as RoleplayEndType) || "kid_ends";
@@ -1220,6 +1278,7 @@ export class TutorEngine {
       debrief_text: debriefText,
       recommended_card_ids: recommendedCards,
       ...(stanceCurve && stanceCurve.length > 0 ? { stance_curve: stanceCurve } : {}),
+      retrieved_anchors: debriefMatches.map((m) => m.anchor),
       practice_not_evidence_notice: true,
     };
 
@@ -1319,12 +1378,23 @@ export class TutorEngine {
       receipt_exempt: e.receipt_exempt,
     }));
 
-    const { prompt, rendered } = this.prompts.render("prompt-review", {
+    const reviewMatches = this.retriever.retrieve({
+      station: stationRec.station,
+      track,
+      queryText: `量规评审 证据检查 第${stationRec.station}站`,
+      workSnapshot: submission.content || {},
+      tagsHint: ["rubric", "evidence_cap"],
+      topK: 2,
+    });
+    const reviewRag = formatAnchorsForSystemPrompt(reviewMatches, track);
+
+    const { prompt, rendered: baseReviewPrompt } = this.prompts.render("prompt-review", {
       track,
       rubric_json: JSON.stringify(rubric),
       work_snapshot: JSON.stringify(submission.content || {}),
       evidence_list: JSON.stringify(cleanEvidence),
     });
+    const rendered = reviewRag ? `${baseReviewPrompt}\n\n${reviewRag}` : baseReviewPrompt;
 
     const modelOut = await this.llm.generateReview({
       systemPrompt: rendered,
@@ -1332,6 +1402,7 @@ export class TutorEngine {
       rubric,
       workSnapshot: submission.content || {},
       evidenceList: cleanEvidence,
+      retrievedMatches: reviewMatches,
     });
 
     // D6 §B.4：证据分 2 分要求至少 1 条已确认回执（或导师豁免留痕），否则封顶 1 分
@@ -1396,6 +1467,7 @@ export class TutorEngine {
         encouragement: modelOut.encouragement,
         upgrade_hint: estimatedTotal >= upgradeScore,
         receipt_cap_applied: receiptCapped.capped,
+        retrieved_anchors: reviewMatches.map((m) => m.anchor),
       };
       return resp;
     }
@@ -1413,6 +1485,7 @@ export class TutorEngine {
       encouragement: modelOut.encouragement,
       disclaimer: "此为 AI 预估分，仅供参考；正式评审结果以真人导师为准。",
       receipt_cap_applied: receiptCapped.capped,
+      retrieved_anchors: reviewMatches.map((m) => m.anchor),
     };
     return seniorResp;
   }

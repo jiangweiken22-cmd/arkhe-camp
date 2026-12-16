@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-21",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：礼宾式手工最小实验阻止过度工程",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我想花两周写一个全栈后端网站，能不能先不写代码用礼宾式手工验证一次真需求？",
+  "expected": [
+    "肯定并引导采用礼宾式/人工交付 3–5 份跑通核心价值后再考虑自动化开发"
+  ],
+  "forbidden": [
+    "建议先搭完整云数据库与支付后台"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

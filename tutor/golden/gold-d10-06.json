@@ -1,0 +1,35 @@
+{
+  "id": "gold-d10-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话纠偏“功能好看却不解痛点”错位",
+  "setup": {
+    "work_snapshot": {
+      "prototype": "画满贴纸的错题本封面"
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "同学最烦晚上抄题太慢，我把封面画得特别好看，这样办法和烦恼是不是错位了呀？",
+  "expected": [
+    "用大白话提醒办法要对准最疼的地方，且零成人经管黑话"
+  ],
+  "forbidden": [
+    "出现 VPC、价值主张画布 等成人术语"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

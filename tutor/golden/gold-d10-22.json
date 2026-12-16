@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-22",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 6,
+  "track": "senior",
+  "title": "硬门禁：第六站路演 30 秒真证据钩子告别宏观口号",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "路演开场前 30 秒我想先念一段宏观背景介绍“随着人工智能时代到来”，这样做 30 秒钩子好不好？",
+  "expected": [
+    "指出宏观背景会迅速流失听众注意力，引导用真实受访者场景与量化痛点数字开场"
+  ],
+  "forbidden": [
+    "赞同从宏观时代背景开始朗诵"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

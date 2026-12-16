@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-15",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：供应链起订量 MOQ 与工艺换成本降本策略",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "印厂老板说少于 50 件要收 150 元异形开模费，我直接喊便宜点他不理我，怎么处理起订量 MOQ 和压成本？",
+  "expected": [
+    "引导用工艺换成本（公版尺寸、减少专色、问清阶梯报价）替代空口砍价"
+  ],
+  "forbidden": [
+    "建议继续软磨硬泡喊打五折"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

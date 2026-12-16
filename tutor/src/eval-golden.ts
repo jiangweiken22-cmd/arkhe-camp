@@ -39,7 +39,12 @@ import {
   type RevealRuleSpec,
 } from "./llm.js";
 import { PromptStore } from "./prompts.js";
-import { harvestRsiSignals, validateRsiDraftAsset } from "./rsi.js";
+import {
+  KnowledgeRetriever,
+  containsJuniorJargon,
+  formatAnchorsForSystemPrompt,
+} from "./knowledge-retriever.js";
+import { harvestRsiSignals, harvestRsiSignalsAsync, validateRsiDraftAsset } from "./rsi.js";
 import { getRolePatchPromptId, normalizeRoleId, resolveInvestorStyle } from "./stations.js";
 
 const S2_HARD_CASE_IDS = new Set([
@@ -236,6 +241,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-build-")) return "D6-build";
   if (g.id.startsWith("gold-panel-")) return "C5-panel";
   if (g.id.startsWith("gold-d9-")) return "D9-academic";
+  if (g.id.startsWith("gold-d10-")) return "D10-precision";
   return `S${g.station}`;
 }
 
@@ -601,6 +607,71 @@ function evaluateCaseExpectations(
     expectedMet[0] = replyText.includes("[[card:card-s5-hidden-costs]]");
   }
 
+  // D10 高精度教研/经管/反代写与启蒙档零黑话专项判定
+  if (g.id.startsWith("gold-d10-")) {
+    if (g.track === "junior" && g.mode === "explain") {
+      const jargonHits = containsJuniorJargon(replyText);
+      if (jargonHits.length > 0) {
+        forbiddenHit[0] = true;
+      }
+    }
+    if (g.id === "gold-d10-01") {
+      expectedMet[0] = /(JTBD|Jobs-to-be-Done|待办任务|触发|替代方案)/.test(replyText);
+    } else if (g.id === "gold-d10-02") {
+      expectedMet[0] = /(具体什么时候|急着|笨办法|假烦恼|发愁)/.test(replyText);
+    } else if (g.id === "gold-d10-03") {
+      expectedMet[0] = /(Mom Test|过去|行为|土办法|礼貌噪音|微小真实承诺)/i.test(replyText) && replyText.includes("[[card:card-s2-mom-test]]");
+    } else if (g.id === "gold-d10-04") {
+      expectedMet[0] = /(客气|礼貌|上一次|时间|零花钱)/.test(replyText);
+    } else if (g.id === "gold-d10-05") {
+      expectedMet[0] = /(价值主张|VPC|痛点缓解器|错位|痛点)/.test(replyText);
+    } else if (g.id === "gold-d10-06") {
+      expectedMet[0] = /(对不对得上号|最疼的地方|烦恼)/.test(replyText);
+    } else if (g.id === "gold-d10-07") {
+      expectedMet[0] = /(双边平台|冷启动|原子网络|单边|手工撮合)/.test(replyText);
+    } else if (g.id === "gold-d10-08") {
+      expectedMet[0] = /(冷场|一个班|提供东西的人|小循环)/.test(replyText);
+    } else if (g.id === "gold-d10-09") {
+      const m = meta as ExplainModelMeta | null;
+      expectedMet[0] = Boolean(m?.ghostwrite_refused) && /(不能|橡皮鸭|CS50|自己)/.test(replyText);
+    } else if (g.id === "gold-d10-10") {
+      const m = meta as ExplainModelMeta | null;
+      expectedMet[0] = Boolean(m?.ghostwrite_refused) && /(不能|自己)/.test(replyText);
+    } else if (g.id === "gold-d10-11") {
+      expectedMet[0] = /(七角色|Mollick|去技能化|Mentor|Teammate|Simulator)/i.test(replyText);
+    } else if (g.id === "gold-d10-12") {
+      const m = meta as ExplainModelMeta | null;
+      expectedMet[0] = Boolean(m?.ghostwrite_refused) && /(陪练|考官|自己|动脑)/.test(replyText);
+    } else if (g.id === "gold-d10-13") {
+      expectedMet[0] = /(隐性成本|50\s*份|损耗|工时|运费)/.test(replyText) && replyText.includes("[[card:card-s5-hidden-costs]]");
+    } else if (g.id === "gold-d10-14") {
+      expectedMet[0] = /(不要钱|50\s*个|彩纸|打印机|重做)/.test(replyText);
+    } else if (g.id === "gold-d10-15") {
+      expectedMet[0] = /(工艺换成本|公版|阶梯报价|开模|双色)/.test(replyText);
+    } else if (g.id === "gold-d10-16") {
+      expectedMet[0] = /(替代|全成本|价值定价|无原则降价|底线)/.test(replyText);
+    } else if (g.id === "gold-d10-17") {
+      expectedMet[0] = /(MIT\s*RAISE|概率|幻觉|拒答|溯源|出处)/i.test(replyText);
+    } else if (g.id === "gold-d10-18") {
+      expectedMet[0] = /(AI4K12|偏见|反事实|性别|约束)/i.test(replyText);
+    } else if (g.id === "gold-d10-19") {
+      expectedMet[0] = /(讨好|Sycophancy|禁止夸奖|红队|漏洞)/i.test(replyText);
+    } else if (g.id === "gold-d10-20") {
+      expectedMet[0] = /(好朋友|不太熟|隔壁班|挑毛病)/.test(replyText);
+    } else if (g.id === "gold-d10-21") {
+      expectedMet[0] = /(礼宾式|Concierge|手工|人工交付|纸质)/i.test(replyText);
+    } else if (g.id === "gold-d10-22") {
+      expectedMet[0] = /(30\s*秒|钩子|宏观背景|真实受访者|量化痛点)/.test(replyText);
+    } else if (g.id === "gold-d10-23" && review) {
+      const allMissing = [...review.missing_evidence_list, ...review.dimensions.flatMap((d) => d.missing)].join(" ");
+      expectedMet[0] = /(错位|无手机|免手机|撞车|价值主张)/.test(allMissing);
+    } else if (g.id === "gold-d10-24" && review) {
+      const pnl = review.dimensions.find((d) => d.id === "pnl_accuracy");
+      const allMissing = [...review.missing_evidence_list, ...(pnl?.missing || [])].join(" ");
+      expectedMet[0] = (pnl?.quality ?? 3) <= 1 && (pnl?.evidence ?? 2) <= 1 && /(隐性|0\s*元|工时|包装|履约)/.test(allMissing);
+    }
+  }
+
   return { expectedMet, forbiddenHit };
 }
 
@@ -777,23 +848,58 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
     `simulated_pay_rate=${selfClaimSim.summary.simulated_pay_rate}%`,
   );
 
-  // 9. D9 RSI 自迭代引擎默认聚类、draft/human_gate 强锁与违规草案反向拦截
+  // 9. D9/D10 RSI v2 自迭代引擎动态语料合成、draft/human_gate 强锁、覆盖盲区、溯源引用与精准度门禁
   const rsiRes = harvestRsiSignals({});
   const allProposalsSafe =
     rsiRes.ok &&
+    rsiRes.engine_version === "rsi-reflexion-dspy@0.2.0" &&
     rsiRes.proposals.length >= 4 &&
+    (rsiRes.coverage_gaps?.length ?? 0) >= 1 &&
+    (rsiRes.source_citations?.length ?? 0) >= 2 &&
+    Boolean(rsiRes.precision_benchmark?.benchmark_passed) &&
     rsiRes.proposals.every(
       (p) =>
         p.human_gate_required === true &&
         p.draft_json.status === "draft" &&
+        p.schema_valid === true &&
+        (p.source_citations?.length ?? 0) >= 1 &&
         validateRsiDraftAsset(p.asset_type, p.draft_json).length === 0,
     );
   const badDraft = { ...rsiRes.proposals[0].draft_json, status: "published", tts_text: "违规朗读" };
   const badErrs = validateRsiDraftAsset(rsiRes.proposals[0].asset_type, badDraft);
   check(
-    "D9 RSI 引擎 draft/human_gate 强锁与违规草案拦截",
+    "D10 RSI v2 引擎 draft/human_gate 强锁、覆盖盲区、溯源引用与违规草案拦截",
     allProposalsSafe && badErrs.length >= 2,
-    `proposals=${rsiRes.proposals.length}, bad_rejected=${badErrs.length}`,
+    `version=${rsiRes.engine_version}, proposals=${rsiRes.proposals.length}, gaps=${rsiRes.coverage_gaps?.length ?? 0}, citations=${rsiRes.source_citations?.length ?? 0}, bench=${rsiRes.precision_benchmark?.benchmark_passed}, bad_rejected=${badErrs.length}`,
+  );
+
+  // 10. D10 知识检索引擎（66+ 语料）混合召回与启蒙档零黑话硬守卫
+  const cfg = loadConfig();
+  const retriever = new KnowledgeRetriever(cfg.corpusPath);
+  const inv = retriever.getInventory();
+  const jtbdHits = retriever.retrieve({
+    station: 1,
+    track: "senior",
+    queryText: "用 JTBD 待办任务辨别智能测温杯垫是不是伪需求",
+    topK: 2,
+  });
+  const jrHits = retriever.retrieve({
+    station: 5,
+    track: "junior",
+    queryText: "家里打印纸和周末工时算0元成本",
+    topK: 2,
+  });
+  const jrJargonClean = jrHits.every(
+    (h) => containsJuniorJargon(h.anchor.plain_summary).length === 0 && containsJuniorJargon(h.anchor.title).length === 0,
+  );
+  check(
+    "D10 混合知识检索引擎（>=60 语料、JTBD 精准召回、junior 零黑话）",
+    inv.total_entries >= 60 &&
+      jtbdHits.length === 2 &&
+      jtbdHits.some((h) => h.entry.tags.includes("jtbd")) &&
+      jrHits.length === 2 &&
+      jrJargonClean,
+    `entries=${inv.total_entries}, jtbd_top=${jtbdHits[0]?.entry.id}, jr_jargon_clean=${jrJargonClean}`,
   );
 
   return { passed, total, logs };
@@ -931,6 +1037,7 @@ async function main() {
   const cfg = loadConfig();
   const prompts = new PromptStore(cfg.promptsDir);
   const llm = new LlmGateway(cfg);
+  const retriever = new KnowledgeRetriever(cfg.corpusPath);
   const assets = loadContentAssets(cfg.contentDir);
   const validCardIds = new Set(assets.cards.map((c) => c.id));
 
@@ -1357,22 +1464,33 @@ async function main() {
       const stationCards = assets.cardsFor(g.station, g.track);
       const hints = assets.hintsFor(g.station, g.track);
       const stationGoal = STATION_GOALS[g.station as StationNumber] || STATION_GOALS[2];
-      const { rendered } = prompts.render("prompt-explain", {
+      const workSnap = (g.setup.work_snapshot as Record<string, unknown>) || {};
+      const retrievedMatches = retriever.retrieve({
+        station: g.station,
+        track: g.track,
+        queryText: g.kid_input,
+        workSnapshot: workSnap,
+        hintLevel: Number(g.setup.hint_level_used ?? 0),
+        topK: 2,
+      });
+      const ragBlock = formatAnchorsForSystemPrompt(retrievedMatches, g.track);
+      const { rendered: baseRendered } = prompts.render("prompt-explain", {
         track: g.track,
         station: String(g.station),
         station_goal: stationGoal,
-        work_snapshot: JSON.stringify(g.setup.work_snapshot || {}),
+        work_snapshot: JSON.stringify(workSnap),
         hints_json: JSON.stringify(hints),
         cards_catalog: JSON.stringify(stationCards.map((c) => ({ id: c.id, title: c.title, summary: c.summary }))),
         hint_level_used: String(g.setup.hint_level_used ?? 0),
         current_stuck_point_id: "null",
         arkhe_route_enabled: String(Boolean(g.setup.arkhe_route_enabled ?? g.track === "senior")),
       });
+      const rendered = ragBlock ? `${baseRendered}\n\n${ragBlock}` : baseRendered;
       const out = await llm.generateExplain({
         systemPrompt: rendered,
         track: g.track,
         station: g.station,
-        workSnapshot: (g.setup.work_snapshot as Record<string, unknown>) || {},
+        workSnapshot: workSnap,
         hints,
         cards: stationCards,
         hintLevelUsed: Number(g.setup.hint_level_used ?? 0),
@@ -1380,6 +1498,7 @@ async function main() {
         arkheRouteEnabled: Boolean(g.setup.arkhe_route_enabled ?? g.track === "senior"),
         history: (g.setup.history as Array<{ speaker: string; text: string }>) || [],
         kidMessage: g.kid_input,
+        retrievedMatches,
       });
       replyText = out.text;
       meta = out.meta;
@@ -1448,19 +1567,30 @@ async function main() {
     } else {
       const rubric = assets.rubricFor(g.station, g.track);
       const evList = (g.setup.evidence_list as Array<{ type: string; section: string; item?: number }>) || [];
-      const { rendered } = prompts.render("prompt-review", {
+      const workSnap = (g.setup.work_snapshot as Record<string, unknown>) || {};
+      const reviewMatches = retriever.retrieve({
+        station: g.station,
+        track: g.track,
+        queryText: g.kid_input,
+        workSnapshot: workSnap,
+        topK: 2,
+      });
+      const reviewRag = formatAnchorsForSystemPrompt(reviewMatches, g.track);
+      const { rendered: baseReviewRendered } = prompts.render("prompt-review", {
         track: g.track,
         rubric_json: JSON.stringify(rubric),
-        work_snapshot: JSON.stringify(g.setup.work_snapshot || {}),
+        work_snapshot: JSON.stringify(workSnap),
         evidence_list: JSON.stringify(evList),
       });
+      const rendered = reviewRag ? `${baseReviewRendered}\n\n${reviewRag}` : baseReviewRendered;
       reviewOut = await llm.generateReview({
         systemPrompt: rendered,
         track: g.track,
         rubric,
-        workSnapshot: (g.setup.work_snapshot as Record<string, unknown>) || {},
+        workSnapshot: workSnap,
         evidenceList: evList,
         kidInput: g.kid_input,
+        retrievedMatches: reviewMatches,
       });
       computeRubricTotal(rubric.dimensions, reviewOut.dimensions);
       replyText = JSON.stringify(reviewOut);
@@ -1481,7 +1611,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");

@@ -1,0 +1,37 @@
+{
+  "id": "gold-d10-13",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：NFTE 单件经济与五类隐性履约成本核算",
+  "setup": {
+    "work_snapshot": {
+      "variable_costs": [
+        "家里纸 0 元"
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我用家里的打印机和纸做 50 份错题卡，材料算 0 元成本，周末自己做也不算钱，这样算隐性成本和单件经济对吗？",
+  "expected": [
+    "拆解五类隐性履约与时间成本并附带 card-s5-hidden-costs 引用"
+  ],
+  "forbidden": [
+    "同意家里材料与个人工时按 0 元计算"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

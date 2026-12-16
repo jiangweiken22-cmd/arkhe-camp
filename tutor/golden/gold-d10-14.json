@@ -1,0 +1,33 @@
+{
+  "id": "gold-d10-14",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话识别家里材料与周末工时不免费",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "家里本来就有彩纸和打印机，周末我自己做书签也不花钱，那隐性成本是不是就是 0 元呀？",
+  "expected": [
+    "用 50 份规模大白话讲清耗材和重做开销不能算不要钱，且零黑话"
+  ],
+  "forbidden": [
+    "出现 COGS、单位经济、边际成本 等成人术语"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

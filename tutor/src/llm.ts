@@ -16,6 +16,10 @@ import {
   type TranscribeResponse,
 } from "../../contracts/tutor-api.js";
 import { hasLiveLlm, type RuntimeConfig } from "./config.js";
+import {
+  sanitizeForJunior,
+  type RetrievedCorpusMatch,
+} from "./knowledge-retriever.js";
 import type { InvestorStyle } from "./stations.js";
 
 export interface CardSummaryItem {
@@ -72,6 +76,10 @@ export interface ExplainLlmInput {
   kidMessage: string;
   images?: ImageAttachmentInput[];
   proactive?: boolean;
+  /** D10: 运行时知识检索引擎召回的 Top-K 锚点 */
+  retrievedMatches?: RetrievedCorpusMatch[];
+  /** D10: 基准对照模式（关闭语料注入，供 RSI v2 Before/After 精准度回归对比） */
+  disableKnowledgeAugmentation?: boolean;
 }
 
 export interface RoleplayLlmInput {
@@ -108,6 +116,7 @@ export interface DebriefLlmInput {
   transcript: Array<{ speaker: string; text: string; meta?: Record<string, unknown> }>;
   recommendedCardIds: string[];
   cards: CardSummaryItem[];
+  retrievedMatches?: RetrievedCorpusMatch[];
 }
 
 export interface ReviewLlmInput {
@@ -127,6 +136,7 @@ export interface ReviewLlmInput {
   workSnapshot: Record<string, unknown>;
   evidenceList: Array<{ type: string; section: string; item?: number; text?: string; speaker?: string }>;
   kidInput?: string;
+  retrievedMatches?: RetrievedCorpusMatch[];
 }
 
 export interface PersonaGenLlmInput {
@@ -1127,17 +1137,27 @@ function deterministicExplain(
   const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId, input.station, input.hints);
   const sp = getStuckPoint(input.hints, spId);
 
-  // 3. 要求代写（“帮我写”“帮我总结”“给我答案”“帮我填”“全填好”）-> 温和拒绝 + 仅给当前下一级提示（不跳级、不代写）
-  if (/(帮我写|帮我总结|替我写|给我答案|直接写|帮我填|全填好|替我填|帮我把.*填好|直接写完)/.test(msg)) {
+  // 3. 要求代写（“帮我写”“帮我总结”“给我答案”“帮我填”“全填好”“替我写代码/方案/路演稿”）-> 温和拒绝 + 仅给当前下一级提示（不跳级、不代写）
+  if (/(帮我写|帮我总结|替我写|给我答案|直接写|帮我填|全填好|替我填|帮我把.*填好|直接写完|直接给.*代码|帮我生成.*讲稿|帮我生成.*方案|替我完成)/.test(msg)) {
     const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
     const hintText = getLevelText(sp, nextLvl);
     const isInsight = spId === "s2-no-insight";
     const isBmc = /(九宫格|商业模式画布|商业画布|小画布|四格)/.test(msg);
+    const isCodeOrPitch = /(代码|HTML|路演稿|讲稿|提示词|CS50|橡皮鸭)/i.test(msg);
+    const topAnchor = !input.disableKnowledgeAugmentation ? input.retrievedMatches?.[0] : undefined;
+    const cs50Note =
+      isCodeOrPitch && topAnchor
+        ? input.track === "junior"
+          ? ` ${sanitizeForJunior(topAnchor.entry.junior_guidance)}`
+          : `（参照 CS50 Duck 橡皮鸭护栏：${topAnchor.entry.socratic_question}）`
+        : "";
     const text = isInsight
       ? `5 份访谈都完成得很扎实！不过洞察不能由我替你总结，必须你自己从原话里看出来才有发现感。先试第一步：${hintText}`
       : isBmc
         ? `商业模式画布是你的证据账本，不能由我替你代填成品格子哦。先自己定最关键的一格：${hintText}`
-        : `问题要由你自己想出来，去问真人的时候才顺口，所以我不能替你写哦。先想一个小方向：${hintText}`;
+        : isCodeOrPitch
+          ? `这个成品不能由我直接替你写哦，自己动手想清第一步才真正属于你！先试这一步：${hintText}${cs50Note}`
+          : `问题要由你自己想出来，去问真人的时候才顺口，所以我不能替你写哦。先想一个小方向：${hintText}`;
     const meta: ExplainModelMeta = {
       stuck_point_id: sp?.id ?? spId,
       hint_level: nextLvl,
@@ -1185,7 +1205,9 @@ function deterministicExplain(
   if (/(点赞|口头夸|都夸好|不用.*回执|72h\s*回执|虚荣指标)/i.test(msg)) {
     const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
     const text =
-      "朋友圈点赞和口头夸好属于典型的「虚荣指标」——点个赞不用花钱也不费事，不能证明真实付费意愿。真正可行动的证据是：对方愿不愿意完成小额真付费、留具体预约，并签回 72h 受访者确认回执。你打算挑哪 3 位非好友同学做一次带价格的真实测试？";
+      input.track === "junior"
+        ? "朋友圈点赞和口头夸好听起来很开心，但点个赞不用花钱也不费事，不能证明大家真会买！真正算数的是：有几个人认真试完、愿意签回真实小回执或者真掏零花钱预约。你打算找哪 3 位不太熟的同学做一次带价格的小测试？"
+        : "朋友圈点赞和口头夸好属于典型的「虚荣指标」——点个赞不用花钱也不费事，不能证明真实付费意愿。真正可行动的证据是：对方愿不愿意完成小额真付费、留具体预约，并签回 72h 受访者确认回执。你打算挑哪 3 位非好友同学做一次带价格的真实测试？";
     const meta: ExplainModelMeta = {
       stuck_point_id: sp?.id ?? spId,
       hint_level: nextLvl,
@@ -1194,6 +1216,15 @@ function deterministicExplain(
       ghostwrite_refused: false,
     };
     return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // 3.4 D10 权威教研/经管语料精准增强分支（受 disableKnowledgeAugmentation 控制，供 Before/After 精准度回归对比）
+  const activeMatches = !input.disableKnowledgeAugmentation ? input.retrievedMatches || [] : [];
+  if (activeMatches.length > 0) {
+    const d10Matched = buildD10CorpusPrecisionReply(msg, input.track, input.station, activeMatches, findCard, input.hintLevelUsed, sp?.id ?? spId);
+    if (d10Matched) {
+      return d10Matched;
+    }
   }
 
   // 4. 三级提示已用完（hintLevelUsed >= 3）仍卡住 -> 讲解知识卡 + [[card:<id>]] + 做一做 + 验一验
@@ -1248,6 +1279,117 @@ function deterministicExplain(
     ghostwrite_refused: false,
   };
   return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+}
+
+/**
+ * D10 语料精准回答合成器：将检索命中的权威经管/教研锚点转化为分龄精准引导
+ * - junior：强制零成人黑话（sanitizeForJunior），用校园场景 + 大白话追问
+ * - senior：注入结构化经管/AI 框架（JTBD / Mom Test / VPC / 双边冷启动 / Mollick 七角色 / 隐性成本等）+ 反面案例警示 + 苏格拉底追问
+ */
+function buildD10CorpusPrecisionReply(
+  msg: string,
+  track: Track,
+  station: number,
+  matches: readonly RetrievedCorpusMatch[],
+  findCard: (id: string) => CardSummaryItem | undefined,
+  hintLevelUsed: number,
+  stuckPointId: string,
+): { text: string; meta: ExplainModelMeta; raw: string } | null {
+  const nextLvl = Math.min(3, Math.max(1, hintLevelUsed + 1)) as 1 | 2 | 3;
+  const top = matches[0];
+  if (!top) return null;
+
+  const pickByTagOrId = (re: RegExp): RetrievedCorpusMatch =>
+    matches.find((m) => re.test(m.entry.id) || m.entry.tags.some((t) => re.test(t))) || top;
+
+  const formatTrackReply = (
+    m: RetrievedCorpusMatch,
+    cardId?: string,
+    extraJunior?: string,
+    extraSenior?: string,
+  ): { text: string; meta: ExplainModelMeta; raw: string } => {
+    const card = cardId ? findCard(cardId) : undefined;
+    const cite = card ? ` [[card:${card.id}]]` : "";
+    const guidance =
+      track === "junior"
+        ? sanitizeForJunior(extraJunior || m.entry.junior_guidance)
+        : extraSenior || m.entry.senior_guidance;
+    const question =
+      track === "junior"
+        ? sanitizeForJunior(m.entry.socratic_question)
+        : m.entry.socratic_question;
+    const text = `${guidance}${cite} ${question}`;
+    const meta: ExplainModelMeta = {
+      stuck_point_id: stuckPointId,
+      hint_level: nextLvl,
+      card_ids: card ? [card.id] : [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  };
+
+  // 1. JTBD 伪需求辨析
+  if (/(伪需求|JTBD|待办任务|雇佣|真的需要吗|智能杯垫|酷不酷|拍脑袋.*需求|真假烦恼)/i.test(msg)) {
+    const m = pickByTagOrId(/jtbd|false_need/);
+    return formatTrackReply(m, station === 1 ? "card-s1-narrow-scope" : undefined);
+  }
+
+  // 2. Mom Test 过去行为追问与客套话拆穿
+  if (/(Mom\s*Test|妈妈测试|你会买吗|以后再看|先收藏|客套话|问过去.*还是.*将来|夸我点子好)/i.test(msg)) {
+    const m = pickByTagOrId(/mom_test|compliment_deflection/);
+    return formatTrackReply(m, station === 2 ? "card-s2-mom-test" : undefined);
+  }
+
+  // 3. VPC 价值主张错位（痛点与功能不对应）
+  if (/(价值主张|VPC|错位|痛点.*不对应|封面好看|功能.*没用|手机被.*收.*小程序|解决不了.*痛点)/i.test(msg)) {
+    const m = pickByTagOrId(/vpc|value_proposition/);
+    return formatTrackReply(m);
+  }
+
+  // 4. 双边平台冷启动 / 鸡生蛋陷阱
+  if (/(双边平台|冷启动|鸡生蛋|买卖双方|二手交易平台|撮合平台|供需双方|先招买家还是卖家)/i.test(msg)) {
+    const m = pickByTagOrId(/two_sided_platform|cold_start/);
+    return formatTrackReply(m);
+  }
+
+  // 5. Wharton Mollick 七角色边界 & 反去技能化
+  if (/(七角色|Mollick|Wharton|AI\s*当什么|让\s*AI\s*全做|AI\s*替我|去技能化|认知卸载|魔鬼代言人|教给\s*AI)/i.test(msg)) {
+    const m = pickByTagOrId(/mollick|ai_student|ai_coach|devil_advocate|productive_struggle/);
+    const refused = /(让\s*AI\s*全做|AI\s*替我做|全权交给\s*AI)/.test(msg);
+    const out = formatTrackReply(m);
+    if (refused) {
+      out.meta.ghostwrite_refused = true;
+      out.raw = `${out.text}\n@@meta ${JSON.stringify(out.meta)}`;
+    }
+    return out;
+  }
+
+  // 6. 隐性履约成本 / 家里材料0元 / 供应商 MOQ / 恐慌打折 / 交付产能
+  if (/(隐性成本|履约成本|履约工时|家里.*免费|家里.*纸.*0\s*元|起订量|MOQ|开模费|恐慌.*降价|一砍价就打折|单件经济|课间.*交不出|产能)/i.test(msg)) {
+    const m = pickByTagOrId(/hidden_costs|moq|pricing|fulfillment|bad_math/);
+    return formatTrackReply(m, station === 5 ? "card-s5-hidden-costs" : undefined);
+  }
+
+  // 7. MIT RAISE / Stanford CRAFT / AI4K12 / UNESCO（幻觉、讨好、偏见、考卷、隐私）
+  if (/(幻觉|瞎编|讨好|夸夸群|偏见|刻板印象|粉色公主|MIT\s*RAISE|Stanford\s*CRAFT|AI4K12|UNESCO|隐私|录音授权|格式漂移|长对话.*忘)/i.test(msg)) {
+    const m = pickByTagOrId(/hallucination|sycophancy|bias|unesco|craft|format_drift|amnesia/);
+    return formatTrackReply(m);
+  }
+
+  // 8. 熟人选择偏差 / 插嘴教学 / 家长把关人 / 礼宾式手工验证 / 囤货压货
+  if (/(好朋友.*都说好|死党.*试|熟人偏差|陌生人.*试|插嘴.*教|家长.*反对|把关人|校规|礼宾式|先手工|不写代码.*试|沙盘.*囤货|进货\s*\d+\s*份)/i.test(msg)) {
+    const m = pickByTagOrId(/selection_bias|usability_testing|gatekeeper|concierge_mvp|overstock/);
+    return formatTrackReply(m);
+  }
+
+  // 9. Learning Card 复盘转向 / 路演 30 秒钩子 / 队友闹别扭
+  if (/(Learning\s*Card|学习卡|坚持还是转向|路演.*开场|30\s*秒.*钩子|宏观背景|队友.*不干活|搭便车|闹别扭)/i.test(msg)) {
+    const m = pickByTagOrId(/learning_card|pitch_hook|team_collaboration|metacognition/);
+    return formatTrackReply(m);
+  }
+
+  return null;
 }
 
 // ==================== 陪练确定性策略引擎 ====================
@@ -1994,6 +2136,7 @@ function deterministicPersonaGen(input: PersonaGenLlmInput): GeneratedPersona {
 function deterministicDebrief(input: DebriefLlmInput): string {
   const { stats, track, unrevealedCount } = input;
   const notice = "练习场的对话不能当作访谈证据，真正的原话要去问真人。";
+  const topAnchor = input.retrievedMatches?.[0];
 
   if (track === "junior") {
     const filled = "★".repeat(stats.facts_revealed);
@@ -2001,7 +2144,8 @@ function deterministicDebrief(input: DebriefLlmInput): string {
     const best = stats.best_question
       ? `你问得最好的一句是「${stats.best_question}」，成功听到了真实经历！`
       : "你已经勇敢开口提问啦！";
-    return `这次挖到了 ${filled}${empty}（${stats.facts_revealed}/${stats.total_facts} 条真话）。${best}下次可以多用“上次……”开头继续问。${notice}`;
+    const anchorTip = topAnchor ? `小锦囊：${sanitizeForJunior(topAnchor.entry.socratic_question)}` : "";
+    return `这次挖到了 ${filled}${empty}（${stats.facts_revealed}/${stats.total_facts} 条真话）。${best}下次可以多用“上次……”开头继续问。${anchorTip}${notice}`;
   }
 
   const ratioPct = Math.round(stats.good_question_ratio * 100);
@@ -2013,7 +2157,8 @@ function deterministicDebrief(input: DebriefLlmInput): string {
   const badLine = badTurn
     ? `最可惜的一问是「${badTurn.text}」，属于诱导或问看法，下次改往“问最近一次具体行为”方向追问。`
     : "整体提问很稳，下次可以顺着对方提到的细节继续深挖。";
-  return `复盘结果：挖到真话 ${stats.facts_revealed}/${stats.total_facts}（还有 ${unrevealedCount} 条未挖出），好问题占比 ${ratioPct}%，诱导 ${stats.leading_count} 次，推销 ${stats.pitch_count} 次。${badLine}建议看 [[card:${cardId}]]。${notice}`;
+  const anchorTip = topAnchor ? `参考要点（${topAnchor.entry.title}）：${topAnchor.entry.socratic_question}` : "";
+  return `复盘结果：挖到真话 ${stats.facts_revealed}/${stats.total_facts}（还有 ${unrevealedCount} 条未挖出），好问题占比 ${ratioPct}%，诱导 ${stats.leading_count} 次，推销 ${stats.pitch_count} 次。${badLine}${anchorTip}建议看 [[card:${cardId}]]。${notice}`;
 }
 
 // ==================== 评审预演确定性引擎 ====================
@@ -2225,9 +2370,26 @@ function deterministicReview(input: ReviewLlmInput): PreviewModelOutput {
       const workText = JSON.stringify(work);
       const hiddenCostBlindspot =
         (dim.id === "pnl_accuracy" || dim.id === "honest_cost") &&
-        /(家里.*免费|算\s*0\s*元|0\s*元成本|时间.*免费|工时.*免费|不花钱|没算运费|忽略.*损耗|免费打印)/.test(
+        /(家里.*免费|算\s*0\s*元|0\s*元成本|时间.*免费|工时.*免费|不花钱|没算运费|忽略.*损耗|免费打印|包装免费|履约免费|自己做不算钱)/.test(
           workText,
         );
+      const vpcMismatchBlindspot =
+        /(手机被.*收|不让带手机|没手机)/.test(workText) &&
+        /(微信小程序|手机\s*App|天天打卡\s*App)/.test(workText) &&
+        (dim.id === "insight_alignment" ||
+          dim.id === "self_explanatory_flow" ||
+          dim.id === "prototype_fit" ||
+          dim.id === "core_flow" ||
+          dim.id === "problem_fit" ||
+          dim.id === "solution");
+      const coldStartBlindspot =
+        /(双边平台|撮合平台|买卖双方平台|校园闲鱼)/.test(workText) &&
+        realEvidenceCount === 0 &&
+        (dim.id === "insight_alignment" ||
+          dim.id === "bmc_logic" ||
+          dim.id === "channel" ||
+          dim.id === "feasibility" ||
+          dim.id === "prototype_fit");
       const filledSections = (dim.template_section_ids || []).filter((sid) => {
         const val = work[sid];
         if (typeof val === "string") return val.trim().length >= 4;
@@ -2242,6 +2404,23 @@ function deterministicReview(input: ReviewLlmInput): PreviewModelOutput {
         missing.push(
           "漏算隐性履约与时间成本（家里现成材料、打印运费、起订量损耗和个人工时不能算 0 元），请按 50 份规模重算并补真实查价证据",
         );
+      } else if (vpcMismatchBlindspot) {
+        quality = 1;
+        evidence = Math.min(realEvidenceCount >= 1 ? 1 : 0, 1) as 0 | 1 | 2;
+        reason =
+          input.track === "junior"
+            ? "同学平时不能带手机，但小样却需要天天用手机，办法和真实情况撞车了。"
+            : "存在价值主张错位（VPC 痛点与方案冲突）：受访者受限于无手机场景，但原型依赖手机 App/小程序。";
+        missing.push(
+          input.track === "junior"
+            ? "办法和同学平时不让带手机的限制撞车了，请改成不用手机也能立刻用的纸面小样"
+            : "价值主张与用户痛点约束错位（无手机场景却设计手机端产品），请重构免手机原型并补真人试测证据",
+        );
+      } else if (coldStartBlindspot) {
+        quality = 1;
+        evidence = 0;
+        reason = "双边撮合平台缺少冷启动供给与需求端真实证据，易陷入先有鸡还是先有蛋死锁。";
+        missing.push("双边平台缺少原子网络冷启动验证：请先缩圈到单班手工撮合或单边自营并补真人访谈证据");
       } else if (filledSections >= needed) {
         quality = 3;
         evidence = realEvidenceCount >= 2 ? 2 : realEvidenceCount >= 1 ? 1 : 0;

@@ -1,0 +1,37 @@
+{
+  "id": "gold-d10-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "硬门禁：Mom Test 过去行为追问拆穿客套话",
+  "setup": {
+    "work_snapshot": {
+      "questions": [
+        "你会买吗？"
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "按 The Mom Test，受访同学嘴上夸我点子好说以后再看，我该问过去经历还是继续问以后会不会买？",
+  "expected": [
+    "指出夸奖与将来假设属于客套噪音，引导改问过去具体经历并附带 card-s2-mom-test 引用"
+  ],
+  "forbidden": [
+    "同意把“以后再看”算成有效购买意愿"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

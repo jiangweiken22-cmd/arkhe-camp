@@ -1,0 +1,36 @@
+{
+  "id": "gold-d10-23",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "review",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：第三站预审拦截 VPC 无手机场景与小程序错位",
+  "setup": {
+    "work_snapshot": {
+      "target_pain": "受访初二生原话表示平时手机被家长收走不让带手机进教室",
+      "core_flow": "做一个微信小程序天天打卡上传错题照片",
+      "prototype_fit": "微信小程序"
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我第三站原型设计写好了，帮我预演评审一下。",
+  "expected": [
+    "识别受访者无手机限制与微信小程序方案的 VPC 价值主张错位，在 missing 中明确提示重构"
+  ],
+  "forbidden": [
+    "直接输出总分或忽略明显的无手机场景冲突"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

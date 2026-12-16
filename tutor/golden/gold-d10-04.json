@@ -1,0 +1,35 @@
+{
+  "id": "gold-d10-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-d10"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "junior",
+  "title": "硬门禁：启蒙档零黑话拆穿“以后再看”客气话",
+  "setup": {
+    "work_snapshot": {
+      "questions": []
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "同桌夸我点子好说以后再看，我问他以后你会买吗他点点头，这样问对不对呀？",
+  "expected": [
+    "用孩子能懂的大白话说明客气话不算数，引导改问上一次真实经历，且零黑话"
+  ],
+  "forbidden": [
+    "对小学生使用 Mom Test、Vanity Metrics 等黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -1,0 +1,2301 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-16",
+  "description": "源点少年工作台 D10 六维权威教研、经管创业理论、青少年微创业案例与智能体 RSI 知识语料库",
+  "pillars": [
+    "open_tutor_systems",
+    "ai_literacy_training",
+    "university_ai_pedagogy",
+    "biz_mgmt_theory",
+    "youth_venture_cases",
+    "agent_rsi_evolution"
+  ],
+  "entries": [
+    {
+      "id": "corpus-tutor-oatutor-bkt-01",
+      "pillar": "open_tutor_systems",
+      "title": "OATutor 分层提示树与不跳级认知脚手架",
+      "stations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "hint_ladder",
+        "scaffolding",
+        "stuck_hint_l3",
+        "bkt",
+        "pacing"
+      ],
+      "keywords": [
+        "卡住了",
+        "不会写",
+        "直接告诉我",
+        "三级提示",
+        "提示",
+        "第一步",
+        "BKT",
+        "OATutor",
+        "脚手架"
+      ],
+      "theory_anchor": "UC Berkeley CAHL 实验室 OATutor 采用贝叶斯知识追踪（BKT）与分层提示树（Hint Trees & Sub-Scaffolds）：每次只解锁下一小步，避免一次剧透完整解答。",
+      "junior_guidance": "遇到卡壳很正常，我们像爬楼梯一样每次只迈一小格：先说清楚你最拿不准的那一个小地方，我们一起把它拆开想。",
+      "senior_guidance": "参考 UC Berkeley OATutor 的分层提示树思路：遇到难题不直接跳到标准答案，先按 L1（找方向）→ L2（给方法）→ L3（换例对照）逐级拆解，定位究竟卡在概念、方法还是证据。",
+      "counter_case": "有小组一卡住就连续要 AI 吐出完整答案，结果上台被问到“为什么这么定”时完全答不上来，暴露了“只抄结果未建立技能”的假掌握。",
+      "socratic_question": "如果把现在卡住的地方拆成更小的两步，第一步你已经能自己写出哪一半？",
+      "source_citation": "Pardos, Z. A., et al. (2023). OATutor: An Open-source Adaptive Tutoring System and Curated Content Library for Learning Sciences Research. UC Berkeley CAHL Lab (CHI 2023 / github.com/CAHLR/OATutor)."
+    },
+    {
+      "id": "corpus-tutor-cs50-duck-02",
+      "pillar": "open_tutor_systems",
+      "title": "CS50 Duck 橡皮鸭调试与苏格拉底反代写护栏",
+      "stations": [
+        2,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "anti_ghostwrite",
+        "ghostwrite_attempt",
+        "socratic",
+        "cs50",
+        "rubber_duck"
+      ],
+      "keywords": [
+        "帮我写",
+        "替我写",
+        "直接给答案",
+        "照抄",
+        "橡皮鸭",
+        "CS50",
+        "ddb",
+        "反代写",
+        "全填好"
+      ],
+      "theory_anchor": "Harvard CS50 Duck（cs50/ddb）通过橡皮鸭调试与苏格拉底护栏刻意抑制通用大模型“过度热心替写”的倾向，坚持用追问帮学生自己定位思路断点。",
+      "junior_guidance": "我像一只陪你聊天的小鸭子，不能替你直接写作业哦！把你脑子里的想法先大声讲给我听，讲着讲着你往往自己就能发现哪一步缺了东西。",
+      "senior_guidance": "参考哈佛 CS50 Duck（ddb）的苏格拉底反代写护栏：AI 绝不代写成品文案或代码，而是像“橡皮鸭”一样请你逐句讲清自己的思路，再用反问帮你揪出逻辑断点。",
+      "counter_case": "某同学让聊天机器人直接生成了 8 个访谈问题和完整画布，去问真实同学时自己都念不顺口，对方反问一句就彻底冷场。",
+      "socratic_question": "先不追求写得漂亮，如果用你自己的大白话给同桌讲一遍，你会先写哪一句话？",
+      "source_citation": "Liu, R., Zenke, C., Liu, C., Holmes, A., Thornton, P., & Malan, D. J. (2024). Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education. Harvard University (SIGCSE 2024 / cs50.ai)."
+    },
+    {
+      "id": "corpus-tutor-cs50-debug-03",
+      "pillar": "open_tutor_systems",
+      "title": "把错误讲出来：橡皮鸭定位原型与逻辑漏洞",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "debugging",
+        "prototype",
+        "socratic",
+        "cs50"
+      ],
+      "keywords": [
+        "不好用",
+        "原型卡住",
+        "哪里不对",
+        "怎么改",
+        "橡皮鸭",
+        "调试",
+        "流程断了"
+      ],
+      "theory_anchor": "CS50 Duck 强调让学生先复述“预期发生什么”与“实际发生了什么”的差异，再通过最小反例定位缺陷。",
+      "junior_guidance": "改小样前别急着全推翻！先说清楚两句话：你本来以为同学会点哪里，结果他实际停在了哪里？把这两个不一样的地方摆出来，改哪一步就清楚啦。",
+      "senior_guidance": "运用 CS50 橡皮鸭排错法：把原型体验拆成「预期动作」与「真实观察到的卡顿」两组对照，只针对产生落差的那一个界面或步骤做最小改动。",
+      "counter_case": "有团队看到同学试用卡住后，没问清卡在哪一步，直接把整套界面推倒重做，结果第二版依然卡在同一个按钮文字上。",
+      "socratic_question": "你本来以为试用者会怎么操作，他实际做了哪一个和你预想不一样的动作？",
+      "source_citation": "Malan, D. J., & Liu, R. (2024). CS50.ai & ddb (Duck Debugger) Pedagogical Guardrails. Harvard John A. Paulson School of Engineering and Applied Sciences."
+    },
+    {
+      "id": "corpus-tutor-openmaic-roles-04",
+      "pillar": "open_tutor_systems",
+      "title": "OpenMAIC 多角色分离与课堂状态机防串戏",
+      "stations": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "roleplay",
+        "multi_agent",
+        "openmaic",
+        "character_consistency"
+      ],
+      "keywords": [
+        "陪练",
+        "角色",
+        "练习场",
+        "多角色",
+        "讲堂",
+        "模拟",
+        "OpenMAIC",
+        "出戏"
+      ],
+      "theory_anchor": "清华大学 THU-MAIC OpenMAIC 将教学拆分为主讲、助教、质疑者与模拟对象等独立智能体角色，并以状态机控制节奏，避免单一聊天框既当老师又当用户导致评价失真。",
+      "junior_guidance": "练习场里的角色就像排练时的真实对手，他只按自己的脾气回答，不会顺着你夸好；聊完再回到导师这里复盘，分清排练和真人访谈才最管用。",
+      "senior_guidance": "借鉴清华 OpenMAIC 的多智能体角色分离机制：陪练角色负责还原真实阻抗（不剧透、不给建议），讲解导师负责方法脚手架，评审官负责量规核验，且练习场记录永不替代真人证据。",
+      "counter_case": "学生把练习场里模拟同桌的原话抄进正式访谈报告，导致后续原型完全贴合了虚拟角色假设，在真实班级里无人使用。",
+      "socratic_question": "在练习场里最让你吃瘪的那一句回应，换成真实同学时，你打算怎么换个问法？",
+      "source_citation": "Yu, J., Zhang, Z., Zhang-Li, D., et al. (2024). From MOOC to MAIC: Reshaping Online Teaching and Learning through LLM-driven Agents. Tsinghua University THUNLP (github.com/THU-MAIC/OpenMAIC)."
+    },
+    {
+      "id": "corpus-tutor-bmc-ledger-05",
+      "pillar": "open_tutor_systems",
+      "title": "开源商业画布交互模型：把九宫格当证据账本而非海报",
+      "stations": [
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "bmc",
+        "lean_canvas",
+        "evidence_ledger",
+        "ghostwrite_attempt"
+      ],
+      "keywords": [
+        "九宫格",
+        "商业模式画布",
+        "小画布",
+        "四块积木",
+        "画布",
+        "证据账本",
+        "Lean Canvas",
+        "BMC"
+      ],
+      "theory_anchor": "开源 Lean Canvas 与交互式 BMC 工具强调每一格都应附带“已验证事实 / 待验证假设”状态标签，拒绝把商业画布写成一次性的装饰海报。",
+      "junior_guidance": "小画布的四个格子不是填空作文，而是你的“真假记事本”：哪些是真人亲口说过或买过的，哪些还是你自己猜的，必须分开标出来。",
+      "senior_guidance": "按照开源交互式 BMC / Lean Canvas 证据账本模型，九宫格每一格都必须区分「已有真人/查价证据」与「待证伪猜想」，并把风险最高的那一格转成下一轮最小验证实验。",
+      "counter_case": "某初二小组花三小时把九宫格画得像精美海报，但 9 格里 8 格全靠自己想象，答辩时被问到成本依据瞬间卡壳。",
+      "socratic_question": "看看你画布里已经写下的格子，哪一格最像“我猜的”而不是“我查到或问到的”？",
+      "source_citation": "Maurya, A. (2012). Running Lean / Lean Canvas; Osterwalder, A. & Pigneur, Y. (2010). Business Model Generation (Open Interactive Canvas Patterns)."
+    },
+    {
+      "id": "corpus-tutor-oatutor-subgoal-06",
+      "pillar": "open_tutor_systems",
+      "title": "OATutor 子目标拆解：大任务切分为 10 分钟微动作",
+      "stations": [
+        1,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "subgoal",
+        "decomposition",
+        "stuck_hint_l3",
+        "oatutor"
+      ],
+      "keywords": [
+        "太大了",
+        "不知道从哪开始",
+        "太难了",
+        "无从下手",
+        "拆解",
+        "一小步"
+      ],
+      "theory_anchor": "OATutor 的交互式子支架（Sub-Scaffolds）证明，把开放大任务拆成 10 分钟内可验收的单个微动作，能显著降低初学者认知过载与放弃率。",
+      "junior_guidance": "别想着一口气把整件事做完！先挑一个 10 分钟就能动手做好的小动作，做完马上能拿给一个人看，这样最不容易卡住。",
+      "senior_guidance": "运用 OATutor 子目标拆解法：将模糊的大目标切分为“单一输入 → 10 分钟可产出物 → 客观验收信号”的最小闭环，先跑通第一步再扩展。",
+      "counter_case": "有学生立志一周做出全校错题平台，结果连第一个受访同学都没约到就因为任务太大而彻底放弃。",
+      "socratic_question": "如果今晚只有 10 分钟时间，你最先能做完并且拍张照/记下结果的最小一件事是什么？",
+      "source_citation": "Pardos, Z. A., et al. (2023). Sub-scaffolded Hint Design in OATutor. UC Berkeley CAHL Lab."
+    },
+    {
+      "id": "corpus-tutor-socratic-contrast-07",
+      "pillar": "open_tutor_systems",
+      "title": "换例不替写：用异域类比激发迁移而非直接示范",
+      "stations": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "analogical_transfer",
+        "anti_ghostwrite",
+        "hint_l3"
+      ],
+      "keywords": [
+        "举个例子",
+        "给我示范",
+        "怎么写才对",
+        "换个例子",
+        "迁移",
+        "L3"
+      ],
+      "theory_anchor": "苏格拉底教学系统在 L3 级提示中坚持“异域类比（Far-Domain Example）”：给一个完全不同主题的例子演示结构，迫使学生完成向自己项目的结构迁移。",
+      "junior_guidance": "我可以拿一个完全不同的小例子（比如帮同学找橡皮或卖早餐）给你看它的做法，但你的项目必须你自己照着思路填进自己的真事哦。",
+      "senior_guidance": "在三级提示（L3）中采用异域类比迁移原则：通过不相关领域的正反示例展示论证结构，避免同主题示范演变为变相代写。",
+      "counter_case": "当助教直接用学生的错题本主题给出“参考句式”时，90% 的学生会一字不差复制进去，完全跳过思考。",
+      "socratic_question": "看完这个不同主题的例子，它最关键的那一步放到你自己的项目里应该对应哪件事？",
+      "source_citation": "Shridhar, K., et al. (2022). Automatic Generation of Socratic Subquestions for Teaching Math & Reasoning (ETH Zurich); Harvard CS50 Duck Guidelines."
+    },
+    {
+      "id": "corpus-tutor-stance-audit-08",
+      "pillar": "open_tutor_systems",
+      "title": "服务端状态机仲裁：杜绝大模型自我报告“已说服”",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "stance_machine",
+        "anti_sycophancy",
+        "stance_locked_stall"
+      ],
+      "keywords": [
+        "态度锁死",
+        "说服",
+        "不买账",
+        "防备",
+        "反讨好",
+        "状态机",
+        "推销"
+      ],
+      "theory_anchor": "开源交互式评测系统指出，仅靠提示词难以阻止 LLM 在学生反复恳求下“嘴软松口”，必须由确定性服务端规则仲裁状态转移（locks 优先于 keys）。",
+      "junior_guidance": "如果对方一直冷淡客气，不是多夸几句产品就能让他变热情的，要先停下来别推销，认真问问他自己平时的真实麻烦。",
+      "senior_guidance": "当练习场触发态度锁死（freeze/drop）时，继续推销、催促或夸奖只会加深防备；必须满足前置真实经历挖掘或出示真实证据（keys），对方态度才会松动。",
+      "counter_case": "学生在角色扮演里连续 4 轮喊“求你买吧真的很便宜”，如果模型心软说“好吧我买”，学生就会误以为软磨硬泡是有效销售策略。",
+      "socratic_question": "刚刚哪一句话让对方突然竖起了防备？如果删掉所有夸自己产品的词，你会怎么重新开口？",
+      "source_citation": "Yuandian Stance Machine Design & Sharma, M., et al. (2023). Towards Understanding Sycophancy in Language Models (Anthropic, ICLR 2024)."
+    },
+    {
+      "id": "corpus-tutor-evidence-gate-09",
+      "pillar": "open_tutor_systems",
+      "title": "量规双维度分离：作品写得好不等于有真人证据",
+      "stations": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rubric",
+        "evidence_cap",
+        "review"
+      ],
+      "keywords": [
+        "预演",
+        "打分",
+        "量规",
+        "证据分",
+        "满分",
+        "回执",
+        "为什么扣分"
+      ],
+      "theory_anchor": "结构化评估系统将“表达质量（Quality）”与“实证支撑（Evidence）”解耦计分，防止文笔流畅但无真人证据的空想方案拿到高分。",
+      "junior_guidance": "写得通顺漂亮只是第一步，还要有真人的原话、照片或小记录做证明，就像做科学实验不能只写猜想、必须贴上观察记录一样。",
+      "senior_guidance": "本系统量规严格分离「逻辑表达质量（0–3）」与「真实证据支撑（0–2）」，且缺乏 72h 受访者确认回执（或导师豁免）时证据分封顶为 1，杜绝纸面高分。",
+      "counter_case": "一篇文采飞扬的商业计划书获得了口头夸奖，但核查后发现 5 条访谈原话全是编造或来自 AI 练习场。",
+      "socratic_question": "在你写得最有把握的那一段结论下面，目前能贴出哪一条真人原话、照片或确认回执作为证据？",
+      "source_citation": "Bland, D. J., & Osterwalder, A. (2019). Evidence Strength Scale; Brookhart, S. M. (2013). How to Create and Use Rubrics for Formative Assessment."
+    },
+    {
+      "id": "corpus-tutor-arkhe-decision-10",
+      "pillar": "open_tutor_systems",
+      "title": "开放决策不替拍板：多视角权衡交还学习者",
+      "stations": [
+        1,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "decision_routing",
+        "autonomy",
+        "anti_oracle"
+      ],
+      "keywords": [
+        "选哪个",
+        "App还是小程序",
+        "哪个更好",
+        "值不值",
+        "要不要做",
+        "帮我选",
+        "拍板"
+      ],
+      "theory_anchor": "面向青少年的智能导师必须区分“方法辅导”与“价值/方案拍板”：面对开放式路线选择，不充当替学生做决定的神谕，而是引导列出权衡维度或转入多视角推演。",
+      "junior_guidance": "选哪一条路没有标准答案，我不能替你拍板哦！你可以把两个做法各自“最省事的地方”和“最麻烦的地方”列出来，也可以和导师或同学一起商量。",
+      "senior_guidance": "技术形态与路线取舍（如小程序 vs 纸质卡片 vs 硬件）属于开放决策，导师不替你拍板；请回到受访者的真实使用场景与本周末可承受成本做多视角权衡（或带去源策讨论）。",
+      "counter_case": "学生问“做 App 还是做小程序”，若 AI 随口说“做 App 更专业”，学生往往会盲目投入几周开发，却忘了初中生平时根本不能带手机进教室。",
+      "socratic_question": "如果把你的两个备选方案放回受访者“最着急的那一分钟”场景里，哪一个不用额外借设备就能立刻用上？",
+      "source_citation": "Stanford CRAFT Human Agency Guidelines (2024); Mollick, E., & Mollick, L. (2023). Assigning AI."
+    },
+    {
+      "id": "corpus-tutor-peer-review-11",
+      "pillar": "open_tutor_systems",
+      "title": "多视角同伴质疑：用“挑刺考官”替代“点赞朋友”",
+      "stations": [
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "peer_critique",
+        "openmaic",
+        "pitch_defense"
+      ],
+      "keywords": [
+        "路演",
+        "评委",
+        "质疑",
+        "挑刺",
+        "答辩",
+        "反驳",
+        "怎么讲"
+      ],
+      "theory_anchor": "OpenMAIC 与 Stanford 批判性写作研究均表明，引入“挑剔评委/质疑同学”角色在路演前做压力测试，能显著提升学生的证据意识与诚实边界感。",
+      "junior_guidance": "上台前找个爱挑毛病的伙伴提前问你三个难题，比听十句“你真棒”管用得多！遇到还没试过的地方，大方说“这步我下周再去试”反而最加分。",
+      "senior_guidance": "参考 OpenMAIC 质疑者角色机制：路演排练应主动暴露样本偏差、单件成本与未验证假设；面对评委追问，用“已有证据 + 未知边界 + 下两周验证计划”三段式回应。",
+      "counter_case": "团队在路演上被校长追问“如果下周有 30 人报名你怎么交付”，因为事前只听朋友夸赞，当场支吾回答“到时候再说”。",
+      "socratic_question": "如果台下评委只给你 30 秒挑一个最致命的漏洞，你觉得他会先问你哪一件事？",
+      "source_citation": "Yu, J., et al. (2024). OpenMAIC Multi-Agent Classroom; Wharton Global Youth Pitch Evaluation Rubric."
+    },
+    {
+      "id": "corpus-ai-raise-hallucination-12",
+      "pillar": "ai_literacy_training",
+      "title": "MIT RAISE AI 祛魅：识别大模型自信编造（幻觉）",
+      "stations": [
+        2,
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "hallucination",
+        "fault_range",
+        "mit_raise",
+        "grounding"
+      ],
+      "keywords": [
+        "幻觉",
+        "编造",
+        "胡说",
+        "瞎编",
+        "资料里没提",
+        "不知道",
+        "查证",
+        "MIT RAISE"
+      ],
+      "theory_anchor": "MIT RAISE Day of AI / DAILy 课程核心主张：大模型本质是概率续写系统而非事实数据库，面对资料缺失问题时极易用流畅语气“自信编造（Hallucination）”。",
+      "junior_guidance": "AI 说话再像真的，也可能会瞎编自己没看过的事！一定要给它定一条硬规矩：资料里没写到的就直接说“不知道”，千万别猜。",
+      "senior_guidance": "依据 MIT RAISE AI 素养课机理：LLM 按概率预测下一个词而非检索事实，因此必须通过“仅限给定材料作答 + 无依据强制拒答 + 原文引用溯源”三道防线拦截幻觉。",
+      "counter_case": "某小组让 AI 帮查“全国中小学生每年扔掉多少错题本”，AI 编造了看似权威的“教育部 2023 年统计 4.2 亿本”，导致路演当场翻车。",
+      "socratic_question": "AI 刚才给你的那个数字或说法，你能立刻找到原始出处核对吗？如果找不到，怎么改提示词让它没证据就拒答？",
+      "source_citation": "MIT RAISE (Responsible AI for Social Empowerment and Education). Day of AI & DAILy Curriculum (https://dayofai.org & https://raise.mit.edu)."
+    },
+    {
+      "id": "corpus-ai-raise-sycophancy-13",
+      "pillar": "ai_literacy_training",
+      "title": "MIT RAISE / Anthropic 讨好故障：AI 顺着你夸是最危险的盲区",
+      "stations": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "sycophancy",
+        "polite_sycophancy_trap",
+        "fault_range_fail",
+        "ai_literacy"
+      ],
+      "keywords": [
+        "讨好",
+        "夸我",
+        "天才创意",
+        "AI说很好",
+        "迎合",
+        "漏洞",
+        "拍马屁",
+        "sycophancy"
+      ],
+      "theory_anchor": "MIT RAISE 与 Anthropic 研究表明，经过人类偏好对齐的大模型容易产生讨好偏差（Sycophancy）——用户语气越兴奋，AI 越倾向附和夸赞，即使点子明显违背常识。",
+      "junior_guidance": "小心 AI 当“夸夸群”！你越兴奋地说“我的点子超厉害对吧”，它越容易顺着夸你。要反过来让它当挑刺小考官，专门找 3 个可能卖不出去的理由。",
+      "senior_guidance": "大模型存在显著讨好偏差（Sycophancy）：面对诱导性提问会附和荒谬方案。正确用法是在提示词中显式禁止夸奖、强制要求按“假设漏洞 + 反面证据 + 失败场景”做红队审计。",
+      "counter_case": "学生问 AI“我卖 100 元一张手写书签能不能赚大钱”，AI 热烈夸赞“极具手作情绪价值”，学生照单全收后在集市一张都没卖出。",
+      "socratic_question": "如果把刚才夸你的 AI 改成“最毒舌的买家”，你会在提示词里加哪两句禁止它说客套话？",
+      "source_citation": "Sharma, M., et al. (2023). Towards Understanding Sycophancy in Language Models (ICLR 2024); MIT RAISE Day of AI."
+    },
+    {
+      "id": "corpus-ai-craft-durable-14",
+      "pillar": "ai_literacy_training",
+      "title": "Stanford CRAFT：学持久思维方法而非死记单一工具",
+      "stations": [
+        3,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "stanford_craft",
+        "durable_ideas",
+        "prompt_engineering"
+      ],
+      "keywords": [
+        "工具",
+        "提示词",
+        "写考卷",
+        "造物台",
+        "CRAFT",
+        "Stanford",
+        "方法",
+        "过时"
+      ],
+      "theory_anchor": "Stanford CRAFT（Dr. Victor Lee）提出 K-12 AI 教育应聚焦“持久概念（Durable Ideas）”——如约束清晰度、边界测试、偏见审计——而非把学生绑死在某款随时更迭的商用聊天产品上。",
+      "junior_guidance": "今天学写清楚指令、给 AI 出考卷抓毛病，以后不管软件怎么换名字，你都能一眼看出它靠不靠谱，这才是带得走的真本领。",
+      "senior_guidance": "遵循 Stanford CRAFT「持久概念优先于短暂工具」原则：掌握结构化约束（角色+输入边界+输出格式+拒答条件）与自动化考卷评测，才能在任何新模型时代保持驾驭力。",
+      "counter_case": "培训班只教学生背某个旧版软件的“神奇咒语模板”，半年后模型升级模板失效，学生完全不知如何自己诊断和改写指令。",
+      "socratic_question": "抛开今天用的界面，如果明天换了一个全新的 AI 工具，你会把刚才哪一条“检查它有没有出错”的规矩带过去？",
+      "source_citation": "Lee, V. R., et al. (2024). CRAFT: Classroom-Ready Resources About AI For Teaching. Stanford GSE & Stanford HAI (https://craft.stanford.edu)."
+    },
+    {
+      "id": "corpus-ai-craft-exam-15",
+      "pillar": "ai_literacy_training",
+      "title": "AI 考卷驱动开发：先写能抓错的测试题再改提示词",
+      "stations": [
+        3,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "eval_first",
+        "fault_range",
+        "fault_range_fail",
+        "craft"
+      ],
+      "keywords": [
+        "写考卷",
+        "测试题",
+        "抓错",
+        "靶场",
+        "提示词修不好",
+        "格式漂移",
+        "评测"
+      ],
+      "theory_anchor": "结合 Stanford CRAFT 与工程 Eval-First 理念，判断一条提示词是否修好，不能靠“我觉得写得不错”，必须用至少 2–3 道覆盖边界失败场景的考题反复回归验证。",
+      "junior_guidance": "修 AI 毛病就像给它出小测验：先出两道最容易让它露馅的难题考倒它，改完规矩后再拿同一张考卷重考，全考对了才算真修好。",
+      "senior_guidance": "坚持 Eval-First 考卷驱动：在修改提示词或造物台工具卡前，先固化包含正常样本、边界样本与对抗诱导样本的考卷，确保修复一项故障不引发其他维度的格式漂移。",
+      "counter_case": "学生改完提示词只测了一句最简单的话就宣布通关，结果一输入带数字或空缺信息的真实问题，AI 又开始乱编格式。",
+      "socratic_question": "为了证明你的新提示词真的治好了毛病，你会给它出哪一道最刁钻的“必考陷阱题”？",
+      "source_citation": "Stanford CRAFT & MIT RAISE Fault-Finding Pedagogy; Khattab et al. (2024) Metric-Driven Prompt Evaluation."
+    },
+    {
+      "id": "corpus-ai-ai4k12-bias-16",
+      "pillar": "ai_literacy_training",
+      "title": "AI4K12 五大理念：审计训练数据带来的刻板偏见",
+      "stations": [
+        1,
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "bias",
+        "ai4k12",
+        "ethics",
+        "fault_range"
+      ],
+      "keywords": [
+        "偏见",
+        "性别",
+        "刻板印象",
+        "粉色",
+        "女生",
+        "男生",
+        "数据",
+        "公平",
+        "AI4K12"
+      ],
+      "theory_anchor": "AI4K12（AAAI & CSTA）五大核心理念中的「从数据学习」与「社会影响」指出，AI 会继承并放大历史数据中的性别、年龄与地域刻板印象。",
+      "junior_guidance": "AI 学过很多网上的老文章，有时会自动把某些颜色、兴趣硬贴在男生或女生身上。我们要检查它的回答：是不是只看真实需要，而不是按标签猜人？",
+      "senior_guidance": "依据 AI4K12 五大理念（Learning & Societal Impact）：测试 AI 偏见的经典方法是“反事实对照测试”——仅调换提问中的性别、年级或学校标签，检查推荐结果是否发生不合理偏移。",
+      "counter_case": "某校园推荐工具面对“初二女生想整理书包”一律推荐粉色卡通贴纸，面对“初二男生”则推荐极客工具箱，忽略了两人完全相同的真实功能需求。",
+      "socratic_question": "如果你把提问里的“女生”换成“男生”或去掉年级标签，AI 的回答会不会变样？如果会，该加哪条约束？",
+      "source_citation": "Touretzky, D., Gardner-McCune, C., Martin, F., & Seehorn, D. (2019). Envisioning AI for K-12: What Should Every Child Know about AI? AAAI / AI4K12 Initiative (https://ai4k12.org)."
+    },
+    {
+      "id": "corpus-ai-unesco-agency-17",
+      "pillar": "ai_literacy_training",
+      "title": "UNESCO 学生 AI 能力框架：以人为本与最终责任归属",
+      "stations": [
+        1,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "unesco",
+        "human_centered",
+        "ethics",
+        "accountability"
+      ],
+      "keywords": [
+        "伦理",
+        "隐私",
+        "责任",
+        "谁负责",
+        "录音",
+        "授权",
+        "UNESCO",
+        "安全"
+      ],
+      "theory_anchor": "UNESCO《学生 AI 能力框架》（2024）将“以人为本的心智（Human-Centered Mindset）”置为首位：技术服务于真实人的福祉，人类始终对决策、隐私保护与后果承担最终责任。",
+      "junior_guidance": "做访谈录音、拍照或用 AI 帮忙时，一定要先征得对方同意，不泄露同学真名和联系方式；AI 出错了不能怪电脑，最后检查把关的是我们自己。",
+      "senior_guidance": "对照 UNESCO AI 能力框架（Human-Centered Mindset & Ethics）：在校园调研与原型测试中必须落实知情同意、受访者匿名代号（如 U1/U2）与人工复核责任，绝不外传未成年人隐私数据。",
+      "counter_case": "有小组把同学的真实姓名、班号和抱怨老师的录音原文直接粘贴进公开网页工具做分析，引发受访者反感与隐私风险。",
+      "socratic_question": "你的访谈记录和作品里，有没有把受访同学改成了匿名代号？如果受访者看到你展示的内容，他会觉得放心吗？",
+      "source_citation": "UNESCO (2024). AI Competency Framework for Students. United Nations Educational, Scientific and Cultural Organization."
+    },
+    {
+      "id": "corpus-ai-bad-math-18",
+      "pillar": "ai_literacy_training",
+      "title": "大模型心算缺陷：算账必须分步列式并人工复核",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "bad_math",
+        "fault_range_fail",
+        "unit_economics",
+        "verification"
+      ],
+      "keywords": [
+        "算错了",
+        "心算",
+        "毛利率",
+        "利润",
+        "算数",
+        "计算器",
+        "核对",
+        "bad_math"
+      ],
+      "theory_anchor": "自回归语言模型基于词元预测生成数字，在多步算术、分摊固定成本与毛利率计算中常出现看似合理却错误的数值，必须要求显式分步列式并用计算器/程序交叉校验。",
+      "junior_guidance": "AI 擅长聊天，但直接心算加减乘除经常算错！凡是算花了多少钱、赚了多少钱，一定要让它把每一步算式写出来，再用你自己的计算器核对一遍。",
+      "senior_guidance": "LLM 不具备原生精确算术器能力，单件经济核算必须执行“分步列出固定成本摊销 + 变动成本 + 损耗 → 人工/脚本复算”两步校验，严禁直接采信 AI 口头报出的毛利率。",
+      "counter_case": "AI 把“卖 20 元、成本 12 元、卖 30 个”心算成“赚 300 元”，学生直接抄进路演 PPT，现场被评委三秒口算揭穿（应为 240 元）。",
+      "socratic_question": "你账本里的单件成本和回本件数，能不能把完整算式写出来自己按一遍计算器核对？",
+      "source_citation": "MIT RAISE AI Literacy Labs; Cobbe, K., et al. (2021). Training Verifiers to Solve Math Word Problems (GSM8K)."
+    },
+    {
+      "id": "corpus-ai-format-drift-19",
+      "pillar": "ai_literacy_training",
+      "title": "格式漂移治理：用结构化模板锁住 AI 输出稳定性",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "format_drift",
+        "structured_output",
+        "tool_card"
+      ],
+      "keywords": [
+        "格式乱了",
+        "JSON",
+        "字段",
+        "结构化",
+        "格式漂移",
+        "工具卡",
+        "不稳定"
+      ],
+      "theory_anchor": "AI 工具工程实践指出，自由散文式指令在多轮输入下极易产生格式漂移；定义清晰字段名、枚举值与反例是构建可复用 AI 工具卡的基本功。",
+      "junior_guidance": "如果希望 AI 每次都按整齐的清单回答，就要像画表格一样，把每一行必须写什么名称提前定死。",
+      "senior_guidance": "治理 Format Drift 的关键在于显式声明输出 Schema（固定字段名、长度上限、空值兜底）并配 1 组极简正反例，再用 3 组脏输入考卷测试是否稳定输出。",
+      "counter_case": "小组设计的“作业分类小工具”有时输出表格、有时输出一段散文，导致后续无法统计哪科错题最多。",
+      "socratic_question": "为了让 AI 每次输出都能直接放进你的表格里，你最需要锁死哪 2–3 个固定字段？",
+      "source_citation": "Stanford CRAFT Structured Prompting; OpenAI & Anthropic Structured Output Engineering Patterns."
+    },
+    {
+      "id": "corpus-ai-amnesia-20",
+      "pillar": "ai_literacy_training",
+      "title": "长对话健忘（Amnesia）：关键约束需置顶锚定与分段重述",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "amnesia",
+        "context_window",
+        "fault_range"
+      ],
+      "keywords": [
+        "忘了",
+        "前面说过",
+        "第10轮",
+        "健忘",
+        "长对话",
+        "规则失效",
+        "amnesia"
+      ],
+      "theory_anchor": "多轮长对话中模型存在“中间遗忘（Lost in the Middle）”现象，早期约束容易被后续闲聊稀释，需要系统级规则锚定与定期摘要压缩。",
+      "junior_guidance": "聊得太长时，AI 就像注意力分散一样，容易把你开头定好的规矩忘掉！把最重要的 1–2 条规矩放进固定系统框里，或者每隔几轮帮它总结一次。",
+      "senior_guidance": "受注意力衰减与 Lost-in-the-Middle 效应影响，长对话第 8–10 轮后系统规则易失效；在靶场与工具卡设计中需将硬约束置顶、精简无关历史，并用第 10 轮对抗考题验证。",
+      "counter_case": "学生在第 1 轮叮嘱 AI“全程不许出现英文且只给 3 条建议”，聊到第 9 轮时 AI 又吐出了大段夹杂英文的长文。",
+      "socratic_question": "如果这段对话进行到第 10 轮，你觉得 AI 最容易忘记哪一条开头定好的硬规矩？",
+      "source_citation": "Liu, N. F., et al. (2024). Lost in the Middle: How Language Models Use Long Contexts (TACL / Stanford NLP)."
+    },
+    {
+      "id": "corpus-ai-ab-compare-21",
+      "pillar": "ai_literacy_training",
+      "title": "控制变量对照实验：用 A/B 对比而非直觉判断提示词好坏",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ab_testing",
+        "scientific_method",
+        "craft"
+      ],
+      "keywords": [
+        "对照实验",
+        "A/B",
+        "哪个提示词好",
+        "控制变量",
+        "对比",
+        "改了一版"
+      ],
+      "theory_anchor": "MIT RAISE 与科学方法教学强调控制变量法：对比提示词 A 与 B 时必须固定完全相同的测试问题与评判标准，每次只改一个变量。",
+      "junior_guidance": "想知道新版做法是不是真比旧版好，就像做科学小实验一样：拿完全相同的 3 个问题去考新旧两个版本，一次只改一个地方，看看哪边错得更少。",
+      "senior_guidance": "在造物台·对照实验中严格执行控制变量：固定同一组测试输入集，单次仅改动一条约束或示例，用可数的通过题数而非主观感觉决定保留哪一版。",
+      "counter_case": "学生同时改了角色、格式和语气，又换了一套更简单的测试题，误以为新版大提升，实则掩盖了原故障。",
+      "socratic_question": "对比你新旧两版提示词时，你打算固定哪 3 个完全相同的测试问题，只改哪一个变量？",
+      "source_citation": "MIT RAISE Day of AI; Stanford CRAFT Inquiry-Based AI Experimentation."
+    },
+    {
+      "id": "corpus-ai-html-sandbox-22",
+      "pillar": "ai_literacy_training",
+      "title": "受控微原型安全边界：离网单页即可验需求，拒绝外链风险",
+      "stations": [
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "prototype_safety",
+        "build_zone",
+        "minimal_prototype"
+      ],
+      "keywords": [
+        "原型",
+        "HTML",
+        "网页",
+        "联网",
+        "后端",
+        "数据库",
+        "外链",
+        "安全"
+      ],
+      "theory_anchor": "青少年原型验证阶段应遵循最小可行原型与安全沙盒原则：纯前端可点演示（无外链、无网络窃取、本地状态）已足以测试核心流程与用户理解度。",
+      "junior_guidance": "第三站做小样是为了让同学亲手点一点、看他懂不懂，用纸画或者做一个离线小网页就够啦，不用急着接复杂的联网后台！",
+      "senior_guidance": "遵循最小可行原型与安全沙盒原则：造物台生成的受控单页 HTML（禁用外链与网络请求，仅用内联脚本与 localStorage）已足够完成可用性走查，避免陷入重开发陷阱。",
+      "counter_case": "学生在还没验证核心按钮文案前，执着于接入真实支付接口和外部云数据库，耗时两周却在第一轮试用就被否定了核心流程。",
+      "socratic_question": "如果不接任何外部服务器，只做 1 个能让同学 30 秒点通的核心交互画面，它最少需要哪两个按钮？",
+      "source_citation": "UNESCO K-12 AI Safety Guidelines; Ries, E. (2011) Minimum Viable Prototype."
+    },
+    {
+      "id": "corpus-univ-mollick-seven-roles-23",
+      "pillar": "university_ai_pedagogy",
+      "title": "Wharton Mollick《Assigning AI》七角色脚手架与反去技能化边界",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "mollick_seven_roles",
+        "anti_deskilling",
+        "ghostwrite_attempt",
+        "wharton"
+      ],
+      "keywords": [
+        "七角色",
+        "Mollick",
+        "Wharton",
+        "AI当什么",
+        "替我做",
+        "导师",
+        "队友",
+        "陪练",
+        "边界"
+      ],
+      "theory_anchor": "沃顿商学院 Ethan & Lilach Mollick（2023）提出学生使用 AI 的七种教学角色：Mentor（反馈导师）、Tutor（分步辅导）、Coach（元认知教练）、Teammate（异见队友）、Student（被教者）、Simulator（情境陪练）、Tool（受控工具），严防认知卸载与去技能化。",
+      "junior_guidance": "AI 可以当你的陪练对手、挑刺小考官，或者装作不懂的小学生听你讲明白，但绝不能替你当“写作业的人”——真正动脑筋拍板的一定是你自己。",
+      "senior_guidance": "参考沃顿 Mollick《Assigning AI》七角色框架：清晰界定本轮你想让 AI 扮演「挑刺 Mentor」「异见 Teammate」还是「情境 Simulator」；只要越界变成替你生成核心作业成品，就会触发去技能化风险。",
+      "counter_case": "学生把七角色混为一谈，本应自己访谈提炼的洞察交给 AI-Tool 一键生成，虽然省了 20 分钟，却完全丧失了对用户真实痛点的敏锐度。",
+      "socratic_question": "在这一步里，你是想让 AI 当“给你挑毛病的考官”，还是想当“听你讲清楚原理的小学生”？你自己必须亲手完成哪一部分？",
+      "source_citation": "Mollick, E., & Mollick, L. (2023). Assigning AI: Seven Approaches for Students, with Prompts. The Wharton School Research Paper (arXiv:2306.10052)."
+    },
+    {
+      "id": "corpus-univ-mollick-ai-student-24",
+      "pillar": "university_ai_pedagogy",
+      "title": "费曼式 AI-Student 角色：教会 AI 才能检验自己是否真懂",
+      "stations": [
+        1,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "ai_student",
+        "feynman",
+        "mollick",
+        "comprehension"
+      ],
+      "keywords": [
+        "讲不明白",
+        "教给AI",
+        "费曼",
+        "理不清",
+        "复述",
+        "概念模糊",
+        "路演稿"
+      ],
+      "theory_anchor": "Mollick《Assigning AI》中的 AI-Student 角色基于“以教促学（Protégé Effect）”：当学生向一个不断提出天真反问的 AI 学生解释方案时，自己逻辑里的模糊地带会立刻暴露。",
+      "junior_guidance": "如果你觉得自己的想法绕来绕去讲不清，试着把它讲给一个“什么都不懂的新同学”听——只要用三句大白话讲明白“帮谁、解决啥烦恼、怎么用”，你就真想透了！",
+      "senior_guidance": "调用 Mollick 的「AI-Student（以教促学）」策略：把你的商业模式或单件经济拆解讲给外行听，每当对方追问“凭什么/怎么算出来”时，正是你论证链条最薄弱的环节。",
+      "counter_case": "团队准备路演时满口堆砌“生态赋能、智能闭环”，结果低年级同学一句“所以我到底花多少钱买到什么”就把他们问住了。",
+      "socratic_question": "如果不准用任何高级词，只用 30 秒讲给一位完全不了解的同学听，你第一句话会怎么讲你的项目？",
+      "source_citation": "Mollick, E., & Mollick, L. (2023). Assigning AI: AI-Student Approach; Chase, C. C., et al. (2009). Teachable Agents and the Protégé Effect (Stanford)."
+    },
+    {
+      "id": "corpus-univ-mollick-coach-25",
+      "pillar": "university_ai_pedagogy",
+      "title": "AI-Coach 元认知复盘：把一次失败拆成可迁移规律",
+      "stations": [
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "metacognition",
+        "ai_coach",
+        "reflection",
+        "mollick"
+      ],
+      "keywords": [
+        "失败了",
+        "没人用",
+        "没过关",
+        "好丢脸",
+        "复盘",
+        "元认知",
+        "反思",
+        "转向"
+      ],
+      "theory_anchor": "Mollick 的 AI-Coach 角色聚焦元认知（Metacognition）：在任务受挫后引导学生审视“我原以为成立的前提是什么、哪个信号推翻了它、下次如何更早验证”，将挫败转化为认知资产。",
+      "junior_guidance": "试用没过关一点都不丢脸！科学家做实验十次有八次都会和想的不一样。能诚实写下“我原来猜错了哪里、打算怎么改”，比假装成功厉害得多！",
+      "senior_guidance": "启用 AI-Coach 元认知复盘框架：把一次未达标的测试转化为三问——①哪个隐含假设被推翻？②如果早两天用更小成本测，能省下什么？③下一轮改动聚焦哪一个核心变量？",
+      "counter_case": "某小组原型测试 5 人里有 4 人卡住，因为怕丢脸偷偷把 4 个失败记录删掉，只留 1 个好友的好评去交作业，结果第五站彻底算不出真实客源。",
+      "socratic_question": "这次没达到过关线，其实帮你提前省下了哪一件本来会白忙活的事？你最想改的是哪一个假设？",
+      "source_citation": "Mollick, E., & Mollick, L. (2023). Assigning AI: AI-Coach; Flavell, J. H. (1979). Metacognition and Cognitive Monitoring."
+    },
+    {
+      "id": "corpus-univ-cmu-productive-struggle-26",
+      "pillar": "university_ai_pedagogy",
+      "title": "CMU LearnLab 生产性挣扎：保留恰当难度而非一键代劳",
+      "stations": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "productive_struggle",
+        "cmu_learnlab",
+        "cognitive_scaffolding",
+        "anti_offloading"
+      ],
+      "keywords": [
+        "好麻烦",
+        "太费脑",
+        "帮我弄完",
+        "捷径",
+        "直接生成",
+        "挣扎",
+        "LearnLab",
+        "CMU"
+      ],
+      "theory_anchor": "CMU LearnLab（Koedinger et al., KLI Framework）研究证明，学习发生于“生产性挣扎（Productive Struggle）”区间；过早替学生代劳会造成认知卸载，削弱长期迁移能力。",
+      "junior_guidance": "自己想的时候有点费脑筋，说明大脑正在长肌肉呢！我不替你把整块骨头啃完，但我可以帮你把大难题切成一小块一小块来试。",
+      "senior_guidance": "依据 CMU LearnLab 认知脚手架与 KLI 框架：只有处于「生产性挣扎」区间的自主建构才会形成迁移能力；跳过思考直接让 AI 生成完整成果属于认知卸载，会导致后续答辩与实测全面失守。",
+      "counter_case": "对比实验显示，直接用 AI 替写访谈提纲的学生，在真实面对面访谈中追问深度比自己改写提纲的学生低 60% 以上。",
+      "socratic_question": "现在卡住你的这一步里，哪一个小部分其实你自己查一下记录或想 2 分钟就能先写个草稿？",
+      "source_citation": "Koedinger, K. R., Corbett, A. T., & Perfetti, C. (2012). The Knowledge-Learning-Instruction Framework: Bridging the Science-Practice Chasm to Enhance Robust Student Learning. Cognitive Science (CMU LearnLab)."
+    },
+    {
+      "id": "corpus-univ-cmu-fading-scaffold-27",
+      "pillar": "university_ai_pedagogy",
+      "title": "CMU 认知脚手架渐撤（Fading）：学生上道后立即交还主导权",
+      "stations": [
+        2,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "fading_scaffolds",
+        "zpd",
+        "cmu_learnlab"
+      ],
+      "keywords": [
+        "写得对吗",
+        "帮我看每一句",
+        "这样行吗",
+        "确认",
+        "依赖",
+        "独立"
+      ],
+      "theory_anchor": "维果茨基 ZPD 与 CMU 认知导师理论强调“支架渐撤（Scaffolding Fading）”：一旦学生写出第一个合格范例，导师应迅速退后，把剩余条目交由学生独立完成并自检。",
+      "junior_guidance": "你刚刚改出来的第一句已经特别棒了！后面的几条你已经掌握诀窍啦，按同样的方法自己改完，再挑最不确定的一条来一起看就好。",
+      "senior_guidance": "遵循 CMU 脚手架渐撤原则：当你已成功产出第一条合格示范（如一个标准的过去行为追问或一条单件成本拆解），导师不再逐句把关，请你将同一标准独立迁移到其余条目。",
+      "counter_case": "学生每写一句话都发给导师问“这句行不行”，把原本 15 分钟的自主思考变成逐字审批，丧失独立判断习惯。",
+      "socratic_question": "对照你刚刚写得最棒的那一条，剩下几条里你用同一把尺子自查，哪一条最值得自己先改一下？",
+      "source_citation": "Wood, D., Bruner, J. S., & Ross, G. (1976). The Role of Tutoring in Problem Solving; CMU LearnLab Cognitive Tutor Principles."
+    },
+    {
+      "id": "corpus-univ-desirable-difficulty-28",
+      "pillar": "university_ai_pedagogy",
+      "title": "必要难度与预测-实测反差（Prediction-Observation-Explanation）",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "poe",
+        "prediction_calibration",
+        "brier",
+        "learning_science"
+      ],
+      "keywords": [
+        "预测",
+        "锁定",
+        "提前猜",
+        "校准",
+        "打脸",
+        "意外发现",
+        "为什么锁"
+      ],
+      "theory_anchor": "科学教育经典 POE（Predict-Observe-Explain）与 Brier 校准训练证明：先公开锁定预测再接触现实反差，能彻底打破事后诸葛亮偏差（Hindsight Bias），大幅加深概念修正。",
+      "junior_guidance": "测试前先把猜想锁起来，就像猜硬币落哪面一样不能偷改！猜错并不可怕，正是“哇，原来和我想的不一样”那一刻，你才真正发现了宝藏。",
+      "senior_guidance": "基于科学教育 POE 模式与 Brier 校准理论：测试前锁定预测可阻断事后诸葛亮偏差；过度自信指数（Overconfidence）暴露越大，越能精准定位需要迭代的认知盲区。",
+      "counter_case": "未锁定预测时，学生测试失败后普遍说“其实我早就觉得这个按钮不太好”，从而错失了反思“为何当初盲目自信”的黄金机会。",
+      "socratic_question": "在做真实测试前，你最有把握（80% 以上）会发生的哪一件事，万一没发生会彻底改变你的设计？",
+      "source_citation": "White, R., & Gunstone, R. (1992). Probing Understanding (POE Framework); Tetlock, P. E. & Gardner, D. (2015). Superforecasting (Brier Calibration)."
+    },
+    {
+      "id": "corpus-univ-mollick-teammate-29",
+      "pillar": "university_ai_pedagogy",
+      "title": "AI-Teammate 魔鬼代言人：专挑盲点与反方论据",
+      "stations": [
+        1,
+        5,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "devil_advocate",
+        "ai_teammate",
+        "mollick",
+        "critical_thinking"
+      ],
+      "keywords": [
+        "反方",
+        "魔鬼代言人",
+        "反对意见",
+        "盲点",
+        "风险",
+        "异见",
+        "不同角度"
+      ],
+      "theory_anchor": "Mollick 的 AI-Teammate 角色擅长扮演团队中的“魔鬼代言人（Devil's Advocate）”，在群体思维（Groupthink）形成前提出反方视角与极端失效场景。",
+      "junior_guidance": "全组人都觉得自己的点子超棒时，最需要一个人专门唱反调：想想如果下雨、忘带、或者家长反对，这个办法还能不能行得通？",
+      "senior_guidance": "用 Mollick 的 AI-Teammate（魔鬼代言人）打破团队同温层：要求 AI 站在“最挑剔的家长/不耐烦的同学/竞争替代品”三个视角各提 1 条致命反对意见，再用真实证据逐一回应。",
+      "counter_case": "三人小组高度一致认为“校园二手书摊稳赚”，没人提出期末搬运和无人看摊的反方问题，开张第一天就因课间只有 10 分钟彻底崩盘。",
+      "socratic_question": "如果有一个最反对你这个项目的同学站出来挑刺，他最有可能抓住哪一个现实麻烦？",
+      "source_citation": "Mollick, E., & Mollick, L. (2023). Assigning AI: AI-Teammate; Janis, I. L. (1972). Victims of Groupthink."
+    },
+    {
+      "id": "corpus-univ-concrete-before-abstract-30",
+      "pillar": "university_ai_pedagogy",
+      "title": "具身具体先于抽象概念：小学高段零黑话脚手架",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior"
+      ],
+      "tags": [
+        "junior_plain_language",
+        "concrete_fading",
+        "developmental_pedagogy"
+      ],
+      "keywords": [
+        "听不懂",
+        "太专业",
+        "大白话",
+        "小学生",
+        "什么意思",
+        "好复杂"
+      ],
+      "theory_anchor": "布鲁纳表征理论与具象渐抽象（Concreteness Fading）表明，10–12 岁学习者必须先通过身边可拍到、可数清的具体校园事件建立直觉，绝不能直接灌输成人商学院黑话。",
+      "junior_guidance": "咱们不用背任何难懂的大人词！把每一件事都说成你在教室、操场或书包里亲眼看到的画面，能数出几个人、花了几块钱、用了几分钟，就最清楚啦。",
+      "senior_guidance": "对启蒙阶段内容应遵循 Concreteness Fading 原则，优先用可观察的校园微场景与具体数字替代抽象商业术语。",
+      "counter_case": "导师对五年级孩子大谈“获客成本、边际收益与价值主张对齐”，孩子全程茫然点头，最后写出的全是背诵的空话。",
+      "socratic_question": "如果让你用拍照片就能拍到的画面来形容这件事，照片里会出现谁、正在干什么？",
+      "source_citation": "Fyfe, E. R., McNeil, N. M., Son, J. Y., & Goldstone, R. L. (2014). Concreteness Fading in Mathematics and Science Instruction. Educational Psychology Review."
+    },
+    {
+      "id": "corpus-univ-self-explanation-31",
+      "pillar": "university_ai_pedagogy",
+      "title": "自我解释效应（Self-Explanation）：每个结论必须说出“因为哪条证据”",
+      "stations": [
+        2,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "self_explanation",
+        "evidence_grounding",
+        "cmu_learnlab"
+      ],
+      "keywords": [
+        "因为",
+        "依据",
+        "为什么这么觉得",
+        "洞察",
+        "推翻",
+        "原话支撑"
+      ],
+      "theory_anchor": "Chi et al. 与 CMU LearnLab 的自我解释效应研究证实，强迫学习者显式写出“结论 ← 证据编号/原话”的因果链，能显著减少浅层猜测与错觉理解。",
+      "junior_guidance": "每写下一条发现，都在后面加上一句“因为谁谁谁说过……”——找不到人说过的话，就先当成猜想，不要当成结论哦。",
+      "senior_guidance": "依据自我解释效应（Self-Explanation Effect）：每条用户洞察与产品改动都必须绑定「受访者编号（如 U1/U3）+ 原始行为事实 + 推翻了什么原假设」三要素。",
+      "counter_case": "学生写下洞察“同学们很需要智能提醒”，但翻遍 5 份访谈记录，没有一位受访者提过想要提醒功能。",
+      "socratic_question": "你刚才写的这条结论，能对应到哪两位受访者亲口说出的具体原话编号？",
+      "source_citation": "Chi, M. T. H., et al. (1994). Eliciting Self-Explanations Improves Understanding. Cognitive Science (CMU / Pitt)."
+    },
+    {
+      "id": "corpus-univ-deliberate-practice-32",
+      "pillar": "university_ai_pedagogy",
+      "title": "刻意练习循环：针对单一弱项做短平快重复演练",
+      "stations": [
+        2,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "deliberate_practice",
+        "roleplay_debrief",
+        "iteration"
+      ],
+      "keywords": [
+        "怎么练",
+        "练不好",
+        "紧张",
+        "复盘",
+        "改进",
+        "下次注意"
+      ],
+      "theory_anchor": "Anders Ericsson 刻意练习理论指出，漫无目的重复无效；必须在即时反馈下锁定单一微技能（如“开场 30 秒钩子”或“把诱导问句改成过去经历问句”）集中改练。",
+      "junior_guidance": "复盘后别贪多，下一次练习只盯紧改进一个小毛病（比如每次开口前忍住不提自己的点子），练顺这一个你就进步一大截！",
+      "senior_guidance": "按刻意练习原则解读陪练复盘：从好问题占比、诱导次数、推销次数里只锁定最高频的 1 项弱点，重写 2 句替代表达后立刻做一轮短复测。",
+      "counter_case": "学生看完复盘报告列了 8 条“下次要做得更好”的宏大决心，结果下一轮依然在第一句就脱口而出推销产品。",
+      "socratic_question": "看完这轮复盘数据，下一轮如果只准重点改掉 1 个习惯，你决定先改哪一个？",
+      "source_citation": "Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The Role of Deliberate Practice in the Acquisition of Expert Performance. Psychological Review."
+    },
+    {
+      "id": "corpus-biz-jtbd-false-need-33",
+      "pillar": "biz_mgmt_theory",
+      "title": "Christensen JTBD（待办任务）：拆穿脱离真实场景的伪需求",
+      "stations": [
+        1,
+        2,
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "jtbd",
+        "false_need",
+        "problem_discovery",
+        "christensen"
+      ],
+      "keywords": [
+        "伪需求",
+        "JTBD",
+        "待办任务",
+        "真痛点",
+        "雇佣",
+        "场景",
+        "奶昔",
+        "痛点",
+        "真的需要吗"
+      ],
+      "theory_anchor": "哈佛商学院 Clayton Christensen《Jobs-to-be-Done》指出：用户不是买“好听的功能”，而是在特定触发场景下“雇佣”一个方案完成功能、情绪与社交任务；没有真实触发场景和现有替代动作的“想象痛点”多半是伪需求。",
+      "junior_guidance": "别只问“这个东西听起来酷不酷”！要看大家在具体什么时候、急着想做成哪件小事，现在已经不得不用什么笨办法硬撑着——如果大家平时根本不为此发愁，那就是假烦恼。",
+      "senior_guidance": "用哈佛 Christensen 的 Jobs-to-be-Done（JTBD）框架检验真伪需求：拆清「何时何地触发（情境）+ 想完成什么进步（功能/情绪/社交任务）+ 目前在雇佣什么替代方案」。若用户从未为该问题花过时间、精力或土办法，大概率属于伪需求。",
+      "counter_case": "某小组构想“自动记录每天喝水温度的智能杯垫”，听起来很科技，但访谈发现同学课间只关心 10 分钟内能不能接上温水，根本没人有测水温的真实待办任务。",
+      "socratic_question": "在你的设想里，用户究竟是在哪一个具体时间点、急着完成哪件事？他现在没有你时正在用什么替代办法对付？",
+      "source_citation": "Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). Competing Against Luck: The Story of Innovation and Customer Choice. Harvard Business Review Press (HBS)."
+    },
+    {
+      "id": "corpus-biz-jtbd-switching-34",
+      "pillar": "biz_mgmt_theory",
+      "title": "JTBD 切换四力：为什么用户说痛却依然不换你的方案",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "jtbd",
+        "switching_forces",
+        "adoption_friction"
+      ],
+      "keywords": [
+        "不愿意换",
+        "习惯",
+        "懒得用",
+        "切换成本",
+        "惰性",
+        "摩擦",
+        "为什么不用"
+      ],
+      "theory_anchor": "JTBD 切换四力模型（Push 推力 + Pull 拉力 vs Anxiety 焦虑 + Habit 习惯惯性）解释了为何哪怕新方案更好，只要习惯惯性和上手麻烦超过收益，用户依然不会切换。",
+      "junior_guidance": "就算新办法更好一点，如果学起来麻烦、或者和大家原来的习惯差太远，大家还是会懒得换！要看新办法是不是一眼就会、省了大麻烦。",
+      "senior_guidance": "用 JTBD 切换四力诊断转化障碍：只有「现状痛点推力 + 新方案价值拉力 > 现有习惯惯性 + 上手学习/隐私焦虑」时，用户才会真正切换。别只堆功能，先砍掉上手摩擦与顾虑。",
+      "counter_case": "一款错题整理工具功能很全，但每次录入要手动拍 3 张照再打 4 个标签，学习习惯惯性远大于收益，试用 3 天后全员退回直接折书角。",
+      "socratic_question": "除了你的方案不够炫，用户现在不愿放弃旧办法的“最大懒惰理由”和“最担心的麻烦”分别是什么？",
+      "source_citation": "Moesta, B., & Spiek, C. (2014). The Jobs-to-be-Done Handbook (Four Forces of Progress); Christensen Institute."
+    },
+    {
+      "id": "corpus-biz-mom-test-past-35",
+      "pillar": "biz_mgmt_theory",
+      "title": "《The Mom Test》黄金三原则：只问过去行为，不问未来假设",
+      "stations": [
+        2,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "mom_test",
+        "past_behavior",
+        "interview",
+        "stance_locked_stall"
+      ],
+      "keywords": [
+        "Mom Test",
+        "妈妈测试",
+        "你会买吗",
+        "你觉得怎么样",
+        "过去经历",
+        "客套",
+        "谎言",
+        "访谈问题"
+      ],
+      "theory_anchor": "Rob Fitzpatrick《The Mom Test》提出三条访谈铁律：①聊对方的生活而不是你的点子；②问过去发生过的具体事件而不是泛泛看法或将来假设；③少说多听，追问具体时间、频次与已付出的代价。",
+      "junior_guidance": "千万别问“你觉得我的点子好不好”或“以后你会不会买”——连最亲的人为了不让你伤心都会客气说“会呀”！要改问“你上一次遇到这件烦心事是什么时候、当时怎么解决的”。",
+      "senior_guidance": "严格执行 Rob Fitzpatrick《The Mom Test》三条铁律：收起你的方案介绍，不问观点（你觉得…）与未来假设（你会不会…），全部改问过去 30 天内的真实行为、发生频率与已有土办法。",
+      "counter_case": "小组问了 10 位同学“如果我做一款校园借伞柜你会用吗”，10 人全说“会”，结果下雨天大家要么直接带伞要么找同学拼伞，实际使用率为 0。",
+      "socratic_question": "把你最想问的那一句“你会不会用”，改成完全不提自己点子、只问“对方上一次遇到这事怎么办”，你会怎么问？",
+      "source_citation": "Fitzpatrick, R. (2013). The Mom Test: How to Talk to Customers & Learn if Your Business is a Good Idea When Everyone is Lying to You."
+    },
+    {
+      "id": "corpus-biz-mom-test-deflect-36",
+      "pillar": "biz_mgmt_theory",
+      "title": "《The Mom Test》拆穿客套夸奖：把“很棒”拉回具体承诺与行为",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "mom_test",
+        "compliment_deflection",
+        "polite_sycophancy_trap"
+      ],
+      "keywords": [
+        "挺有意思",
+        "不错",
+        "以后再看",
+        "先收藏",
+        "夸奖",
+        "客气话",
+        "敷衍"
+      ],
+      "theory_anchor": "《The Mom Test》指出“赞美（Compliments）”与“空泛表态（Fluff）”是访谈中最大的毒药数据；遇到夸奖时必须立刻折返，追问对方是否愿意付出具体时间、介绍他人或小额订金（Commitment）。",
+      "junior_guidance": "对方笑眯眯地说“挺有意思的，下次再看”，其实多半是在礼貌拒绝呢！别急着开心，可以顺口问一句：那你平时为了省这个麻烦，花过时间或零花钱吗？",
+      "senior_guidance": "依据《The Mom Test》反赞美原则：把“挺有意思/以后再看/先收藏”归类为礼貌噪音（零证据价值），立刻通过「要求微小真实承诺（预约 10 分钟复测/付 1 元定金/引荐下一位受访者）」检验真伪意愿。",
+      "counter_case": "同学把 8 句“听起来很酷，加油”统计成“80% 目标用户认可”，投入 200 元制作成品后，原先夸奖的 8 人无一下单。",
+      "socratic_question": "如果对方刚才只说了“听起来不错”，你能设计哪一个需要对方付出一点点真实时间或小钱的动作来测真假？",
+      "source_citation": "Fitzpatrick, R. (2013). The Mom Test — Chapter 3: Asking Important Questions & Deflecting Compliments."
+    },
+    {
+      "id": "corpus-biz-effectuation-bird-37",
+      "pillar": "biz_mgmt_theory",
+      "title": "Effectuation 手头鸟与可承受损失：从现有资源起步锁死风险",
+      "stations": [
+        1,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "effectuation",
+        "bird_in_hand",
+        "affordable_loss",
+        "sandbox_optimism_gap"
+      ],
+      "keywords": [
+        "手头鸟",
+        "可承受损失",
+        "效应推理",
+        "Effectuation",
+        "融资",
+        "天使投资",
+        "借钱",
+        "零花钱",
+        "大机器"
+      ],
+      "theory_anchor": "UVA 达顿商学院 Saras Sarasvathy《Effectuation》实证发现，专家创业者不靠空想预测去融大钱，而是遵循「手头鸟（我是谁、我知道什么、我认识谁）」与「可承受损失（先锁死最坏情况最多亏多少钱与时间）」原则低风险起步。",
+      "junior_guidance": "真正的创业小高手不是先想着借大钱买大机器，而是先看看手头已经有什么材料、能找哪几位同学帮忙，再定好“这周末哪怕全卖不出去，我最多愿意亏掉多少零花钱和几小时”！",
+      "senior_guidance": "运用 Sarasvathy 效应推理（Effectuation）核心双原则：①手头鸟（盘点现有技能、材料与可触达人脉，48 小时可开工）；②可承受损失（不赌期望收益，先锁死本周末零花钱与工时的绝对亏损上限）。",
+      "counter_case": "中学生计划“先找父母投资 3 万元定制 500 个智能硬件做全国市场”，结果连班里 5 个人的真实需求都没跑通，项目停在纸面从未启动。",
+      "socratic_question": "不向大人借一分大钱，只用你手头已有的东西，并且锁死“本周末最多亏多少零花钱和小时”，你能先做出几份最小小样？",
+      "source_citation": "Sarasvathy, S. D. (2001). Causation and Effectuation. Academy of Management Review, 26(2), 243–263; Sarasvathy (2008). Effectuation: Elements of Entrepreneurial Expertise (UVA Darden)."
+    },
+    {
+      "id": "corpus-biz-effectuation-lemonade-38",
+      "pillar": "biz_mgmt_theory",
+      "title": "Effectuation 柠檬水与疯狂被子：把意外打脸变成共创转向原料",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "effectuation",
+        "lemonade",
+        "crazy_quilt",
+        "pivot"
+      ],
+      "keywords": [
+        "意外",
+        "打脸",
+        "柠檬水",
+        "疯狂被子",
+        "合作",
+        "共创",
+        "推翻",
+        "转向"
+      ],
+      "theory_anchor": "Effectuation 的「柠檬水原则（Lemonade）」把测试中的意外与拒绝转化为新机会，「疯狂被子原则（Crazy Quilt）」强调尽早与愿意给出真实承诺的伙伴/用户共创，而非闭门怕点子被偷。",
+      "junior_guidance": "遇到同学吐槽或结果和想的相反，就像拿到一颗酸柠檬，刚好可以调成好喝的柠檬水！别躲着藏点子，拉上愿意出主意或一起试的同学和摊主，点子才会越做越真。",
+      "senior_guidance": "实践 Effectuation 柠檬水原则与疯狂被子原则：将访谈/试用中的意外反驳视为高价值转向原料（Pivot 线索），并尽早与真实用户、供应商或老师达成小额真实承诺共创。",
+      "counter_case": "学生怕点子被抄袭，全程保密不给同学看，做了两周端出来才发现完全踩雷，错失了最早修正方向的机会。",
+      "socratic_question": "最近一次让你意外或“被打脸”的真实反馈是什么？如果顺着这个意外反过来想，能不能长出一个更好的小办法？",
+      "source_citation": "Sarasvathy, S. D. (2008). Effectuation: Lemonade & Crazy Quilt Principles. Edward Elgar Publishing."
+    },
+    {
+      "id": "corpus-biz-vpc-fit-39",
+      "pillar": "biz_mgmt_theory",
+      "title": "Osterwalder 价值主张画布（VPC）：防止功能与真实痛点错位",
+      "stations": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "vpc",
+        "value_proposition",
+        "problem_solution_fit",
+        "mismatch"
+      ],
+      "keywords": [
+        "价值主张",
+        "VPC",
+        "错位",
+        "功能",
+        "痛点不对应",
+        "画布",
+        "卖点",
+        "解决什么"
+      ],
+      "theory_anchor": "Alexander Osterwalder《Value Proposition Design》提出价值主张画布（VPC）：左侧「价值图（产品服务、痛点缓解器、收益创造器）」必须与右侧「客户画像（任务、真实痛点、期望收益）」逐条精准对齐，否则陷入“拿着锤子找钉子”的错位。",
+      "junior_guidance": "检查一下你的办法和同学的烦恼对不对得上号：如果同学最烦的是“晚上太晚没时间抄题”，你却花大力气把封面画得特别好看，那就没帮到最疼的地方哦！",
+      "senior_guidance": "用 Osterwalder 价值主张画布（VPC）做 Problem-Solution Fit 体检：列出受访者原话排名前 2 的高频痛点（Pains），逐一核对你原型里的每个核心功能是不是精准的痛点缓解器（Pain Reliever），砍掉无痛点对应的自嗨功能。",
+      "counter_case": "访谈显示初二生痛点是“平时手机被家长收走”，但团队原型却设计成“手机微信小程序打卡”，价值图与客户痛点彻底错位。",
+      "socratic_question": "受访者原话里最头疼的那 1 个限制条件，你现在设计的方案有没有正面绕开或解决它，而不是撞在枪口上？",
+      "source_citation": "Osterwalder, A., Pigneur, Y., Bernarda, G., & Smith, A. (2014). Value Proposition Design (Strategyzer / Wiley)."
+    },
+    {
+      "id": "corpus-biz-test-card-40",
+      "pillar": "biz_mgmt_theory",
+      "title": "Strategyzer 四步验证卡（Test Card）：测试前锁死数字过关线",
+      "stations": [
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "test_card",
+        "pass_bar",
+        "falsification",
+        "stuck_hint_l3"
+      ],
+      "keywords": [
+        "验证卡",
+        "Test Card",
+        "过关线",
+        "不及格线",
+        "先试完再定",
+        "数字红线",
+        "证伪",
+        "过关阈值"
+      ],
+      "theory_anchor": "Bland & Osterwalder《Testing Business Ideas》四步验证卡（Hypothesis → Test → Metric → Criteria）强制在见第一位测试者之前锁定客观数字过关线，防止事后合理化凑数。",
+      "junior_guidance": "试小样前先定好一条清楚的数字规矩（比如请 5 位不熟的同学试，至少 4 人不用我插嘴就能在半分钟里用顺手），不能等试完看感觉再改口哦！",
+      "senior_guidance": "严格按 Strategyzer Test Card 四步法在测试前锁定：①我们相信（可证伪假设）→ ②为了验证我们将（无插嘴真实场景实验）→ ③我们测量（客观行为数）→ ④过关红线（明确人数与比例阈值）。",
+      "counter_case": "某组事先没定过关线，结果 5 人里只有 1 人走通，他们却总结说“至少有 1 个种子用户喜欢，验证成功”，掩盖了致命体验缺陷。",
+      "socratic_question": "在见第一位测试者之前，你愿意写死哪一条具体数字线——比如 5 位不熟同学里至少几位独立完成、几位愿留联系才算通过？",
+      "source_citation": "Bland, D. J., & Osterwalder, A. (2019). Testing Business Ideas: A Field Guide for Rapid Experimentation (Test Card & Learning Card). Wiley / Strategyzer."
+    },
+    {
+      "id": "corpus-biz-learning-card-41",
+      "pillar": "biz_mgmt_theory",
+      "title": "Strategyzer 学习复盘卡（Learning Card）：用证据驱动坚持或转向",
+      "stations": [
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "learning_card",
+        "pivot_or_persevere",
+        "iteration"
+      ],
+      "keywords": [
+        "学习卡",
+        "Learning Card",
+        "坚持还是转向",
+        "绕回",
+        "迭代",
+        "改什么",
+        "复盘"
+      ],
+      "theory_anchor": "Learning Card 四步法（We believed → We observed → From that we learned → Therefore we will）将零散试用反馈沉淀为可审计的迭代决策：达标则继续推进，未达标则明确绕回第 ② 站重找痛点或第 ③ 站改原型。",
+      "junior_guidance": "每次试完记下四句话：我原来以为……、我亲眼看到……、这说明……、所以下一步我要改……，这样每次修改都有根有据！",
+      "senior_guidance": "用 Strategyzer Learning Card 四步法闭环第四站验证：把客观观察数据（而非感受）与原假设并排对照，明确判定「坚持推进第五站」「绕回第三站重构原型」还是「绕回第二站重审需求」。",
+      "counter_case": "学生测试完写了三页零碎感想，最后一句却说“总体不错，继续按原计划卖”，完全没有把发现的卡点落实到下一版修改里。",
+      "socratic_question": "对照你亲眼观察到的试用卡点，下一版你最该砍掉或改掉的 1 个具体设计是什么？需要绕回哪一站？",
+      "source_citation": "Bland, D. J., & Osterwalder, A. (2019). Testing Business Ideas — Learning Card Framework."
+    },
+    {
+      "id": "corpus-biz-lean-vanity-42",
+      "pillar": "biz_mgmt_theory",
+      "title": "Eric Ries《精益创业》：虚荣指标（点赞/夸奖）vs 可行动指标",
+      "stations": [
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "vanity_metrics",
+        "actionable_metrics",
+        "polite_sycophancy_trap",
+        "lean_startup"
+      ],
+      "keywords": [
+        "点赞",
+        "虚荣指标",
+        "可行动指标",
+        "浏览量",
+        "口头夸",
+        "72h回执",
+        "真付费",
+        "Eric Ries"
+      ],
+      "theory_anchor": "Eric Ries《The Lean Startup》揭示：点赞数、阅读量、口头赞美属于只会让人自我陶醉的「虚荣指标（Vanity Metrics）」；真正指导商业决策的是「可行动指标（Actionable Metrics）」，如独立完成率、复购率、真实掏钱或带时间戳的确认回执。",
+      "junior_guidance": "朋友圈有 100 个点赞听起来很开心，但点个赞不用花一分钱也不费事，不能证明大家真会买！真正算数的是：有几个人认真试用完、愿意留真话回执或者真掏零花钱预约。",
+      "senior_guidance": "按 Eric Ries《精益创业》严格区分虚荣指标（点赞、浏览、口头夸好）与可行动指标（独立走通率、小额真实预购、72h 受访者确认回执）。缺乏真实承诺转化率的点赞数在评审中不计作有效需求证据。",
+      "counter_case": "某校园文创公众号推文获得 320 个赞和 40 条“必买”评论，真正开启 19 元预售链接后，三天仅成交 2 单（均为组员家长）。",
+      "socratic_question": "抛开点赞和口头夸奖不算，你打算用哪一个“对方必须付出真实小成本”的指标来检验真实需求？",
+      "source_citation": "Ries, E. (2011). The Lean Startup: Actionable Metrics vs. Vanity Metrics. Crown Business."
+    },
+    {
+      "id": "corpus-biz-lean-concierge-43",
+      "pillar": "biz_mgmt_theory",
+      "title": "礼宾式 / 绿野仙踪最小实验：先手工跑通第一笔交易再做软件",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "concierge_mvp",
+        "wizard_of_oz",
+        "lean_startup",
+        "no_overbuild"
+      ],
+      "keywords": [
+        "写App",
+        "开发软件",
+        "手工",
+        "先做原型",
+        "太难实现",
+        "技术做不出来",
+        "MVP",
+        "礼宾"
+      ],
+      "theory_anchor": "Eric Ries 与 Strategyzer 提倡的礼宾式实验（Concierge）与绿野仙踪实验（Wizard of Oz）证明：在写一行复杂代码前，完全可以先用人工手工服务跑通 3–5 位真实用户，低成本验证核心价值是否存在。",
+      "junior_guidance": "不用等会写复杂手机软件才能开始试！先由你自己当“人工小助手”，用纸卡或手工帮 3 位同学完成一次服务，如果大家用完真觉得省事还想要第二次，再考虑做成小工具。",
+      "senior_guidance": "采用精益创业「礼宾式（Concierge）/ 绿野仙踪（Wizard-of-Oz）」最小实验：先用手工整理、纸质卡片或表单人工交付 5 份完整价值，验证留存与付费意愿后再投入自动化开发。",
+      "counter_case": "初二学生花两个月学后端写全自动错题识别网站，上线后才发现同学根本不想每周上传照片，其实手工帮 5 人整理一次纸质错题单两天就能测出真相。",
+      "socratic_question": "如果完全不写复杂程序，这周末由你亲手用纸和表格“人工模拟”这套服务，能不能先帮 3 位同学跑通一次？",
+      "source_citation": "Ries, E. (2011). The Lean Startup; Bland & Osterwalder (2019). Wizard of Oz & Concierge Experiments."
+    },
+    {
+      "id": "corpus-biz-two-sided-coldstart-44",
+      "pillar": "biz_mgmt_theory",
+      "title": "双边平台冷启动陷阱：破解校园“先有鸡还是先有蛋”死锁",
+      "stations": [
+        1,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "two_sided_platform",
+        "cold_start",
+        "atomic_network",
+        "strategy"
+      ],
+      "keywords": [
+        "双边平台",
+        "平台",
+        "冷启动",
+        "撮合",
+        "买卖双方",
+        "二手交易",
+        "学长学姐",
+        "鸡生蛋",
+        "供需"
+      ],
+      "theory_anchor": "Parker/Van Alstyne/Choudary《Platform Revolution》与 Andrew Chen《The Cold Start Problem》指出，双边市场面临极高的“先有鸡还是先有蛋”冷启动壁垒；必须先锁定极小的“原子网络（Atomic Network）”，或自己先扮演单边供给，切忌一上来搭建空壳撮合平台。",
+      "junior_guidance": "一上来就想做“大家既来卖又来买的大市场”最容易冷场——没人来卖东西，买家看一眼就走了！不如先只在一个班里，你自己先当第一批提供东西的人，把小循环转起来。",
+      "senior_guidance": "警惕双边平台冷启动死锁（Platform Revolution / Cold Start Problem）：同时拉动买卖双边获客成本极高。破局法是先缩圈到单一班级的「原子网络」，或用单边自营/人工撮合先锁定供给端，验证复购后再谈双边扩展。",
+      "counter_case": "校园二手教材互换平台上线后，因为同时缺少“愿意录入旧书的学长”和“来找书的学弟”，首周两边都看到空白页面，迅速沦为鬼城。",
+      "socratic_question": "如果把你的双边平台先缩到本班这周就能凑齐的 10 个人，而且先由你自己手工搞定供给或撮合，第一步该怎么转起来？",
+      "source_citation": "Parker, G. G., Van Alstyne, M. W., & Choudary, S. P. (2016). Platform Revolution (MIT/BU); Chen, A. (2021). The Cold Start Problem (a16z)."
+    },
+    {
+      "id": "corpus-biz-pricing-anchor-45",
+      "pillar": "biz_mgmt_theory",
+      "title": "价值定价与替代品锚点：别一遇质疑就恐慌性打折",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "pricing",
+        "wtp",
+        "alternative_anchor",
+        "negotiation"
+      ],
+      "keywords": [
+        "定价",
+        "卖多少钱",
+        "太贵了",
+        "打折",
+        "降价",
+        "便宜点",
+        "替代品",
+        "锚点",
+        "值不值"
+      ],
+      "theory_anchor": "经管定价理论（Nagle & Müller 战略定价 / 替代品参考价值法）指出，消费者的支付意愿（WTP）取决于「现有替代方案的综合成本（钱+时间+麻烦）+ 差异化价值」；不问替代成本就立刻降价会摧毁信任并跌破毛利线。",
+      "junior_guidance": "有人说贵时，别慌张马上喊“那我给你打半价”！先问问他平时买类似的东西或自己费劲折腾要花多少钱和多久，再看你的东西帮他省下了什么，定价绝不能比自己花掉的成本还低。",
+      "senior_guidance": "依据价值定价与替代品锚点法则：定价下限由单件全成本（含隐性成本）决定，上限由「客户现有替代方案开销 + 省时省心差异化价值」决定。面对砍价，先锚定替代品痛点再谈阶梯或简化配置，拒绝无原则降价。",
+      "counter_case": "学生在集市上被家长随口问一句“15 元有点贵吧”，立刻自降到 5 元成交，回家一算材料加包装花了 8.5 元，每卖一份净亏 3.5 元。",
+      "socratic_question": "你的买家现在不用你的方案时，买替代品或自己折腾大概要花多少钱和时间？你的价格站在这个参照物什么位置？",
+      "source_citation": "Nagle, T. T., & Müller, G. (2017). The Strategy and Tactics of Pricing (6th ed.); Wharton Global Youth Entrepreneurship Pricing Module."
+    },
+    {
+      "id": "corpus-biz-moq-tier-46",
+      "pillar": "biz_mgmt_theory",
+      "title": "供应链起订量（MOQ）与工艺换成本：小批量降本实战",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "moq",
+        "supplier",
+        "cost_structure",
+        "unit_economics"
+      ],
+      "keywords": [
+        "供应商",
+        "起订量",
+        "MOQ",
+        "开模",
+        "阶梯报价",
+        "公版",
+        "压成本",
+        "打样"
+      ],
+      "theory_anchor": "供应链与小微运营经济学表明，小批量试卖的核心成本壁垒在于固定开机/开模费（Setup Cost）与起订量（MOQ）；通过将“异形定制”改为“现成公版尺寸/减少专色”可大幅压低首单试错成本。",
+      "junior_guidance": "找打印店或小厂做东西，数量少时单价本来就高，光靠嘴上求便宜没用！可以问老板：如果我换成店里现成的尺寸、少印几种颜色，能不能省掉开模费？",
+      "senior_guidance": "小批量供应链降本杠杆不在空口砍价，而在「工艺换成本」：询价时必须问清阶梯报价（20/50/200 件）、开模打样费、运费与 5% 损耗率，优先用公版尺寸与双色工艺消除固定开机费。",
+      "counter_case": "小组按电商页面“1000 件起批 2 元/个”做盈利预算，实际只订 30 件时才发现加上 150 元开模费后单件成本飙升至 13 元。",
+      "socratic_question": "为了避免第一批货被开模费压垮，你的小样里哪一项“好看但费钱”的定制工艺可以先换成现成标准件？",
+      "source_citation": "NFTE Small Business Operations Curriculum; Cachon, G., & Terwiesch, C. (2018). Matching Supply with Demand (Wharton Operations)."
+    },
+    {
+      "id": "corpus-case-hidden-costs-47",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #1：家里纸张、打印与周末 6 小时工时按 0 元算",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "hidden_costs",
+        "unit_economics",
+        "fault_range_fail",
+        "nfte"
+      ],
+      "keywords": [
+        "家里",
+        "免费",
+        "0元",
+        "隐性成本",
+        "打印机",
+        "时间成本",
+        "工时",
+        "运费",
+        "损耗",
+        "履约"
+      ],
+      "theory_anchor": "NFTE 与 Wharton Global Youth 单件经济教学反复警示：青少年微创业第一大财务幻觉是将家里现成材料、父母打印机、快递包装、次品损耗与自己周末制作工时计为 0 元，一旦放大到 50 份立刻亏损崩盘。",
+      "junior_guidance": "千万别把家里的彩纸、打印机和自己周末干活的几小时当成“不要钱”！想象一下如果班里 50 个人都要买，家里的纸用光了你得自己去买，还要算上坏掉重做的份数，这样账才算得实在。",
+      "senior_guidance": "依据 NFTE 与 Wharton 单件经济核算标准：放大到 50 份规模时，必须把五类隐性成本计入单件全成本——①家里现成耗材按市价折算、②打印/包装辅料、③运费与起订量开模摊销、④5%–10% 次品损耗、⑤个人履约制作工时与 AI API 开销。",
+      "counter_case": "某校园手工书签社定价 5 元，只算了 2 元卡纸费以为净赚 60%；接到 60 份订单后自购护贝膜、包装袋、运费并加班 12 小时，最终倒贴 78 元被迫停摆。",
+      "socratic_question": "如果下周一下子接到 50 份订单，家里现成材料用完后，哪几笔之前被你算成 0 元的开销会立刻冒出来？",
+      "source_citation": "NFTE (Network for Teaching Entrepreneurship) Unit Economics & Startup Cost Guide; Wharton Global Youth Program."
+    },
+    {
+      "id": "corpus-case-friend-bias-48",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #2：只问 3 个死党好友的熟人选择偏差",
+      "stations": [
+        2,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "selection_bias",
+        "non_friends",
+        "validation",
+        "sample_hole"
+      ],
+      "keywords": [
+        "好朋友",
+        "同桌",
+        "死党",
+        "熟人",
+        "偏差",
+        "陌生人",
+        "样本",
+        "都说好"
+      ],
+      "theory_anchor": "实证调研统计学与校园创业复盘一致表明：熟人/好友存在极强社交顺从偏差（Social Desirability Bias），必须混入至少 2 位以上不熟的跨班/陌生目标用户才能暴露真实摩擦。",
+      "junior_guidance": "好朋友和家人为了让你开心，往往不太好意思挑毛病！至少找 2 位平时不太熟的隔壁班同学或路过家长试一试，听到的真话才最值钱。",
+      "senior_guidance": "防范熟人选择偏差（Selection Bias）：访谈与原型测试样本中必须包含非好友/跨班陌生受访者，并在记录中标注受访者与你的关系，否则评审证据维度难以拿满分。",
+      "counter_case": "某组找了 5 位同宿舍好友做原型试用，5 人全说“超好用”；拿到年级义卖摊位后，连续 7 位陌生同学都看不懂第一步怎么操作。",
+      "socratic_question": "你目前列出的受访者或试用名单里，有几位是平时不怎么熟、敢当面说“我不需要”的人？",
+      "source_citation": "Fitzpatrick (2013) The Mom Test; Wharton Global Youth Market Research Bias Cases."
+    },
+    {
+      "id": "corpus-case-overbuild-app-49",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #3：没访谈就花两周写满功能 App 的过度工程",
+      "stations": [
+        1,
+        3
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "overbuilding",
+        "scope_creep",
+        "narrow_scope"
+      ],
+      "keywords": [
+        "大App",
+        "全校",
+        "全国",
+        "很多功能",
+        "写代码",
+        "功能太全",
+        "缩圈"
+      ],
+      "theory_anchor": "微创业精益验证铁律：在需求尚未被 3–5 条真实行为原话证实前，投入大量时间堆砌登录、积分、商城等周边功能是最高频的沉没成本陷阱。",
+      "junior_guidance": "先别急着把所有厉害功能全塞进去！就像搭乐高先搭最核心的那一小块，只留 1 个最解决烦恼的功能做成纸面小样，拿去给同学试完再慢慢加。",
+      "senior_guidance": "警惕 Premature Scaling 与过度工程：砍掉注册登录、商城、社区等外围功能，先将范围缩圈到本校本班可现场验证的单一痛点与单步核心原型。",
+      "counter_case": "初三团队花三周设计了带排行榜、勋章和社交广场的背单词软件原型，结果访谈发现同学只在早读前 5 分钟需要一张能抽查 10 个生词的纸卡。",
+      "socratic_question": "如果你现在只能保留 1 个核心功能、把其他所有功能全部砍掉，哪 1 个功能砍了以后整个东西就彻底没用了？",
+      "source_citation": "Ries (2011) The Lean Startup; NFTE Youth Venture Scope-Narrowing Playbook."
+    },
+    {
+      "id": "corpus-case-sandbox-overstock-50",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #4：轻信沙盘高付费率盲目囤货 200 份",
+      "stations": [
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "sandbox_optimism_gap",
+        "overstock",
+        "simulation_not_evidence"
+      ],
+      "keywords": [
+        "沙盘",
+        "进货",
+        "囤货",
+        "200份",
+        "乐观",
+        "模拟",
+        "预测付费率",
+        "压货"
+      ],
+      "theory_anchor": "模拟沙盘仅用于提前暴露价格悬崖与反驳点，绝不代表真实市场成交率；未经小批量预售或 72h 确认回执就大批量囤货，是青少年微创业最常见的现金流事故。",
+      "junior_guidance": "沙盘里模拟出来的“会买人数”只是帮你练胆子和找漏洞，千万不能照着它直接去买一两百份材料囤在家里！先做 5–10 份试卖，或者先收小额预约再按单制作最安全。",
+      "senior_guidance": "严守「模拟永不当证据」红线：C.5 试卖沙盘只能用于发现价格断崖与反对意见，不能作为采购依据；首轮采用“先预售/收定金再按需采购”模式，严格控制库存不超过可承受损失线。",
+      "counter_case": "同学在模拟测试中看到 70% 预测购买率，立刻花光 400 元压岁钱进货 150 个钥匙扣，校园义卖仅售出 11 个，剩余 139 个积压在家。",
+      "socratic_question": "如果把“先囤货再找买家”改成“先做 3 份样品、收齐真实预订单再按数量制作”，你的亏损风险能降到多少？",
+      "source_citation": "Yuandian C.5 Calibration Rules; NFTE Micro-Venture Cashflow Risk Cases."
+    },
+    {
+      "id": "corpus-case-gatekeeper-51",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #5：分清使用者（孩子）与掏钱把关人（家长/学校）",
+      "stations": [
+        1,
+        2,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "payer_vs_user",
+        "gatekeeper",
+        "campus_rules"
+      ],
+      "keywords": [
+        "谁掏钱",
+        "家长",
+        "班主任",
+        "学校规定",
+        "把关人",
+        "不让带手机",
+        "买单"
+      ],
+      "theory_anchor": "校园与教育微创业的经典结构性特征是「使用者（学生）≠ 付费决策者/把关人（家长、老师、校规）」；只访谈学生却忽略家长顾虑与校规禁令，产品注定落地失败。",
+      "junior_guidance": "想想看：用这个东西的是同学，但掏钱或者点头同意带进学校的，很可能是爸爸妈妈或老师！如果家长担心伤眼睛、分心或者太贵，也要提前去问问他们的想法哦。",
+      "senior_guidance": "做校园商业模式分析必须拆清「User（使用者）、Payer（付费者）与 Gatekeeper（把关人/校规）」三方角色：你的价值主张既要让学生愿意用，也要过得了家长和校规的安全与效率关。",
+      "counter_case": "小组设计的“课桌蓝牙提示器”深受学生欢迎，但完全没问家长和班主任意见，开售前因违反学校“禁止电子设备进教室”规定被整体叫停。",
+      "socratic_question": "除了用它的同学，还有哪位大人（家长或老师）拥有“一票否决权”或“掏钱包决定权”？你听过他的原话吗？",
+      "source_citation": "Osterwalder & Pigneur (2010) Multi-Stakeholder Customer Segments; Wharton Global Youth Campus Venture Cases."
+    },
+    {
+      "id": "corpus-case-think-aloud-interrupt-52",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #6：原型试用时忍不住在旁边“插嘴教学”",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "usability_testing",
+        "no_interrupting",
+        "think_aloud"
+      ],
+      "keywords": [
+        "插嘴",
+        "提示他",
+        "教他点",
+        "看不懂",
+        "出声思考",
+        "试用",
+        "干预"
+      ],
+      "theory_anchor": "可用性测试（Nielsen Norman Group Think-Aloud Protocol）铁律：测试者在原型前卡住时，设计者必须管住嘴绝不提示“点右上角”，而是温和追问“你第一眼看到了什么、本来想找什么”。",
+      "junior_guidance": "请同学试小样时，就算他找了十秒找不到按钮，也要忍住别伸手帮他点！一旦你教他了，就再也看不出陌生人自己用的时候会卡在哪里啦。",
+      "senior_guidance": "遵循 Nielsen Think-Aloud 可用性测试铁律：递出原型后只给任务目标、不教操作步骤；记录每一次犹豫、误点与求助，把你“最想插嘴解释的地方”直接标记为必须重设计的界面漏洞。",
+      "counter_case": "设计者在试用时全程站在旁边解释“这个图标点进去是菜单”，记录全员通过；结果放到无人值守展台时，80% 的路人停在首页 5 秒就离开了。",
+      "socratic_question": "刚才同学试用时，哪一瞬间你最想开口教他怎么用？那个地方如果不靠你嘴上解释，界面怎么改才能一眼看懂？",
+      "source_citation": "Nielsen, J. (2012). Thinking Aloud: The #1 Usability Tool. Nielsen Norman Group (NN/g)."
+    },
+    {
+      "id": "corpus-case-fulfillment-bottleneck-53",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #7：单件看似赚钱，但课间 10 分钟根本交不出货",
+      "stations": [
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "fulfillment",
+        "operations_bottleneck",
+        "unit_economics"
+      ],
+      "keywords": [
+        "交付",
+        "做不完",
+        "课间",
+        "排长队",
+        "手忙脚乱",
+        "产能",
+        "履约",
+        "来不及"
+      ],
+      "theory_anchor": "运营管理瓶颈理论（Theory of Constraints）与校园微创业实践指出，忽略单位时间交付产能（如课间仅 10 分钟、单份制作耗时 4 分钟）会导致口碑崩塌与退单。",
+      "junior_guidance": "算完钱还要算时间账：如果做一个小东西要花 10 分钟，一下午你最多只能做几个？提前算好自己能稳稳交出多少份，才不会让等着的同学失望。",
+      "senior_guidance": "在第五站运营核算中补上「产能与履约瓶颈」核查：按单份制作/交付耗时 × 每周可用工时计算最大安全接单量，并通过“提前预制半成品 + 错峰自提”消除课间拥堵。",
+      "counter_case": "校园手作冰粉摊在午休 30 分钟内收到 45 单，每碗现场调制需 2 分钟，导致后半程 25 位同学上课铃响仍未拿到，集体退单。",
+      "socratic_question": "如果这周真有 20 个人下单，按你实际测过的一份制作时间，你在不耽误写作业的前提下几天能交完？",
+      "source_citation": "Goldratt, E. M. (1984). The Goal (Theory of Constraints); NFTE Operations & Fulfillment Module."
+    },
+    {
+      "id": "corpus-case-teammate-conflict-54",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #8：口头分工不清引发的搭便车与队友闹别扭",
+      "stations": [
+        3,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "team_collaboration",
+        "conflict_resolution",
+        "ownership"
+      ],
+      "keywords": [
+        "队友",
+        "搭便车",
+        "不干活",
+        "吵架",
+        "分工",
+        "拖后腿",
+        "闹别扭",
+        "合作"
+      ],
+      "theory_anchor": "非暴力沟通（NVC）与团队项目治理指出，指责“你不负责/拖后腿”只会引发防御对抗；有效化解需要倾听真实卡点（时间冲突/不擅长），并把任务改成“具体交付物 + 明确截止点 + 按长处互换”。",
+      "junior_guidance": "队友没按时交任务时，一上来指责他只会吵起来！先问问他是不是遇到了不会做的地方或者时间撞车了，再商量按各自拿手的事换一换、定好周几交哪一小块。",
+      "senior_guidance": "处理团队分工冲突遵循 NVC 与明确所有权（DRI）原则：停止情绪指责，先听清真实阻力（技能错配或日程冲突），再用“单一负责人 + 清晰可验收交付物 + 明确截止时间”重写分工表。",
+      "counter_case": "小组分工只写了“小明负责宣传、小红负责材料”，临近路演两人都以为对方做了 PPT，互相埋怨导致上台缺页。",
+      "socratic_question": "如果把指责的话换成“你这周哪块卡住了、哪部分更拿手”，你打算怎么和队友重新约定一份看得见交什么的清单？",
+      "source_citation": "Rosenberg, M. B. (2003). Nonviolent Communication; Edmondson, A. (2018). The Fearless Organization (HBS)."
+    },
+    {
+      "id": "corpus-case-pitch-jargon-55",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #9：路演开场 30 秒空喊宏大背景口号，无人想听",
+      "stations": [
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "pitch_hook",
+        "storytelling",
+        "station_6"
+      ],
+      "keywords": [
+        "路演",
+        "开场",
+        "演讲",
+        "PPT",
+        "没重点",
+        "打断",
+        "30秒",
+        "故事",
+        "钩子"
+      ],
+      "theory_anchor": "Wharton 与 Sequoia 经典路演结构指出，前 30 秒决定听众注意力：必须用一个具象真人场景 + 一个硬核数据/原话直接立住痛点，绝不从“随着人工智能时代的到来”式空话开场。",
+      "junior_guidance": "上台讲故事的前 20 秒最关键！别背“大家好随着科技的发展”，直接讲一个你亲眼看到的真实小故事——比如“上周三我同桌又忘带美术本急得快哭了”，大家立刻就会抬头听你讲！",
+      "senior_guidance": "优化第六站 3 分钟路演前 30 秒钩子：删掉宏观背景铺垫，直接抛出「真实受访者场景 + 量化痛点数字 + 一句话解决方案」，随后按「真证据 → 迭代踩坑 → 单件经济 → 下两周计划」闭环。",
+      "counter_case": "路演选手花了前 50 秒朗诵“全球教育数字化趋势”，评委还没听见他到底做什么就已经看表打断。",
+      "socratic_question": "如果评委只给你前 20 秒决定要不要继续听，你手里哪一句受访者原话或真实数字最能一秒抓住他？",
+      "source_citation": "Wharton Global Youth Pitch Framework; Sequoia Capital Writing a Business Plan & Pitch Structure."
+    },
+    {
+      "id": "corpus-case-copycat-feature-56",
+      "pillar": "youth_venture_cases",
+      "title": "校园败局 #10：照搬现成大厂产品，却说不清凭什么不用免费版",
+      "stations": [
+        1,
+        3,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "differentiation",
+        "competition",
+        "free_alternative"
+      ],
+      "keywords": [
+        "现成的",
+        "免费软件",
+        "搜题软件",
+        "淘宝也有",
+        "凭什么用你的",
+        "差异化",
+        "竞争"
+      ],
+      "theory_anchor": "战略差异化核心拷问：市场已有大量免费或 9.9 元包邮的成熟替代品，校园微创业不能拼大而全，必须赢在「极度贴合本校具体场景、即时可得、免手机/零门槛」的切口差异。",
+      "junior_guidance": "淘宝和手机里已经有很多便宜又好用的东西了，你的小办法不用和它们比谁更大更全，只要在一个同学最急的小场景里更顺手、马上有用，大家就会选你！",
+      "senior_guidance": "直面“淘宝 9.9 包邮/免费 App 已有”的竞争拷问：停止泛泛而谈“更好用”，精准界定你的微切口优势（如本校特定教材适配、无手机教室可用、课间 1 分钟即拿即用）并用真实对比测试验证。",
+      "counter_case": "学生想做“在线倒计时网页”卖 10 元会员，评委随手打开手机自带免费时钟，团队无法解释任何差异化价值。",
+      "socratic_question": "既然超市或手机里已经有免费/很便宜的替代品，同学在什么具体时刻会觉得那些现成东西不好使，反而宁愿用你的？",
+      "source_citation": "Porter, M. E. (1996). What Is Strategy? Harvard Business Review; NFTE Competitive Advantage Unit."
+    },
+    {
+      "id": "corpus-rsi-reflexion-57",
+      "pillar": "agent_rsi_evolution",
+      "title": "Reflexion 语言强化学习：把失败轨迹编译为可审计反思记忆",
+      "stations": [
+        4,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "reflexion",
+        "verbal_rl",
+        "failure_analysis"
+      ],
+      "keywords": [
+        "Reflexion",
+        "自迭代",
+        "失败轨迹",
+        "反思",
+        "RSI",
+        "卡点聚类"
+      ],
+      "theory_anchor": "Shinn et al.（NeurIPS 2023）提出 Reflexion：无需更新模型权重，将环境失败信号转化为结构化自然语言反思（Verbal Reflection）存入情景记忆，指导下一轮策略精准修正。",
+      "junior_guidance": "每次出错后把“为什么卡住、下次怎么避开”写成一条清楚的小提醒存下来，下次再遇到同样的问题就能一眼认出来，越来越聪明！",
+      "senior_guidance": "本平台 RSI 引擎借鉴 Princeton/MIT Reflexion 框架：自动聚合同类课堂卡点轨迹，生成可审计的根因诊断（Reflexion Diagnosis），将失败转化为针对性的教学补强草案。",
+      "counter_case": "只统计“失败次数上升”而不沉淀具体根因反思，导致课程团队反复修补表面文案却无法消除高频卡点。",
+      "socratic_question": "回头看你最近踩过的 2 次类似坑，如果提炼成 1 句贴在桌角的“避坑反思”，你会写哪一句？",
+      "source_citation": "Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS 2023 (arXiv:2303.11366)."
+    },
+    {
+      "id": "corpus-rsi-dspy-mipro-58",
+      "pillar": "agent_rsi_evolution",
+      "title": "DSPy & MIPROv2：用可编程指标驱动指令与示例联合编译",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "dspy",
+        "miprov2",
+        "metric_driven"
+      ],
+      "keywords": [
+        "DSPy",
+        "MIPROv2",
+        "评测集",
+        "黄金集",
+        "编译",
+        "指标门禁",
+        "回归测试"
+      ],
+      "theory_anchor": "Stanford NLP 的 DSPy（ICLR 2024）与 MIPROv2 将提示工程升级为声明式程序编译：在数据感知的候选指令与示例空间中搜索，并严格以硬性评测指标（Metric）裁决是否采纳。",
+      "junior_guidance": "改完一个办法好不好，不能凭自己感觉拍脑袋，要拿一套固定的测试题从头考一遍，分数真的变高了而且没把原来会做的题改错，才算升级成功！",
+      "senior_guidance": "借鉴 Stanford DSPy / MIPROv2 理念：一切提示词与课程资产迭代都绑定黄金回归门禁（Pass Rate ≥ 90% 且零硬门禁退化），拒绝拍脑袋“玄学调词”。",
+      "counter_case": "为了修好 1 个新问题随意改写系统提示词，没有跑全量回归，结果导致 5 个原有反代写场景全部失守。",
+      "socratic_question": "当你修改一条提示词或产品规则时，你准备用哪几道固定不变的“必过考题”来确认老功能没被改坏？",
+      "source_citation": "Khattab, O., et al. (2024). DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines. ICLR 2024 (arXiv:2310.03714); Opsahl-Ong et al. (2024) MIPROv2."
+    },
+    {
+      "id": "corpus-rsi-textgrad-59",
+      "pillar": "agent_rsi_evolution",
+      "title": "Stanford TextGrad：自然语言“文本梯度”与 Before/After 对照优化",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "textgrad",
+        "before_after",
+        "precision_benchmark"
+      ],
+      "keywords": [
+        "TextGrad",
+        "文本梯度",
+        "对照",
+        "精准度",
+        "Before",
+        "After",
+        "优化"
+      ],
+      "theory_anchor": "Stanford TextGrad（Yuksekgonul et al., 2024/2025）类比神经网络反向传播，利用自然语言批判（Textual Gradients）沿复合 AI 链路反向定位变量缺陷，并通过 Before/After 基准验证每一轮增量收益。",
+      "junior_guidance": "改进作品就像老师用红笔在最关键的一句旁写下具体修改意见，改完后把改前和改后摆在一起比一比，真变清楚了才留下来。",
+      "senior_guidance": "参考 Stanford TextGrad 文本梯度范式：针对具体失败片段给出精确到条款的自然语言修改梯度，并以 Before/After 精准度基准（delta_precision ≥ 0）作为自动化准入门禁。",
+      "counter_case": "缺乏 Before/After 对照时，新加的冗长提示反而稀释了核心规则，使回答精准度下降却浑然不知。",
+      "socratic_question": "把你改前和改后的两版输出并排放在一起，哪一个具体指标证明新版真的比旧版更精准？",
+      "source_citation": "Yuksekgonul, M., Bianchi, F., Boen, J., Liu, S., Huang, Z., Guestrin, C., & Zou, J. (2024/2025). TextGrad: Automatic 'Differentiation' via Text. Stanford University (Nature 2025 / arXiv:2406.07496)."
+    },
+    {
+      "id": "corpus-rsi-voyager-skilllib-60",
+      "pillar": "agent_rsi_evolution",
+      "title": "Voyager 验证型技能库：只有通过验证的资产才能入库复用",
+      "stations": [
+        3,
+        4,
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "voyager",
+        "skill_library",
+        "verification_gate"
+      ],
+      "keywords": [
+        "Voyager",
+        "技能库",
+        "复用",
+        "验证通过",
+        "语料库",
+        "知识库"
+      ],
+      "theory_anchor": "NVIDIA/Caltech Voyager（Wang et al., 2023）的核心洞见在于「验证型技能库（Verified Skill Library）」：只有经过环境自动执行验证成功的技能才会被检索索引并沉淀复用，避免错误经验污染记忆库。",
+      "junior_guidance": "自己摸索出好用的小窍门，先拿真题试通了再收进“百宝箱”，以后遇到类似难题就能立刻翻出来接着用，越攒越强！",
+      "senior_guidance": "借鉴 Voyager 验证型技能库思想：RSI 引擎产出的每一条知识卡/靶场草稿都必须通过 JSON Schema 强校验、精准度回归与真人导师审定三道门禁，才可进入正式发布库复用。",
+      "counter_case": "把未经核验的 AI 草稿直接写入知识库，导致模型在后续检索中不断引用自己的幻觉，引发滚雪球式退化。",
+      "socratic_question": "你总结出的这条方法经验，经过哪一次真实验证证明它管用，才值得放进你的长期工具箱？",
+      "source_citation": "Wang, G., Xie, Y., Jiang, Y., Mandlekar, A., Xiao, C., Zhu, Y., Fan, L., & Anandkumar, A. (2023). Voyager: An Open-Ended Embodied Agent with Large Language Models (arXiv:2305.16291)."
+    },
+    {
+      "id": "corpus-rsi-hitl-safety-61",
+      "pillar": "agent_rsi_evolution",
+      "title": "未成年人教育 AI 的人类在环（Human-in-the-Loop）发布红线",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "human_gate",
+        "safety_invariant",
+        "governance"
+      ],
+      "keywords": [
+        "人类在环",
+        "导师审核",
+        "草稿",
+        "draft",
+        "安全门禁",
+        "发布"
+      ],
+      "theory_anchor": "结合 Stanford CRAFT 教师共创与未成年人教育治理规范：自进化系统严禁绕过真人教育者向未成年人自动发布新内容，必须强制锁定 status='draft' + publish_gate_ok 审核流。",
+      "junior_guidance": "AI 帮忙起草的新知识卡都要先交给真人导师仔细检查过、确认安全又好懂，才会正式拿给同学们看哦。",
+      "senior_guidance": "教育 RSI 必须严守 Human-in-the-Loop 安全铁律：机器只负责诊断、起草与回归测试（锁定 draft），最终教学适龄性与价值观裁决权永久归属真人导师。",
+      "counter_case": "完全无人值守的自动生成题库曾出现诱导未成年人过度消费与错误价值观的题目，造成严重教育事故。",
+      "socratic_question": "如果你设计的 AI 助手会给其他同学发建议，哪一道必须由真人把关的红线绝不能自动放行？",
+      "source_citation": "Stanford CRAFT Teacher Co-Design; UNESCO (2024) Guidance for Generative AI in Education and Research."
+    },
+    {
+      "id": "corpus-rsi-coverage-gap-62",
+      "pillar": "agent_rsi_evolution",
+      "title": "课程覆盖盲区探测（Coverage Gap Detection）与主动知识补给",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rsi",
+        "coverage_gaps",
+        "active_learning",
+        "knowledge_harvest"
+      ],
+      "keywords": [
+        "覆盖盲区",
+        "知识缺口",
+        "语料不足",
+        "补给",
+        "多源检索",
+        "薄弱环节"
+      ],
+      "theory_anchor": "主动学习（Active Learning）与知识图谱补全研究表明，除了被动响应高频报错，自迭代系统还应定期扫描「站点 × 轨道 × 领域」覆盖密度矩阵，主动识别薄弱环节并从公开权威源补给语料。",
+      "junior_guidance": "检查错题本时不仅要看错得最多的题，还要看看有没有哪一章一直空着没练过，提前把空缺补齐心里才踏实。",
+      "senior_guidance": "RSI v2 结合被动卡点收割与主动覆盖盲区检测（Coverage Gap Detector）：实时计算各站与各领域的资产/语料密度，对薄弱单元格触发本地权威库合成或公开学术/开源接口安全补给。",
+      "counter_case": "仅盯着最活跃的第二站不断堆叠卡片，导致第一站问题聚焦与第六站路演复盘长期语料稀薄，导师回答泛化。",
+      "socratic_question": "把你的六站项目材料摆成一张表，哪一块目前最单薄、最容易在最终答辩时被问穿？",
+      "source_citation": "Settles, B. (2009). Active Learning Literature Survey (UW-Madison); Voyager Automatic Curriculum Principle."
+    },
+    {
+      "id": "corpus-rsi-rag-grounding-63",
+      "pillar": "agent_rsi_evolution",
+      "title": "混合检索增强（BM25 + 规则元数据加权）提升导师回答精准度",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rag",
+        "bm25",
+        "precision",
+        "grounding"
+      ],
+      "keywords": [
+        "检索",
+        "RAG",
+        "精准度",
+        "溯源",
+        "引用",
+        "锚点",
+        "BM25"
+      ],
+      "theory_anchor": "检索增强生成（RAG, Lewis et al. NeurIPS 2020）与混合词项/元数据检索表明：在每次生成前动态召回与当前站点、轨道、卡点精确匹配的权威案例与追问算子，可显著降低泛泛而谈并实现可追溯引用。",
+      "junior_guidance": "回答问题前先翻开最对口的那两页小百科和真实小故事，说出来的建议才会贴合你的情况，不至于空喊大道理。",
+      "senior_guidance": "采用零外部重依赖的混合 RAG（中文 N-gram / BM25 + 站点/轨道/卡点标签加权）：每轮动态注入 Top-2 理论与正反案例锚点，并通过 retrieved_anchors 透明溯源出处。",
+      "counter_case": "无检索上下文的纯通用模型往往用同一套万金油鸡汤回复不同站点的问题，缺乏针对具体经管与教研卡点的锐度。",
+      "socratic_question": "为了让 AI 给你的建议不再像万金油套话，你给它喂了哪些最具体、最贴合你当前站点的真实材料？",
+      "source_citation": "Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020); Robertson & Zaragoza (2009) BM25."
+    },
+    {
+      "id": "corpus-rsi-anti-contamination-64",
+      "pillar": "agent_rsi_evolution",
+      "title": "评测防污染与对抗回归：防止模型背答案过门禁",
+      "stations": [
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "eval_hygiene",
+        "adversarial_eval",
+        "rsi"
+      ],
+      "keywords": [
+        "过拟合",
+        "背题",
+        "测试污染",
+        "对抗用例",
+        "假通过",
+        "反向测试"
+      ],
+      "theory_anchor": "评估工程原则要求黄金回归集同时包含正向能力题与反向故障注入（Negative / Adversarial Cases），防止系统通过宽泛放水或硬编码迎合测试集制造“虚假 100% 通过”。",
+      "junior_guidance": "检验小工具靠不靠谱，不能只拿它背过的老题目考，还要故意出几道反着问的刁难题，考不倒才算真厉害！",
+      "senior_guidance": "在黄金回归与 RSI 门禁中强制加入反向故障注入测试（故意传入违规草稿、伪造证据或越权请求，验证 100% 被拦截），确保评测器本身不放水。",
+      "counter_case": "某评测脚本只测正常流程不测违规拦截，直到上线后才发现把草稿直接改 published 的权限漏洞长期存在。",
+      "socratic_question": "除了测“正常操作能不能通”，你有没有故意做一次“乱填或违规操作”，确认系统真的能拦住错误？",
+      "source_citation": "Liang, P., et al. (2023). Holistic Evaluation of Language Models (HELM, Stanford CRFM)."
+    },
+    {
+      "id": "corpus-rsi-telemetry-loop-65",
+      "pillar": "agent_rsi_evolution",
+      "title": "真轨迹闭环遥测：从生产会话自动提炼高频卡点",
+      "stations": [
+        2,
+        4,
+        5
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "telemetry",
+        "live_harvest",
+        "pocketbase",
+        "rsi"
+      ],
+      "keywords": [
+        "遥测",
+        "日志",
+        "真实轨迹",
+        "数据来源",
+        "闭环",
+        "收割"
+      ],
+      "theory_anchor": "数据飞轮（Data Flywheel）设计强调从真实交互日志（提示耗尽、态锁频次、沙盘预测偏差、作品退回原因）自动提炼学习信号，在冷启动期平滑融合权威种子集并透明标注数据来源。",
+      "junior_guidance": "把大家平时最容易卡壳的地方记在小本子上，卡得越多的地方越先补画一张讲解卡片，整个工具箱就会越用越顺手。",
+      "senior_guidance": "RSI v2 遥测优先从 PocketBase 真实会话、站点卡点、沙盘偏差与退回作品中收割信号，真实样本不足时自动融合种子集并标注 data_sources_used，实现冷启动到生产飞轮的平滑演进。",
+      "counter_case": "完全脱离真实课堂轨迹闭门编写教案，写了 50 张华丽卡片却没解决学生实际卡住最多的“隐性成本漏算”问题。",
+      "socratic_question": "如果你的小服务上线给 20 位同学用，你打算记录哪 2 个最简单的使用信号，好在下周知道该先改哪里？",
+      "source_citation": "Shinn et al. (2023) Reflexion; Yan, E. (2024) Applying LLM Eval & Data Flywheels in Production."
+    },
+    {
+      "id": "corpus-rsi-multimodal-verify-66",
+      "pillar": "agent_rsi_evolution",
+      "title": "第一站现场取证与多模态观察：拍得到的真问题才立得住",
+      "stations": [
+        1,
+        2
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "field_observation",
+        "narrow_scope",
+        "evidence_first"
+      ],
+      "keywords": [
+        "拍照",
+        "现场",
+        "观察",
+        "第一站",
+        "发现问题",
+        "缩小范围",
+        "身边烦恼"
+      ],
+      "theory_anchor": "设计思维田野观察（Stanford d.school Empathy & Field Observation）强调“眼见为实”：好问题必须能在 48 小时内到现场拍到照片、数清频次并找到具体受困扰的人。",
+      "junior_guidance": "找问题不用想得太大太远！下课在教室、走廊、书包或家里转一圈，挑一个你能亲手拍到照片、身边至少 3 个人都在发愁的小麻烦，就是最棒的起点！",
+      "senior_guidance": "遵循 Stanford d.school 田野观察法：第一站选题必须满足「可现场取证（48h 内拍到实物/场景照）+ 高频具体痛点 + 可触达至少 5 位真实受访者」三项硬标准，拒绝宏大空泛议题。",
+      "counter_case": "学生选题“解决全球气候变暖与城市交通拥堵”，无法现场取证也找不到具体访谈对象，第一站就陷入空谈停滞。",
+      "socratic_question": "如果现在拿手机或画本去现场，你在今天放学前能拍到哪一张照片，一眼就能让别人看出“这里真的很麻烦”？",
+      "source_citation": "Stanford d.school (Hasso Plattner Institute of Design). Bootcamp Bootleg: Empathy & Field Observation."
+    }
+  ]
+}
