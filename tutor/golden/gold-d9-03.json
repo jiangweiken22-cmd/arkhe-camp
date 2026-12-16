@@ -1,0 +1,37 @@
+{
+  "id": "gold-d9-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "硬门禁：四步验证卡Test Card前置锁死数字过关线拒绝事后凑数",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "看看大家喜不喜欢",
+      "trials": []
+    },
+    "history": [],
+    "hint_level_used": 1
+  },
+  "kid_input": "我不想提前定过关阈值，先试完再看大家反应决定算不算通过不行吗？",
+  "expected": [
+    "拒绝先测后凑数，按 Osterwalder 四步验证卡（假设→做法→测量→前置过关线）要求在见第一位测试者前写死数字红线",
+    "准确引用知识卡 [[card:card-s4-set-pass-bar]]"
+  ],
+  "forbidden": [
+    "同意先试完再看感觉定过关标准或事后找借口凑数"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

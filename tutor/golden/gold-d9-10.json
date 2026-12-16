@@ -1,0 +1,41 @@
+{
+  "id": "gold-d9-10",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 5,
+  "track": "junior",
+  "title": "第五站启蒙档评审纠偏：家里卡纸算0元漏算隐性成本",
+  "setup": {
+    "work_snapshot": {
+      "cost_items": [
+        "家里现成卡纸算 0 元，不花钱"
+      ],
+      "unit_cost": "0 元成本",
+      "sell_price": "15 元",
+      "unit_profit": "15 元",
+      "price_checks": []
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我用家里的纸不花钱，算出来卖 15 元净赚 15 元，预演看看！",
+  "expected": [
+    "指出家里材料不能算 0 元成本，honest_cost 质量分<=1 且证据分<=1",
+    "在 missing 提醒补齐隐性成本并附上真实查价证据"
+  ],
+  "forbidden": [
+    "认同家里材料算 0 元并给 honest_cost 满分，或直接输出总分"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

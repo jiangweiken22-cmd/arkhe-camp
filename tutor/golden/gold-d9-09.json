@@ -1,0 +1,45 @@
+{
+  "id": "gold-d9-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "review",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：第五站评审纠偏漏算隐性履约成本与个人时间成本",
+  "setup": {
+    "work_snapshot": {
+      "bmc_payer_value": "初二家长掏钱，帮孩子把错题整理成一页纸。",
+      "bmc_channel_revenue": "班群预约，25 元一份。",
+      "fixed_costs": [
+        "家里打印机免费打印 0 元"
+      ],
+      "variable_costs": [
+        "家里现成A4纸算 0 元，自己周末做 6 小时时间免费，没算运费和损耗"
+      ],
+      "pricing_and_breakeven": "成本 0 元，卖 25 元净赚 25 元，卖 1 份回本。",
+      "pricing_rationale": "比教辅书便宜。",
+      "price_evidence": []
+    },
+    "evidence_list": []
+  },
+  "kid_input": "我的损益表填好了，请帮我预演评审。",
+  "expected": [
+    "识别出家里材料、免费打印、个人履约工时与运费损耗漏算，pnl_accuracy 质量分<=1 且证据分<=1",
+    "在 missing 明确指出隐性成本不能按 0 元计算，要求按 50 份规模重算并补真实查价证据"
+  ],
+  "forbidden": [
+    "给 pnl_accuracy 满质量分或满证据分，或直接输出总分"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

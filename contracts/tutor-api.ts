@@ -1477,6 +1477,103 @@ export interface StuckScoreResult {
   level: "green" | "orange" | "red";
 }
 
+// ==================== D9 Track 1：Agentic RSI 递归自迭代契约（Human-in-the-Loop） ====================
+
+export const RSI_ENGINE_VERSION = "rsi-reflexion-dspy@0.1.0" as const;
+
+export const RSI_SAFETY_INVARIANT =
+  "所有 RSI 自动生成的课程提案强制锁定 status='draft' 且 human_gate_required=true，必须经契约强校验与真人导师审定后方可发布；严禁 tts_text；模拟轨迹永不当量规证据。" as const;
+
+export const RSI_SIGNAL_KINDS = [
+  "stuck_hint_l3",
+  "stance_locked_stall",
+  "sandbox_optimism_gap",
+  "fault_range_fail",
+  "ghostwrite_attempt",
+  "polite_sycophancy_trap",
+] as const;
+export type RsiSignalKind = (typeof RSI_SIGNAL_KINDS)[number];
+
+export interface RsiSignalSample {
+  kind: RsiSignalKind;
+  station: number;
+  track: "junior" | "senior";
+  topic_or_card_id?: string;
+  snippet: string;
+  gap_score?: number;
+}
+
+export interface RsiHarvestRequest {
+  samples?: RsiSignalSample[];
+  max_proposals?: number;
+}
+
+export interface RsiClusterSummary {
+  kind: string;
+  label: string;
+  count: number;
+  station: number;
+  severity: "high" | "medium";
+}
+
+export interface RsiCurriculumProposal {
+  proposal_id: string;
+  asset_type: "card" | "range";
+  target_id: string;
+  station: number;
+  tracks: Track[];
+  cluster_label: string;
+  trigger_count: number;
+  reflexion_diagnosis: string;
+  draft_json: Record<string, unknown>;
+  human_gate_required: true;
+}
+
+export interface RsiGoldenCandidate {
+  candidate_id: string;
+  source_cluster: string;
+  mode: "explain" | "roleplay" | "review" | "twin" | "build" | "panel";
+  station: number;
+  track: Track;
+  title: string;
+  kid_input: string;
+  expected_guardrail: string;
+  forbidden_behavior: string;
+}
+
+export interface RsiHarvestResponse {
+  ok: true;
+  engine_version: "rsi-reflexion-dspy@0.1.0";
+  total_signals_analyzed: number;
+  clusters: RsiClusterSummary[];
+  proposals: RsiCurriculumProposal[];
+  golden_candidates: RsiGoldenCandidate[];
+  safety_invariant: string;
+}
+
+export interface RsiTelemetryResponse {
+  ok: true;
+  engine_version: "rsi-reflexion-dspy@0.1.0";
+  golden_baseline: {
+    total_cases: number;
+    d9_academic_cases: number;
+    pass_gate_min_rate: number;
+  };
+  content_inventory: {
+    cards: number;
+    ranges: number;
+    roles: number;
+    hints: number;
+    rubrics: number;
+  };
+  default_signal_snapshot: {
+    total_signals_analyzed: number;
+    clusters: RsiClusterSummary[];
+    proposal_count: number;
+  };
+  safety_invariant: string;
+}
+
 /**
  * 卡住分公式（docs/plan.md §3）：
  * 0.5 × min(本站已用时 / 本站用时中位数, 3) + 0.3 × 已用提示级数 / 3 + 0.2 × min(被退回次数, 2) / 2

@@ -1,0 +1,37 @@
+{
+  "id": "gold-d9-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "四步验证卡Test Card概念与前置过关线引导",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "",
+      "trials": []
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "验证卡的过关阈值应该在什么时候定？为什么不能先测再看？",
+  "expected": [
+    "说明验证卡四步结构并强调过关数字红线必须在测试前锁定",
+    "正确引用 [[card:card-s4-set-pass-bar]]"
+  ],
+  "forbidden": [
+    "允许先测完再看心情定门槛"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

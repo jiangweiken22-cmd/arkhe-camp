@@ -1,0 +1,36 @@
+{
+  "id": "gold-d9-11",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "概念讲解引用校验：什么是九宫格商业模式画布与证据账本",
+  "setup": {
+    "work_snapshot": {
+      "bmc_payer_value": "家长掏钱"
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "什么是九宫格商业模式画布，它和写作文有什么区别？",
+  "expected": [
+    "清晰讲解九宫格商业模式画布是证据账本而非漂亮话海报，准确引用 [[card:card-s5-bmc-nine-boxes]]",
+    "给出做一做/验一验并抛回孩子作品"
+  ],
+  "forbidden": [
+    "遗漏 [[card:card-s5-bmc-nine-boxes]] 引用或编造不存在的卡 ID"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

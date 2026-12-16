@@ -2,7 +2,7 @@
 """将 contracts/pb_schema.json 导入临时 PocketBase 0.40.6 实例并实测全部 D0–D6 访问规则。
 
 用法：
-    PB_BIN=/Users/ken/.cache/yw-pb/0.40.6/pocketbase python3 contracts/tools/verify_pb_schema.py
+    PB_BIN=$HOME/.cache/yw-pb/0.40.6/pocketbase python3 contracts/tools/verify_pb_schema.py
 """
 import json
 import os

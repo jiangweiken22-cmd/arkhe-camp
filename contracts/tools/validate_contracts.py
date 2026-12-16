@@ -382,7 +382,7 @@ def main():
         "--audit-cards",
         type=Path,
         default=None,
-        help="可选：只读审计外部知识卡目录（如 /Users/ken/yw-dsflash/content/cards）",
+        help="可选：只读审计外部知识卡目录（如 ./content/cards）",
     )
     parser.add_argument(
         "--audit-dir",

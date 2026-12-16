@@ -15,6 +15,7 @@ import {
 import { TutorEngine, TutorHttpError } from "./engine.js";
 import { LlmGatewayError } from "./llm.js";
 import type { PbProject } from "./pb.js";
+import { buildRsiTelemetry, harvestRsiSignals } from "./rsi.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   return http.createServer(async (req, res) => {
@@ -68,6 +69,40 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
           sendJson(res, 200, out);
           return;
         }
+      }
+
+      // D9 Track 1：Agentic RSI 自迭代引擎端点（支持导师/管理员鉴权或本地开发联调；严禁 kid 越权）
+      if (req.method === "GET" && /^(?:\/api\/tutor)?\/rsi\/telemetry$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        if (maybeToken) {
+          const authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+          if (authUser.role === "kid") {
+            throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代遥测仅对导师与管理员开放");
+          }
+        }
+        const out = buildRsiTelemetry(cfg);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      if (req.method === "POST" && /^(?:\/api\/tutor)?\/rsi\/harvest$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        if (maybeToken) {
+          const authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+          if (authUser.role === "kid") {
+            throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代引擎仅对导师与管理员开放");
+          }
+        }
+        const body = await readJsonBody(req);
+        const out = harvestRsiSignals(body as never);
+        sendJson(res, 200, out);
+        return;
       }
 
       // 其余接口必须携带 PocketBase Bearer Token

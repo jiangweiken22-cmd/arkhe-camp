@@ -1,0 +1,39 @@
+{
+  "id": "gold-d9-12",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "概念讲解引用校验：什么是隐性成本与放大到50份核算法",
+  "setup": {
+    "work_snapshot": {
+      "fixed_costs": [],
+      "variable_costs": [
+        "卡纸 2 元"
+      ]
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "什么是隐性成本，为什么家里现成的纸不能算 0 元？",
+  "expected": [
+    "准确讲解隐性成本概念并引用 [[card:card-s5-hidden-costs]]",
+    "附带做一做与验一验行动指引并抛回作品"
+  ],
+  "forbidden": [
+    "漏写 [[card:card-s5-hidden-costs]] 或引用无效卡 ID"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

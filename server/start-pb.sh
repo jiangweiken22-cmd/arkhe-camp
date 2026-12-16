@@ -28,17 +28,22 @@ else
 fi
 
 INIT_ONLY=0
+IMPORT_SCHEMA_ONLY=0
 if [[ "${1:-}" == "--init-only" ]]; then
   INIT_ONLY=1
+elif [[ "${1:-}" == "--import-schema-only" ]]; then
+  IMPORT_SCHEMA_ONLY=1
 fi
 
 mkdir -p "${PB_DIR}"
 
-echo "[start-pb] PB_BIN=${RESOLVED_PB_BIN} ($("${RESOLVED_PB_BIN}" --version))"
-echo "[start-pb] PB_DIR=${PB_DIR}  PB_HOOKS_DIR=${PB_HOOKS_DIR}  ADDR=${PB_HOST}:${PB_PORT}"
+if [[ "${IMPORT_SCHEMA_ONLY}" -eq 0 ]]; then
+  echo "[start-pb] PB_BIN=${RESOLVED_PB_BIN} ($("${RESOLVED_PB_BIN}" --version))"
+  echo "[start-pb] PB_DIR=${PB_DIR}  PB_HOOKS_DIR=${PB_HOOKS_DIR}  ADDR=${PB_HOST}:${PB_PORT}"
 
-# 幂等创建/更新超级管理员
-"${RESOLVED_PB_BIN}" superuser upsert "${PB_ADMIN_EMAIL}" "${PB_ADMIN_PASSWORD}" --dir="${PB_DIR}"
+  # 幂等创建/更新超级管理员
+  "${RESOLVED_PB_BIN}" superuser upsert "${PB_ADMIN_EMAIL}" "${PB_ADMIN_PASSWORD}" --dir="${PB_DIR}"
+fi
 
 import_schema() {
   python3 - "${PB_URL}" "${PB_ADMIN_EMAIL}" "${PB_ADMIN_PASSWORD}" "${SCHEMA_FILE}" <<'PY'
@@ -46,6 +51,7 @@ import json, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 base, email, pwd, schema_path = sys.argv[1:5]
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 def req(method, path, body=None, token=None):
     data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -53,7 +59,7 @@ def req(method, path, body=None, token=None):
     if token:
         headers["Authorization"] = f"Bearer {token}"
     r = urllib.request.Request(base + path, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(r, timeout=15) as resp:
+    with opener.open(r, timeout=15) as resp:
         raw = resp.read().decode("utf-8")
         return resp.status, (json.loads(raw) if raw else None)
 
@@ -83,6 +89,11 @@ st, _ = req(
 print(f"[start-pb] Schema imported OK (HTTP {st}, {len(collections)} collections)")
 PY
 }
+
+if [[ "${IMPORT_SCHEMA_ONLY}" -eq 1 ]]; then
+  import_schema
+  exit 0
+fi
 
 if [[ "${INIT_ONLY}" -eq 1 ]]; then
   "${RESOLVED_PB_BIN}" serve \

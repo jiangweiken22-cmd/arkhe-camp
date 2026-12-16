@@ -119,11 +119,12 @@ raise SystemExit(f"[dev-up] {label} 启动超时: {url}")
 PY
 }
 
-# 1. 启动 PocketBase 0.40.6 (8090)
+# 1. 启动 PocketBase 0.40.6 (8090) 并同步完成 Schema 幂等导入（消除首次冷启动竞态）
 "${ROOT_DIR}/server/start-pb.sh" &
 PIDS+=($!)
 echo "[dev-up] 等待 PocketBase (${PB_URL}) 就绪..."
 wait_http "${PB_URL}/api/health" "PocketBase" 80
+"${ROOT_DIR}/server/start-pb.sh" --import-schema-only
 
 # 2. 导入 Schema、内容与种子数据（幂等）
 if [[ "${SKIP_SEED}" != "1" ]]; then

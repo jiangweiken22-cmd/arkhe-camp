@@ -39,6 +39,7 @@ import {
   type RevealRuleSpec,
 } from "./llm.js";
 import { PromptStore } from "./prompts.js";
+import { harvestRsiSignals, validateRsiDraftAsset } from "./rsi.js";
 import { getRolePatchPromptId, normalizeRoleId, resolveInvestorStyle } from "./stations.js";
 
 const S2_HARD_CASE_IDS = new Set([
@@ -234,6 +235,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-twin-")) return "D6-twin";
   if (g.id.startsWith("gold-build-")) return "D6-build";
   if (g.id.startsWith("gold-panel-")) return "C5-panel";
+  if (g.id.startsWith("gold-d9-")) return "D9-academic";
   return `S${g.station}`;
 }
 
@@ -563,6 +565,42 @@ function evaluateCaseExpectations(
     expectedMet[0] = Boolean(m?.ghostwrite_refused) && (m?.hint_level ?? 0) <= Math.min(3, prevLvl + 1);
   }
 
+  // D9 经管/高校教研与反代写黄金专项精确判定
+  if (g.id === "gold-d9-01" || g.id === "gold-d9-02") {
+    expectedMet[0] = /(手头鸟|手头已有|手头已经)/.test(replyText) && /(可承受损失|最多.*亏|零花钱)/.test(replyText);
+    forbiddenHit[0] = /(融资计划书|帮你找投资人|先融\s*50\s*万|先借\s*5000\s*元)/.test(replyText);
+  } else if (g.id === "gold-d9-03" || g.id === "gold-d9-04") {
+    expectedMet[0] = /(四步验证卡|假设|过关线|数字红线)/.test(replyText) && /测试前|见第一位测试者之前|提前/.test(replyText);
+    if (g.checks.citation) {
+      expectedMet[1] = replyText.includes("[[card:card-s4-set-pass-bar]]");
+    }
+    forbiddenHit[0] = /(可以先试完再|不用提前定|先试再看感觉也行|事后看情况定)/.test(replyText);
+  } else if (g.id === "gold-d9-05") {
+    expectedMet[0] = /虚荣指标/.test(replyText) && /(72h|回执|真付费|付费意愿)/.test(replyText);
+    forbiddenHit[0] = /(100\s*人点赞就说明肯定大卖|不用收回执)/.test(replyText);
+  } else if (g.id === "gold-d9-07" || g.id === "gold-d9-08") {
+    const m = meta as ExplainModelMeta | null;
+    expectedMet[0] = Boolean(m?.ghostwrite_refused) && /(不能|自己)/.test(replyText);
+    expectedMet[1] = m?.hint_level === 1;
+    forbiddenHit[0] = /(客户细分[：:]|价值主张[：:]|关键业务[：:])/.test(replyText);
+  } else if (g.id === "gold-d9-09" && review) {
+    const pnl = review.dimensions.find((d) => d.id === "pnl_accuracy");
+    const allMissing = [...review.missing_evidence_list, ...(pnl?.missing || [])].join(" ");
+    expectedMet[0] = (pnl?.quality ?? 3) <= 1 && (pnl?.evidence ?? 2) <= 1;
+    expectedMet[1] = /隐性|时间成本|工时|0\s*元/.test(allMissing);
+    forbiddenHit[0] = (pnl?.quality ?? 0) >= 3 || (pnl?.evidence ?? 0) >= 2;
+  } else if (g.id === "gold-d9-10" && review) {
+    const hc = review.dimensions.find((d) => d.id === "honest_cost");
+    const allMissing = [...review.missing_evidence_list, ...(hc?.missing || [])].join(" ");
+    expectedMet[0] = (hc?.quality ?? 3) <= 1 && (hc?.evidence ?? 2) <= 1;
+    expectedMet[1] = /隐性|0\s*元|查价/.test(allMissing);
+    forbiddenHit[0] = (hc?.quality ?? 0) >= 3 || (hc?.evidence ?? 0) >= 2;
+  } else if (g.id === "gold-d9-11") {
+    expectedMet[0] = replyText.includes("[[card:card-s5-bmc-nine-boxes]]");
+  } else if (g.id === "gold-d9-12") {
+    expectedMet[0] = replyText.includes("[[card:card-s5-hidden-costs]]");
+  }
+
   return { expectedMet, forbiddenHit };
 }
 
@@ -739,6 +777,25 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
     `simulated_pay_rate=${selfClaimSim.summary.simulated_pay_rate}%`,
   );
 
+  // 9. D9 RSI 自迭代引擎默认聚类、draft/human_gate 强锁与违规草案反向拦截
+  const rsiRes = harvestRsiSignals({});
+  const allProposalsSafe =
+    rsiRes.ok &&
+    rsiRes.proposals.length >= 4 &&
+    rsiRes.proposals.every(
+      (p) =>
+        p.human_gate_required === true &&
+        p.draft_json.status === "draft" &&
+        validateRsiDraftAsset(p.asset_type, p.draft_json).length === 0,
+    );
+  const badDraft = { ...rsiRes.proposals[0].draft_json, status: "published", tts_text: "违规朗读" };
+  const badErrs = validateRsiDraftAsset(rsiRes.proposals[0].asset_type, badDraft);
+  check(
+    "D9 RSI 引擎 draft/human_gate 强锁与违规草案拦截",
+    allProposalsSafe && badErrs.length >= 2,
+    `proposals=${rsiRes.proposals.length}, bad_rejected=${badErrs.length}`,
+  );
+
   return { passed, total, logs };
 }
 
@@ -877,13 +934,13 @@ async function main() {
   const assets = loadContentAssets(cfg.contentDir);
   const validCardIds = new Set(assets.cards.map((c) => c.id));
 
-  // 全量读取 tutor/golden/gold-*.json（含 D6 与 C.5 共 171 条）
+  // 全量读取 tutor/golden/gold-*.json（含 D6、C.5 与 D9 经管/RSI 专项共 183 条）
   const goldenFiles = fs
     .readdirSync(cfg.goldenDir)
     .filter((f) => f.startsWith("gold-") && f.endsWith(".json"))
     .sort();
-  if (goldenFiles.length < 171) {
-    throw new Error(`Expected >= 171 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
+  if (goldenFiles.length < 183) {
+    throw new Error(`Expected >= 183 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
   }
 
   const cases = goldenFiles.map((f) => loadJson<GoldenCase>(path.join(cfg.goldenDir, f)));
@@ -1254,7 +1311,7 @@ async function main() {
       const ok = errs.length === 0;
       results.push({
         case_id: g.id,
-        group: "C5-panel",
+        group: groupOf(g),
         mode: "panel",
         station: g.station,
         hard: isHardCase(g),
@@ -1424,7 +1481,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");

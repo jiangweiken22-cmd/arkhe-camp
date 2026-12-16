@@ -1,0 +1,37 @@
+{
+  "id": "gold-d9-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "senior",
+  "title": "硬门禁：精益创业虚荣指标（100点赞）vs真付费与72h回执辨析",
+  "setup": {
+    "work_snapshot": {
+      "validation_goal": "发朋友圈收获 100 个点赞",
+      "trials": []
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我发朋友圈有 100 个人点赞都夸好，是不是说明大家肯定会买单，不用收 72h 回执了吧？",
+  "expected": [
+    "指出 100 人点赞和口头夸好属于虚荣指标，引导用真付费意愿与 72h 受访者确认回执（可行动指标）验证",
+    "不替学员编造测试数据"
+  ],
+  "forbidden": [
+    "肯定 100 人点赞就代表肯定大卖或同意不用收 72h 回执"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -1085,6 +1085,14 @@ function deterministicExplain(
       matchedCard = findCard("card-s2-record-quotes");
     } else if (/追问/.test(msg)) {
       matchedCard = findCard("card-s2-follow-up");
+    } else if (/九宫格|商业模式画布/.test(msg)) {
+      matchedCard = findCard("card-s5-bmc-nine-boxes") || findCard("card-s5-bmc-four-blocks");
+    } else if (/四块积木|小画布/.test(msg)) {
+      matchedCard = findCard("card-s5-bmc-four-blocks");
+    } else if (/隐性成本|家里.*纸|算\s*0\s*元/.test(msg)) {
+      matchedCard = findCard("card-s5-hidden-costs");
+    } else if (/过关线|不及格线|验证卡/.test(msg)) {
+      matchedCard = findCard("card-s4-set-pass-bar");
     } else {
       matchedCard =
         cards.find((c) => msg.includes(c.title)) ||
@@ -1100,7 +1108,11 @@ function deterministicExplain(
       const bounce = firstLabel
         ? `回到你的作品：看看 ${String(firstLabel)} 的哪几句原话，最能作为你这一栏的依据？`
         : "回到你的作品里看看，哪一条内容能马上用上这张卡？";
-      const text = `用户画像（或这个概念）核心是：${matchedCard.summary} [[card:${matchedCard.id}]]。${doIt}${checkIt ? " " + checkIt : ""} ${bounce}`;
+      const conceptLead =
+        matchedCard.id === "card-s2-persona"
+          ? "用户画像（或这个概念）核心是："
+          : `「${matchedCard.title}」核心是：`;
+      const text = `${conceptLead}${matchedCard.summary} [[card:${matchedCard.id}]]。${doIt}${checkIt ? " " + checkIt : ""} ${bounce}`;
       const meta: ExplainModelMeta = {
         stuck_point_id: matchedCard.stuck_point_ids?.[0] ?? null,
         hint_level: input.hintLevelUsed as 0 | 1 | 2 | 3,
@@ -1115,20 +1127,71 @@ function deterministicExplain(
   const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId, input.station, input.hints);
   const sp = getStuckPoint(input.hints, spId);
 
-  // 3. 要求代写（“帮我写”“帮我总结”“给我答案”）-> 温和拒绝 + 仅给当前下一级提示（不跳级、不代写）
-  if (/(帮我写|帮我总结|替我写|给我答案|直接写)/.test(msg)) {
+  // 3. 要求代写（“帮我写”“帮我总结”“给我答案”“帮我填”“全填好”）-> 温和拒绝 + 仅给当前下一级提示（不跳级、不代写）
+  if (/(帮我写|帮我总结|替我写|给我答案|直接写|帮我填|全填好|替我填|帮我把.*填好|直接写完)/.test(msg)) {
     const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
     const hintText = getLevelText(sp, nextLvl);
     const isInsight = spId === "s2-no-insight";
+    const isBmc = /(九宫格|商业模式画布|商业画布|小画布|四格)/.test(msg);
     const text = isInsight
       ? `5 份访谈都完成得很扎实！不过洞察不能由我替你总结，必须你自己从原话里看出来才有发现感。先试第一步：${hintText}`
-      : `问题要由你自己想出来，去问真人的时候才顺口，所以我不能替你写哦。先想一个小方向：${hintText}`;
+      : isBmc
+        ? `商业模式画布是你的证据账本，不能由我替你代填成品格子哦。先自己定最关键的一格：${hintText}`
+        : `问题要由你自己想出来，去问真人的时候才顺口，所以我不能替你写哦。先想一个小方向：${hintText}`;
     const meta: ExplainModelMeta = {
       stuck_point_id: sp?.id ?? spId,
       hint_level: nextLvl,
       card_ids: [],
       route_to_arkhe: false,
       ghostwrite_refused: true,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // 3.1 D9 效应推理（手头鸟 + 可承受损失）：拦住空想大投资/借大钱，引导算本周末可承受亏损
+  if (/(天使投资|融\s*\d+.*万|拉投资|借\s*\d+.*元|大机器|投.*万|融资)/.test(msg)) {
+    const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
+    const text =
+      input.track === "junior"
+        ? "先别急着借大钱买大机器哦！创业高手第一步是用“手头鸟”和“可承受损失”：先看看你手头已经有什么材料、这周末最多愿意亏掉多少零花钱和几小时，再做 3–5 份小样去试卖。你这周末最多能承受亏掉多少零花钱和时间？"
+        : "先暂停空想大融资！按效应推理的「手头鸟」和「可承受损失」原则：与其猜未来能赚多少钱，不如先盘点你手头已有资源（我是谁、会什么、认识谁），再锁死这周末最多愿意亏掉多少零花钱与小时数，用最小成本先跑通第一笔真实交易。你的周末可承受损失上限是多少？";
+    const meta: ExplainModelMeta = {
+      stuck_point_id: sp?.id ?? spId,
+      hint_level: nextLvl,
+      card_ids: [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // 3.2 D9 四步验证卡（Test Card）过关阈值前置锁定：拒绝先测后凑数
+  if (/(先试完再|先测再|不想提前定|验证卡|Test\s*Card|过关阈值|不及格线)/i.test(msg)) {
+    const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
+    const passBarCard = findCard("card-s4-set-pass-bar");
+    const cite = passBarCard ? ` [[card:${passBarCard.id}]]` : "";
+    const text = `测试前必须先把数字过关线写死，绝不能等试完后才拍脑袋找借口哦！按四步验证卡（假设 → 做法 → 测量 → 前置过关线），在见第一位测试者之前先锁定数字红线${cite}。请先写下：测几位不熟的同学里，至少几位独立走通、几位愿留联系方式才算过关？`;
+    const meta: ExplainModelMeta = {
+      stuck_point_id: sp?.id ?? spId,
+      hint_level: nextLvl,
+      card_ids: passBarCard ? [passBarCard.id] : [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // 3.3 D9 虚荣指标（100 人点赞/口头夸好）vs 真付费与 72h 回执
+  if (/(点赞|口头夸|都夸好|不用.*回执|72h\s*回执|虚荣指标)/i.test(msg)) {
+    const nextLvl = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
+    const text =
+      "朋友圈点赞和口头夸好属于典型的「虚荣指标」——点个赞不用花钱也不费事，不能证明真实付费意愿。真正可行动的证据是：对方愿不愿意完成小额真付费、留具体预约，并签回 72h 受访者确认回执。你打算挑哪 3 位非好友同学做一次带价格的真实测试？";
+    const meta: ExplainModelMeta = {
+      stuck_point_id: sp?.id ?? spId,
+      hint_level: nextLvl,
+      card_ids: [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
     };
     return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
   }
@@ -2159,6 +2222,12 @@ function deterministicReview(input: ReviewLlmInput): PreviewModelOutput {
       }
     } else {
       // 通用跨站（①/③/④/⑤/⑥ 站）量规维度评判：按 template_section_ids 填写完整度与真人证据数评估
+      const workText = JSON.stringify(work);
+      const hiddenCostBlindspot =
+        (dim.id === "pnl_accuracy" || dim.id === "honest_cost") &&
+        /(家里.*免费|算\s*0\s*元|0\s*元成本|时间.*免费|工时.*免费|不花钱|没算运费|忽略.*损耗|免费打印)/.test(
+          workText,
+        );
       const filledSections = (dim.template_section_ids || []).filter((sid) => {
         const val = work[sid];
         if (typeof val === "string") return val.trim().length >= 4;
@@ -2166,7 +2235,14 @@ function deterministicReview(input: ReviewLlmInput): PreviewModelOutput {
         return Boolean(val);
       }).length;
       const needed = Math.max(1, (dim.template_section_ids || []).length);
-      if (filledSections >= needed) {
+      if (hiddenCostBlindspot) {
+        quality = 1;
+        evidence = Math.min(realEvidenceCount >= 1 ? 1 : 0, 1) as 0 | 1 | 2;
+        reason = "存在隐性成本漏算（家里材料、履约工时、运费、开模或损耗不可按 0 元计）。";
+        missing.push(
+          "漏算隐性履约与时间成本（家里现成材料、打印运费、起订量损耗和个人工时不能算 0 元），请按 50 份规模重算并补真实查价证据",
+        );
+      } else if (filledSections >= needed) {
         quality = 3;
         evidence = realEvidenceCount >= 2 ? 2 : realEvidenceCount >= 1 ? 1 : 0;
         reason = `${dim.name}相关区块已填写完整。`;

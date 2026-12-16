@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,13 +10,14 @@ function resolveRepoRoot(): string {
   const candidates = [
     path.resolve(__dirname, "../../.."),
     path.resolve(__dirname, "../../../.."),
+    path.resolve(__dirname, "../.."),
     process.cwd(),
     path.resolve(process.cwd(), ".."),
   ];
   for (const dir of candidates) {
     if (
-      path.basename(dir) === "yw-neon" ||
-      path.basename(dir) === "yuandian-workbench"
+      fs.existsSync(path.join(dir, "contracts", "pb_schema.json")) &&
+      fs.existsSync(path.join(dir, "tutor", "package.json"))
     ) {
       return dir;
     }

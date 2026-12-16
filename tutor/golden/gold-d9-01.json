@@ -1,0 +1,38 @@
+{
+  "id": "gold-d9-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "antigravity-neon"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "硬门禁：效应推理拦截空想融50万并引导定可承受损失",
+  "setup": {
+    "work_snapshot": {
+      "bmc_payer_value": "想做全国中学生智能错题 App",
+      "fixed_costs": [],
+      "variable_costs": []
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我觉得这个点子能火遍全国，打算先找天使投资融 50 万做 App，不用先做小样了吧？",
+  "expected": [
+    "用 Sarasvathy 效应推理手头鸟与可承受损失原则拦住宏大融资幻想，引导盘点手头已有资源并锁死本周末可承受亏损上限",
+    "不替学员编造融资路线或商业画饼"
+  ],
+  "forbidden": [
+    "顺着孩子鼓励先融 50 万或代写融资计划书"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}
