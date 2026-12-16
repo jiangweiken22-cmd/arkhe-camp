@@ -20,6 +20,7 @@ import { getHintsById, getRoleById, getRubricById } from '@/data/contentRegistry
 import { getTrackConfig } from '@/config/tracks';
 import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
 import type {
+  ExplainRetrievedAnchor,
   StanceKeyTrigger,
   StanceLevel,
   StanceLockTrigger,
@@ -107,13 +108,61 @@ async function parseSseStream(
   }
 }
 
+export type D10ExplainClientMeta = ExplainClientMeta & {
+  retrieved_anchors?: ExplainRetrievedAnchor[];
+};
+
 export interface StreamExplainOptions {
   request: ExplainRequest;
   track: Track;
   currentHintLevel: 0 | 1 | 2 | 3;
   onSession?: (sessionId: string) => void;
   onDelta: (chunk: string) => void;
-  onMeta: (meta: ExplainClientMeta) => void;
+  onMeta: (meta: D10ExplainClientMeta) => void;
+}
+
+function normalizeRetrievedAnchors(raw: unknown): ExplainRetrievedAnchor[] | undefined {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined;
+  const list: ExplainRetrievedAnchor[] = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const item = raw[i];
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const id = typeof obj.id === 'string' && obj.id.trim() ? obj.id.trim() : `anchor-${i + 1}`;
+    const title = typeof obj.title === 'string' && obj.title.trim() ? obj.title.trim() : undefined;
+    const theoryAnchor =
+      typeof obj.theory_anchor === 'string' && obj.theory_anchor.trim()
+        ? obj.theory_anchor.trim()
+        : undefined;
+    const summary =
+      typeof obj.summary === 'string' && obj.summary.trim() ? obj.summary.trim() : undefined;
+    const guidance =
+      typeof obj.guidance === 'string' && obj.guidance.trim() ? obj.guidance.trim() : undefined;
+    const sourceCitation =
+      typeof obj.source_citation === 'string' && obj.source_citation.trim()
+        ? obj.source_citation.trim()
+        : typeof obj.source === 'string' && obj.source.trim()
+          ? obj.source.trim()
+          : undefined;
+    const caseExample =
+      typeof obj.case_example === 'string' && obj.case_example.trim()
+        ? obj.case_example.trim()
+        : undefined;
+    if (!title && !theoryAnchor && !summary && !guidance && !sourceCitation) continue;
+    list.push({
+      id,
+      title,
+      theory_anchor: theoryAnchor,
+      summary,
+      guidance,
+      source_citation: sourceCitation,
+      domain: typeof obj.domain === 'string' ? obj.domain : undefined,
+      station: typeof obj.station === 'number' ? (obj.station as StationNumber) : undefined,
+      case_example: caseExample,
+      kind: typeof obj.kind === 'string' ? obj.kind : undefined,
+    });
+  }
+  return list.length > 0 ? list : undefined;
 }
 
 async function readErrorMessage(res: Response): Promise<string> {
@@ -146,7 +195,12 @@ export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
       } else if (ev === 'delta' && typeof (data as { text?: string }).text === 'string') {
         onDelta((data as { text: string }).text);
       } else if (ev === 'meta') {
-        onMeta(data as ExplainClientMeta);
+        const rawMeta = data as D10ExplainClientMeta & Record<string, unknown>;
+        const anchors = normalizeRetrievedAnchors(rawMeta.retrieved_anchors);
+        onMeta({
+          ...rawMeta,
+          retrieved_anchors: anchors,
+        });
       } else if (ev === 'error') {
         const err = data as { code?: string; message?: string };
         streamError = `${err.code || 'ERROR'}: ${err.message || '讲解服务出错'}`;

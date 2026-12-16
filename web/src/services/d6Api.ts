@@ -1,3 +1,4 @@
+import type { StationNumber } from '@contracts/tutor-api';
 import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
 import { computePredictionScore } from '@/utils/predictionMath';
 import { validateSandboxHtml } from '@/data/d6Builtins';
@@ -1220,7 +1221,7 @@ export async function calibrateConsumerPanel(
   return (await res.json()) as PanelCalibrateResponse;
 }
 
-// ==================== D9: 导师台 RSI 自迭代教研雷达 API ====================
+// ==================== D9/D10: 导师台 RSI 自迭代教研雷达 API（v0.1 / v0.2 兼容） ====================
 
 export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
   let res: Response;
@@ -1238,13 +1239,7 @@ export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
     const detail = await parseErrorDetail(res, '获取 RSI 遥测摘要失败');
     throw new Error(detail);
   }
-  const raw = (await res.json()) as RsiTelemetrySummary & {
-    default_signal_snapshot?: {
-      total_signals_analyzed?: number;
-      clusters?: unknown[];
-      proposal_count?: number;
-    };
-  };
+  const raw = (await res.json()) as RsiTelemetrySummary;
   return {
     ...raw,
     total_signals:
@@ -1255,12 +1250,17 @@ export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
       typeof raw.pending_clusters === 'number'
         ? raw.pending_clusters
         : raw.default_signal_snapshot?.clusters?.length ?? 0,
+    coverage_gaps: Array.isArray(raw.coverage_gaps) ? raw.coverage_gaps : undefined,
+    source_citations: Array.isArray(raw.source_citations) ? raw.source_citations : undefined,
   };
 }
 
 export async function runRsiHarvest(payload?: {
   min_cluster_count?: number;
   max_proposals?: number;
+  target_station?: StationNumber;
+  focus_stations?: StationNumber[];
+  include_external_sources?: boolean;
 }): Promise<RsiHarvestResponse> {
   let res: Response;
   try {
@@ -1284,6 +1284,8 @@ export async function runRsiHarvest(payload?: {
     clusters: Array.isArray(data.clusters) ? data.clusters : [],
     proposals: Array.isArray(data.proposals) ? data.proposals : [],
     golden_candidates: Array.isArray(data.golden_candidates) ? data.golden_candidates : [],
+    coverage_gaps: Array.isArray(data.coverage_gaps) ? data.coverage_gaps : undefined,
+    source_citations: Array.isArray(data.source_citations) ? data.source_citations : undefined,
   };
 }
 

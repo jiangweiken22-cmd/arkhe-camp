@@ -7,6 +7,7 @@ import type {
   EvidenceItem,
   EvidenceReceiptRecord,
   ExplainMessage,
+  ExplainRetrievedAnchor,
   KnowledgeCardData,
   PanelRunRecord,
   PredictionRecord,
@@ -58,7 +59,12 @@ export interface WorkbenchPageProps {
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onExplainSessionId?: (sessionId: string) => void;
   onAppendExplain: (msg: ExplainMessage) => void;
-  onUpdateExplainText: (msgId: string, text: string, cardIds?: string[]) => void;
+  onUpdateExplainText: (
+    msgId: string,
+    text: string,
+    cardIds?: string[],
+    retrievedAnchors?: ExplainRetrievedAnchor[],
+  ) => void;
   onHintLevelChange: (lvl: 0 | 1 | 2 | 3) => void;
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;

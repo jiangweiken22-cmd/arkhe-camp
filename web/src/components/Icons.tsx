@@ -241,3 +241,16 @@ export const IconRefresh: React.FC<IconProps> = ({ size, className }) => (
     <path d="M21 4v4h-4" />
   </svg>
 );
+
+export const IconBook: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z" />
+    <path d="M8 7h8M8 11h6" />
+  </svg>
+);
+
+export const IconChevronDown: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);

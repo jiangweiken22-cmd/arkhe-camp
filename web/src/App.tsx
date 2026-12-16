@@ -1631,11 +1631,18 @@ export const App: React.FC = () => {
                   [currentProject.id]: [...(prev[currentProject.id] ?? []), msg],
                 }))
               }
-              onUpdateExplainText={(msgId, text, cardIds) =>
+              onUpdateExplainText={(msgId, text, cardIds, retrievedAnchors) =>
                 setExplainByProject((prev) => ({
                   ...prev,
                   [currentProject.id]: (prev[currentProject.id] ?? []).map((m) =>
-                    m.id === msgId ? { ...m, text, card_ids: cardIds ?? m.card_ids } : m,
+                    m.id === msgId
+                      ? {
+                          ...m,
+                          text,
+                          card_ids: cardIds ?? m.card_ids,
+                          retrieved_anchors: retrievedAnchors ?? m.retrieved_anchors,
+                        }
+                      : m,
                   ),
                 }))
               }
