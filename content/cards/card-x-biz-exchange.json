@@ -1,0 +1,51 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "deepseek-flash",
+    "antigravity-neon"
+  ],
+  "id": "card-x-biz-exchange",
+  "title": "生意就是双向交换",
+  "summary": "两边都比交换前更划算才叫生意；单方施舍是捐款，单方吃亏撑不久。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    1,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "生意说白了是一次双向交换：你帮对方省下时间、减少麻烦，对方用钱、时间或资源跟你换，换完两边都觉得比交换前更划算。\n\n单方施舍叫捐款，不是商业闭环；只对你有利、对方觉得亏，他转身就走；只对他有利、你一直倒贴，你也撑不了两周。\n\n动工前先写透两句：我帮谁减掉了什么麻烦？对方为什么心甘情愿掏钱换？",
+  "key_points": [
+    "两边都比交换前更划算才叫生意",
+    "单方施舍是捐款，单方倒贴撑不久",
+    "先写透：帮谁减麻烦？他为何肯换？"
+  ],
+  "do_it": {
+    "text": "用一句话写出你的双向交换：帮谁解决什么麻烦，对方拿什么跟你换。",
+    "produces": "一句话写清双方各得什么、为何两边都更划算",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把这句双向交换念给 1 位真实目标对象，问他愿不愿意这样换。",
+    "pass_signal": "一字不改记下他的原话反应：说愿意、说犹豫、说不换或反问条件都照实记录。"
+  },
+  "example": {
+    "bad": "我做的手工卡片特别好看，大家应该支持我买一张",
+    "good": "帮校运会拍糊照片的同学：赛后 10 分钟拿到精修原图，每张收 3 元，我练手赚材料费、他省去重拍麻烦"
+  },
+  "related_cards": [
+    "card-s5-who-pays",
+    "card-s5-price-anchor"
+  ]
+}

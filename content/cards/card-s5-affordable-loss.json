@@ -1,0 +1,52 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "id": "card-s5-affordable-loss",
+  "title": "可承受损失：先锁止损线",
+  "summary": "出门试卖前别赌能赚多少，先写死本次实验最多亏得起多少零花钱和几小时。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "没真卖过之前，猜「以后能赚几千块」大多是自己哄自己。更稳的做法反过来算：如果这次实验彻底没人买单，我最多亏得起多少零花钱、花得起几小时，且完全不影响正常学习生活？\n\n这就是「可承受损失」底线。比如锁死首轮只投 20 元材料费和 3 小时，只做 5 份最小样品去试卖，绝不一口气囤 100 份货压在床底。\n\n把最坏结果提前关进安全底线内，你反而敢大胆去找陌生人要真实反馈。",
+  "key_points": [
+    "不猜能赚多少，先算最坏情况自己亏得起多少",
+    "同时锁死金钱上限与时间上限，绝不盲目批量囤货",
+    "守住止损底线后放手实测，花小代价换真反馈"
+  ],
+  "do_it": {
+    "text": "为下一轮试卖或打样写下金钱上限、时间上限和最大备货量，标出超线即停动作。",
+    "produces": "一张本次试错的止损底线卡（金额、时间与备货上限）",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "拿当前预计材料花费对比你的零花钱止损线，复算是否超线。",
+    "pass_signal": "写出预计花费与止损上限的差额算式；超线则写明缩减件数方案，未超线也照实记录。"
+  },
+  "example": {
+    "bad": "我觉得肯定大卖，先掏 300 元一次定制 100 个校园徽章",
+    "good": "锁死首轮止损线 25 元和 2 小时，先手做 5 个样品去校门口试卖，看真实反应再决定是否加印"
+  },
+  "related_cards": [
+    "card-s5-hidden-costs",
+    "card-s1-bird-in-hand",
+    "card-s4-test-and-learning-card"
+  ]
+}

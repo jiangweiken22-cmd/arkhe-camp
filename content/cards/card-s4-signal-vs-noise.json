@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "deepseek-flash"
   ],
@@ -29,7 +29,7 @@
   "do_it": {
     "text": "把试用反馈列成表，圈出被 2 位以上试用者同时踩中的卡点。",
     "produces": "一份带人数的必改项清单",
-    "target_section_id": "observed_behavior",
+    "target_section_id": "trials",
     "tool": null,
     "minutes": 12
   },

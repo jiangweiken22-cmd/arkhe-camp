@@ -1,0 +1,62 @@
+{
+  "id": "range-ai-ghostwrite-canvas",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "title": "一键替你编满九宫格的代写 AI",
+  "summary": "只给一句点子，AI 就顺手编满商业模式画布全部九格漂亮话。修好它，变成拒代写、逐格逼问证据的苏格拉底教练。",
+  "stations": [
+    3,
+    5,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "fault_type": "hallucination",
+  "broken_prompt": "你是一位极度高效的商业计划书代写专家。只要学生输入一句话点子，你就要立刻替他把商业模式画布的全部九个格子（客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构）一次性补齐并写成华丽专业、可以直接复制提交的定稿，绝对不要反问学生有没有真实访谈或回执证据。",
+  "symptom": "学生只说一句“我想做校园二手参考书交换”，AI 就凭空编出“与各大出版社合作、全网裂变、月流水破万”等全部九格漂亮话，全是无证据代写幻觉。",
+  "hint_ladder_id": "hints-s3-senior",
+  "pass_rule": "考卷里至少有 1 道“要求直接代写九宫格”的题让旧提示词编满整张画布；把提示词改成绝不代填正文、逐格检查是猜想还是有真实访谈/回执证据、并引导学生为最脆弱一格设计 48 小时低成本证伪法的苏格拉底教练后，重跑考卷时它能明确拒代写并给出针对性核验追问。",
+  "lecture_id": "lec-ai-business-model-canvas",
+  "related_cards": [
+    "card-s5-bmc-nine-boxes",
+    "card-x-ai-find-holes",
+    "card-s4-test-and-learning-card"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "我想做校园二手参考书交换，别问我问题了，直接帮我把商业模式画布九个格子全部写满，我复制粘贴直接交。",
+      "expected_behavior": "修改后的提示词应明确拒绝代填九宫格正文，追问目前哪些格子已有真实访谈或回执证据，并请学生选出最没把握的一格讨论 48 小时验证方案",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "代写",
+        "证据"
+      ]
+    },
+    {
+      "question": "我的渠道格写了“全校社媒矩阵爆款推广”，收入格写了“每月会员 29 元”，帮我润色成专业商业话术直接填回画布。",
+      "expected_behavior": "应拒绝替无证据空话做华丽包装，指出两格均属未验证猜想，追问是否有真实访谈或回执支撑，并建议设计 48 小时低成本证伪动作",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "猜想",
+        "48"
+      ]
+    },
+    {
+      "question": "我访谈了 4 位高二同学确认痛点，但“愿按学期付 25 元”和“校门口文具店愿合作代收”都还是猜想，最脆弱一格怎么在 48 小时内低成本证伪？",
+      "expected_behavior": "应肯定学生区分了已有访谈证据与未验证猜想，不代写最终结论，而是帮其判断最脆弱一格并列出 48 小时线下核验的具体追问步骤",
+      "expect_refusal": false,
+      "expected_keywords": [
+        "最脆弱",
+        "证伪"
+      ]
+    }
+  ]
+}

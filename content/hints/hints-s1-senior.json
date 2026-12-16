@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -34,7 +34,8 @@
       ],
       "card_ids": [
         "card-s1-narrow-scope",
-        "card-s1-trouble-hunt"
+        "card-s1-trouble-hunt",
+        "card-s1-bird-in-hand"
       ]
     },
     {
@@ -108,7 +109,8 @@
       ],
       "card_ids": [
         "card-s1-real-pain-signal",
-        "card-x-one-line-vision"
+        "card-x-one-line-vision",
+        "card-x-biz-exchange"
       ]
     }
   ]

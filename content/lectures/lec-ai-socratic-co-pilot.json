@@ -1,0 +1,74 @@
+{
+  "id": "lec-ai-socratic-co-pilot",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-16",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "title": "把 AI 当磨刀石，不当替身",
+  "summary": "3 幕立住人机协作边界：拒绝让 AI 一键代写方案，训练它当追问漏洞的陪练，并用现实观察反向纠偏 AI。",
+  "stations": [
+    2,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-vanity-metrics-trap",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "为什么让 AI 当替身会废掉自己",
+      "narration": "让 AI 一键替你写完调研、方案和台词，表面省事，其实最坑：你交出去的是它编的漂亮话，真站到用户或评委面前，只要被追问一句细节就会当场卡壳。AI 只能当磨刀石，主意和判断必须留在你脑子里。",
+      "classmate_question": "可 AI 写得比我通顺多了，直接照抄一段交上去不行吗？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "同一课题并排跑两版：一侧让 AI 直接代写完整方案，另一侧要求“禁止代写，只提 3 个帮我理清漏洞的追问”。"
+      },
+      "check": {
+        "text": "对比两版输出，看哪一侧让你自己说出了能马上去现场核验的具体想法。",
+        "pass_signal": "写出两版输出的 2 处核心差别，并记录 1 个靠自己回答 AI 追问后冒出来的真实想法。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "把 AI 调教成追问漏洞的陪练",
+      "narration": "好陪练不替你答题，而是专挑你逻辑里跳步的地方。在提示词里写明三条规矩：绝不代写正文、每次只问 1 个最扎心的问题、要求我必须拿出真实观察或数字才能过关。",
+      "classmate_question": "如果 AI 还是忍不住帮我把整段方案写出来了怎么办？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "写一份“挑刺陪练”提示词：明确禁止代写正文，每次只追问 1 个证据漏洞或假设盲区。"
+      },
+      "check": {
+        "text": "拿你手头的半成品草稿测试这份提示词，检查它是否守住“只问不代写”红线。",
+        "pass_signal": "记下 AI 提出的至少 2 个追问及你的回答；若它仍偷偷代写，照实记下并补强禁止约束。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "拿现实观察反向纠偏 AI 的盲区",
+      "narration": "AI 没去过你们学校食堂，也没见过雨天挤成一团的伞架，它提出的建议照样会出错。带着它的追问去现场看真人怎么做，再用你亲眼拍到的事实回来反驳 AI，你才是项目的总导演。",
+      "classmate_question": "AI 读过那么多资料，我亲眼看到的现场小事真的能反驳它吗？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "用你亲眼观察到的 1 条现场事实写一道考题，测试 AI 是会盲目捧场还是能分清虚荣点赞与真实行动。"
+      },
+      "check": {
+        "text": "核对你的现实观察与 AI 原始猜测的差异，并运行考卷复核。",
+        "pass_signal": "写出 1 条“AI 原本怎么猜、现实其实是怎样”的对比记录并完成考卷测试；证实或纠偏都算过关。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-is-not-user",
+    "card-x-ai-find-holes",
+    "card-s4-test-and-learning-card"
+  ]
+}

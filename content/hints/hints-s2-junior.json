@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5"
   ],
@@ -35,7 +35,8 @@
       ],
       "card_ids": [
         "card-s2-who-to-ask",
-        "card-s2-ask-strangers"
+        "card-s2-ask-strangers",
+        "card-s2-interview-flow"
       ]
     },
     {
@@ -87,7 +88,8 @@
       ],
       "card_ids": [
         "card-s2-record-quotes",
-        "card-x-ai-transcribe"
+        "card-x-ai-transcribe",
+        "card-x-one-sentence-insight"
       ]
     },
     {

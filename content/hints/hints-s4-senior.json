@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -34,6 +34,7 @@
       ],
       "card_ids": [
         "card-s4-set-pass-bar",
+        "card-s4-test-and-learning-card",
         "card-x-ai-find-holes",
         "card-s4-consumer-sandbox"
       ]
@@ -112,7 +113,8 @@
       ],
       "card_ids": [
         "card-s4-when-to-loop",
-        "card-s4-signal-vs-noise"
+        "card-s4-signal-vs-noise",
+        "card-s5-affordable-loss"
       ]
     }
   ]

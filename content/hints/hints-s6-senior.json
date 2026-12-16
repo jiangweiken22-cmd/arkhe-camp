@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "authors": [
     "opus5.5",
     "antigravity-neon"
@@ -61,6 +61,7 @@
       ],
       "card_ids": [
         "card-x-opening-hook",
+        "card-s6-canvas-pitch",
         "card-s6-evidence-in-pitch",
         "card-x-slide-less-words"
       ]
