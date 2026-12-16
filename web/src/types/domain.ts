@@ -165,6 +165,20 @@ export interface SubmissionRecord {
   feedbacks: MentorFeedbackRecord[];
 }
 
+export interface ExplainRetrievedAnchor {
+  id: string;
+  title?: string;
+  theory_anchor?: string;
+  summary?: string;
+  guidance?: string;
+  source_citation?: string;
+  source?: string;
+  domain?: string;
+  station?: StationNumber;
+  case_example?: string;
+  kind?: 'theory' | 'case' | 'card' | 'framework' | string;
+}
+
 export interface ExplainMessage {
   id: string;
   role: 'kid' | 'ai_mentor' | 'human_mentor';
@@ -172,6 +186,7 @@ export interface ExplainMessage {
   text: string;
   hint_level?: 0 | 1 | 2 | 3;
   card_ids?: string[];
+  retrieved_anchors?: ExplainRetrievedAnchor[];
   images?: string[];
   created_at: string;
 }
@@ -823,7 +838,69 @@ export interface BmcCanvasState {
   updated_at: string;
 }
 
-// ==================== D9: 导师台 RSI 自迭代教研雷达 ====================
+// ==================== D9/D10: 导师台 RSI 自迭代教研雷达（v0.1 / v0.2 全源进化兼容） ====================
+
+export interface RsiDataSourceEntry {
+  id?: string;
+  name?: string;
+  label?: string;
+  kind?: string;
+  count?: number;
+  status?: 'active' | 'live' | 'ready' | 'fallback' | 'empty' | 'standby' | string;
+  detail?: string;
+}
+
+export type RsiDataSourcesUsed =
+  | string[]
+  | RsiDataSourceEntry[]
+  | Record<string, number | string | boolean | RsiDataSourceEntry>;
+
+export interface RsiCoverageGapItem {
+  station: StationNumber;
+  station_name?: string;
+  card_count?: number;
+  case_count?: number;
+  range_count?: number;
+  signal_count?: number;
+  cluster_count?: number;
+  coverage_score?: number;
+  status?: 'thin' | 'gap' | 'adequate' | 'strong' | string;
+  is_thin?: boolean;
+  gap_reason?: string;
+  missing_topics?: string[];
+  recommended_sources?: string[];
+}
+
+export type RsiSourceCitation =
+  | string
+  | {
+      id?: string;
+      title?: string;
+      label?: string;
+      source?: string;
+      author?: string;
+      institution?: string;
+      category?: string;
+      url?: string;
+      note?: string;
+    };
+
+export interface RsiPrecisionBenchmark {
+  before_score?: number;
+  after_score?: number;
+  delta?: number;
+  delta_pct?: number;
+  net_gain?: number;
+  before_precision?: number;
+  after_precision?: number;
+  golden_regression_count?: number;
+  golden_zero_regression?: boolean;
+  golden_pass_rate?: number;
+  sample_size?: number;
+  metric_label?: string;
+  status?: 'passed' | 'improved' | 'gated' | 'pending' | string;
+  summary?: string;
+}
 
 export interface RsiTelemetrySummary {
   ok: boolean;
@@ -833,6 +910,27 @@ export interface RsiTelemetrySummary {
   last_harvest_at?: string | null;
   safety_invariant?: string;
   signals_by_station?: Record<string, number>;
+  golden_baseline?: {
+    total_cases?: number;
+    d9_academic_cases?: number;
+    pass_gate_min_rate?: number;
+  };
+  content_inventory?: {
+    cards?: number;
+    ranges?: number;
+    roles?: number;
+    hints?: number;
+    rubrics?: number;
+  };
+  default_signal_snapshot?: {
+    total_signals_analyzed?: number;
+    clusters?: RsiHarvestCluster[];
+    proposal_count?: number;
+  };
+  data_sources_used?: RsiDataSourcesUsed;
+  coverage_gaps?: RsiCoverageGapItem[];
+  precision_benchmark?: RsiPrecisionBenchmark;
+  source_citations?: RsiSourceCitation[];
 }
 
 export interface RsiHarvestCluster {
@@ -855,6 +953,9 @@ export interface RsiHarvestProposal {
   reflexion_diagnosis: string;
   draft_json: Record<string, unknown>;
   human_gate_required: boolean;
+  source_citations?: RsiSourceCitation[];
+  precision_benchmark?: RsiPrecisionBenchmark;
+  data_sources_used?: RsiDataSourcesUsed;
 }
 
 export interface RsiHarvestResponse {
@@ -865,4 +966,8 @@ export interface RsiHarvestResponse {
   proposals: RsiHarvestProposal[];
   golden_candidates: Array<Record<string, unknown>>;
   safety_invariant: string;
+  data_sources_used?: RsiDataSourcesUsed;
+  coverage_gaps?: RsiCoverageGapItem[];
+  source_citations?: RsiSourceCitation[];
+  precision_benchmark?: RsiPrecisionBenchmark;
 }

@@ -79,6 +79,17 @@ export interface BusinessCanvasTrackConfig {
   blocks: BmcBlockConfig[];
 }
 
+export interface MentorAnchorsTrackConfig {
+  sectionTitle: string;
+  toggleExpandLabel: string;
+  toggleCollapseLabel: string;
+  sourcePrefix: string;
+  theoryBadgeLabel: string;
+  caseBadgeLabel: string;
+  countSuffix: string;
+  helperHint: string;
+}
+
 export interface TrackConfig {
   id: `track-${Track}`;
   track: Track;
@@ -162,6 +173,7 @@ export interface TrackConfig {
   };
   consumerSandbox: ConsumerSandboxTrackConfig;
   businessCanvas: BusinessCanvasTrackConfig;
+  mentorAnchors: MentorAnchorsTrackConfig;
   prompts: {
     explain: string;
     roleplay: string;
@@ -346,6 +358,16 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
           hasAffordableLoss: true,
         },
       ],
+    },
+    mentorAnchors: {
+      sectionTitle: '小锦囊来源',
+      toggleExpandLabel: '展开本轮小锦囊来源',
+      toggleCollapseLabel: '收起小锦囊来源',
+      sourcePrefix: '灵感出处',
+      theoryBadgeLabel: '好方法锦囊',
+      caseBadgeLabel: '真实小案例',
+      countSuffix: '条参考',
+      helperHint: '这些方法来自大家反复验证过的好做法，点开就能看到灵感出处。',
     },
     prompts: {
       explain: 'prompt-explain',
@@ -636,6 +658,16 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
           gridArea: 'rev',
         },
       ],
+    },
+    mentorAnchors: {
+      sectionTitle: '经管与教研理论依据',
+      toggleExpandLabel: '展开本轮教研与经管依据',
+      toggleCollapseLabel: '收起教研与经管依据',
+      sourcePrefix: '理论/案例出处',
+      theoryBadgeLabel: '教研与经管理论',
+      caseBadgeLabel: '微创业案例',
+      countSuffix: '条依据',
+      helperHint: '以下教研框架与真实案例支撑本轮苏格拉底追问，帮助将下一步行动对齐可证伪方法论。',
     },
     prompts: {
       explain: 'prompt-explain',

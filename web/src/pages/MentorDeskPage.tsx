@@ -748,6 +748,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
         <Suspense fallback={<WarmPaperSkeleton label="正在加载 RSI 自迭代教研雷达…" />}>
           <RsiIterationPane
             mentorName={mentorName}
+            contentItems={contentItems}
             onAdoptProposal={async (proposal) => {
               if (!onAdoptRsiProposal) {
                 throw new Error('当前页面未接入待审内容写入通道');

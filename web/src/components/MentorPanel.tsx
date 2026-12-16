@@ -5,15 +5,18 @@ import { streamExplain } from '@/services/tutorApi';
 import type {
   BuildBenchZone,
   ExplainMessage,
+  ExplainRetrievedAnchor,
   KnowledgeCardData,
   PredictionRecord,
   RealPersonTwin,
   SubmissionRecord,
 } from '@/types/domain';
 import {
+  IconBook,
   IconBrandMark,
   IconCard,
   IconChat,
+  IconChevronDown,
   IconClose,
   IconHand,
   IconSend,
@@ -54,7 +57,12 @@ export interface MentorPanelProps {
   onChangeTab: (tab: MentorTab) => void;
   onExplainSessionId?: (sessionId: string) => void;
   onAppendMessage: (msg: ExplainMessage) => void;
-  onUpdateMessageText: (msgId: string, text: string, cardIds?: string[]) => void;
+  onUpdateMessageText: (
+    msgId: string,
+    text: string,
+    cardIds?: string[],
+    retrievedAnchors?: ExplainRetrievedAnchor[],
+  ) => void;
   onHintLevelChange: (level: 0 | 1 | 2 | 3) => void;
   onGoDoIt: (sectionId: string | undefined, card: KnowledgeCardData) => void;
   onOpenBuildBench?: (zone: BuildBenchZone, card: KnowledgeCardData) => void;
@@ -98,9 +106,11 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const [streaming, setStreaming] = useState(false);
   const [explainError, setExplainError] = useState<string | null>(null);
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+  const [expandedAnchorsByMsg, setExpandedAnchorsByMsg] = useState<Record<string, boolean>>({});
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [raiseNote, setRaiseNote] = useState('');
 
+  const anchorsCfg = trackConfig.mentorAnchors;
   const stationCfg =
     trackConfig.stations.find((s) => s.station === station) ?? trackConfig.stations[1];
   const roleId = stationCfg.role_ids[0] ?? 'role-s2-polite-user';
@@ -185,7 +195,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
         },
         onMeta: (meta) => {
           onHintLevelChange(meta.hint_level);
-          onUpdateMessageText(aiId, acc, meta.card_ids);
+          onUpdateMessageText(aiId, acc, meta.card_ids, meta.retrieved_anchors);
         },
       });
     } catch (err) {
@@ -291,40 +301,131 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
 
             {/* 对话列表 */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={
-                    m.role === 'kid'
-                      ? 'bubble bubble-kid'
-                      : m.role === 'human_mentor'
-                        ? 'bubble bubble-human'
-                        : 'bubble bubble-ai'
-                  }
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-                    <span className="xs muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      {m.role === 'ai_mentor' && <IconBrandMark size={14} />}
-                      {m.role === 'human_mentor' ? (
-                        <>
-                          <strong>{m.author_name || '真人导师'}</strong>
-                          <span className="chip" style={{ padding: '0 6px' }}>
-                            真人
+              {messages.map((m) => {
+                const anchors =
+                  m.role === 'ai_mentor' && Array.isArray(m.retrieved_anchors)
+                    ? m.retrieved_anchors
+                    : [];
+                const anchorsExpanded = Boolean(expandedAnchorsByMsg[m.id]);
+                return (
+                  <div
+                    key={m.id}
+                    className={
+                      m.role === 'kid'
+                        ? 'bubble bubble-kid'
+                        : m.role === 'human_mentor'
+                          ? 'bubble bubble-human'
+                          : 'bubble bubble-ai'
+                    }
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                      <span className="xs muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        {m.role === 'ai_mentor' && <IconBrandMark size={14} />}
+                        {m.role === 'human_mentor' ? (
+                          <>
+                            <strong>{m.author_name || '真人导师'}</strong>
+                            <span className="chip" style={{ padding: '0 6px' }}>
+                              真人
+                            </span>
+                          </>
+                        ) : m.role === 'ai_mentor' ? (
+                          'AI 导师 · 源点'
+                        ) : (
+                          '我'
+                        )}
+                      </span>
+                      <span className="xs weak num">{m.created_at}</span>
+                    </div>
+                    <div style={{ whiteSpace: 'pre-line' }}>
+                      {m.text ? renderMessageWithCardCitations(m.text) : '正在思考……'}
+                    </div>
+                    {anchors.length > 0 && (
+                      <div className="mentor-anchors-strip" data-testid={`mentor-anchors-${m.id}`}>
+                        <button
+                          type="button"
+                          className={`mentor-anchors-toggle ${anchorsExpanded ? 'is-open' : ''}`}
+                          aria-expanded={anchorsExpanded}
+                          aria-label={
+                            anchorsExpanded
+                              ? anchorsCfg.toggleCollapseLabel
+                              : anchorsCfg.toggleExpandLabel
+                          }
+                          onClick={() =>
+                            setExpandedAnchorsByMsg((prev) => ({
+                              ...prev,
+                              [m.id]: !prev[m.id],
+                            }))
+                          }
+                          data-testid={`mentor-anchors-toggle-${m.id}`}
+                        >
+                          <span className="mentor-anchors-toggle-main">
+                            <IconBook size={13} />
+                            <span>{anchorsCfg.sectionTitle}</span>
+                            <span className="mentor-anchors-count num">
+                              {anchors.length} {anchorsCfg.countSuffix}
+                            </span>
                           </span>
-                        </>
-                      ) : m.role === 'ai_mentor' ? (
-                        'AI 导师 · 源点'
-                      ) : (
-                        '我'
-                      )}
-                    </span>
-                    <span className="xs weak num">{m.created_at}</span>
+                          <IconChevronDown size={14} className="mentor-anchors-chevron" />
+                        </button>
+
+                        {anchorsExpanded && (
+                          <div
+                            className="mentor-anchors-body"
+                            data-testid={`mentor-anchors-list-${m.id}`}
+                          >
+                            <p className="xs muted mentor-anchors-hint">{anchorsCfg.helperHint}</p>
+                            <ul className="mentor-anchors-list">
+                              {anchors.map((anchor, idx) => {
+                                const heading = anchor.title || anchor.theory_anchor || anchor.id;
+                                const detailText =
+                                  anchor.summary || anchor.guidance || anchor.case_example || '';
+                                const citation = anchor.source_citation || anchor.source;
+                                const isCase =
+                                  anchor.kind === 'case' ||
+                                  Boolean(anchor.case_example && !anchor.theory_anchor);
+                                const matchedCard = cards.find((c) => c.id === anchor.id);
+                                return (
+                                  <li key={`${anchor.id}-${idx}`} className="mentor-anchor-item">
+                                    <div className="mentor-anchor-head">
+                                      <span className="mentor-anchor-tag">
+                                        {isCase
+                                          ? anchorsCfg.caseBadgeLabel
+                                          : anchorsCfg.theoryBadgeLabel}
+                                      </span>
+                                      <strong className="mentor-anchor-title">{heading}</strong>
+                                      {matchedCard && (
+                                        <button
+                                          type="button"
+                                          className="card-cite-btn"
+                                          onClick={() => openCardById(matchedCard.id)}
+                                        >
+                                          <IconCard size={12} />
+                                          查看卡
+                                        </button>
+                                      )}
+                                    </div>
+                                    {detailText && (
+                                      <p className="mentor-anchor-summary">{detailText}</p>
+                                    )}
+                                    {citation && (
+                                      <div className="mentor-anchor-citation">
+                                        <span className="mentor-anchor-source-label">
+                                          {anchorsCfg.sourcePrefix}：
+                                        </span>
+                                        <span>{citation}</span>
+                                      </div>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  <div style={{ whiteSpace: 'pre-line' }}>
-                    {m.text ? renderMessageWithCardCitations(m.text) : '正在思考……'}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
