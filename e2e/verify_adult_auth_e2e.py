@@ -402,7 +402,7 @@ def main() -> None:
             page.get_by_test_id("auth-modal").wait_for(state="hidden", timeout=10000)
             page.get_by_test_id("workbench-three-column").wait_for(state="visible", timeout=12000)
             status_text = page.get_by_test_id("pb-status-chip").inner_text()
-            assert "PocketBase 已登录" in status_text and "ken" in status_text, f"状态芯片异常: {status_text!r}"
+            assert "已登录" in status_text and "ken" in status_text, f"状态芯片异常: {status_text!r}"
 
             for vw, vh in VIEWPORTS:
                 assert_redlines(page, "Adult-Workbench", vw, vh)

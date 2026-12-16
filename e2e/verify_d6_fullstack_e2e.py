@@ -293,7 +293,25 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=137 valid=137 rejected=0" in imp.stdout, f"137 份内容导入异常: {imp.stdout}"
+        content_files = sorted((REPO_ROOT / "content").rglob("*.json"))
+        expected_total = len(content_files)
+        keep_unpublished = {
+            "card-s2-review-pending",
+            "card-s2-draft-missing-gate",
+            "lec-ai-role-split",
+            "range-ai-vague-prompt",
+            "lec-ai-consumer-sandbox",
+            "range-ai-fake-market-praise",
+        }
+        expected_published = sum(
+            1
+            for fp in content_files
+            for obj in [json.loads(fp.read_text(encoding="utf-8"))]
+            if obj.get("status") in ("reviewed", "published") and obj.get("id") not in keep_unpublished
+        )
+        assert f"total={expected_total} valid={expected_total} rejected=0" in imp.stdout, (
+            f"{expected_total} 份内容导入异常: {imp.stdout}"
+        )
 
         seed_out = subprocess.run(
             ["python3", str(REPO_ROOT / "server/seed.py"), "--pb-url", pb_url],
@@ -301,7 +319,9 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "published_content=133" in seed_out.stdout, f"seed 发布数量异常: {seed_out.stdout}"
+        assert f"published_content={expected_published}" in seed_out.stdout, (
+            f"seed 发布数量异常（期望 {expected_published}）: {seed_out.stdout}"
+        )
 
         tutor_log = open(tmp_dir / "tutor.log", "w", encoding="utf-8")
         logs.append(tutor_log)

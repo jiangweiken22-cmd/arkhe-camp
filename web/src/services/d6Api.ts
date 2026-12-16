@@ -1238,7 +1238,24 @@ export async function fetchRsiTelemetry(): Promise<RsiTelemetrySummary> {
     const detail = await parseErrorDetail(res, '获取 RSI 遥测摘要失败');
     throw new Error(detail);
   }
-  return (await res.json()) as RsiTelemetrySummary;
+  const raw = (await res.json()) as RsiTelemetrySummary & {
+    default_signal_snapshot?: {
+      total_signals_analyzed?: number;
+      clusters?: unknown[];
+      proposal_count?: number;
+    };
+  };
+  return {
+    ...raw,
+    total_signals:
+      typeof raw.total_signals === 'number'
+        ? raw.total_signals
+        : raw.default_signal_snapshot?.total_signals_analyzed ?? 0,
+    pending_clusters:
+      typeof raw.pending_clusters === 'number'
+        ? raw.pending_clusters
+        : raw.default_signal_snapshot?.clusters?.length ?? 0,
+  };
 }
 
 export async function runRsiHarvest(payload?: {

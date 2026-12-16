@@ -633,7 +633,7 @@ content_items = base(
     (
         f'(@request.auth.id != "" && status = "published") || {STAFF}',
         f'(@request.auth.id != "" && status = "published") || {STAFF}',
-        ADMIN,
+        f'({MENTOR} && (@request.body.status = "draft" || @request.body.status = "reviewed")) || {ADMIN}',
         (
             f"({MENTOR} && {unchanged('content_id', 'content_type', 'version', 'locale', 'payload', 'authors', 'publish_gate_ok')}"
             f' && (@request.body.status != "published" || publish_gate_ok = true))'

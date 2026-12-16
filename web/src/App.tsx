@@ -1268,10 +1268,16 @@ export const App: React.FC = () => {
         title,
         summary,
         domain: (draft.domain as KnowledgeCardData['domain']) || 'business',
-        strand: (draft.strand as KnowledgeCardData['strand']) || 'biz_thread',
+        strand:
+          draft.strand === 'main' || draft.strand === 'ai_thread' || draft.strand === 'aesthetics_thread'
+            ? draft.strand
+            : 'main',
         stations: [proposal.station],
         tracks,
-        difficulty: (draft.difficulty as KnowledgeCardData['difficulty']) || 'core',
+        difficulty:
+          draft.difficulty === 'intro' || draft.difficulty === 'advanced'
+            ? draft.difficulty
+            : 'intro',
         read_minutes: Number(draft.read_minutes || 2),
         body_md: String(draft.body_md || proposal.reflexion_diagnosis).slice(0, 280),
         key_points: Array.isArray(draft.key_points)
@@ -1322,7 +1328,9 @@ export const App: React.FC = () => {
       }
     }
 
-    setContentItems((prev) => [wrapper, ...prev.filter((i) => i.id !== wrapper.id)]);
+    const nextItems = [wrapper, ...contentItemsRef.current.filter((i) => i.id !== wrapper.id)];
+    contentItemsRef.current = nextItems;
+    setContentItems(nextItems);
     return wrapper;
   };
 

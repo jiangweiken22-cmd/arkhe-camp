@@ -44,6 +44,31 @@ ADMIN_PASS = "change-me-local"
 _NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
+KEEP_UNPUBLISHED_CONTENT_IDS = {
+    "card-s2-review-pending",
+    "card-s2-draft-missing-gate",
+    "lec-ai-role-split",
+    "range-ai-vague-prompt",
+    "lec-ai-consumer-sandbox",
+    "range-ai-fake-market-praise",
+}
+
+
+def compute_expected_content_counts(content_dir: Path) -> tuple[int, int]:
+    """动态扫描 content/ 下所有 JSON 资产与 seed.py 预期发布数（排除 draft 与预留待审定项）。"""
+    total = 0
+    non_draft = 0
+    kept_in_repo = 0
+    for fp in sorted(content_dir.rglob("*.json")):
+        obj = json.loads(fp.read_text(encoding="utf-8"))
+        total += 1
+        if obj.get("status") in ("reviewed", "published"):
+            non_draft += 1
+            if obj.get("id") in KEEP_UNPUBLISHED_CONTENT_IDS:
+                kept_in_repo += 1
+    return total, non_draft - kept_in_repo
+
+
 def find_pb_bin() -> str:
     for p in DEFAULT_PB_BINS:
         if p and Path(p).is_file():
@@ -208,8 +233,9 @@ def main() -> None:
         assert st in (200, 204), f"Schema import failed: {st} {res}"
         print(f"  [PASS] 导入 contracts/pb_schema.json 成功（{len(schema)} 个集合）")
 
-        # ==================== [1] 全六站 114 份真实内容 + lecture/range 导入与审定 ====================
-        print("\n=== [1] 全六站 114 份真实内容 + D6 lecture/range 导入与审定门禁 ===")
+        # ==================== [1] 全六站真实内容 + lecture/range 导入与审定 ====================
+        expected_total, expected_published = compute_expected_content_counts(REPO_ROOT / "content")
+        print(f"\n=== [1] 全六站 {expected_total} 份真实内容 + D6 lecture/range 导入与审定门禁 ===")
         imp = subprocess.run(
             [
                 "python3",
@@ -228,7 +254,8 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "total=137 valid=137 rejected=0" in imp.stdout, f"137 内容导入异常: {imp.stdout}"
+        expected_imp = f"total={expected_total} valid={expected_total} rejected=0"
+        assert expected_imp in imp.stdout, f"{expected_total} 内容导入异常 (期望 {expected_imp}): {imp.stdout}"
         print(" ", imp.stdout.strip())
 
         # 验证 lectures/ 与 ranges/ 幂等重复导入（用临时目录承载示例文件，不修改 repo content/）
@@ -264,7 +291,9 @@ def main() -> None:
             capture_output=True,
             text=True,
         )
-        assert "published_content=133" in seed_out.stdout, f"预期发布 133 份（137 份中保留 4 份 reviewed 供导师台审定）: {seed_out.stdout}"
+        assert f"published_content={expected_published}" in seed_out.stdout, (
+            f"预期发布 {expected_published} 份（{expected_total} 份中排除预留待审定项）: {seed_out.stdout}"
+        )
         print(" ", seed_out.stdout.splitlines()[0])
 
         # 启动真实 Node tutor 服务

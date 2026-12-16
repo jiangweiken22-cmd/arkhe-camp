@@ -298,7 +298,7 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
     mentor2, _ = mentors[1]
 
     # 2. 审定发布核心已导入的 content_items（保留 2 条种子卡 + 2 篇 reviewed 讲堂 + 2 个 reviewed 靶场供导师台审定发布测试）
-    all_content = pb_list(pb_url, "content_items", su_token, per_page=200)
+    all_content = pb_list(pb_url, "content_items", su_token, per_page=500)
     published_count = 0
     keep_unpublished = {
         "card-s2-review-pending",

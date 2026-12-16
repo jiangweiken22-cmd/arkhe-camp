@@ -2181,7 +2181,7 @@
     "system": false,
     "listRule": "(@request.auth.id != \"\" && status = \"published\") || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
     "viewRule": "(@request.auth.id != \"\" && status = \"published\") || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
-    "createRule": "@request.auth.role = \"admin\"",
+    "createRule": "(@request.auth.role = \"mentor\" && (@request.body.status = \"draft\" || @request.body.status = \"reviewed\")) || @request.auth.role = \"admin\"",
     "updateRule": "(@request.auth.role = \"mentor\" && @request.body.content_id:changed = false && @request.body.content_type:changed = false && @request.body.version:changed = false && @request.body.locale:changed = false && @request.body.payload:changed = false && @request.body.authors:changed = false && @request.body.publish_gate_ok:changed = false && (@request.body.status != \"published\" || publish_gate_ok = true)) || (@request.auth.role = \"admin\" && (@request.body.status != \"published\" || publish_gate_ok = true))",
     "deleteRule": "@request.auth.role = \"admin\"",
     "fields": [

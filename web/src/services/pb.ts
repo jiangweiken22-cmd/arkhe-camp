@@ -1534,28 +1534,67 @@ export async function updateContentItemStatusOnPb(
   });
 }
 
+const VALID_PB_DOMAINS = new Set([
+  'ai',
+  'ai_tools',
+  'business',
+  'market',
+  'strategy',
+  'people',
+  'business_plan',
+  'aesthetics',
+  'vision',
+]);
+const VALID_PB_STRANDS = new Set(['main', 'ai_thread', 'aesthetics_thread']);
+
 export async function createContentItemOnPb(
   item: ContentItemWrapper,
   reviewNote?: string,
 ) {
   if (!isPbAuthenticated()) return null;
-  return pb.collection('content_items').create({
-    content_id: item.id,
+  const domain = item.domain && VALID_PB_DOMAINS.has(item.domain) ? item.domain : 'business';
+  const strand = item.strand && VALID_PB_STRANDS.has(item.strand) ? item.strand : 'main';
+  const rawDifficulty = (item.payload as { difficulty?: string } | undefined)?.difficulty;
+  const difficulty =
+    rawDifficulty === 'intro' || rawDifficulty === 'advanced' ? rawDifficulty : undefined;
+
+  const body: Record<string, unknown> = {
+    content_id: item.id.slice(0, 80),
     content_type: item.content_type,
     version: '0.1.0',
-    status: item.status,
+    status: item.status === 'draft' ? 'draft' : 'reviewed',
     locale: 'zh-CN',
-    title: item.title,
-    summary: item.summary,
+    title: item.title.slice(0, 120),
+    summary: item.summary.slice(0, 300),
     stations: item.stations.map((s) => String(s)),
     tracks: item.tracks,
-    domain: item.domain || 'business',
-    strand: item.strand || 'biz_thread',
-    authors: item.authors,
-    review_note: reviewNote || item.review_note || '',
+    domain,
+    strand,
+    authors: item.authors.length > 0 ? item.authors : ['rsi-engine'],
+    review_note: (reviewNote || item.review_note || '').slice(0, 1000),
     publish_gate_ok: item.publish_gate_ok ?? true,
     payload: item.payload,
-  });
+  };
+  if (difficulty) {
+    body.difficulty = difficulty;
+  }
+
+  try {
+    return await pb.collection('content_items').create(body);
+  } catch (err) {
+    // 若同一 RSI 提案此前已写入待审库（content_id 唯一索引冲突），回读已有记录以保证幂等
+    const { status } = extractPbStatusAndData(err);
+    if (status === 400) {
+      try {
+        return await pb
+          .collection('content_items')
+          .getFirstListItem(`content_id = "${escapeFilter(item.id)}"`);
+      } catch {
+        // 回读失败则抛出原始错误，绝不静默吞错
+      }
+    }
+    throw err;
+  }
 }
 
 // ==================== Module C.5: panel_runs 集合读写 ====================

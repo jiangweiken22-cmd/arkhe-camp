@@ -147,7 +147,11 @@ export const BusinessCanvasStudio: React.FC<BusinessCanvasStudioProps> = ({
     for (const sub of allSubs) {
       for (const ev of sub.evidence || []) {
         if (!ev || !ev.id || seen.has(ev.id)) continue;
-        if (String(ev.type) === 'practice_transcript') continue;
+        if (
+          String(ev.type) === 'practice_transcript' ||
+          String(ev.type) === 'panel_simulation'
+        )
+          continue;
         seen.add(ev.id);
         list.push(ev);
       }
