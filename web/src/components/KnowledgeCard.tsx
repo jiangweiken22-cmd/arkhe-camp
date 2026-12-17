@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DOMAIN_LABELS } from '@/data/contentRegistry';
 import { resolveBuildBenchZoneFromCard } from '@/data/d6Builtins';
 import type { BuildBenchZone, KnowledgeCardData } from '@/types/domain';
+import { isAiCoreCard } from '@/utils/dualCore';
 import { IconCheck, IconCpu, IconShieldCheck, IconTool } from '@/components/Icons';
 
 export interface KnowledgeCardProps {
@@ -126,12 +127,22 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
 }) => {
   const isLong = (card.body_md || '').length > 220;
   const [expanded, setExpanded] = useState(!isLong && !compact);
+  const aiCore = isAiCoreCard(card);
 
   return (
-    <article className="kcard" data-testid={`knowledge-card-${card.id}`}>
+    <article
+      className={`kcard ${aiCore ? 'kcard-core-ai' : 'kcard-core-biz'}`}
+      data-core={aiCore ? 'ai' : 'biz'}
+      data-testid={`knowledge-card-${card.id}`}
+    >
       <header style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-          <span className="chip">{DOMAIN_LABELS[card.domain] ?? '知识卡'}</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span className={`chip ${aiCore ? 'chip-ai-core' : 'chip-biz-core'}`}>
+              {aiCore ? 'AI 与 Vibe 核心' : '商业逻辑核心'}
+            </span>
+            <span className="chip">{DOMAIN_LABELS[card.domain] ?? '知识卡'}</span>
+          </div>
           <span className="xs weak num">{card.read_minutes ?? 1} 分钟阅读</span>
         </div>
         <h3 className="h3">{card.title}</h3>

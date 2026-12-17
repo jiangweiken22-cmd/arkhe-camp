@@ -90,6 +90,29 @@ export interface MentorAnchorsTrackConfig {
   helperHint: string;
 }
 
+export interface AiCoreTrackConfig {
+  copyVariant: 'explorer' | 'studio';
+  showMathFormulas: boolean;
+  showEnglishTags: boolean;
+  navPillLabel: string;
+  brandDualCoreSubtitle: string;
+  welcomeDualCoreTitle: string;
+  welcomeDualCoreSubtitle: string;
+  hubTitle: string;
+  hubSubtitle: string;
+  hubDisclaimer: string;
+  vibeMapTitle: string;
+  vibeMapSubtitle: string;
+  frontierTitle: string;
+  frontierSubtitle: string;
+  specBuilderTitle: string;
+  specBuilderSubtitle: string;
+  codeXrayTitle: string;
+  codeXraySubtitle: string;
+  bannerAiTitle: string;
+  bannerBizTitle: string;
+}
+
 export interface TrackConfig {
   id: `track-${Track}`;
   track: Track;
@@ -174,6 +197,7 @@ export interface TrackConfig {
   consumerSandbox: ConsumerSandboxTrackConfig;
   businessCanvas: BusinessCanvasTrackConfig;
   mentorAnchors: MentorAnchorsTrackConfig;
+  aiCore: AiCoreTrackConfig;
   prompts: {
     explain: string;
     roleplay: string;
@@ -368,6 +392,31 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       caseBadgeLabel: '真实小案例',
       countSuffix: '条参考',
       helperHint: '这些方法来自大家反复验证过的好做法，点开就能看到灵感出处。',
+    },
+    aiCore: {
+      copyVariant: 'explorer',
+      showMathFormulas: false,
+      showEnglishTags: false,
+      navPillLabel: 'AI 原理与前沿馆',
+      brandDualCoreSubtitle: 'AI 原理·动手造物·前沿视野 × 商业底层逻辑·真人实证',
+      welcomeDualCoreTitle: '请先登录源点少年双核成长工作台',
+      welcomeDualCoreSubtitle:
+        '两大核心 1:1 并肩成长：一边亲手玩懂 AI 原理、前沿视野与安全造物，一边走出门做真实访谈、拿扫码回执、算清小生意账。',
+      hubTitle: 'AI 原理与前沿馆 · 亲手拆开 AI 的小秘密',
+      hubSubtitle:
+        '不背枯燥名词，亲手拉滑块、点词语、看语义星空、一步步擦掉雪花噪点，再逛 20 个全球前沿 AI 领域找你的项目灵感！',
+      hubDisclaimer:
+        '四个实验都在浏览器里实时运行真实算法，用来帮你看懂 AI 原理，不代替你的真人访谈证据。',
+      vibeMapTitle: '用 AI 做作品的 5 步好习惯',
+      vibeMapSubtitle: '点一点下面 5 个台阶，先想清楚再动手，每一步都自己看得懂、验得过。',
+      frontierTitle: '看看全世界都在用 AI 解决哪些真问题',
+      frontierSubtitle: '挑一个你最感兴趣的领域点开看，想想身边有没有类似的小烦恼可以立项！',
+      specBuilderTitle: '动手前先写 5 行小规格书',
+      specBuilderSubtitle: '先把给谁用、点哪里、画面怎么变、示例和出错提醒写清楚，AI 才不会瞎发挥。',
+      codeXrayTitle: '代码透明透视镜 & 3 选 1 预测挑战',
+      codeXraySubtitle: '不做黑盒复制粘贴：一键讲懂网页结构、样式与按钮动作，再猜一猜改完会发生什么！',
+      bannerAiTitle: '核心一 · AI 原理与动手造物',
+      bannerBizTitle: '核心二 · 商业基础逻辑与真人实证',
     },
     prompts: {
       explain: 'prompt-explain',
@@ -668,6 +717,35 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       caseBadgeLabel: '微创业案例',
       countSuffix: '条依据',
       helperHint: '以下教研框架与真实案例支撑本轮苏格拉底追问，帮助将下一步行动对齐可证伪方法论。',
+    },
+    aiCore: {
+      copyVariant: 'studio',
+      showMathFormulas: true,
+      showEnglishTags: true,
+      navPillLabel: 'AI 原理与前沿馆',
+      brandDualCoreSubtitle: 'AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证',
+      welcomeDualCoreTitle: '请先登录源点少年双核成长工作台',
+      welcomeDualCoreSubtitle:
+        '「AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证」1:1 双核并列架构：四大实时算法原理实验、20 大前沿 AI 领域与全六站真人实证闭环。',
+      hubTitle: 'AI 原理与前沿馆 · Real-Algorithm Interactive Labs',
+      hubSubtitle:
+        '四大本地真实算法交互实验（BPE 分词与 Softmax 温度采样、多头自注意力、2D 语义星空与开卷检索 RAG、System 2 慢思考与 Diffusion 去噪）+ 20 大前沿领域与 5 阶段 Vibe Coding 修炼路线。',
+      hubDisclaimer:
+        '全部交互实验均在本地执行确定性数学计算（零外部依赖、零黑盒），用于建立可迁移的 AI 工程直觉，绝不替代真人调研证据。',
+      vibeMapTitle: '5-Stage Vibe Coding 工程修炼路线图',
+      vibeMapSubtitle:
+        '立规矩（Spec-First）→ 控节奏（Vertical Slice）→ 破黑盒（Explain & Inspect）→ 造智能体（Predict & Eval）→ 出沙盒（Real-World Ship）。',
+      frontierTitle: '全球 20 大前沿 AI 研究与应用启发馆',
+      frontierSubtitle:
+        '覆盖生命科学、气候预测、具身智能、多智能体与 AI 安全评测，支持一键带入第 ① 站立项或跳转原理实验室。',
+      specBuilderTitle: 'Spec-First 五行微规格引导器',
+      specBuilderSubtitle:
+        '先定义目标用户、触发交互、状态变化、3 条真实感示例数据与异常/空输入边界，再一键合成结构化造物指令。',
+      codeXrayTitle: '反黑盒代码透视镜 & 改变量 3 选 1 预测挑战',
+      codeXraySubtitle:
+        '实时解析当前原型 HTML/CSS/JS 三层结构、安全边界与真实代码片段，答对 3 选 1 预测题即可点亮「破盒架构师」印记。',
+      bannerAiTitle: '核心一 · AI 原理 / Vibe Coding / 前沿视野',
+      bannerBizTitle: '核心二 · 商业基础逻辑 / 真人市场实证',
     },
     prompts: {
       explain: 'prompt-explain',

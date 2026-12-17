@@ -12,11 +12,13 @@ import type {
   UserAccount,
 } from '@/types/domain';
 import type { LongImageExportResult } from '@/utils/portfolioExport';
-import { IconDoc, IconImage, IconShieldCheck } from '@/components/Icons';
+import { IconCpu, IconDoc, IconImage, IconShieldCheck, IconSpark } from '@/components/Icons';
 import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
 import { CalibrationCurveSvg } from '@/components/CalibrationCurveSvg';
 import { CalibrationThreeBars } from '@/components/CalibrationThreeBars';
 import { RadarChart } from '@/components/RadarChart';
+import { loadLocalBuildVersions } from '@/services/d6Api';
+import { isAiCoreCard, loadBoxBreakerProgress } from '@/utils/dualCore';
 
 export interface PortfolioPageProps {
   user: UserAccount;
@@ -167,6 +169,32 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
     .map((u) => getCardById(u.card_id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
+  const aiMasteredCount = useMemo(
+    () =>
+      cardUsages.filter((u) => {
+        const card = getCardById(u.card_id);
+        return card ? isAiCoreCard(card) : u.domain === 'ai' || u.domain === 'ai_tools' || u.domain === 'vision';
+      }).length,
+    [cardUsages],
+  );
+  const bizMasteredCount = Math.max(0, cardUsages.length - aiMasteredCount);
+  const totalConfirmedReceipts = useMemo(
+    () => stationSpreads.reduce((acc, sp) => acc + sp.verifiedCount, 0),
+    [stationSpreads],
+  );
+  const totalRealEvidence = useMemo(
+    () => stationSpreads.reduce((acc, sp) => acc + sp.evidenceCount, 0),
+    [stationSpreads],
+  );
+  const boxBreaker = useMemo(() => loadBoxBreakerProgress(project.id), [project.id]);
+  const buildVersionsCount = useMemo(() => loadLocalBuildVersions(project.id).length, [project.id]);
+
+  const aiScoreWeight = aiMasteredCount + boxBreaker.labsVisited.length + boxBreaker.solvedIds.length + buildVersionsCount;
+  const bizScoreWeight = bizMasteredCount + totalConfirmedReceipts + unsealedPredictions.length + calibratedPanelRuns.length;
+  const balanceTotal = aiScoreWeight + bizScoreWeight;
+  const aiSharePct = balanceTotal > 0 ? Math.round((aiScoreWeight / balanceTotal) * 100) : 50;
+  const bizSharePct = 100 - aiSharePct;
+
   return (
     <div className="portfolio-page" data-testid="portfolio-page">
       {/* 顶部工具条（打印自动隐藏） */}
@@ -237,6 +265,82 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           />
         </section>
       )}
+
+      {/* D11：ArkheCamp 双核能力总账本（AI 核心 × 商业实证核心 1:1 对称展示） */}
+      <section className="portfolio-dual-core-ledger" data-testid="portfolio-dual-core-ledger">
+        <div className="portfolio-ledger-head">
+          <div>
+            <span className="chip">ArkheCamp 双核能力总账本 · 1:1 对称成长</span>
+            <h2 className="h2" style={{ marginTop: 6 }}>
+              AI 原理·Vibe Coding·前沿视野 × 商业基础逻辑·真人市场实证
+            </h2>
+          </div>
+          <span className="chip num" data-testid="portfolio-dual-core-balance">
+            双核均衡度：AI {aiSharePct}% · 商业 {bizSharePct}%
+          </span>
+        </div>
+
+        <div className="portfolio-ledger-grid">
+          <div className="portfolio-ledger-col is-ai" data-testid="portfolio-ledger-ai">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="chip chip-ai-core">
+                <IconCpu size={13} /> 核心一 · AI 原理与 Vibe Coding
+              </span>
+              {boxBreaker.solvedIds.length > 0 && (
+                <span className="chip chip-evidence">
+                  <IconSpark size={13} /> 破盒架构师勋章 ×{boxBreaker.solvedIds.length}
+                </span>
+              )}
+            </div>
+            <div className="portfolio-ledger-metrics">
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">已验 AI 核心卡</span>
+                <strong className="h2 num">{aiMasteredCount}</strong>
+              </div>
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">探索原理实验室</span>
+                <strong className="h2 num">{boxBreaker.labsVisited.length} / 4</strong>
+              </div>
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">安全造物版本</span>
+                <strong className="h2 num">v{buildVersionsCount}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="portfolio-ledger-col is-biz" data-testid="portfolio-ledger-biz">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="chip chip-biz-core">
+                <IconShieldCheck size={13} /> 核心二 · 商业基础逻辑与真人实证
+              </span>
+              {calibratedPanelRuns.length > 0 && (
+                <span className="chip chip-evidence">现实破壁者校准 ×{calibratedPanelRuns.length}</span>
+              )}
+            </div>
+            <div className="portfolio-ledger-metrics">
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">已验商业核心卡</span>
+                <strong className="h2 num">{bizMasteredCount}</strong>
+              </div>
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">72h 真人核验回执</span>
+                <strong className="h2 num">
+                  {totalConfirmedReceipts} / {totalRealEvidence}
+                </strong>
+              </div>
+              <div className="portfolio-metric-tile">
+                <span className="xs muted">实测校准轮次</span>
+                <strong className="h2 num">{unsealedPredictions.length + calibratedPanelRuns.length}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="portfolio-balance-bar" aria-label="双核均衡进度条">
+          <div className="portfolio-balance-ai" style={{ width: `${aiSharePct}%` }} />
+          <div className="portfolio-balance-biz" style={{ width: `${bizSharePct}%` }} />
+        </div>
+      </section>
 
       {/* 创刊号封面（A4 比例，左边缘唯一强调色竖条，无装饰插画） */}
       <article className="issue-cover" aria-label="个人创刊号封面">
