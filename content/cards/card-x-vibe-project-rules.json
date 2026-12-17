@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-project-rules",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "给 AI 写份项目守则说明",
+  "summary": "沉淀一份简短的 AGENTS.md / 项目守则，让 AI 跨轮次记住目录分工、风格约束与验收命令。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "当你的小项目做到第 5 轮迭代，每次开新对话都要重新交代“别改配色、别塞明文密钥、主流程要过哪 3 个测试”，既费劲又容易忘。\n\n现代 AI 编程工程的通用做法，是在项目根目录放一份不到一页纸的守则文档（如 `AGENTS.md` 或项目规则说明），固定写清四块：①项目一句话目标与目标用户；②文件与模块边界；③三条不可突破红线（安全、视觉风格、刻意不做项）；④每次改完必跑的验收步骤。\n\n守则不是写给老师看的作文，而是每次开工前贴给 AI 的“总导演场记单”。",
+  "key_points": [
+    "用一页纸项目守则替代每轮口头重复叮嘱",
+    "守则只写高频硬约束：目标、文件边界、红线与验收步骤",
+    "每踩一次 AI 改乱代码的坑，就把防坑规矩补进守则里"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里为你的项目起草一份不超过 12 行的项目守则（AGENTS.md 雏形）。",
+    "produces": "一份含目标、红线、不做清单与自测步骤的 12 行项目守则",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "新开一轮任务贴入该守则，下达 1 个容易跑偏的改动请求，看 AI 是否遵守红线。",
+    "pass_signal": "记下 AI 遵守与违背的守则条目；若有条目被忽略，将其改写得更具体可检查后再试。"
+  },
+  "example": {
+    "bad": "每次开新对话都重新打 200 字解释，结果漏掉一句，AI 又把移动端布局改崩了",
+    "good": "固定 10 行项目守则，明确“单屏手机优先、不硬编码密钥、改完列 3 条手测项”，跨轮次零走样"
+  },
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-no-exposed-key",
+    "card-x-vibe-pro-bridge",
+    "card-x-vibe-state-memory"
+  ]
+}

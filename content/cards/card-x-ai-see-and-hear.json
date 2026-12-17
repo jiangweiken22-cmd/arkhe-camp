@@ -1,0 +1,56 @@
+{
+  "id": "card-x-ai-see-and-hear",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "AI 怎么看图和听声",
+  "summary": "多模态 AI 把图片切小块、把声音画波形，统一翻译成数字地图再和文字对齐。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "以前的 AI 只能读文字，现在的多模态 AI 既能看图也能听声音。它不是长了眼睛耳朵，而是把一张图切成很多小格子，把一段声音变成波纹图，再全部转成和文字同一种“数字坐标”。\n\n当图里的圆圈和文字里的“按钮”落在坐标地图的附近，它就能看懂你拍的草图、识别作业本上的字，或听出录音里的关键词。\n\n但照片模糊、光线太暗或背景太吵，数字坐标就会乱，它也会看走眼——所以给它看图听声，清晰的输入和事后核对一样重要。",
+  "key_points": [
+    "多模态 AI 把画面、声音和文字转进同一张数字地图里对齐",
+    "清晰构图和干净收音，直接决定它认得准不准",
+    "它看图也可能猜错细节，关键文字和数字必须人眼复核"
+  ],
+  "do_it": {
+    "text": "拍一张你画的校园草图或便利贴，用看图模型让它列出看到的 3 个要素。",
+    "produces": "原图与看图模型识别清单的逐项对照笔记",
+    "tool": "看图模型",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把 AI 认出的 3 个要素和原图逐个核对。",
+    "pass_signal": "标出认对和看错的要素各几处；如果全部看错，记下是字迹潦草还是光线反光导致的。"
+  },
+  "example": {
+    "bad": "图都拍给它了，它说上面写了什么我就直接信了",
+    "good": "它把我手写的“15元”看成了“75元”，我把字描黑重拍后再核对了一遍"
+  },
+  "related_cards": [
+    "card-x-ai-token-chain",
+    "card-x-ai-sketch-to-ui",
+    "card-x-vision-live-senses"
+  ]
+}

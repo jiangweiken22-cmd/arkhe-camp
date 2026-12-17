@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vision-world-model",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "懂重力和碰撞的机器人大脑",
+  "summary": "世界模型让 AI 在脑中预演物理规律，驱动具身机器人在真实空间里稳稳抓取与避障。",
+  "domain": "vision",
+  "strand": "ai_thread",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "【前沿突破】传统 AI 只懂纸面文字，不懂“杯子歪了水会洒”。前沿的“世界模型”正在教 AI 像人一样理解重力、遮挡和碰撞，先在脑中预演动作后果，再指挥实体机器人（具身智能）动手。\n\n【现实应用】仓储机械臂能抓起软硬不一的陌生包裹而不捏碎，自动驾驶系统能提前预判鬼探头风险，家庭辅助机器人也在学着帮老人递水整理桌面。\n\n【你能做什么】你可以先从“空间与动线烦恼”入手：观察教室课间拥堵、图书角乱放或实验台安全隐患，用 AI 设计物理摆放规则清单或互动避障路线图，先用纸板模型在现实里验证。",
+  "key_points": [
+    "世界模型让 AI 从读文字走向理解物理空间与因果规律",
+    "先在虚拟里预演动作后果，能大幅减少现实碰撞和损耗",
+    "发现身边的空间、搬运与动线痛点，就是极好的立项起点"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里描述一处校园空间拥堵或安全烦恼，让 AI 帮你列出 3 条物理因果假设。",
+    "produces": "一份校园物理场景因果分析与 3 条可实地观察的假设清单",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "带这份假设清单到现场观察 5 分钟，并向 1 位在场同学或老师求证。",
+    "pass_signal": "记下 3 条假设中哪些被现场印证、哪些与真实情况不符，印证或推翻都照实写清。"
+  },
+  "example": {
+    "bad": "异想天开说“我要造一台帮全校背书包的飞行机器人”",
+    "good": "先观察校门口雨天放伞打滑的物理原因，设计分区沥水标牌并实地测 3 天人流"
+  },
+  "related_cards": [
+    "card-x-vision-live-senses",
+    "card-x-vision-ai-science",
+    "card-x-vision-living-sim"
+  ]
+}

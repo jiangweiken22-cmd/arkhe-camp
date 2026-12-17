@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-17",
   "authors": [
     "deepseek-flash"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
   ],
   "title": "AI 会不会偏心",
   "summary": "换一个身份去问同一个问题，AI 的答案为什么可能不一样？",
@@ -16,6 +20,7 @@
     4
   ],
   "tracks": [
+    "junior",
     "senior"
   ],
   "duration_minutes": 3,

@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-17",
   "authors": [
     "deepseek-flash"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
   ],
   "title": "上下文是什么",
   "summary": "AI 的记忆有多长？聊久了它为什么会忘掉开头的要求。",
@@ -14,6 +18,7 @@
     3
   ],
   "tracks": [
+    "junior",
     "senior"
   ],
   "duration_minutes": 3,

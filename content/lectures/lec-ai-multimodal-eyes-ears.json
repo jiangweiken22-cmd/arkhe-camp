@@ -1,0 +1,76 @@
+{
+  "id": "lec-ai-multimodal-eyes-ears",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把画面声音变成地图：多模态原理",
+  "summary": "AI 没有眼睛耳朵，却能看草图、听语音！3 幕实验看懂它怎么把图声字对齐到一张地图里。",
+  "stations": [
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "画格子、画波纹，统一变数字",
+      "narration": "多模态 AI 把照片切成许多小方块，把声音画成频率波纹，再把它们和文字一起翻译成同一张“数字地图”上的坐标点，就能跨界认出彼此。",
+      "classmate_question": "那它拍到我画的歪歪扭扭按钮，真能认出来吗？",
+      "do_step": {
+        "tool": "看图模型",
+        "instruction": "在白纸上画一个带标题和 2 个按钮的小界面草图，拍照上传，让 AI 说出它看到了哪几个区块。"
+      },
+      "check": {
+        "text": "对照你的原纸草图核对它的识别清单。",
+        "pass_signal": "记下它认对和漏看/看错的地方各几处；全认对或有误差都照实记录。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "输入越清楚，坐标越不乱",
+      "narration": "照片反光、字写太挤或录音背景吵，都会让数字坐标发糊，AI 就会瞎猜补全。拍清楚、框出重点、安静说话，比写一堆长指令更管用。",
+      "classmate_question": "如果它把我的字认错了，是我画得丑还是它偷懒？",
+      "do_step": {
+        "tool": "看图模型",
+        "instruction": "把刚才草图里 AI 认错或模糊的一处描粗写清，重拍上传再识别一次，对比前后变化。"
+      },
+      "check": {
+        "text": "并排比对两张照片对应的识别文本。",
+        "pass_signal": "写下重拍后修正了哪一处识别；如果仍看错，标出它最容易混淆的图形或字迹。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "草图直接变可点网页，还要人眼把关",
+      "narration": "让看图模型和造原型接力，手绘纸稿几分钟就能变成能点的网页。但它常会自作主张改按钮位置，交付前一定要把草图和网页并排检查。",
+      "classmate_question": "我不会写代码，以后也能靠画草图指挥 AI 造界面啦？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把你清晰的纸面草图要点发给造原型，生成第一版可点页面并逐个点击检查。"
+      },
+      "check": {
+        "text": "对照手绘草图核对主按钮位置和文字。",
+        "pass_signal": "留有草图与生成页对比记录；列出 AI 私自改动或缺失的 1 处细节以便修正。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-see-and-hear",
+    "card-x-ai-sketch-to-ui",
+    "card-x-vision-live-senses"
+  ]
+}

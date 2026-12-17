@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-pro-bridge",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "从单页沙盒走向专业工具",
+  "summary": "当单页原型通过真人验证后，如何平稳过渡到多文件仓库、Git 版本控制与 AI 编程工具链。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "在工作台造物台用单文件 HTML 跑通第 ①–④ 站验证，是速度最快的起步方式。但当项目需要多页面、多人协作或接真实后端时，就需要迈向专业工程工具链（如本地 IDE、Git 版本控制与终端 AI 编程助手）。\n\n过渡不是推倒重来，而是把你在造物台练熟的四件套原样带过去：微规格单变成需求文档（Spec），存档回退升级为 Git 分支与提交，人话代码导读变成代码评审（Diff Review），手动点测升级为自动化测试脚本。\n\n记住顺序：先在轻沙盒里把真需求验透，再进重工程；千万别在需求没验证前折腾一周环境配置。",
+  "key_points": [
+    "造物台四步法与专业工程一一对应：规格、Git、评审、测试",
+    "只有真人验证跑通后，才值得拆多文件与上专业工具链",
+    "工具会年年换代，写清规格与验证结果的能力永久保值"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里导出你的定稿代码，并写出一份 4 条“拆成正式仓库时的目录与验收清单”。",
+    "produces": "导出源码文件与一份 4 条专业工程迁移清单",
+    "tool": "造物台·造原型",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把迁移清单讲给 1 位队友或导师听，请对方挑出最容易过度工程的一项。",
+    "pass_signal": "记录对方指出的 1 项可延后模块与必须先建的 1 项基础测试；若意见一致也记下理由。"
+  },
+  "example": {
+    "bad": "还没访谈 1 个同学，先花整个周末配数据库、登录系统和云部署",
+    "good": "先用单页原型跑完 5 位同学实测，确认留存后再拆模块、建 Git 仓库和自动测试"
+  },
+  "related_cards": [
+    "card-x-vibe-explain-code",
+    "card-x-vibe-project-rules",
+    "card-x-vibe-state-memory",
+    "card-x-vision-agent-team"
+  ]
+}

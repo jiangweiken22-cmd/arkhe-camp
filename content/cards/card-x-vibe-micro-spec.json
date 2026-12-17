@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-micro-spec",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "动手前先写五行的规格单",
+  "summary": "用 AI 写网页前先写 5 行微规格：给谁用、3 步流程、示例数据、界面感和 2 件先不做的事。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "让 AI 造网页最怕一句话甩过去：“帮我做个好用又酷的记账页。”需求越空，AI 越爱自己加花哨却跑偏的功能，改十遍都不像你要的。\n\n高手在动手前只花 3 分钟写一份“五行微规格单”：①给谁在什么场景用；②核心 3 步怎么点；③填哪 3 条真示例数据；④屏幕大概要什么感觉；⑤哪 2 个复杂功能这版刻意不做。\n\n把这五行直接喂给 AI，第一版就能八九不离十，省下大半返工时间。",
+  "key_points": [
+    "需求越含糊，AI 越容易自作主张乱加功能",
+    "五行微规格单锁死对象、3 步路径、真数据和边界",
+    "写明“这版刻意不做什么”，才能防住页面越做越乱"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里写出你的 5 行微规格单，把空泛词全换成具体动作。",
+    "produces": "一份包含对象、3 步流程、3 条示例与 2 项不做清单的 5 行规格单",
+    "tool": "造物台·拼提示词",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把 5 行规格单拿给 1 位没听过你项目的同学看 30 秒。",
+    "pass_signal": "同学能复述出页面的核心操作和刻意不做的事；如果他听糊涂了，记下卡壳的那一行并重写。"
+  },
+  "example": {
+    "bad": "帮我做一个超好用的校园作业打卡网站，功能越全越好",
+    "good": "给五年级同学晚饭后用：选学科->点完成->看本周进度条；预置语数英 3 条示例；暂不做登录和排行榜"
+  },
+  "related_cards": [
+    "card-x-vibe-small-steps",
+    "card-x-ai-one-sentence-web",
+    "card-x-ai-sketch-to-ui"
+  ]
+}

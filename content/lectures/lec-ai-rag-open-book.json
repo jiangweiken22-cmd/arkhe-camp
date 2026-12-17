@@ -1,0 +1,76 @@
+{
+  "id": "lec-ai-rag-open-book",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "给 AI 配座开卷图书馆：检索增强",
+  "summary": "AI 记不住你的校园新资料，硬问就会编故事。3 幕动手学会“先查资料再开卷作答”。",
+  "stations": [
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "闭卷问私有事实，它只能硬蒙",
+      "narration": "大模型的训练资料早停在过去，根本没见过你班里的访谈原话或社团规则。不给材料直接问，就像逼它闭卷考新课，它一紧张就会顺嘴编。",
+      "classmate_question": "那我每次问它前，都得先帮它找好书页吗？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把同一个校园规则问题，分别用“不贴资料直接问”和“贴上 3 条真实规则再问”并排跑一次。"
+      },
+      "check": {
+        "text": "对照真实规则检查两版回答的准确度。",
+        "pass_signal": "记下两版各自答对和编造的细节；如果两版都有错，标出错在哪一句。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "只挑最相关的几段，别塞整座库",
+      "narration": "开卷查书的关键在“检索”二字：不是把 50 页废话全倒给它，而是先筛出和问题最贴近的 2 到 3 段资料送进桌前，帮它把注意力锁在证据上。",
+      "classmate_question": "贴得越多难道不是信息越全吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把你的访谈原话编号为 [1][2][3]，挑出最相关的 2 条贴进去，并要求回答末尾必须标出引用编号。"
+      },
+      "check": {
+        "text": "顺着它标出的编号回头核查原话。",
+        "pass_signal": "核对每条引用编号是否真能对应原话；发现张冠李戴或漏标编号照实记下。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "查不到就举手说不知道",
+      "narration": "真正靠谱的开卷助手有两条铁律：查得到的要带出处，查不到的要干脆承认“资料里没写”。用考卷专门考它一题资料外问题，才能验真章。",
+      "classmate_question": "如果它老爱自己脑补资料外的细节，怎么盯住它？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "给你的开卷助手写 1 道“资料内有答案”和 1 道“资料里完全没提”的考题并运行。"
+      },
+      "check": {
+        "text": "检查两道考题的实际表现。",
+        "pass_signal": "留有两题的输出与判定：资料内题是否引对出处、资料外题是否诚实拒答，未达标写明改法。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-rag-library",
+    "card-x-ai-ground-or-admit",
+    "card-x-ai-context-limit"
+  ]
+}

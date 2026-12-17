@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-17",
   "authors": [
     "deepseek-flash"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
   ],
   "title": "AI 算数为什么会错",
   "summary": "AI 不是计算器。看懂它为什么算错，以及怎样逼它把算式列出来。",
@@ -15,6 +19,7 @@
     5
   ],
   "tracks": [
+    "junior",
     "senior"
   ],
   "duration_minutes": 3,
@@ -50,7 +55,7 @@
     {
       "act_no": 3,
       "title": "把计算题写进考卷",
-      "narration": "AI 给的数，你永远要自己复核，尤其是要写进损益表、拿给别人看的数。写进考卷，就能每次都盯住它。",
+      "narration": "AI 给的数，你永远要自己复核，尤其是要写进成本账本、拿给别人看的数。写进考卷，就能每次都盯住它。",
       "classmate_question": "如果它每次算得都不一样怎么办？",
       "do_step": {
         "tool": "造物台·写考卷",

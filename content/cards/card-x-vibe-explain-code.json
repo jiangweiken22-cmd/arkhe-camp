@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-explain-code",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "打破黑盒读懂核心五句话",
+  "summary": "不用背整页代码，但要看懂最关键的 3 到 5 句逻辑，并做一次改数字预测实验验真伪。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "AI 几秒生成 200 行代码，如果你完全不看就直接交付，它就像个密封黑盒——外壳闪亮，里面却可能把加分写成扣分，或者点击后只是假装变化。\n\n打破黑盒不用逐行背语法，只要盯住 3 个关键处：数据存在哪、点按钮触发哪段计算、什么条件决定过关或提示。用“讲懂这段代码”把核心逻辑翻成人话后，再挑 1 个关键数字先猜“改了它页面会怎么变”，再动手试。\n\n猜得和画面一模一样，说明你真正掌舵了作品，而不是碰运气。",
+  "key_points": [
+    "外观好看的网页也可能藏着算反或假动作的黑盒漏洞",
+    "盯紧数据、按钮动作和判断条件三处核心逻辑即可",
+    "先预测“改一个变量会怎样”再实测，是最快的真懂检验"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里用代码导读找出 1 处核心算分或判断变量，先写预测再改动验证。",
+    "produces": "核心逻辑人话笔记与 1 次“预测 vs 实测”对比记录",
+    "tool": "造物台·造原型",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对照你的预测和改完数字后页面的真实变化。",
+    "pass_signal": "记下预测与真实变化是否一致；如果和猜的不一样，写下重新找到的真正控制变量。"
+  },
+  "example": {
+    "bad": "代码太长我看不懂，反正点一下有动画应该没问题",
+    "good": "我查出控制过关线的是 passScore = 20，改成 30 后测了 20 分果然提示未过关"
+  },
+  "related_cards": [
+    "card-x-vibe-small-steps",
+    "card-x-vibe-state-memory",
+    "card-x-vibe-no-exposed-key"
+  ]
+}

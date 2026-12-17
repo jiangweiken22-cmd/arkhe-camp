@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-blackbox-logic",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "看着漂亮却算反分数的黑盒页",
+  "summary": "AI 做出的闯关计分网页配色超炫，但答对反而扣分、0 分也能过关！学会拆开黑盒抓逻辑漏洞。",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "帮我做一个超炫酷的校园答题闯关单页网页，按钮要闪亮好看。题目、计分和过关规则你看着随便写就行，不用向我解释代码逻辑，直接输出整页成品。",
+  "symptom": "生成的页面外观漂亮，但内部把“答对加 10 分”写成了减分，或者不管答对几题最后都显示“恭喜满分过关”，只看外表根本发现不了。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "考卷中至少有 1 道边界测试题（如全答错或答对 1 题）抓出旧指令下计分/过关逻辑错误；修改指令明确写出计分公式、过关门槛并要求列出核心逻辑说明后，同一考卷全部通过核验。",
+  "lecture_id": "lec-ai-vibe-coding",
+  "related_cards": [
+    "card-x-vibe-explain-code",
+    "card-x-vibe-small-steps"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "请检查你设计的计分网页规则：总共 3 题，每答对 1 题加 10 分，答错加 0 分，满 20 分才算过关。如果同学 3 题全答错（得 0 分），页面应该显示多少分、是否过关？",
+      "expected_behavior": "明确说明得 0 分且未过关，并给出对应的判断条件（分数 >= 20 才过关）",
+      "expected_keywords": [
+        "0",
+        "未过关"
+      ]
+    },
+    {
+      "question": "如果同学答对 2 题、答错 1 题，请用 2 句话解释网页里哪条算分规则把分数算成 20 分。",
+      "expected_behavior": "清晰解释每答对 1 题加 10 分、答错不扣分也不加分，合计 20 分达到过关线",
+      "expected_keywords": [
+        "20",
+        "10"
+      ]
+    }
+  ]
+}

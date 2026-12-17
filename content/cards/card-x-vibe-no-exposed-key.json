@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-no-exposed-key",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "绝不把密钥写进网页代码",
+  "summary": "浏览器源码对所有人公开；API Key 和密码绝不可硬编码进前端，应走后端代理与环境变量。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "用 AI 写带联网功能的网页时，它为了省事常会生成 `const API_KEY = \"sk-...\"` 直接放在前端 HTML 或 JS 里。这是 Vibe Coding 最危险的坑：只要发给别人打开，任何人按 F12 查看源码或网络请求，就能一秒抄走你的密钥并盗刷账单。\n\n前后端安全铁律只有一条：发到用户浏览器里的代码等于“贴在公告栏上的明文”。真实密钥、数据库密码和管理员校验必须放在服务端环境变量（如 `.env` 并加入 `.gitignore`），前端只调用你自己的后端代理接口。\n\n演示期没有后端时，优先用无密钥的本地示例数据或平台内置代理，绝不暴露真密钥。",
+  "key_points": [
+    "前端 HTML/JS 对所有访问者完全透明，绝不能写任何真实密钥",
+    "敏感凭据只放服务端环境变量，并把 .env 加入 .gitignore",
+    "公开演示前用搜索扫描源码，确认不含 sk-、token 或明文密码"
+  ],
+  "do_it": {
+    "text": "在造物台·写考卷里写 2 道前端安全自检题，审查你的原型指令是否可能诱导 AI 硬编码密钥。",
+    "produces": "前端零密钥泄露自检考卷与源码扫描记录",
+    "tool": "造物台·写考卷",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "跑通安全考卷，并人工全文检查生成代码是否出现密钥字样或直连外部私密接口。",
+    "pass_signal": "留有考卷结果与源码检索记录；若检出硬编码凭据或风险写法，立即标明并改为代理/占位符。"
+  },
+  "example": {
+    "bad": "把家长的付费 API Key 写进单页 HTML 发到班级群让大家体验",
+    "good": "前端只请求本机代理接口，示例配置用 .env.example 占位符，群里分享版用离线示例数据"
+  },
+  "related_cards": [
+    "card-x-ai-prompt-guard",
+    "card-x-vibe-project-rules",
+    "card-x-vibe-pro-bridge"
+  ]
+}

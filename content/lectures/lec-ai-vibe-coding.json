@@ -1,0 +1,78 @@
+{
+  "id": "lec-ai-vibe-coding",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "Vibe Coding：从背语法到当产品总导演",
+  "summary": "不用先背几百个代码命令也能造真实小应用！3 幕掌握规格单、小步迭代与反黑盒检查。",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-blackbox-logic",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "先当总导演写规格，别急着开拍",
+      "narration": "Vibe Coding（用人话带着 AI 写程序）不是闭眼许愿，而是当产品总导演。动手前先用 5 行字写清：给谁用、点哪 3 步、算什么结果、哪 2 个功能先不做。",
+      "classmate_question": "先写 5 行规格单，不会拖慢做网页的速度吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "按“给谁用 / 页面 3 块 / 示例数据 / 刻意不做的 2 件事”写一份 5 行微规格单。"
+      },
+      "check": {
+        "text": "通读你的 5 行规格单，看是否藏着模糊词。",
+        "pass_signal": "5 行里每行都有具体对象或动作；若发现“好看、好用”这类空话，已换成具体画面。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "一次只改一处，改坏立刻退回",
+      "narration": "很多同学一口气让 AI 加 5 个新功能，结果把原本能点的按钮全改崩了。高手每次只提 1 个小改动，先点通测稳、留好存档，再改下一个。",
+      "classmate_question": "如果它一改就弄坏别的按钮怎么办？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把 5 行规格单放进造原型生成第 1 版，跑通后再提“仅改 1 个小功能”生成第 2 版并逐个点击验收。"
+      },
+      "check": {
+        "text": "测试新功能，并回头把旧按钮重新点一遍。",
+        "pass_signal": "记下新功能是否生效以及旧按钮有没有被改坏；若旧功能崩了，记下退回点并缩小改动。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "打破黑盒：看懂核心逻辑再验收",
+      "narration": "外观再漂亮，里面算反了分、存错了数也是“黑盒假货”。生成后用代码导读挑出最关键的几行算分/判断逻辑，改个数字猜猜页面怎么变，真懂了才算过关。",
+      "classmate_question": "原来不用自己背全套代码，但一定要看懂核心规则有没有算错！",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "打开你刚做的页面代码导读，找到控制核心计算或状态切换的那 1 处逻辑，做一次小测试验算。"
+      },
+      "check": {
+        "text": "拿 2 组边界输入（比如 0 或大数）亲手点一遍核对。",
+        "pass_signal": "写出边界输入下的实际页面结果与预期对比；发现算错或卡死立即标出待修点。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-small-steps",
+    "card-x-vibe-explain-code",
+    "card-x-vibe-project-rules"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "card-x-ai-rag-library",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "闭卷瞎猜与开卷查书",
+  "summary": "让 AI 凭记忆闭卷答题容易编造；先帮它查出相关资料再开卷作答，准确度大增。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "直接问 AI 你班里上周发生了什么，就像逼它“闭卷考试”——它脑子里根本没这份新资料，为了不交白卷，往往会顺口编出一个听起来很真的故事。\n\n开卷查书的做法叫检索增强：先从你的访谈记录、规则文档里挑出最相关的 2 到 3 段，贴给 AI 当“参考书”，再规定它只能照着书里的话回答，还要标明出自哪一段。\n\n记住：参考书越准、废话越少，开卷答得越稳；整本乱贴反而会让它找花眼。",
+  "key_points": [
+    "闭卷问私有或最新事实，AI 极容易编造细节",
+    "先检索最相关的 2–3 段资料再让它作答，就是开卷查书",
+    "要求它标出引用出处，资料里没有就诚实说不知道"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里贴入 3 条真实访谈记录，要求 AI 逐条标出出处回答问题。",
+    "produces": "带出处编号的开卷问答记录",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对照原记录核查每句回答的出处编号，再加问 1 个记录里没写的问题。",
+    "pass_signal": "记下出处对得上的条数以及记录外问题是否诚实拒答；有编造或标错编号也照实标出。"
+  },
+  "example": {
+    "bad": "把全班 50 页聊天记录整坨丢进去问：大家最烦什么？",
+    "good": "先挑出和排队有关的 3 条原话贴进去，要求每条结论后标出第几条原话"
+  },
+  "related_cards": [
+    "card-x-ai-ground-or-admit",
+    "card-x-ai-context-limit",
+    "card-x-ai-token-chain"
+  ]
+}

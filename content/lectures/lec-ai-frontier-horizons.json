@@ -1,0 +1,81 @@
+{
+  "id": "lec-ai-frontier-horizons",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "今天最前沿的 AI 正在改变哪些真事",
+  "summary": "用 3 幕全景漫游带你看懂前沿 AI 突破，并把酷炫新闻变成 9–15 岁就能动手的校园真项目。",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "AI 正在长出“手脚、眼睛和草稿纸”",
+      "narration": "今天的 AI 早不只是陪聊框：它学会了拆任务组小队干活，学会了看图听声、理解重力碰撞，还能打草稿自我验算，甚至缩进手机断网保护隐私。",
+      "classmate_question": "这些听起来像实验室里的大新闻，跟我们小学生、初中生有关系吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "从前沿画廊挑 1 个最吸引你的方向（如实时看图助老、数字小队、口袋小模型），写出它对应的 1 个身边真实烦恼。"
+      },
+      "check": {
+        "text": "检查你写下的烦恼是不是发生在你真实见过的具体人身上。",
+        "pass_signal": "留有“前沿方向 + 具体人群 + 真实发生场景”三要素记录；若过于宏大空泛，已缩小到校园或家庭内。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "别照搬大新闻，学会“借思路做小样”",
+      "narration": "少年做前沿项目不是去造一台百万元机器人，而是借前沿思路解决身边小痛点：借多模态帮长辈看清药盒，借考卷尺子打磨小工具，借沙盘彩排提前找漏洞。",
+      "classmate_question": "原来不用造大机器，把前沿原理缩小成身边的实用小工具就很厉害！",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把你刚选好的身边烦恼变成 1 屏最小网页小样（或 3 步流程演示），只聚焦解决最痛的那一步。"
+      },
+      "check": {
+        "text": "自己把小样从头到尾点通一遍，看能不能直观展示你的点子。",
+        "pass_signal": "记下小样能跑通的步骤和还需简化的地方；若页面塞进太多炫技功能，标出准备删掉的一项。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "AI 越强大，人的三样本事越稀缺",
+      "narration": "当生成越来越便宜，真正稀缺的是三样本事：发现真问题的眼光、删繁就简的品味判断、以及走出屏幕赢得真人信任的担当。把这三样牢牢握在自己手里！",
+      "classmate_question": "那我下一步最该先问 AI，还是先去找真实的人聊聊？",
+      "do_step": {
+        "tool": "练习场",
+        "instruction": "先在练习场用 2 分钟彩排你的前沿小点子，整理出最容易被问倒的 2 个问题，准备拿去问真实同学或长辈。"
+      },
+      "check": {
+        "text": "核对整理出的 2 个问题是否清晰、不诱导对方说好听话。",
+        "pass_signal": "留有 2 条面向真人的求证问题，并明确标注“练习场仅作彩排，下一步找真人实测”。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vision-agent-team",
+    "card-x-vision-world-model",
+    "card-x-vision-ai-science",
+    "card-x-vision-live-senses",
+    "card-x-vision-pocket-model",
+    "card-x-vision-verifiable-rl",
+    "card-x-vision-living-sim",
+    "card-x-vision-human-edge"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "card-x-ai-slow-thinking",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "快直觉与慢思考打草稿",
+  "summary": "简单问题凭快直觉秒答，多步推理和算账要让 AI 先打草稿逐步验算才不易错。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "人做题分两种脑力：认出熟人的脸靠“快直觉”一秒搞定，做三步应用题得拿草稿纸“慢思考”。AI 也一样，不打草稿直接蹦答案，全靠第一反应猜，多步逻辑和算账经常翻车。\n\n新一代推理模型强在会先在草稿纸上拆步骤、自我反问、检查漏洞，再给结论。平时写指令时，你也可以明确要求它“先列步骤和算式，检查一遍后再给最终答案”。\n\n但慢思考更耗时，也不保证 100% 对：关键账目和规则，还是得顺着它的草稿自己验算一遍。",
+  "key_points": [
+    "直接要最终答案像快直觉抢答，多步题最容易错",
+    "让 AI 先打草稿列步骤、再自查，能大幅减少漏项",
+    "草稿最大价值是让你一眼看出它错在哪一步"
+  ],
+  "do_it": {
+    "text": "在造物台·对照实验里，用一道两步算账题对比“直接给答案”与“先列草稿步骤再验算”。",
+    "produces": "快答与慢思考草稿并排对照及人工复算记录",
+    "tool": "造物台·对照实验",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "拿计算器对照两版结果，逐行检查慢思考草稿里的每一步算式。",
+    "pass_signal": "记下两版答案与计算器结果是否一致；若慢思考草稿仍有错步，标出出错的那一行。"
+  },
+  "example": {
+    "bad": "快告诉我做 20 个徽章卖 8 元能赚多少钱，只要一个数字",
+    "good": "先列材料费、包装费、总收入和净赚的每一步算式，自查后再给结论"
+  },
+  "related_cards": [
+    "card-x-ai-token-chain",
+    "card-x-ai-unit-econ",
+    "card-x-vision-verifiable-rl"
+  ]
+}

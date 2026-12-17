@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-small-steps",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "一次只改一处与存档回退",
+  "summary": "每次只让 AI 改 1 个小点，跑通留存档再改下一步；改崩了立刻回退，不和烂摊子死磕。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "让 AI 改网页时，最常见的翻车是一口气塞 6 条修改意见：“换配色、加搜索、加音效、改排版、顺便加导出。”结果新功能没做好，原来能点的按钮全崩了，你还不知道哪句改坏的。\n\n小步迭代只有两条铁规矩：第一，每次只提 1 个明确小改动，并强调“不要动其他已正常工作的按钮”；第二，每跑通一版先留个存档，改崩超过两次就立刻回退到上一个好版本，换种更清楚的说法重来。\n\n像打游戏过关前先存档，步子小反而走得最快。",
+  "key_points": [
+    "每轮只提 1 个单一改动，出问题一眼锁定原因",
+    "每通过一次点击验收就留一版存档，不怕改坏",
+    "连改两轮越改越乱时，果断回退比硬补丁更省时间"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里留好当前可用版本存档，再只提 1 个微改动生成新版并回归点击。",
+    "produces": "一版旧存档、一版单步改动新版与新旧按钮回归点击清单",
+    "tool": "造物台·造原型",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "新功能点完后，把原有全部旧按钮重新按顺序点一遍。",
+    "pass_signal": "记下新功能与每个旧按钮的实测状态；若有任何旧按钮坏了，立即标明并回退到存档。"
+  },
+  "example": {
+    "bad": "帮我顺手加上筛选、换个深色皮肤、再把表格改成卡片，顺便修一下总价",
+    "good": "只做一件事：给列表加上“按科目筛选”按钮，不要改现有打卡和计分功能"
+  },
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-explain-code",
+    "card-x-ai-test-and-fix"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "card-x-vibe-state-memory",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "让小网页关掉也不丢记录",
+  "summary": "理解前端状态与 localStorage 本地持久化，并区分本地存档与多人共享数据库的边界。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "单页原型最常见尴尬是：用户辛苦填完 5 条记录，一刷新浏览器全清零了。原因是普通变量只活在内存里，页面一刷新就被清空。\n\n如果只是单人工具（如个人错题本、每日打卡），可以让 AI 把状态数组用 `JSON.stringify` 存进浏览器的 `localStorage`，打开页面时再读回来，并顺手加一个“导出 JSON / 重置数据”按钮，方便测试和备份。\n\n同时要分清边界：`localStorage` 只存在当前设备当前浏览器，换台手机看不到；若要全班多人实时同步，才需要后端数据库。",
+  "key_points": [
+    "内存变量刷新即丢，单人工具可用 localStorage 做本地持久化",
+    "给本地存档配一个“重置/导出”入口，避免脏数据卡死演示",
+    "分清本地存储与云端数据库边界，原型期不盲目上重后端"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里给你的单页工具加上 localStorage 自动保存与一键清空测试数据功能。",
+    "produces": "支持刷新保留状态与一键重置的原型页面及测试截图",
+    "tool": "造物台·造原型",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "新增 2 条记录后刷新页面，再点一次清空按钮并再次刷新观察。",
+    "pass_signal": "记录首次刷新后数据是否完整保留、清空后再刷新是否归零；若有异常标出丢失或残留字段。"
+  },
+  "example": {
+    "bad": "演示到一半不小心按了刷新，刚才录入的样本全没了，只能现场重填",
+    "good": "每次新增自动写入 localStorage，刷新后原样恢复，还留了重置按钮方便下一位试用"
+  },
+  "related_cards": [
+    "card-x-vibe-small-steps",
+    "card-x-vibe-explain-code",
+    "card-x-vibe-pro-bridge"
+  ]
+}

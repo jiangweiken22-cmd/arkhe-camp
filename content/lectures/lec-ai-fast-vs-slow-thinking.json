@@ -1,0 +1,76 @@
+{
+  "id": "lec-ai-fast-vs-slow-thinking",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "快直觉与慢思考：推理模型怎么打草稿",
+  "summary": "为什么给 AI 一张“草稿纸”它就能变聪明？3 幕实测快答与慢思考的边界和成本。",
+  "stations": [
+    3,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "抢答靠直觉，多步题最易翻车",
+      "narration": "不打草稿就要求 AI 一口报出最终数字，就像让你心算三步应用题——它只能凭第一眼语感去猜，步骤越多、条件越绕，翻车概率越大。",
+      "classmate_question": "它算那么快，为什么还会漏掉条件？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "拿一道“买 30 个本子、每满 10 个送 2 个、每个成本 3 元卖 5 元”的题，对比“直接给答案”和“一步步打草稿”。"
+      },
+      "check": {
+        "text": "自己拿笔和计算器验算两版结果。",
+        "pass_signal": "记下两版结果与你手算的差异；就算快答也碰巧蒙对，也对比哪版更容易检查过程。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "让草稿里多一步“自己挑错”",
+      "narration": "前沿推理模型厉害在会自己反问：“刚才那步有没有算重？”你在提示词里加上“列完草稿后检查有没有漏算隐性花费，再给结论”，也能激发慢思考。",
+      "classmate_question": "写了“请自己检查”，它真能抓住自己的错吗？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把你项目的成本和定价清单贴进去，要求它“先分步列草稿 -> 再专门挑 2 个可能漏算的花费 -> 最后算总账”。"
+      },
+      "check": {
+        "text": "逐行审看它挑出的漏项和最终总账。",
+        "pass_signal": "标出它真帮你抓到的漏项，或记下它编出的不合理项，两者都算有效核验。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "草稿不是免检金牌，人要查关键步",
+      "narration": "慢思考写出的草稿很长，有时会“一路认真地算错”。把最关键的检验题写进考卷，再用自己的常识卡住每步结果，才算真正驾驭推理 AI。",
+      "classmate_question": "所以以后简单问答用快直觉，算账和排逻辑才开慢思考？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "把一道容易漏项的校园算账题写进考卷，要求输出必须含分步算式和自查步骤并运行。"
+      },
+      "check": {
+        "text": "检查考卷输出里的每一步算式是否可复核。",
+        "pass_signal": "留有考卷输出和你的复算结论；若有步骤算错，圈出具体出错行。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-slow-thinking",
+    "card-x-ai-unit-econ",
+    "card-x-vision-verifiable-rl"
+  ]
+}

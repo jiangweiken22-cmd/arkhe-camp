@@ -3,22 +3,27 @@
   "version": "0.1.0",
   "status": "reviewed",
   "locale": "zh-CN",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-17",
   "authors": [
     "deepseek-flash"
   ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
   "id": "card-x-ai-sketch-to-ui",
   "title": "拍张手绘草图让 AI 变界面",
-  "summary": "嘴上说不清排版时，先在纸上画框框拍照发给多模态 AI，界面马上贴近你的想法。",
+  "summary": "嘴上说不清排版时，先在纸上画框框拍照发给能看图的 AI，界面马上贴近你的想法。",
   "domain": "ai_tools",
   "strand": "ai_thread",
   "stations": [
     3
   ],
   "tracks": [
+    "junior",
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": "intro",
   "read_minutes": 2,
   "body_md": "嘴上说不清排版，就画。画框框、画按钮、标上字，拍张照发给能看图的 AI。\n\n它会把你的方块变成像样的界面。但它会自己发挥：加它觉得好看的，改你画的顺序。\n\n所以要并排比对：核心按钮还在你画的那个位置吗？",
   "key_points": [
@@ -44,6 +49,7 @@
   },
   "related_cards": [
     "card-x-ai-one-sentence-web",
-    "card-x-prototype-clarity"
+    "card-x-prototype-clarity",
+    "card-x-ai-see-and-hear"
   ]
 }
