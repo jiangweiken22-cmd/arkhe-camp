@@ -9,8 +9,10 @@ import { getRubricById } from '@/data/contentRegistry';
 import { assertEvidenceTypeAllowed } from '@/services/pb';
 import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
 import type {
+  BuildBenchZone,
   EvidenceItem,
   EvidenceReceiptRecord,
+  KnowledgeCardData,
   PanelRunRecord,
   RealPersonTwin,
   SubmissionRecord,
@@ -39,6 +41,10 @@ const ConsumerSandboxPanel = lazy(() =>
 
 const BusinessCanvasStudio = lazy(() =>
   import('@/components/BusinessCanvasStudio').then((m) => ({ default: m.BusinessCanvasStudio })),
+);
+
+const AiFrontierGallery = lazy(() =>
+  import('@/components/AiFrontierGallery').then((m) => ({ default: m.AiFrontierGallery })),
 );
 
 export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
@@ -72,6 +78,12 @@ export interface WorkCanvasProps {
   onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onUpgradeTrack?: () => void;
+  onOpenAiCore?: (
+    hall?: 'labs' | 'frontier' | 'curriculum',
+    lab?: 'tokenizer' | 'attention' | 'embedding' | 'reasoning',
+  ) => void;
+  onOpenBuildBench?: (zone: BuildBenchZone) => void;
+  loadedVisionCards?: KnowledgeCardData[];
 }
 
 type SpeechRecognitionCtor = new () => {
@@ -145,6 +157,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   onSubmitVersion,
   onSavePreview,
   onUpgradeTrack,
+  onOpenAiCore,
+  onOpenBuildBench,
+  loadedVisionCards = [],
 }) => {
   const activeSub =
     submissions.find((s) => s.id === activeSubmissionId) ?? submissions[submissions.length - 1];
@@ -199,9 +214,56 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
 
   const sandboxEnabledHere = trackConfig.consumerSandbox.enabledStations.includes(template.station);
   const bmcEnabledHere = trackConfig.businessCanvas.enabledStations.includes(template.station);
+  const station1GalleryHere = template.station === 1;
   const [bmcOpen, setBmcOpen] = useState(true);
+  const [station1GalleryOpen, setStation1GalleryOpen] = useState(true);
+  const [station1SparkNote, setStation1SparkNote] = useState<string | null>(null);
   const latestPanelRun =
     panelRuns.find((r) => r.station === template.station) ?? panelRuns[0] ?? null;
+
+  const renderStation1GallerySection = () => {
+    if (!station1GalleryHere) return null;
+    return (
+      <section
+        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}
+        data-testid="station1-gallery-wrapper"
+      >
+        <div className="station1-gallery-bar">
+          <span className="xs muted">
+            第 ① 站 AI 前沿灵感点火画廊（20 个前沿领域 + 5 阶段 AI 造物路线图，按需懒加载）：
+          </span>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => setStation1GalleryOpen((v) => !v)}
+            data-testid="station1-gallery-toggle"
+          >
+            {station1GalleryOpen ? '收起前沿灵感画廊' : '展开 20 大前沿领域与 5 阶路线图'}
+          </button>
+        </div>
+        {station1SparkNote && (
+          <div className="chip chip-ai-core" role="status" style={{ whiteSpace: 'normal' }} data-testid="station1-spark-note">
+            已收藏观察灵感：{station1SparkNote}
+          </div>
+        )}
+        {station1GalleryOpen && (
+          <Suspense fallback={<WarmPaperSkeleton compact label="正在加载 20 大前沿 AI 领域画廊…" />}>
+            <AiFrontierGallery
+              trackConfig={trackConfig}
+              variant="station1"
+              loadedVisionCards={loadedVisionCards}
+              onOpenLab={(lab) => onOpenAiCore?.('labs', lab)}
+              onOpenBuildBench={(zone) => onOpenBuildBench?.(zone)}
+              onAdoptInspiration={(domain) => {
+                setStation1SparkNote(`「${domain.title}」— ${domain.campusSpark}`);
+                setToast(`已收藏「${domain.title}」观察提示，去身边找真实痛点吧！`);
+              }}
+            />
+          </Suspense>
+        )}
+      </section>
+    );
+  };
 
   const renderConsumerSandboxSection = () => {
     if (!sandboxEnabledHere) return null;
@@ -288,6 +350,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             ))}
           </div>
         </div>
+        {renderStation1GallerySection()}
         {renderConsumerSandboxSection()}
       </div>
     );
@@ -1194,6 +1257,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             })}
           </div>
         )}
+
+        {/* D11：第 ① 站 AI 前沿灵感画廊（20 个前沿领域 + 5 阶段 Vibe Coding 路线图，React.lazy 按需分包） */}
+        {renderStation1GallerySection()}
 
         {/* D9：第 ⑤ 站交互式双档商业模式假设画布（React.lazy 按需加载 + 配置驱动） */}
         {bmcEnabledHere && (

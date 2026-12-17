@@ -79,6 +79,9 @@ const PortfolioPage = lazy(() =>
 const BuildBenchPage = lazy(() =>
   import('@/pages/BuildBenchPage').then((m) => ({ default: m.BuildBenchPage })),
 );
+const AiEnlightenmentHub = lazy(() =>
+  import('@/pages/AiEnlightenmentHub').then((m) => ({ default: m.AiEnlightenmentHub })),
+);
 const ReceiptPublicPage = lazy(() =>
   import('@/pages/ReceiptPublicPage').then((m) => ({ default: m.ReceiptPublicPage })),
 );
@@ -107,7 +110,7 @@ function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[
   return fallback;
 }
 
-type AppView = 'workbench' | 'build' | 'mentor' | 'portfolio';
+type AppView = 'workbench' | 'ai-core' | 'build' | 'mentor' | 'portfolio';
 
 function readInitialRoute(): { view: AppView; accountId: string; receiptToken: string | null } {
   const pathMatch = window.location.pathname.match(/^\/receipt\/([^/]+)$/);
@@ -117,7 +120,11 @@ function readInitialRoute(): { view: AppView; accountId: string; receiptToken: s
     : params.get('receipt');
   const v = params.get('view');
   const view: AppView =
-    v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' ? v : 'workbench';
+    v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' || v === 'ai-core'
+      ? v
+      : v === 'enlightenment' || v === 'labs'
+        ? 'ai-core'
+        : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
   return { view, accountId, receiptToken };
 }
@@ -135,6 +142,8 @@ export const App: React.FC = () => {
   const [accounts, setAccounts] = useState<UserAccount[]>([GUEST_ACCOUNT]);
   const [activeAccountId, setActiveAccountId] = useState<string>(initRoute.accountId);
   const [activeView, setActiveView] = useState<AppView>(initRoute.view);
+  const [aiHubHall, setAiHubHall] = useState<'labs' | 'frontier' | 'curriculum'>('labs');
+  const [aiHubLab, setAiHubLab] = useState<'tokenizer' | 'attention' | 'embedding' | 'reasoning'>('tokenizer');
   const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
   const [twins, setTwins] = useState<RealPersonTwin[]>([]);
@@ -861,6 +870,15 @@ export const App: React.FC = () => {
     setActiveView('build');
   };
 
+  const handleOpenAiCore = (
+    hall: 'labs' | 'frontier' | 'curriculum' = 'labs',
+    lab?: 'tokenizer' | 'attention' | 'embedding' | 'reasoning',
+  ) => {
+    setAiHubHall(hall);
+    if (lab) setAiHubLab(lab);
+    setActiveView('ai-core');
+  };
+
   const handleMountBuildToStation3 = (build: BuildVersionRecord) => {
     const s3Subs = submissionsRef.current
       .filter((s) => s.project_id === currentProject.id && s.station === 3)
@@ -1405,7 +1423,12 @@ export const App: React.FC = () => {
       <header className="topbar">
         <div className="topbar-brand">
           <IconBrandMark size={22} className="topbar-brand-mark" />
-          <span>源点少年</span>
+          <div className="topbar-brand-text">
+            <span>源点少年</span>
+            <span className="topbar-brand-tagline" data-testid="brand-dual-core-tagline">
+              {trackConfig.aiCore.brandDualCoreSubtitle}
+            </span>
+          </div>
           <span className="chip topbar-status-chip" data-testid="pb-status-chip">
             {pbLoggedIn
               ? `已登录 · ${activeUser.name}`
@@ -1425,6 +1448,14 @@ export const App: React.FC = () => {
             data-testid="nav-workbench"
           >
             工作台
+          </button>
+          <button
+            type="button"
+            className={`nav-pill nav-pill-ai-core ${activeView === 'ai-core' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('ai-core')}
+            data-testid="nav-ai-core"
+          >
+            {trackConfig.aiCore.navPillLabel}
           </button>
           <button
             type="button"
@@ -1542,12 +1573,14 @@ export const App: React.FC = () => {
                 <IconBrandMark size={22} />
               </span>
               <div>
-                <div className="xs muted">ArkheCamp · 源点少年工作台</div>
-                <h2 className="h2" style={{ marginTop: 2 }}>请先登录源点少年工作台</h2>
+                <div className="xs muted">
+                  ArkheCamp · 双核成长工作台（AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证）
+                </div>
+                <h2 className="h2" style={{ marginTop: 2 }}>{trackConfig.aiCore.welcomeDualCoreTitle}</h2>
               </div>
             </div>
             <p className="small muted">
-              登录后将从教研内容库拉取导师已发布的最新知识卡、互动讲堂与商业模式假设画布。支持 9–15 岁青少年与成人学习体验。
+              {trackConfig.aiCore.welcomeDualCoreSubtitle}
             </p>
             <div>
               <button
@@ -1615,6 +1648,10 @@ export const App: React.FC = () => {
                 })
               }
               onOpenBuildBench={handleOpenBuildBench}
+              onOpenAiCore={handleOpenAiCore}
+              loadedVisionCards={contentItems
+                .filter((w) => w.content_type === 'card' && w.status === 'published' && w.domain === 'vision')
+                .map((w) => w.payload as KnowledgeCardData)}
               onCreateNewVersion={handleCreateNewVersion}
               onSubmitVersion={handleSubmitVersion}
               onSavePreview={(subId, preview: PreviewResponse) =>
@@ -1653,6 +1690,27 @@ export const App: React.FC = () => {
               onRaiseHand={handleRaiseHand}
               onUpgradeTrack={() => handleChangeTrack(kidProfileForWorkspace.id, 'senior')}
             />
+          )}
+
+          {activeView === 'ai-core' && (
+            <Suspense fallback={<WarmPaperSkeleton label="正在加载 AI 原理与前沿馆…" />}>
+              <AiEnlightenmentHub
+                project={currentProject}
+                trackConfig={trackConfig}
+                allCards={contentItems
+                  .filter((w) => w.content_type === 'card' && w.status === 'published')
+                  .map((w) => w.payload as KnowledgeCardData)}
+                lectures={publishedLectures}
+                ranges={publishedRanges}
+                initialHall={aiHubHall}
+                initialLab={aiHubLab}
+                onOpenBuildBench={handleOpenBuildBench}
+                onBackToWorkbench={(st) => {
+                  if (st) handleSelectStation(st);
+                  setActiveView('workbench');
+                }}
+              />
+            </Suspense>
           )}
 
           {activeView === 'build' && (

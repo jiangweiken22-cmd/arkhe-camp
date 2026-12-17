@@ -16,10 +16,11 @@ import type {
   StationProgress,
   SubmissionRecord,
 } from '@/types/domain';
-import { IconChat, IconClose, IconDoc, IconMap } from '@/components/Icons';
+import { IconChat, IconClose, IconCpu, IconDoc, IconMap, IconShieldCheck, IconTool } from '@/components/Icons';
 import { MentorPanel, type MentorTab } from '@/components/MentorPanel';
 import { MetroMap } from '@/components/MetroMap';
 import { WorkCanvas, type WorkSaveStatus } from '@/components/WorkCanvas';
+import { isAiCoreCard, STATION_DUAL_CORE_MILESTONES } from '@/utils/dualCore';
 
 export interface WorkbenchPageProps {
   ownerId: string;
@@ -54,6 +55,11 @@ export interface WorkbenchPageProps {
   onPredictionSaved: (pred: PredictionRecord) => void;
   onPanelRunSaved: (run: PanelRunRecord) => void;
   onOpenBuildBench: (zone: BuildBenchZone, card?: KnowledgeCardData) => void;
+  onOpenAiCore?: (
+    hall?: 'labs' | 'frontier' | 'curriculum',
+    lab?: 'tokenizer' | 'attention' | 'embedding' | 'reasoning',
+  ) => void;
+  loadedVisionCards?: KnowledgeCardData[];
   onCreateNewVersion: () => void | Promise<void>;
   onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
@@ -104,6 +110,8 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   onPredictionSaved,
   onPanelRunSaved,
   onOpenBuildBench,
+  onOpenAiCore,
+  loadedVisionCards = [],
   onCreateNewVersion,
   onSubmitVersion,
   onSavePreview,
@@ -132,6 +140,88 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
     );
   }
   const stationProgress = progressList.find((p) => p.station === currentStation);
+  const aiStationCards = cards.filter((c) => isAiCoreCard(c));
+  const bizStationCards = cards.filter((c) => !isAiCoreCard(c));
+  const aiVerifiedCount = aiStationCards.filter((c) => verifiedCardIds.has(c.id)).length;
+  const bizVerifiedCount = bizStationCards.filter((c) => verifiedCardIds.has(c.id)).length;
+  const stationMilestones = STATION_DUAL_CORE_MILESTONES[currentStation];
+
+  const dualCoreBannerEl = (
+    <section
+      className="dual-core-station-banner"
+      aria-label="本站双核必修并轨看板"
+      data-testid="dual-core-station-banner"
+    >
+      <div className="dual-core-pillar is-ai" data-testid="dual-core-banner-ai">
+        <div className="dual-core-pillar-head">
+          <span className="chip chip-ai-core">
+            <IconCpu size={13} /> {trackConfig.aiCore.bannerAiTitle}
+          </span>
+          <span className="xs num dual-core-progress-pill" data-testid="dual-core-ai-progress">
+            AI 核心卡已验 {aiVerifiedCount} / {aiStationCards.length} 张
+          </span>
+        </div>
+        <p className="xs muted">{stationMilestones.aiAction}</p>
+        <div className="dual-core-pillar-actions">
+          {onOpenAiCore && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => onOpenAiCore('labs', currentStation === 1 ? 'tokenizer' : currentStation === 2 ? 'embedding' : currentStation === 5 ? 'reasoning' : 'attention')}
+              data-testid="banner-open-ai-labs-btn"
+            >
+              <IconCpu size={14} />
+              打开 AI 原理实验台
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onOpenBuildBench(currentStation === 4 ? 'exam' : 'prototype')}
+            data-testid="banner-open-vibe-bench-btn"
+          >
+            <IconTool size={14} />
+            Vibe 造物实操
+          </button>
+        </div>
+      </div>
+
+      <div className="dual-core-pillar is-biz" data-testid="dual-core-banner-biz">
+        <div className="dual-core-pillar-head">
+          <span className="chip chip-biz-core">
+            <IconShieldCheck size={13} /> {trackConfig.aiCore.bannerBizTitle}
+          </span>
+          <span className="xs num dual-core-progress-pill" data-testid="dual-core-biz-progress">
+            商业核心卡已验 {bizVerifiedCount} / {bizStationCards.length} 张
+          </span>
+        </div>
+        <p className="xs muted">{stationMilestones.bizAction}</p>
+        <div className="dual-core-pillar-actions">
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => {
+              setMentorTab('cards');
+              setMobileTab('mentor');
+            }}
+            data-testid="banner-open-biz-cards-btn"
+          >
+            查看本站商业核心卡
+          </button>
+          {currentStation === 1 && onOpenAiCore && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => onOpenAiCore('frontier')}
+              data-testid="banner-open-frontier-btn"
+            >
+              20 大前沿灵感馆 →
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
   const stuck = computeStuckScore(
     stationProgress?.elapsed_minutes ?? 30,
     stationCfg.expected_minutes,
@@ -194,6 +284,9 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       onSubmitVersion={onSubmitVersion}
       onSavePreview={onSavePreview}
       onUpgradeTrack={onUpgradeTrack}
+      onOpenAiCore={onOpenAiCore}
+      onOpenBuildBench={(zone) => onOpenBuildBench(zone)}
+      loadedVisionCards={loadedVisionCards}
     />
   );
 
@@ -246,7 +339,10 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
           onOpenFullMap={() => setFullMapOpen(true)}
         />
 
-        <main className="single-col-main">{canvasEl}</main>
+        <main className="single-col-main">
+          {dualCoreBannerEl}
+          {canvasEl}
+        </main>
 
         {mentorEl}
 
@@ -340,7 +436,10 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       </aside>
 
       <main className="canvas-center">
-        <div className="canvas-inner">{canvasEl}</div>
+        <div className="canvas-inner">
+          {dualCoreBannerEl}
+          {canvasEl}
+        </div>
       </main>
 
       {mentorEl}

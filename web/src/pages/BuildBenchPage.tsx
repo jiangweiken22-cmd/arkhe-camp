@@ -14,10 +14,12 @@ import {
   runPromptExperiment,
   saveLocalBuildVersion,
 } from '@/services/d6Api';
+import { explainBuildCode } from '@/services/codeXrayApi';
 import type {
   BuildBenchZone,
   BuildVersionRecord,
   ExamCaseItem,
+  ExplainCodeResponse,
   KnowledgeCardData,
   LectureData,
   ProjectRecord,
@@ -25,7 +27,8 @@ import type {
   RangeData,
   ToolCardSpec,
 } from '@/types/domain';
-import { IconCamera, IconCheck, IconCpu, IconSpark, IconTarget, IconTool } from '@/components/Icons';
+import { loadBoxBreakerProgress, markBoxBreakerSolved } from '@/utils/dualCore';
+import { IconCamera, IconCheck, IconCpu, IconShieldCheck, IconSpark, IconTarget, IconTool } from '@/components/Icons';
 import { LecturePlayer } from '@/components/LecturePlayer';
 import { FaultRange } from '@/components/FaultRange';
 
@@ -191,11 +194,76 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   const [protoNotice, setProtoNotice] = useState<string | null>(null);
   const [generatingProto, setGeneratingProto] = useState(false);
 
+  // D11: Spec-First 五行微规格引导器状态
+  const [specOpen, setSpecOpen] = useState(true);
+  const [specLines, setSpecLines] = useState({
+    who: `需要「${project.title}」的同班同学与走读生`,
+    trigger: '输入物品或问题要点后点击主按钮立即提交登记',
+    state: '清单立即追加 1 条编号卡片，支持点击切换“已处理”状态',
+    data: '示例 1：蓝色保温杯（窗台）；示例 2：校服外套（后排）；示例 3：错题本（讲台）',
+    edge: '空输入时礼貌拦截提醒，严禁收集手机号或发起外网请求',
+  });
+  const specFilledCount = Object.values(specLines).filter((v) => v.trim().length > 0).length;
+
+  // D11: 反黑盒代码透视镜 & 3 选 1 改变量预测挑战状态
+  const [xrayResult, setXrayResult] = useState<ExplainCodeResponse | null>(null);
+  const [xrayLoading, setXrayLoading] = useState(false);
+  const [xrayAckIds, setXrayAckIds] = useState<Set<string>>(() => new Set());
+  const [activePredIdx, setActivePredIdx] = useState(0);
+  const [selectedChoices, setSelectedChoices] = useState<Record<string, number>>({});
+  const [submittedPreds, setSubmittedPreds] = useState<Record<string, boolean>>({});
+  const [boxBreakerSolvedIds, setBoxBreakerSolvedIds] = useState<string[]>(
+    () => loadBoxBreakerProgress(project.id).solvedIds,
+  );
+
   const activeBuild = builds.find((b) => b.id === activeBuildId) ?? builds[builds.length - 1] ?? null;
 
   useEffect(() => {
     if (activeBuild) setCustomHtmlDraft(activeBuild.html);
   }, [activeBuild?.id]);
+
+  const handleApplySpecToInstruction = () => {
+    const compiled = [
+      `【Spec-First 五行微规格 · ${project.title}】`,
+      `1. 给谁用：${specLines.who.trim() || '目标用户'}`,
+      `2. 点哪里触发：${specLines.trigger.trim() || '点击主操作按钮'}`,
+      `3. 状态与画面变化：${specLines.state.trim() || '实时更新界面状态'}`,
+      `4. 3 条真实感示例数据：${specLines.data.trim() || '3 条校园常见示例'}`,
+      `5. 空输入与安全边界：${specLines.edge.trim() || '空输入温和提示，禁止外网请求'}`,
+    ].join('\n');
+    setProtoInstruction(compiled);
+    setProtoNotice('已将 5 行微规格合成为结构化造物指令，点击「生成单文件交互原型」即可开工！');
+  };
+
+  const handleExplainCode = async () => {
+    const htmlSource =
+      activeBuild?.html ||
+      customHtmlDraft ||
+      `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';"><title>${project.title}</title><style>body{font-family:sans-serif;background:#faf8f5;color:#18181b;padding:16px;}</style></head><body><main><h1>${project.title}</h1><input id="itemInput" placeholder="输入内容"/><button id="addBtn">添加</button><ul id="list"></ul></main><script>const btn=document.getElementById('addBtn');btn.addEventListener('click',()=>{const v=document.getElementById('itemInput').value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;document.getElementById('list').appendChild(li);});</script></body></html>`;
+    setXrayLoading(true);
+    try {
+      const res = await explainBuildCode({
+        projectId: project.id,
+        projectTitle: project.title,
+        html: htmlSource,
+        track: trackConfig.track,
+      });
+      setXrayResult(res);
+      setActivePredIdx(0);
+    } finally {
+      setXrayLoading(false);
+    }
+  };
+
+  const handleSubmitPrediction = (challengeId: string, correctIndex: number) => {
+    const picked = selectedChoices[challengeId];
+    if (typeof picked !== 'number') return;
+    setSubmittedPreds((prev) => ({ ...prev, [challengeId]: true }));
+    if (picked === correctIndex) {
+      const updated = markBoxBreakerSolved(project.id, challengeId);
+      setBoxBreakerSolvedIds(updated.solvedIds);
+    }
+  };
 
   const handleSketchUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -588,10 +656,105 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
         </div>
       )}
 
-      {/* ── Zone 3: 造原型（安全 sandbox iframe + 版本树 + 挂载 ③ 站） ─ */}
+      {/* ── Zone 3: 造原型（Spec-First 五行微规格 + 安全 sandbox iframe + 反黑盒代码透视镜） ─ */}
       {zone === 'prototype' && (
-        <div className="mentor-detail-grid" data-testid="build-zone-prototype">
-          <div className="section-card">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="build-zone-prototype">
+          {/* D11: Spec-First 五行微规格引导器 */}
+          <section className="section-card vibe-spec-builder" data-testid="vibe-spec-builder">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                  <span className="chip chip-ai-core">Spec-First · 先立规矩再造物</span>
+                  <span className="chip chip-evidence num" data-testid="spec-filled-count">
+                    已完成 {specFilledCount} / 5 行
+                  </span>
+                </div>
+                <h2 className="h3" style={{ marginTop: 4 }}>
+                  {trackConfig.aiCore.specBuilderTitle}
+                </h2>
+                <p className="xs muted">{trackConfig.aiCore.specBuilderSubtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => setSpecOpen((v) => !v)}
+                data-testid="toggle-spec-builder-btn"
+              >
+                {specOpen ? '收起五行引导' : '展开五行引导'}
+              </button>
+            </div>
+
+            {specOpen && (
+              <>
+                <div className="spec-lines-grid">
+                  <label className="spec-line-field">
+                    <span className="xs" style={{ fontWeight: 700 }}>① 给谁用（目标用户）</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={specLines.who}
+                      onChange={(e) => setSpecLines((p) => ({ ...p, who: e.target.value }))}
+                      data-testid="spec-line-who"
+                    />
+                  </label>
+                  <label className="spec-line-field">
+                    <span className="xs" style={{ fontWeight: 700 }}>② 点哪里触发（核心交互动作）</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={specLines.trigger}
+                      onChange={(e) => setSpecLines((p) => ({ ...p, trigger: e.target.value }))}
+                      data-testid="spec-line-trigger"
+                    />
+                  </label>
+                  <label className="spec-line-field">
+                    <span className="xs" style={{ fontWeight: 700 }}>③ 状态 / 画面怎么变（预期反馈）</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={specLines.state}
+                      onChange={(e) => setSpecLines((p) => ({ ...p, state: e.target.value }))}
+                      data-testid="spec-line-state"
+                    />
+                  </label>
+                  <label className="spec-line-field">
+                    <span className="xs" style={{ fontWeight: 700 }}>④ 3 条真实感示例数据</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={specLines.data}
+                      onChange={(e) => setSpecLines((p) => ({ ...p, data: e.target.value }))}
+                      data-testid="spec-line-data"
+                    />
+                  </label>
+                  <label className="spec-line-field is-full">
+                    <span className="xs" style={{ fontWeight: 700 }}>⑤ 空输入或出错提示什么（安全与异常边界）</span>
+                    <input
+                      type="text"
+                      className="field-input"
+                      value={specLines.edge}
+                      onChange={(e) => setSpecLines((p) => ({ ...p, edge: e.target.value }))}
+                      data-testid="spec-line-edge"
+                    />
+                  </label>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                  <button
+                    type="button"
+                    className="btn btn-ink btn-sm"
+                    onClick={handleApplySpecToInstruction}
+                    data-testid="spec-apply-btn"
+                  >
+                    <IconSpark size={15} />
+                    把 5 行规格合成造物指令
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+
+          <div className="mentor-detail-grid">
+            <div className="section-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <h2 className="h3">一句话 / 草图生成单页微原型</h2>
               <span className="chip num">
@@ -760,6 +923,192 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
               </div>
             )}
           </div>
+          </div>
+
+          {/* D11: 反黑盒代码透视镜 & 改变量 3 选 1 预测挑战 */}
+          <section className="section-card vibe-code-xray" data-testid="vibe-code-xray">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                  <span className="chip chip-ai-core">
+                    <IconShieldCheck size={13} /> 破黑盒 · 读懂代码再迭代
+                  </span>
+                  {boxBreakerSolvedIds.length > 0 && (
+                    <span className="chip chip-evidence" data-testid="box-breaker-badge">
+                      <IconSpark size={13} /> 破盒架构师印记（已破解 {boxBreakerSolvedIds.length} 题）
+                    </span>
+                  )}
+                </div>
+                <h2 className="h3" style={{ marginTop: 6 }}>
+                  {trackConfig.aiCore.codeXrayTitle}
+                </h2>
+                <p className="xs muted">{trackConfig.aiCore.codeXraySubtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={xrayLoading}
+                onClick={handleExplainCode}
+                data-testid="explain-code-btn"
+              >
+                <IconCpu size={15} />
+                {xrayLoading ? '正在透视解析…' : xrayResult ? '重新透视当前原型代码' : '讲懂这段代码'}
+              </button>
+            </div>
+
+            {xrayResult && (
+              <div className="xray-content-grid">
+                {/* 左栏：三层 + 安全围栏静态分块讲解 */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="explain-code-layers">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                    <span className="xs muted">{xrayResult.summary}</span>
+                    <span className="chip chip-evidence num" data-testid="xray-ack-counter">
+                      已读懂 {xrayAckIds.size} / {xrayResult.layers.length} 块
+                    </span>
+                  </div>
+
+                  {xrayResult.safety_warnings.length > 0 ? (
+                    <div className="chip chip-caution" style={{ whiteSpace: 'normal' }}>
+                      安全自检提醒：{xrayResult.safety_warnings.join('；')}
+                    </div>
+                  ) : (
+                    <div className="chip chip-evidence">
+                      <IconCheck size={14} /> 代码安全自检通过：0 硬编码密钥、0 外链脚本、0 死按钮风险
+                    </div>
+                  )}
+
+                  {xrayResult.layers.map((layer) => {
+                    const acked = xrayAckIds.has(layer.id);
+                    return (
+                      <div key={layer.id} className="xray-layer-card" data-testid={`xray-layer-${layer.id}`}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <strong className="small">{layer.title}</strong>
+                          <label className="xs" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                            <input
+                              type="checkbox"
+                              checked={acked}
+                              onChange={() =>
+                                setXrayAckIds((prev) => {
+                                  const next = new Set(prev);
+                                  if (next.has(layer.id)) next.delete(layer.id);
+                                  else next.add(layer.id);
+                                  return next;
+                                })
+                              }
+                              data-testid={`explain-code-ack-${layer.id}`}
+                            />
+                            我读懂了这一块
+                          </label>
+                        </div>
+                        <p className="xs">{layer.role_summary}</p>
+                        <p className="xs muted">删掉会怎样：{layer.if_removed}</p>
+                        <pre className="xray-code-pre">{layer.snippet}</pre>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* 右栏：3 选 1 改变量预测挑战 */}
+                <div className="pred-challenge-panel" data-testid="prediction-challenge-box">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                    <strong className="small">先预测再验证 · 3 选 1 改变量挑战</strong>
+                    <div style={{ display: 'flex', gap: 4 }}>
+                      {xrayResult.challenges.map((ch, i) => (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          className={`btn btn-sm num ${activePredIdx === i ? 'btn-ink' : 'btn-outline'}`}
+                          style={{ minHeight: 30, padding: '0 8px' }}
+                          onClick={() => setActivePredIdx(i)}
+                          data-testid={`pred-tab-${i}`}
+                        >
+                          题 {i + 1}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {(() => {
+                    const ch = xrayResult.challenges[activePredIdx] ?? xrayResult.challenges[0];
+                    if (!ch) return null;
+                    const chosen = selectedChoices[ch.id];
+                    const submitted = Boolean(submittedPreds[ch.id]);
+                    const isCorrect = submitted && chosen === ch.correct_index;
+                    return (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        <div className="xs muted">{ch.title}</div>
+                        <p className="small" style={{ fontWeight: 700 }}>
+                          {ch.question}
+                        </p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                          {ch.choices.map((opt, optIdx) => {
+                            const selected = chosen === optIdx;
+                            return (
+                              <button
+                                key={optIdx}
+                                type="button"
+                                className={`pred-choice-btn ${selected ? 'is-selected' : ''} ${
+                                  submitted && optIdx === ch.correct_index ? 'is-correct' : ''
+                                }`}
+                                onClick={() =>
+                                  setSelectedChoices((prev) => ({ ...prev, [ch.id]: optIdx }))
+                                }
+                                data-testid={`pred-choice-${optIdx}`}
+                              >
+                                <span className="pred-choice-letter num">
+                                  {String.fromCharCode(65 + optIdx)}
+                                </span>
+                                <span className="xs" style={{ textAlign: 'left' }}>
+                                  {opt}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            disabled={typeof chosen !== 'number'}
+                            onClick={() => handleSubmitPrediction(ch.id, ch.correct_index)}
+                            data-testid="pred-submit-btn"
+                          >
+                            锁定我的预测并核验
+                          </button>
+                          {activePredIdx < xrayResult.challenges.length - 1 && (
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => setActivePredIdx((i) => i + 1)}
+                            >
+                              下一道预测题 →
+                            </button>
+                          )}
+                        </div>
+
+                        {submitted && (
+                          <div
+                            className={isCorrect ? 'ai-lab-evidence-box' : 'ai-lab-caution-box'}
+                            data-testid="pred-feedback-box"
+                          >
+                            <strong>
+                              {isCorrect
+                                ? '预测命中！已点亮「破盒架构师」印记'
+                                : '预测出现偏差 — 这正是读懂代码的最佳时刻！'}
+                            </strong>
+                            <p className="xs" style={{ marginTop: 4 }}>
+                              {ch.explanation}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+            )}
+          </section>
         </div>
       )}
 

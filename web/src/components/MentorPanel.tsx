@@ -4,6 +4,7 @@ import type { TrackConfig } from '@/config/tracks';
 import { streamExplain } from '@/services/tutorApi';
 import type {
   BuildBenchZone,
+  DualCoreFilterMode,
   ExplainMessage,
   ExplainRetrievedAnchor,
   KnowledgeCardData,
@@ -11,6 +12,7 @@ import type {
   RealPersonTwin,
   SubmissionRecord,
 } from '@/types/domain';
+import { isAiCoreCard } from '@/utils/dualCore';
 import {
   IconBook,
   IconBrandMark,
@@ -106,6 +108,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const [streaming, setStreaming] = useState(false);
   const [explainError, setExplainError] = useState<string | null>(null);
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+  const [cardsCoreFilter, setCardsCoreFilter] = useState<DualCoreFilterMode>('all');
   const [expandedAnchorsByMsg, setExpandedAnchorsByMsg] = useState<Record<string, boolean>>({});
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [raiseNote, setRaiseNote] = useState('');
@@ -210,6 +213,14 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const sortedCards = focusedCardId
     ? [...cards].sort((a, b) => (a.id === focusedCardId ? -1 : b.id === focusedCardId ? 1 : 0))
     : cards;
+
+  const aiCardsCount = cards.filter((c) => isAiCoreCard(c)).length;
+  const bizCardsCount = cards.length - aiCardsCount;
+  const filteredCards = sortedCards.filter((card) => {
+    if (cardsCoreFilter === 'ai') return isAiCoreCard(card);
+    if (cardsCoreFilter === 'biz') return !isAiCoreCard(card);
+    return true;
+  });
 
   const innerContent = (
     <>
@@ -483,27 +494,64 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
 
         {activeTab === 'cards' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {sortedCards.map((card) => (
-              <KnowledgeCard
-                key={card.id}
-                card={card}
-                verifiedByKid={verifiedCardIds.has(card.id)}
-                onGoDoIt={(sectionId, c) => {
-                  onGoDoIt(sectionId, c);
-                  setDrawerOpen(false);
-                }}
-                onOpenBuildBench={
-                  onOpenBuildBench
-                    ? (zone, c) => {
-                        setDrawerOpen(false);
-                        onOpenBuildBench(zone, c);
-                      }
-                    : undefined
-                }
-                onToggleVerify={onToggleVerifyCard}
-                compact
-              />
-            ))}
+            <div
+              className="mentor-cards-core-filter"
+              role="group"
+              aria-label="按双核筛选知识卡"
+              data-testid="mentor-cards-core-filter"
+            >
+              <button
+                type="button"
+                className={`core-filter-pill ${cardsCoreFilter === 'all' ? 'is-active' : ''}`}
+                onClick={() => setCardsCoreFilter('all')}
+                data-testid="cards-filter-all"
+              >
+                全部 ({cards.length})
+              </button>
+              <button
+                type="button"
+                className={`core-filter-pill is-ai ${cardsCoreFilter === 'ai' ? 'is-active' : ''}`}
+                onClick={() => setCardsCoreFilter('ai')}
+                data-testid="cards-filter-ai"
+              >
+                AI 与 Vibe 核心 ({aiCardsCount})
+              </button>
+              <button
+                type="button"
+                className={`core-filter-pill is-biz ${cardsCoreFilter === 'biz' ? 'is-active' : ''}`}
+                onClick={() => setCardsCoreFilter('biz')}
+                data-testid="cards-filter-biz"
+              >
+                商业逻辑核心 ({bizCardsCount})
+              </button>
+            </div>
+            {filteredCards.length === 0 ? (
+              <div className="section-card xs muted">
+                本站该分类暂无知识卡，点击「全部」查看本站全部学习卡。
+              </div>
+            ) : (
+              filteredCards.map((card) => (
+                <KnowledgeCard
+                  key={card.id}
+                  card={card}
+                  verifiedByKid={verifiedCardIds.has(card.id)}
+                  onGoDoIt={(sectionId, c) => {
+                    onGoDoIt(sectionId, c);
+                    setDrawerOpen(false);
+                  }}
+                  onOpenBuildBench={
+                    onOpenBuildBench
+                      ? (zone, c) => {
+                          setDrawerOpen(false);
+                          onOpenBuildBench(zone, c);
+                        }
+                      : undefined
+                  }
+                  onToggleVerify={onToggleVerifyCard}
+                  compact
+                />
+              ))
+            )}
           </div>
         )}
       </div>

@@ -1,8 +1,8 @@
 [English](./README.md) | **简体中文**
 
-# 源点少年 · ArkheCamp
+# 源点少年 · ArkheCamp（AI 核心 × 商业核心 1:1 双核并列成长工作台）
 
-**给 9 到 15 岁孩子（及成年学习者体验）做真实项目的工作台：AI 只追问启发、绝不替孩子写作业；跟 AI 练习不算数，必须走出门拿到真人的扫码回执才算过关，真人老师随时在后台接力辅导，并通过 Human-in-the-Loop RSI 递归自迭代飞轮持续升级教研内容。**
+**给 9 到 15 岁孩子（及成年学习者体验）的「AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证」双核项目工作台：一边亲手用 4 大真实算法实验拆懂大模型、用 5 行规格书与代码透视镜做安全造物；一边走出门做真实访谈、拿真人扫码回执、用假设画布算清小生意账，真人老师随时在后台接力辅导并通过 RSI 进化飞轮持续迭代教研。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e)](./LICENSE)
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D%2022-339933)](https://nodejs.org/)
@@ -82,6 +82,16 @@
 - **91 条六维融合语料与运行时精准溯源**：内置覆盖六大支柱（开源导师系统 15、AI 素养实训 18、高校 AI 教研 15、经管创业理论 17、青少年微创业案例 12、智能体 RSI 14）与全六站的权威语料库，在讲解、预演与陪练复盘中动态召回 Top-2 `retrieved_anchors`，并于学生端气泡下方展示可折叠溯源微卡片（`junior` 显示「小锦囊来源」且 100% 零成人经管黑话，`senior` 显示「经管与教研理论依据」与出处）。
 - **RSI v2 全源进化台**：独立导师服务提供 `GET /rsi/telemetry`、`POST /rsi/harvest`（兼容 `/api/tutor/rsi/*` 与 `/v1/tutor/rsi/*`）及 `npm run rsi:iterate`，优先自动收割 PocketBase 真实课堂轨迹（`pocketbase_live`）并联动六站覆盖盲区矩阵、权威出处引用与 Before/After 精准度回归门禁（207/207 黄金集 100% 零退化）。
 - **人类在环硬护栏**：RSI 生成提案与采纳入库草稿严格锁定 `status='draft'` 且 `human_gate_required=true`，绝不自动发布给学生；必须由真人导师在「内容审定」页签逐项核对「做一做/验一验」门槛后人工终审发布为 `published`。
+
+### 6. D11 v0.3「AI 核心 × 商业核心」1:1 双核并列架构与四大真实算法交互实验室
+
+- **顶栏一级主导航 `AI 原理与前沿馆`（`React.lazy` 独立分包，主入口 JS `< 250 kB`）**：
+  - **四大真实算法交互实验室**：① BPE 子词切分与 Softmax/Top-p 温度摇奖机；② Transformer 多头自注意力聚光灯（支持校园双语境指代消歧 SVG 弧线与热力矩阵）；③ 2D 语义星空与滑窗开卷检索 RAG（闭卷 vs 切块太碎 vs 开卷适度分块对比 + 资料外防幻觉拒答闸门）；④ System 1 快直觉 vs System 2 慢思考推理步进 & Canvas DDPM 扩散去噪步进器（Step 0 → Step 20 实时雪花去噪）。
+  - **20 大前沿 AI 领域启发画廊 + 5 阶段 Vibe Coding 路线图**：同时嵌入第 ① 站立项画布与前沿馆，支持分类检索并一键带入第 ① 站观察灵感或跳转对应原理实验台。
+- **全六站双核并轨 + 反黑盒造物 + 创刊号双核账本**：
+  - 全六站顶部对称展示 `AI 原理·Vibe Coding` 与 `商业逻辑·真人实证` 双核进度看板，导师面板支持「全部 / AI 与 Vibe 核心 / 商业逻辑核心」一键筛选。
+  - AI 造物台新增 **Spec-First 5 行微规格引导器** 与 **反黑盒代码透视镜 + 3 选 1 改变量预测挑战**（实时拆解 HTML/CSS/JS/CSP 四层代码并做安全自检，答对点亮「破盒架构师」印记）。
+  - 《个人创刊号》顶部新增 **ArkheCamp 双核能力总账本**，1:1 对称呈现 AI 原理/破盒勋章/原型版本与商业实证/72h 真人回执/实测校准双核成长轨迹。
 
 ---
 
@@ -193,8 +203,8 @@ python3 contracts/tools/verify_pb_schema.py
 # 门禁 6: 全套后端 E2E（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
 python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py && python3 e2e/verify_d10_precision_rsi_e2e.py
 
-# 门禁 7: 全套 Playwright 浏览器 E2E（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10 零 Mock 双视口全栈）
-python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py
+# 门禁 7: 全套 Playwright 浏览器 E2E（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10/D11 零 Mock 多视口全栈）
+python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py && python3 e2e/verify_d11_ai_enlightenment_e2e.py
 
 # 门禁 8: 密钥扫描 0 泄漏 + 5 张设计线框双视口截图巡检
 node design/tools/shoot.mjs

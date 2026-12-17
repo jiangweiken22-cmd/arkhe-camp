@@ -1,12 +1,12 @@
 **English / 总览** | [简体中文](./README.zh-CN.md)
 
-# 源点少年 · ArkheCamp 少年创业者工作台
+# 源点少年 · ArkheCamp 少年创业者双核成长工作台
 
-面向 **9–15 岁**少年创业者（及成年学习者体验）的全栈项目工作台（分 **junior 9–12 岁探险模式** 与 **senior 13+ 工作室模式**），与 Arkhe-OS 完全独立（独立仓库、独立服务、独立数据库、零接口耦合）。全产品严格遵循**不做 TTS 语音朗读**（保留语音转文字 ASR 与拍照上传）、**陪练与分身记录永不当真人证据**、**不替孩子代写**与**孩子视角零红色/零卡住分**四大铁律。
+面向 **9–15 岁**少年创业者（及成年学习者体验）的 **「AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证」1:1 双核并列**全栈项目工作台（分 **junior 9–12 岁探险模式** 与 **senior 13+ 工作室模式**），与 Arkhe-OS 完全独立（独立仓库、独立服务、独立数据库、零接口耦合）。全产品严格遵循**不做 TTS 语音朗读**（保留语音转文字 ASR 与拍照上传）、**陪练与分身记录永不当真人证据**、**不替孩子代写**与**孩子视角零红色/零卡住分**四大铁律。
 
-- **教学资产**：`155/155` 份结构化内容（83 知识卡 / 12 模板 / 12 量规 / 12 提示阶梯 / 9 陪练角色 / 16 互动讲堂 / 11 故障靶场），交叉引用 100% 闭合；另内置 **91 条** D10 六维全网教研·经管·开源融合语料库（全六站、六大支柱全覆盖）
-- **黄金回归评测**：`207/207`（100.0% 达标，含 D9 高校 AI/经管用例及 24 条 D10 精准度 RAG 溯源与启蒙档零黑话专项用例）
-- **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、运行时混合 RAG 导师溯源微卡片与 `rsi-reflexion-dspy@0.2.0` Human-in-the-Loop 全源 RSI 进化台
+- **双核教学体系（D11 v0.3 双核并列升级）**：将 **核心一（AI 基础原理 · Vibe Coding 工程修炼 · 20 大全球前沿视野）** 与 **核心二（商业底层逻辑 · 真人市场实证 · 商业假设画布）** 1:1 对称并列；前台新增按需懒加载的一级主导航 **`AI 原理与前沿馆`（4 大本地真实算法交互实验 + 20 个前沿 AI 领域 + 5 阶 Vibe Coding 路线图）**、全六站双核并轨看板、导师面板双核筛选胶囊、造物台 Spec-First 5 行微规格引导器 + 反黑盒代码透视镜 & 3 选 1 预测挑战，以及《个人创刊号》双核能力总账本
+- **教学资产与语料基线**：内置 `155/155`（D11 全轨合入目标 `250` 份 1:1 双核资产）结构化内容 + `91` 条（D11 全轨合入目标 `136` 条八支柱双核语料）教研·经管·AI 语料库，交叉引用 100% 闭合；主入口打包严格 `< 250 kB`
+- **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学（深青墨 AI 核心徽章 × 赤陶暖琥珀商业核心徽章）、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、运行时混合 RAG 导师溯源微卡片与 `rsi-reflexion-dspy@0.2.0` Human-in-the-Loop 全源 RSI 进化台
 
 ---
 
@@ -74,7 +74,7 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 
 ---
 
-## 三、D0–D10 & C.5 核心差异化能力导览
+## 三、D0–D11 & C.5 核心差异化能力导览
 
 | 阶段 / 模块 | 核心能力 | 关键实现与硬边界 |
 |---|---|---|
@@ -88,6 +88,7 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 | **D9-2 高校 AI 与经管教研包（155 资产）** | 新增效应推理（手头鸟、可承受损失）、验证卡/学习卡、商业交换与收入模型、防 AI 代填画布/虚荣指标靶场等 18 份结构化资产 | 155/155 严格通过 `validate_contracts.py --strict-audit` 与交叉引用闭合检查（0 孤岛卡） |
 | **D9-3 Editorial UI v2 + 双档交互商业画布** | 编辑部暖纸赤陶视觉升级（主按钮纯白文字 WCAG AA `>= 4.5`、磨砂暖白登录遮罩零露边）+ 第 ⑤ 站双档交互式商业模式假设画布（BMC Studio） | `junior` 四块活力积木 + 可承受损失底线；`senior` 九宫格 + 假设三态胶囊 + 48h 过关线 + 真人证据挂接，双向同步 PocketBase 草稿；主入口 JS `< 250 kB`、0 `draft` 泄漏 |
 | **D10 六维融合语料 + 混合 RAG 溯源 + RSI v2 (`0.2.0`)** | 91 条六维权威语料库（`open_tutor_systems` 15 / `ai_literacy_training` 18 / `university_ai_pedagogy` 15 / `biz_mgmt_theory` 17 / `youth_venture_cases` 12 / `agent_rsi_evolution` 14）+ 零重依赖 BM25 混合检索 + 导师回答可折叠溯源微卡片 + `rsi-reflexion-dspy@0.2.0` 全源进化台 | 导师 `explain`/`preview`/`roleplay/end` 动态召回 `retrieved_anchors`（`junior` 显示「小锦囊来源」且 100% 零成人黑话，`senior` 显示「经管与教研理论依据」）；RSI v2 自动收割 PB 真轨迹、诊断六站覆盖盲区并输出 Before/After 精准度净提升与黄金集 100% 零退化门禁；采纳草稿严格锁定 `status='draft'` & `human_gate_required=true` |
+| **D11 双核并列架构 + 四大真实算法 AI 实验室 + 反黑盒造物** | 顶栏一级主导航 `AI 原理与前沿馆`（`AiEnlightenmentHub.tsx` 按需懒加载）内置 **4 大本地真实算法交互实验**（BPE 分词与 Softmax/Top-p 温度采样、Transformer 多头自注意力聚光灯、2D 语义星空与滑窗开卷检索 RAG、System 2 慢思考与 Canvas DDPM 扩散去噪步进器）+ **20 大前沿 AI 领域画廊** + **5 阶段 Vibe Coding 修炼路线图**；全六站 `dual-core-station-banner`、导师面板双核筛选、`BuildBenchPage` Spec-First 5 行微规格 + 反黑盒代码透视镜 & 3 选 1 预测挑战 + 《个人创刊号》双核能力总账本 | `React.lazy` 独立分包确保主入口 JS 严格 `< 250 kB`、全组件 0 硬编码 `track ===` 分支、`junior` 档 100% 零成人黑话、三视口（1440/820/390）0 横向溢出与 0 Console Error；反黑盒代码透视镜支持 `POST /api/tutor/build/explain-code` 并内置真实 HTML 静态解析回退，答对预测挑战点亮「破盒架构师」印记 |
 
 ---
 
@@ -114,8 +115,8 @@ python3 contracts/tools/verify_pb_schema.py
 # 门禁 6：全套后端 E2E 终验（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
 python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py && python3 e2e/verify_d10_precision_rsi_e2e.py
 
-# 门禁 7：全套 Playwright 浏览器 E2E 终验（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10 零 Mock 双视口全栈）
-python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py
+# 门禁 7：全套 Playwright 浏览器 E2E 终验（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10/D11 零 Mock 多视口全栈）
+python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py && python3 e2e/verify_d11_ai_enlightenment_e2e.py
 
 # 门禁 8：全套设计线框双视口截图巡检与密钥扫描
 node design/tools/shoot.mjs

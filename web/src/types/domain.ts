@@ -507,6 +507,37 @@ export interface ToolCardSpec {
   enabled: boolean;
 }
 
+// ==================== D11: 双核筛选 & 反黑盒代码透视镜契约 ====================
+
+export type DualCoreFilterMode = 'all' | 'ai' | 'biz';
+
+export interface ExplainCodeLayer {
+  id: 'security' | 'html' | 'css' | 'js';
+  title: string;
+  role_summary: string;
+  if_removed: string;
+  snippet: string;
+  line_count: number;
+}
+
+export interface ExplainCodeChallenge {
+  id: string;
+  title: string;
+  question: string;
+  choices: [string, string, string];
+  correct_index: 0 | 1 | 2;
+  explanation: string;
+}
+
+export interface ExplainCodeResponse {
+  ok: boolean;
+  source: 'tutor_api' | 'local_static_analyzer';
+  summary: string;
+  layers: ExplainCodeLayer[];
+  safety_warnings: string[];
+  challenges: ExplainCodeChallenge[];
+}
+
 export interface LectureAct {
   act_no: number;
   title: string;
