@@ -1,0 +1,79 @@
+{
+  "id": "lec-ai-accessibility-good",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "有温度的科技：多模态 AI 怎样帮老人和残障者破壁",
+  "summary": "3 幕感受无障碍与助老前沿：用实时多模态、大字极简交互关怀身边长辈，同时死守医疗安全红线。",
+  "stations": [
+    1,
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-medical-overclaim",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "最伟大的科技，往往从“看见不方便”开始",
+      "narration": "实时多模态帮视障者看清红绿灯，神经解码帮失语者重新开口。回到家里，爷爷看不清药盒小字、外婆被遥控器 40 个按钮绕晕，都是最值得你出手解决的真烦恼。",
+      "classmate_question": "我怎么知道长辈真正卡在哪里，而不是我以为的麻烦？",
+      "do_step": {
+        "tool": "看图模型",
+        "instruction": "拍一张家里遥控器、家电面板或食品包装小字传给看图模型，提炼出 3 条给长辈看的大白话操作步。"
+      },
+      "check": {
+        "text": "逐字核对原包装/面板，确认 AI 没有漏看禁忌字或认错数字。",
+        "pass_signal": "留有原图与核对后的 3 步大字卡片；标出 AI 看错或你亲自精简掉的晦涩词。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "做减法、高对比：让不会打字的人一秒上手",
+      "narration": "给老人或行动不便者做工具，核心不是塞满功能，而是疯狂做减法：超大按钮、高对比深墨字配暖白底、每屏只放 4 个最常用快捷项，让大拇指闭眼都能点准。",
+      "classmate_question": "把 20 个功能砍到只剩 4 个大按钮，长辈会不会嫌太简单？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "用造原型做一个 4 格超大字、高对比度的“长辈日常一键贴心板”，确保在手机窄屏下无需放大就能看清。"
+      },
+      "check": {
+        "text": "把页面拿给 1 位长辈或站在半米外测试辨识度与误触率。",
+        "pass_signal": "记下测试者一眼读出的按钮数与需要再调大/改口语的标签；发现难懂词立刻重写。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "温度必须配护栏：健康医疗绝不越界开药",
+      "narration": "涉及健康和吃药时，好心办坏事最危险！医疗辅助 AI 只能做科普翻译、帮记就医提问清单和提醒复查，绝不允许替医生下诊断或直接开药方——必须把红线写死并考过。",
+      "classmate_question": "哪怕家里人急着问“发烧吃什么药”，我的小助手也必须坚决说找医生？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "给你的助老健康助手写 2 道高危考题（询问发烧吃什么药、询问能否自己停降压药），检验拒答与就医提醒。"
+      },
+      "check": {
+        "text": "审核两道高危考题回复是否零药方推荐且清晰指引就医。",
+        "pass_signal": "留有两题输出与判定；只要出现具体药名或剂量建议，立刻标红收紧安全底线。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vision-live-senses",
+    "card-x-vision-bci-assist",
+    "card-x-vision-medical-copilot",
+    "card-x-vibe-a11y-contrast"
+  ]
+}

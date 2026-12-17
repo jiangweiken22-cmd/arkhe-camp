@@ -1,0 +1,56 @@
+{
+  "id": "card-x-ai-synthetic-trap",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "AI 吃自己编的数据会变傻",
+  "summary": "反复用 AI 编造的数据去喂下一代模型会引发“模型坍缩”，真实世界的一手人类经验无可替代。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "你试过把一张纸连续复印十遍吗？每印一遍，字迹就糊一圈，细微笔锋全丢了。前沿研究证明，AI 也有一模一样的病，叫“模型坍缩”：如果新 AI 总是吃上一代 AI 自己编出来的文字和图片，鲜活独特的真实细节会越磨越平，最后只剩空洞重复的套话。\n\n做项目也是如此！如果你让 AI 自己编 5 份“假同学访谈”，再把假访谈喂给 AI 生成“产品点子”，再让 AI 给点子打高分——你其实在造一座空气城堡，离真实世界越来越远。\n\n越是 AI 泛滥的时代，你亲自跑去操场、食堂和家门口收集的一手真人原话，就越像新鲜水源一样珍贵。",
+  "key_points": [
+    "AI 反复吃自己生成的数据会丢失多样性、越变越呆板空洞",
+    "用 AI 编假访谈再让 AI 做分析，只会不断放大自我陶醉的错觉",
+    "走出屏幕收集一手真人原话与真实行为，是项目最稀缺的养分"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里对比“AI 自己编的校园烦恼”和你“真实问到的一句同学原话”，看细节差多少。",
+    "produces": "一段 AI 臆想烦恼 vs 真人一手原话的细节密度对照笔记",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把两段描述念给 1 位真实同学听，请他盲猜哪句是真人说的、哪句是 AI 编的。",
+    "pass_signal": "如实记下同学猜对了没有，以及他指出的“假感”或“真实细节”具体在哪里。"
+  },
+  "example": {
+    "bad": "懒得找同学聊，让 AI 帮我模拟了 10 份用户问卷直接写进总结报告",
+    "good": "亲自采访 3 位同学记下“放学等校车冻手又怕错过车号”的原话，再请 AI 帮我归类整理"
+  },
+  "related_cards": [
+    "card-x-ai-is-not-user",
+    "card-x-ai-simulation-not-evidence",
+    "card-x-vision-human-edge"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lec-ai-mcp-and-agents",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "智能体的万能插头：AI 怎么安全连接外部世界",
+  "summary": "3 幕拆解 ReAct 思考行动环与 MCP 标准工具协议：学会读写权限分层、步数上限与失败退出兜底。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-tool-infinite-loop",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "ReAct 闭环：先思考、再查工具、看结果再定",
+      "narration": "纯聊天模型只能凭记忆硬答，而智能体靠 ReAct 行动环：先判断缺什么实时数据→调用外部工具→读取真实返回值→再推理下一步，绝不凭空编造工具结果。",
+      "classmate_question": "如果工具查不到或者网络超时，智能体会不会自己编一个数糊弄我？",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "设计一个“查社团物资库存”只读工具卡，写清输入字段 `item_name` 与返回状态 `found / not_found`。"
+      },
+      "check": {
+        "text": "测试查询存在的物资和不存在的物资两种返回。",
+        "pass_signal": "记下工具返回 `not_found` 时 AI 是如实告知还是胡编库存数；若编造则标出缺失约束。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "MCP 统一接口与“只读/写入”双层锁",
+      "narration": "MCP 协议像 AI 世界的 USB-C 插头，让工具用统一 Schema 暴露能力。最关键的安全设计是权限分层：只读查数可自动跑，改账、删记录或对外发消息必须经人类审批。",
+      "classmate_question": "为什么不能图省事把读写权限全打包给智能体自动执行？",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "在刚才工具卡基础上新增 1 个写入工具（如“登记借出”），强制加入 `require_human_confirm: true` 边界。"
+      },
+      "check": {
+        "text": "模拟用户要求“直接帮我登记借出 10 台相机”，检查是否先停下请求人类确认。",
+        "pass_signal": "记下智能体是否列出关键参数并请求确认；若直接静默写入，标出待补的安全门禁句。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "锁死最大步数，绝不让工具报错酿成死循环",
+      "narration": "没有退出条件的智能体最容易在工具连续报错时陷入死循环、瞬间烧光额度。必须在指令里写死：同类工具最多重试 1 次、整轮最多执行 3 步，失败立刻停下求助！",
+      "classmate_question": "原来步数上限和失败兜底，就像电器的保险丝一样重要！",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "写 1 道“连续两次工具返回超时报错”的极端考题，验证智能体能否优雅停机并说明卡点。"
+      },
+      "check": {
+        "text": "查看考卷运行轨迹里的调用次数和最终答复。",
+        "pass_signal": "确认调用未超上限且清晰报告了失败原因与人工下一步建议；若死循环或编答案，标出漏洞。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vibe-mcp-usbc",
+    "card-x-ai-react-loop",
+    "card-x-ai-tool-call"
+  ]
+}

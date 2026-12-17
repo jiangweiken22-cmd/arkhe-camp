@@ -1,0 +1,79 @@
+{
+  "id": "lec-ai-culture-and-creativity",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "当千年甲骨遇上生成式 AI：技术工具与人的审美灵魂",
+  "summary": "3 幕探索文化传承与人机共创：借 AI 活化古迹与互动叙事，同时练就辨假图、守诚实的创作者品格。",
+  "stations": [
+    1,
+    3,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-deepfake-evidence",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "从拼合甲骨到讲活家乡老故事",
+      "narration": "考古学者借 AI 拼合千年甲骨残片、修复壁画纹样，让冰冷文物重新开口。你也可以把家乡老街、博物馆藏品或非遗手艺，做成同学爱玩的互动寻宝故事！",
+      "classmate_question": "AI 讲历史文物时特别会编野史，我怎么保证讲的都是真历史？",
+      "do_step": {
+        "tool": "看图模型",
+        "instruction": "上传一张文物、古建或非遗照片，让看图模型提取 3 个视觉纹样细节，并自己对照权威资料核对 1 条史实。"
+      },
+      "check": {
+        "text": "对照博物馆或课本资料，圈出 AI 说对的细节和胡编的朝代典故。",
+        "pass_signal": "记下核实无误的细节数与删掉的编造内容；未证实的说法一律标为存疑不采用。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "AI 铺草稿，人握住故事灵魂与减法品味",
+      "narration": "生成式 AI 几秒能写出十段花哨剧情，但真正让人鼻酸或发笑的，是你亲手定下的两难选择和删掉的八成废话。人当总导演定立意，AI 当剧组加速试演。",
+      "classmate_question": "怎样一眼把作品里“浓浓的机器套话味”改出我自己的味道？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "以你自己亲手写的 2 个关键选择节点为骨架，做出一页可点击分叉的文化或校园互动故事原型。"
+      },
+      "check": {
+        "text": "大声朗读页面上的每段台词，划掉拗口像机器翻译的句子并亲手改写。",
+        "pass_signal": "留有可点互动页与至少 2 处亲手改掉“机器味”的前后台词对比。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "概念图归概念图，真人证据绝不造假",
+      "narration": "最后一条创作者铁律：AI 合成视觉可以做海报、故事分镜和装饰插画，但路演和实证册里绝不允许用合成图冒充“真买家排队”或伪造好评截图——真实才赢得长久信任！",
+      "classmate_question": "如果别人递来一张超完美的好评截图，我也能用三招识破深伪对吧？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "为你项目的展示物料写一段“人机共创诚实声明”，分清哪些视觉由 AI 辅助绘制、哪些照片与回执 100% 为真人实拍。"
+      },
+      "check": {
+        "text": "核查声明是否透明诚实，且实证栏零混入任何 AI 合成素材。",
+        "pass_signal": "留有透明分工声明与证据核验清单；若发现草稿里误混了示意假图，已彻底移出证据区。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vision-ancient-scripts",
+    "card-x-vision-co-creative-art",
+    "card-x-vision-human-edge",
+    "card-x-ai-deepfake-check"
+  ]
+}

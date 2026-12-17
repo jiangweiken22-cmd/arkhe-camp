@@ -1,0 +1,76 @@
+{
+  "id": "lec-ai-attention-spotlight",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "Transformer 的聚光灯：AI 怎么抓住长句重点",
+  "summary": "3 幕拆解自注意力机制：看清 AI 如何靠聚光灯锁定指代与条件，以及长文中间为什么容易失焦。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-middle-blindness",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "一束光照清“它”到底是谁",
+      "narration": "读长句时，Transformer 架构会给每个词装上一组“注意力聚光灯”，同时扫向全句算出谁和谁关系最铁，从而秒懂“它太小”和“它太鼓”指的不同东西。",
+      "classmate_question": "它不用从头到尾一个个字慢慢挪着看，而是全句一起拉连线？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把“书包塞不进抽屉，因为它太小了”和“因为它太鼓了”发给 AI，让它判断两句里的“它”各指谁。"
+      },
+      "check": {
+        "text": "核对 AI 对两句代词指代的判断和解释。",
+        "pass_signal": "记下两句的判断结果；如果 AI 答错或胡扯，标出它把聚光灯打歪到哪个词上了。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "字一多，聚光灯也会“挑肥拣瘦”",
+      "narration": "一段指令写得密密麻麻不换行、代词乱飞，聚光灯就会被无关废话分散，尤其埋在长文正中间的小条件最容易漏看。用编号和明确名词，就是帮它精准对焦。",
+      "classmate_question": "那把最重要的规则放在最前面和最后面，比埋在中间管用得多？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把一条关键禁忌（如“不要出现感叹号”）一次塞在 300 字废话中间，一次置顶并放结尾，各跑一遍看效果。"
+      },
+      "check": {
+        "text": "逐字检查两版输出有没有出现感叹号。",
+        "pass_signal": "记下两版各自是否守住禁令；若两版表现相同，标出文字长度是否还不够形成干扰。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "给指令分层，让注意力不跑偏",
+      "narration": "好指令像一张结构清晰的菜单：【身份】【资料】【三条硬规矩】【输出格式】分块排好，去掉模棱两可的“它、这个”，聚光灯每一束都打在刀刃上。",
+      "classmate_question": "写分段标题不只是给人看舒服，原来也是在帮 AI 聚焦！",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "挑你项目里一条最容易跑偏的长指令，改写成 4 个带方括号小标题的分块结构并重新测试。"
+      },
+      "check": {
+        "text": "比较分块前后漏掉要求的条数变化。",
+        "pass_signal": "写下改写前后漏项条数的真实对比；若仍有 1 项被忽略，把它提到最前面再复测一次。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-attention-beam",
+    "card-x-ai-needle-haystack",
+    "card-x-ai-context-limit"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "lec-ai-overfitting-generalize",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "死记硬背的学霸假象：为什么考卷要有新题",
+  "summary": "3 幕拆解过拟合与泛化能力：避开“照题背答案”的满分幻觉，学会用留存新题验出真规律。",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-overfit-memorizer",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "考原题满分，一换数字就翻车",
+      "narration": "如果只拿练过的 3 道原题去考 AI，哪怕它只是把答案死记硬背下来也能拿满分。一旦换个数字或说法就答错，这就是典型的“过拟合”假学霸。",
+      "classmate_question": "我把常错的那道题直接写进提示词里当例子，不就能永远答对了吗？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "写一条只背死答案的“原题特供指令”，先测原题，再把题里商品和价格换掉测一道陌生新题。"
+      },
+      "check": {
+        "text": "对比原题与换数新题的回答准确度。",
+        "pass_signal": "记下原题和新题各自的对错情况；就算新题碰巧答对，也检查它用的是硬背还是通用规则。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "教通用规律，别塞满死答案",
+      "narration": "想让小助手学会举一反三（泛化），提示词里要写清楚底层判断步骤和通式，再配 2 条不同风格的代表性例子，而不是把考卷答案一条条贴进去。",
+      "classmate_question": "那怎么知道我的提示词教的是真规律，而不是死记硬背？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把刚才的特供指令改成“通用计算/判断三步法 + 1 条示例”，绝不出现待考新题里的具体数字。"
+      },
+      "check": {
+        "text": "核对新版指令里是否清掉了所有考题原词和死答案。",
+        "pass_signal": "确认指令仅含通用步骤与代表性示例；若有残留死答案，标出并删净。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "永远藏好 2 道“留存陌生新题”",
+      "narration": "机器学习工程师验收模型有一条铁规矩：把数据分成“练习集”和“保密考试集”。你写考卷也一样，永远留 2 道从没给提示词看过的陌生新题压轴！",
+      "classmate_question": "而且这些新题最好来自真同学平时稀奇古怪的真实问法吧？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "给你的新版通用指令出 2 道完全陌生的新场景考题（换人物、换数字、换口语问法）并运行验收。"
+      },
+      "check": {
+        "text": "查看 2 道陌生新题的实际输出与逻辑是否稳固。",
+        "pass_signal": "留有两道陌生题的实测结果与判定；若有未过题，记录是哪条通用规则没写清。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-overfit-parrot",
+    "card-x-ai-synthetic-trap",
+    "card-x-ai-distill-teacher"
+  ]
+}

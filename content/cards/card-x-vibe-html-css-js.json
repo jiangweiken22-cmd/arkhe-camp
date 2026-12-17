@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-html-css-js",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "三分钟分清骨架衣服与动作",
+  "summary": "所有网页都由三件套搭成：HTML 是房子骨架，CSS 是配色衣服，JS 是让按钮活起来的动作开关。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "第一次点开 AI 生成的网页代码，几百行英文符号常让人头晕。其实把它们拆成三层积木，三分钟就能看明白：\n\n第一层是 HTML（骨架）：就像房子有几扇窗、几个按钮和哪段文字，尖括号里的 `<h1>`、`button`、`input` 都在搭结构。第二层是 CSS（衣服）：放在 `<style>` 里，管颜色、字体大小、圆角和横排竖排。第三层是 JS（动作开关）：放在 `<script>` 里，管“点这个按钮后数字加 1、或者把新卡片塞进列表”。\n\n分清三层后，你给 AI 提修改意见就超准：文字错了改骨架，丑了换衣服，点不动或算错了直接查动作开关！",
+  "key_points": [
+    "HTML 管页面上有什么内容和按钮（骨架）",
+    "CSS 管颜色、字号、间距和好不好看（衣服）",
+    "JS 管点击、计算、保存和页面变化（动作开关）"
+  ],
+  "do_it": {
+    "text": "打开造物台·造原型源码导读，分别找出 1 处 HTML 按钮、1 处 CSS 配色和 1 处 JS 点击计算。",
+    "produces": "一份标出自己网页三层结构对应位置的笔记",
+    "tool": "造物台·造原型",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "分别只改 1 处按钮文字（骨架）或颜色值（衣服），验证页面是否按预期变化且没破坏点击动作。",
+    "pass_signal": "记下改动的层与页面实际变化；若改完后页面样式乱了或按钮失灵，标出误删了哪对括号或标签。"
+  },
+  "example": {
+    "bad": "按钮算错分了，却对 AI 喊“页面看起来怪怪的，帮我重做整个网页”",
+    "good": "一眼锁定是 JS 动作开关里减号写反，只让 AI 修正那一行计算公式，样式完全不动"
+  },
+  "related_cards": [
+    "card-x-vibe-explain-code",
+    "card-x-vibe-component-lego",
+    "card-x-vibe-small-steps"
+  ]
+}

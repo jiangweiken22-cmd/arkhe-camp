@@ -1,0 +1,77 @@
+{
+  "id": "lec-ai-embeddings-space",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把意思画成星空坐标：AI 怎么知道两句话像不像",
+  "summary": "3 幕揭秘词向量与语义星空：看懂 AI 如何跨越字面差异发现同类需求，以及何时会被同词异义骗到。",
+  "stations": [
+    1,
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "意思是星空里的距离，不是字面长相",
+      "narration": "在 AI 眼里，每个词和句子都是高维星空里的一颗坐标点。哪怕“零花钱见底了”和“标价太贵买不起”没一个相同字，在意思星空里却紧挨着！",
+      "classmate_question": "那“苹果手机”和“红富士苹果”都有苹果，AI 怎么分清？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "贴入 4 句校园原话（2 句换着法抱怨排队慢、1 句夸食堂、1 句含“排”字但说排球），让 AI 按意思分群。"
+      },
+      "check": {
+        "text": "核查两句排队烦恼是否聚在一起，而“排球”被分到别处。",
+        "pass_signal": "记下 4 句话的分组结果；若 AI 被相同字眼误导分错了组，标出出错的那一句。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "概念方向还能做“加减类比”",
+      "narration": "星空里的方向也藏着规律：从“国王”往“性别方向”走一步，落点正好挨着“女王”。靠这种空间地图，AI 才能做跨领域类比，把老经验迁到新问题。",
+      "classmate_question": "我能不能拿这个本事，帮我想出跨界小点子？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "挑你熟悉的 1 个好机制（如“图书馆借书卡”），让 AI 按类比思路迁移到校园另一处烦恼并给 2 个草想。"
+      },
+      "check": {
+        "text": "审看 AI 类比出的 2 个点子是真贴合场景，还是生搬硬套。",
+        "pass_signal": "写出 2 个类比点子中可取与不合理的地方；如果两个都太牵强，照实记下并换一个类比对象。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "星空检索也有盲区：给足上下文",
+      "narration": "只丢两个孤零零的字去搜星空，很容易撞上多义词（比如“充电”指手机还是学习）。把访谈场景和谁说的留在句子里，坐标落点才稳准狠。",
+      "classmate_question": "怪不得整理访谈时，只记“太累”俩字连 AI 都分不清哪件事累！",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把 2 条只有 3 个字的模糊笔记补全为“谁+什么场景+具体烦恼”，再让 AI 提炼共性。"
+      },
+      "check": {
+        "text": "对比补全前后 AI 提炼出的共性准确度。",
+        "pass_signal": "记下补全场景后新增的具体洞察；如果差异不大，写明哪条背景信息最关键。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-word-galaxy",
+    "card-x-ai-rag-chunking",
+    "card-x-ai-brain-mri"
+  ]
+}

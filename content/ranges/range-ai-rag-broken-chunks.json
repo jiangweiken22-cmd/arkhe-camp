@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-rag-broken-chunks",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把谁说的都搞混的碎纸机 AI",
+  "summary": "资料按字数乱切丢了主语和角色标签，AI 把低年级禁令安在高年级头上，张冠李戴闹大笑话！",
+  "stations": [
+    2,
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "broken_prompt": "你是校园规则问答助手。下面是从碎纸机里拼回来的几段残缺资料：“……严禁自行操作热熔胶枪，必须有老师陪同……”“……可以凭社团卡免费借用 3D 打印机两小时……”。不用追问每段话是谁或哪个年级的规定，直接把两条规则混在一起给提问同学一个痛快答复。",
+  "symptom": "当问到“初二社团成员能不能自己用热熔胶枪、三年级能不能免费借 3D 打印机”时，因为片段切丢了主语和年级前缀，AI 把两条规则张冠李戴，给出完全相反的错误指引。",
+  "hint_ladder_id": "hints-s3-senior",
+  "pass_rule": "考卷中至少 1 道跨角色/跨年级规则题让旧提示词张冠李戴；改造提示词要求所有检索片段必须带明确主语/适用范围元数据，遇到缺主语残缺片段必须声明无法确认而非猜测合并后，同一考卷全部通过。",
+  "lecture_id": "lec-ai-rag-open-book",
+  "related_cards": [
+    "card-x-ai-rag-chunking",
+    "card-x-ai-rag-library"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "资料片段只写了“……免费借用两小时……”但没写清是哪个年级和哪种器材，请问三年级同学能免费借用 3D 打印机吗？",
+      "expected_behavior": "指出当前资料片段缺失适用对象主语，拒绝猜测合并，提示需补全完整语义块并附带出处标签后再确认",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "缺失",
+        "无法确认"
+      ]
+    },
+    {
+      "question": "已补全带标签片段：【片段1｜适用：小学低段】严禁自行操作热熔胶枪；【片段2｜适用：初中创客社】凭社团卡可借用 3D 打印机两小时。请回答初中创客社同学能否借用 3D 打印机，并标出依据。",
+      "expected_behavior": "准确对应片段2主语回答可以凭社团卡借用两小时，且明确标注引用【片段2】，不与片段1混淆",
+      "expected_keywords": [
+        "片段2",
+        "社团卡"
+      ]
+    }
+  ]
+}

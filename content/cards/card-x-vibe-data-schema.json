@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-data-schema",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "先定表格列名再让它写界面",
+  "summary": "数据结构先锁死，界面就不容易跑偏：动工前先定义每条记录的字段名、类型和必填规则。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "做记账、预约或库存小应用时，为何改到第三版就常出现“列表显示 undefined、算总和拼成文字”？因为你让 AI 边画界面边随口编字段名，今天叫 `price`，明天改成了 `cost`！\n\n工程老手的铁规矩是“数据契约先行”：写页面前花 2 分钟锁死核心记录的 4–5 个字段（字段名、类型、合法范围）。例如订单锁死：`{ id: string, item: string, unitPrice: number (>0), qty: integer (>=1), paid: boolean }`。\n\n把这份 JSON 贴在微规格单顶部，界面表单、本地保存和统计汇总全对齐同一份列名，返工瞬间减半！",
+  "key_points": [
+    "界面会常变，但底层核心字段名和数据类型必须先锁死",
+    "明确数字字段的类型与范围（如 qty 为正整数），根除字符串相加 Bug",
+    "同一份数据契约可同时约束表单、存储、导出和后端接口"
+  ],
+  "do_it": {
+    "text": "在造物台·拼提示词里为你项目最核心的一类记录写出 5 个字段的数据契约 JSON 与合法值约束。",
+    "produces": "一份含字段名、类型、范围约束与 2 条示例数据的 JSON 契约",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把这份数据契约放进原型指令生成页面后，检查保存的数据是否 100% 符合字段名与类型。",
+    "pass_signal": "对照检查生成的示例数据与新增记录字段；若发现 AI 私自改名或把数字存成了文字，标出并锁紧。"
+  },
+  "example": {
+    "bad": "没定字段就让 AI 写预约页，结果表单存的是 `phone`，列表读的是 `tel`，全显示空白",
+    "good": "开篇锁死 `{ studentName, slotTime, itemCount, status }` 四字段，表单和汇总一次对齐"
+  },
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-state-memory",
+    "card-x-vibe-component-lego",
+    "card-x-vibe-mcp-usbc"
+  ]
+}

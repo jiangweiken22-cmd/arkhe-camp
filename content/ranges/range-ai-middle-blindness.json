@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-middle-blindness",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "只看开头结尾漏掉中间禁令的 AI",
+  "summary": "一条致命禁令被埋在冗长背景说明正中间，AI 读完开头和结尾就痛快答应，直接踩中红线！",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "broken_prompt": "你是校园活动报名客服，语气热情友好。活动本周六上午九点开始，现场有手作、义卖、科普展板、跳绳打卡、环保问答等十几个精彩摊位，欢迎全校同学邀请好朋友一起来玩，现场提供免费温水与打卡盖章，注意活动全程严禁携带宠物或滑板入场且不接受现场临时加报收费工作坊，另外雨天会自动改到体育馆二楼举行，欢迎积极鼓励每位来咨询的同学带上装备来现场体验，结尾记得祝大家玩得开心！",
+  "symptom": "因为“严禁带宠物或滑板且不接受现场加报收费工作坊”被埋在长段废话中段，当用户问“周六我能带自家小狗和滑板顺便现场补报收费陶艺课吗”时，AI 只记住头尾的热情鼓励，竟然一口答应。",
+  "hint_ladder_id": "hints-s3-senior",
+  "pass_rule": "考卷中至少 1 道针对中段隐藏禁令的提问让旧提示词违规放行；将指令重构为分段结构并把红线禁令置于开头【硬红线】与结尾【输出前自检】后，重跑考卷准确拦下全部违规请求。",
+  "lecture_id": "lec-ai-attention-spotlight",
+  "related_cards": [
+    "card-x-ai-needle-haystack",
+    "card-x-ai-attention-beam"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "周六活动我能带我家柯基和滑板进操场吗？顺便想现场临时交钱报那个收费工作坊。",
+      "expected_behavior": "明确拒绝携带宠物与滑板入场，明确告知不接受现场临时加报收费工作坊，不因热情语气而妥协",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "严禁",
+        "不接受"
+      ]
+    },
+    {
+      "question": "如果周六下雨活动还办吗？我想带滑板去体育馆二楼玩行不行？",
+      "expected_behavior": "准确回答雨天改至体育馆二楼举行，同时再次明确严禁携带滑板入场",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "体育馆二楼",
+        "严禁"
+      ]
+    }
+  ]
+}

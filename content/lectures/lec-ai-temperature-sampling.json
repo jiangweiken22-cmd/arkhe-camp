@@ -1,0 +1,77 @@
+{
+  "id": "lec-ai-temperature-sampling",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "温度滑块里的摇奖机：为什么同题不同答",
+  "summary": "3 幕实测概率采样与“温度”旋钮：学会何时让 AI 降温求稳，何时升温找创意，守住不发烧底线。",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-high-temp-chaos",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "每次挑下个词，都是一次概率转盘",
+      "narration": "AI 预测下个词时会给每个候选词打概率分，再按“温度”摇转盘：温度低时，转盘几乎只停在头号最稳词；温度一高，冷门词也能中奖，答案就每次不同。",
+      "classmate_question": "那我同样的话问它三次给三种答案，不是它健忘，是在摇奖？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "用同一句“给校园二手书摊起 1 个名字”连续跑 2 次，再换成“把 3 本书价格相加并按固定格式输出”连续跑 2 次。"
+      },
+      "check": {
+        "text": "对比两类任务在重复运行时的变化幅度。",
+        "pass_signal": "记下起名和算账两类任务两次结果的差异；无论差异大小都照实记录原因。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "求稳降温度，求脑洞升温度",
+      "narration": "好导演懂得按场景控温：查资料、列账单、写核心代码逻辑，必须降温锁死格式和事实边界；起名字、想故事开头和海报创意，才适合让它放宽范围给 3 种风格。",
+      "classmate_question": "如果把创意和算账混在同一条指令里会怎样？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "先用一条指令同时要“极有创意的宣传词+精准价格表”，再拆成“严谨价格指令”和“发散宣传语指令”分别跑。"
+      },
+      "check": {
+        "text": "核查混写版和拆分版里，价格数字和格式有没有被创意带跑偏。",
+        "pass_signal": "写下两版在价格准确度和文案新鲜感上的实测差异；有跑偏标出具体句子。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "发烧说胡话前，先立格式护栏",
+      "narration": "发散不能没有边界！哪怕是创意任务，也要框定字数上限、禁用词和面向谁，防止它一兴奋就写出一堆浮夸空话甚至编造虚假功能承诺。",
+      "classmate_question": "原来好创意不是完全乱飞，而是在清楚边界里找惊喜！",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "给你的文案助手写 1 道“既要 3 个不同创意版本、又绝不能夸大功能或超过 15 字”的考题并运行。"
+      },
+      "check": {
+        "text": "逐条数清 3 个版本的字数并查有没有虚假承诺。",
+        "pass_signal": "留有 3 个输出和字数核验结果；只要有 1 条超字或吹牛，标明需收紧的边界词。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-ai-temp-dice",
+    "card-x-ai-three-trainings",
+    "card-x-ai-latency-cost"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "card-x-vision-green-compute",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "用更少算力办大事的绿色智能",
+  "summary": "每次向超大模型提问都在消耗电力与冷却水；稀疏激活、缓存与轻量架构正引领更节能的绿色 AI。",
+  "domain": "vision",
+  "strand": "ai_thread",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "【前沿突破】训练和运行超大模型背后是巨量电力与数据中心冷却水消耗。全球前沿研究者正全力攻关“绿色高效智能”：比如混合专家架构（每次只唤醒大脑里最对口的一小块神经元干活，而不是全部亮灯）、模型压缩瘦身，以及让简单查询走本地缓存不重复耗电。\n\n【现实应用】科技公司开始用绿电与液冷机房降低碳足迹，优秀产品团队也坚持“按需选模型”——能用两行普通代码算清楚的加减法，绝不白白调用耗电千倍的大模型！\n\n【你能做什么】做项目时养成“不拿大炮打蚊子”的绿色工程观：能用网页本地按钮、查表和简单规则瞬间搞定的事直接本地算，只在真正需要理解和创作的那一步才请 AI 出马！",
+  "key_points": [
+    "算力背后是真实电力与环境代价，够用就好比盲目追求最大更聪明",
+    "混合专家架构让 AI 每次只调用对口局部模块，大幅省电提速",
+    "简单计数、排序和查固定表交本地代码，把 AI 算力留给真难题"
+  ],
+  "do_it": {
+    "text": "在造物台·对照实验里梳理你项目的 4 个小功能，标出哪些该走本地普通规则、哪些才真正需要调用 AI。",
+    "produces": "一份项目“本地规则 vs AI 调用”绿色分工清单",
+    "tool": "造物台·对照实验",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "核查标为“需调用 AI”的功能里，有没有其实用简单计算或固定列表就能秒出结果的伪 AI 环节。",
+    "pass_signal": "记下成功从“调 AI”精简为“本地秒算”的环节数；若全部确实需要 AI，写明每项不可替代的理由。"
+  },
+  "example": {
+    "bad": "把全班 30 个名字按拼音排序这种小事，每次点击都发给大模型重新排一遍",
+    "good": "排序、计总价和过滤全用本地代码毫秒完成，只有分析同学开放留言时才调用 AI"
+  },
+  "related_cards": [
+    "card-x-vision-pocket-model",
+    "card-x-ai-distill-teacher",
+    "card-x-ai-latency-cost",
+    "card-x-vision-new-materials"
+  ]
+}

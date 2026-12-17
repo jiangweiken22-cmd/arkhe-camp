@@ -1,0 +1,54 @@
+{
+  "id": "card-x-vibe-component-lego",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把大页面拆成三块独立积木",
+  "summary": "别把 600 行逻辑搅成一锅粥；按“数据层、渲染块、事件函数”拆积木，改一处绝不连累全屏。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "单页应用写到 300 行以上后，最怕“面条代码”——计算总价、拼接界面文字和保存记录全挤在同一个大函数里。以后只要让 AI 改一下顶部标题样式，底部结算按钮就跟着莫名失灵。\n\n解决之道是“三块乐高积木”模块化分工：①纯数据与规则积木（如 `calcTotal(items)` 只管算账，不碰网页界面）；②界面渲染积木（只负责把数据画成顶部栏、列表区、统计区三块 HTML）；③事件接线积木（只管把按钮点击连到对应函数）。\n\n在提示词里明确要求“用注释分成 DATA / LOGIC / RENDER 三段独立函数”，哪怕单文件也能拥有清晰架构，改哪里只需动对应那一小块！",
+  "key_points": [
+    "把数据计算与界面渲染分开，改样式绝不会误伤算账逻辑",
+    "大页面拆成顶部、列表、结算等独立渲染函数，像搭乐高一样清晰",
+    "给 AI 提改动时直接点名要改哪块积木，防它乱动其他区域"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里让 AI 把你的单页脚本按“数据状态 / 纯计算函数 / 界面渲染”三段注释重构清晰。",
+    "produces": "一份分层清晰的模块化原型代码与核心函数清单",
+    "tool": "造物台·造原型",
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "重构完成后完整走通全部功能，再试着只改界面渲染积木里的文案看计算逻辑是否零受影响。",
+    "pass_signal": "记下全部功能回归测试结果与模块化分界位置；若发现计算仍混在按钮标签里，标出待拆分行。"
+  },
+  "example": {
+    "bad": "600 行 JS 堆在一个点击事件里，改个按钮颜色结果把库存扣减公式弄丢了",
+    "good": "独立 `updateInventory()` 和 `renderCart()` 两块积木，换卡片皮肤时库存逻辑一行未动"
+  },
+  "related_cards": [
+    "card-x-vibe-html-css-js",
+    "card-x-vibe-data-schema",
+    "card-x-vibe-pro-bridge"
+  ]
+}

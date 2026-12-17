@@ -1,0 +1,78 @@
+{
+  "id": "lec-ai-vibe-edge-testing",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把玩具炼成真产品：上线前的四项暴力测试",
+  "summary": "3 幕实战边界破坏测试与手机户外适配：亲手把空值、负数、狂点连击和强光反光漏洞提前全揪出来。",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-double-click-bug",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "别当乖宝宝，主动当“捣乱测试员”",
+      "narration": "自己试网页总爱按标准剧本走，但真实同学会什么都不填狂点提交、在价格里输 -99、或名字框里贴一百个字。上线前必须亲自做四项暴力破坏测！",
+      "classmate_question": "如果我一通狂点把自己的网页点崩了，岂不是很丢脸？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "打开你刚做的原型，依次测试：①空输入点提交；②填 80 字超长名；③输 0 或 -5；④1 秒连点 5 下主按钮。"
+      },
+      "check": {
+        "text": "逐项记下 4 次袭击后页面有没有崩、有没有重复记账或算出负数。",
+        "pass_signal": "留有 4 项袭击的真实录屏或文字记录；抓到漏洞是好事，全顶住也照实标出拦截表现。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "缩成手机竖屏、拿到亮处再验一遍",
+      "narration": "在操场市集和走廊里，大家都是单手拿手机在阳光下扫码。按钮高度至少 44 像素让大拇指不点歪，文字高对比度且不只靠红绿传信息，才算真正友好。",
+      "classmate_question": "难怪我上次做的网页在电脑上好看，发到妈妈手机上按钮小得根本点不中！",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把预览缩窄到手机宽度并调暗屏幕，让 AI 放大核心触控按钮、消除横向滚动条并加强提示对比度。"
+      },
+      "check": {
+        "text": "单手模拟大拇指点击核心流程，检查有没有误触或看不清的小浅灰字。",
+        "pass_signal": "记下手机窄屏与强光下的排查结果；若有任一按钮仍太小或文字偏淡，标出具体控件。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "把踩过的坑永久锁进验收考卷",
+      "narration": "抓到的每个边界 Bug 都是宝藏：把它写成固定考题收进考卷，以后每改一版代码都重跑一次，保证老毛病永远不会死灰复燃！",
+      "classmate_question": "这就是专业软件团队每次发新版前都要跑的“防退步考卷”吧？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "把刚才抓出的 2 个边界漏洞（如负数和狂点重复提交）写成硬验收考题并运行通过。"
+      },
+      "check": {
+        "text": "核查两道边界考题是否都有明确、客观的过关标准。",
+        "pass_signal": "留有 2 道边界考题与修复后的实测输出；若仍有 1 题未拦住，写明准备加哪条判断条件。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vibe-edge-breaker",
+    "card-x-vibe-mobile-thumb",
+    "card-x-vibe-a11y-contrast",
+    "card-x-vibe-eval-driven"
+  ]
+}

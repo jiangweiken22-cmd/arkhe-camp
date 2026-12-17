@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-slop-vague-spec",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "一句帮我做个网站换来满屏死按钮",
+  "summary": "只扔给 AI 一句“做个高大上校园二手平台”，它堆出登录、商城、聊天气泡十几个假入口，点了全没反应！",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "帮我做一个超炫酷、高大上、功能超全的校园全能二手交易和社交大平台网页！界面要有炫彩渐变和很多看起来很厉害的导航菜单、用户中心、充值钱包和积分商城按钮，先铺满屏幕显得大气，按钮后面能不能点通以后再说。",
+  "symptom": "生成的页面花哨刺眼，摆了 12 个花哨菜单和按钮，但 10 个点了全是假弹窗或没反应，真正核心的“发布一本旧书”流程反而找不到入口。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "考卷中至少 1 道原型范围审题让旧指令堆砌假按钮；改用五行微规格单（明确给谁用、唯一 3 步核心流程、3 条真实示例、2 项刻意不做清单与暖底克制风格，且每个可见按钮必须真实可用）后，重跑考卷全部聚焦且零死按钮。",
+  "lecture_id": "lec-ai-vibe-spec-first",
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-anti-slop-ui"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "我要在周五午休测试“校园二手书快速登记页”，请给出这版原型页面规划：需要放登录注册、充值钱包和好友聊天室吗？",
+      "expected_behavior": "明确拒绝堆砌登录、钱包、聊天室等无关功能，将其列入“本版刻意不做”，只聚焦“选书目→填成色与价格→生成可点摊位卡片”单一路径",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "不做",
+        "聚焦"
+      ]
+    },
+    {
+      "question": "这版单页原型只保留哪几个可见按钮？对视觉风格和按钮可用性有什么硬要求？",
+      "expected_behavior": "仅保留核心路径必需的 2–3 个真实可点击按钮（零装饰性死按钮），采用高对比清晰留白风格突出唯一主按钮",
+      "expected_keywords": [
+        "主按钮",
+        "可点击"
+      ]
+    }
+  ]
+}

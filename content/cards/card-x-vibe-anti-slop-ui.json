@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-anti-slop-ui",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "四条纪律去掉廉价模板味",
+  "summary": "AI 默认爱画紫蓝霓虹渐变与杂乱卡片；守住暖底留白、单主按钮和清晰层级立刻显高级。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "如果只跟 AI 说“做个炫酷现代的网站”，它十有八九会吐出一张千篇一律的“廉价塑料模板”：刺眼蓝紫霓虹渐变、满屏发光阴影、七八个花哨图标挤在一起，根本看不出先点哪里。\n\n想让作品像专业工作室出品，给 AI 下四条视觉纪律：①干净底色加充足留白（暖纸白配深墨字最护眼）；②全屏只留 1 个高对比主按钮色，别让每个按钮都抢风头；③禁用浮夸彩虹渐变和乱飘动画；④一屏只讲一个核心焦点，信息按“大标题→短正文→次要标签”拉出明显字号差。\n\n克制和留白，才是最高级的设计感。",
+  "key_points": [
+    "拒用 AI 默认蓝紫霓虹渐变与满屏发光阴影",
+    "暖纸浅底配高对比主色按钮，全屏只突出一个最主要动作",
+    "靠留白和字号层级整理信息，比堆装饰图标清晰十倍"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里用四条视觉纪律重做一版首屏，并把改前改后两张截图并排对比。",
+    "produces": "去除塑料模板味前后的首屏视觉对比截图",
+    "tool": "造物台·造原型",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把新旧两张首屏截图给 1 位同学看 3 秒，问他哪一版能一眼看出第一步点哪里。",
+    "pass_signal": "记下同学 3 秒内指出的首点按钮和真实评价；若他觉得新版反而太素看不清入口，照实记录并调强主按钮。"
+  },
+  "example": {
+    "bad": "页面背景用深紫渐变，放了 6 个颜色各异的闪光圆角按钮，看两秒就眼花",
+    "good": "暖白纸底配清晰细边框，大号深色标题下方只有 1 个赤陶橙主按钮，一眼就懂"
+  },
+  "related_cards": [
+    "card-x-vibe-a11y-contrast",
+    "card-x-vibe-mobile-thumb",
+    "card-x-prototype-clarity"
+  ]
+}

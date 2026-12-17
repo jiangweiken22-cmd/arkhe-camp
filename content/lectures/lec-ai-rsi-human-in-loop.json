@@ -1,0 +1,78 @@
+{
+  "id": "lec-ai-rsi-human-in-loop",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "智能体怎样自己长本事：自进化飞轮与人类把关底线",
+  "summary": "3 幕揭秘 RSI 人类在环自进化架构：从失败轨迹提炼反思、Before/After 黄金考卷回归门禁到识破伪前沿套壳。",
+  "stations": [
+    1,
+    3,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-wrapper-illusion",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "真正能进化的系统，先把每次失败记成结构化病历",
+      "narration": "前沿自进化智能体（RSI）不是放任 AI 瞎改自己，而是先把真实运行里的失败轨迹、卡点盲区和用户困惑收割成结构化反思笔记，精准定位哪条规则或哪块知识缺口导致出错。",
+      "classmate_question": "那为什么不能让 AI 发现错就直接自动上线新版，省掉人审？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "挑你项目里 2 次真实测试翻车记录，写成结构化反思卡（失败现象 / 根因假设 / 最小规则修改草案）。"
+      },
+      "check": {
+        "text": "检查根因假设是否直指具体规则漏洞，而不是笼统写“AI 不够聪明”。",
+        "pass_signal": "留有 2 条具体根因与单一最小改法草案；若草案一次性改动过多，已拆成独立实验项。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "Before/After 黄金回归门禁：不许修一处坏两处",
+      "narration": "自进化核心护栏是可验证回归评测：每次规则升级草案必须与旧版在整套固定黄金考卷上同台对比，只有“新错修好 + 老题零退化 + 安全红线全绿”才配拿到候选资格！",
+      "classmate_question": "而且最后必须留一道“人类在环拍板门禁”，对吧？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "把刚才 2 次真实失败场景补进你的固定回归考卷，运行并对比规则改前与改后的全卷通过率。"
+      },
+      "check": {
+        "text": "核对改前/改后得分差（Delta）以及是否有原本通过的老题出现退步。",
+        "pass_signal": "记下 Before/After 通过数对比；若发现老题退步，果断拦截该草案并回退分析冲突。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "撕掉伪前沿套壳包装，拿真实痛点和硬数据说话",
+      "narration": "路演场上最常见“伪前沿套壳病”：把一个简单提示词包装成“颠覆科研的通用大模型”。真正打动专业评委的，是说清你用了什么真机理、解决了谁的痛点、过了多少道实测门槛！",
+      "classmate_question": "坦诚说明自己站在哪些开源和模型肩膀上，反而更显工程底气！",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把你项目路演稿的技术介绍改写成 3 句诚实版本：复用什么能力 + 自己做了哪 2 层工程验证 + 已知 1 个边界限制。"
+      },
+      "check": {
+        "text": "通读 3 句技术说明，删除所有“全球首创、100% 准确、彻底颠覆”等空洞吹嘘词。",
+        "pass_signal": "3 句说明全部有具体实测数据或边界支撑，零夸大套壳话术。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vision-rsi-self-evolve",
+    "card-x-vision-socratic-edu",
+    "card-x-vision-verifiable-rl",
+    "card-x-vision-agent-team"
+  ]
+}

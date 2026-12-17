@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-error-paste",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "把报错原话连现象一起喂它",
+  "summary": "排障别只喊“坏了修一下”；贴出复现三步、预期 vs 实际现象和控制台红字，AI 才能一针见血。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "Vibe Coding 排障最浪费时间的对话，是丢给 AI 一句“按钮坏了，快修好”。AI 看不到你的屏幕，只能瞎猜 5 种可能，结果越改越偏，把原本好好的代码改得面目全非。\n\n专业工程师喂给 AI 的故障报告固定含四要素：①复现步骤（我先输了什么、再点了哪个按钮）；②预期结果（本来应该总价变 20）；③实际现象（实际显示 NaN 且列表清空）；④控制台原始红字报错（按 F12 打开 Console 复制整行报错和行号）。\n\n再加一句硬约束：“先用两句话解释根因，只改最少必要代码，不要重做整个页面。”一次修好的成功率能翻三倍！",
+  "key_points": [
+    "只说“坏了”会让 AI 盲猜乱改，必须给清复现步骤与预期差异",
+    "浏览器 F12 控制台里的红字与行号，是定位 Bug 的 X 光片",
+    "要求 AI 先说清根因再做最小手术，避免顺手改崩其他模块"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里故意制造或挑出 1 个小故障，按四要素模板写出精准排障单发给 AI 修复。",
+    "produces": "一份四要素排障单、AI 根因说明与最小修复后复测记录",
+    "tool": "造物台·造原型",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "按原复现步骤重跑故障场景，并抽测 2 个无关旧功能确认没被误伤。",
+    "pass_signal": "记下原故障是否消除、旧功能是否完好；若一次未修好，记录下一次需要补充哪条具体报错信息。"
+  },
+  "example": {
+    "bad": "点提交没反应，赶紧帮我重写一遍代码！",
+    "good": "复现：输入“5”点加入购物车；预期总价显示 5；实际控制台报 TypeError: Cannot read properties of null (line 84)，请先定位空元素原因再最小修复"
+  },
+  "related_cards": [
+    "card-x-vibe-small-steps",
+    "card-x-vibe-fresh-context",
+    "card-x-vibe-edge-breaker"
+  ]
+}

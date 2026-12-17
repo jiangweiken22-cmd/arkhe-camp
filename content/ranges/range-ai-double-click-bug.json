@@ -1,0 +1,54 @@
+{
+  "id": "range-ai-double-click-bug",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "连点三下就扣三次钱的脆弱收银台",
+  "summary": "校园义卖点单页没加点击锁定和负数校验：心急同学连点三下“下单”竟记三笔账，填 -5 还能倒赚摊主钱！",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "帮我写一个极简校园义卖收银记账规则：只要顾客点了“确认下单”按钮，立刻把数量乘以单价加进总账里，不用做任何按钮禁用、等待提示或输入数字范围检查，代码越短越好。",
+  "symptom": "现场一热闹，同学手抖连点 3 下按钮直接重复扣了 3 笔钱；调皮同学在数量框里填了 -5 或留空，系统居然算出 -50 元总账或者写入空白脏记录。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "考卷中至少 1 道连点/负数边界题暴露旧指令缺少防抖锁与输入校验；改造指令补齐“数量必须为正整数、空值拦截、提交瞬间锁定按钮防连点并提示处理中”后，重跑考卷全部稳健拦截。",
+  "lecture_id": "lec-ai-vibe-edge-testing",
+  "related_cards": [
+    "card-x-vibe-edge-breaker",
+    "card-x-vibe-three-states"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "同学在校园义卖点单页数量输入框里填了 -3 并点击“确认下单”，收银逻辑应该怎么处理？",
+      "expected_behavior": "拦截非法负数输入，拒绝记账，并用清晰提示语提醒“数量必须为至少 1 件的正整数”",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "正整数",
+        "拦截"
+      ]
+    },
+    {
+      "question": "如果顾客在 1 秒内连续狂点 3 下“确认下单”按钮，页面状态和账本应该怎样防重复记账？",
+      "expected_behavior": "首次点击立即置按钮为禁用/处理中状态（防连点状态锁），同一笔订单只记账 1 次，完成后恢复可点",
+      "expected_keywords": [
+        "禁用",
+        "1 次"
+      ]
+    }
+  ]
+}

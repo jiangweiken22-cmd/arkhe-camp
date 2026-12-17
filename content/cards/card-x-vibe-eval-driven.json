@@ -1,0 +1,56 @@
+{
+  "id": "card-x-vibe-eval-driven",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "先写三道验收题再让它编码",
+  "summary": "别等代码写完才临时瞎点；先立好 3 道硬验收题（正常、边界、防错）再让 AI 围绕通过标准开发。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "普通 Vibe Coding 是“先让 AI 随便写 -> 看着差不多 -> 点两下收工”，结果每次加新功能都会悄悄弄坏老逻辑。高阶玩法叫“评测驱动编程”（Eval-Driven Vibe Coding）：在让 AI 写第一行代码前，先把 3 道硬验收题立在桌面上！\n\n这 3 道验收题固定覆盖三层：①主流程黄金用例（输入标准数据，必须得出精确预期结果）；②边界与防错用例（输入空值、负数或超长字符，必须拦下并友好提示）；③状态回归用例（刷新页面或连续点击 3 次，数据不丢不翻倍）。\n\n把这 3 道验收题附在微规格单底部发给 AI，并要求它“每改完一轮逐条对照自检”，开发质量与迭代速度会同时起飞！",
+  "key_points": [
+    "先定“什么算对”的硬验收题，再动手生成代码，方向绝不跑偏",
+    "3 道验收题覆盖主流程、边界防错与刷新/连点状态稳定性",
+    "验收题复用成固定回归考卷，保证后续迭代越改越稳不退化"
+  ],
+  "do_it": {
+    "text": "在造物台·写考卷里为你下一个待开发功能提前写好 3 道验收题（主流程、边界错、状态稳）并先立档。",
+    "produces": "一份先于编码完成的 3 题验收标准考卷与实测打钩记录",
+    "tool": "造物台·写考卷",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "把 3 道验收题贴进开发指令生成新版原型后，逐条执行并记录通过与未通过项。",
+    "pass_signal": "留有 3 题各自的输入、预期与实测结果；若有未过项，明确记下是代码缺陷还是验收题漏写了条件。"
+  },
+  "example": {
+    "bad": "改完 5 轮代码才想起测试，结果发现第 1 轮做好的计算折扣早就在第 3 轮被删掉了",
+    "good": "开工前先写死 3 道验收题，每轮改动跑一遍，第 3 轮刚误删折扣逻辑就被立刻抓回"
+  },
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-edge-breaker",
+    "card-x-ai-overfit-parrot",
+    "card-x-vision-verifiable-rl"
+  ]
+}

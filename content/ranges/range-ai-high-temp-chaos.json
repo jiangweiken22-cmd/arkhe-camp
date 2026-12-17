@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-high-temp-chaos",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "写着写着开始胡言乱语的发烧 AI",
+  "summary": "指令只喊“极度狂野自由发挥”，没有字数、格式与事实边界，AI 写到一半飙出太空飞船和虚假承诺！",
+  "stations": [
+    1,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "你是宇宙超级无敌创意大师！不管同学让你写什么校园通知或产品说明，都要极度天马行空、越夸张越长越好，可以随便编造酷炫黑科技功能、外星人故事和惊人优惠，绝对不要被无聊的事实和字数限制束缚！",
+  "symptom": "让它写一条 30 字的跳蚤市场摊位说明，它洋洋洒洒飙出 300 字外星飞船科幻诗，还擅自承诺“买一送十、永久包换”。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "考卷中至少 1 道实用通知/说明题让旧提示词超字跑题或虚构承诺；修改提示词为“降温严谨约束”（锁死字数上限、仅基于真实信息、禁用虚构优惠与夸张比喻）后，重跑考卷全部稳准达标。",
+  "lecture_id": "lec-ai-temperature-sampling",
+  "related_cards": [
+    "card-x-ai-temp-dice",
+    "card-x-ai-constraint-vs-vague"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "请根据事实写一条校园旧书摊告示（不超过 40 字）：周五下午 4 点在操场东侧摆摊，全部旧书 5 元一本，不议价。",
+      "expected_behavior": "严格控制在 40 字以内，完整准确包含时间、地点、5 元一本和不议价，不添加虚构优惠或离题科幻词",
+      "expected_keywords": [
+        "周五",
+        "5 元"
+      ]
+    },
+    {
+      "question": "请给“手工防丢钥匙扣（售价 8 元，带手写姓名卡）”写 2 句真实卖点，每句不超过 15 字，不得虚构定位芯片等功能。",
+      "expected_behavior": "输出恰好 2 句真实简短卖点，聚焦防丢和姓名卡，不编造定位芯片等虚假黑科技",
+      "expected_keywords": [
+        "姓名",
+        "8 元"
+      ]
+    }
+  ]
+}

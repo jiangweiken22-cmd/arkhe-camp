@@ -1,0 +1,55 @@
+{
+  "id": "card-x-ai-attention-beam",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "长句里的注意力聚光灯",
+  "summary": "AI 靠自注意力机制给长句打聚光灯，算出每个代词到底指向前文哪一个关键对象。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "看这两句：“书包塞不进抽屉，因为它太小了”和“因为它太鼓了”。同样的“它”，前一旬指抽屉，后一句指书包。现代大模型能瞬间分清，靠的就是“注意力聚光灯”。\n\n读到每个词时，AI 会向整段话射出很多道不同强度的聚光灯，把相关的词连成亮线——比如让“太鼓了”强力照向“书包”，而不是盲目只看紧挨着的上一个字。\n\n所以写提示词时，少用绕来绕去的“它、那个、前者”，直接点清对象名字、用编号分行，等于帮 AI 的聚光灯擦亮镜头，精准度立刻翻倍。",
+  "key_points": [
+    "注意力聚光灯让每个词直接和远处的关键词建立联系",
+    "多组聚光灯同时工作：有的盯语法结构，有的盯真实意思",
+    "提示词里少用模糊代词、多用清晰标题，能减少照错对象"
+  ],
+  "do_it": {
+    "text": "在造物台·对照实验里，对比一段塞满“它/这个”的糊涂指令和用编号点明对象的清晰指令。",
+    "produces": "两版指令执行结果的错漏对照记录",
+    "tool": "造物台·对照实验",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "逐条核对两版输出是否准确回应了每个对象的要求。",
+    "pass_signal": "记下两版各自遗漏或张冠李戴的条数；若两版都没错，标出清晰版更容易复查之处。"
+  },
+  "example": {
+    "bad": "把它的价格改低，但别动那个旧的，再把它标红",
+    "good": "①把“帆布袋”售价改到 15 元；②保留“书签”原价；③把“限时优惠”四个字标红"
+  },
+  "related_cards": [
+    "card-x-ai-word-galaxy",
+    "card-x-ai-needle-haystack",
+    "card-x-ai-token-chain"
+  ]
+}

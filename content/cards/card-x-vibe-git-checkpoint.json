@@ -1,0 +1,55 @@
+{
+  "id": "card-x-vibe-git-checkpoint",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "像游戏存档一样管理代码树",
+  "summary": "用 Git 提交记录和隔离分支给每次有效迭代拍快照，敢放心做大实验、一秒回滚不丢心血。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": "advanced",
+  "read_minutes": 2,
+  "body_md": "当你的项目从单页沙盒走向多文件仓库，靠复制文件夹起名 `项目最终版_改2_真的最终版` 很快就会彻底失控。专业开发者靠 Git 版本树像玩高难度游戏一样随时存档、开平行支线。\n\n掌握四个动作就能护航 90% 的 Vibe Coding：①每跑通 1 个小功能就 `git commit`，标题写清“改了什么+为何改”，绝不攒一整天才存；②想试激进新改版或让 AI 大改前，先切出独立分支，试崩了直接删分支，主线毫发无伤；③用 `git diff` 逐行审 AI 到底动了哪些文件；④改乱了随时一键回退到上一个全绿提交。\n\n有随时能回滚的安全网，你才敢大胆创新而不怕炸库！",
+  "key_points": [
+    "小步提交（每完成 1 个可验证小点就存档），回滚粒度最精准",
+    "高风险尝试先开独立分支，保护可演示的主线版本永远稳定",
+    "学会用 diff 检查 AI 改动范围，绝不盲目接受未审阅的大段修改"
+  ],
+  "do_it": {
+    "text": "在造物台·造原型里为你近 3 次迭代写出规范的“版本存档说明（提交日志 + 变更范围 + 验收点）”。",
+    "produces": "一份包含 3 个清晰里程碑节点的版本迭代日志",
+    "tool": "造物台·造原型",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查 3 条提交日志是否每条都能让人一眼看出改了哪一处、如何回测。",
+    "pass_signal": "3 条日志均含具体改动点而非“修改了一下”；若有含糊日志，已改写为清晰动词+对象。"
+  },
+  "example": {
+    "bad": "把 8 个新功能混在一起改崩了，却没留任何上一版备份，只能通宵重来",
+    "good": "每完成 1 个功能留一条清晰提交：`feat: 补齐空态引导与数量负数校验`，随时可退回任意稳态"
+  },
+  "related_cards": [
+    "card-x-vibe-small-steps",
+    "card-x-vibe-pro-bridge",
+    "card-x-vibe-project-rules"
+  ]
+}

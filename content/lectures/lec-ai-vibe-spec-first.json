@@ -1,0 +1,77 @@
+{
+  "id": "lec-ai-vibe-spec-first",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "别急着敲生成：五行微规格单怎么省掉十次返工",
+  "summary": "3 幕掌握 Spec-First 思维：先定五要素微规格、再补空载错三态与视觉纪律，一版直出能用的好原型。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "range_id": "range-ai-slop-vague-spec",
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "一句空话换来满屏死按钮",
+      "narration": "直接对 AI 说“帮我做一个很酷的校园平台”，它只能靠猜往里塞登录、商城、社区七八个空壳按钮。需求越笼统，假按钮越多，返工越痛苦。",
+      "classmate_question": "我以为让它多给点功能更划算，原来全是点不动的装饰品？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把“帮我做一个很酷的旧书交换网站”和一份写清对象、3 步操作、3 条示例与 2 项不做的五行规格单并排对比。"
+      },
+      "check": {
+        "text": "分别数一数两版设计方案里有几个真正能走通的核心动作。",
+        "pass_signal": "记下两版的核心动作数和多余装饰按钮数；若规格版仍有冗余项，标出准备砍掉的 1 项。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "补上“三态”和“四条审美纪律”",
+      "narration": "好规格单不只写正常画面，还要顺手补两句：空列表、加载中和填错时怎么提示（三态），以及暖白底、单主按钮、去彩虹渐变（四条纪律）。",
+      "classmate_question": "只多写这两句，就能去掉廉价模板味、还防住白屏卡死？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "把五行规格单加上“含空白引导与空输入提醒 + 暖底单主色克制风格”放进造原型生成一版。"
+      },
+      "check": {
+        "text": "清空示例数据并故意空输入点提交，检查三态与视觉清爽度。",
+        "pass_signal": "记下空态引导、出错提示和主按钮醒目度三项实测情况；哪项缺失标出待补。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "把规格单升级成每次迭代的基准线",
+      "narration": "别把规格单用完就扔！后面每加一个新功能，先在规格单里改那一行，再把整份规格单发给 AI 局部更新，页面越改越整洁，绝不走样。",
+      "classmate_question": "原来规格单既是开工图纸，又是验收对照表！",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把你刚跑通的五行微规格单补上一条“下一轮仅新增 1 个功能”的升级计划并保存。"
+      },
+      "check": {
+        "text": "核对升级计划是否只包含 1 个可验证动作，没悄悄夹带三四个大功能。",
+        "pass_signal": "留有定稿微规格单与单步升级计划；若混入了多项功能，已拆成先后两轮。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vibe-micro-spec",
+    "card-x-vibe-three-states",
+    "card-x-vibe-anti-slop-ui",
+    "card-x-vibe-data-schema"
+  ]
+}

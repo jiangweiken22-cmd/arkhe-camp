@@ -1,0 +1,76 @@
+{
+  "id": "lec-ai-vibe-read-the-box",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "三分钟看懂网页三件套：骨架、衣服与动作开关",
+  "summary": "3 幕拆开单文件 HTML 神秘黑盒：看清 HTML/CSS/JS 分工，学会指哪改哪和三振干净重启。",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "duration_minutes": 3,
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "一页网页里住着三个部门",
+      "narration": "别被整屏英文吓住！单页代码永远只有三个部门：HTML 搭骨架（按钮和文字），CSS 穿衣服（颜色和字号），JS 管动作开关（点了按钮后怎么算数和变画面）。",
+      "classmate_question": "所以我不用背完所有代码，只要知道出毛病该找哪个部门就行？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "打开你网页的反黑盒代码导读，分别标出 1 处 HTML 按钮骨架、1 处 CSS 配色和 1 处 JS 动作函数。"
+      },
+      "check": {
+        "text": "对照导读的解释，在预览界面点一次对应按钮观察变化。",
+        "pass_signal": "记下三层各自对应的位置和点按钮后的真实变化；有看不懂的片段照实标出追问。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "精准点名改一层，不动另外两层",
+      "narration": "明白三层后，你就不再喊“整个页面怪怪的重做吧”。文字写错只改骨架，配色太暗只改衣服，算错总数直接锁定 JS 那一行，零误伤！",
+      "classmate_question": "如果我亲自猜改一个 JS 数字会发生什么，算不算真正破盒？",
+      "do_step": {
+        "tool": "造物台·造原型",
+        "instruction": "完成一次代码导读里的“改变量预测小测”，选出你的预测结果并回到预览页面亲手验证。"
+      },
+      "check": {
+        "text": "核对你的预测选项与真实运行结果是否一致。",
+        "pass_signal": "记下预测对错及你弄明白的核心变量作用；若猜错了，写下新发现的真实控制逻辑。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "改三次还乱，果断带着干净底稿开新局",
+      "narration": "长对话里反复修 Bug 会让历史充满互相打架的旧代码。记住三振重启法：连改 3 次还不稳，带上最新干净源码、微规格和这一条小目标开新对话！",
+      "classmate_question": "原来重开新对话不是认输，是给 AI 清空桌上杂物再干活！",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "按“干净稳版摘要 + 三层中仅改哪一层 + 1 条验收现象”写一段防跑偏的精准修改指令。"
+      },
+      "check": {
+        "text": "检查你的修改指令有没有明确声明“不要改动其他两层”。",
+        "pass_signal": "指令明确锁定了改动层与验收现象；若同时塞了多个无关改动，已拆出保留 1 项。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-x-vibe-html-css-js",
+    "card-x-vibe-explain-code",
+    "card-x-vibe-component-lego",
+    "card-x-vibe-fresh-context"
+  ]
+}

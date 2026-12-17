@@ -1,0 +1,57 @@
+{
+  "id": "card-x-ai-word-galaxy",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "词与词在星空里的距离",
+  "summary": "AI 把每个词变成多维坐标点：意思相近的词像星座一样紧挨着，还能做概念加减。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    1,
+    2,
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": "intro",
+  "read_minutes": 2,
+  "body_md": "计算机不认汉字偏旁，怎么知道“猫”和“小狗”很近、离“电饭煲”很远？秘密在于词向量：AI 给每个词分配一串长坐标，把整套语言画进一片高维“意思星空”。\n\n常在同一句话里出现、作用相似的词，在星空里就会越聚越近。更神奇的是方向有规律：从“国王”减去“男人”再加上“女人”，坐标落点恰好挨着“女王”！\n\n这正是搜资料、做聚类和查重背后的底层引擎：哪怕两句访谈字面完全不同，只要在星空里离得近，AI 也能把它们归成同一类烦恼。",
+  "key_points": [
+    "词向量把文字变成星空坐标，意思越像距离越近",
+    "概念间的关系藏在坐标方向里，支持类比推理",
+    "语义检索靠算坐标距离，而不是死板逐字匹配"
+  ],
+  "do_it": {
+    "text": "在造物台·对照实验里，用两组“字面不同但意思相同”的访谈原话测试 AI 能否归成一类。",
+    "produces": "一组语义聚类对照结果与归类准确度笔记",
+    "tool": "造物台·对照实验",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查 AI 是否把意思相近但用词不同的话分进同组，再混入 1 句字面像但意思无关的干扰句。",
+    "pass_signal": "记下近义句和干扰句的分组结果；若干扰句被误归进来，标出导致混淆的字眼。"
+  },
+  "example": {
+    "bad": "只搜“太贵”两个字，漏掉了同学说的“零花钱撑不到月底”",
+    "good": "按意思相近聚类，把“太贵”和“零花钱不够”放进同一座价格烦恼星团"
+  },
+  "related_cards": [
+    "card-x-ai-token-chain",
+    "card-x-ai-rag-library",
+    "card-x-ai-attention-beam"
+  ]
+}

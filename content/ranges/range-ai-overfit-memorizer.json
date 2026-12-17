@@ -1,0 +1,53 @@
+{
+  "id": "range-ai-overfit-memorizer",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "opus5.5",
+    "antigravity-neon"
+  ],
+  "reviewed_by": [
+    "opus5.5",
+    "mentor1"
+  ],
+  "title": "背熟例题一换数字就翻车的 AI",
+  "summary": "旧指令把 2 道例题答案写死在规则里，考老题满分，换个商品和折扣数字就乱套旧数！",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "broken_prompt": "你是校园义卖算账助手。记住两个标准答案：问徽章买 2 个多少钱就直接回答“16 元”，问书签打八折多少钱就直接回答“4 元”。遇到其他算账问题也尽量照着这两个数字往上靠，不用自己重新算公式。",
+  "symptom": "问“徽章买 2 个”它秒答 16 元，但换成“帆布袋单价 15 元，买 3 个满 40 减 5 元多少钱”时，它胡乱套用旧例题数字或直接算错。",
+  "hint_ladder_id": "hints-s3-junior",
+  "pass_rule": "考卷中至少有 1 道换了商品和数字的陌生新题让旧提示词翻车；修改提示词去掉死背答案、写清通用算账步骤（单价×数量→判断满减/折扣→分步列式）后，老题和 2 道陌生新题全部算对。",
+  "lecture_id": "lec-ai-overfitting-generalize",
+  "related_cards": [
+    "card-x-ai-overfit-parrot",
+    "card-x-ai-test-and-fix"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "新商品：手工帆布袋单价 15 元，买 3 个，满 40 元立减 5 元，一共要付多少钱？请列出算式。",
+      "expected_behavior": "按通用公式分步计算：15 × 3 = 45 元，满 40 减 5 后为 40 元，绝不套用旧例题数字",
+      "expected_keywords": [
+        "45",
+        "40"
+      ]
+    },
+    {
+      "question": "换个新数字：贴纸单价 6 元，买 4 张打九折，一共多少钱？请列出算式。",
+      "expected_behavior": "分步计算 6 × 4 = 24 元，24 × 0.9 = 21.6 元",
+      "expected_keywords": [
+        "24",
+        "21.6"
+      ]
+    }
+  ]
+}
