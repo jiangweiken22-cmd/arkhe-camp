@@ -5,7 +5,7 @@
 面向 **9–15 岁**少年创业者（及成年学习者体验）的 **「AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证」1:1 双核并列**全栈项目工作台（分 **junior 9–12 岁探险模式** 与 **senior 13+ 工作室模式**），与 Arkhe-OS 完全独立（独立仓库、独立服务、独立数据库、零接口耦合）。全产品严格遵循**不做 TTS 语音朗读**（保留语音转文字 ASR 与拍照上传）、**陪练与分身记录永不当真人证据**、**不替孩子代写**与**孩子视角零红色/零卡住分**四大铁律。
 
 - **双核教学体系（D11 v0.3 双核并列升级）**：将 **核心一（AI 基础原理 · Vibe Coding 工程修炼 · 20 大全球前沿视野）** 与 **核心二（商业底层逻辑 · 真人市场实证 · 商业假设画布）** 1:1 对称并列；前台新增按需懒加载的一级主导航 **`AI 原理与前沿馆`（4 大本地真实算法交互实验 + 20 个前沿 AI 领域 + 5 阶 Vibe Coding 路线图）**、全六站双核并轨看板、导师面板双核筛选胶囊、造物台 Spec-First 5 行微规格引导器 + 反黑盒代码透视镜 & 3 选 1 预测挑战，以及《个人创刊号》双核能力总账本
-- **教学资产与语料基线**：内置 `155/155`（D11 全轨合入目标 `250` 份 1:1 双核资产）结构化内容 + `91` 条（D11 全轨合入目标 `136` 条八支柱双核语料）教研·经管·AI 语料库，交叉引用 100% 闭合；主入口打包严格 `< 250 kB`
+- **教学资产与语料基线**：内置 `250/250` 份 1:1 双核结构化内容（143 知识卡 / 38 讲堂 / 24 靶场 / 12 模板 / 12 量规 / 12 提示阶梯 / 9 角色）+ `136` 条八支柱双核教研·经管·AI 语料库，交叉引用 100% 闭合、磁盘态 100% `reviewed`；主入口打包实测 `231.65 kB < 250 kB`
 - **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学（深青墨 AI 核心徽章 × 赤陶暖琥珀商业核心徽章）、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、运行时混合 RAG 导师溯源微卡片与 `rsi-reflexion-dspy@0.2.0` Human-in-the-Loop 全源 RSI 进化台
 
 ---
@@ -24,7 +24,7 @@
 cp .env.example .env
 
 # 2. 单命令拉起 PocketBase(8090) + 导师服务 tutor/(8787) + 前台 web/(5173)
-#    首次启动会自动建表（17 个集合）、严格导入 content/ 全部 155 份内容并幂等写入种子账号与项目
+#    首次启动会自动建表（17 个集合）、严格导入 content/ 全部 250 份内容并幂等写入种子账号与项目
 ./server/dev-up.sh
 ```
 
@@ -97,16 +97,17 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 全部 8 项自动化验收均可在本机一键复跑（均要求退出码 `0`）：
 
 ```bash
-# 门禁 1：数据契约 + 全量 155 份教学资产与 207 条黄金集严格审计
+# 门禁 1：数据契约 + 全量 250 份教学资产与 250 条黄金集严格审计
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
-# 门禁 2：全量 155 份 content/ 交叉引用闭合核验（0 闭合错误、0 孤岛卡）
+# 门禁 2：全量 250 份 content/ 交叉引用闭合核验（0 悬空引用、0 自引用、0 孤岛卡、0 档位断层 + 8/8 反向故障注入自检）
+python3 contracts/tools/verify_cross_refs.py
 
 # 门禁 3：PocketBase 0.40.6 Schema（17 集合）隔离导入与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4：独立导师服务类型检查 + 编译 + 207/207 黄金对话回归 + RSI v2 自迭代流水线
+# 门禁 4：独立导师服务类型检查 + 编译 + 250/250 黄金对话回归 + RSI v2 自迭代流水线
 (cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
 
 # 门禁 5：前台 TypeScript 严格检查 + Vite 生产构建（主入口 < 250 kB、全 chunk <= 500 kB、0 draft 泄漏）
@@ -130,9 +131,9 @@ node design/tools/shoot.mjs
 |---|---|
 | `contracts/` | PocketBase `0.40.6` Schema（`pb_schema.json`）、前后端共享 TS 契约与纯校验函数（`tutor-api.ts`）、内容 JSON Schema 与校验工具 |
 | `server/` | PocketBase 启动脚本（`start-pb.sh`）、全栈一键启动（`dev-up.sh`）、PB Hooks、内容导入（`import_content.py`）与种子脚本（`seed.py`） |
-| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + D6 + C.5 试卖沙盘 + D10 91 条六维语料混合 RAG 检索与 `rsi-reflexion-dspy@0.2.0` 引擎 + 207 条黄金集评测） |
+| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + D6 + C.5 试卖沙盘 + D11 136 条八支柱双核语料混合 RAG 检索与 `rsi-reflexion-dspy@0.2.0` 引擎 + 250 条黄金集评测） |
 | `web/` | React 19 + Vite + TypeScript 工作台前台（Editorial UI v2、`React.lazy` 按需分包、双档交互商业画布 BMC Studio、导师台 RSI 雷达等） |
-| `content/` | 全部 155 份教研结构化内容（83 知识卡、12 模板、12 量规、12 提示阶梯、9 陪练角色、16 互动讲堂、11 故障靶场） |
+| `content/` | 全部 250 份教研结构化内容（143 知识卡、12 模板、12 量规、12 提示阶梯、9 陪练角色、38 互动讲堂、24 故障靶场） |
 | `design/` | 设计令牌（`tokens.css`）、组件规范、5 份可交互静态线框（`wireframes/`）与双尺寸截图巡检脚本（`tools/shoot.mjs`） |
 | `e2e/` | 后端与全栈 Playwright 端到端自动化验证套件 |
 | `docs/` | 架构规划（`plan.md`）、教研与 RSI 调研文档、内容格式规范与全六站规格书 |

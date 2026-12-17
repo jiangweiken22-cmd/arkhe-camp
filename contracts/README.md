@@ -73,6 +73,20 @@ python3 contracts/tools/validate_contracts.py
 python3 contracts/tools/validate_contracts.py --audit-dir /Users/ken/yw-dsflash/content --strict-audit
 ```
 
+### 3.4 交叉引用闭合核验（门禁 2）
+
+Schema 只保证单份资产自身合法，管不了「它指过去的东西在不在」。这条门禁补上那一半：
+
+```bash
+# 0 悬空引用 / 0 自引用 / 0 孤岛卡 / 0 档位断层，并自带 8/8 反向故障注入自检
+python3 contracts/tools/verify_cross_refs.py
+```
+
+覆盖 `card.related_cards`、`card.check_it.rubric_dimension_ids`（查 `rubric.dimensions[].id`）、
+`card.stuck_point_ids`（查 `hints.stuck_points[].id`）、`lecture.related_cards` / `lecture.range_id`、
+`range.related_cards` / `range.lecture_id` / `range.hint_ladder_id` / `range.debrief.next_step_card_ids`
+与 `role.stance.keys[].hidden_card`；档位断层指引用双方 `tracks` 无交集（junior 学习者点进只对 senior 开放的资产）。
+
 ## 4. 文件清单
 
 ```text
@@ -107,7 +121,8 @@ contracts/
 └── tools/
     ├── gen_pb_schema.py                   # 生成 contracts/pb_schema.json
     ├── verify_pb_schema.py                # 临时 PocketBase 0.40.6 导入与访问规则实测脚本
-    └── validate_contracts.py              # JSON Schema + 语义规则 + 反向测试校验脚本
+    ├── validate_contracts.py              # JSON Schema + 语义规则 + 反向测试校验脚本
+    └── verify_cross_refs.py                # 门禁 2：content/ 交叉引用闭合核验（0 悬空/0 孤岛/0 档位断层 + 8/8 反向自检）
 ```
 
 ## 5. 核心硬规则索引

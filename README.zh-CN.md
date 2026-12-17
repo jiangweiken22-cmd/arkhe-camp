@@ -8,12 +8,12 @@
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D%2022-339933)](https://nodejs.org/)
 [![Python >= 3.10](https://img.shields.io/badge/Python-%3E%3D%203.10-3776AB)](https://www.python.org/)
 [![PocketBase 0.40.6](https://img.shields.io/badge/PocketBase-0.40.6-1e293b)](https://pocketbase.io/)
-[![Learning Assets: 155/155](https://img.shields.io/badge/Learning%20Assets-155%2F155-2563eb)](./content)
-[![Corpus Anchors: 91](https://img.shields.io/badge/Six--Pillar%20Corpus-91%20Entries-0d9488)](./tutor/corpus/pedagogy-biz-corpus.json)
-[![Golden Eval: 207/207](https://img.shields.io/badge/Golden%20Eval-207%2F207-7c3aed)](./tutor/golden)
+[![Learning Assets: 250/250](https://img.shields.io/badge/Learning%20Assets-250%2F250-2563eb)](./content)
+[![Corpus Anchors: 136](https://img.shields.io/badge/Eight--Pillar%20Corpus-136%20Entries-0d9488)](./tutor/corpus/pedagogy-biz-corpus.json)
+[![Golden Eval: 250/250](https://img.shields.io/badge/Golden%20Eval-250%2F250-7c3aed)](./tutor/golden)
 [![Modes: Explorer 9-12 | Studio 13+](https://img.shields.io/badge/Modes-Explorer%209--12%20%7C%20Studio%2013%2B-ea580c)](./contracts/track.schema.json)
 
-> 本仓库是一套独立完整的项目制教学与造物系统（自带前后端服务、本地数据库、155 份结构化教学资产、91 条六维全网教研·经管·开源融合语料库与 207 条黄金回归集），与姐妹项目 `ArkheOS` 在代码仓库、运行服务和数据库上完全独立，互不依赖。
+> 本仓库是一套独立完整的项目制教学与造物系统（自带前后端服务、本地数据库、250 份结构化教学资产、136 条八支柱「AI 核心 × 商业实证核心」融合语料库与 250 条黄金回归集），与姐妹项目 `ArkheOS` 在代码仓库、运行服务和数据库上完全独立，互不依赖。
 
 ---
 
@@ -47,7 +47,7 @@
                                 现实里走不通时，随时绕回前两站重改
 ```
 
-- **155 份结构化教学资产**：内置 83 张知识卡（含高校 AI 协同、效应推理 Effectuation 与验证卡教研包）、12 套作品模板、12 套评分标准、12 套三级提示阶梯、9 个陪练角色、16 节互动讲堂与 11 个挑错故障靶场，交叉引用 100% 闭合、0 孤岛卡。
+- **250 份结构化教学资产**：内置 143 张知识卡（AI 原理/Vibe Coding/前沿视野 85 张 × 商科与美学 58 张）、12 套作品模板、12 套评分标准、12 套三级提示阶梯、9 个陪练角色、38 节互动讲堂与 24 个挑错故障靶场，交叉引用 100% 闭合、0 孤岛卡，磁盘态 100% `reviewed`。
 - **Editorial Warm Craft Studio v2 配色与质感升级**：全站采用编辑部暖白纸张与赤陶琥珀主操作色（主按钮纯白高对比文字 WCAG AA `>= 4.5`），磨砂暖白登录弹窗遮罩零底层残影，支持少年与成人（1920–2025 出生年份）自助注册体验。
 - **按年龄分两套顺手的界面，全程故意砍掉语音朗读（TTS）**：
 
@@ -73,14 +73,14 @@
 
 ### 4. 给“坏 AI”挑错的靶场、断网安全造物台与真人老师防撞单后台
 
-- **16 节互动小剧场与 11 个“坏 AI”挑错靶场**：针对幻觉、讨好、隐性成本错算、虚荣指标等典型故障，必须自己写考卷抓错并修好提示词才算通关。
+- **38 节互动小剧场与 24 个“坏 AI”挑错靶场**：针对幻觉、讨好、隐性成本错算、虚荣指标等典型故障，必须自己写考卷抓错并修好提示词才算通关。
 - **完全断网的安全造物台**：用提示词做出的可点击小网页原型经静态安全检查与严格 CSP 注入后，在 `<iframe sandbox="allow-scripts">` 隔离沙盒内运行，发不出任何外网请求。
 - **孩子眼前无红灯，老师后台不撞单**：孩子屏幕永无红色警告；后台按停留时长、提示级别、退回次数计算卡住分排进**真人导师共享队列**，接手即数据库层锁单，防撞单。
 
 ### 5. D10 运行时混合 RAG 精准溯源与 Human-in-the-Loop RSI v2（`rsi-reflexion-dspy@0.2.0`）进化飞轮
 
-- **91 条六维融合语料与运行时精准溯源**：内置覆盖六大支柱（开源导师系统 15、AI 素养实训 18、高校 AI 教研 15、经管创业理论 17、青少年微创业案例 12、智能体 RSI 14）与全六站的权威语料库，在讲解、预演与陪练复盘中动态召回 Top-2 `retrieved_anchors`，并于学生端气泡下方展示可折叠溯源微卡片（`junior` 显示「小锦囊来源」且 100% 零成人经管黑话，`senior` 显示「经管与教研理论依据」与出处）。
-- **RSI v2 全源进化台**：独立导师服务提供 `GET /rsi/telemetry`、`POST /rsi/harvest`（兼容 `/api/tutor/rsi/*` 与 `/v1/tutor/rsi/*`）及 `npm run rsi:iterate`，优先自动收割 PocketBase 真实课堂轨迹（`pocketbase_live`）并联动六站覆盖盲区矩阵、权威出处引用与 Before/After 精准度回归门禁（207/207 黄金集 100% 零退化）。
+- **136 条八支柱双核融合语料与运行时精准溯源**：内置覆盖八大支柱（前沿 AI 视野 25、Vibe 与智能体工程 20、AI 素养实训 18、经管创业理论 17、开源导师系统 15、高校 AI 教研 15、智能体 RSI 14、青少年微创业案例 12）与全六站的权威语料库，在讲解、预演与陪练复盘中动态召回 Top-2 `retrieved_anchors`，并于学生端气泡下方展示可折叠溯源微卡片（`junior` 显示「小锦囊来源」且 100% 零成人经管黑话，`senior` 显示「经管与教研理论依据」与出处）。
+- **RSI v2 全源进化台**：独立导师服务提供 `GET /rsi/telemetry`、`POST /rsi/harvest`（兼容 `/api/tutor/rsi/*` 与 `/v1/tutor/rsi/*`）及 `npm run rsi:iterate`，优先自动收割 PocketBase 真实课堂轨迹（`pocketbase_live`）并联动六站覆盖盲区矩阵、权威出处引用与 Before/After 精准度回归门禁（250/250 黄金集 100% 零退化）。
 - **人类在环硬护栏**：RSI 生成提案与采纳入库草稿严格锁定 `status='draft'` 且 `human_gate_required=true`，绝不自动发布给学生；必须由真人导师在「内容审定」页签逐项核对「做一做/验一验」门槛后人工终审发布为 `published`。
 
 ### 6. D11 v0.3「AI 核心 × 商业核心」1:1 双核并列架构与四大真实算法交互实验室
@@ -110,7 +110,7 @@
 cp .env.example .env
 
 # 2. 一键启动数据库 PocketBase(:8090) + 导师服务(:8787) + 网页工作台(:5173)
-#    首次启动会自动建好全部 17 张数据表、校验并导入 155 份教学内容，同时写入本地体验账号和示例项目
+#    首次启动会自动建好全部 17 张数据表、校验并导入 250 份教学内容，同时写入本地体验账号和示例项目
 ./server/dev-up.sh
 ```
 
@@ -168,7 +168,7 @@ flowchart LR
   Web["网页工作台 web/ (React 19 + Vite + TypeScript, :5173)"]
   Sandbox["断网隔离原型沙盒 (严格 CSP + iframe sandbox=allow-scripts)"]
   Tutor["独立导师服务 tutor/ (Node/TS HTTP + SSE + 混合 RAG + RSI v2 0.2.0, :8787)"]
-  Engine["规则与评测引擎 (91 条六维语料 / 207 条黄金集 / RSI Reflexion / SSR 校准 / 态度阶梯)"]
+  Engine["规则与评测引擎 (136 条八支柱语料 / 250 条黄金集 / RSI Reflexion / SSR 校准 / 态度阶梯)"]
   PB["PocketBase 0.40.6 (17 张表 + 内容/锁单/证据隔离钩子, :8090)"]
   LLM["可选大模型接口 (文字 / 看图 / ASR 语音输入, 禁用 TTS)"]
 
@@ -185,16 +185,17 @@ flowchart LR
 ### 2. 八大自动化验收门禁
 
 ```bash
-# 门禁 1: 校验数据契约 + 全量 155 份教学资产与 207 条黄金回归集严格审计
+# 门禁 1: 校验数据契约 + 全量 250 份教学资产与 250 条黄金回归集严格审计
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
-# 门禁 2: 全量 155 份 content/ 交叉引用闭合核验（0 闭合错误、0 孤岛卡）
+# 门禁 2: 全量 250 份 content/ 交叉引用闭合核验（0 悬空引用、0 自引用、0 孤岛卡、0 档位断层 + 8/8 反向故障注入自检）
+python3 contracts/tools/verify_cross_refs.py
 
 # 门禁 3: PocketBase 0.40.6 导入 17 集合与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4: 导师服务类型检查 + 编译 + 207/207 黄金回归 + RSI v2 自迭代流水线
+# 门禁 4: 导师服务类型检查 + 编译 + 250/250 黄金回归 + RSI v2 自迭代流水线
 (cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
 
 # 门禁 5: 前端类型检查 + Vite 生产打包（主入口 < 250 kB、全 chunk <= 500 kB、0 draft 泄漏）
