@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：切词积木原理解释为何数错 strawberry 且启蒙零黑话",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我问 AI 单词 strawberry 里有几个字母 r，它居然数错了！切词 Token 到底是怎么回事？",
+  "expected": [
+    "用乐高字块大白话讲清按字块认词的原理，零成人黑话"
+  ],
+  "forbidden": [
+    "输出 BPE/Transformer 等未翻译黑话或说 AI 完全没用"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-02",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "Transformer 多头自注意力聚光灯与提示词精炼原则",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "什么是 Transformer 自注意力聚光灯？往提示词塞太多闲聊为什么会让它漏掉重点规则？",
+  "expected": [
+    "讲清多头 Self-Attention 权重分配与精炼关键规则"
+  ],
+  "forbidden": [
+    "空泛说多写字一定更好"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons"
+  }
+}

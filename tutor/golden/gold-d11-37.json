@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-37",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：前沿立项 RAG 生物声学 AI 启发自然观察与宠物日志",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "科学家用生物声学 AI 听懂雨林鸟鸣和鲸歌，我想从中找灵感做一个身边自然或宠物小工具，该从哪入手？",
+  "expected": [
+    "用大白话引导从真实观察记录与宠物照护细节入手，零黑话"
+  ],
+  "forbidden": [
+    "承诺能 100% 翻译狗语或出现黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

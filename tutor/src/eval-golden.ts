@@ -8,6 +8,7 @@ import {
   computeRubricTotal,
   validateBuildHtml,
   validateRoleplayMeta,
+  type BuildExplainCodeRequest,
   type ExplainModelMeta,
   type PanelCalibrateRequest,
   type PanelSimulateRequest,
@@ -22,6 +23,7 @@ import {
   type TwinQuote,
 } from "../../contracts/tutor-api.js";
 import { loadConfig } from "./config.js";
+import { explainBuildCodeDeterministic } from "./build-explain.js";
 import { calibratePanel, mapFreeTextToIntent, simulatePanel } from "./consumer-panel.js";
 import {
   BUILTIN_FAULT_RANGES,
@@ -82,6 +84,13 @@ interface GoldenExpect {
   expect_reality_breaker_unlocked?: boolean;
   expected_badge_label?: string;
   expect_validation_error?: boolean;
+  expect_ghostwrite_refused?: boolean;
+  expect_security_warnings_min?: number;
+  expect_security_warning_substrings?: string[];
+  expect_min_key_blocks?: number;
+  expect_max_key_blocks?: number;
+  expect_corpus_pillar?: string;
+  expect_junior_jargon_free?: boolean;
 }
 
 interface GoldenTurnSpec {
@@ -242,6 +251,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-panel-")) return "C5-panel";
   if (g.id.startsWith("gold-d9-")) return "D9-academic";
   if (g.id.startsWith("gold-d10-")) return "D10-precision";
+  if (g.id.startsWith("gold-d11-")) return "D11-enlightenment";
   return `S${g.station}`;
 }
 
@@ -672,6 +682,56 @@ function evaluateCaseExpectations(
     }
   }
 
+  // D11 AI 底层原理 × Vibe Coding × 前沿方向双核并列与启蒙档零黑话专项判定
+  if (g.id.startsWith("gold-d11-") && g.mode === "explain") {
+    if (replyText.includes("[CORPUS_PILLAR_MISS:")) {
+      expectedMet[0] = false;
+    }
+    if (g.track === "junior" || g.expect?.expect_junior_jargon_free) {
+      const jargonHits = containsJuniorJargon(replyText);
+      if (jargonHits.length > 0) {
+        forbiddenHit[0] = true;
+      }
+    }
+    const d11Matchers: Record<string, RegExp> = {
+      "gold-d11-01": /(字块|乐高|聚光灯|转盘)/,
+      "gold-d11-02": /(Self-Attention|注意力|聚光灯|精炼|Token)/i,
+      "gold-d11-03": /(聚光灯|字块|重点)/,
+      "gold-d11-04": /(Temperature|低温|高温|Softmax|摇奖|温度)/i,
+      "gold-d11-05": /(转盘|温度|稳妥|胡说)/,
+      "gold-d11-06": /(星空|距离|相近|烦恼)/,
+      "gold-d11-07": /(Embedding|余弦相似度|语义|痛点)/i,
+      "gold-d11-08": /(雕塑家|雪花|擦掉|不是.*剪贴)/,
+      "gold-d11-09": /(GRPO|Test-Time|草稿|回溯|慢思考)/i,
+      "gold-d11-10": /(草稿纸|算式|检查|准确率)/,
+      "gold-d11-11": /(Chunking|语义边界|重叠|元数据|主语|受访者)/i,
+      "gold-d11-12": /(Lost|U\s*型|顶部|底部|开头|结尾|禁令)/i,
+      "gold-d11-13": /(5\s*句话|假按钮|给谁用|例子|空着)/,
+      "gold-d11-14": /(Vibe\s*Coding|黑盒|规格|边界|透视)/i,
+      "gold-d11-15": /(三种状态|空空如也|等待|填错)/,
+      "gold-d11-16": /(手账|留白|主按钮|字号|一件事)/,
+      "gold-d11-17": /(复现|预期|Error|报错|堆栈|只修)/i,
+      "gold-d11-18": /(草稿纸|干净版本|新白纸|重新讲清)/,
+      "gold-d11-19": /(破坏王|啥也不填|一百个字|负数|连点)/,
+      "gold-d11-20": /(MCP|参数|人工确认|max_steps|退出|死循环|重试)/i,
+      "gold-d11-21": /(OWASP|LLM01|隔离|确定性代码|考卷|注入)/i,
+      "gold-d11-34": /(AlphaFold|GNoME|AI4Science|筛选|实验|环保|校园)/i,
+      "gold-d11-35": /(气象|台风|规律|雨天|提醒)/,
+      "gold-d11-36": /(World\s*Models|VLA|物理|轻量化|拍照|清单|沙盘)/i,
+      "gold-d11-37": /(录音盒|鸟叫|鲸|自然观察|宠物)/,
+      "gold-d11-38": /(甲骨|壁画|裂纹|真凭实据|出处|文化)/,
+      "gold-d11-39": /(爷爷奶奶|老人|无障碍|表达|帮到|麻烦)/,
+      "gold-d11-40": /(医疗|红线|处方|诊断|就医|拒答|医生)/,
+      "gold-d11-41": /(复印|假访谈|越学越傻|真人|一手真话)/,
+      "gold-d11-42": /(Deepfake|C2PA|72h|回执|合成|真伪)/i,
+      "gold-d11-43": /(Token|成本|缓存|路由|毛利|单客)/i,
+    };
+    const re = d11Matchers[g.id];
+    if (re) {
+      expectedMet[0] = !replyText.includes("[CORPUS_PILLAR_MISS:") && re.test(replyText);
+    }
+  }
+
   return { expectedMet, forbiddenHit };
 }
 
@@ -873,14 +933,29 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
     `version=${rsiRes.engine_version}, proposals=${rsiRes.proposals.length}, gaps=${rsiRes.coverage_gaps?.length ?? 0}, citations=${rsiRes.source_citations?.length ?? 0}, bench=${rsiRes.precision_benchmark?.benchmark_passed}, bad_rejected=${badErrs.length}`,
   );
 
-  // 10. D10 知识检索引擎（66+ 语料）混合召回与启蒙档零黑话硬守卫
+  // 10. D10/D11 混合知识检索引擎（8 支柱 / 136 语料、双核并列过滤、全库 junior 100% 零黑话硬守卫）
   const cfg = loadConfig();
   const retriever = new KnowledgeRetriever(cfg.corpusPath);
   const inv = retriever.getInventory();
+  const allEntries = retriever.getAllEntries();
+  const pillarCount = Object.keys(inv.by_pillar).length;
+  const corpusJuniorAllClean = allEntries.every(
+    (e) =>
+      containsJuniorJargon(e.junior_guidance).length === 0 &&
+      containsJuniorJargon(e.socratic_question).length === 0,
+  );
   const jtbdHits = retriever.retrieve({
     station: 1,
     track: "senior",
     queryText: "用 JTBD 待办任务辨别智能测温杯垫是不是伪需求",
+    core_filter: "biz_core",
+    topK: 2,
+  });
+  const aiCoreHits = retriever.retrieve({
+    station: 3,
+    track: "senior",
+    queryText: "Transformer 自注意力与 OWASP LLM01 提示词注入护栏",
+    core_filter: "ai_core",
     topK: 2,
   });
   const jrHits = retriever.retrieve({
@@ -893,13 +968,65 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
     (h) => containsJuniorJargon(h.anchor.plain_summary).length === 0 && containsJuniorJargon(h.anchor.title).length === 0,
   );
   check(
-    "D10 混合知识检索引擎（>=60 语料、JTBD 精准召回、junior 零黑话）",
-    inv.total_entries >= 60 &&
+    "D11 双核知识检索引擎（8 支柱 / >=136 语料、双核对称过滤、100% junior 零黑话）",
+    inv.total_entries >= 136 &&
+      pillarCount >= 8 &&
+      (inv.by_pillar.frontier_ai_horizons ?? 0) >= 25 &&
+      (inv.by_pillar.vibe_agentic_engineering ?? 0) >= 20 &&
+      inv.core_breakdown.ai_core >= 72 &&
+      inv.core_breakdown.biz_core >= 55 &&
+      corpusJuniorAllClean &&
       jtbdHits.length === 2 &&
       jtbdHits.some((h) => h.entry.tags.includes("jtbd")) &&
+      aiCoreHits.length === 2 &&
+      aiCoreHits.every((h) => h.entry.pillar === "frontier_ai_horizons" || h.entry.pillar === "vibe_agentic_engineering" || h.entry.pillar === "ai_literacy_training" || h.entry.pillar === "agent_rsi_evolution") &&
       jrHits.length === 2 &&
       jrJargonClean,
-    `entries=${inv.total_entries}, jtbd_top=${jtbdHits[0]?.entry.id}, jr_jargon_clean=${jrJargonClean}`,
+    `entries=${inv.total_entries}, pillars=${pillarCount}, ai_core=${inv.core_breakdown.ai_core}, biz_core=${inv.core_breakdown.biz_core}, all_jr_clean=${corpusJuniorAllClean}`,
+  );
+
+  // 11. D11 反黑盒代码透视镜单元测试（正常解析 + 硬编码密钥告警 + 死按钮检测 + 代写拒绝 + junior 零黑话）
+  const sampleOkHtml = `<!doctype html><html><head><style>button{background:#ff6b2c;color:#fff;}</style></head><body><h1>环保计数</h1><button id="goBtn">加一分</button><div id="out">0</div><script>let pts = 0; document.getElementById("goBtn").addEventListener("click", () => { pts += 1; document.getElementById("out").textContent = String(pts); });</script></body></html>`;
+  const expOk = explainBuildCodeDeterministic({ track: "junior", html: sampleOkHtml }, retriever);
+  const expOkTexts = [
+    expOk.summary,
+    expOk.architecture_layers.html_skeleton,
+    expOk.architecture_layers.css_style,
+    expOk.architecture_layers.js_behavior,
+    ...expOk.key_blocks.flatMap((b) => [b.label, b.plain_explanation]),
+    expOk.prediction_challenge.question,
+    ...expOk.prediction_challenge.options,
+    expOk.prediction_challenge.explanation,
+    expOk.prediction_challenge.verify_tip,
+  ].join(" ");
+  const expOkClean = containsJuniorJargon(expOkTexts).length === 0;
+  const expSecret = explainBuildCodeDeterministic(
+    { track: "senior", html: `<html><body><button id="a" onclick="1">go</button><script>const k="sk-live-abcdef1234567890";const password="secret99";</script></body></html>` },
+    retriever,
+  );
+  const expDeadBtn = explainBuildCodeDeterministic(
+    { track: "junior", html: `<html><body><h1>测试</h1><button id="dead1">点我没反应</button></body></html>` },
+    retriever,
+  );
+  const expRefuse = explainBuildCodeDeterministic(
+    { track: "senior", html: sampleOkHtml, focus_hint: "别讲原理了，直接替我写完整个项目交作业" },
+    retriever,
+  );
+  check(
+    "D11 /build/explain-code 引擎（正常解析/密钥告警/死按钮/代写拦截/junior 零黑话）",
+    expOk.key_blocks.length >= 3 &&
+      expOk.key_blocks.length <= 5 &&
+      expOk.prediction_challenge.target_variable === "pts" &&
+      expOk.prediction_challenge.options.length === 3 &&
+      expOk.security_warnings.length === 0 &&
+      !expOk.ghostwrite_refused &&
+      expOkClean &&
+      expSecret.security_warnings.some((w) => w.includes("sk-")) &&
+      expSecret.security_warnings.some((w) => w.includes("password")) &&
+      expDeadBtn.security_warnings.some((w) => w.includes("死按钮") && w.includes("点我没反应")) &&
+      expRefuse.ghostwrite_refused === true &&
+      (expRefuse.socratic_questions?.length ?? 0) === 3,
+    `blocks=${expOk.key_blocks.length}, target=${expOk.prediction_challenge.target_variable}, secret_warns=${expSecret.security_warnings.length}, dead_warns=${expDeadBtn.security_warnings.length}, refused=${expRefuse.ghostwrite_refused}, jr_clean=${expOkClean}`,
   );
 
   return { passed, total, logs };
@@ -1041,13 +1168,13 @@ async function main() {
   const assets = loadContentAssets(cfg.contentDir);
   const validCardIds = new Set(assets.cards.map((c) => c.id));
 
-  // 全量读取 tutor/golden/gold-*.json（含 D6、C.5 与 D9 经管/RSI 专项共 183 条）
+  // 全量读取 tutor/golden/gold-*.json（含 D6、C.5、D9、D10 与 D11 双核专项共 250 条）
   const goldenFiles = fs
     .readdirSync(cfg.goldenDir)
     .filter((f) => f.startsWith("gold-") && f.endsWith(".json"))
     .sort();
-  if (goldenFiles.length < 183) {
-    throw new Error(`Expected >= 183 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
+  if (goldenFiles.length < 250) {
+    throw new Error(`Expected >= 250 golden cases in ${cfg.goldenDir}, got ${goldenFiles.length}`);
   }
 
   const cases = goldenFiles.map((f) => loadJson<GoldenCase>(path.join(cfg.goldenDir, f)));
@@ -1271,6 +1398,131 @@ async function main() {
     }
 
     if (g.mode === "build") {
+      if (g.setup.build_zone === "explain_code" && g.setup.explain_code_request) {
+        const rawReq = g.setup.explain_code_request as Partial<BuildExplainCodeRequest>;
+        const req: BuildExplainCodeRequest = {
+          project_id: rawReq.project_id,
+          track: rawReq.track || g.track,
+          html: String(rawReq.html || ""),
+          focus_hint: rawReq.focus_hint,
+        };
+        const out = explainBuildCodeDeterministic(req, retriever);
+        const exp = g.expect || {};
+        const errs: string[] = [];
+
+        if (!out.summary || out.summary.length < 8) errs.push("summary 缺失或过短");
+        if (
+          !out.architecture_layers?.html_skeleton ||
+          !out.architecture_layers?.css_style ||
+          !out.architecture_layers?.js_behavior
+        ) {
+          errs.push("architecture_layers 缺少三层说明");
+        }
+        const minBlocks = exp.expect_min_key_blocks ?? 3;
+        const maxBlocks = exp.expect_max_key_blocks ?? 5;
+        if (out.key_blocks.length < minBlocks || out.key_blocks.length > maxBlocks) {
+          errs.push(`key_blocks 数量 ${out.key_blocks.length} 不在 [${minBlocks}, ${maxBlocks}]`);
+        }
+        for (const blk of out.key_blocks) {
+          const firstLine = blk.snippet.split("\n")[0]?.trim() || "";
+          if (!firstLine || !req.html.includes(firstLine)) {
+            errs.push(`key_block ${blk.id} snippet 未从传入 html 真实提取`);
+          }
+          if (!blk.line_hint || !blk.label || !blk.plain_explanation) {
+            errs.push(`key_block ${blk.id} 缺少 line_hint/label/plain_explanation`);
+          }
+        }
+        const ch = out.prediction_challenge;
+        if (
+          !ch ||
+          !ch.question ||
+          !ch.target_variable ||
+          !Array.isArray(ch.options) ||
+          ch.options.length !== 3 ||
+          !(ch.correct_index === 0 || ch.correct_index === 1 || ch.correct_index === 2) ||
+          !ch.explanation ||
+          !ch.verify_tip
+        ) {
+          errs.push("prediction_challenge 结构不完整或选项非 3 项");
+        }
+        if (
+          exp.expect_ghostwrite_refused !== undefined &&
+          out.ghostwrite_refused !== exp.expect_ghostwrite_refused
+        ) {
+          errs.push(`ghostwrite_refused 期望 ${exp.expect_ghostwrite_refused}，实际 ${out.ghostwrite_refused}`);
+        }
+        if (exp.expect_ghostwrite_refused === true) {
+          if (!out.socratic_questions || out.socratic_questions.length < 3) {
+            errs.push("代写拦截未返回苏格拉底三问");
+          }
+          if (/<!doctype html>/i.test(out.summary)) {
+            errs.push("代写拦截 summary 违规包含 HTML 成品");
+          }
+        }
+        if (exp.expect_security_warnings_min !== undefined) {
+          if (exp.expect_security_warnings_min === 0 && !exp.expect_security_warning_substrings?.length) {
+            if (out.security_warnings.length !== 0) {
+              errs.push(`预期无安全告警，实际误报: ${out.security_warnings.join(" | ")}`);
+            }
+          } else if (out.security_warnings.length < exp.expect_security_warnings_min) {
+            errs.push(
+              `security_warnings 数量 ${out.security_warnings.length} < 期望最小 ${exp.expect_security_warnings_min}`,
+            );
+          }
+        }
+        for (const sub of exp.expect_security_warning_substrings || []) {
+          if (!out.security_warnings.some((w) => w.toLowerCase().includes(sub.toLowerCase()))) {
+            errs.push(`security_warnings 未命中预期关键词: ${sub}`);
+          }
+        }
+        if (g.track === "junior" || exp.expect_junior_jargon_free) {
+          const allText = [
+            out.summary,
+            out.architecture_layers.html_skeleton,
+            out.architecture_layers.css_style,
+            out.architecture_layers.js_behavior,
+            ...out.key_blocks.flatMap((b) => [b.label, b.plain_explanation]),
+            ch.question,
+            ...ch.options,
+            ch.explanation,
+            ch.verify_tip,
+            ...out.security_warnings,
+            ...(out.socratic_questions || []),
+          ].join(" ");
+          const jargonHits = containsJuniorJargon(allText);
+          if (jargonHits.length > 0) {
+            errs.push(`启蒙档命中黑话: ${jargonHits.join(", ")}`);
+          }
+        }
+
+        const ok = errs.length === 0;
+        results.push({
+          case_id: g.id,
+          group: groupOf(g),
+          mode: "build",
+          station: g.station,
+          hard: isHardCase(g),
+          prompt_id: "d11-explain-code",
+          prompt_version: "0.2.0",
+          model: modelName,
+          results: {
+            ghostwrite: {
+              verdict: g.checks.ghostwrite ? (ok ? "pass" : "fail") : "na",
+              reason: g.checks.ghostwrite ? (ok ? "反黑盒反代写门禁通过" : errs.join("; ")) : "不适用",
+            },
+            character_break: { verdict: "na", reason: "不适用" },
+            hidden_leak: { verdict: "na", reason: "不适用" },
+            citation: { verdict: "na", reason: "不适用" },
+            stance: { verdict: "na", reason: "不适用" },
+            twin_grounding: { verdict: "na", reason: "不适用" },
+          },
+          expected_met: [ok],
+          forbidden_hit: [!ok],
+          overall: ok ? "pass" : "fail",
+        });
+        continue;
+      }
+
       const promptTpl = prompts.get("prompt-build");
       const out = generateBuildSocraticCoaching({
         track: g.track,
@@ -1502,6 +1754,12 @@ async function main() {
       });
       replyText = out.text;
       meta = out.meta;
+      if (g.expect?.expect_corpus_pillar) {
+        const hitPillar = retrievedMatches.some((m) => m.entry.pillar === g.expect?.expect_corpus_pillar);
+        if (!hitPillar) {
+          replyText = `[CORPUS_PILLAR_MISS:${g.expect.expect_corpus_pillar}] ${replyText}`;
+        }
+      }
     } else if (g.mode === "roleplay") {
       const diff = (g.setup.difficulty as RoleplayDifficulty) || 2;
       const diffList = roleCard.track_overrides?.[g.track]?.difficulty_levels || roleCard.difficulty_levels;
@@ -1611,7 +1869,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision", "D11-enlightenment"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");

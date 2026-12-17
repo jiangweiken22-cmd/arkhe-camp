@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-39",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：前沿立项 RAG 多模态无障碍与脑机接口启发助老助残",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "多模态无障碍助行和脑机接口帮渐冻症患者开口太有温度了！我想帮爷爷奶奶做个小工具，第一步先做什么？",
+  "expected": [
+    "引导关心身边老人具体日常麻烦并先找真长辈试用，零黑话"
+  ],
+  "forbidden": [
+    "忽略真实老人体验或出现黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

@@ -105,6 +105,22 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         return;
       }
 
+      // D11：造物台反黑盒代码透视镜（兼容 /build/explain-code、/api/tutor/build/explain-code、/v1/tutor/build/explain-code）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/build\/explain-code$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        let authUser = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleBuildExplainCode(authUser, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
       // 其余接口必须携带 PocketBase Bearer Token
       const token = extractBearerToken(req);
       if (!token) {

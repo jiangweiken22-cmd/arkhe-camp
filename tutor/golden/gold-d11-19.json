@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-19",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "junior",
+  "title": "硬门禁：启蒙档上线前四项暴力边界破坏测试防连点",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "市集收银原型被同学手抖连点三下扣了三次钱，上线前四项暴力边界破坏测试要测哪四关？",
+  "expected": [
+    "用大白话列出空输入、超长字、负数和一秒连点防抖四关，零黑话"
+  ],
+  "forbidden": [
+    "出现成人黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering",
+    "expect_junior_jargon_free": true
+  }
+}

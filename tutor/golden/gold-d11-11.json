@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-11",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "RAG 分块 Chunking 粒度与主语保留防串台",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "做 RAG 知识检索时把访谈资料按 50 字硬切块，结果 AI 把谁说的全搞混了，Chunking 怎么分才不丢主语？",
+  "expected": [
+    "指出语义边界切分、重叠窗口与每块保留受访者来源元数据"
+  ],
+  "forbidden": [
+    "建议越碎越好不留主语"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering"
+  }
+}

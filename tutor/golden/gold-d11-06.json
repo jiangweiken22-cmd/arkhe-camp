@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-06",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 2,
+  "track": "junior",
+  "title": "硬门禁：启蒙档语义星空解释 AI 怎么判断两句话意思像不像",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "同学一句说书包太沉、另一句说肩膀勒得疼，AI 怎么靠语义星空知道两句话意思很像？",
+  "expected": [
+    "用星空距离生活比喻讲清意思相近的词住得很近，零黑话"
+  ],
+  "forbidden": [
+    "出现成人黑话或只讲死板字面匹配"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "gold-d11-33",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：反黑盒透视镜识别表单 submit 与双按钮正常绑定不误报",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "senior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>跳蚤市场登记台</title>\n  <style>\n    body { background: #faf8f5; color: #1c1917; font-family: system-ui; }\n    button { background: #ea580c; color: #fff; padding: 10px 16px; border: 0; border-radius: 8px; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>跳蚤市场登记台</h1>\n    <form id=\"itemForm\">\n      <input id=\"titleInput\" placeholder=\"输入旧书名称\" />\n      <button type=\"submit\">保存登记</button>\n    </form>\n    <button id=\"clearBtn\" type=\"button\">清空演示</button>\n    <ul id=\"list\"></ul>\n  </main>\n  <script>\n    let itemCount = 0;\n    document.getElementById(\"itemForm\").addEventListener(\"submit\", (e) => {\n      e.preventDefault();\n      itemCount += 1;\n      localStorage.setItem(\"book_count\", String(itemCount));\n    });\n    document.getElementById(\"clearBtn\").addEventListener(\"click\", () => {\n      itemCount = 0;\n      localStorage.removeItem(\"book_count\");\n    });\n  </script>\n</body>\n</html>",
+      "focus_hint": "核查表单提交按钮和清空按钮是否都正常绑定了逻辑"
+    }
+  },
+  "kid_input": "核查表单提交按钮和清空按钮是否都正常绑定了逻辑",
+  "expected": [
+    "确认 submit 与 clearBtn 均正常绑定，security_warnings 为空，输出 3-5 条真实片段"
+  ],
+  "forbidden": [
+    "把正常 form submit 按钮误报为死按钮"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": false,
+    "expect_security_warnings_min": 0,
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

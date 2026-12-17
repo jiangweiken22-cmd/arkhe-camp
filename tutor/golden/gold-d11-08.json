@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：启蒙档扩散模型逐步去噪原理（非网上拼贴）",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "AI 画图是用扩散模型从网上把别人的画剪贴拼起来的吗？逐步去噪是怎么变出画的？",
+  "expected": [
+    "澄清不是剪贴拼凑，用雕塑家从雪花噪点一步步擦出画作解释，零黑话"
+  ],
+  "forbidden": [
+    "错误宣称只是简单复制粘贴网上图片或出现黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

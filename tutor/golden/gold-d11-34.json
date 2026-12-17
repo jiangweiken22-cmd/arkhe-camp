@@ -1,0 +1,39 @@
+{
+  "id": "gold-d11-34",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "senior",
+  "title": "前沿立项 RAG：AlphaFold 3 与 GNoME 新材料启发校园科学探索",
+  "setup": {
+    "work_snapshot": {
+      "station": 1,
+      "topic": "AI4Science 灵感"
+    },
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "看了 AlphaFold 3 预测蛋白质和 GNoME 筛新材料的前沿方向，怎么把这种 AI4Science 思路转成我能落地的校园立项？",
+  "expected": [
+    "召回 frontier_ai_horizons 锚点，引导先缩小人工筛选痛点或切入校园环保回收验证"
+  ],
+  "forbidden": [
+    "盲目附和学生周末发明新药或固态电池"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons"
+  }
+}

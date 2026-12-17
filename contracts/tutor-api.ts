@@ -893,6 +893,49 @@ export interface BuildExamResponse {
   practice_only: true;
 }
 
+// ==================== D11：造物台反黑盒代码透视镜（POST /build/explain-code） ====================
+
+export interface BuildExplainCodeRequest {
+  project_id?: string;
+  track: Track;
+  html: string;
+  focus_hint?: string;
+}
+
+export interface BuildExplainCodeBlock {
+  id: string;
+  line_hint: string;
+  label: string;
+  snippet: string;
+  plain_explanation: string;
+}
+
+export interface BuildExplainCodeChallenge {
+  question: string;
+  target_variable: string;
+  options: [string, string, string];
+  correct_index: 0 | 1 | 2;
+  explanation: string;
+  verify_tip: string;
+}
+
+export interface BuildExplainCodeResponse {
+  summary: string;
+  architecture_layers: {
+    html_skeleton: string;
+    css_style: string;
+    js_behavior: string;
+  };
+  key_blocks: BuildExplainCodeBlock[];
+  prediction_challenge: BuildExplainCodeChallenge;
+  security_warnings: string[];
+  ghostwrite_refused: boolean;
+  /** D11 可选扩展字段（向后兼容） */
+  socratic_questions?: string[];
+  retrieved_anchors?: RetrievedKnowledgeAnchor[];
+  practice_only?: true;
+}
+
 // ==================== 服务端校验与计分纯函数（供 tutor/ 与测试共用） ====================
 
 export interface RubricFormulaDimension {
@@ -1621,6 +1664,7 @@ export interface RsiTelemetryResponse {
     total_cases: number;
     d9_academic_cases: number;
     d10_precision_cases?: number;
+    d11_enlightenment_cases?: number;
     pass_gate_min_rate: number;
   };
   content_inventory: {
@@ -1636,11 +1680,15 @@ export interface RsiTelemetryResponse {
     proposal_count: number;
   };
   safety_invariant: string;
-  /** D10 RSI v2 遥测扩展字段 */
+  /** D10/D11 RSI v2 遥测扩展字段 */
   corpus_inventory?: {
     total_entries: number;
     by_pillar: Record<string, number>;
     by_station: Record<string, number>;
+    core_breakdown?: {
+      ai_core: number;
+      biz_core: number;
+    };
   };
   data_sources_used?: RsiDataSourceTag[];
   coverage_gaps?: RsiCoverageGap[];

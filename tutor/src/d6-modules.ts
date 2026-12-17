@@ -10,6 +10,8 @@ import {
   type BuildExamCaseResult,
   type BuildExamRequest,
   type BuildExamResponse,
+  type BuildExplainCodeRequest,
+  type BuildExplainCodeResponse,
   type BuildGenerateRequest,
   type BuildGenerateResponse,
   type BuildToolCardSpec,
@@ -36,6 +38,7 @@ import {
   type TwinSummaryResponse,
   type UpdatePredictionRequest,
 } from "../../contracts/tutor-api.js";
+import { explainBuildCode } from "./build-explain.js";
 import { classifyStanceTriggers } from "./d6-stance.js";
 import { TutorHttpError } from "./engine.js";
 import { classifyQuestionType, stripMetaLeak, type LlmGateway } from "./llm.js";
@@ -1823,5 +1826,37 @@ export class D6ModuleService {
       range_cleared: rangeCleared,
       practice_only: true,
     };
+  }
+
+  async handleBuildExplainCode(
+    user: PbUser | null,
+    req: BuildExplainCodeRequest,
+  ): Promise<BuildExplainCodeResponse> {
+    if (!req || typeof req !== "object") {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "请求体必须为 JSON 对象");
+    }
+    if (req.project_id) {
+      if (!user) {
+        throw new TutorHttpError(401, "UNAUTHORIZED", "携带 project_id 时必须提供 PocketBase Bearer 令牌");
+      }
+      const project = await this.pb.getRecord<PbProject>("projects", req.project_id);
+      if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+      this.assertOwnership(user, project.owner, "项目");
+    }
+    const track: Track =
+      req.track === "senior" || req.track === "junior"
+        ? req.track
+        : user
+          ? this.resolveTrack(user)
+          : "junior";
+    return explainBuildCode(
+      {
+        project_id: req.project_id,
+        track,
+        html: String(req.html || ""),
+        focus_hint: typeof req.focus_hint === "string" ? req.focus_hint : undefined,
+      },
+      this.llm,
+    );
   }
 }

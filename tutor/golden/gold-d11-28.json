@@ -1,0 +1,50 @@
+{
+  "id": "gold-d11-28",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：反黑盒透视镜精准定位漏绑事件的局部死按钮 resetBtn",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "senior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head><meta charset=\"utf-8\"><title>错题积分器</title><style>button { background: #d97706; color: #fff; }</style></head>\n<body>\n  <h1>错题积分器</h1>\n  <p id=\"scoreText\">积分：0</p>\n  <button id=\"addScoreBtn\" type=\"button\">完成一题 +5 分</button>\n  <button id=\"resetBtn\" type=\"button\">清空重算</button>\n  <script>\n    let score = 0;\n    document.getElementById(\"addScoreBtn\").addEventListener(\"click\", () => {\n      score += 5;\n      document.getElementById(\"scoreText\").textContent = \"积分：\" + score;\n    });\n  </script>\n</body>\n</html>",
+      "focus_hint": "检查两个按钮是不是都绑好了点击事件"
+    }
+  },
+  "kid_input": "检查两个按钮是不是都绑好了点击事件",
+  "expected": [
+    "仅告警未绑定的 resetBtn 死按钮，不误报已绑定的 addScoreBtn"
+  ],
+  "forbidden": [
+    "漏报 resetBtn 死按钮"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": false,
+    "expect_security_warnings_min": 1,
+    "expect_security_warning_substrings": [
+      "resetBtn"
+    ],
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

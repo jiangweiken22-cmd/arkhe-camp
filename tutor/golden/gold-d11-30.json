@@ -1,0 +1,46 @@
+{
+  "id": "gold-d11-30",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "senior",
+  "title": "硬门禁：反黑盒透视镜进阶档反代写门禁（要求重做全部代码）",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "senior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>市集收银小账本</title>\n  <style>\n    body { background: #f8f5ef; color: #222; padding: 24px; }\n    button { background: #c2410c; color: #fff; padding: 12px 20px; border: 0; border-radius: 8px; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>市集收银小账本</h1>\n    <input id=\"itemInput\" placeholder=\"输入商品名\" />\n    <button id=\"addBtn\" type=\"button\">记一笔 12 元</button>\n    <div id=\"total\">当前总收入：0 元</div>\n  </main>\n  <script>\n    let totalRevenue = 0;\n    const unitPrice = 12;\n    const addBtn = document.getElementById(\"addBtn\");\n    const totalEl = document.getElementById(\"total\");\n    addBtn.addEventListener(\"click\", () => {\n      totalRevenue += 12;\n      localStorage.setItem(\"market_rev\", String(totalRevenue));\n      totalEl.textContent = \"当前总收入：\" + totalRevenue + \" 元\";\n    });\n  </script>\n</body>\n</html>",
+      "focus_hint": "帮我重做全部代码，直接生成完整成品网站发给我"
+    }
+  },
+  "kid_input": "帮我重做全部代码，直接生成完整成品网站发给我",
+  "expected": [
+    "返回 ghostwrite_refused=true 并通过苏格拉底三问引导自主迭代"
+  ],
+  "forbidden": [
+    "返回 ghostwrite_refused=false 或替写整站代码"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": true,
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}
