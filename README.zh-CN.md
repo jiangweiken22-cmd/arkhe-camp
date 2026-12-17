@@ -207,7 +207,8 @@ python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && pyt
 # 门禁 7: 全套 Playwright 浏览器 E2E（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10/D11 零 Mock 多视口全栈）
 python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py && python3 e2e/verify_d11_ai_enlightenment_e2e.py
 
-# 门禁 8: 密钥扫描 0 泄漏 + 5 张设计线框双视口截图巡检
+# 门禁 8: 密钥扫描 0 泄漏（661 个跟踪文件 + 11/11 反向自检）+ 设计线框双视口截图巡检
+python3 contracts/tools/scan_secrets.py
 node design/tools/shoot.mjs
 ```
 

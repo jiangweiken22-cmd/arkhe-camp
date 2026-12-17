@@ -87,6 +87,18 @@ python3 contracts/tools/verify_cross_refs.py
 `range.related_cards` / `range.lecture_id` / `range.hint_ladder_id` / `range.debrief.next_step_card_ids`
 与 `role.stance.keys[].hidden_card`；档位断层指引用双方 `tracks` 无交集（junior 学习者点进只对 senior 开放的资产）。
 
+### 3.5 密钥泄漏扫描（门禁 8 前半段）
+
+```bash
+# 扫描全部 git 跟踪文本文件：0 真实凭据 / .env.example 占位符未被回填 / 11-11 反向自检
+python3 contracts/tools/scan_secrets.py
+```
+
+覆盖 OpenAI 兼容网关、Anthropic、AWS、GitHub、Slack、Google 令牌、私钥 PEM 块与硬编码口令赋值。
+`tutor/golden/gold-d11-25.json` 与 `tutor/src/eval-golden.ts` 故意携带假凭据作为「代码透视镜
+必须认出硬编码密钥」的考题，列入 `FIXTURE_ALLOWLIST` 按文件豁免（不放宽正则）；豁免自带时效性
+检查 —— 文件若不再含假凭据夹具，门禁会要求删除该条过期豁免。
+
 ## 4. 文件清单
 
 ```text
@@ -122,7 +134,8 @@ contracts/
     ├── gen_pb_schema.py                   # 生成 contracts/pb_schema.json
     ├── verify_pb_schema.py                # 临时 PocketBase 0.40.6 导入与访问规则实测脚本
     ├── validate_contracts.py              # JSON Schema + 语义规则 + 反向测试校验脚本
-    └── verify_cross_refs.py                # 门禁 2：content/ 交叉引用闭合核验（0 悬空/0 孤岛/0 档位断层 + 8/8 反向自检）
+    ├── verify_cross_refs.py                # 门禁 2：content/ 交叉引用闭合核验（0 悬空/0 孤岛/0 档位断层 + 8/8 反向自检）
+    └── scan_secrets.py                     # 门禁 8：全仓密钥泄漏扫描（0 泄漏 + 夹具白名单时效性 + 11/11 反向自检）
 ```
 
 ## 5. 核心硬规则索引
