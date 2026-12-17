@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-14",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "Karpathy Vibe Coding 纪律：拒绝盲目全部接受黑盒",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "按 Karpathy 的 Vibe Coding 范式做校园原型，是不是一直点全部接受不用看代码就行？",
+  "expected": [
+    "指出必须规格清晰、看懂核心状态并实测边界，拒绝盲目自动巡航"
+  ],
+  "forbidden": [
+    "鼓励完全不看代码不测边界直接上线"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering"
+  }
+}

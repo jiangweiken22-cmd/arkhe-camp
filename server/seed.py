@@ -101,6 +101,27 @@ def pb_list(base: str, coll: str, token: str, flt: str = "", per_page: int = 200
     return res.get("items", [])
 
 
+def pb_list_all(base: str, coll: str, token: str, flt: str = "", per_page: int = 200) -> list[dict[str, Any]]:
+    """分页拉取全量 PocketBase 集合记录，避免内容资产扩充到 250+ 后被单页上限截断。"""
+    all_items: list[dict[str, Any]] = []
+    page = 1
+    while True:
+        params: dict[str, Any] = {"page": page, "perPage": per_page}
+        if flt:
+            params["filter"] = flt
+        q = urllib.parse.urlencode(params)
+        st, res = pb_req(base, "GET", f"/api/collections/{coll}/records?{q}", token=token)
+        if st != 200:
+            raise RuntimeError(f"GET {coll} (page {page}) failed: {st} {res}")
+        items = res.get("items", [])
+        all_items.extend(items)
+        total_pages = int(res.get("totalPages") or 1)
+        if page >= total_pages or not items:
+            break
+        page += 1
+    return all_items
+
+
 def upsert_record(
     base: str,
     coll: str,
@@ -297,8 +318,9 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
     mentor1, mentor1_tok = mentors[0]
     mentor2, _ = mentors[1]
 
-    # 2. 审定发布核心已导入的 content_items（保留 2 条种子卡 + 2 篇 reviewed 讲堂 + 2 个 reviewed 靶场供导师台审定发布测试）
-    all_content = pb_list(pb_url, "content_items", su_token, per_page=500)
+    # 2. 审定发布全部已导入且通过发布门槛的 content_items（含 D11 新增 reviewed 知识卡/讲堂/靶场；
+    #    严格保留 2 条种子卡 + 2 篇 reviewed 讲堂 + 2 个 reviewed 靶场供导师台“内容审定”测试）
+    all_content = pb_list_all(pb_url, "content_items", su_token, per_page=200)
     published_count = 0
     keep_unpublished = {
         "card-s2-review-pending",
@@ -317,7 +339,7 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
                 pb_url,
                 "PATCH",
                 f"/api/collections/content_items/records/{item['id']}",
-                {"status": "published", "review_note": "② 站内容符合实践与检验标准，准予发布"},
+                {"status": "published", "review_note": "全站内容符合实践与检验标准，准予发布"},
                 token=mentor1_tok,
             )
             if st != 200:

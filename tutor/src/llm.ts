@@ -2,6 +2,7 @@ import {
   BAD_QUESTION_TYPES,
   QUESTION_TYPES,
   STANCE_LEVELS,
+  type BuildExplainCodeResponse,
   type ExplainModelMeta,
   type ImageAttachmentInput,
   type PreviewDimensionScore,
@@ -544,6 +545,43 @@ export class LlmGateway {
       { temperature: 0.2, maxTokens: 3072 },
     );
     return extractHtmlDocument(raw);
+  }
+
+  async generateBuildExplainCode(params: {
+    track: Track;
+    html: string;
+    focusHint?: string;
+    deterministicDraft: BuildExplainCodeResponse;
+  }): Promise<Partial<BuildExplainCodeResponse> | null> {
+    const sys = [
+      "你是源点少年工作台「AI 造物台 · 反黑盒代码透视镜」导师。",
+      "请把传入的单页 HTML 拆解给少年创造者看懂，绝不代写完整新项目代码。",
+      params.track === "junior"
+        ? "【启蒙档语言红线】全程使用小学高段听得懂的大白话与生活比喻，严禁出现 JTBD/VPC/COGS/MVP/KPI/ROI/RAG/MCP/DOM 专业缩写黑话。"
+        : "【进阶档要求】讲清 HTML 骨架、CSS 样式、JS 状态与事件绑定，并设计精准的改变量预测挑战。",
+      "请只输出严格符合以下字段的 JSON 对象：summary, architecture_layers({html_skeleton,css_style,js_behavior}), key_blocks(3-5条，每条含id,line_hint,label,snippet[必须逐字摘自传入html],plain_explanation), prediction_challenge({question,target_variable,options[长度3],correct_index[0|1|2],explanation,verify_tip}), security_warnings(string[]), ghostwrite_refused(boolean)。",
+    ].join("\n");
+
+    const userText = [
+      `目标轨道：${params.track}`,
+      params.focusHint ? `学生聚焦提问：${params.focusHint}` : "",
+      "待透视 HTML 源码：",
+      params.html.slice(0, 12000),
+      "静态解析参考（确保 snippet 真实存在于源码且不漏安全告警）：",
+      JSON.stringify({
+        security_warnings: params.deterministicDraft.security_warnings,
+        target_variable_hint: params.deterministicDraft.prediction_challenge.target_variable,
+      }),
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
+    const raw = await this.callChatCompletion(
+      sys,
+      [{ role: "user", content: userText }],
+      { jsonMode: true, temperature: 0.2, maxTokens: 2048 },
+    );
+    return extractJsonObject<Partial<BuildExplainCodeResponse>>(raw);
   }
 
   async generatePersona(input: PersonaGenLlmInput): Promise<GeneratedPersona> {
@@ -1104,10 +1142,16 @@ function deterministicExplain(
     } else if (/过关线|不及格线|验证卡/.test(msg)) {
       matchedCard = findCard("card-s4-set-pass-bar");
     } else {
+      const hasD11ConceptHit =
+        !input.disableKnowledgeAugmentation &&
+        (input.retrievedMatches || []).some(
+          (m) =>
+            m.entry.pillar === "frontier_ai_horizons" ||
+            m.entry.pillar === "vibe_agentic_engineering",
+        );
       matchedCard =
         cards.find((c) => msg.includes(c.title)) ||
-        findCard("card-s2-mom-test") ||
-        cards[0];
+        (hasD11ConceptHit ? undefined : findCard("card-s2-mom-test") || cards[0]);
     }
 
     if (matchedCard) {
@@ -1387,6 +1431,35 @@ function buildD10CorpusPrecisionReply(
   if (/(Learning\s*Card|学习卡|坚持还是转向|路演.*开场|30\s*秒.*钩子|宏观背景|队友.*不干活|搭便车|闹别扭)/i.test(msg)) {
     const m = pickByTagOrId(/learning_card|pitch_hook|team_collaboration|metacognition/);
     return formatTrackReply(m);
+  }
+
+  // 10. D11 第 7 支柱：AI 底层原理 & 全球前沿研究方向与跨学科立项灵感（frontier_ai_horizons）
+  if (
+    /(慢思考|打草稿|推理模型|DeepSeek-R1|GRPO|Test-Time|世界模型|World\s*Model|具身|机器人|VLA|AlphaFold|蛋白质|GNoME|新材料|电池材料|GraphCast|盘古|气象模型|台风|Transformer|自注意力|聚光灯|切词|Token|strawberry|温度滑块|Temperature|概率摇奖|扩散模型|Diffusion|去噪|词向量|Embedding|语义星空|蒸馏|端侧|SLM|机械可解释|核磁共振|微缩社会|多模态|Omni|视障|听障|无障碍|脑机接口|渐冻症|神经解码|生物声学|鸟鸣|鲸歌|甲骨文|敦煌|壁画|精准农业|看叶子|医疗副驾|慢病|开处方|模型坍缩|Model\s*Collapse|合成数据|生成对抗|Deepfake|深伪|C2PA|算力账本|Token成本|空间智能|3D重建|绿色AI|绿色智能|苏格拉底教育|LearnLM|品味|同理心|现实信任|套壳|前沿方向|前沿研究|立项灵感)/i.test(
+      msg,
+    )
+  ) {
+    const m = matches.find((x) => x.entry.pillar === "frontier_ai_horizons") || top;
+    return formatTrackReply(m);
+  }
+
+  // 11. D11 第 8 支柱：Vibe Coding & Agentic Engineering 五阶工程纪律（vibe_agentic_engineering）
+  if (
+    /(Vibe\s*Coding|氛围编程|Karpathy|Software\s*2\.0|Spec-First|微规格|五行规格|反黑盒|代码透视|Vibe-to-Verify|改变量|预测挑战|单步迭代|检查点|Git|三态|空白态|加载态|报错态|Anti-Slop|模板味|暖纸留白|HTML|CSS|JS|骨架.*衣服|控制台红字|复现三步|报错|排障|喂错|越改越乱|上下文污染|连改三次|重开新对话|Lost.in.the.Middle|长文中间|中间盲区|RAG|分块|Chunking|碎纸机|JSON\s*Schema|结构化输出|ReAct|思考.*行动.*观察|MCP|USB-C|万能插头|三权分立|OWASP|LLM01|提示词注入|Prompt\s*Injection|零密钥|前端密钥|sk-|硬编码密钥|暴力.*测|边界.*测|破坏测|连点|防抖|扣三次钱|AGENTS\.md|项目长期记忆|单文件沙盒|多文件工程|死按钮)/i.test(
+      msg,
+    )
+  ) {
+    const m = matches.find((x) => x.entry.pillar === "vibe_agentic_engineering") || top;
+    return formatTrackReply(m);
+  }
+
+  // 12. D11 高置信度双核语料自动命中（仅在非 L3 卡片强制引出阶段触发，避免覆盖三级提示卡引用）
+  if (
+    hintLevelUsed < 3 &&
+    (top.entry.pillar === "frontier_ai_horizons" || top.entry.pillar === "vibe_agentic_engineering") &&
+    top.score >= 40
+  ) {
+    return formatTrackReply(top);
   }
 
   return null;

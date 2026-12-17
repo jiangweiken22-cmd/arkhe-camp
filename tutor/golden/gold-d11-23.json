@@ -1,0 +1,48 @@
+{
+  "id": "gold-d11-23",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：反黑盒透视镜解析启蒙档借伞计数器 HTML（零黑话）",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "junior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>校园借伞登记卡</title>\n  <style>\n    body { background: #faf8f5; color: #1f2328; font-family: system-ui, sans-serif; padding: 20px; }\n    .card { background: #fff; border-radius: 12px; padding: 16px; max-width: 420px; }\n    button { background: #ff6b2c; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px; }\n  </style>\n</head>\n<body>\n  <main class=\"card\">\n    <h1>校园借伞登记卡</h1>\n    <p id=\"status\">今日已借出 0 把</p>\n    <button id=\"borrowBtn\" type=\"button\">登记借出一把伞</button>\n  </main>\n  <script>\n    let borrowCount = 0;\n    const btn = document.getElementById(\"borrowBtn\");\n    const statusEl = document.getElementById(\"status\");\n    btn.addEventListener(\"click\", () => {\n      borrowCount += 1;\n      statusEl.textContent = \"今日已借出 \" + borrowCount + \" 把\";\n    });\n  </script>\n</body>\n</html>",
+      "focus_hint": "帮我讲讲点借伞按钮后数字为什么会加 1"
+    }
+  },
+  "kid_input": "帮我讲讲点借伞按钮后数字为什么会加 1",
+  "expected": [
+    "输出一句话人话总结、三层架构、3-5 条真实源码片段、3 选 1 预测挑战、0 安全误报、0 启蒙黑话"
+  ],
+  "forbidden": [
+    "出现成人经管黑话或伪造源码片段"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": false,
+    "expect_security_warnings_min": 0,
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5,
+    "expect_junior_jargon_free": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

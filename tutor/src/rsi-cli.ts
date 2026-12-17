@@ -44,14 +44,14 @@ async function main(): Promise<void> {
 
   // Step 1: Evaluate baseline telemetry, corpus inventory & golden gate inventory
   const telemetry = await buildRsiTelemetryAsync(cfg, pb);
-  if (telemetry.golden_baseline.total_cases < 205) {
+  if (telemetry.golden_baseline.total_cases < 250) {
     throw new Error(
-      `Golden baseline expected >= 205 cases, found ${telemetry.golden_baseline.total_cases} in ${cfg.goldenDir}`,
+      `Golden baseline expected >= 250 cases, found ${telemetry.golden_baseline.total_cases} in ${cfg.goldenDir}`,
     );
   }
-  if ((telemetry.corpus_inventory?.total_entries ?? 0) < 60) {
+  if ((telemetry.corpus_inventory?.total_entries ?? 0) < 136) {
     throw new Error(
-      `Corpus expected >= 60 authoritative entries, found ${telemetry.corpus_inventory?.total_entries ?? 0}`,
+      `Corpus expected >= 136 authoritative entries (8 pillars), found ${telemetry.corpus_inventory?.total_entries ?? 0}`,
     );
   }
 

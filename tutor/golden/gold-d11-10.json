@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-10",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：启蒙档慢思考先打草稿自检再交卷",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "什么是慢思考推理模型？为什么先让它打草稿自检不容易算错账？",
+  "expected": [
+    "用学霸草稿纸列算式再倒推检查的生活比喻说明，零黑话"
+  ],
+  "forbidden": [
+    "出现 GRPO/Test-Time Compute/COGS 等未翻译黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

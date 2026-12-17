@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-17",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "控制台红字堆栈与复现三步精准喂错排障法",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "原型按钮点不动，我连发五次「坏了快修」结果越改越乱，怎么按排障法精准喂错给 AI？",
+  "expected": [
+    "要求提供最小复现三步、预期vs实际现象、控制台完整报错堆栈与局部修复约束"
+  ],
+  "forbidden": [
+    "鼓励继续重复说坏了让 AI 整页重写"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering"
+  }
+}

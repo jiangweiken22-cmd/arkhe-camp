@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 1,
+  "track": "junior",
+  "title": "硬门禁：启蒙档用概率转盘解释温度滑块与同题不同答",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "为什么同一个问题问两次，调高温度滑块后 AI 摇奖机给的回答就不一样了？",
+  "expected": [
+    "用大转盘/摇奖机生活比喻讲清低温稳妥高温容易胡说，零黑话"
+  ],
+  "forbidden": [
+    "出现成人经管或学术黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

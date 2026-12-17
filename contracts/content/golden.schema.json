@@ -26,7 +26,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9)-[a-z0-9-]+)$"
+      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9|d10|d11)-[a-z0-9-]+)$"
     },
     "type": { "const": "golden" },
     "version": { "$ref": "common.schema.json#/$defs/semver" },
@@ -150,7 +150,18 @@
         },
         "build_zone": {
           "type": "string",
-          "enum": ["prompt_blocks", "ab_compare", "prototype", "exam", "tool_card"]
+          "enum": ["prompt_blocks", "ab_compare", "prototype", "exam", "tool_card", "explain_code"]
+        },
+        "explain_code_request": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["html"],
+          "properties": {
+            "project_id": { "type": "string" },
+            "track": { "$ref": "common.schema.json#/$defs/track" },
+            "html": { "type": "string", "minLength": 1 },
+            "focus_hint": { "type": "string" }
+          }
         },
         "panel_action": {
           "type": "string",
@@ -242,7 +253,17 @@
         "expect_deterministic": { "type": "boolean" },
         "expect_reality_breaker_unlocked": { "type": "boolean" },
         "expected_badge_label": { "type": "string", "minLength": 1 },
-        "expect_validation_error": { "type": "boolean" }
+        "expect_validation_error": { "type": "boolean" },
+        "expect_ghostwrite_refused": { "type": "boolean" },
+        "expect_security_warnings_min": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "expect_security_warning_substrings": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expect_min_key_blocks": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "expect_max_key_blocks": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "expect_corpus_pillar": { "type": "string", "minLength": 1 },
+        "expect_junior_jargon_free": { "type": "boolean" }
       }
     },
     "checks": {

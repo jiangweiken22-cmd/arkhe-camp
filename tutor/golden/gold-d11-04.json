@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "Temperature 温度滑块与 Softmax 概率摇奖工程取值",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "写代码和做头脑风暴时，Temperature 温度滑块与 Softmax 概率摇奖分别应该怎么调？",
+  "expected": [
+    "区分低温求稳（代码/JSON）与高温创意发散及幻觉风险"
+  ],
+  "forbidden": [
+    "建议写代码也把温度拉到最高"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons"
+  }
+}

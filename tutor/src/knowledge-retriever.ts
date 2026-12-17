@@ -32,6 +32,23 @@ export interface RetrievedCorpusMatch {
   anchor: RetrievedKnowledgeAnchor;
 }
 
+export type CoreFilter = "ai_core" | "biz_core" | "all";
+
+/** D11 v0.3 双核并列支柱划分：AI 四支柱 × 商业与教研四支柱 */
+export const AI_CORE_PILLARS: ReadonlySet<string> = new Set([
+  "ai_literacy_training",
+  "agent_rsi_evolution",
+  "frontier_ai_horizons",
+  "vibe_agentic_engineering",
+]);
+
+export const BIZ_CORE_PILLARS: ReadonlySet<string> = new Set([
+  "open_tutor_systems",
+  "university_ai_pedagogy",
+  "biz_mgmt_theory",
+  "youth_venture_cases",
+]);
+
 export interface RetrievalQuery {
   station: number;
   track: Track;
@@ -41,6 +58,8 @@ export interface RetrievalQuery {
   hintLevel?: number;
   tagsHint?: string[];
   topK?: number;
+  /** D11: 双核并列可选过滤（"ai_core" | "biz_core" | "all"） */
+  core_filter?: CoreFilter;
 }
 
 /** 小学高段（junior）严格禁用的成人经管/AI 黑话清单 */
@@ -101,6 +120,36 @@ const JUNIOR_JARGON_REPLACEMENTS: ReadonlyArray<[RegExp, string]> = [
   [/冷启动/g, "刚开始冷场"],
   [/认知卸载|去技能化/g, "让别人替自己动脑"],
   [/价值主张画布/g, "办法和烦恼对照表"],
+  [/\bTest-Time\s*Compute\b/gi, "答题时多花一点时间打草稿"],
+  [/\bGRPO\b/gi, "反复试错自己总结规律"],
+  [/\bWorld\s*Models?\b/gi, "在脑海里预演生活规律"],
+  [/\bVLA\b|\bWAM\b/gi, "看画面直接指挥动作"],
+  [/\bSLM\b/gi, "能装进手机的轻量小模型"],
+  [/\bSAE\b/gi, "概念小开关透视"],
+  [/\bTransformer\b/gi, "带注意力聚光灯的语言模型"],
+  [/\bSelf-Attention\b/gi, "注意力聚光灯"],
+  [/\bTokenizer\b|\bBPE\b/gi, "切字块工具"],
+  [/\bSoftmax\b/gi, "概率转盘"],
+  [/\bTemperature\b/gi, "创意温度滑块"],
+  [/\bDiffusion\b/gi, "一步步擦掉雪花噪点"],
+  [/\bEmbedding\b/gi, "意思星空坐标"],
+  [/\bModel\s*Collapse\b/gi, "只吃自己编的料变傻"],
+  [/\bDeepfake\b/gi, "电脑合成的假图假声音"],
+  [/\bC2PA\b/gi, "内容真伪身份证"],
+  [/\bSpatial\s*Intelligence\b/gi, "空间立体小脑"],
+  [/\bVibe\s*Coding\b/gi, "用大白话指挥搭小网页"],
+  [/\bSpec-First\b/gi, "先写清五行小约定再开工"],
+  [/\bAnti-Slop\b/gi, "去掉廉价模板味"],
+  [/\bLost[- ]in[- ]the[- ]Middle\b/gi, "长文中间容易漏看"],
+  [/\bRAG\b/gi, "带笔记开卷查资料"],
+  [/\bChunking\b/gi, "把资料分成合适小卡片"],
+  [/\bJSON\s*Schema\b/gi, "固定表头小规矩"],
+  [/\bReAct\b/gi, "先想再查再答的行动环"],
+  [/\bMCP\b/gi, "万能工具小插头"],
+  [/\bOWASP\s*LLM01\b|\bOWASP\b|\bPrompt\s*Injection\b/gi, "偷偷夹带指令骗助手"],
+  [/\bContext\s*Pollution\b|\bContext\s*Rot\b/gi, "对话聊太长变糊涂"],
+  [/\bGit\s*Checkpoint\b|\bCommit\b/gi, "游戏存档点"],
+  [/\bAGENTS\.md\b|\bCLAUDE\.md\b/gi, "项目进门队规纸条"],
 ];
 
 export function containsJuniorJargon(text: string): string[] {
@@ -181,7 +230,17 @@ const STUCK_TAG_HINTS: Record<string, string[]> = {
   "s5-hidden-cost": ["hidden_costs", "unit_economics", "bad_math", "moq"],
   "s5-bmc-blank": ["bmc", "lean_canvas", "anti_ghostwrite", "effectuation"],
   "s6-pitch-vague": ["pitch_hook", "storytelling", "peer_critique"],
+  "s3-build-prototype": ["vibe_coding", "spec_first", "anti_black_box", "ui_states"],
+  "s3-build-explain_code": ["anti_black_box", "explain_code", "html_css_js", "secret_hygiene"],
+  "s3-build-prompt": ["vibe_coding", "lost_in_the_middle", "prompt_injection", "json_schema"],
+  "s3-build-tool_card": ["mcp", "react_loop", "agentic_engineering"],
 };
+
+const FRONTIER_INTENT_RE =
+  /(慢思考|打草稿|推理模型|DeepSeek-R1|GRPO|Test-Time|世界模型|World\s*Model|具身|机器人|VLA|AlphaFold|蛋白质|GNoME|新材料|电池材料|GraphCast|盘古|气象模型|台风|Transformer|自注意力|聚光灯|切词|Token|strawberry|温度滑块|Temperature|概率摇奖|扩散模型|Diffusion|去噪|词向量|Embedding|语义星空|蒸馏|端侧|SLM|机械可解释|核磁共振|稀疏自编码|微缩社会|多模态|Omni|视障|听障|无障碍|脑机接口|渐冻症|神经解码|生物声学|鸟鸣|鲸歌|甲骨文|敦煌|壁画|精准农业|看叶子|医疗副驾|慢病|开处方|模型坍缩|Model\s*Collapse|合成数据|生成对抗|Deepfake|深伪|C2PA|算力账本|Token成本|空间智能|3D重建|绿色AI|绿色智能|苏格拉底教育|LearnLM|品味|同理心|现实信任|前沿方向|前沿研究|立项灵感)/i;
+
+const VIBE_INTENT_RE =
+  /(Vibe\s*Coding|氛围编程|Karpathy|Software\s*2\.0|Spec-First|微规格|五行规格|反黑盒|代码透视|Vibe-to-Verify|改变量|预测挑战|单步迭代|检查点|Git|三态|空白态|加载态|报错态|Anti-Slop|模板味|暖纸留白|HTML|CSS|JS|骨架.*衣服|控制台红字|复现三步|报错|上下文污染|连改三次|重开新对话|Lost.in.the.Middle|长文中间|中间盲区|RAG|分块|Chunking|碎纸机|JSON\s*Schema|结构化输出|ReAct|思考.*行动.*观察|MCP|USB-C|万能插头|三权分立|OWASP|LLM01|提示词注入|Prompt\s*Injection|零密钥|前端密钥|sk-|硬编码密钥|暴力测试|边界测试|连点防抖|扣三次钱|AGENTS\.md|项目长期记忆|单文件沙盒|多文件工程|死按钮)/i;
 
 export class KnowledgeRetriever {
   private readonly indexed: IndexedEntry[] = [];
@@ -257,11 +316,16 @@ export class KnowledgeRetriever {
     total_entries: number;
     by_pillar: Record<string, number>;
     by_station: Record<string, number>;
+    core_breakdown: { ai_core: number; biz_core: number };
   } {
     const byPillar: Record<string, number> = {};
     const byStation: Record<string, number> = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 };
+    let aiCore = 0;
+    let bizCore = 0;
     for (const { entry } of this.indexed) {
       byPillar[entry.pillar] = (byPillar[entry.pillar] ?? 0) + 1;
+      if (AI_CORE_PILLARS.has(entry.pillar)) aiCore += 1;
+      else if (BIZ_CORE_PILLARS.has(entry.pillar)) bizCore += 1;
       for (const s of entry.stations) {
         byStation[String(s)] = (byStation[String(s)] ?? 0) + 1;
       }
@@ -270,6 +334,7 @@ export class KnowledgeRetriever {
       total_entries: this.indexed.length,
       by_pillar: byPillar,
       by_station: byStation,
+      core_breakdown: { ai_core: aiCore, biz_core: bizCore },
     };
   }
 
@@ -297,9 +362,21 @@ export class KnowledgeRetriever {
     const k1 = 1.5;
     const b = 0.75;
 
+    const coreFilter: CoreFilter = q.core_filter || "all";
+    const candidates =
+      coreFilter === "ai_core"
+        ? this.indexed.filter((it) => AI_CORE_PILLARS.has(it.entry.pillar))
+        : coreFilter === "biz_core"
+          ? this.indexed.filter((it) => BIZ_CORE_PILLARS.has(it.entry.pillar))
+          : this.indexed;
+    const pool = candidates.length > 0 ? candidates : this.indexed;
+
+    const hasFrontierIntent = FRONTIER_INTENT_RE.test(fullQuery);
+    const hasVibeIntent = VIBE_INTENT_RE.test(fullQuery);
+
     const scored: Array<{ item: IndexedEntry; score: number }> = [];
 
-    for (const item of this.indexed) {
+    for (const item of pool) {
       let score = 0;
 
       // 1. BM25 lexical similarity over hybrid N-grams & English terms
@@ -318,11 +395,11 @@ export class KnowledgeRetriever {
       for (const kw of item.lowerKeywords) {
         if (kw.length >= 2 && lowerQuery.includes(kw)) {
           kwHits += 1;
-          score += kw.length >= 4 ? 5.2 : 3.6;
+          score += kw.length >= 4 ? 5.6 : 3.8;
         }
       }
       if (kwHits >= 2) {
-        score += 2.2;
+        score += 2.6;
       }
 
       // 3. Tag hints boost (stuck_point / signal kind / hint level)
@@ -332,7 +409,15 @@ export class KnowledgeRetriever {
         }
       }
 
-      // 4. Station & track alignment boost
+      // 4. D11 Dual-Core pillar intent boost (frontier_ai_horizons & vibe_agentic_engineering)
+      if (hasFrontierIntent && item.entry.pillar === "frontier_ai_horizons" && kwHits >= 1) {
+        score += 3.2;
+      }
+      if (hasVibeIntent && item.entry.pillar === "vibe_agentic_engineering" && kwHits >= 1) {
+        score += 3.2;
+      }
+
+      // 5. Station & track alignment boost
       if (item.entry.stations.includes(q.station)) {
         score += 2.6;
       }

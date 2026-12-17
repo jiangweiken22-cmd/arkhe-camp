@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-09",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "DeepSeek-R1 与 GRPO 慢思考测试时算力（Test-Time Compute）",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "DeepSeek-R1 的 GRPO 和慢思考 Test-Time Compute 为什么比快直觉一步抢答更适合算账和复杂逻辑？",
+  "expected": [
+    "讲清拆题打草稿反证回溯机制及耗时算力权衡"
+  ],
+  "forbidden": [
+    "建议所有简单任务都盲目开启最贵慢思考"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons"
+  }
+}

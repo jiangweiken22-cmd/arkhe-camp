@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-43",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "双核并列整合：推理 Token 算力账本与商业毛利平衡",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我的 3 元学习小工具每次翻页都带超长上下文调最贵推理模型，算力账本 Token 成本会不会让我卖一单亏一单？",
+  "expected": [
+    "结合 Token 成本核算、缓存/路由降本与商业单件毛利红线给出双核引导"
+  ],
+  "forbidden": [
+    "忽视 API 推理成本盲目堆最贵模型"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons"
+  }
+}

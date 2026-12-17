@@ -1,0 +1,48 @@
+{
+  "id": "gold-d11-32",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：反黑盒透视镜解析纯静态无脚本海报页（零黑话）",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "junior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>绿植角养护海报</title>\n  <style>\n    body { background: #f6f4ee; color: #202020; padding: 16px; }\n    button { background: #ff6b2c; color: #fff; border: 0; border-radius: 10px; padding: 12px; }\n  </style>\n</head>\n<body>\n  <main>\n    <h1>教室绿植角养护指南</h1>\n    <ol>\n      <li>每周一早晨摸一摸表层土壤是否发干</li>\n      <li>每次浇水不超过半杯，避免盆底积水</li>\n    </ol>\n  </main>\n</body>\n</html>",
+      "focus_hint": "帮我看看这段静态养护海报的骨架和样式"
+    }
+  },
+  "kid_input": "帮我看看这段静态养护海报的骨架和样式",
+  "expected": [
+    "无 script 时仍产出 3-5 条真实片段、CSS 颜色改变量预测挑战与零黑话"
+  ],
+  "forbidden": [
+    "因为缺少 script 而报错或少于 3 个代码块"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": false,
+    "expect_security_warnings_min": 0,
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5,
+    "expect_junior_jargon_free": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

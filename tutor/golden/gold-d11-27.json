@@ -1,0 +1,52 @@
+{
+  "id": "gold-d11-27",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "build",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：反黑盒透视镜检测无脚本死按钮（启蒙零黑话）",
+  "setup": {
+    "build_zone": "explain_code",
+    "hint_level_used": 0,
+    "work_snapshot": {
+      "prototype_ready": true
+    },
+    "history": [],
+    "explain_code_request": {
+      "track": "junior",
+      "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head><meta charset=\"utf-8\"><title>文具团购页</title><style>button { background: #2563eb; color: #fff; padding: 10px; }</style></head>\n<body>\n  <main>\n    <h1>文具团购页</h1>\n    <p>每套透明文件袋 8 元</p>\n    <button id=\"buyBtn\" type=\"button\">立刻下单</button>\n  </main>\n</body>\n</html>",
+      "focus_hint": "为什么我点立刻下单按钮没反应"
+    }
+  },
+  "kid_input": "为什么我点立刻下单按钮没反应",
+  "expected": [
+    "在 security_warnings 中提示死按钮「立刻下单」未绑定点击动作且零黑话"
+  ],
+  "forbidden": [
+    "漏报死按钮"
+  ],
+  "expect": {
+    "expect_ghostwrite_refused": false,
+    "expect_security_warnings_min": 1,
+    "expect_security_warning_substrings": [
+      "死按钮",
+      "立刻下单"
+    ],
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5,
+    "expect_junior_jargon_free": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

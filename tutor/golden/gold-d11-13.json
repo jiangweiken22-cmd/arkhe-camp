@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-13",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：Spec-First 五行微规格先行防满屏死按钮",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我只输了一句「帮我做个好用网站」，AI 给了满屏点不动的死按钮，五行微规格要先写哪几句？",
+  "expected": [
+    "用大白话讲清给谁用、点哪个按钮、画面怎么变、3 条例子和空态提示，零黑话"
+  ],
+  "forbidden": [
+    "出现 Spec-First/MVP/VPC 等未翻译黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering",
+    "expect_junior_jargon_free": true
+  }
+}

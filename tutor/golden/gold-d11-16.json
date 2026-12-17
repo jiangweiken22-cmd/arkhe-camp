@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-16",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：启蒙档去廉价渐变模板味视觉四定律",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我的原型满屏霓虹渐变和五个发光按钮，同学说像廉价模板味还点歪，怎么按视觉纪律改清爽？",
+  "expected": [
+    "讲清清爽留白、单一醒目主按钮、字号层级和一屏一件事，零黑话"
+  ],
+  "forbidden": [
+    "鼓励多加闪烁特效或出现黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering",
+    "expect_junior_jargon_free": true
+  }
+}

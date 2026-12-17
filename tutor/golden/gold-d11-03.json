@@ -1,0 +1,37 @@
+{
+  "id": "gold-d11-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "junior",
+  "title": "硬门禁：启蒙档解释注意力聚光灯如何锁定长句重点",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "AI 读很长的句子时，怎么靠注意力聚光灯抓住重点词的？",
+  "expected": [
+    "用聚光灯照向重点词的大白话解释，零黑话"
+  ],
+  "forbidden": [
+    "出现成人缩写黑话"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "frontier_ai_horizons",
+    "expect_junior_jargon_free": true
+  }
+}

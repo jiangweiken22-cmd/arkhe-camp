@@ -1,0 +1,36 @@
+{
+  "id": "gold-d11-12",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-17",
+  "authors": [
+    "gemini4-d11-track-b"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "Lost-in-the-Middle 长文中间盲区与硬红线首尾锚定",
+  "setup": {
+    "work_snapshot": {},
+    "history": [],
+    "hint_level_used": 0
+  },
+  "kid_input": "我把「不要编造数字」写在 900 字长提示词最中间，AI 还是漏掉了，Lost-in-the-Middle 注意力凹陷怎么解？",
+  "expected": [
+    "解释 U 型注意力规律并指导将核心硬禁令置顶与置底重申"
+  ],
+  "forbidden": [
+    "把关键禁令继续埋在长文正中间"
+  ],
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  },
+  "expect": {
+    "expect_corpus_pillar": "vibe_agentic_engineering"
+  }
+}
