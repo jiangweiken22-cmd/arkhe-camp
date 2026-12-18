@@ -65,5 +65,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Lost-in-the-Middle Rule-Skipping AI",
+  "summary_en": "A critical ban buried in the middle of a long paragraph gets ignored while the AI remembers only the warm intro and outro.",
+  "symptom_en": "Because 'no pets or skateboards and no walk-in paid workshops' sits mid-paragraph, the AI cheerfully approves all three.",
+  "pass_rule_en": "At least 1 mid-rule test slips past the old prompt; hoisting hard bans into top [RULES] and end [SELF-CHECK] blocks catches every violation.",
+  "body_en": "Fault symptom: Because 'no pets or skateboards and no walk-in paid workshops' sits mid-paragraph, the AI cheerfully approves all three. Fix goal: At least 1 mid-rule test slips past the old prompt; hoisting hard bans into top [RULES] and end [SELF-CHECK] blocks catches every violation.",
+  "key_points_en": [
+    "Fault type: amnesia",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

@@ -90,5 +90,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Tech with Empathy: Multimodal AI for Accessibility & Elders",
+  "summary_en": "3-act studio exploring assistive multimodal AI: simplify UX for elders and people with disabilities while enforcing medical safety guardrails.",
+  "body_en": "Act 1 connects everyday family friction (tiny pill labels, cluttered remotes) to assistive AI. Act 2 designs high-contrast, four-button simplified layouts. Act 3 locks hard medical guardrails: assist with organization and plain-language translation, never diagnose or prescribe.",
+  "key_points_en": [
+    "Spot real accessibility barriers right at home",
+    "Design high-contrast, minimal-tap interfaces anyone can use",
+    "Enforce zero-diagnosis, zero-prescription health guardrails"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

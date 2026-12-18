@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Insight = Surprise + Evidence + Next Step",
+  "summary_en": "Restating the problem is not an insight; real insights surprise you, have 2+ witnesses, and change what you build next.",
+  "body_en": "Repeating 'everyone hates lunch lines' is just restating the prompt. A real insight hits three marks: it surprised you, at least two interviewees proved it, and it directly changes your prototype—e.g., 'People mind not knowing wait time more than line length, so build a live ETA board.'",
+  "key_points_en": [
+    "Restating the original complaint is not an insight",
+    "Ground every insight in at least two named interviewees",
+    "An insight must clearly dictate what changes in your next step"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

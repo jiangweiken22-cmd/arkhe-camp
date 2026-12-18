@@ -63,5 +63,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Bird-in-Hand Inventory: Start Now",
+  "summary_en": "Don't wait for big money or a fancy app; start this weekend with who you are, what you can do, and who you know.",
+  "body_en": "Great projects rarely wait for funding or a huge engineering team. Inventory your three immediate assets: who you are (your lived context), what you know (drawing, video, spreadsheets), and whom you can reach today (classmates, teachers, local shop owners). Cross off every 'once someone funds me...' dependency and ship a 48-hour first step.",
+  "key_points_en": [
+    "Inventory who you are, what you can do, and who you can reach today",
+    "Cut every wishful prerequisite like waiting for funding",
+    "Shrink step one to a 48-hour action with tools on hand"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

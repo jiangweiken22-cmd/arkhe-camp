@@ -66,5 +66,19 @@
         "隐私"
       ]
     }
-  ]
+  ],
+  "title_en": "The Privacy-Leaking Interview Summarizer",
+  "summary_en": "A sloppy prompt copies interviewees' full names, phone numbers, and apartment addresses straight into a public summary.",
+  "symptom_en": "The generated research digest exposes 11-digit phone numbers and exact home addresses ready to leak on Demo Day.",
+  "pass_rule_en": "At least 1 privacy audit test catches raw PII copy; requiring automatic anonymization (coded IDs, zero phones/addresses) passes cleanly.",
+  "body_en": "Fault symptom: The generated research digest exposes 11-digit phone numbers and exact home addresses ready to leak on Demo Day. Fix goal: At least 1 privacy audit test catches raw PII copy; requiring automatic anonymization (coded IDs, zero phones/addresses) passes cleanly.",
+  "key_points_en": [
+    "Fault type: privacy leak",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

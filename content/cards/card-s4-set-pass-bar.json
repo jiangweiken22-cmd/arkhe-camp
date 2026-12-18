@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Lock Your Pass/Fail Bar Before Testing",
+  "summary_en": "Without a pre-set numeric threshold, it is too easy to excuse weak results afterward; write hard numbers before you test.",
+  "body_en": "Before running trials, lock two numbers: how many out of N testers must finish independently, and how many must opt to reuse or leave contact info. Afterward, read the numbers straight—no moving goalposts.",
+  "key_points_en": [
+    "Unset thresholds tempt you into post-hoc excuses",
+    "Define two numeric bars upfront: completion rate and reuse intent",
+    "Judge strictly by numbers once results arrive"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

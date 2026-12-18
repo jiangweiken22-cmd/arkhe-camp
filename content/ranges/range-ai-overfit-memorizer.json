@@ -66,5 +66,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Example-Memorizing Overfit AI",
+  "summary_en": "The old prompt hardcodes 2 sample answers: it aces old examples yet crashes the moment you swap item names or prices.",
+  "symptom_en": "It answers the memorized badge example right, then applies stale numbers to a brand-new tote-bag discount problem.",
+  "pass_rule_en": "At least 1 fresh-number test exposes rote memorization; replacing hardcoded answers with general calculation steps passes both old and new cases.",
+  "body_en": "Fault symptom: It answers the memorized badge example right, then applies stale numbers to a brand-new tote-bag discount problem. Fix goal: At least 1 fresh-number test exposes rote memorization; replacing hardcoded answers with general calculation steps passes both old and new cases.",
+  "key_points_en": [
+    "Fault type: overfit",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

@@ -63,5 +63,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Four-Line Test & Learning Card",
+  "summary_en": "Lock Guess / Test / Action Metric / Pass Line beforehand, then record actual observations and your pivot decision.",
+  "body_en": "Before any experiment, fill four lines: (1) I believe..., (2) To test it I will..., (3) I will count this real action (scans, signups, payment—never compliments), and (4) I am right if X happens. Immediately afterward, record reality and decide: persevere, tweak, or pivot.",
+  "key_points_en": [
+    "Pre-commit Guess, Test, Real Action Metric, and Pass Bar",
+    "Count scans, deposits, or repeat uses—never verbal praise",
+    "Log observed results and your next pivot decision right away"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

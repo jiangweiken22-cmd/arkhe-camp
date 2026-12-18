@@ -68,5 +68,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Word Embeddings: Mapping Meaning Like Stars",
+  "summary_en": "Models turn words into high-dimensional coordinates where similar meanings cluster together—powering semantic search and analogies.",
+  "body_en": "Computers don't read word roots; embeddings map every word and sentence into coordinates in a high-dimensional meaning galaxy. Related concepts cluster close together, and directions encode analogies (King − Man + Woman ≈ Queen), letting semantic search match intent beyond exact keywords.",
+  "key_points_en": [
+    "Embeddings turn text into spatial coordinates where similar meanings cluster",
+    "Vector directions capture reusable analogies across concepts",
+    "Semantic search matches meaning proximity rather than rigid keyword strings"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original embeddings explainer inspired by MIT vector-search fundamentals."
+  }
 }

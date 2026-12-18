@@ -106,5 +106,17 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 4 Hint Ladder (Track A)",
+  "summary_en": "Three-level scaffolds for staying hands-off during trials, testing beyond close friends, and embracing healthy loopbacks.",
+  "body_en": "Three-level scaffolds for staying hands-off during trials, testing beyond close friends, and embracing healthy loopbacks. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Staying quiet for 30 seconds so real stuck points surface",
+    "Inviting testers beyond polite best friends",
+    "Treating a failed trial as progress and looping back calmly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

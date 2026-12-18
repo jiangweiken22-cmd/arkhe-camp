@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "From Chatboxes to Multi-Agent Digital Teams",
+  "summary_en": "Frontier AI is evolving from Q&A boxes into specialized agent teams that plan, call tools, and cross-check each other under human oversight.",
+  "body_en": "Modern AI systems divide complex jobs across specialized roles—planner, executor, and verifier—using real tools before handing final approval to humans. Even in a campus club or market booth, splitting prompts into Recorder, Checker, and Reminder beats one overloaded chat.",
+  "key_points_en": [
+    "Agents upgrade single-turn chat into planning, tool use, and cross-checking",
+    "Splitting execution and verification boosts reliability dramatically",
+    "Keep final high-stakes approval strictly in human hands"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

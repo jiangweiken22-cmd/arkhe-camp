@@ -86,5 +86,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "From Single-File Sandbox to Multi-File Engineering",
+  "summary_en": "3-act graduation bridge: know when to leave the sandbox, master Git commits and 4-line bug reports, and run pre-release security checks.",
+  "body_en": "Act 1 stays lightweight in single-file sandboxes until real users validate demand. Act 2 introduces clean Git checkpoints, branches, and reproducible 4-line bug reports. Act 3 runs secret scans, path checks, and 3-step launch READMEs.",
+  "key_points_en": [
+    "Validate user demand in a fast sandbox before spinning up heavy repos",
+    "Use small Git checkpoints and 4-line repro reports to stay in control",
+    "Scan for leaked secrets and local-only paths before public release"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

@@ -297,5 +297,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The First-Time User",
+  "summary_en": "Observe a fresh user without coaching to spot the top 3 places your prototype confuses them.",
+  "skill_en": "Stay silent, observe think-aloud behavior, and uncover the 3 biggest friction points in your prototype.",
+  "body_en": "This tester has never heard of your project and reads only what is actually on screen. Resist jumping in to explain! Watch where they hesitate, ask what they expected a button to do, and decide which single fix matters most.",
+  "key_points_en": [
+    "Never narrate or point where to click during a usability test",
+    "Ask 'What did you expect to happen there?' when they pause",
+    "Prioritize the single confusion point blocking the core flow"
+  ],
+  "public_profile_en": {
+    "one_liner": "Completely new to your project; reads only what appears on screen without filling in missing context.",
+    "opening_line": "Oh cool, you made this? Let me take a look... Okay, I opened it, but I'm not sure where I'm supposed to click first?",
+    "kid_goal": "Do not tell them where to click! Use observation and neutral follow-ups to spot the 3 biggest stuck points."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

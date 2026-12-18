@@ -271,5 +271,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Venting Neighbor",
+  "summary_en": "Practice separating five casual complaints from the one frequent, costly, real problem worth solving.",
+  "skill_en": "Probe frequency, real cost, and workarounds to isolate the single genuine problem among casual complaints.",
+  "body_en": "This neighbor loves chatting about five everyday annoyances in the building, yet only one happens frequently enough that they have already spent money or effort trying to work around it. Ask grounded past-behavior questions to uncover which pain is real.",
+  "key_points_en": [
+    "Casual complaints do not equal real willingness to act",
+    "Ask how often the issue occurred last week and what workaround they tried",
+    "Focus on the one pain with measurable time or money cost"
+  ],
+  "public_profile_en": {
+    "one_liner": "Lives downstairs and rattles off five neighborhood annoyances at once—most are casual venting.",
+    "opening_line": "Hey there! Tough day at school? Let me tell you, this building drives me crazy: slow elevator, far parcel lockers, flickering hall lights, loud plaza music, and a huge detour just to toss trash!",
+    "kid_goal": "Out of the five complaints, uncover the single problem that happens often, truly hurts, and already forced them to try a workaround."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

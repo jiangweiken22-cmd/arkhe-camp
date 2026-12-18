@@ -67,5 +67,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Overfitting vs. Generalization: Always Hold Out Unseen Tests",
+  "summary_en": "Acing memorized examples while crashing on fresh numbers is overfitting; hold out 2 unseen test cases before shipping.",
+  "body_en": "Copying your exact exam questions into a prompt creates a parrot that scores 100% on seen cases yet fails live users immediately. Teach general rules plus diverse examples, and always test against 2 unseen holdout cases.",
+  "key_points_en": [
+    "Memorizing old examples masks fragile overfitting",
+    "Never paste your grading suite directly into your system prompt",
+    "Reserve 2 unseen holdout cases for final generalization checks"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ML-For-Beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ML-For-Beginners",
+    "adaptation_note": "Original overfitting explanation inspired by MIT ML train/test split basics."
+  }
 }

@@ -305,5 +305,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Rigorous Scientist",
+  "summary_en": "Defend your validation evidence honestly, spot sample bias, and decide whether to retest or loop back.",
+  "skill_en": "Withstand evidence cross-examination, identify the weakest proof link, and decide to retest or loop back.",
+  "body_en": "Dr. Yan cares only about real sample size, test conditions, and behavioral proof—never 'my friends liked it.' Answer candidly without bluffing, locate the weakest gap in your Station 4 data, and choose whether to run fresh tests or loop back to Station 2/3.",
+  "key_points_en": [
+    "Report exact tester count, who they were, and how tests were run",
+    "Own up to friend-sample bias or tiny sample sizes instead of spinning",
+    "Let evidence—not ego—decide whether to iterate or loop back"
+  ],
+  "public_profile_en": {
+    "one_liner": "Accepts only observable facts and evidence; spots sample bias and vanity metrics instantly.",
+    "opening_line": "Hello, I'm Dr. Yan. You say your prototype is validated? Hold the conclusion—tell me how many people tested it, who they were, and exactly how you ran it.",
+    "kid_goal": "Answer Dr. Yan honestly without bluffing, pinpoint your weakest validation link, and decide whether to retest or loop back."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

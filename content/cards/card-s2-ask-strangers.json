@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How to Approach People You Don't Know",
+  "summary_en": "Open with three crisp facts—who you are, what you're studying, how long it takes—and stay safe with school or adult supervision.",
+  "body_en": "Approaching unfamiliar interviewees gets easy when you lead with three transparent facts: who you are, what everyday problem you are exploring, and how many minutes you need (e.g., 5 minutes, 3 questions). Ask teachers before interviewing at school, bring an adult outdoors, and shrug off polite 'no's calmly.",
+  "key_points_en": [
+    "Lead with three facts: who you are, why you're asking, how long it takes",
+    "Check with teachers at school and keep an adult nearby outdoors",
+    "A polite 'no thanks' is completely normal—just move to the next person"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

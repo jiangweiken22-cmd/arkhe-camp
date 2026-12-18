@@ -125,5 +125,19 @@
   "duration_minutes": 45,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Listen to 3 Real People",
+  "summary_en": "Talk to 3 people who face this frustration, ask what happened last time, and capture their exact quotes.",
+  "intro_en": "Talk to 3 people who face this frustration, ask what happened last time, and capture their exact quotes.",
+  "body_en": "Prepare open past-behavior questions, interview 3 real people, save verbatim quotes as evidence, and write down the biggest surprise you heard.",
+  "key_points_en": [
+    "My Trouble",
+    "Questions",
+    "Interviews",
+    "Surprise"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

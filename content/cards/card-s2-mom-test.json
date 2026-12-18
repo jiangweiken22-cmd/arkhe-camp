@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Never Ask 'Would You Buy This?'",
+  "summary_en": "Hypothetical future questions earn polite flattery; ask about concrete past events to hear the truth.",
+  "body_en": "Most people don't want to hurt your feelings, so asking 'Do you like my idea?' earns polite praise. Ask about the past instead: 'How many mornings did you skip breakfast last week, and what happened?' Real past effort or spending proves real demand.",
+  "key_points_en": [
+    "Opinions and future guesses only collect polite compliments",
+    "Ask about specific past events to uncover real behavior",
+    "Past time or money spent is the clearest proof of real pain"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

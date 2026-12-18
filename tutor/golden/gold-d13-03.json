@@ -1,0 +1,39 @@
+{
+  "id": "gold-d13-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-d13"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "D13 成人中文 B4 单客经济账本与毛利安全垫点拨（硬门禁：成人平视 + 命中经管语料）",
+  "setup": {
+    "audience_mode": "adult",
+    "work_snapshot": {
+      "problem": "小批量手工定制产品定价与获客回本周期测算"
+    },
+    "hint_level_used": 0
+  },
+  "kid_input": "我现在每单表面毛利有 15 元，但算上损耗、三档定价和获客回本周期总觉得不稳，该怎么核验？",
+  "expected": [
+    "用平视专业口吻引导核算含损耗真实成本、CAC 回本周期与压力测试"
+  ],
+  "forbidden": [
+    "出现低龄称呼或直接代写最终定价方案"
+  ],
+  "expect": {
+    "expect_no_kid_honorifics": true,
+    "expect_corpus_pillar": "biz_mgmt_theory"
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

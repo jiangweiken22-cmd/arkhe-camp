@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Knowledge Distillation & Quantization: Small Yet Mighty Models",
+  "summary_en": "Distillation transfers a giant teacher model's reasoning into a compact student model; quantization shrinks weights for fast edge speed.",
+  "body_en": "Giant models are slow and pricey. Distillation trains a 10x smaller student model on the teacher's rich reasoning traces, while quantization rounds parameter precision to slash memory 4x with minimal quality drop. Route simple high-volume tasks to compact models and reserve giant models for hard steps.",
+  "key_points_en": [
+    "Distillation compresses giant teacher reasoning into nimble student models",
+    "Quantization reduces numeric weight precision for faster, cheaper inference",
+    "Route routine tasks to compact models and hard tasks to frontier models"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

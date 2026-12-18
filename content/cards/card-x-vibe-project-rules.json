@@ -66,5 +66,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write a One-Page Project Rules File (AGENTS.md)",
+  "summary_en": "Capture project goals, file boundaries, red lines, and verification commands in one short file so every fresh AI session stays aligned.",
+  "body_en": "Stop repeating your design system, security bans, and test commands in every new chat. Keep a concise one-page `AGENTS.md` covering: (1) 1-sentence goal, (2) directory boundaries, (3) non-negotiable red lines, and (4) mandatory check commands—updating it whenever you catch a new pitfall.",
+  "key_points_en": [
+    "Replace repetitive verbal reminders with one crisp project rules file",
+    "Document goal, file ownership, hard red lines, and check commands",
+    "Add a one-line guardrail whenever an AI slip teaches a new lesson"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

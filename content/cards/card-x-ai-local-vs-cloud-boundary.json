@@ -66,5 +66,17 @@
   ],
   "stuck_point_ids": [
     "s3-ai-prompt-vague"
-  ]
+  ],
+  "title_en": "Know Your Local vs. Cloud Data Boundary",
+  "summary_en": "Separate browser-local state from cloud API payloads, and never put secrets or raw customer PII in client code.",
+  "body_en": "Every web prototype sits on two boundaries: local device storage (like browser localStorage) vs. cloud calls sent to backends or third-party models. Keep API keys strictly server-side, and strip raw personal identifiers before any cloud inference call.",
+  "key_points_en": [
+    "Separate browser local storage, your backend, and third-party model APIs",
+    "Never embed API keys or admin credentials in frontend HTML/JS",
+    "Trim and anonymize payloads before sending to cloud APIs"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

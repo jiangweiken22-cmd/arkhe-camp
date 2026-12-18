@@ -64,5 +64,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Nine-Box Business Canvas as an Evidence Ledger",
+  "summary_en": "Stop treating the Business Model Canvas as creative writing—tag every box Verified or Guess and set falsification lines.",
+  "body_en": "The nine canvas boxes connect Customer Segments, Value, Channels, Relationships, Revenue, Key Resources, Activities, Partners, and Costs. Tag each box honestly as Verified Evidence or Unverified Assumption, and write a clear falsification trigger for your riskiest two boxes.",
+  "key_points_en": [
+    "Label every canvas box explicitly: Verified Evidence vs. Assumption",
+    "Verify alignment across value, revenue, activities, and costs",
+    "Set falsification triggers for your two highest-risk boxes"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

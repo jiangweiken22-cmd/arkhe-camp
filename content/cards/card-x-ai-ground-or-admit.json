@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Read the Notes First—or Honestly Say 'I Don't Know'",
+  "summary_en": "Without source text, LLMs fill blanks smoothly; paste your notes and enforce strict source-only answers with honest refusals.",
+  "body_en": "Language models hate awkward silence and happily invent plausible gaps. Two rules stop most fabrications: supply the exact reference snippets, and instruct 'Answer strictly from these notes; if missing, reply I don't know.' Honest refusal beats confident fiction.",
+  "key_points_en": [
+    "Missing context triggers smooth, plausible fabrication",
+    "Restrict answers strictly to supplied reference material",
+    "Treat honest 'I don't know' as a pass—never a failure"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

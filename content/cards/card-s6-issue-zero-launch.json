@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s6-issue-zero-launch",
+  "title": "个人创刊号与首版发布页",
+  "title_en": "Issue #0 Portfolio and First Public Release",
+  "summary": "把 6 站证据编成一份外人 2 分钟能看懂的创刊号：真烦恼、演进截图、真人回执和下一步。",
+  "summary_en": "Package your six-station journey into an Issue #0 release anyone can grasp in 2 minutes: real pain, version history, verified receipts, and next step.",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "作品做完藏在电脑里不算真正发布。创刊号就是你给世界递出的第一张实证名片。\n\n只放四样硬货：一句话真问题、v1 到 v2 的改动对比、至少 2 句真人原话回执，以及别人怎么试用或联系你的方式。",
+  "body_en": "A project sitting silently on your laptop has not launched yet. Your Issue #0 release is your first evidence-backed calling card to the world.\n\nKeep four essentials front and center: one crisp problem statement, a v1-to-v2 before/after comparison, at least two real-user quotes, and a clear way to try it.",
+  "key_points": [
+    "创刊号只展示可复核的真实演进证据",
+    "用 v1→v2 对比图讲清“听完用户后改了啥”",
+    "留下清晰的试用入口或反馈渠道"
+  ],
+  "key_points_en": [
+    "Showcase only verifiable, real-world build evidence",
+    "Use a v1-to-v2 diff to prove you listened to users",
+    "Include a clear try-it link or feedback channel"
+  ],
+  "do_it": {
+    "text": "整理你的创刊号一页摘要，配齐问题陈述、v1→v2 对比和 2 条真人原话。",
+    "produces": "一页完整创刊号发布摘要",
+    "tool": null,
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Assemble a one-page Issue #0 brief with your problem statement, v1-to-v2 diff, and 2 real user quotes.",
+    "produces": "One-page Issue #0 launch brief",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把创刊号发给 1 位没听过你项目的读者，看他 2 分钟后能不能复述你解决了啥。",
+    "pass_signal": "记下对方复述的重点与看不懂的词；若复述跑偏，写明修改哪一栏标题。"
+  },
+  "check_it_en": {
+    "text": "Share your Issue #0 page with 1 fresh reader and ask them to summarize what you built after 2 minutes.",
+    "pass_signal": "Record what they understood and any confusing parts; note what heading or visual you will clarify."
+  },
+  "example": {
+    "bad": "只放一张漂亮封面和“敬请期待”四个字",
+    "good": "放清 3 位用户原话、2 处真实改版截图和周末开放试用时间"
+  },
+  "example_en": {
+    "bad": "A glossy cover image that just says 'Coming Soon!'",
+    "good": "Three user quotes, two real UI iteration screenshots, and a live weekend trial slot."
+  },
+  "related_cards": [
+    "card-s6-evidence-in-pitch",
+    "card-x-changelog-story",
+    "card-s6-demo-day-checklist"
+  ],
+  "unit": "B7",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Launch Playbook",
+    "license": "Original"
+  }
+}

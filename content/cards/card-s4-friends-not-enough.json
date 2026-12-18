@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Classmate Compliments Don't Pass Validation",
+  "summary_en": "Friends naturally cheer you on; the frown of an unfamiliar tester is what actually saves your project.",
+  "body_en": "Close friends hesitate to point out flaws and default to 'looks cool!'. Strangers owe you nothing—when they frown or pause, you see real friction. Include unfamiliar testers in every round and label relationships candidly.",
+  "key_points_en": [
+    "Friends cheer out of kindness, masking real usability flaws",
+    "An unfamiliar tester's hesitation is your highest-value signal",
+    "Label tester relationships honestly in every validation log"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

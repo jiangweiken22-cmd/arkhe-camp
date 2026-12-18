@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Anchor Your First Screen on Your Station 2 Insight",
+  "summary_en": "Make sure the top of your prototype directly answers the biggest surprise that overturned your earlier assumptions.",
+  "body_en": "Write your most surprising Station 2 insight on paper, then point to your prototype's first screen and ask: which element exists purely because of this insight? Cut legacy ideas that don't serve what you actually learned.",
+  "key_points_en": [
+    "Your opening screen must visibly reflect your top Station 2 surprise",
+    "If you can't point to what changed from interviews, reconnect it",
+    "Trim old pet features that contradict new user evidence"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

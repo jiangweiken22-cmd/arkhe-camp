@@ -69,5 +69,17 @@
   ],
   "stuck_point_ids": [
     "s3-too-many-features"
-  ]
+  ],
+  "title_en": "Data Minimization: Collect Only What You Need",
+  "summary_en": "Never hoard extra personal fields 'just in case'; keep only the minimum columns required to run the feature.",
+  "body_en": "Collecting unnecessary phone numbers, ages, or full raw logs multiplies leak risk. Ask for every column: 'Does the core feature still work if I delete this?' If yes, drop it—and send only trimmed summaries rather than raw user tables to external models.",
+  "key_points_en": [
+    "Collect only fields strictly required for the core task",
+    "Skip unnecessary sensitive fields like phone numbers or addresses",
+    "Send trimmed, aggregated columns instead of raw user records to AI"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

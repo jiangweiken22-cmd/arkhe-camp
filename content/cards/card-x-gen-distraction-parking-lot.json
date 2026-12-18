@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-distraction-parking-lot",
+  "title": "分心停车场：记灵感不打断手头活",
+  "title_en": "The Distraction Parking Lot for Deep Focus",
+  "summary": "专注时冒出新点子别立刻切窗口；花 5 秒记进“停车场纸条”，等 25 分钟结束再处理。",
+  "summary_en": "When a shiny new idea pops up mid-sprint, do not switch tabs. Jot it onto a 5-second Parking Lot note and review it after your 25-minute block ends.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "做原型时最容易半路跑偏：本来在修按钮，突然想换个酷炫配色，又顺手刷起了视频，回过神半小时没了。\n\n在桌角放一张“分心停车场”便签：每冒出与当前 25 分钟目标无关的想法，花 5 秒写下来就立刻回到手头任务，到点再挑真正有用的做。",
+  "body_en": "Mid-build drift happens fast: you start fixing a button, get tempted to tweak colors, open another tab, and lose 30 minutes.\n\nKeep a 'Parking Lot' sticky note beside your screen. Any off-task idea gets written down in 5 seconds—never acted on—until your 25-minute sprint ends.",
+  "key_points": [
+    "切窗口一次平均要花 10 分钟找回专注",
+    "新点子先停进便签，不丢失也不打断主线",
+    "专注块结束后再筛选真正值得做的条目"
+  ],
+  "key_points_en": [
+    "Every tab switch steals minutes of focus recovery",
+    "Parking ideas on paper saves them without derailing the sprint",
+    "Triage the parking lot only after the timer rings"
+  ],
+  "do_it": {
+    "text": "准备一张分心停车场便签，在一个 25 分钟专注块里把所有跑偏念头记在上面。",
+    "produces": "1 张专注期分心停车场记录便签",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Place a Parking Lot note beside you during one 25-minute sprint and capture every off-task urge on it.",
+    "produces": "One completed sprint Parking Lot log",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "复盘专注块结束后的停车场清单，统计成功拦下了几次分心切换。",
+    "pass_signal": "记下拦下的分心次数及哪些条目真的需要排进下一块；0 次跑偏也照实记。"
+  },
+  "check_it_en": {
+    "text": "Count how many tab switches your Parking Lot prevented during the sprint.",
+    "pass_signal": "Log prevented switches and mark which parked items actually deserve a future timebox."
+  },
+  "example": {
+    "bad": "写一半代码突然去搜图标，结果逛了 20 分钟设计网",
+    "good": "便签记下“稍后挑 3 个图标”，继续把当前登录验证修通"
+  },
+  "example_en": {
+    "bad": "Stopping mid-bugfix to browse icon packs for 20 minutes.",
+    "good": "Jotting 'pick 3 icons later' on the Parking Lot and finishing the login fix first."
+  },
+  "related_cards": [
+    "card-x-gen-retro-focus-block",
+    "card-x-gen-timebox-milestone",
+    "card-s3-minimum-prototype"
+  ],
+  "unit": "G3",
+  "event_ids": [
+    "05",
+    "08"
+  ],
+  "week_ids": [
+    "W4",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Focus & Execution Playbook",
+    "license": "Original"
+  }
+}

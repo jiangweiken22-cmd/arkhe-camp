@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Design All Three UI States: Empty, Loading & Error",
+  "summary_en": "Toy demos only draw full data; real apps welcome empty starts, lock buttons while saving, and explain errors in plain words.",
+  "body_en": "AI drafts usually show 3 neat rows and ignore everything else. Real products require three extra states: (1) Empty state with a warm first-action button, (2) Loading state disabling buttons to stop double-clicks, and (3) Error state explaining clearly how to fix bad input.",
+  "key_points_en": [
+    "Design an inviting Empty state guiding the user's very first entry",
+    "Show Loading feedback and disable submit controls during actions",
+    "Provide plain-language Error guidance—never silent white screens"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

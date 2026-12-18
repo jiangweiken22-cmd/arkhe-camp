@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Describe the Pain, Not Your Invention",
+  "summary_en": "Starting with 'I want to build an app' hides the real issue; keep Station 1 purely about the human problem.",
+  "body_en": "Saying 'I will build a smart queue display' describes an invention, not a problem. Cross out every product or tool noun until only three facts remain: who gets stuck, in what moment, and what actually hurts. Example: 'Students wait 10 minutes only to discover they joined the wrong lunch window.'",
+  "key_points_en": [
+    "Describe the user's frustration before proposing any tool",
+    "Include only who, when, and what blocks them",
+    "Any sentence naming your product is not yet a problem statement"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

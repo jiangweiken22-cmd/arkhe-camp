@@ -63,5 +63,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Affordable Loss: Lock Your Downside Cap First",
+  "summary_en": "Don't gamble on fantasy profits; cap the exact cash and hours you can comfortably afford to lose before testing.",
+  "body_en": "Before your first sale, guessing 'I'll make thousands' is wishful thinking. Flip the math: decide the maximum pocket money and weekend hours you can risk losing with zero stress (e.g., $20 and 3 hours for 5 test units, never 100 units upfront). Capped downside unlocks bold testing.",
+  "key_points_en": [
+    "Cap maximum acceptable loss instead of predicting giant profits",
+    "Set hard limits on both money and hours; never over-order stock",
+    "Safe downside boundaries make real-world testing fearless"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Transcribe Interviews with AI—Then Audit Every Word",
+  "summary_en": "Speech-to-text saves time yet garbles names and dialects; spot-check against audio so real quotes stay 100% authentic.",
+  "body_en": "Transcription speeds up note-taking, but models routinely mishear names, slang, and fast speech. Spot-check at least 5 key quotes against the original audio, fix misheard words immediately, and label transcripts transparently.",
+  "key_points_en": [
+    "Automatic transcription frequently mishears names, accents, and fast speech",
+    "Verify key quotes directly against original audio before citing",
+    "Label AI-assisted transcripts honestly in your evidence log"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

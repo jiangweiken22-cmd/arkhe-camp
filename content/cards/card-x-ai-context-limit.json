@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Why AI Forgets Early Rules in Long Chats",
+  "summary_en": "Context windows have finite capacity; when replies drift, compress decisions into 3 bullets and start a clean thread.",
+  "body_en": "Long chats push opening instructions out of effective focus. When an assistant starts ignoring early constraints, stop arguing—distill your confirmed decisions into 3 tight bullets, put critical rules at the end too, and open a fresh chat.",
+  "key_points_en": [
+    "Long conversations crowd out early constraints",
+    "Summarize locked decisions into 3 bullets and start fresh",
+    "Restate high-priority rules near the end of your prompt"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

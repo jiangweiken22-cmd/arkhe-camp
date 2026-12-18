@@ -60,5 +60,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Build Yourself vs. Partner Smartly",
+  "summary_en": "Keep the core user experience in-house and outsource standard tasks like printing, packaging, or venues on clear terms.",
+  "body_en": "Small teams fail when they try to manufacture every piece from scratch. Guard the core experience closest to user pain, and partner with local print shops, clubs, or small-batch vendors for standard parts—spelling out real quotes and what partners gain.",
+  "key_points_en": [
+    "Own the core user experience; outsource commodity tasks",
+    "Compare learning time, quality bar, and real small-batch quotes",
+    "Define clear mutual value and pricing for every partner"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,87 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-cold-start-acquisition",
+  "title": "0到1冷启动首批付费客实测",
+  "title_en": "0-to-1 Cold-Start Acquisition & Paid Validation",
+  "summary": "别等产品完美才找陌生人；用人工先交付的方式在 14 天内跑通前 5–10 笔陌生人真实成交。",
+  "summary_en": "Do not wait for a polished product to meet strangers. Use high-touch manual delivery to close your first 5–10 real paying strangers within 14 days.",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "成人做独立项目最容易陷入“闷头打磨三个月、上线零成交”的闭环幻想。冷启动阶段最重要的不是广告投放，而是直接出现在目标用户正在找办法的精准社区或线下场景，做 20 次非推销式诊断触达。\n\n前 5 位陌生付费客户愿意先付定金，才说明痛点、报价和触达渠道同时成立。",
+  "body_en": "Solo builders often polish in silence for three months only to launch to crickets. Cold-start traction does not start with ad spend—it starts by showing up where your audience already complains and running 20 diagnostic outreach conversations.\n\nLanding your first 5 paying strangers (or deposits) is the real signal that pain, price, and channel align.",
+  "key_points": [
+    "先在精准痛点社区做 20 次诊断式触达",
+    "用人工精配先交付前 5 笔陌生付费单",
+    "记录每个渠道的回复率、试单率与成交率"
+  ],
+  "key_points_en": [
+    "Run 20 diagnostic outreach conversations in high-intent communities",
+    "Deliver the first 5 paid stranger orders manually before automating",
+    "Track reply rate, trial rate, and paid conversion per channel"
+  ],
+  "do_it": {
+    "text": "列出 2 个陌生目标客聚集渠道，写好非推销开场白并记录首批 10 次触达漏斗数据。",
+    "produces": "2 渠道冷启动触达漏斗记录表",
+    "tool": null,
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Pick 2 channels where target strangers gather, write a non-salesy diagnostic opener, and log your first 10 outreach results.",
+    "produces": "2-channel cold-start outreach funnel log",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "核对 10 次陌生触达的真实回复与拒绝原话。",
+    "pass_signal": "留有真实回复数、试用/成交数与拒绝原话；若 0 回复，照实写清换人群还是改切口。"
+  },
+  "check_it_en": {
+    "text": "Audit real reply counts and verbatim rejections across your first 10 stranger touches.",
+    "pass_signal": "Record replies, trials, and rejection quotes; if replies hit zero, document whether you pivot audience or hook."
+  },
+  "example": {
+    "bad": "花 2000 元投泛流量广告，结果点进来的人全是同行看热闹",
+    "good": "在 2 个细分行业社群分享诊断清单，私聊 15 位留言者成交 3 笔首单"
+  },
+  "example_en": {
+    "bad": "Burning $500 on broad ads before validating messaging with 10 real buyers.",
+    "good": "Sharing a diagnostic checklist in 2 niche forums, chatting with 15 responders, and closing 3 paid pilots."
+  },
+  "related_cards": [
+    "card-s4-friends-not-enough",
+    "card-s5-channel-touchpoint",
+    "card-x-adult-unit-econ-ledger"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "07",
+    "08"
+  ],
+  "week_ids": [
+    "W6",
+    "W7"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Adult Builder Studio Curriculum",
+    "license": "Original"
+  }
+}

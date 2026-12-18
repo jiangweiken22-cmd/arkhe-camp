@@ -196,5 +196,21 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "User Interviews & Grounded Insights",
+  "summary_en": "Interview at least 5 target users, log verbatim quotes and past behaviors, then synthesize personas and key insights.",
+  "intro_en": "Interview at least 5 target users, log verbatim quotes and past behaviors, then synthesize personas and key insights.",
+  "body_en": "Document your pre-interview assumptions, run 5+ structured interviews with verbatim evidence, build an evidence-backed persona, and contrast assumptions vs. reality.",
+  "key_points_en": [
+    "Problem",
+    "Assumptions",
+    "Question Guide",
+    "Interviews",
+    "Persona Who",
+    "Persona Behavior"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

@@ -89,5 +89,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "AI in the Science Lab: From Proteins to Local Ecosystems",
+  "summary_en": "3-act AI-for-Science showcase translating protein folding, weather modeling, and acoustic ecology into runnable campus science projects.",
+  "body_en": "Act 1 explains how scientific AI narrows massive search spaces from years to days. Act 2 adapts leaf-health vision and soundscape logging to school gardens. Act 3 reinforces the scientific method: AI proposes hypotheses, real controlled experiments decide.",
+  "key_points_en": [
+    "Scientific AI accelerates hypothesis screening across vast spaces",
+    "Adapt vision and audio tools to observe local plants and weather",
+    "Controlled real-world experiments—never AI guesses—settle truth"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

@@ -52,7 +52,7 @@
     "card-s6-evidence-in-pitch",
     "card-s6-three-minute-structure"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Weave Your Canvas into a 3-Minute Story",
+  "summary_en": "Don't recite all 9 canvas boxes like a checklist—thread four main beats backed by proof and keep the rest for Q&A.",
+  "body_en": "A 3-minute pitch is not a wall-to-wall canvas recital. Thread four crisp narrative beats: whose real pain, what core value, what exact channel, and how pricing covers cost—attaching one real Station 1–5 proof point to every beat. Save partners and contingencies for Q&A.",
+  "key_points_en": [
+    "Anchor your story on 4 beats: Pain, Value, Channel, Economics",
+    "Attach one verifiable piece of prior-station proof to each beat",
+    "Hold secondary canvas details in reserve for judge Q&A"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

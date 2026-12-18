@@ -89,5 +89,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Vibe Coding: Directing AI Like a Product Lead",
+  "summary_en": "3-act builder workshop: write a 5-line spec before generating, iterate one slice at a time, and inspect core logic to break the black box.",
+  "body_en": "Act 1 replaces vague wishes with a crisp 5-line product spec. Act 2 makes one small testable edit per turn with saved checkpoints. Act 3 opens the code to inspect scoring/state logic and verify behavior.",
+  "key_points_en": [
+    "Direct AI with a crisp 5-line spec instead of one-sentence wishes",
+    "Make one testable change per turn and keep clean checkpoints",
+    "Inspect core logic before accepting any AI-generated prototype"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

@@ -329,5 +329,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Polite User",
+  "summary_en": "Replace leading opinions and pitching with past-behavior questions to uncover honest stories.",
+  "skill_en": "Use past-behavior and follow-up questions instead of pitching or opinion polls to hear the truth.",
+  "body_en": "A friendly target user who hates saying no and hides frustration behind polite compliments. If you pitch your idea or ask 'would you buy this?', they smile and say 'sounds nice!' Ask about the last real time the problem happened to earn honest details.",
+  "key_points_en": [
+    "Polite compliments mask real friction—never count them as validation",
+    "Ask 'Tell me about the last time that happened' instead of hypotheticals",
+    "Follow up on concrete steps, costs, and awkward workarounds"
+  ],
+  "public_profile_en": {
+    "one_liner": "A friendly person who experiences your target pain but stays too polite to volunteer harsh truths.",
+    "opening_line": "Hi! Nice to meet you—what would you like to ask me?",
+    "kid_goal": "Draw out the real past events they are too polite to volunteer. Better questions unlock deeper truth."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-react-tool-loop",
+  "title": "ReAct思考行动环与工具调用",
+  "title_en": "ReAct Thought-Action-Observation Loop & Tool Use",
+  "summary": "让智能体先拆解思考、再调外部工具、最后核验观察结果，绝不凭空一口气瞎编答案。",
+  "summary_en": "Structure agents around Thought → Action → Observation loops so they call real tools and inspect real outputs instead of hallucinating answers.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "纯对话模型擅长语言推理，但在查实时数据、精确算账和读写系统上天生脆弱。ReAct 框架把执行拆成三步循环：Thought（判断缺什么信息）→ Action（按严格 Schema 调工具）→ Observation（读取真实返回值再决定下一步）。\n\n工程落地必须设最大步数上限与失败兜底规则，防止模型陷入无限重试。",
+  "body_en": "Language models excel at reasoning yet stumble on live data, exact math, and system actions. The ReAct pattern breaks agent execution into a disciplined loop: Thought (decide what is missing) → Action (invoke a typed tool) → Observation (read the real tool result before acting again).\n\nAlways enforce a max-step cap and explicit fallback rules so an agent never spins in an infinite retry loop.",
+  "key_points": [
+    "ReAct 用 Thought→Action→Observation 绑定外部事实",
+    "工具入参必须有明确 JSON Schema 与边界校验",
+    "必须设置最大轮次上限与失败降级策略"
+  ],
+  "key_points_en": [
+    "ReAct grounds reasoning in real tool outputs via Thought-Action-Observation",
+    "Every tool requires strict typed schemas and parameter validation",
+    "Cap max iterations and define explicit fallback behavior on tool failure"
+  ],
+  "do_it": {
+    "text": "在造物台工具卡定义 1 个查数或算账工具的输入参数与失败兜底，跑通 2 轮 ReAct 调用。",
+    "produces": "含 Schema 与兜底规则的工具卡及 2 轮调用日志",
+    "tool": "造物台·工具卡",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Define one lookup or calculator tool schema with fallback rules in Tool Cards and trace a 2-step ReAct loop.",
+    "produces": "Typed Tool Card spec and 2-turn ReAct execution trace",
+    "tool": "Build Bench · Tool Cards"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "故意传入缺失字段或错误类型测试工具调用，检查是否安全报错并停止瞎编。",
+    "pass_signal": "留有异常输入测试记录：正确触发兜底或仍发生编造均照实记录并修正。"
+  },
+  "check_it_en": {
+    "text": "Feed a missing parameter or invalid type into your tool call and verify safe fallback handling.",
+    "pass_signal": "Save the error-case trace; confirm clean refusal/fallback or log the exact hallucination to patch."
+  },
+  "example": {
+    "bad": "把所有计算任务塞进系统提示词让模型心算",
+    "good": "Thought 识别需算毛利 → Action 调用 calculator(cost=4.5, price=15) → Observation 返回 10.5"
+  },
+  "example_en": {
+    "bad": "Asking the LLM to do multi-step financial math mentally inside free text.",
+    "good": "Thought: compute margin → Action: calculator(cost=4.5, price=15) → Observation: 10.5."
+  },
+  "related_cards": [
+    "card-x-adult-multi-agent-mcp",
+    "card-x-vision-agent-team",
+    "card-x-adult-workflow-automation"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "09",
+    "10"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/agents-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/agents-course",
+    "adaptation_note": "Original bilingual synthesis inspired by the ReAct & tool-calling curriculum structure."
+  }
+}

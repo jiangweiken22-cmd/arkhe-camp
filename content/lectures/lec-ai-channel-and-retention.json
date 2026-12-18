@@ -84,5 +84,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Channels & Retention: Reaching Users Where Pain Strikes",
+  "summary_en": "3-act growth studio: place your product directly along daily user habits and distinguish polite one-time tries from unprompted repeat usage.",
+  "body_en": "Act 1 defines channels as exact physical or digital crossroads where pain occurs daily. Act 2 separates one-off novelty from unprompted Week-2 return. Act 3 runs a 3-day funnel pilot tracking passersby, trials, and repeaters.",
+  "key_points_en": [
+    "Put your solution where users already experience the pain",
+    "One-time friend support is novelty—unprompted return is retention",
+    "Measure real 3-day pilot funnel conversion instead of guessing"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

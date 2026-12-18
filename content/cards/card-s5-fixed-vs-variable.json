@@ -49,7 +49,7 @@
     "card-s5-hidden-costs",
     "card-x-ai-unit-econ"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Fixed Costs, Variable Costs & Breakeven Point",
+  "summary_en": "Fixed costs happen even at zero sales; variable costs grow per unit—divide fixed costs by unit margin to find breakeven.",
+  "body_en": "Fixed costs hit whether you sell zero or fifty units (booth fee, prototyping, software plans). Variable costs occur with every extra unit sold (materials, packaging, shipping). Unit Gross Margin = Price − Variable Cost; Breakeven Units = Fixed Cost ÷ Unit Margin.",
+  "key_points_en": [
+    "Fixed costs are paid even if you sell zero units",
+    "Variable costs scale with every additional unit delivered",
+    "Breakeven Units = Fixed Costs ÷ (Price − Variable Cost)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -68,5 +68,17 @@
   ],
   "stuck_point_ids": [
     "s4-biased-sample"
-  ]
+  ],
+  "title_en": "Watch for Unprompted Word-of-Mouth Referrals",
+  "summary_en": "Notice whether happy users voluntarily recommend your work—and capture the exact phrase they use to describe it.",
+  "body_en": "An organic recommendation beats ten polite compliments. Skip bribed forwards; simply ask after a trial: 'If you told one friend who needs this, how would you describe it in one line?' Their exact words make your strongest landing-page headline.",
+  "key_points_en": [
+    "Organic referrals prove value clears real social-reputation stakes",
+    "A user's own description beats founder-written marketing copy",
+    "If nobody wants to refer it, ask what still feels risky to recommend"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

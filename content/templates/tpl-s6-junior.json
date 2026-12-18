@@ -92,7 +92,7 @@
       "班主任：“如果最后能把样品举高一点让后排看清就更好了。”"
     ]
   },
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -105,5 +105,19 @@
   "duration_minutes": 45,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "One-Minute Showcase Pitch",
+  "summary_en": "Tell your project story clearly in 60 seconds, share a recording or live demo photo, and record real audience feedback.",
+  "intro_en": "Tell your project story clearly in 60 seconds, share a recording or live demo photo, and record real audience feedback.",
+  "body_en": "Write a crisp 1-minute story with real evidence, attach your demo video or photo, prepare 2–3 Q&As, and log verbatim audience comments.",
+  "key_points_en": [
+    "Pitch Story",
+    "Pitch Recording",
+    "Qa Prep",
+    "Audience Feedback"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

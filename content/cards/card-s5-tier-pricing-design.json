@@ -1,0 +1,88 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s5-tier-pricing-design",
+  "title": "三档梯度报价与锚定设计",
+  "title_en": "Three-Tier Pricing and Value Anchoring",
+  "summary": "只报一个价容易让顾客只答买或不买；设计基础/标准/尊享三档，把选择变成“选哪一档”。",
+  "summary_en": "A single price forces a yes-or-no verdict. Offering Basic, Standard, and Plus tiers shifts the buyer to choosing which fit works best.",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "body_md": "只有一个价格时，顾客只会问“买还是不买”。如果给出基础版、推荐版和定制版三档，顾客开始比较哪一档最划算。\n\n切记三档差别必须来自真实交付差异（时长、配件或服务），不能靠虚标假原价骗人。",
+  "body_en": "With one price tag, customers only decide yes or no. When you offer Basic, Standard, and Custom tiers, buyers start comparing which bundle fits their need best.\n\nEvery tier jump must reflect genuine delivery value—extra features, speed, or support—never fake crossed-out discounts.",
+  "key_points": [
+    "三档报价把“买不买”变成“选哪档”",
+    "中档对准 80% 主流用户的核心痛点",
+    "档位价差必须对应真实可交付价值"
+  ],
+  "key_points_en": [
+    "Three tiers shift buyers from 'buy or leave' to 'which tier fits'",
+    "Design the middle tier for 80% of target buyers",
+    "Every price step must match real, verifiable deliverables"
+  ],
+  "do_it": {
+    "text": "为你的产品写出一张 3 档报价卡（基础/标准/进阶），标清每档交付物与单件毛利。",
+    "produces": "三档报价与交付差异对照表",
+    "tool": null,
+    "minutes": 12
+  },
+  "do_it_en": {
+    "text": "Draft a 3-tier pricing card (Basic, Standard, Plus) listing exact deliverables and unit margin for each tier.",
+    "produces": "Three-tier pricing and margin table",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把三档报价卡拿给 2 位目标掏钱人看，问他们会点哪一档、为什么。",
+    "pass_signal": "原话记录 2 位真人的选择与嫌贵/犹豫点；无人选某档也照实记录并调整。"
+  },
+  "check_it_en": {
+    "text": "Show the 3-tier card to 2 real target buyers and ask which tier they would pick and why.",
+    "pass_signal": "Record verbatim quotes on their choice or hesitation; if nobody picks a tier, log why and refine."
+  },
+  "example": {
+    "bad": "原价 99 元今天特惠 19 元（无任何交付差异）",
+    "good": "基础版 9 元含卡套；标准版 15 元加定制姓名贴；班级团购 12 元/套起"
+  },
+  "example_en": {
+    "bad": "Was $99, today only $19 with no real tier difference.",
+    "good": "Basic $9 kit; Standard $15 with custom name tags; Group pack $12/unit for 5+ orders."
+  },
+  "related_cards": [
+    "card-s5-price-anchor",
+    "card-x-price-value-story",
+    "card-s5-fixed-vs-variable"
+  ],
+  "unit": "B4",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Business Curriculum",
+    "license": "Original"
+  }
+}

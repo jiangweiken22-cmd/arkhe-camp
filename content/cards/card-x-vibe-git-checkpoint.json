@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Manage Code Like Game Save Points with Git",
+  "summary_en": "Commit small verified milestones, branch before risky experiments, inspect diffs, and roll back cleanly in one second.",
+  "body_en": "Folder copies like `final_v2_REAL_final` collapse fast. Use four Git habits to protect 90% of builds: commit every tiny working slice, create a branch before big changes, inspect `git diff` on AI edits, and revert instantly whenever an experiment breaks.",
+  "key_points_en": [
+    "Commit small verified steps for clean rollback granularity",
+    "Branch before risky refactors so your demo baseline stays untouched",
+    "Always inspect diffs before accepting large AI-generated changes"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

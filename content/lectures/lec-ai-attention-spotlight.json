@@ -87,5 +87,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Transformer Spotlights: How AI Reads Long Contexts",
+  "summary_en": "3-act walkthrough of self-attention: see how models resolve pronouns, why middle rules get lost, and how structured prompts focus attention.",
+  "body_en": "Act 1 illustrates self-attention linking pronouns to targets across sentences. Act 2 demonstrates how dense walls of text scatter focus and bury mid-paragraph constraints. Act 3 restructures prompts into crisp labeled sections.",
+  "key_points_en": [
+    "Self-attention weighs relationships between every token pair",
+    "Unstructured text scatters focus and hides mid-prompt rules",
+    "Clear section headings keep attention locked on key constraints"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original bilingual explanation inspired by Apache-2.0 Transformer attention chapters."
+  }
 }

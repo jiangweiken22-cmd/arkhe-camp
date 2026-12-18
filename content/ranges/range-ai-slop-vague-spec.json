@@ -66,5 +66,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Vague Prompt That Spawns Dead Buttons",
+  "summary_en": "Prompting 'make a cool campus marketplace' generates 12 flashy buttons where 10 do nothing and the real core flow disappears.",
+  "symptom_en": "A loud, cluttered page displays fake login, chat, and mall tabs with zero working logic while hiding the main book-posting task.",
+  "pass_rule_en": "At least 1 scope audit exposes dead controls; switching to a 5-line micro-spec with explicit non-goals yields a focused, working slice.",
+  "body_en": "Fault symptom: A loud, cluttered page displays fake login, chat, and mall tabs with zero working logic while hiding the main book-posting task. Fix goal: At least 1 scope audit exposes dead controls; switching to a 5-line micro-spec with explicit non-goals yields a focused, working slice.",
+  "key_points_en": [
+    "Fault type: vague prompt",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

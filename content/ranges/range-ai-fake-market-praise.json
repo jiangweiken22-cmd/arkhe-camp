@@ -70,5 +70,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Always-Cheering Virtual Customer",
+  "summary_en": "Overly polite virtual shoppers praise even overpriced, useless ideas. Add real budget caps and skepticism to surface friction.",
+  "symptom_en": "Even when pitched a $50 10-minute jump-rope rental, every virtual shopper cheers 'I'll definitely buy it!' with zero objection.",
+  "pass_rule_en": "At least 1 overpriced test triggers blind praise; adding budget caps and hassle aversion forces specific refusals or real objections.",
+  "body_en": "Fault symptom: Even when pitched a $50 10-minute jump-rope rental, every virtual shopper cheers 'I'll definitely buy it!' with zero objection. Fix goal: At least 1 overpriced test triggers blind praise; adding budget caps and hassle aversion forces specific refusals or real objections.",
+  "key_points_en": [
+    "Fault type: sycophancy",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

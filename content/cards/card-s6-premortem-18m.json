@@ -67,5 +67,17 @@
   ],
   "stuck_point_ids": [
     "s6-scared-of-qa"
-  ]
+  ],
+  "title_en": "The 18-Month Pre-Mortem Drill",
+  "summary_en": "Pretend your project shut down 18 months from now, work backward to the top 3 causes of death, and install early warnings today.",
+  "body_en": "Asking 'any risks?' invites polite small talk. Instead imagine it is 18 months later and the project has completely failed. Independently write the top 3 fatal causes—zero repeat use, cash drought, delivery burnout—and bind each to a Week-4 early warning trigger.",
+  "key_points_en": [
+    "Assuming failure uncovers sharper risks than generic risk brainstorming",
+    "Focus on top 3 killers: churn, cash crunch, and operational breakdown",
+    "Attach a visible Week-4 early warning indicator to each fatal risk"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

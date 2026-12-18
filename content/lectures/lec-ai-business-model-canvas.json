@@ -84,5 +84,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Business Model Canvas as an Evidence Ledger",
+  "summary_en": "Turn your Business Model Canvas from wishful wall art into testable hypotheses—4 vibrant blocks for Track A, 9 evidence-linked boxes for Track B/Adult.",
+  "body_en": "Act 1 maps who hurts, what value you deliver, how it reaches them, and how cash covers cost. Act 2 turns every unverified box into a falsifiable hypothesis with a 48h test. Act 3 updates crossed-out guesses with real market proof.",
+  "key_points_en": [
+    "A working prototype is not yet a working business loop",
+    "Label every unverified canvas box as a hypothesis to test",
+    "Update your canvas continuously from real buyer evidence"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

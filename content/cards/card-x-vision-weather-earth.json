@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "10-Second Storm Forecasts: AI Weather Models",
+  "summary_en": "Global AI weather models learn atmospheric dynamics from decades of satellite records, forecasting extreme storms in seconds on modest hardware.",
+  "body_en": "Trained on 40 years of global reanalysis data, AI weather models predict cyclone paths and heavy rain dramatically faster than legacy supercomputers. Turn abstract forecasts into human value: build a clear 'bring umbrella / reschedule recess' campus helper that always cites sources and uncertainty.",
+  "key_points_en": [
+    "Data-driven weather models learn global atmospheric patterns rapidly",
+    "Value comes from turning raw numbers into clear human action alerts",
+    "Always show data sources and uncertainty on weather helpers"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

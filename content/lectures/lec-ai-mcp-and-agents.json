@@ -85,5 +85,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Universal Plug for Agents: ReAct & Safe MCP Wiring",
+  "summary_en": "3-act agent architecture lab covering Thought-Action-Observation loops, MCP read/write permission tiers, and hard step limits.",
+  "body_en": "Act 1 walks through ReAct grounding reasoning in live tool outputs. Act 2 introduces MCP's standardized tool interface with read-only vs. human-approved write tiers. Act 3 sets max-retry and max-step limits to kill runaway loops.",
+  "key_points_en": [
+    "ReAct replaces guesswork with Thought → Action → Observation loops",
+    "MCP standardizes tools while enforcing least-privilege read/write gates",
+    "Cap retries and total steps so failing tools halt cleanly"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ai-agents-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "adaptation_note": "Original bilingual studio inspired by MIT AI Agents & MCP curriculum."
+  }
 }

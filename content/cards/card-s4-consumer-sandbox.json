@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Rehearse in the Virtual Market, Then Collide with Real Humans",
+  "summary_en": "Lock your guess first, hear sharp objections from 8–12 virtual buyers, then take the toughest question to real people offline.",
+  "body_en": "Before stepping out to sell, lock your expected try-rate prediction so you can't move goalposts later. Listen to 8–12 budget-constrained virtual shoppers poke holes in your offer—focus on objections, not cheers—then test the sharpest doubt offline with real buyers.",
+  "key_points_en": [
+    "Lock your prediction upfront before opening the sandbox",
+    "Mine virtual buyer rejections for your #1 blind spot",
+    "Simulations never count as proof—validate offline with real humans"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

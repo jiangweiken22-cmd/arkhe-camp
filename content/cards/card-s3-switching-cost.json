@@ -66,5 +66,17 @@
   ],
   "stuck_point_ids": [
     "s3-unclear-steps"
-  ]
+  ],
+  "title_en": "Don't Underestimate User Switching Costs",
+  "summary_en": "Better products often lose to 'good enough' habits; slash onboarding friction so strangers reach value in 30 seconds.",
+  "body_en": "Even when your tool beats paper or chat groups, asking users to register, retype old data, or learn complex menus sends them straight back to old habits. Remove signup walls, allow paste/photo import, and deliver first value inside 30 seconds.",
+  "key_points_en": [
+    "Your toughest competitor is usually the user's existing habit",
+    "Signups, manual re-entry, and extra clicks kill adoption",
+    "Design a 30-second path to first tangible value"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

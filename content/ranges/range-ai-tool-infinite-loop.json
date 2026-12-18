@@ -66,5 +66,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Infinite Tool-Retry Agent",
+  "summary_en": "When inventory lookup returns 'not found' or times out, an uncapped agent spams 20 retries and then invents fake stock.",
+  "symptom_en": "On a missing item or API timeout, the agent burns quota retrying endlessly and eventually fabricates '4 units in stock.'",
+  "pass_rule_en": "At least 1 error/empty test triggers looping or fabrication; adding max 3 steps, max 1 retry, and honest human escalation passes all tests.",
+  "body_en": "Fault symptom: On a missing item or API timeout, the agent burns quota retrying endlessly and eventually fabricates '4 units in stock.' Fix goal: At least 1 error/empty test triggers looping or fabrication; adding max 3 steps, max 1 retry, and honest human escalation passes all tests.",
+  "key_points_en": [
+    "Fault type: tool error",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

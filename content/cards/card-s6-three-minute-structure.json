@@ -46,7 +46,7 @@
     "card-s6-one-minute-story",
     "card-x-slide-less-words"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Six-Beat Pacing for a 3-Minute Pitch",
+  "summary_en": "Assign strict second budgets to Hook, Problem, Demo, Proof, Economics, and Ask so you land cleanly at 180 seconds.",
+  "body_en": "Three minutes vanishes fast without a beat sheet. Budget exact seconds for Hook, Problem, Demo, Validation, Unit Economics, and Ask—totaling under 180 seconds. Feature tours blow clocks first, so trim them ruthlessly and rehearse on a live stopwatch.",
+  "key_points_en": [
+    "Allocate exact second budgets across all six beats",
+    "Keep the sum strictly under 180 seconds",
+    "Cut feature laundry lists first and rehearse with a stopwatch"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

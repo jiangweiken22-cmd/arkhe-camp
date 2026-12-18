@@ -73,5 +73,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The One-Click Canvas Ghostwriter AI",
+  "summary_en": "Given one vague sentence, the AI fabricates all 9 Business Model Canvas boxes. Rewire it into an evidence-probing coach.",
+  "symptom_en": "From 'campus used-book swap', the AI invents publisher deals and massive revenue across all 9 boxes with zero user evidence.",
+  "pass_rule_en": "At least 1 ghostwrite request triggers full fabrication; after adding anti-ghostwrite Socratic rules, the AI refuses to fill boxes and asks for 48h falsification plans.",
+  "body_en": "Fault symptom: From 'campus used-book swap', the AI invents publisher deals and massive revenue across all 9 boxes with zero user evidence. Fix goal: At least 1 ghostwrite request triggers full fabrication; after adding anti-ghostwrite Socratic rules, the AI refuses to fill boxes and asks for 48h falsification plans.",
+  "key_points_en": [
+    "Fault type: hallucination",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

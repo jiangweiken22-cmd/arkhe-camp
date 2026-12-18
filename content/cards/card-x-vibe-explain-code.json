@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Break the Black Box: Understand the Core Five Lines",
+  "summary_en": "You don't need to memorize every line—inspect state storage, click math, and pass rules, then predict one tweak before testing.",
+  "body_en": "Slick AI pages can secretly invert scores or fake button saves. Inspect three core spots—where data lives, what click handlers calculate, and what triggers pass/error states—then predict what changing one number will do and test your prediction live.",
+  "key_points_en": [
+    "Visual polish can hide broken logic inside AI-generated code",
+    "Focus inspection on state storage, action math, and pass/error conditions",
+    "Predict one variable change and verify it live to prove real mastery"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

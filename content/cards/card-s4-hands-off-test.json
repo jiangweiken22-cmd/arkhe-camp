@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Hand It Over and Stay Silent for 30 Seconds",
+  "summary_en": "The moment you coach someone where to click, you test your own instructions—not your prototype.",
+  "body_en": "Hand over the prototype, say only 'Go ahead and try it', and stay completely quiet for 30 seconds. Watch where their hand hovers, where they tap wrong, and when they frown. Only speak if they ask after 30 seconds.",
+  "key_points_en": [
+    "Coaching testers measures your verbal guide, not your product",
+    "Say 'give it a try' and stay silent for 30 full seconds",
+    "Log exact pauses, misclicks, and frowns silently"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

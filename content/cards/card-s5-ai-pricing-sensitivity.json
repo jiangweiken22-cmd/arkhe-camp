@@ -68,5 +68,17 @@
   "stuck_point_ids": [
     "s5-random-price",
     "s5-cost-plus-only"
-  ]
+  ],
+  "title_en": "Run Three-Tier Price Sensitivity with AI",
+  "summary_en": "Have AI calculate unit margin and breakeven volume across Low, Mid, and High prices—then test real buyers.",
+  "body_en": "Never ask AI 'what should I charge?' Instead supply real variable and fixed costs and have it print step-by-step margin and breakeven equations across Low, Mid, and High tiers. Then bring those numbers to real payers to discover actual resistance.",
+  "key_points_en": [
+    "Require step-by-step equations rather than blind price guesses",
+    "Compare margin and breakeven volume across Low, Mid, and High tiers",
+    "Test all candidate prices with real buyers to locate the drop-off cliff"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

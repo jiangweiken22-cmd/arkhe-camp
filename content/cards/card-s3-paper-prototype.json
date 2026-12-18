@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Draw Your First Prototype on Paper",
+  "summary_en": "Pen and paper move 10x faster than code—three quick sketched screens let real users tap through right away.",
+  "body_en": "Sketch three simple sheets in big readable writing: Screen 1 (what they see first), Screen 2 (what they tap), and Screen 3 (what result appears). Messy art is fine—hand it over silently and watch where their finger lands.",
+  "key_points_en": [
+    "Paper sketches iterate 10x faster than writing code first",
+    "Three screens cover Entry, Action, and Result",
+    "Hand it over without explaining and watch where they tap"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

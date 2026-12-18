@@ -297,5 +297,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 2 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates non-friend sampling, past-behavior questioning, verbatim behavioral evidence, persona grounding, and insights.",
+  "body_en": "Evaluates non-friend sampling, past-behavior questioning, verbatim behavioral evidence, persona grounding, and insights. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Non-friend target sampling (15%)",
+    "Non-leading past-behavior questions (20%)",
+    "Verbatim quotes & behavioral facts (25%)",
+    "Evidence-backed persona (15%)",
+    "Actionable key insights (25%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

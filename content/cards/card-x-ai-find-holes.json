@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Use AI as a Tough Reviewer to Spot Evidence Gaps",
+  "summary_en": "It's hard to critique your own work—paste your trial log and tell AI to attack sample size, bias, and logic leaps.",
+  "body_en": "We naturally overlook our own weak spots. Ask AI to act as a blunt reviewer checking your Station 4 log for friend bias, tiny samples, and unsupported leaps. Then pick the single sharpest hole it finds and run one real-world follow-up test.",
+  "key_points_en": [
+    "Assign AI an explicit adversarial reviewer role on your trial notes",
+    "Probe sample size, relationship bias, and unsupported conclusions",
+    "Close the sharpest hole with one fresh real-world check"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

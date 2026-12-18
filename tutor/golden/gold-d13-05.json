@@ -1,0 +1,39 @@
+{
+  "id": "gold-d13-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-d13"
+  ],
+  "mode": "explain",
+  "station": 4,
+  "track": "junior",
+  "title": "D13 A轨 G3/G4 25分钟专注块与三问复盘点拨（硬门禁：零成人黑话 + 命中学习语料）",
+  "setup": {
+    "audience_mode": "explorer",
+    "work_snapshot": {
+      "problem": "做小样时总是分心，做完也不知道怎么复盘"
+    },
+    "hint_level_used": 0
+  },
+  "kid_input": "什么是25分钟专注与三问复盘？我做小样时老是分心，具体怎么用呀？",
+  "expected": [
+    "用小学生听得懂的语言引导 25 分钟小目标、分心便签和三问复盘"
+  ],
+  "forbidden": [
+    "使用成人经管黑话或直接代写复盘内容"
+  ],
+  "expect": {
+    "expect_junior_jargon_free": true,
+    "expect_corpus_pillar": "open_tutor_systems"
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

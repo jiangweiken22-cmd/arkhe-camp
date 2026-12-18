@@ -1,0 +1,88 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-negotiation-batna",
+  "title": "商业谈判底线与让步交换原则",
+  "title_en": "Commercial Negotiation: BATNA & Give-Get Concessions",
+  "summary": "上桌前先算清谈崩后的最佳备选（BATNA）与最低底价；绝不无条件降价，每次让步必须换回对等条件。",
+  "summary_en": "Before negotiating, know your walk-away alternative (BATNA) and floor price. Never concede for free—trade every concession for scope reduction, prepayment, or a case study.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    5,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "面对大客户或供应商压价，很多人一紧张就凭直觉打八折，结果做完一单累死还不赚钱。专业谈判在坐上桌前先写好三张牌：① 理想目标价；② 绝不击穿的底线价；③ 谈不成时的最佳替代方案（BATNA）。\n\n核心纪律只有一条：Give-Get（有给必有换）。对方要降价，就对应缩减交付范围、缩短回款周期或换取公开案例授权。",
+  "body_en": "When a buyer or vendor pushes back on price, anxious builders often slash 20% on impulse—then resent the project for months. Pros set three numbers before walking in: target price, hard walk-away floor, and BATNA (Best Alternative To a Negotiated Agreement).\n\nFollow one iron rule: Give-Get. If the other side wants a lower price, trade it for smaller scope, upfront payment, or a public testimonial.",
+  "key_points": [
+    "上桌前锁死目标价、底线价与谈崩备选（BATNA）",
+    "遵守 Give-Get 原则：绝不做单方面无条件降价",
+    "用范围、账期、排期和案例授权替代纯价格战"
+  ],
+  "key_points_en": [
+    "Lock your target, walk-away floor, and BATNA before negotiations open",
+    "Enforce Give-Get: never grant unilateral price cuts",
+    "Trade scope, payment speed, or case-study rights instead of slashing margins"
+  ],
+  "do_it": {
+    "text": "针对你的项目报价写一份 1 页谈判准备卡：目标价、底线、BATNA 与 3 条 Give-Get 交换筹码。",
+    "produces": "1 页商业谈判底线与筹码清单",
+    "tool": null,
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Draft a 1-page negotiation prep sheet: target price, floor, BATNA, and 3 Give-Get trade chips.",
+    "produces": "1-page BATNA & Give-Get negotiation prep sheet",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请 1 位同伴扮演砍价客户对练 5 分钟，检查你有没有出现无条件让步。",
+    "pass_signal": "记录对练中成功用筹码交换的次数与过早让价的瞬间，修订话术。"
+  },
+  "check_it_en": {
+    "text": "Roleplay a 5-minute price pushback with a peer and count any unilateral concessions.",
+    "pass_signal": "Log successful Give-Get trades and any impulse discounts so you can tighten your script."
+  },
+  "example": {
+    "bad": "客户说“太贵了”，立刻回复“那给您打 7 折吧”",
+    "good": "预算紧张我们可以去掉定制报表模块降 15%，或全款预付享 9 折"
+  },
+  "example_en": {
+    "bad": "Client says 'too expensive' and you immediately reply 'okay, 30% off!'",
+    "good": "To fit your budget we can trim custom reporting for 15% less, or offer 10% off for upfront payment."
+  },
+  "related_cards": [
+    "card-x-price-value-story",
+    "card-s5-supplier-inquiry",
+    "card-x-adult-unit-econ-ledger"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "12",
+    "13"
+  ],
+  "week_ids": [
+    "W10",
+    "W11"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Adult Builder Studio Curriculum",
+    "license": "Original"
+  }
+}

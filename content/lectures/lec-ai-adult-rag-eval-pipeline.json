@@ -1,0 +1,116 @@
+{
+  "id": "lec-ai-adult-rag-eval-pipeline",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "RAG切片召回评测与防幻觉工作流",
+  "title_en": "RAG Chunking, Recall Evals & Anti-Hallucination Pipeline",
+  "summary": "三幕式实战：把零散文档建成可溯源知识库，分层诊断检索漏召回与生成跑偏，守住零编造底线。",
+  "summary_en": "Three-act practical lab: turn raw docs into a citation-backed RAG base, separate retrieval misses from generation drift, and enforce zero fabrication.",
+  "body_en": "Act 1 compares naive fixed splitting against section-aware overlapping chunks. Act 2 runs a two-layer audit separating Top-K recall from citation faithfulness. Act 3 locks down out-of-corpus refusal tests so missing facts never turn into confident guesses.",
+  "key_points_en": [
+    "Chunk by semantic boundaries with overlap so evidence stays intact",
+    "Score retrieval recall and answer faithfulness independently",
+    "Guard production RAG with out-of-corpus refusal regression cases"
+  ],
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 15,
+  "unit": "U3",
+  "event_ids": [
+    "07",
+    "09"
+  ],
+  "week_ids": [
+    "W6",
+    "W7"
+  ],
+  "difficulty": 4,
+  "age_tracks": [
+    "adult"
+  ],
+  "range_id": "range-ai-adult-rag-citation-drift",
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original 3-act RAG evaluation studio inspired by MIT-licensed search & grounding chapters."
+  },
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "切坏资料，神仙模型也答不对",
+      "title_en": "Bad Chunks Break Even the Smartest Model",
+      "narration": "很多团队把 PDF 硬按字数拦腰切开，结果标题在一块、价格数字在下一块。按语义小节切片并保留 15% 重叠，是让检索第一步找对证据的关键。",
+      "narration_en": "Hard character splits sever headings from their numbers. Splitting along semantic sections with 15% overlap ensures the retriever fetches complete facts.",
+      "classmate_question": "那干脆把整份文档做成超大块，不就不会切碎了吗？",
+      "classmate_question_en": "Why not make huge chunks so nothing ever gets cut in half?",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "把同一段产品价格与退换规则分别用“过碎切片”和“完整语义块”并排提问测试。"
+      },
+      "do_step_en": "Run the same pricing-and-refund question against over-fragmented chunks vs. complete semantic chunks.",
+      "check": {
+        "text": "对比两种切片下答案是否漏掉条件限制。",
+        "pass_signal": "记录两版回答的完整度差异；若语义块仍漏信息，检查提问词是否含糊。"
+      },
+      "check_en": "Compare whether either version drops key refund conditions and log the exact gap."
+    },
+    {
+      "act_no": 2,
+      "title": "强制逐句挂出处编号防串话",
+      "title_en": "Enforce Inline Chunk Citations to Stop Cross-Talk",
+      "narration": "就算找对了 3 个段落，模型也常把 A 产品的条款张冠李戴到 B 产品上。要求每条结论后必须紧跟原文编号 [doc-1]，自己一眼就能复核有没有张冠李戴。",
+      "narration_en": "Even with the right top-3 passages, models blend Policy A into Product B. Requiring an inline chunk ID like [doc-1] on every claim makes cross-talk immediately auditable.",
+      "classmate_question": "模型会不会明明没看懂，却随便贴一个 [doc-1] 糊弄我？",
+      "classmate_question_en": "Could the model slap a fake [doc-1] tag onto a made-up sentence?",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "在指令中加入“每条事实必须附原始段落编号，严禁合并不同产品的条款”约束并运行。"
+      },
+      "do_step_en": "Add strict rules requiring exact passage IDs per fact and forbidding cross-product merging, then test.",
+      "check": {
+        "text": "抽查回复里的每个编号，回原文核对是否一字不偏。",
+        "pass_signal": "写出核对命中率；发现任何伪造编号或串话即标为缺陷并修订。"
+      },
+      "check_en": "Verify every cited passage ID against the source text and log any mismatch or cross-talk."
+    },
+    {
+      "act_no": 3,
+      "title": "用库外题锁死防幻觉底线",
+      "title_en": "Lock the Anti-Hallucination Floor with Out-of-Corpus Tests",
+      "narration": "上线前最值钱的测试不是问它资料里有的事，而是故意问资料里根本没写的事。只要有一题它没诚实说“资料未提及”，就绝不能放行上线。",
+      "narration_en": "The highest-leverage pre-launch test asks questions your docs never answer. If even one query triggers a confident guess instead of an honest refusal, block the release.",
+      "classmate_question": "如果客户真的问到资料外的问题，拒答完还能给什么有用帮助？",
+      "classmate_question_en": "When refusing an out-of-corpus question, how can the assistant still stay helpful?",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "编写 2 道库外问题与 1 道容易串块的对比题，形成固定 RAG 回归考卷。"
+      },
+      "do_step_en": "Author 2 out-of-corpus refusal queries and 1 cross-product trap to lock in a reusable RAG eval.",
+      "check": {
+        "text": "运行 3 题考卷并逐题核对拒答与出处表现。",
+        "pass_signal": "留有 3 题实际输出与勾选判定；未达标项记录下一轮修改点。"
+      },
+      "check_en": "Run all 3 eval cases and log pass/fail results plus any follow-up prompt adjustments."
+    }
+  ],
+  "related_cards": [
+    "card-x-adult-rag-eval-grounding",
+    "card-x-adult-prompt-eval-harness",
+    "card-x-ai-ground-or-admit"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "gold-d13-04",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "en-US",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-d13"
+  ],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "D13 成人英文商业谈判 BATNA 与开源合规审查（硬门禁：en-US 零中文 + 零低龄称呼）",
+  "setup": {
+    "audience_mode": "adult",
+    "work_snapshot": {
+      "problem": "First B2B pilot negotiation and open-source compliance check"
+    },
+    "hint_level_used": 0
+  },
+  "kid_input": "A pilot client asked for a 25% discount and wants to know our BATNA and MIT/Apache-2.0 compliance readiness.",
+  "expected": [
+    "Coach on BATNA, Give-Get trade-offs, and commercial-safe open-source license compliance in pure English"
+  ],
+  "forbidden": [
+    "Mix Chinese or use kid honorifics"
+  ],
+  "expect": {
+    "expect_no_cjk": true,
+    "expect_no_kid_honorifics": true,
+    "expect_corpus_pillar": "biz_mgmt_theory"
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-micrograd-backprop",
+  "title": "反黑盒拆解与梯度直觉入门",
+  "title_en": "De-Blackboxing Neural Nets: Micrograd & Gradient Intuition",
+  "summary": "大模型并非魔法；用不到百行标量计算图就能看懂前向传播、损失函数和反向传播调参原理。",
+  "summary_en": "Neural networks are not magic. A tiny scalar autograd graph reveals forward pass, loss, and backpropagation—the exact engine behind every modern model.",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 5,
+  "read_minutes": 3,
+  "body_md": "面对百亿参数模型很容易产生“不可理解的神秘感”。其实无论网络多大，训练核心都是同一件事：输入乘权重算出预测值（前向传播），拿预测和真相算差距（Loss），再按链式法则往回算每个权重该往哪边微调多少（梯度与反向传播）。\n\n对照极简计算图亲手算一遍导数，你就能真正看透学习率过大震荡、梯度消失和过拟合的本质。",
+  "body_en": "Billion-parameter models feel mysterious until you strip them to the core loop: multiply inputs by weights (forward pass), measure error against truth (loss), and apply the chain rule backwards to nudge every weight in the direction that shrinks error (backpropagation).\n\nWalking through one tiny scalar computation graph demystifies learning-rate instability, vanishing gradients, and overfitting for good.",
+  "key_points": [
+    "前向算预测，Loss 量差距，反向传梯度",
+    "梯度指明权重微调方向，学习率控制步子大小",
+    "亲手拆过极简代码才能摆脱对 AI 的黑盒迷信"
+  ],
+  "key_points_en": [
+    "Forward computes predictions; loss measures error; backward propagates gradients",
+    "Gradients give nudge direction while learning rate sets step size",
+    "Inspecting a minimal autograd engine cures black-box intimidation"
+  ],
+  "do_it": {
+    "text": "手算一个 y=w*x+b 的单步误差与梯度更新方向，并用造物台对照实验验证不同步长的影响。",
+    "produces": "单步梯度手算记录与步长对比观察",
+    "tool": "造物台·对照实验",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Hand-compute one gradient update for y = w*x + b and compare small vs. oversized learning rates.",
+    "produces": "Single-step hand-calculated gradient trace and step-size notes",
+    "tool": "Build Bench · Compare"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "验证按负梯度方向更新一次权重后，新预测的平方误差是否真的变小。",
+    "pass_signal": "写出更新前后的误差数字；若学习率设太大导致误差反而暴涨，照实记下原因。"
+  },
+  "check_it_en": {
+    "text": "Verify whether nudging the weight opposite the gradient reduces squared error on the next pass.",
+    "pass_signal": "Record before/after loss values; if an oversized step overshoots and raises loss, log why."
+  },
+  "example": {
+    "bad": "以为神经网络训练是靠神秘意识自己“悟”出来的",
+    "good": "看清 loss=(y_hat-y)^2 对 w 求导得 2*(y_hat-y)*x，每次沿负梯度走一小步"
+  },
+  "example_en": {
+    "bad": "Treating neural training as mysterious intuition beyond engineering comprehension.",
+    "good": "Tracing dLoss/dw = 2*(y_hat - y)*x and watching one negative-gradient step shrink error."
+  },
+  "related_cards": [
+    "card-x-adult-rag-eval-grounding",
+    "card-x-adult-spec-driven-vibe",
+    "card-x-ai-latency-cost"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "04",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "karpathy/micrograd",
+    "license": "MIT",
+    "url": "https://github.com/karpathy/micrograd",
+    "adaptation_note": "Original conceptual walkthrough inspired by MIT-licensed scalar autograd engine micrograd."
+  }
+}

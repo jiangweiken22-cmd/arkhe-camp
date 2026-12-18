@@ -88,5 +88,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Mapping Meaning in 2D Star Space: Embeddings Explained",
+  "summary_en": "3-act lab on semantic embeddings: see how AI groups similar meanings across different words and why context prevents polysemy mix-ups.",
+  "body_en": "Act 1 plots sentences as coordinates where similar meanings cluster even without shared keywords. Act 2 explores vector direction analogies. Act 3 shows why short ambiguous words need full sentence context to land accurately.",
+  "key_points_en": [
+    "Embeddings encode meaning as spatial proximity, not exact word match",
+    "Semantic directions capture reusable analogies across domains",
+    "Preserve surrounding context so ambiguous words embed accurately"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original embeddings studio inspired by MIT vector-search fundamentals."
+  }
 }

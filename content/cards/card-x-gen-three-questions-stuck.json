@@ -73,5 +73,17 @@
   ],
   "stuck_point_ids": [
     "s1-no-ideas"
-  ]
+  ],
+  "title_en": "Stuck? Write Three Specific Lines Before Asking",
+  "summary_en": "Replace 'I'm stuck!' with three crisp lines: what you tried, what went wrong, and your best guess why.",
+  "body_en": "Saying 'help, it doesn't work' forces mentors or AI to guess blindly. After 5 minutes stuck, write three lines: (1) exact step you tried, (2) exact error or friction seen, (3) your hypothesis why. Often line 3 unlocks the fix yourself.",
+  "key_points_en": [
+    "Before asking for help, write: Tried, Observed, Hypothesis",
+    "Turn vague frustration into one pinpointable question",
+    "Structured questions get 3x sharper guidance on the first reply"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

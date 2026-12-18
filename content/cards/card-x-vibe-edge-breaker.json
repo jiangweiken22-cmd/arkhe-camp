@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Four Stress Tests to Try Breaking Your Own App",
+  "summary_en": "Don't just click the happy path—attack your app with empty submits, 100-char strings, negative numbers, and rapid clicks first.",
+  "body_en": "Real users break polite prototypes in minutes. Run four destructive checks before launch: (1) empty form submit, (2) 100-character overflow text, (3) zero/negative/letter numbers, and (4) 5 rapid checkout clicks in 1 second. Turn every bug found into a permanent test.",
+  "key_points_en": [
+    "Happy-path clicks hide real-world crashes—play adversarial tester",
+    "Test four classics: empty input, long strings, bad numbers, rapid clicks",
+    "Convert every discovered edge bug into a permanent regression check"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

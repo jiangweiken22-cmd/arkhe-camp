@@ -87,5 +87,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Give Your AI an Open-Book Library (RAG Basics)",
+  "summary_en": "3-act lab on Retrieval-Augmented Generation: retrieve only the top matching notes, cite sources, and admit when the library has no answer.",
+  "body_en": "Act 1 shows why closed-book LLMs hallucinate private campus facts. Act 2 retrieves just the 2–3 most relevant passages instead of dumping 50 pages. Act 3 pairs source citations with honest out-of-library refusals.",
+  "key_points_en": [
+    "Private facts require open-book retrieval—never closed-book guessing",
+    "Fetch only top relevant snippets so attention stays sharp",
+    "Cite matched passages and refuse cleanly when notes lack the answer"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original open-book RAG lab inspired by MIT search & grounding lessons."
+  }
 }

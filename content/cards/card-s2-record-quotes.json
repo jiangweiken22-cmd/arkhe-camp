@@ -69,5 +69,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Capture Exact Quotes, Never Paraphrased Summaries",
+  "summary_en": "'He felt rushed' is your summary, not proof; record audio or copy exact words with context so evidence holds up.",
+  "body_en": "Summaries lose the sharpest clues. Compare 'he hates mornings' against the real quote: 'Last Thursday I waited 25 minutes because the person ahead lost their meal card.' Record with permission or write word-for-word, then read it back to confirm accuracy.",
+  "key_points_en": [
+    "Your summary is interpretation; verbatim quotes are evidence",
+    "Keep exact dates, events, and context intact inside quotes",
+    "Read quotes back briefly to verify you captured their exact meaning"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

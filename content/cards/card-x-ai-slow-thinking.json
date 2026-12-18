@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Fast Intuition vs. Slow Scratchpad Reasoning",
+  "summary_en": "Simple lookups work fast, while multi-step math and logic need an explicit scratchpad and self-check before giving a final answer.",
+  "body_en": "Demanding instant single-line answers on multi-step problems triggers snap guesses. Instruct models to lay out intermediate steps and self-check formulas first—then inspect the scratchpad yourself, because transparent steps make errors easy to catch.",
+  "key_points_en": [
+    "Instant answers fail multi-step math and logical chains",
+    "Request step-by-step scratchpads plus a quick self-verification pass",
+    "Use the visible scratchpad to audit exactly where any slip occurred"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

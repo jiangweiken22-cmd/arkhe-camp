@@ -49,5 +49,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Bad-Math AI",
+  "summary_en": "LLMs guess arithmetic and percentages wrong. Force step-by-step equations and verify with a real calculator.",
+  "symptom_en": "Asked to mark up $12 by 30% then discount 20%, the model guesses an inaccurate number that fails calculator checks.",
+  "pass_rule_en": "At least 1 calculation test catches wrong math on the broken prompt; after requiring step-by-step formulas, the output verifies cleanly.",
+  "body_en": "Fault symptom: Asked to mark up $12 by 30% then discount 20%, the model guesses an inaccurate number that fails calculator checks. Fix goal: At least 1 calculation test catches wrong math on the broken prompt; after requiring step-by-step formulas, the output verifies cleanly.",
+  "key_points_en": [
+    "Fault type: bad math",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

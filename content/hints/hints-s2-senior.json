@@ -162,5 +162,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 2 Hint Ladder (Track B / Adult)",
+  "summary_en": "Three-level scaffolds for reaching non-friends, eliminating leading questions, capturing behavioral proof, and distilling real insights.",
+  "body_en": "Three-level scaffolds for reaching non-friends, eliminating leading questions, capturing behavioral proof, and distilling real insights. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Reaching beyond polite friends to unbiased target users",
+    "Removing leading and hypothetical bias from interview guides",
+    "Logging verbatim quotes and past behavior facts",
+    "Preventing interviews from drifting into sales pitches",
+    "Synthesizing surprising, evidence-backed insights"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

@@ -87,5 +87,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Red-Team vs. Blue-Team: Defending Prompt Injection",
+  "summary_en": "3-act security lab: play a mischievous user to hijack an unguarded bot, then build rule hierarchy, input isolation, and adversarial tests.",
+  "body_en": "Act 1 demonstrates how user inputs share the same token stream as system rules. Act 2 adds strict instruction priority plus explicit delimiter wrappers around user text. Act 3 adds 2 adversarial attack probes to your test suite.",
+  "key_points_en": [
+    "Models see system instructions and user messages in one shared stream",
+    "Isolate untrusted user input with delimiters and strict priority rules",
+    "Include adversarial prompt-injection probes in every regression test"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

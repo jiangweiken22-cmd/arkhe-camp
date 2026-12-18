@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Real Pain Shows Up in Actions, Not Words",
+  "summary_en": "Casual grumbling is cheap; real pain means someone already spent time, cash, or a clumsy workaround on it.",
+  "body_en": "Ask anyone 'is that annoying?' and they will nod politely. Real pain leaves tracks: wasted minutes, money spent, or duct-taped workarounds they already tried. Replace feeling questions with 'What did you do last time that happened?'",
+  "key_points_en": [
+    "Asking 'is it annoying?' only collects polite nods",
+    "Real pain shows up as spent time, spent cash, or workarounds",
+    "Swap opinion questions for 'How did you handle it last time?'"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

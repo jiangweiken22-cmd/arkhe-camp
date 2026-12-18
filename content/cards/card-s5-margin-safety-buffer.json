@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s5-margin-safety-buffer",
+  "title": "留出退换与损耗毛利垫",
+  "title_en": "Build a Margin Buffer for Waste and Returns",
+  "summary": "纸面毛利不等于到手利润；提前预留 15% 损耗与退换缓冲，才不会被偶发差错打穿账本。",
+  "summary_en": "Paper margin is not cash in hand. Reserve a 15% buffer for defects, refunds, and waste so surprises never sink your ledger.",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "做 10 份样品常有 1 份印歪、摔坏或临时被退单。如果卖价只比材料费高一块钱，一次小失误就把前几单赚的钱全赔光。\n\n算成本时先把总材料费乘以 1.15 当成“含损耗真实成本”，再看每单还能剩下多少安全垫。",
+  "body_en": "When you make 10 units, at least one often gets smudged, broken, or returned. If your price barely clears raw material costs, one tiny mistake wipes out the profit from several sales.\n\nMultiply your raw unit cost by 1.15 to get your real waste-adjusted cost before locking in a selling price.",
+  "key_points": [
+    "纸面利润没算坏件和退换",
+    "成本先乘 1.15 留出损耗安全垫",
+    "安全垫太薄时先降料耗或调定价"
+  ],
+  "key_points_en": [
+    "Raw unit math ignores defects, reprints, and refunds",
+    "Multiply material cost by 1.15 for a realistic safety cushion",
+    "If the buffer looks thin, trim waste or rethink your price"
+  ],
+  "do_it": {
+    "text": "给你的单件成本加上 15% 损耗和 1 笔退单预备金，重算单件净毛利。",
+    "produces": "含损耗前后的单件毛利对照数字",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Add a 15% defect buffer and one refund reserve to your unit cost, then recalculate net margin per sale.",
+    "produces": "Before-and-after unit margin comparison",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "按“每 10 单坏 1 单”复算整批 10 单的总盈亏。",
+    "pass_signal": "写出 10 单含损耗后的真实盈亏数字；若变负，照实写清调价或减料方案。"
+  },
+  "check_it_en": {
+    "text": "Recalculate a 10-unit batch assuming 1 unit is wasted or refunded.",
+    "pass_signal": "Record the actual 10-unit profit or loss; if negative, note how you will cut cost or adjust price."
+  },
+  "example": {
+    "bad": "材料 4 元卖 5 元，卖 10 份稳赚 10 元",
+    "good": "按 10 份坏 1 份算，总成本 44 元卖 9 份收 45 元，安全垫太薄必须优化"
+  },
+  "example_en": {
+    "bad": "Materials cost $4, I sell for $5, so 10 units guarantees $10 profit.",
+    "good": "If 1 in 10 fails, 10 units cost $44 and 9 sales earn $45—way too thin, so I need a healthier buffer."
+  },
+  "related_cards": [
+    "card-s5-hidden-costs",
+    "card-s5-stall-ledger",
+    "card-s5-fixed-vs-variable"
+  ],
+  "unit": "B4",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Business Curriculum",
+    "license": "Original"
+  }
+}

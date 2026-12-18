@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Generator vs. Discriminator: Adversarial Self-Improvement",
+  "summary_en": "GANs pair a Forger against a Detective—mutual rivalry pushes both to extreme sharpness, a mindset you can borrow for reviews.",
+  "body_en": "In Generative Adversarial Networks, a Generator creates synthetic samples while a Discriminator hunts fakes across thousands of rounds until realism soars. Borrow this red-team vs. blue-team loop: assign an explicit 'Flaw Hunter' pass to attack your prototype before Demo Day.",
+  "key_points_en": [
+    "Adversarial training sharpens output through Generator vs. Discriminator rivalry",
+    "Explains why modern synthetic media can fool casual inspection",
+    "Borrow red-team critique passes to strengthen prototypes and pitches"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

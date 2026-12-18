@@ -64,5 +64,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "MCP: The USB-C Standard Plug for Agent Tools",
+  "summary_en": "Model Context Protocol standardizes how agents safely connect to files, calendars, and databases with clear read/write permissions.",
+  "body_en": "Instead of writing custom glue code for every model-tool pair, MCP exposes standardized tool schemas, typed inputs, and structured errors—like USB-C for AI. Pair it with least-privilege tiers: read-only lookups auto-run, while writes or external sends require human sign-off.",
+  "key_points_en": [
+    "MCP standardizes tool discovery and invocation across models",
+    "Clear parameter schemas and explicit error codes keep calls reliable",
+    "Separate auto-approved read tools from human-gated write tools"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ai-agents-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "adaptation_note": "Original MCP architecture explainer aligned with MIT AI Agents curriculum."
+  }
 }

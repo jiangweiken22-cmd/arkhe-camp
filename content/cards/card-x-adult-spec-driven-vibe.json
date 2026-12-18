@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-spec-driven-vibe",
+  "title": "Spec-First规格驱动开发",
+  "title_en": "Spec-First Vibe Coding & Anti-Black-Box Audit",
+  "summary": "先写清接口契约、状态边界和验收测试再让 AI 写代码，每次只推进一个小切片并逐行审计。",
+  "summary_en": "Write data contracts, edge states, and acceptance tests before letting AI generate code. Ship one vertical slice at a time and audit every diff.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "成人用 AI 编程最常见的陷阱是一口气生成两千行“能跑但没人敢改”的黑盒代码。工程化 Vibe Coding 要求先写一页轻量规格（数据契约、成功/空态/报错三态、安全边界和验收命令），再让模型按垂直切片增量实现。\n\n每合并一次改动，都用代码透视或测试跑通，绝不把看不懂的逻辑带进主分支。",
+  "body_en": "The biggest trap in AI-assisted coding is generating 2,000 lines of fragile black-box code nobody dares maintain. Spec-First engineering writes a crisp 1-page contract first—data types, happy/empty/error states, security boundaries, and verification commands—then builds one vertical slice at a time.\n\nNever merge code you cannot explain or test.",
+  "key_points": [
+    "先写契约与三态规格，再生成实现代码",
+    "按单功能垂直切片提交，便于回滚和排错",
+    "每次改动必须跑类型检查、单测与安全抽检"
+  ],
+  "key_points_en": [
+    "Define contracts and empty/loading/error states before codegen",
+    "Commit small vertical slices so rollbacks stay painless",
+    "Run typecheck, unit tests, and security checks on every diff"
+  ],
+  "do_it": {
+    "text": "为你当前原型补写一份含数据结构、三态和 2 条边界测试的 1 页微规格并跑一次透视检查。",
+    "produces": "1 页工程微规格书与代码透视检查记录",
+    "tool": "造物台·造原型",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Write a 1-page micro-spec (schema, UI states, 2 edge tests) for your prototype and run a Code X-Ray audit.",
+    "produces": "1-page micro-spec and Code X-Ray audit note",
+    "tool": "Build Bench · Prototype"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "核对生成代码是否存在硬编码密钥、死按钮或未处理的空态报错。",
+    "pass_signal": "留有代码审计与边界测试结果；若发现任何安全告警，照实记录并修复。"
+  },
+  "check_it_en": {
+    "text": "Inspect the generated code for hardcoded secrets, dead buttons, or unhandled empty states.",
+    "pass_signal": "Save your audit and edge-test log; fix and document any security or UI-state warnings."
+  },
+  "example": {
+    "bad": "一句话让 AI “帮我做一个完整预约系统”，生成完直接部署",
+    "good": "先定预约字段、重复提交防抖和空列表提示，再生成并跑通边界验证"
+  },
+  "example_en": {
+    "bad": "Prompting 'build me a complete booking app' and deploying the raw dump.",
+    "good": "Specifying booking fields, double-click debounce, and empty states before generating and testing."
+  },
+  "related_cards": [
+    "card-x-adult-micrograd-backprop",
+    "card-x-adult-prompt-eval-harness",
+    "card-x-adult-ip-data-compliance"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W4",
+    "W5"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/AI-For-Beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/AI-For-Beginners",
+    "adaptation_note": "Original software-engineering workflow inspired by MIT-licensed reproducible AI engineering practices."
+  }
+}

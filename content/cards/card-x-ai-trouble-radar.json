@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Run a Pain-Check Audit on Your Top 3 Ideas",
+  "summary_en": "Feed your 3 candidate frustrations to AI as a skeptical coach questioning frequency and real cost—then verify in the field.",
+  "body_en": "Paste your three candidate problems and ask AI to challenge how often each occurs and whether anyone has paid time or money to cope. Use its toughest critiques as field-check clues—remembering AI cannot see your real neighborhood.",
+  "key_points_en": [
+    "Prompt AI to grill frequency and real cost on candidate pains",
+    "Treat AI critiques as field-verification leads, never final verdicts",
+    "Confirm every surviving pain directly with real-world observation"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

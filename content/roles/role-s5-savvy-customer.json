@@ -289,7 +289,7 @@
       "interested": "行，这个价我觉得值，就它了。"
     }
   },
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -304,5 +304,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Savvy Customer",
+  "summary_en": "Hold your ground against price pushback by probing substitutes and value before discounting.",
+  "skill_en": "Resist knee-jerk discounting; uncover what value the buyer cares about and close a sustainable price.",
+  "body_en": "A budget-conscious real payer who compares your offer to cheap supermarket substitutes and pushes back immediately on price—yet will pay fairly when a real headache is solved. Ask what they spend today and what matters most before negotiating.",
+  "key_points_en": [
+    "Never slash price the second a buyer says 'too expensive'",
+    "Ask what substitute they currently pay for and what annoys them about it",
+    "Anchor your price on saved time, hassle, or concrete value"
+  ],
+  "public_profile_en": {
+    "one_liner": "A sharp buyer who compares against cheap substitutes and negotiates hard, yet pays when real pain is solved.",
+    "opening_line": "I saw your intro—looks interesting. How much are you asking? Fair warning: if it's pricey I'll just grab a cheap store alternative.",
+    "kid_goal": "Don't drop your price on reflex! Uncover their current substitute cost and top value driver to close a profitable deal."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

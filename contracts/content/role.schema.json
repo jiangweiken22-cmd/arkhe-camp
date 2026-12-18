@@ -54,6 +54,22 @@
     "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
     "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
     "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "skill_en": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "public_profile_en": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["one_liner", "opening_line", "kid_goal"],
+      "properties": {
+        "one_liner": { "type": "string", "minLength": 1, "maxLength": 360 },
+        "opening_line": { "type": "string", "minLength": 1, "maxLength": 420 },
+        "kid_goal": { "type": "string", "minLength": 1, "maxLength": 360 }
+      }
+    },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" },
     "skill": { "type": "string", "minLength": 1, "maxLength": 80 },
     "public_profile": {
       "type": "object",

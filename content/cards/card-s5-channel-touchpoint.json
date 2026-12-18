@@ -62,5 +62,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Place Channels Right Where the Pain Strikes",
+  "summary_en": "Skip vague 'online + offline marketing'—pinpoint the exact time, place, and 5-second action where users feel the pain.",
+  "body_en": "Great products die invisibly when placed in the wrong spot. Effective channels intercept pain at the exact second it happens—like placing an umbrella rack right beside the rainy school exit. Pick one concrete spot to test this week and log pass → stop → try rates.",
+  "key_points_en": [
+    "Intercept users at the exact time and place pain occurs",
+    "Replace vague marketing slogans with one testable physical/digital spot",
+    "Measure real Pass → Stop → Try funnel numbers"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-prep-30s-speak",
+  "title": "30秒观点表达：结论-理由-例子",
+  "title_en": "30-Second Structured Speaking: Point, Reason, Proof",
+  "summary": "发言不绕圈：先亮一句结论，再给一条理由，最后补一个亲眼见过的真实小例子。",
+  "summary_en": "Stop rambling in discussions: lead with one crisp takeaway, give one core reason, and back it with one real-world example in 30 seconds.",
+  "domain": "aesthetics",
+  "strand": "main",
+  "stations": [
+    1,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "很多人一开口先铺垫两分钟背景，听众还没听到重点就走神了。\n\n练习三步表达法（结论 → 理由 → 例子）：先说你最核心的一句话判断，再说为什么，最后甩一个具体人物或数字例子收尾。",
+  "body_en": "Many speakers spend two minutes on backstory before reaching the point, losing the room halfway.\n\nPractice Point → Reason → Proof: open with your main claim in one sentence, explain why in one sentence, and anchor it with one concrete person or number.",
+  "key_points": [
+    "第一句先亮结论，别把重点藏在最后",
+    "一条硬理由胜过五条泛泛而谈",
+    "用亲眼见过的真人小例子让听众秒懂"
+  ],
+  "key_points_en": [
+    "Open with the takeaway instead of burying it at the end",
+    "One sharp reason beats five vague points",
+    "Close with a real-world example listeners can picture instantly"
+  ],
+  "do_it": {
+    "text": "围绕你的项目核心价值写一段 30 秒口播稿（严格按结论-理由-例子三句）。",
+    "produces": "三句式 30 秒结构化表达稿",
+    "tool": null,
+    "minutes": 8
+  },
+  "do_it_en": {
+    "text": "Draft a 30-second spoken pitch for your project using exactly three parts: Point, Reason, and Proof.",
+    "produces": "30-second Point-Reason-Proof script",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "大声念给 1 位同伴听，问他最记住哪一句话。",
+    "pass_signal": "记下对方复述的那句话；如果对方没抓住你的第一句结论，缩短开头再念。"
+  },
+  "check_it_en": {
+    "text": "Read your 30-second pitch aloud to a peer and ask what single line stuck with them.",
+    "pass_signal": "Note what they recalled; if they missed your opening point, trim the first sentence and retry."
+  },
+  "example": {
+    "bad": "其实我们一开始想了好多点子，后来开会讨论了半天……",
+    "good": "我们做校门雨伞互助架，因为上周暴雨 8 位同学忘带伞淋湿，试摆两天借出 11 次"
+  },
+  "example_en": {
+    "bad": "So we had a bunch of ideas at first and talked for a long time...",
+    "good": "We built a school-gate umbrella rack because 8 classmates got soaked last Tuesday, and 11 borrowed umbrellas in two trial days."
+  },
+  "related_cards": [
+    "card-s6-one-minute-story",
+    "card-x-opening-hook",
+    "card-s2-interview-flow"
+  ],
+  "unit": "G2",
+  "event_ids": [
+    "03",
+    "14"
+  ],
+  "week_ids": [
+    "W2",
+    "W11"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Communication Playbook",
+    "license": "Original"
+  }
+}

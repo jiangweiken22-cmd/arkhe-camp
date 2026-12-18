@@ -68,5 +68,17 @@
   ],
   "stuck_point_ids": [
     "s2-who-to-ask"
-  ]
+  ],
+  "title_en": "Ask for Consent Before Recording or Snapping Photos",
+  "summary_en": "Take 10 seconds before hitting record to explain purpose, anonymity, and opt-out rights—protecting interviewee trust.",
+  "body_en": "Verbatim audio and trial photos are priceless proof only when collected with informed consent. Spend 10 seconds upfront explaining: notes are only for improving the project, real names and faces stay hidden, and they can pause or switch to pen-and-paper anytime.",
+  "key_points_en": [
+    "State purpose, audience, and anonymization before pressing record",
+    "Make opting out or switching to written notes effortless",
+    "Blur faces and identifying details before public showcase"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

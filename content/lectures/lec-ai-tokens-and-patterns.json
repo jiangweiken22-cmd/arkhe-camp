@@ -86,5 +86,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Token Pieces & Probability Chains: How AI Reads Text",
+  "summary_en": "3-act demystification lab covering subword tokenization, probabilistic continuation, and why specific openings steer outputs dramatically.",
+  "body_en": "Act 1 reveals how models slice text into subword tokens and predict the next piece. Act 2 shows vague openings drifting into clichés while concrete openings steer sharply. Act 3 puts you in the director's chair using constraints and examples.",
+  "key_points_en": [
+    "LLMs process subword tokens—not whole meanings—via probability chains",
+    "Vague starting prompts drift toward generic internet clichés",
+    "Front-load audience, constraints, and examples to steer continuation"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original tokenization lab inspired by Apache-2.0 BPE tokenizer modules."
+  }
 }

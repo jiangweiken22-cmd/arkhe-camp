@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "An MRI for LLMs: Mechanistic Interpretability",
+  "summary_en": "Researchers probe inside neural networks like brain MRIs, discovering structured concept circuits behind honesty, safety, or flattery.",
+  "body_en": "Instead of leaving neural nets as total black boxes, mechanistic interpretability maps internal 'feature circuits' linked to real concepts—from famous landmarks to code bugs or sycophancy. As a builder, pair that awareness with adversarial probe tests to verify real behavior beyond surface politeness.",
+  "key_points_en": [
+    "Mechanistic interpretability locates human-readable concept circuits inside models",
+    "Steering internal features proves concepts exist in structured directions",
+    "Use adversarial probe tests externally to uncover hidden model tendencies"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

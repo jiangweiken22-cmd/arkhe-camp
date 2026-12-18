@@ -92,5 +92,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "What Frontier AI Is Changing Right Now",
+  "summary_en": "3-act panorama turning frontier breakthroughs—agents, multimodal perception, and edge models—into grounded local projects.",
+  "body_en": "Act 1 tours modern agents, multimodal vision/audio, and compact offline models. Act 2 shrinks big headlines into weekend campus prototypes. Act 3 highlights the three durable human strengths: problem spotting, taste, and real-world trust.",
+  "key_points_en": [
+    "Modern AI extends beyond chat into tools, perception, and reasoning",
+    "Borrow frontier ideas to solve modest, concrete local problems",
+    "Problem taste, simplification, and human trust grow more valuable as generation gets cheap"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

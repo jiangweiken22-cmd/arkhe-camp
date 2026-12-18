@@ -88,5 +88,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "From Static Noise to Artwork: How Diffusion Works",
+  "summary_en": "3-act visual lab explaining iterative denoising, clear visual direction, and strict integrity between concept art and real proof.",
+  "body_en": "Act 1 visualizes diffusion models erasing random noise step by step under text guidance. Act 2 trains concrete art-direction prompts (subject, angle, lighting, exclusions). Act 3 distinguishes creative posters from real-world documentary photos.",
+  "key_points_en": [
+    "Diffusion builds images iteratively from noise—rough layout first, details last",
+    "Specific composition, lighting, and negative constraints boost output quality",
+    "Keep synthetic concept visuals strictly separate from real user evidence"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original visual-generation lesson inspired by MIT image-generation chapters."
+  }
 }

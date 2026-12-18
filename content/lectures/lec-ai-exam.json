@@ -80,5 +80,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write an Exam for Your Own AI",
+  "summary_en": "Test every AI tool you build with a fixed 3-question suite including one mandatory refusal case, then re-run before and after edits.",
+  "body_en": "Act 1 creates 3 concrete input-expected pairs. Act 2 adds a mandatory out-of-scope refusal trap to expose guessing. Act 3 re-runs the exact same suite after prompt edits to prove measurable progress.",
+  "key_points_en": [
+    "One lucky chat reply never proves reliability",
+    "Every eval suite needs at least one out-of-scope refusal test",
+    "Compare before/after scores on the exact same frozen test set"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

@@ -79,5 +79,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Tool Calling & Three-Step Error Debugging",
+  "summary_en": "Teach AI to use external tools cleanly by specifying Name, Parameters, and Trigger—and debug failures in 3 calm steps.",
+  "body_en": "Act 1 writes clear tool cards with name, typed arguments, and trigger rules. Act 2 adds 'ask if an argument is unclear—never guess'. Act 3 debugs errors systematically: check parameters, check tool name, then check whether the tool fits.",
+  "key_points_en": [
+    "Every tool spec needs Name, Typed Parameters, and When-to-Use",
+    "Instruct the model to ask rather than fabricate missing tool arguments",
+    "Debug tool errors in order: parameters → name → trigger fit"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/agents-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/agents-course",
+    "adaptation_note": "Original tool-use drill aligned with Apache-2.0 function-calling basics."
+  }
 }

@@ -121,5 +121,20 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Problem Statement & Vision Canvas",
+  "summary_en": "Lock onto one frequent, costly real-world problem with a clear statement, one-line vision, and Why Now proof.",
+  "intro_en": "Lock onto one frequent, costly real-world problem with a clear statement, one-line vision, and Why Now proof.",
+  "body_en": "Capture candidate pains, narrow to a solution-free problem statement, define a sharp one-line vision, explain why now, and attach initial field evidence.",
+  "key_points_en": [
+    "Candidate Problems",
+    "Problem Statement",
+    "One Line Vision",
+    "Why Now",
+    "Field Observations"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

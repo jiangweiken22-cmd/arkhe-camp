@@ -88,5 +88,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How Agents Improve Safely: Human-in-the-Loop RSI Flywheel",
+  "summary_en": "3-act lab on Recursive Self-Improvement: harvest structured failure logs, enforce before/after golden regression gates, and reject hype.",
+  "body_en": "Act 1 turns real run failures into structured diagnostic notes instead of blind self-edits. Act 2 enforces before/after golden eval gates—zero regressions allowed. Act 3 strips away buzzword hype in favor of verifiable mechanism and test metrics.",
+  "key_points_en": [
+    "Safe self-improvement starts from structured real failure telemetry",
+    "Gate every rule upgrade on before/after golden regression suites",
+    "Prove value with real mechanisms and test scores—never wrapper hype"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

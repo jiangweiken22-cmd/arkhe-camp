@@ -68,5 +68,17 @@
   ],
   "stuck_point_ids": [
     "s5-missing-costs"
-  ]
+  ],
+  "title_en": "Draw Your Stop-Loss Lines Before Spending",
+  "summary_en": "While calm, lock numeric stop-loss triggers for cash, time, and refund rate—plus the exact exit or pivot action.",
+  "body_en": "Sunk costs cloud judgment once money and effort pile up. Write three firm triggers before starting: max cash loss, max zero-traction weeks, and max refund/complaint rate—paired with exact pre-agreed actions (pause, re-interview, or wind down).",
+  "key_points_en": [
+    "Lock cash, time, and quality/refund caps before spending",
+    "Pair every trigger with a concrete pause, pivot, or exit action",
+    "Share your stop-loss lines with a mentor or peer to stay honest"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

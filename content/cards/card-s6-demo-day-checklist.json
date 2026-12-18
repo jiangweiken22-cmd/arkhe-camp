@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s6-demo-day-checklist",
+  "title": "发布日现场演练与防翻车",
+  "title_en": "Demo Day Rehearsal and Fail-Safe Checklist",
+  "summary": "现场演示最怕断网、超时和找不到文件；提前备好离线录屏与 30 秒急救台词。",
+  "summary_en": "Live demos fail from Wi-Fi drops, broken links, or running over time. Always rehearse with an offline backup video and a 30-second recovery script.",
+  "domain": "aesthetics",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "再好的作品，一旦上台打不开网页或讲到一半超时响铃，观众就记不住你的重点。\n\n发布前做三件事：计时彩排两遍、给关键页面录 20 秒离线备用视频、把实物或打印证据摆在手边。",
+  "body_en": "Even a brilliant project loses the room if Wi-Fi drops or the timer buzzes mid-sentence.\n\nBefore Demo Day, run three checks: rehearse twice on a stopwatch, record a 20-second offline backup clip, and keep your printed proof or physical prototype within arm's reach.",
+  "key_points": [
+    "上台前至少用秒表完整彩排两遍",
+    "永远准备离线录屏防止现场断网",
+    "前 15 秒先亮出核心问题和真实证据"
+  ],
+  "key_points_en": [
+    "Run at least two timed rehearsals before going live",
+    "Keep an offline screen recording ready in case Wi-Fi drops",
+    "Lead with the core problem and real evidence in the first 15 seconds"
+  ],
+  "do_it": {
+    "text": "用手机录一段 20 秒离线演示备用视频，并按秒表完整彩排一遍路演。",
+    "produces": "20 秒离线演示视频与彩排用时记录",
+    "tool": null,
+    "minutes": 12
+  },
+  "do_it_en": {
+    "text": "Record a 20-second offline demo clip and do one full stopwatch rehearsal of your pitch.",
+    "produces": "20-second offline backup clip and timed run log",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请 1 位同伴或家人按正式时长给你掐表并挑出最卡壳的一句。",
+    "pass_signal": "记下实际用时与对方指出的 1 处听不清/卡壳点；若超时，写出删减哪一段。"
+  },
+  "check_it_en": {
+    "text": "Have a peer or family member time your rehearsal and flag the single muddiest moment.",
+    "pass_signal": "Log your exact duration and one unclear line; if over time, note which section you cut."
+  },
+  "example": {
+    "bad": "上台现找浏览器标签页，断网后站着干等 1 分钟",
+    "good": "提前开好离线备用演示页，10 秒切回继续讲真人试用数据"
+  },
+  "example_en": {
+    "bad": "Hunting through browser tabs on stage and freezing when Wi-Fi fails.",
+    "good": "Switching to the offline backup clip in 5 seconds and staying calm on your real-user proof."
+  },
+  "related_cards": [
+    "card-s6-one-minute-story",
+    "card-s6-three-minute-structure",
+    "card-s6-evidence-in-pitch"
+  ],
+  "unit": "B7",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Launch Playbook",
+    "license": "Original"
+  }
+}

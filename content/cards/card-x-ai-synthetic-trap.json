@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Model Collapse: Why AI Eating Its Own Data Gets Dumber",
+  "summary_en": "Training models repeatedly on synthetic AI text erodes nuance into bland clichés—making firsthand human evidence irreplaceable.",
+  "body_en": "Like photocopying a photocopy ten times, feeding AI-generated interviews into AI analysis produces smooth, empty castles in the air (Model Collapse). In an ocean of synthetic copy, your firsthand playground, street, and customer quotes are pure fresh water.",
+  "key_points_en": [
+    "Recursive synthetic data erases nuance and collapses into bland clichés",
+    "Generating fake user interviews amplifies self-deception",
+    "Firsthand human observations and quotes are your rarest asset"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

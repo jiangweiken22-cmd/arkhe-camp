@@ -66,5 +66,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Cluster User Quotes with AI—Then Judge Insights Yourself",
+  "summary_en": "Let AI group verbatim quotes by theme to surface repeats, while you audit counts and decide which pattern truly matters.",
+  "body_en": "AI excels at clustering 20 messy quotes into themes so recurring phrases stand out. Yet AI often overrates eloquent one-off quotes. Verify every cluster holds at least 2 distinct interviewees, remove misfiled lines, and judge true impact yourself.",
+  "key_points_en": [
+    "Use AI clustering to spot recurring themes faster",
+    "Eloquent wording never equals strategic importance",
+    "Audit every cluster to confirm 2+ distinct interviewees support it"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

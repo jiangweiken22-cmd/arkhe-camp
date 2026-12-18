@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Cut Half Your Features Before Building",
+  "summary_en": "A prototype is not a finished suite—keep only the single core action needed to test your Station 2 insight.",
+  "body_en": "Prototypes exist to test one clear question, not to ship an all-in-one platform. Strip down to one essential action and park every extra wish on an explicit 'Not Building Yet' list. Fewer distractions yield crystal-clear feedback.",
+  "key_points_en": [
+    "Test one core insight instead of building a bloated bundle",
+    "Keep a single primary user action front and center",
+    "Park tempting extras on an explicit 'Out of Scope' list"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

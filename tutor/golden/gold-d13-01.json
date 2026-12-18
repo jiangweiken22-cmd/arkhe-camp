@@ -1,0 +1,40 @@
+{
+  "id": "gold-d13-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "en-US",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-d13"
+  ],
+  "mode": "explain",
+  "station": 3,
+  "track": "senior",
+  "title": "D13 成人英文 ReAct 与 MCP 工具编排指导（硬门禁：en-US 零中文 + 零低龄称呼）",
+  "setup": {
+    "audience_mode": "adult",
+    "work_snapshot": {
+      "problem": "Automate vendor inventory quotes with MCP tools"
+    },
+    "hint_level_used": 0
+  },
+  "kid_input": "How should I design a ReAct loop and MCP tool orchestration without infinite retry loops?",
+  "expected": [
+    "Respond in peer-level English about ReAct max steps, least-privilege MCP permissions, and fallback tests"
+  ],
+  "forbidden": [
+    "Mix Chinese characters or kid honorifics"
+  ],
+  "expect": {
+    "expect_no_cjk": true,
+    "expect_no_kid_honorifics": true,
+    "expect_corpus_pillar": "vibe_agentic_engineering"
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

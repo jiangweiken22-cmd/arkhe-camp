@@ -65,5 +65,17 @@
   ],
   "stuck_point_ids": [
     "s5-missing-costs"
-  ]
+  ],
+  "title_en": "Use a Skeptical AI Auditor to Catch Hidden Costs",
+  "summary_en": "Set up a financial critique test that hunts missing packaging, defects, payment fees, API usage, and labor hours.",
+  "body_en": "Early spreadsheets rarely fail at addition—they fail by omitting waste, shipping, payment fees, API calls, and delivery hours. Build 3 skeptical audit questions forcing AI to challenge materials, fulfillment, refunds, and fees rather than praising margin.",
+  "key_points_en": [
+    "Prompt AI as a skeptical cost auditor, never a cheerleader",
+    "Check four common leaks: defects, packaging/shipping, API/fees, labor",
+    "Fold every uncovered cost back into your real unit ledger"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -190,5 +190,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 1 Rubric (Track A)",
+  "summary_en": "Evaluates real everyday problem discovery, clear selection reasoning, and keeping solutions out of problem framing.",
+  "body_en": "Evaluates real everyday problem discovery, clear selection reasoning, and keeping solutions out of problem framing. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Real nearby frustration (40%)",
+    "Clear reason for choosing it (35%)",
+    "Describes the pain before jumping to inventions (25%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

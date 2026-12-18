@@ -104,5 +104,17 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 1 Hint Ladder (Track A)",
+  "summary_en": "Three-level Socratic scaffolds for spotting everyday pains, avoiding premature inventions, and choosing one problem.",
+  "body_en": "Three-level Socratic scaffolds for spotting everyday pains, avoiding premature inventions, and choosing one problem. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Spotting everyday annoyances when everything feels 'fine'",
+    "Separating the real problem from an invention idea",
+    "Choosing the strongest problem out of three candidates"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

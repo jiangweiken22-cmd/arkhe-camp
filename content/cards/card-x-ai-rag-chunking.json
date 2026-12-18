@@ -65,5 +65,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Bad Chunking Breaks Good RAG Retrieval",
+  "summary_en": "Over-short chunks sever subjects and conditions while huge chunks drown facts in noise; chunk by topic with clear headers.",
+  "body_en": "Blind 50-character slicing splits 'Grade 3 prohibited' from 'Grade 5 free access', causing inverted answers. Chunk along natural topic boundaries, prepend metadata headers (e.g., [Source: Safety Policy]), and keep light overlap across edges.",
+  "key_points_en": [
+    "Fixed-size slicing severs subjects, dates, and conditions",
+    "Split by natural semantic sections with light edge overlap",
+    "Prepend source/scope metadata headers to every chunk"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original RAG chunking guide inspired by MIT vector-retrieval lessons."
+  }
 }

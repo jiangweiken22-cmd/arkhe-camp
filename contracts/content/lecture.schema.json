@@ -50,6 +50,11 @@
     "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
     "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
     "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" },
     "range_id": { "$ref": "common.schema.json#/$defs/range_id" },
     "acts": {
       "type": "array",
@@ -62,13 +67,18 @@
         "properties": {
           "act_no": { "type": "integer", "minimum": 1, "maximum": 3 },
           "title": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
           "narration": {
             "type": "string",
             "minLength": 1,
             "maxLength": 150,
             "description": "讲解员台词，去空白字符 ≤120 字（由校验脚本精确复核）。"
           },
+          "narration_en": { "type": "string", "minLength": 1, "maxLength": 450 },
           "classmate_question": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "classmate_question_en": { "type": "string", "minLength": 1, "maxLength": 260 },
+          "do_step_en": { "type": "string", "minLength": 1, "maxLength": 320 },
+          "check_en": { "type": "string", "minLength": 1, "maxLength": 320 },
           "do_step": {
             "description": "指向造物台的一个动手步骤，支持简洁文字或带 tool 的结构化对象。",
             "oneOf": [

@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Stress-Test Your P&L with a Tough AI Accountant",
+  "summary_en": "Breaking even on paper isn't safety—test 'sales halved' and 'costs up 30%' with AI, then double-check percentages on a calculator.",
+  "body_en": "Real launches hit surprise shocks. Paste your unit P&L and ask AI to act as a tough accountant recomputing breakeven when sales drop 50% or material costs jump 30%. Always verify final percentage math on a real calculator.",
+  "key_points_en": [
+    "Baseline breakeven hides fragility under real-world shocks",
+    "Always stress-test two shocks: half volume and +30% cost",
+    "Double-check every AI-computed percentage on a real calculator"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

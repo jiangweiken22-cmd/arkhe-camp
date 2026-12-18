@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Build Personas Strictly from Interview Patterns",
+  "summary_en": "A persona is a pattern across multiple real interviewees—never a made-up character—with citations on every trait.",
+  "body_en": "Skip fictional backstories. Synthesize shared patterns across your interviewees into three columns: Who they are, How they handle it today, and What hurts most—tagging which interviewee IDs back each line. Leave one-off outliers out of the core persona.",
+  "key_points_en": [
+    "Personas summarize recurring patterns across real interviewees",
+    "Focus on three columns: Who, Current Workaround, Top Pain",
+    "Cite source interviewees and leave single-person quirks aside"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

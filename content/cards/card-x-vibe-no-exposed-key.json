@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Never Put API Keys or Passwords in Frontend Code",
+  "summary_en": "Browser HTML/JS is public to anyone pressing F12; store real credentials strictly in server env vars behind a backend proxy.",
+  "body_en": "Putting `const API_KEY = 'sk-...'` inside client HTML lets any visitor steal your key in seconds via DevTools. Treat frontend code as a public bulletin board: keep secrets in server `.env` (gitignored) behind proxy endpoints, or use keyless sample data during demos.",
+  "key_points_en": [
+    "Frontend HTML/JS is completely visible to every visitor",
+    "Keep secrets in server environment variables and add .env to .gitignore",
+    "Scan source code for stray keys or tokens before sharing publicly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

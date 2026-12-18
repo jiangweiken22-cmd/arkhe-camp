@@ -46,7 +46,7 @@
     "card-s5-stall-ledger",
     "card-x-price-value-story"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Anchor Prices on Substitutes, Not Just Cost",
+  "summary_en": "Cost only sets your floor; buyers compare you against what they already spend in money and time to solve that pain.",
+  "body_en": "Unit cost tells you the minimum price to avoid losing money—not what customers will happily pay. Buyers mentally anchor against their current substitute's price and hassle. Check two real substitutes first, then explain clearly why you are worth your price.",
+  "key_points_en": [
+    "Cost sets the price floor, never the ideal selling price",
+    "Buyers judge your price against their current substitute",
+    "Document two real substitute prices before setting yours"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -66,5 +66,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Pretty Black-Box Page with Inverted Math",
+  "summary_en": "A slick quiz page secretly subtracts points for right answers and marks 0% as a pass. Open the black box to inspect logic.",
+  "symptom_en": "Despite flashy styling, the JS logic subtracts 10 points on right answers or displays 'Congrats, 100%!' regardless of score.",
+  "pass_rule_en": "At least 1 boundary test (0 right or 1 right) exposes inverted scoring; after specifying explicit formulas and pass bars, all cases verify.",
+  "body_en": "Fault symptom: Despite flashy styling, the JS logic subtracts 10 points on right answers or displays 'Congrats, 100%!' regardless of score. Fix goal: At least 1 boundary test (0 right or 1 right) exposes inverted scoring; after specifying explicit formulas and pass bars, all cases verify.",
+  "key_points_en": [
+    "Fault type: logic bug",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

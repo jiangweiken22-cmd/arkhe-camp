@@ -61,5 +61,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Favor-Buying vs. Genuine Repeat Demand",
+  "summary_en": "A friend's first purchase often includes goodwill; unprompted stranger purchases and Week-2 returns prove a real business.",
+  "body_en": "Early sales from classmates and relatives carry social encouragement that won't scale. True traction shows up in two metrics: strangers paying full price, and customers returning on their own days later. Design a natural second-use trigger without manual chasing.",
+  "key_points_en": [
+    "First orders from friends contain goodwill that doesn't scale",
+    "Stranger conversions and unprompted return visits prove demand",
+    "Build a natural trigger for second use without nagging"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

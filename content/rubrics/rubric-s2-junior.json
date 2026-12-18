@@ -188,5 +188,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 2 Rubric (Track A)",
+  "summary_en": "Evaluates reaching real target people, collecting honest verbatim quotes, and stating a clear discovery.",
+  "body_en": "Evaluates reaching real target people, collecting honest verbatim quotes, and stating a clear discovery. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Interviewed the right people (25%)",
+    "Captured honest verbatim quotes (45%)",
+    "Synthesized a grounded finding (30%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

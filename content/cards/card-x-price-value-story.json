@@ -47,7 +47,7 @@
     "card-s5-price-anchor",
     "card-s6-evidence-in-pitch"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Defend Your Price Without Knee-Jerk Discounts",
+  "summary_en": "Slashing price on the first 'too expensive' erodes trust and margin; ask what they're comparing against, then highlight your value gap.",
+  "body_en": "Discounting instantly signals your first price was inflated. Ask calmly: 'What are you comparing it with?' Once you know their anchor, state in one sentence what extra relief, time saved, or durability your offer delivers.",
+  "key_points_en": [
+    "Never drop price on impulse the first time someone pushes back",
+    "Ask what alternative they are mentally comparing you against",
+    "Answer in one crisp sentence showing extra value or avoided hassle"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -56,5 +56,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Story-Inventing AI (Hallucination)",
+  "summary_en": "Ask about facts missing from the notes and it invents confident numbers anyway. Catch it with a test and add refusal rules.",
+  "symptom_en": "Asked facts absent from the provided notes, the model fabricates exact numbers instead of admitting it does not know.",
+  "pass_rule_en": "At least 1 out-of-notes query catches fabrication; after adding strict grounding rules, the fixed prompt honestly answers 'I don't know'.",
+  "body_en": "Fault symptom: Asked facts absent from the provided notes, the model fabricates exact numbers instead of admitting it does not know. Fix goal: At least 1 out-of-notes query catches fabrication; after adding strict grounding rules, the fixed prompt honestly answers 'I don't know'.",
+  "key_points_en": [
+    "Fault type: hallucination",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

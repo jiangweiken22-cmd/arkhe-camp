@@ -87,5 +87,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Turning Sight & Sound into Maps: Multimodal AI",
+  "summary_en": "3-act multimodal lab showing how images and audio map into shared numbers, why clean captures matter, and how to audit sketch-to-web output.",
+  "body_en": "Act 1 shows patches of pixels and audio waveforms aligning into a shared numeric space with text. Act 2 proves clear lighting and quiet audio beat long prompts. Act 3 compares hand sketches side-by-side against generated web layouts.",
+  "key_points_en": [
+    "Multimodal models map image patches, audio waves, and text into shared vectors",
+    "Crisp photos and quiet recordings outperform lengthy repair prompts",
+    "Always inspect generated web prototypes against your original sketch"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/AI-For-Beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/AI-For-Beginners",
+    "adaptation_note": "Original multimodal studio inspired by MIT computer vision & audio basics."
+  }
 }

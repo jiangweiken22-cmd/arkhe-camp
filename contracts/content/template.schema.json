@@ -47,6 +47,12 @@
     "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
     "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
     "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "intro_en": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" },
     "title": { "type": "string", "minLength": 1, "maxLength": 40 },
     "intro": { "type": "string", "minLength": 1, "maxLength": 60 },
     "sections": {

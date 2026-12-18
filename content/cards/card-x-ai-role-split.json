@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Split Work Across Planner, Builder & Critic",
+  "summary_en": "Having one prompt plan, execute, and grade itself hides blind spots; run three separate passes and never skip the Critic.",
+  "body_en": "When one AI pass generates and reviews itself, it rubber-stamps its own flaws. Split complex tasks into three distinct runs: Planner breaks steps, Builder executes, and Critic hunts flaws ruthlessly. The Critic pass catches the highest-value bugs.",
+  "key_points_en": [
+    "Self-review inside one pass misses its own blind spots",
+    "Separate Planner, Builder, and Critic into three distinct turns",
+    "Never skip the Critic pass on important outputs"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-multi-agent-mcp",
+  "title": "多智能体分工与MCP工具编排",
+  "title_en": "Multi-Agent Orchestration & MCP Tool Wiring",
+  "summary": "单个全能提示词越写越乱；按职责拆成检索、执行与质检三角色，并用 MCP 统一接入工具。",
+  "summary_en": "Monolithic prompts rot fast. Split complex workflows into focused Planner, Executor, and Verifier roles wired cleanly through standardized MCP tools.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 5,
+  "read_minutes": 3,
+  "body_md": "当一个提示词同时负责调研、写作、审查和发邮件时，指令冲突会让稳定性骤降。多智能体编排的核心不是堆角色数量，而是切清上下文边界与写权限：只读调研员只查证据，执行者只改指定产物，核验员用独立清单挑错。\n\n借助 MCP（Model Context Protocol）标准接口，把数据源和工具解耦成可插拔模块，换模型也不必重写胶水代码。",
+  "body_en": "Stuffing research, drafting, auditing, and external actions into one giant prompt creates instruction collisions. Effective multi-agent design minimizes agent count while enforcing crisp boundaries: read-only researchers gather proof, builders edit scoped artifacts, and independent verifiers run checklists.\n\nMCP (Model Context Protocol) standardizes how agents connect to data and tools so you can swap models without rewriting glue code.",
+  "key_points": [
+    "按“调研-执行-验收”三权分立隔离上下文污染",
+    "写权限最小化：只给必要工具授予写入能力",
+    "用 MCP 标准化工具接口，降低模型切换成本"
+  ],
+  "key_points_en": [
+    "Separate Research, Execution, and Verification to curb context rot",
+    "Apply least-privilege tool permissions—default to read-only",
+    "Use MCP interfaces to decouple tools from specific LLM vendors"
+  ],
+  "do_it": {
+    "text": "为你的工作流画出 3 角色协作图，标明每个角色的输入、输出与只读/写入工具权限。",
+    "produces": "3 角色多智能体职责与权限边界表",
+    "tool": "造物台·工具卡",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Map a 3-role agent workflow specifying inputs, outputs, and read-only vs. write tool permissions per role.",
+    "produces": "3-role multi-agent responsibility and permission matrix",
+    "tool": "Build Bench · Tool Cards"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对照最小权限原则逐一核查每个角色，删掉非必需的写入或外发权限。",
+    "pass_signal": "留有权限核验表，标明哪些动作需人工确认；若存在越权工具，记下收紧方案。"
+  },
+  "check_it_en": {
+    "text": "Audit every role against least-privilege access and strip unnecessary write or external-send tools.",
+    "pass_signal": "Document human-in-the-loop gates and any over-permissioned tools you tightened."
+  },
+  "example": {
+    "bad": "一个 Agent 同时拥有读库、改代码、发邮件和删文件全部权限",
+    "good": "调研员只读检索 → 起草员生成草稿 → 核验员跑清单 → 人工点击批准后外发"
+  },
+  "example_en": {
+    "bad": "One omnipotent agent holding read, write, email, and delete permissions all at once.",
+    "good": "Read-only Researcher → Scoped Drafter → Checklist Verifier → Human approval gate before send."
+  },
+  "related_cards": [
+    "card-x-adult-react-tool-loop",
+    "card-x-adult-workflow-automation",
+    "card-x-vision-agent-team"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "10",
+    "11"
+  ],
+  "week_ids": [
+    "W8",
+    "W9"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ai-agents-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "adaptation_note": "Original bilingual lesson adapted from MIT-licensed multi-agent design patterns and MCP architecture lessons."
+  }
+}

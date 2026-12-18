@@ -61,5 +61,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Four Proven Ways to Charge",
+  "summary_en": "One-time sale, subscription, group/institutional buy, or freemium—pick one based on usage frequency and who holds the budget.",
+  "body_en": "Charging goes beyond 'sell one item once.' Compare four models: one-time purchase (occasional needs), recurring subscription (ongoing value), group/school bulk buy (collective benefit), and freemium (free core + paid upgrades). Test one clear model first.",
+  "key_points_en": [
+    "Four core models: one-time, subscription, group buy, freemium",
+    "Match billing model to usage frequency and real budget holder",
+    "Validate one billing path cleanly before mixing models"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

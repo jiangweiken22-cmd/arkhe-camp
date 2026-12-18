@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Bio-Acoustics: Listening to Rainforests & Whales",
+  "summary_en": "Audio AI turns nature recordings into spectrograms to track endangered birds, map whale songs, and detect illegal logging 24/7.",
+  "body_en": "Where cameras fail in dense canopy or deep oceans, solar audio sensors paired with spectrogram AI monitor wildlife health unobtrusively. Try a local sound-based project: map campus noise zones or build an audio-assisted quiet study reminder.",
+  "key_points_en": [
+    "Acoustic spectrograms let AI monitor ecosystems non-invasively",
+    "Low-power solar listening shows thoughtful, sustainable AI engineering",
+    "Everyday sound logs around school or home spark creative local projects"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

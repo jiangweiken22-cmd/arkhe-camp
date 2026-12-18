@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Build a Verbatim Quote Wall to Spot Patterns",
+  "summary_en": "Put one exact user quote per sticky note, cluster similar meanings together, and promote only patterns backed by 2+ people.",
+  "body_en": "Write one verbatim quote per card and spread them all out before categorizing. Slide similar ideas into neighboring clusters—recurring pains emerge visually. Count distinct interviewees per cluster: 2+ signals a real pattern; 1 stays an interesting note.",
+  "key_points_en": [
+    "One exact user quote per note; put everything up before sorting",
+    "Moving notes physically exposes repeating patterns faster",
+    "Require at least two distinct interviewees to call a cluster an insight"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

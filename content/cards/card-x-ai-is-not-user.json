@@ -63,5 +63,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "AI Roleplay Characters Are Not Real Users",
+  "summary_en": "Roleplay sharpens your questioning skills, yet synthetic replies never count as real-world evidence.",
+  "body_en": "A practice persona responds patiently and teaches you how to ask better follow-ups, but its stories are generated—not lived. Using practice chat logs as evidence is like grading your own exam. Practice here, then interview real humans and capture verbatim quotes.",
+  "key_points_en": [
+    "Practice chats train your questions—they never qualify as evidence",
+    "AI replies lack real lived history or real budgets",
+    "Take your honed questions offline to interview real people"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

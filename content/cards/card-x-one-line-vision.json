@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Paint the After-Picture in One Crisp Line",
+  "summary_en": "A real vision isn't a vague slogan—it's a vivid under-20-word picture of how life gets easier for a specific person.",
+  "body_en": "Slogans fade; concrete scenes stick. Frame your vision as: 'So [specific person] no longer [painful hassle], and instead [better outcome].' Read it aloud—if there isn't a real person and real scene inside, rewrite it.",
+  "key_points_en": [
+    "Vivid human scenes beat lofty abstract slogans",
+    "Template: So [who] no longer [pain], and instead [outcome]",
+    "Keep it short, concrete, and anchored on a real everyday moment"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -88,5 +88,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Temperature Dial: Why the Same Prompt Gives Different Answers",
+  "summary_en": "3-act probability sampling lab: see how temperature reshapes next-token odds, cool down for facts/math, and warm up safely for brainstorming.",
+  "body_en": "Act 1 visualizes token selection as a weighted spinner reshaped by temperature. Act 2 matches low temperature to factual/ledger tasks and moderate warmth to naming/brainstorming. Act 3 keeps creative tasks inside firm format and honesty guardrails.",
+  "key_points_en": [
+    "Temperature controls how often lower-probability tokens get sampled",
+    "Keep temperature low for facts, math, and strict JSON schemas",
+    "Even creative brainstorming needs word caps and honesty guardrails"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original sampling lab inspired by Apache-2.0 decoding & generation modules."
+  }
 }

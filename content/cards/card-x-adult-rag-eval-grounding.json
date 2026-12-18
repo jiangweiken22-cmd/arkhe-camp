@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-rag-eval-grounding",
+  "title": "RAG检索评测与防幻觉闭环",
+  "title_en": "RAG Retrieval Evaluation & Hallucination Guardrails",
+  "summary": "搭完知识库只是起点；分别评测“找没找对块（召回）”和“答没答歪（忠实度）”才能稳上线。",
+  "summary_en": "Wiring up embeddings is only half of RAG. Measure Retrieval Recall (did we fetch the right chunk?) separately from Faithfulness (did the answer stick to it?).",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "RAG 系统答错通常有两种截然不同的病根：一种是切片太大或太碎，根本没把正确段落召回进来（检索失败）；另一种是段落明明给了，模型却自己脑补超出原文的结论（忠实度失败）。\n\n修 RAG 必须分开评测两层指标：先拿 10 道标准题测 Top-3 召回率，再测带引用出处回答与库外拒答率，不能一错就盲目换模型。",
+  "body_en": "RAG failures split into two distinct root causes: Retrieval Failure (poor chunking missed the right passage) vs. Faithfulness Failure (the right chunk arrived, yet the model still invented unsupported claims).\n\nEvaluate both layers separately: first score Top-3 retrieval recall on a 10-question set, then audit citation fidelity and out-of-scope refusals before ever blaming the base model.",
+  "key_points": [
+    "先诊断检索召回，再诊断生成忠实度",
+    "切片保留适度重叠避免关键句子被拦腰斩断",
+    "每条答案绑定原文出处编号，库外题必须拒答"
+  ],
+  "key_points_en": [
+    "Diagnose retrieval recall separately from generation faithfulness",
+    "Use overlapping chunks so key facts are not split in half",
+    "Require chunk citations for every claim and honest refusal on out-of-corpus queries"
+  ],
+  "do_it": {
+    "text": "准备 5 道库内题和 2 道库外拒答题，用对照实验对比两种切片大小下的召回与拒答表现。",
+    "produces": "7 题 RAG 召回率与拒答率对照评测表",
+    "tool": "造物台·对照实验 + 造物台·写考卷",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Build 5 in-corpus and 2 out-of-corpus test queries, then compare two chunk sizes on recall and refusal accuracy.",
+    "produces": "7-query RAG recall and refusal benchmark table",
+    "tool": "Build Bench · Compare + Test Suite"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "逐题核对模型引用的段落编号是否真的包含对应事实。",
+    "pass_signal": "记录召回命中数与伪造引用数；若出现串块或编造，写明调整切片或提示词方案。"
+  },
+  "check_it_en": {
+    "text": "Audit every cited chunk ID to verify the source passage actually supports the claim.",
+    "pass_signal": "Record recall hits and any fabricated citations; document chunking or prompt fixes needed."
+  },
+  "example": {
+    "bad": "把整本 50 页手册扔进去，错了就一直调高模型版本",
+    "good": "按小节切片加 15% 重叠，先测出 2 道漏召回问题再优化检索关键词"
+  },
+  "example_en": {
+    "bad": "Dumping a 50-page manual with blind chunking and swapping models whenever answers drift.",
+    "good": "Section-aware chunks with 15% overlap, fixing 2 missed-retrieval queries before tuning prompts."
+  },
+  "related_cards": [
+    "card-x-ai-ground-or-admit",
+    "card-x-adult-prompt-eval-harness",
+    "card-x-adult-react-tool-loop"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "07",
+    "09"
+  ],
+  "week_ids": [
+    "W6",
+    "W7"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original bilingual curriculum inspired by MIT-licensed RAG and search-application lessons."
+  }
+}

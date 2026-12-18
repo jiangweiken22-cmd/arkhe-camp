@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Tell Your Iteration Story: Before, Trigger & After",
+  "summary_en": "Mentors and judges love seeing 'Because users said X, we changed A to B, and re-testing showed C.'",
+  "body_en": "People care even more about how fast you learn from truth than how glossy v1 looks. Tell every iteration in three proof-backed beats: what v1 looked like, which verbatim user quote triggered the change, and what re-testing measured afterward.",
+  "key_points_en": [
+    "Progress under real evidence impresses more than static polish",
+    "Three beats: Before screenshot, Trigger quote, After re-test metric",
+    "Attach visual or numeric proof to all three beats"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

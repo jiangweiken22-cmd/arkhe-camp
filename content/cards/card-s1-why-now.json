@@ -62,5 +62,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Why Now? Spot the Recent Shift",
+  "summary_en": "Old problems stay unsolved until conditions shift; anchor your opportunity in one concrete change from the past year.",
+  "body_en": "Many persistent pains went unsolved simply because timing was not ripe. Identify one specific recent shift—a new rule or environment, a fresh habit, or a tool that just got 10x cheaper. Name the year and event; vague lines like 'tech is advancing' don't count.",
+  "key_points_en": [
+    "Unsolved pains open up when underlying conditions shift",
+    "Check three shifts: new rules/context, new habits, cheaper tools",
+    "Cite a specific year and concrete change—never vague hype"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

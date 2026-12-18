@@ -65,5 +65,17 @@
   ],
   "stuck_point_ids": [
     "s5-mix-fixed-variable"
-  ]
+  ],
+  "title_en": "12-Month Three-Scenario Cashflow Forecast",
+  "summary_en": "Model Conservative, Base, and Optimistic monthly cashflows—watching your deepest cash trough more than Year-End profit.",
+  "body_en": "A profitable full-year summary can still go bankrupt in Month 3 if inventory outlays arrive before customer payouts. Model 12 monthly inflows and outflows under Conservative (half sales, delayed cash), Base, and Optimistic cases, and make sure you can survive the deepest cash trough.",
+  "key_points_en": [
+    "Track monthly cash timing—paper profit isn't cash in the bank",
+    "Conservative case assumes half sales and higher costs to find max cash gap",
+    "Focus on your lowest cash-trough month and first cash-positive month"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

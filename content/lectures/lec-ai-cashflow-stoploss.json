@@ -83,5 +83,17 @@
     "card-s5-stop-loss-line",
     "card-s5-ai-cashflow-stress",
     "card-s5-ai-pricing-sensitivity"
-  ]
+  ],
+  "title_en": "Three-Scenario Cashflow & Hard Stop-Loss Drill",
+  "summary_en": "3-act financial stress test: locate your lowest cash trough across Conservative, Base, and Optimistic cases and lock 3 stop-loss rules before spending.",
+  "body_en": "Act 1 models 12-month cash troughs where upfront inventory and slow payouts squeeze cash. Act 2 compares low/mid/high pricing sensitivity side by side. Act 3 locks three numeric stop-loss triggers while calm.",
+  "key_points_en": [
+    "Cash troughs kill viable projects before full-year profits arrive",
+    "Test three pricing tiers against real observed conversion",
+    "Define numeric stop-loss triggers before investing time or money"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

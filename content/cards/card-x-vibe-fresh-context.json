@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Three-Strike Reset: Start a Fresh Chat When Stuck",
+  "summary_en": "After 3 failed repair turns, tangled history poisons AI focus—bring clean code, your micro-spec, and 1 goal to a fresh chat.",
+  "body_en": "When AI keeps apologizing while re-introducing old bugs, accumulated broken patches are polluting its context window. Follow the 3-strike rule: copy your latest clean baseline, your 5-line spec, and one crisp fix target into a brand-new conversation.",
+  "key_points_en": [
+    "Failed repair history pollutes context and pulls models back into old bugs",
+    "Three unsuccessful repair turns signal it is time to reset cleanly",
+    "Bring only three items to the fresh chat: clean code, spec, single goal"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

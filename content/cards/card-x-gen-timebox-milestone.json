@@ -1,0 +1,92 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-timebox-milestone",
+  "title": "把大任务切成 25 分钟里程碑",
+  "title_en": "Slice Big Projects into 25-Minute Milestones",
+  "summary": "面对“做完整个项目”容易拖延；每次只切出一个 25 分钟内能见到实物的小里程碑。",
+  "summary_en": "Vague goals like 'finish the project' invite procrastination. Break work into 25-minute timeboxes that each end with one visible artifact.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    1,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "拖延往往不是懒，而是待办清单写得太大——“做一个网站”让人不知从哪下手。\n\n开工前先切块：每一块限定 25 分钟，且必须有肉眼可见的完成物（例如“画出 3 个草图”或“写完 2 个访谈问题”），闹钟一响立刻验收打勾。",
+  "body_en": "Procrastination is rarely laziness—it is usually an oversized task like 'build the app' with no clear starting line.\n\nSlice work into 25-minute timeboxes, each ending in a visible deliverable (e.g., 'sketch 3 screens' or 'draft 2 interview questions'). When the timer rings, inspect and check it off.",
+  "key_points": [
+    "大目标拖延根源在于第一步不够小",
+    "每个 25 分钟块必须绑定一件可见产物",
+    "到点先验收半成品，再决定下一块"
+  ],
+  "key_points_en": [
+    "Oversized tasks trigger procrastination; small starts create momentum",
+    "Pair every 25-minute block with one visible deliverable",
+    "Inspect progress when the timer ends before starting the next block"
+  ],
+  "do_it": {
+    "text": "把本周项目任务拆成 3 个 25 分钟小块，写明每块结束时的具体产物并跑完第 1 块。",
+    "produces": "3 块 25 分钟任务切片表与第 1 块实际产出",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Split this week's project work into three 25-minute blocks with concrete outputs, then complete Block 1.",
+    "produces": "3-block timebox plan and Block 1 artifact",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "核对第 1 个 25 分钟结束时实际产出的完成度。",
+    "pass_signal": "留有真实产物与用时记录；若超时未完，把下一块再切小一半。"
+  },
+  "check_it_en": {
+    "text": "Check what artifact actually exists when your first 25-minute timer finishes.",
+    "pass_signal": "Save the artifact and elapsed minutes; if unfinished, cut the next block in half."
+  },
+  "example": {
+    "bad": "今日计划：把整个第 3 站原型全做完",
+    "good": "块 1（25 分钟）：画出首页 3 个按钮布局；块 2：跑通点击跳转"
+  },
+  "example_en": {
+    "bad": "Today's plan: finish the entire Station 3 prototype.",
+    "good": "Block 1 (25m): sketch 3 main buttons; Block 2 (25m): wire click state."
+  },
+  "related_cards": [
+    "card-x-gen-retro-focus-block",
+    "card-s3-minimum-prototype",
+    "card-s6-team-division-conflict"
+  ],
+  "unit": "G3",
+  "event_ids": [
+    "01",
+    "05"
+  ],
+  "week_ids": [
+    "W1",
+    "W4"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Focus & Execution Playbook",
+    "license": "Original"
+  }
+}

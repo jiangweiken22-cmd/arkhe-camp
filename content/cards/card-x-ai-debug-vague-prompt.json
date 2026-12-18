@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How to Fix Generic, Textbook AI Answers",
+  "summary_en": "Generic replies usually mean an overly broad ask; add your exact setting, specific audience, and concrete goal.",
+  "body_en": "Asking 'How do I do user research?' earns a dry textbook essay. Supply three specifics—setting, audience, and concrete constraint: 'I only have 5 minutes with 3 shy classmates—how do I ask non-leading questions?' Specific prompts unlock usable advice.",
+  "key_points_en": [
+    "Textbook fluff almost always traces back to an overly broad prompt",
+    "Inject three specifics: exact scene, specific people, concrete goal",
+    "Concrete context turns generic advice into runnable steps"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

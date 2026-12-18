@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-visual-diagram-talk",
+  "title": "一页图说清复杂流程",
+  "title_en": "Explain Complex Flows with a Single Diagram",
+  "summary": "文字超过 5 行就没人细看；把产品步骤画成 3–5 个方框和箭头，一眼看懂谁点哪、产出啥。",
+  "summary_en": "Walls of text lose readers after five lines. Turn your workflow into 3–5 boxes and arrows so anyone grasps inputs, actions, and outputs at a glance.",
+  "domain": "aesthetics",
+  "strand": "aesthetics_thread",
+  "stations": [
+    3,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "解释一个应用或小生意怎么运转时，密密麻麻的文字最容易把听众绕晕。\n\n拿出一张白纸，只画 3 到 5 个方框连成一条线：起点输入什么 → 中间谁处理 → 终点交出什么结果。每框不超过 8 个字，多余箭头全擦掉。",
+  "body_en": "Dense paragraphs confuse listeners when you explain how an app or service works.\n\nGrab one sheet and draw just 3 to 5 connected boxes: what enters → who processes it → what comes out. Keep each label under 6 words and erase clutter.",
+  "key_points": [
+    "一页流程最多画 3–5 个核心步骤框",
+    "每个箭头标清流转的东西是什么",
+    "图上文字越少，口头讲解空间越大"
+  ],
+  "key_points_en": [
+    "Limit one flow diagram to 3–5 core step boxes",
+    "Label each arrow with what moves to the next step",
+    "Less text on the slide gives your voice room to shine"
+  ],
+  "do_it": {
+    "text": "在纸上或白板画出你项目的 4 步核心流程图，拍照留存。",
+    "produces": "一张 3–5 步核心流程图照片",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Sketch a 4-step core workflow diagram for your project on paper or whiteboard and snap a photo.",
+    "produces": "Photo of a clean 3–5 step workflow diagram",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "先不开口解释，把图递给 1 位陌生读者看 10 秒，让他指着图复述流程。",
+    "pass_signal": "记下他看懂和指错的节点；若有卡顿箭头，简化文字后重画。"
+  },
+  "check_it_en": {
+    "text": "Hand the diagram silently to a fresh reader for 10 seconds and ask them to trace the flow aloud.",
+    "pass_signal": "Log any step they misread and simplify that box label."
+  },
+  "example": {
+    "bad": "一页 PPT 塞满 180 字密密麻麻的项目架构说明",
+    "good": "4 个清晰方框：扫码登记 → 自动编号 → 柜台领取 → 72h 回执反馈"
+  },
+  "example_en": {
+    "bad": "A slide crammed with 180 words of architecture prose.",
+    "good": "Four clean boxes: Scan QR → Auto-Tag → Pickup → 72h Receipt."
+  },
+  "related_cards": [
+    "card-x-slide-less-words",
+    "card-s3-three-step-flow",
+    "card-x-gen-prep-30s-speak"
+  ],
+  "unit": "G2",
+  "event_ids": [
+    "06",
+    "14"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Communication Playbook",
+    "license": "Original"
+  }
+}

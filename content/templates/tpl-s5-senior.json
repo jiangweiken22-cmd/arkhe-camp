@@ -145,5 +145,21 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Business Model Canvas & One-Page P&L",
+  "summary_en": "Map payers, channels, fixed/variable costs, breakeven volume, and substitute-anchored pricing backed by real quotes.",
+  "intro_en": "Map payers, channels, fixed/variable costs, breakeven volume, and substitute-anchored pricing backed by real quotes.",
+  "body_en": "Complete the core business model assumptions, separate fixed from variable costs, compute unit margin and breakeven volume, and verify pricing with real inquiries.",
+  "key_points_en": [
+    "Bmc Payer Value",
+    "Bmc Channel Revenue",
+    "Fixed Costs",
+    "Variable Costs",
+    "Pricing And Breakeven",
+    "Pricing Rationale"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }
