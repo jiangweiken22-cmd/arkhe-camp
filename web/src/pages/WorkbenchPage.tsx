@@ -1,7 +1,19 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { computeStuckScore, type PreviewResponse, type StationNumber } from '@contracts/tutor-api';
 import { getStationConfig, type TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import { getTemplateById } from '@/data/contentRegistry';
+import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
+
+const WorkbenchToolsDrawer = lazy(() =>
+  import('@/components/WorkbenchToolsDrawer').then((m) => ({ default: m.WorkbenchToolsDrawer })),
+);
+const SyllabusNavigatorDrawer = lazy(() =>
+  import('@/components/SyllabusNavigatorDrawer').then((m) => ({ default: m.SyllabusNavigatorDrawer })),
+);
+const TrackTransitionCard = lazy(() =>
+  import('@/components/TrackTransitionCard').then((m) => ({ default: m.TrackTransitionCard })),
+);
 import type {
   BuildBenchZone,
   EvidenceItem,
@@ -75,6 +87,7 @@ export interface WorkbenchPageProps {
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;
   onUpgradeTrack: () => void;
+  onTriggerLoopback?: (station: StationNumber, reason: string) => void;
 }
 
 export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
@@ -122,13 +135,16 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   onToggleVerifyCard,
   onRaiseHand,
   onUpgradeTrack,
+  onTriggerLoopback,
 }) => {
+  const { tr, isEn } = useI18n();
   const [mobileTab, setMobileTab] = useState<'map' | 'canvas' | 'mentor'>('canvas');
   const [mentorTab, setMentorTab] = useState<MentorTab>('explain');
   const [fullMapOpen, setFullMapOpen] = useState(false);
   const [highlightedSectionId, setHighlightedSectionId] = useState<string | null>(null);
   const [metroViewMode, setMetroViewMode] = useState<'kid' | 'parent'>('kid');
   const [sandboxOpen, setSandboxOpen] = useState(false);
+  const [prefillQuestion, setPrefillQuestion] = useState<string | null>(null);
 
   const stationCfg = getStationConfig(trackConfig, currentStation);
   const template = getTemplateById(stationCfg.template_id);
@@ -158,10 +174,13 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
             <IconCpu size={13} /> {trackConfig.aiCore.bannerAiTitle}
           </span>
           <span className="xs num dual-core-progress-pill" data-testid="dual-core-ai-progress">
-            AI 核心卡已验 {aiVerifiedCount} / {aiStationCards.length} 张
+            {tr(
+              `AI 核心卡已验 ${aiVerifiedCount} / ${aiStationCards.length} 张`,
+              `AI Cards ${aiVerifiedCount} / ${aiStationCards.length}`,
+            )}
           </span>
         </div>
-        <p className="xs muted">{stationMilestones.aiAction}</p>
+        <p className="xs muted">{isEn ? stationMilestones.aiActionEn : stationMilestones.aiAction}</p>
         <div className="dual-core-pillar-actions">
           {onOpenAiCore && (
             <button
@@ -171,7 +190,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
               data-testid="banner-open-ai-labs-btn"
             >
               <IconCpu size={14} />
-              打开 AI 原理实验台
+              {tr('打开 AI 原理实验台', 'Open AI Principles Labs')}
             </button>
           )}
           <button
@@ -181,7 +200,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
             data-testid="banner-open-vibe-bench-btn"
           >
             <IconTool size={14} />
-            Vibe 造物实操
+            {tr('Vibe 造物实操', 'Open Build Bench')}
           </button>
         </div>
       </div>
@@ -192,10 +211,13 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
             <IconShieldCheck size={13} /> {trackConfig.aiCore.bannerBizTitle}
           </span>
           <span className="xs num dual-core-progress-pill" data-testid="dual-core-biz-progress">
-            商业核心卡已验 {bizVerifiedCount} / {bizStationCards.length} 张
+            {tr(
+              `商业核心卡已验 ${bizVerifiedCount} / ${bizStationCards.length} 张`,
+              `Biz Cards ${bizVerifiedCount} / ${bizStationCards.length}`,
+            )}
           </span>
         </div>
-        <p className="xs muted">{stationMilestones.bizAction}</p>
+        <p className="xs muted">{isEn ? stationMilestones.bizActionEn : stationMilestones.bizAction}</p>
         <div className="dual-core-pillar-actions">
           <button
             type="button"
@@ -206,7 +228,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
             }}
             data-testid="banner-open-biz-cards-btn"
           >
-            查看本站商业核心卡
+            {tr('查看本站商业核心卡', 'Station Business Cards')}
           </button>
           {currentStation === 1 && onOpenAiCore && (
             <button
@@ -215,7 +237,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
               onClick={() => onOpenAiCore('frontier')}
               data-testid="banner-open-frontier-btn"
             >
-              20 大前沿灵感馆 →
+              {tr('20 大前沿灵感馆 →', '20 Frontier Domains →')}
             </button>
           )}
         </div>
@@ -284,10 +306,48 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       onSubmitVersion={onSubmitVersion}
       onSavePreview={onSavePreview}
       onUpgradeTrack={onUpgradeTrack}
+      onTriggerLoopback={onTriggerLoopback}
+      onSelectStation={onSelectStation}
       onOpenAiCore={onOpenAiCore}
       onOpenBuildBench={(zone) => onOpenBuildBench(zone)}
       loadedVisionCards={loadedVisionCards}
     />
+  );
+
+  const d12ToolbarsEl = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
+      <Suspense fallback={<WarmPaperSkeleton compact label={tr('加载微工具条…', 'Loading tools…')} />}>
+        <WorkbenchToolsDrawer
+          projectId={project.id}
+          currentStation={currentStation}
+          onSendQuestionsToMentor={(compiled) => {
+            setPrefillQuestion(compiled);
+            setMentorTab('explain');
+            setMobileTab('mentor');
+          }}
+        />
+      </Suspense>
+      <Suspense fallback={<WarmPaperSkeleton compact label={tr('加载课程大纲与班期…', 'Loading syllabus…')} />}>
+        <SyllabusNavigatorDrawer
+          projectId={project.id}
+          onJumpStation={(st) => {
+            onSelectStation(st);
+            setMobileTab('canvas');
+          }}
+          onOpenAiCore={onOpenAiCore}
+          onOpenBuildBench={(zone) => onOpenBuildBench(zone)}
+        />
+      </Suspense>
+      {trackConfig.review_display.show_upgrade_hint && (
+        <Suspense fallback={null}>
+          <TrackTransitionCard
+            projectId={project.id}
+            autoCompletedProject={progressList.some((p) => p.station === 6 && p.status === 'passed')}
+            onUpgradeToTrackB={onUpgradeTrack}
+          />
+        </Suspense>
+      )}
+    </div>
   );
 
   const mentorEl = (
@@ -320,6 +380,8 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       onOpenConsumerSandbox={handleOpenConsumerSandbox}
       onToggleVerifyCard={onToggleVerifyCard}
       onRaiseHand={onRaiseHand}
+      prefillQuestion={prefillQuestion}
+      onPrefillConsumed={() => setPrefillQuestion(null)}
     />
   );
 
@@ -341,6 +403,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
 
         <main className="single-col-main">
           {dualCoreBannerEl}
+          {d12ToolbarsEl}
           {canvasEl}
         </main>
 
@@ -397,26 +460,28 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
     >
       <aside className="rail-left" aria-label="六站地铁线路图">
         <div>
-          <div className="xs weak">当前项目</div>
+          <div className="xs weak">{tr('当前项目', 'Current Project')}</div>
           <div className="h3" style={{ marginTop: 2 }}>
             {project.title}
           </div>
-          <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
-            <button
-              type="button"
-              className={`btn btn-sm ${metroViewMode === 'kid' ? 'btn-ink' : 'btn-outline'}`}
-              onClick={() => setMetroViewMode('kid')}
-            >
-              孩子视角
-            </button>
-            <button
-              type="button"
-              className={`btn btn-sm ${metroViewMode === 'parent' ? 'btn-ink' : 'btn-outline'}`}
-              onClick={() => setMetroViewMode('parent')}
-            >
-              家长只读
-            </button>
-          </div>
+          {!trackConfig.isAdultStudio && (
+            <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${metroViewMode === 'kid' ? 'btn-ink' : 'btn-outline'}`}
+                onClick={() => setMetroViewMode('kid')}
+              >
+                {tr('学员视角', 'Builder View')}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${metroViewMode === 'parent' ? 'btn-ink' : 'btn-outline'}`}
+                onClick={() => setMetroViewMode('parent')}
+              >
+                {tr('家长只读', 'Parent Read-Only')}
+              </button>
+            </div>
+          )}
         </div>
 
         <MetroMap
@@ -438,6 +503,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       <main className="canvas-center">
         <div className="canvas-inner">
           {dualCoreBannerEl}
+          {d12ToolbarsEl}
           {canvasEl}
         </div>
       </main>

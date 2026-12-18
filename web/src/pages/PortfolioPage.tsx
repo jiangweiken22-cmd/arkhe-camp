@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import type { Domain } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import { DOMAIN_LABELS, getCardById } from '@/data/contentRegistry';
 import type {
+  BuildVersionRecord,
   CardUsageRecord,
   PanelRunRecord,
   PredictionRecord,
@@ -12,13 +14,14 @@ import type {
   UserAccount,
 } from '@/types/domain';
 import type { LongImageExportResult } from '@/utils/portfolioExport';
-import { IconCpu, IconDoc, IconImage, IconShieldCheck, IconSpark } from '@/components/Icons';
+import { IconCheck, IconCpu, IconDoc, IconExternal, IconImage, IconShieldCheck, IconSpark } from '@/components/Icons';
 import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
 import { CalibrationCurveSvg } from '@/components/CalibrationCurveSvg';
 import { CalibrationThreeBars } from '@/components/CalibrationThreeBars';
+import { GrowthMirrorCard, type ObservableDimensionScore } from '@/components/GrowthMirrorCard';
 import { RadarChart } from '@/components/RadarChart';
 import { loadLocalBuildVersions } from '@/services/d6Api';
-import { isAiCoreCard, loadBoxBreakerProgress } from '@/utils/dualCore';
+import { isAiCoreCard, loadLearningProgress } from '@/utils/dualCore';
 
 export interface PortfolioPageProps {
   user: UserAccount;
@@ -29,6 +32,18 @@ export interface PortfolioPageProps {
   cardUsages: CardUsageRecord[];
   predictions?: PredictionRecord[];
   panelRuns?: PanelRunRecord[];
+  builds?: BuildVersionRecord[];
+  mentorName?: string;
+  issueNumber?: number;
+  readOnlyShare?: boolean;
+}
+
+function encodePortfolioSharePayload(data: Record<string, unknown>): string {
+  const json = JSON.stringify(data);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({
@@ -40,8 +55,38 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   cardUsages,
   predictions = [],
   panelRuns = [],
+  builds = [],
+  mentorName,
+  issueNumber,
+  readOnlyShare = false,
 }) => {
+  const { tr, isEn, isAdult } = useI18n();
   const [longImageResult, setLongImageResult] = useState<LongImageExportResult | null>(null);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  // 动态计算真实导师名、当前年月与期刊号（彻底去除硬编码周老师/2026.12/No.01）
+  const resolvedMentorName = useMemo(() => {
+    if (mentorName && mentorName.trim()) return mentorName.trim();
+    for (const s of submissions) {
+      const fb = s.feedbacks.find((f) => f.author_name && f.author_name.trim());
+      if (fb) return fb.author_name;
+    }
+    return tr('项目导师', 'Project Mentor');
+  }, [mentorName, submissions, tr]);
+
+  const dynamicDateLabel = useMemo(() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    return `${y}.${m}`;
+  }, []);
+
+  const dynamicIssueNo = useMemo(() => {
+    const maxVer = submissions.reduce((acc, s) => Math.max(acc, s.version || 1), 1);
+    const num = issueNumber ?? Math.max(1, maxVer);
+    return `No.${String(num).padStart(2, '0')}`;
+  }, [issueNumber, submissions]);
 
   const domainCounts = useMemo(() => {
     const map: Partial<Record<Domain, number>> = {};
@@ -132,13 +177,13 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
     const latestPred = unsealedPredictions[unsealedPredictions.length - 1];
     const result = renderPortfolioLongImage({
-      issueNo: 'No.01',
+      issueNo: dynamicIssueNo,
       projectTitle: project.title,
       vision: project.vision,
       authorName: user.name,
       trackLabel: trackConfig.label,
-      mentorName: '周老师',
-      dateLabel: '2026.12',
+      mentorName: resolvedMentorName,
+      dateLabel: dynamicDateLabel,
       litStations,
       stations: activeSpreads,
       domainCounts,
@@ -186,8 +231,111 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
     () => stationSpreads.reduce((acc, sp) => acc + sp.evidenceCount, 0),
     [stationSpreads],
   );
-  const boxBreaker = useMemo(() => loadBoxBreakerProgress(project.id), [project.id]);
-  const buildVersionsCount = useMemo(() => loadLocalBuildVersions(project.id).length, [project.id]);
+  const learningProgress = useMemo(() => loadLearningProgress(project.id), [project.id]);
+  const boxBreaker = learningProgress;
+  const buildVersionsCount = useMemo(() => {
+    const localCount = loadLocalBuildVersions(project.id).length;
+    return Math.max(builds.length, localCount);
+  }, [builds.length, project.id]);
+
+  // D12: 5 级可观察能力成长镜子（L1–L5，去百分制焦虑）
+  const growthDimensions = useMemo<ObservableDimensionScore[]>(() => {
+    const clampLvl = (n: number): 1 | 2 | 3 | 4 | 5 =>
+      Math.max(1, Math.min(5, Math.round(n))) as 1 | 2 | 3 | 4 | 5;
+    return [
+      {
+        id: 'discovery',
+        labelZh: '问题发现与真人访谈',
+        labelEn: 'Discovery & Interviews',
+        level: clampLvl(1 + Math.min(2, totalRealEvidence) + (totalConfirmedReceipts > 0 ? 1 : 0) + (totalConfirmedReceipts >= 3 ? 1 : 0)),
+        evidenceNoteZh: `已记录 ${totalRealEvidence} 条真人证据，其中 ${totalConfirmedReceipts} 条获 72h 扫码核验回执`,
+        evidenceNoteEn: `${totalRealEvidence} real evidence items (${totalConfirmedReceipts} verified via 72h QR receipts)`,
+      },
+      {
+        id: 'ai_principles',
+        labelZh: 'AI 原理与破黑盒',
+        labelEn: 'AI Principles & X-Ray',
+        level: clampLvl(1 + Math.min(2, Math.ceil(boxBreaker.labsVisited.length / 2)) + Math.min(2, boxBreaker.solvedIds.length)),
+        evidenceNoteZh: `已探索 ${boxBreaker.labsVisited.length}/4 座原理实验室，破解 ${boxBreaker.solvedIds.length} 道改变量挑战`,
+        evidenceNoteEn: `${boxBreaker.labsVisited.length}/4 principle labs explored · ${boxBreaker.solvedIds.length} code prediction challenge(s) solved`,
+      },
+      {
+        id: 'build_debug',
+        labelZh: '安全造物与故障排障',
+        labelEn: 'Safe Build & Debugging',
+        level: clampLvl(1 + Math.min(2, buildVersionsCount) + Math.min(2, Math.ceil(boxBreaker.clearedRangeIds.length / 3))),
+        evidenceNoteZh: `已迭代安全原型 v${buildVersionsCount}，通关 ${boxBreaker.clearedRangeIds.length} 座 AI 故障靶场`,
+        evidenceNoteEn: `Prototype at v${buildVersionsCount} · ${boxBreaker.clearedRangeIds.length} fault range(s) cleared`,
+      },
+      {
+        id: 'biz_validation',
+        labelZh: '商业验证与止损校准',
+        labelEn: 'Validation & Stop-Loss',
+        level: clampLvl(1 + Math.min(2, unsealedPredictions.length + calibratedPanelRuns.length) + (litStations.includes(5) ? 2 : 0)),
+        evidenceNoteZh: `已完成 ${unsealedPredictions.length + calibratedPanelRuns.length} 轮先预测后实测对撞校准`,
+        evidenceNoteEn: `${unsealedPredictions.length + calibratedPanelRuns.length} forecast-vs-field calibration round(s) completed`,
+      },
+      {
+        id: 'reflection',
+        labelZh: '复盘表达与持续推进',
+        labelEn: 'Reflection & Storytelling',
+        level: clampLvl(1 + Math.min(2, boxBreaker.reflections.length) + Math.min(2, Math.floor(litStations.length / 2))),
+        evidenceNoteZh: `已记录 ${boxBreaker.reflections.length} 张三问复盘卡，点亮 ${litStations.length}/6 个站点`,
+        evidenceNoteEn: `${boxBreaker.reflections.length} review card(s) logged · ${litStations.length}/6 stations active`,
+      },
+    ];
+  }, [
+    totalRealEvidence,
+    totalConfirmedReceipts,
+    boxBreaker.labsVisited.length,
+    boxBreaker.solvedIds.length,
+    boxBreaker.clearedRangeIds.length,
+    boxBreaker.reflections.length,
+    buildVersionsCount,
+    unsealedPredictions.length,
+    calibratedPanelRuns.length,
+    litStations,
+  ]);
+
+  const handleGenerateShareLink = async () => {
+    const compact = {
+      v: 1,
+      issueNo: dynamicIssueNo,
+      dateLabel: dynamicDateLabel,
+      mentorName: resolvedMentorName,
+      authorName: user.name,
+      track: user.track,
+      projectTitle: project.title,
+      vision: project.vision,
+      litStations,
+      aiMasteredCount,
+      bizMasteredCount,
+      labsVisited: boxBreaker.labsVisited.length,
+      solvedCount: boxBreaker.solvedIds.length,
+      buildVersionsCount,
+      totalConfirmedReceipts,
+      totalRealEvidence,
+      clearedRanges: boxBreaker.clearedRangeIds.length,
+      spreads: stationSpreads.slice(0, 6).map((s) => ({
+        station: s.station,
+        name: s.name,
+        headline: s.headline.slice(0, 120),
+        evidenceCount: s.evidenceCount,
+        verifiedCount: s.verifiedCount,
+        quotes: s.quotes.slice(0, 2),
+      })),
+    };
+    const encoded = encodePortfolioSharePayload(compact);
+    const link = `${window.location.origin}/?share_portfolio=${encoded}`;
+    setShareUrl(link);
+    try {
+      await navigator.clipboard.writeText(link);
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2600);
+    } catch {
+      setShareCopied(false);
+    }
+  };
 
   const aiScoreWeight = aiMasteredCount + boxBreaker.labsVisited.length + boxBreaker.solvedIds.length + buildVersionsCount;
   const bizScoreWeight = bizMasteredCount + totalConfirmedReceipts + unsealedPredictions.length + calibratedPanelRuns.length;
@@ -209,12 +357,29 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         }}
       >
         <div>
-          <span className="chip">瑞士网格编辑风 · 个人创刊号</span>
+          <span className="chip">
+            {isAdult || isEn
+              ? tr('瑞士网格报告风 · Project Portfolio 项目报告', 'Swiss Grid Report · Project Portfolio')
+              : '瑞士网格编辑风 · 个人创刊号'}
+          </span>
           <h1 className="h1" style={{ marginTop: 6 }}>
-            {project.title} · 作品集
+            {project.title} · {isAdult || isEn ? tr('项目报告', 'Project Portfolio') : '作品集'}
           </h1>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {!readOnlyShare && (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={handleGenerateShareLink}
+              data-testid="portfolio-share-link-btn"
+            >
+              <IconExternal size={17} />
+              {shareCopied
+                ? tr('已复制只读分享链接', 'Read-Only Link Copied')
+                : tr('生成只读分享链接', 'Generate Read-Only Share Link')}
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-outline"
@@ -222,7 +387,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             data-testid="export-long-image-btn"
           >
             <IconImage size={18} />
-            生成 1080px 竖版长图
+            {tr('生成 1080px 竖版长图', 'Export 1080px PNG')}
           </button>
           <button
             type="button"
@@ -231,10 +396,38 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             data-testid="export-pdf-btn"
           >
             <IconDoc size={18} />
-            导出 A4 PDF
+            {tr('导出 A4 PDF', 'Export A4 PDF')}
           </button>
         </div>
       </div>
+
+      {readOnlyShare && (
+        <div className="chip chip-evidence no-print" data-testid="portfolio-readonly-banner">
+          <IconShieldCheck size={14} />
+          {tr('只读分享视图（免登录查看）', 'Read-Only Shared View (No Login Required)')}
+        </div>
+      )}
+
+      {shareUrl && (
+        <section className="section-card no-print" data-testid="portfolio-share-box">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <strong className="small">
+              <IconCheck size={14} />{' '}
+              {tr('只读分享链接已生成（导师、家长或合作方免登录即可直接查看）：', 'Read-only share link ready (viewable without login):')}
+            </strong>
+            <a href={shareUrl} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">
+              {tr('新窗口预览', 'Open Preview')}
+            </a>
+          </div>
+          <input
+            type="text"
+            className="field-input xs num"
+            value={shareUrl}
+            readOnly
+            data-testid="portfolio-share-url-input"
+          />
+        </section>
+      )}
 
       {/* 1080px 长图即时预览确认条（供家长保存及自动化精确核验尺寸） */}
       {longImageResult && (
@@ -342,8 +535,18 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         </div>
       </section>
 
-      {/* 创刊号封面（A4 比例，左边缘唯一强调色竖条，无装饰插画） */}
-      <article className="issue-cover" aria-label="个人创刊号封面">
+      {/* D12：5 级可观察能力成长镜子（L1–L5，去百分制焦虑） */}
+      <GrowthMirrorCard
+        dimensions={growthDimensions}
+        title={
+          isAdult
+            ? tr('项目能力成长镜子（L1–L5 可观察行为）', 'Capability Growth Mirror (L1–L5 Observable Levels)')
+            : tr('5 级可观察能力成长镜子（L1–L5）', '5-Level Observable Growth Mirror (L1–L5)')
+        }
+      />
+
+      {/* 创刊号 / Project Portfolio 封面 */}
+      <article className="issue-cover" aria-label={tr('个人作品集封面', 'Project Portfolio Cover')}>
         <header
           style={{
             display: 'flex',
@@ -357,13 +560,18 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           }}
         >
           <span>
-            源点少年 · 创刊号 <span className="num">No.01</span>
+            {isAdult || isEn
+              ? tr('ARKHECAMP · 项目报告 ', 'ARKHECAMP · PROJECT PORTFOLIO ')
+              : '源点少年 · 创刊号 '}
+            <span className="num" data-testid="portfolio-issue-no">{dynamicIssueNo}</span>
           </span>
-          <span className="num">YUANDIAN ISSUE 01</span>
+          <span className="num">ARKHECAMP {dynamicIssueNo.toUpperCase()}</span>
         </header>
 
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 18, padding: '24px 0' }}>
-          <div className="xs muted">PROJECT ARCHIVE · 六站全记录</div>
+          <div className="xs muted">
+            {tr('PROJECT ARCHIVE · 六站实证全记录', 'PROJECT ARCHIVE · 6-STATION EVIDENCE RECORD')}
+          </div>
           <h2 className="issue-title">{project.title}</h2>
           <p className="h2 quote-serif" style={{ fontWeight: 400, lineHeight: 1.55 }}>
             “{project.vision}”
@@ -381,25 +589,46 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           }}
         >
           <div>
-            <span className="muted">主创</span>
+            <span className="muted">{tr('主创', 'Author')}</span>
             <div>
               <strong>{user.name}</strong>
             </div>
           </div>
           <div>
-            <span className="muted">档位与真人导师</span>
+            <span className="muted">{tr('模式与导师', 'Mode & Mentor')}</span>
             <div>
-              <strong>{trackConfig.label} · 周老师</strong>
+              <strong data-testid="portfolio-mentor-meta">
+                {trackConfig.label} · {resolvedMentorName}
+              </strong>
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <span className="muted">刊期</span>
+            <span className="muted">{tr('刊期', 'Date')}</span>
             <div className="num">
-              <strong>2026.12</strong>
+              <strong data-testid="portfolio-date-label">{dynamicDateLabel}</strong>
             </div>
           </div>
         </footer>
       </article>
+
+      {/* D12: 15 分钟三问复盘记录自动归档 */}
+      {boxBreaker.reflections.length > 0 && (
+        <section className="section-card" data-testid="portfolio-reflections-section">
+          <h3 className="h2">{tr('15 分钟三问复盘归档', '15-Minute Three-Question Review Log')}</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
+            {boxBreaker.reflections.slice(0, 6).map((ref) => (
+              <div key={ref.id} style={{ padding: 10, borderRadius: 'var(--r-sm)', background: 'var(--paper)', border: '1px solid var(--rule)' }} className="xs">
+                <div className="muted num">
+                  {ref.created_at} · {tr(`第 0${ref.station} 站`, `Station 0${ref.station}`)}
+                </div>
+                {ref.missed && <p style={{ marginTop: 4 }}><strong>{tr('哪没做到：', 'Fell short: ')}</strong>{ref.missed}</p>}
+                {ref.why && <p style={{ marginTop: 2 }}><strong>{tr('为什么：', 'Why: ')}</strong>{ref.why}</p>}
+                {ref.next_step && <p style={{ marginTop: 2 }}><strong>{tr('下一步：', 'Next step: ')}</strong>{ref.next_step}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 六站跨页：版本演进时间线 + 宋体原话墙 + 导师批注 */}
       {stationSpreads.map((sp) => (

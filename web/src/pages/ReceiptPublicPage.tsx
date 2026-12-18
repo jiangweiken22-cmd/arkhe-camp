@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useI18n } from '@/i18n';
 import { fetchPublicReceipt, submitPublicReceipt } from '@/services/d6Api';
 import type { PublicReceiptView } from '@/types/domain';
 import { IconCheck, IconMic, IconShieldCheck } from '@/components/Icons';
@@ -21,19 +22,19 @@ type SpeechRecognitionCtor = new () => {
 
 /**
  * Module B §B.5：受访者免登录公开回执页（/receipt/:token）
- * - 极简单屏，不出现工作台导航
- * - 手机 390×844 / 375px 零水平溢出
- * - 宋体仅用于展示受访者原话
- * - 主按钮源点橙，“不是我”描边按钮，两按钮严格等宽防诱导
- * - 零 TTS 朗读按钮，仅保留语音转文字输入（ASR）
+ * - 顶部一键中/英切换，海外受访者可直接英文扫码提交回执
+ * - 极简单屏，不出现工作台导航；手机 390×844 / 375px 零水平溢出
+ * - 零 TTS 朗读按钮，仅保留语音转文字输入（ASR）；无麦克风时诚实提示手动输入，绝不塞假原话
  */
 export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onExitPreview }) => {
+  const { locale, isEn, toggleLocale, tr } = useI18n();
   const [loading, setLoading] = useState(true);
   const [receipt, setReceipt] = useState<PublicReceiptView | null>(null);
   const [decision, setDecision] = useState<'confirm' | 'deny' | null>(null);
   const [quote, setQuote] = useState('');
   const [wantScore, setWantScore] = useState<number | null>(null);
   const [recording, setRecording] = useState(false);
+  const [voiceHint, setVoiceHint] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [justSubmitted, setJustSubmitted] = useState(false);
@@ -46,7 +47,12 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
         if (!cancelled) setReceipt(data);
       })
       .catch((err) => {
-        if (!cancelled) setErrorMsg(err instanceof Error ? err.message : '加载回执信息失败');
+        if (!cancelled)
+          setErrorMsg(
+            err instanceof Error
+              ? err.message
+              : tr('加载回执信息失败', 'Failed to load interview receipt'),
+          );
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -57,6 +63,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
   }, [token]);
 
   const handleVoiceInput = () => {
+    setVoiceHint(null);
     const win = window as unknown as {
       SpeechRecognition?: SpeechRecognitionCtor;
       webkitSpeechRecognition?: SpeechRecognitionCtor;
@@ -65,7 +72,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
     if (Ctor) {
       try {
         const rec = new Ctor();
-        rec.lang = 'zh-CN';
+        rec.lang = locale;
         rec.interimResults = false;
         rec.maxAlternatives = 1;
         setRecording(true);
@@ -73,7 +80,15 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
           const text = ev.results?.[0]?.[0]?.transcript?.trim();
           if (text) setQuote((prev) => `${prev}${text}`.slice(0, 60));
         };
-        rec.onerror = () => setRecording(false);
+        rec.onerror = () => {
+          setRecording(false);
+          setVoiceHint(
+            tr(
+              '麦克风未授权或不可用，请直接手动输入你的一句真实想法。',
+              'Microphone unavailable or denied. Please type your honest feedback below.',
+            ),
+          );
+        };
         rec.onend = () => setRecording(false);
         rec.start();
         return;
@@ -81,7 +96,13 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
         setRecording(false);
       }
     }
-    setQuote((prev) => (prev ? prev : '确实聊过，走廊挂钩比讲台脏纸箱方便多了。').slice(0, 60));
+    // 无 SpeechRecognition 环境：绝不塞假原话，友好提示手动输入
+    setVoiceHint(
+      tr(
+        '当前浏览器暂不支持语音听写，请直接用键盘输入你的一句真实想法。',
+        'Speech input is not supported in this browser. Please type your brief quote directly.',
+      ),
+    );
   };
 
   const handleSubmit = async (confirmed: boolean) => {
@@ -97,7 +118,9 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
       setReceipt(updated);
       setJustSubmitted(true);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : '提交回执失败');
+      setErrorMsg(
+        err instanceof Error ? err.message : tr('提交回执失败', 'Failed to submit receipt'),
+      );
     } finally {
       setSubmitting(false);
     }
@@ -106,81 +129,122 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
   return (
     <main className="receipt-public-shell" data-testid="receipt-public-page">
       <div className="receipt-public-card">
+        {/* 顶部中英一键切换条（无任何工作台导航） */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <span className="xs muted">
+            {tr('ArkheCamp · 真实访谈一次性回执（无需登录）', 'ArkheCamp · One-Time Interview Receipt (No Login Required)')}
+          </span>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={toggleLocale}
+            data-testid="receipt-locale-toggle-btn"
+            style={{ minHeight: 32, padding: '0 10px' }}
+          >
+            {isEn ? '中文 / EN' : 'EN / 中文'}
+          </button>
+        </div>
+
         {loading ? (
-          <p className="small muted">正在加载访谈回执确认卡…</p>
+          <p className="small muted">
+            {tr('正在加载访谈回执确认卡…', 'Loading interview confirmation card…')}
+          </p>
         ) : !receipt ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <h1 className="h2">找不到这份回执</h1>
-            <p className="small muted">{errorMsg || '链接无效或已失效。'}</p>
+            <h1 className="h2">{tr('找不到这份回执', 'Receipt Not Found')}</h1>
+            <p className="small muted">{errorMsg || tr('链接无效或已失效。', 'This link is invalid or expired.')}</p>
           </div>
         ) : (
           <>
             <header style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingBottom: 12, borderBottom: '1px solid var(--rule)' }}>
-              <span className="xs muted">源点少年 · 真实访谈一次性回执（无需登录）</span>
               <h1 className="h1" data-testid="receipt-greeting">
-                谢谢你帮 {receipt.kid_name} 做调研
+                {tr(
+                  `谢谢你帮 ${receipt.kid_name} 做调研`,
+                  `Thank you for helping ${receipt.kid_name} with user research`,
+                )}
               </h1>
             </header>
 
             {receipt.status === 'expired' ? (
               <section className="section-card" data-testid="receipt-expired-state">
-                <h2 className="h3">该回执链接已超过 72 小时有效期</h2>
+                <h2 className="h3">
+                  {tr('该回执链接已超过 72 小时有效期', 'This receipt link has expired (72-hour window)')}
+                </h2>
                 <p className="small muted">
-                  为保证访谈证据的真实时效，每个回执链接仅在 72 小时内有效。如果需要重新确认，请让 {receipt.kid_name} 重新生成一枚二维码。
+                  {tr(
+                    `为保证访谈证据的真实时效，每个回执链接仅在 72 小时内有效。如果需要重新确认，请让 ${receipt.kid_name} 重新生成一枚二维码。`,
+                    `To keep field research authentic, each one-time receipt expires after 72 hours. Ask ${receipt.kid_name} to generate a fresh QR code if needed.`,
+                  )}
                 </p>
               </section>
             ) : justSubmitted ? (
               <section className="section-card" data-testid="receipt-thanks-state">
                 <div className="chip chip-evidence" style={{ alignSelf: 'flex-start' }}>
                   <IconCheck size={14} />
-                  {receipt.status === 'confirmed' ? '已收到你的真实回执' : '已记录你的反馈'}
+                  {receipt.status === 'confirmed'
+                    ? tr('已收到你的真实回执', 'Your verified receipt has been recorded')
+                    : tr('已记录你的反馈', 'Your response has been recorded')}
                 </div>
-                <h2 className="h2">非常感谢你抽出这 30 秒！</h2>
+                <h2 className="h2">{tr('非常感谢你抽出这 30 秒！', 'Thank you for sparing 30 seconds!')}</h2>
                 <p className="small">
-                  你的真实反馈已经写进 <strong>{receipt.kid_name}</strong> 的项目记录里，帮助少年分清“自己以为的”和“用户真实的”。
+                  {tr(
+                    `你的真实反馈已经写进 ${receipt.kid_name} 的项目记录里，帮助创作者分清“自己以为的”和“用户真实的”。`,
+                    `Your honest feedback is now logged in ${receipt.kid_name}'s project record, separating assumptions from real customer truth.`,
+                  )}
                 </p>
                 <div style={{ padding: 12, borderRadius: 'var(--r-sm)', background: 'var(--paper)', border: '1px solid var(--rule)' }}>
-                  <div className="xs muted">项目一句话介绍 · {receipt.project_title}</div>
+                  <div className="xs muted">
+                    {tr(`项目一句话介绍 · ${receipt.project_title}`, `Project Summary · ${receipt.project_title}`)}
+                  </div>
                   <p className="small quote-serif" style={{ marginTop: 4 }}>
                     “{receipt.project_vision}”
                   </p>
                 </div>
-                <p className="xs muted">你可以直接关闭本页，无任何广告或注册跳转。</p>
+                <p className="xs muted">
+                  {tr('你可以直接关闭本页，无任何广告或注册跳转。', 'You can safely close this tab—no ads, no sign-up required.')}
+                </p>
               </section>
             ) : receipt.status === 'confirmed' || receipt.status === 'denied' || receipt.status === 'suspicious' ? (
               <section className="section-card" data-testid="receipt-used-state">
                 <div className="chip chip-evidence" style={{ alignSelf: 'flex-start' }}>
                   <IconShieldCheck size={14} />
-                  该一次性回执已核销
+                  {tr('该一次性回执已核销', 'One-Time Receipt Already Used')}
                 </div>
-                <h2 className="h3">这份访谈回执已经确认过啦</h2>
+                <h2 className="h3">{tr('这份访谈回执已经确认过啦', 'This interview receipt was already confirmed')}</h2>
                 {receipt.respondent_quote && (
                   <div className="quote-block">
-                    <span className="xs muted">已留存的受访者原话</span>
+                    <span className="xs muted">{tr('已留存的受访者原话', 'Recorded Respondent Quote')}</span>
                     <span className="quote-text">“{receipt.respondent_quote}”</span>
                   </div>
                 )}
                 <p className="xs muted">
-                  一次性令牌已核销（时间：{receipt.confirmed_at?.slice(0, 16).replace('T', ' ') || '已完成'}），无需重复提交。
+                  {tr(
+                    `一次性令牌已核销（时间：${receipt.confirmed_at?.slice(0, 16).replace('T', ' ') || '已完成'}），无需重复提交。`,
+                    `Verified at ${receipt.confirmed_at?.slice(0, 16).replace('T', ' ') || 'completed'}. No further action needed.`,
+                  )}
                 </p>
               </section>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                {/* 步骤 1：展示被引用的原话（严格遵循宋体语义规则） */}
+                {/* 步骤 1：展示被引用的原话 */}
                 <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div className="small" style={{ fontWeight: 700 }}>
-                    1. 请确认：我确实接受过 {receipt.kid_name} 的访谈 / 试用
+                    {tr(
+                      `1. 请确认：我确实接受过 ${receipt.kid_name} 的访谈 / 试用`,
+                      `1. Confirm: I actually participated in an interview / trial with ${receipt.kid_name}`,
+                    )}
                   </div>
                   {receipt.original_quote && (
                     <div className="quote-block" data-testid="receipt-original-quote">
                       <span className="xs muted">
-                        {receipt.speaker_label || '受访者'} · 被记录的原话
+                        {receipt.speaker_label || tr('受访者', 'Respondent')} ·{' '}
+                        {tr('被记录的原话', 'Recorded Quote')}
                       </span>
                       <span className="quote-text">“{receipt.original_quote}”</span>
                     </div>
                   )}
 
-                  {/* 等宽双按钮，避免诱导点确认 */}
+                  {/* 等宽双按钮，防诱导 */}
                   <div className="receipt-decision-grid">
                     <button
                       type="button"
@@ -188,7 +252,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                       onClick={() => setDecision('confirm')}
                       data-testid="receipt-choose-confirm"
                     >
-                      确认，是我
+                      {tr('确认，是我', 'Yes, that was me')}
                     </button>
                     <button
                       type="button"
@@ -196,18 +260,18 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                       onClick={() => setDecision('deny')}
                       data-testid="receipt-choose-deny"
                     >
-                      不是我
+                      {tr('不是我', 'Not me')}
                     </button>
                   </div>
                 </section>
 
-                {/* 步骤 2：受访者用自己的话说一句真实想法（≤60 字，支持语音转文字） */}
+                {/* 步骤 2：受访者用自己的话说一句真实想法（≤60 字） */}
                 {decision !== 'deny' && (
                   <>
                     <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <label htmlFor="receipt-quote-input" className="small" style={{ fontWeight: 700 }}>
-                          2. 用你自己的话说一句真实想法（≤60 字）
+                          {tr('2. 用你自己的话说一句真实想法（≤60 字）', '2. Share one honest sentence in your own words (≤60 chars)')}
                         </label>
                         <button
                           type="button"
@@ -216,27 +280,35 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                           data-testid="receipt-asr-btn"
                         >
                           <IconMic size={15} />
-                          {recording ? '听写中…' : '语音输入'}
+                          {recording ? tr('听写中…', 'Listening…') : tr('语音输入', 'Voice Input')}
                         </button>
                       </div>
+                      {voiceHint && (
+                        <div className="chip chip-caution" role="status" data-testid="receipt-voice-hint" style={{ whiteSpace: 'normal' }}>
+                          {voiceHint}
+                        </div>
+                      )}
                       <textarea
                         id="receipt-quote-input"
                         className="field-textarea quote-text"
                         maxLength={60}
                         value={quote}
                         onChange={(e) => setQuote(e.target.value.slice(0, 60))}
-                        placeholder="比如：确实聊过，如果挂钩够隐蔽我会用。"
+                        placeholder={tr(
+                          '比如：确实聊过，如果足够方便我会愿意试试。',
+                          'e.g. Yes we spoke—I would try it if setup takes under 1 minute.',
+                        )}
                         data-testid="receipt-quote-input"
                       />
                       <div className="xs muted num" style={{ textAlign: 'right' }}>
-                        {quote.length} / 60 字
+                        {quote.length} / 60 {tr('字', 'chars')}
                       </div>
                     </section>
 
                     {/* 步骤 3：1–5 分意愿评分（可跳过） */}
                     <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       <div className="small" style={{ fontWeight: 700 }}>
-                        3. 你有多想要这个东西？（1–5 分，可跳过）
+                        {tr('3. 你有多想要这个东西？（1–5 分，可跳过）', '3. How much would you want this? (1–5, optional)')}
                       </div>
                       <div className="receipt-score-row">
                         {[1, 2, 3, 4, 5].map((n) => (
@@ -255,7 +327,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                           className={`btn btn-sm ${wantScore === null ? 'btn-ink' : 'btn-outline'}`}
                           onClick={() => setWantScore(null)}
                         >
-                          跳过
+                          {tr('跳过', 'Skip')}
                         </button>
                       </div>
                     </section>
@@ -268,7 +340,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                   </div>
                 )}
 
-                {/* 最终提交按钮：严格等宽或主次清晰 */}
+                {/* 最终提交按钮 */}
                 <div className="receipt-decision-grid">
                   <button
                     type="button"
@@ -277,7 +349,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                     onClick={() => handleSubmit(true)}
                     data-testid="receipt-submit-confirm-btn"
                   >
-                    {submitting ? '提交中…' : '确认并提交回执'}
+                    {submitting ? tr('提交中…', 'Submitting…') : tr('确认并提交回执', 'Confirm & Submit')}
                   </button>
                   <button
                     type="button"
@@ -286,7 +358,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
                     onClick={() => handleSubmit(false)}
                     data-testid="receipt-submit-deny-btn"
                   >
-                    不是我（拒绝）
+                    {tr('不是我（拒绝）', 'Not Me (Decline)')}
                   </button>
                 </div>
               </div>
@@ -295,7 +367,7 @@ export const ReceiptPublicPage: React.FC<ReceiptPublicPageProps> = ({ token, onE
             {onExitPreview && (
               <div style={{ paddingTop: 12, borderTop: '1px solid var(--rule)', display: 'flex', justifyContent: 'flex-end' }}>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={onExitPreview}>
-                  返回工作台
+                  {tr('返回工作台', 'Back to Workbench')}
                 </button>
               </div>
             )}

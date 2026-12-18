@@ -4269,3 +4269,60 @@ select {
   height: 100%;
   transition: width 220ms var(--ease);
 }
+
+/* ==================== D12: 双语 / 成人工作室 / 现金流沙盘 / 成长镜子响应式样式 ==================== */
+
+.topbar-locale-btn {
+  min-width: 68px;
+  font-weight: var(--fw-bold);
+}
+
+.topbar-mode-select {
+  max-width: 170px;
+}
+
+.d12-cashflow-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.d12-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.d12-table th,
+.d12-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.d12-table th:first-child,
+.d12-table td:first-child {
+  text-align: left;
+  font-weight: var(--fw-bold);
+}
+
+.d12-table tr.is-caution-row {
+  background: var(--caution-wash);
+}
+
+.d12-growth-mirror-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .d12-growth-mirror-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .topbar-mode-select {
+    max-width: 120px;
+  }
+}

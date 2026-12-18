@@ -1,13 +1,17 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FORBIDDEN_EVIDENCE,
   type PreviewResponse,
+  type StationNumber,
   type ValidEvidenceType,
 } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import { getRubricById } from '@/data/contentRegistry';
 import { assertEvidenceTypeAllowed } from '@/services/pb';
 import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
+import { redactPiiObject, scanPiiObject } from '@/utils/piiScanner';
+import { PiiGuardBanner } from '@/components/PiiGuardBanner';
 import type {
   BuildBenchZone,
   EvidenceItem,
@@ -47,6 +51,14 @@ const AiFrontierGallery = lazy(() =>
   import('@/components/AiFrontierGallery').then((m) => ({ default: m.AiFrontierGallery })),
 );
 
+const CashflowSandbox = lazy(() =>
+  import('@/components/CashflowSandbox').then((m) => ({ default: m.CashflowSandbox })),
+);
+
+const Station4ValidationTool = lazy(() =>
+  import('@/components/Station4ValidationTool').then((m) => ({ default: m.Station4ValidationTool })),
+);
+
 export type WorkSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface WorkCanvasProps {
@@ -78,6 +90,8 @@ export interface WorkCanvasProps {
   onSubmitVersion: (submissionId: string) => void | string | undefined | Promise<void | string | undefined>;
   onSavePreview: (submissionId: string, preview: PreviewResponse) => void;
   onUpgradeTrack?: () => void;
+  onTriggerLoopback?: (station: StationNumber, reason: string) => void;
+  onSelectStation?: (station: StationNumber) => void;
   onOpenAiCore?: (
     hall?: 'labs' | 'frontier' | 'curriculum',
     lab?: 'tokenizer' | 'attention' | 'embedding' | 'reasoning',
@@ -157,10 +171,13 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   onSubmitVersion,
   onSavePreview,
   onUpgradeTrack,
+  onTriggerLoopback,
+  onSelectStation,
   onOpenAiCore,
   onOpenBuildBench,
   loadedVisionCards = [],
 }) => {
+  const { tr, locale } = useI18n();
   const activeSub =
     submissions.find((s) => s.id === activeSubmissionId) ?? submissions[submissions.length - 1];
 
@@ -174,6 +191,8 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [stationWarning, setStationWarning] = useState<string | null>(null);
+  const [submitGateIssues, setSubmitGateIssues] = useState<string[]>([]);
+  const [loopbackPrompt, setLoopbackPrompt] = useState<string | null>(null);
   const [recordingField, setRecordingField] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [evidenceGuardMsg, setEvidenceGuardMsg] = useState<string | null>(null);
@@ -220,6 +239,33 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const [station1SparkNote, setStation1SparkNote] = useState<string | null>(null);
   const latestPanelRun =
     panelRuns.find((r) => r.station === template.station) ?? panelRuns[0] ?? null;
+
+  // U4 隐私脱敏前置扫描（必须位于所有条件 return 之前以遵守 React Hooks 规则）
+  const piiFindings = useMemo(
+    () => scanPiiObject({ content: activeSub?.content ?? {}, newEvSpeaker, newEvText }),
+    [activeSub?.content, newEvSpeaker, newEvText],
+  );
+
+  // 收集当前站点所有版本的证据（避免新开 v2/v3 丢弃同站已核验回执）
+  const stationAllEvidence = useMemo(() => {
+    const map = new Map<string, EvidenceItem>();
+    for (const s of submissions) {
+      for (const ev of s.evidence) map.set(ev.id, ev);
+    }
+    for (const ev of activeSub?.evidence ?? []) map.set(ev.id, ev);
+    return Array.from(map.values());
+  }, [submissions, activeSub?.evidence]);
+
+  const hasConfirmedOrExemptReceipt = useMemo(
+    () =>
+      stationAllEvidence.some(
+        (ev) =>
+          ev.receipt?.status === 'confirmed' ||
+          Boolean(ev.receipt_exempt) ||
+          Boolean(ev.receipt?.exempt_reason),
+      ),
+    [stationAllEvidence],
+  );
 
   const renderStation1GallerySection = () => {
     if (!station1GalleryHere) return null;
@@ -392,9 +438,13 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         setRecordingField(null);
       }
     }
-    // 无 SpeechRecognition 环境：直接提供离线语音转文字体验/文件上传
-    onTranscript('上次周二放学前我发现没带伞，淋雨跑去公交站觉得特别狼狈。');
-    showNotice('已通过语音转文字写入原话（可继续编辑或上传真实录音）');
+    // 无 SpeechRecognition 环境：严禁伪造假原话，友好提示手动输入或上传真实录音
+    showNotice(
+      tr(
+        '当前浏览器暂不支持实时麦克风听写，请直接手动输入原话或点击「录音转文字」上传真实音频文件。',
+        'Live speech dictation is unavailable in this browser. Please type the quote manually or upload an audio recording.',
+      ),
+    );
   };
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1042,6 +1092,70 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const isSingleCardMode = trackConfig.layout.task_presentation === 'one_task_per_card';
   const currentStepSection = template.sections[Math.min(taskStepIndex, template.sections.length - 1)];
 
+  const isSectionFilled = (secId: string): boolean => {
+    const v = activeSub.content[secId];
+    if (typeof v === 'string') return v.trim().length > 0;
+    if (Array.isArray(v)) {
+      return v.some((item) => {
+        if (typeof item === 'string') return item.trim().length > 0;
+        if (item && typeof item === 'object') {
+          return Object.values(item as Record<string, unknown>).some((fv) =>
+            typeof fv === 'string'
+              ? fv.trim().length > 0
+              : Array.isArray(fv) && fv.some((q) => typeof q === 'string' && q.trim().length > 0),
+          );
+        }
+        return false;
+      });
+    }
+    return Boolean(v);
+  };
+
+  const evaluateSubmitGate = (): string[] => {
+    const issues: string[] = [];
+    if (piiFindings.length > 0) {
+      issues.push(
+        tr(
+          `检测到 ${piiFindings.length} 处未脱敏的个人敏感信息（U4 隐私红线），请先点击「一键脱敏」再提交。`,
+          `${piiFindings.length} unredacted PII item(s) detected (U4 privacy gate). Click One-Click Redact before submitting.`,
+        ),
+      );
+    }
+    const reqIds = Array.from(
+      new Set([
+        ...(template.submit_rule.required_section_ids || []),
+        ...template.sections.filter((s) => s.required).map((s) => s.id),
+      ]),
+    );
+    const missingSecs = reqIds.filter((id) => !isSectionFilled(id));
+    if (missingSecs.length > 0) {
+      const labels = missingSecs
+        .map((id) => template.sections.find((s) => s.id === id)?.label || id)
+        .join('、');
+      issues.push(
+        tr(`以下必填段尚未填写：${labels}`, `Required section(s) incomplete: ${labels}`),
+      );
+    }
+    const minEv = template.submit_rule.min_evidence_count || 0;
+    if (stationAllEvidence.length < minEv) {
+      issues.push(
+        tr(
+          `真人证据不足：当前 ${stationAllEvidence.length} 条，本站最低要求 ${minEv} 条。`,
+          `Insufficient real evidence: ${stationAllEvidence.length} attached, minimum required is ${minEv}.`,
+        ),
+      );
+    }
+    if (minEv > 0 && stationAllEvidence.length > 0 && !hasConfirmedOrExemptReceipt && template.station === 4) {
+      issues.push(
+        tr(
+          '第 ④ 站验证需至少 1 条已确认 72h 受访者扫码回执，或由真人导师记录豁免。',
+          'Station 4 validation requires at least 1 confirmed 72h QR receipt or a mentor exemption.',
+        ),
+      );
+    }
+    return issues;
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
       {/* 隐藏文件上传控件（照片与录音 ASR） */}
@@ -1261,12 +1375,41 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         {/* D11：第 ① 站 AI 前沿灵感画廊（20 个前沿领域 + 5 阶段 Vibe Coding 路线图，React.lazy 按需分包） */}
         {renderStation1GallerySection()}
 
-        {/* D9：第 ⑤ 站交互式双档商业模式假设画布（React.lazy 按需加载 + 配置驱动） */}
+        {/* D12：U4 隐私脱敏前置扫描横幅 */}
+        <PiiGuardBanner
+          findings={piiFindings}
+          testIdPrefix="pii-canvas"
+          onRedact={() => {
+            const redacted = redactPiiObject(activeSub.content, locale);
+            onUpdateContent(activeSub.id, redacted);
+            setNewEvSpeaker((prev) => redactPiiObject(prev, locale));
+            setNewEvText((prev) => redactPiiObject(prev, locale));
+            setSubmitGateIssues([]);
+            showNotice(tr('已一键脱敏全部敏感信息！', 'All detected PII has been redacted!'));
+          }}
+        />
+
+        {/* D12：第 ④ 站分轨商业验证载体（A 轨集市收款对账卡 / B 轨与成人轨 4 周留存曲线） */}
+        {template.station === 4 && (
+          <Suspense fallback={<WarmPaperSkeleton compact label={tr('正在加载第 ④ 站商业验证工具…', 'Loading Station 4 validation tool…')} />}>
+            <Station4ValidationTool
+              projectId={projectId}
+              trackConfig={trackConfig}
+              activeSubmission={activeSub}
+              onSyncToDraft={(nextContent) => onUpdateContent(activeSub.id, nextContent)}
+            />
+          </Suspense>
+        )}
+
+        {/* D9/D12：第 ⑤ 站交互式商业模式画布 + 12 个月三情景多币种现金流与 ArkheOS 压测 */}
         {bmcEnabledHere && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }} data-testid="bmc-studio-wrapper">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <span className="xs muted">
-                交互式商业模式画布已就绪：可先拆解假设并关联真人证据，再一键同步进下方第 ⑤ 站草稿。
+                {tr(
+                  '交互式商业模式画布与 12 个月现金流沙盘已就绪：先拆解假设、推演三情景现金流并设定止损线，再同步进草稿。',
+                  'Business canvas & 12-month 3-scenario cashflow sandbox ready: map hypotheses, test scenarios, lock stop-loss, and sync to draft.',
+                )}
               </span>
               <button
                 type="button"
@@ -1274,11 +1417,11 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                 onClick={() => setBmcOpen((v) => !v)}
                 data-testid="bmc-toggle-btn"
               >
-                {bmcOpen ? '收起商业模式画布' : '展开商业模式画布'}
+                {bmcOpen ? tr('收起商业模式画布', 'Collapse Canvas') : tr('展开商业模式画布', 'Expand Canvas')}
               </button>
             </div>
             {bmcOpen && (
-              <Suspense fallback={<WarmPaperSkeleton compact label="正在加载商业模式假设画布…" />}>
+              <Suspense fallback={<WarmPaperSkeleton compact label={tr('正在加载商业模式假设画布…', 'Loading Business Canvas…')} />}>
                 <BusinessCanvasStudio
                   projectId={projectId}
                   trackConfig={trackConfig}
@@ -1291,6 +1434,15 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                 />
               </Suspense>
             )}
+            <Suspense fallback={<WarmPaperSkeleton compact label={tr('正在加载 12 个月三情景现金流沙盘…', 'Loading 12-month cashflow sandbox…')} />}>
+              <CashflowSandbox
+                projectId={projectId}
+                projectTitle={projectTitle}
+                activeSubmission={activeSub}
+                onSyncToDraft={(nextContent) => onUpdateContent(activeSub.id, nextContent)}
+                onAddDecisionEvidence={(ev) => onAddEvidence(activeSub.id, ev)}
+              />
+            </Suspense>
           </div>
         )}
 
@@ -1362,6 +1514,55 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         )}
         {renderPreviewCard()}
 
+        {/* 真提交门禁缺项提示 & 环线绕回指引 */}
+        {submitGateIssues.length > 0 && (
+          <div
+            className="section-card"
+            role="alert"
+            style={{ background: 'var(--caution-wash)', borderColor: 'var(--caution-edge)' }}
+            data-testid="submit-gate-alert"
+          >
+            <strong className="small" style={{ color: 'var(--caution-ink)' }}>
+              {tr('提交前门禁校验未通过，请补齐以下项目：', 'Submission Gate Incomplete — Please resolve:')}
+            </strong>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {submitGateIssues.map((issue, idx) => (
+                <li key={idx} className="xs" style={{ color: 'var(--caution-ink)' }}>
+                  • {issue}
+                </li>
+              ))}
+            </ul>
+            {loopbackPrompt && (
+              <div
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingTop: 6, borderTop: '1px dashed var(--caution-edge)' }}
+                data-testid="loopback-guide-banner"
+              >
+                <span className="xs" style={{ fontWeight: 700, color: 'var(--ink)' }}>
+                  {loopbackPrompt}
+                </span>
+                {onSelectStation && (
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => onSelectStation(2)}
+                    >
+                      {tr('绕回第 02 站补访谈', 'Loop Back to Station 02')}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => onSelectStation(3)}
+                    >
+                      {tr('绕回第 03 站改原型', 'Loop Back to Station 03')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* 底部提交门禁条（唯一主按钮使用 --signal） */}
         <footer
           style={{
@@ -1376,8 +1577,10 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span className="xs muted num">
-              当前版本 v{activeSub.version} · 已挂载真人证据 {activeSub.evidence.length} / 最低要求{' '}
-              {template.submit_rule.min_evidence_count} 条
+              {tr(
+                `当前版本 v${activeSub.version} · 本站真人证据 ${stationAllEvidence.length} / 最低要求 ${template.submit_rule.min_evidence_count} 条${hasConfirmedOrExemptReceipt ? ' · 72h 回执/豁免已满足' : ''}`,
+                `Version v${activeSub.version} · Real evidence ${stationAllEvidence.length} / min ${template.submit_rule.min_evidence_count}${hasConfirmedOrExemptReceipt ? ' · Receipt/Exemption Ready' : ''}`,
+              )}
             </span>
             {activeSub.preview_result && (
               <span className="xs muted">{trackConfig.copy.preview_locked_hint}</span>
@@ -1394,9 +1597,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             >
               <IconSpark size={18} />
               {activeSub.preview_result
-                ? '本版已预演（改版解锁）'
+                ? tr('本版已预演（改版解锁）', 'Previewed (Create New Version to Re-run)')
                 : previewLoading
-                  ? '预演中…'
+                  ? tr('预演中…', 'Previewing…')
                   : trackConfig.copy.preview_button}
             </button>
             <button
@@ -1404,6 +1607,21 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
               className="btn btn-primary"
               disabled={submitting}
               onClick={async () => {
+                const issues = evaluateSubmitGate();
+                if (issues.length > 0) {
+                  setSubmitGateIssues(issues);
+                  if (template.station === 4 || stationAllEvidence.length < (template.submit_rule.min_evidence_count || 0)) {
+                    const lbMsg = tr(
+                      '已点亮地铁图「④ → ②/③ 环线绕回」：真实证据或验证未达标不是失败，先绕回第 ② 站补深访或第 ③ 站迭代原型！',
+                      'Loopback activated on Metro Map (Station 4 → 2/3): insufficient evidence triggers a structured iteration loop!',
+                    );
+                    setLoopbackPrompt(lbMsg);
+                    onTriggerLoopback?.(template.station, lbMsg);
+                  }
+                  return;
+                }
+                setSubmitGateIssues([]);
+                setLoopbackPrompt(null);
                 setSubmitting(true);
                 setPreviewError(null);
                 setStationWarning(null);
@@ -1412,16 +1630,21 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                   if (typeof warn === 'string' && warn) {
                     setStationWarning(warn);
                   }
-                  showNotice(`已提交 v${activeSub.version}，已进入真人导师共享批注队列`);
+                  showNotice(
+                    tr(
+                      `已提交 v${activeSub.version}，已进入真人导师共享批注队列`,
+                      `Submitted v${activeSub.version} for mentor review`,
+                    ),
+                  );
                 } catch (err) {
-                  setPreviewError(err instanceof Error ? err.message : '提交作品失败');
+                  setPreviewError(err instanceof Error ? err.message : tr('提交作品失败', 'Submission failed'));
                 } finally {
                   setSubmitting(false);
                 }
               }}
               data-testid="submit-work-btn"
             >
-              {submitting ? '提交中…' : trackConfig.copy.submit_button}
+              {submitting ? tr('提交中…', 'Submitting…') : trackConfig.copy.submit_button}
             </button>
           </div>
         </footer>

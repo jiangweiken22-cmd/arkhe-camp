@@ -1,7 +1,10 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { CARD_CITATION_PATTERN, type StationNumber } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import { streamExplain } from '@/services/tutorApi';
+import { redactPiiText, scanPiiText } from '@/utils/piiScanner';
+import { PiiGuardBanner } from '@/components/PiiGuardBanner';
 import type {
   BuildBenchZone,
   DualCoreFilterMode,
@@ -71,6 +74,8 @@ export interface MentorPanelProps {
   onOpenConsumerSandbox?: () => void;
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;
+  prefillQuestion?: string | null;
+  onPrefillConsumed?: () => void;
 }
 
 export const MentorPanel: React.FC<MentorPanelProps> = ({
@@ -102,7 +107,10 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   onOpenConsumerSandbox,
   onToggleVerifyCard,
   onRaiseHand,
+  prefillQuestion = null,
+  onPrefillConsumed,
 }) => {
+  const { tr, locale } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
@@ -112,6 +120,17 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const [expandedAnchorsByMsg, setExpandedAnchorsByMsg] = useState<Record<string, boolean>>({});
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [raiseNote, setRaiseNote] = useState('');
+
+  useEffect(() => {
+    if (prefillQuestion && prefillQuestion.trim()) {
+      setInput(prefillQuestion);
+      onChangeTab('explain');
+      setDrawerOpen(true);
+      onPrefillConsumed?.();
+    }
+  }, [prefillQuestion, onChangeTab, onPrefillConsumed]);
+
+  const inputPiiFindings = useMemo(() => scanPiiText(input), [input]);
 
   const anchorsCfg = trackConfig.mentorAnchors;
   const stationCfg =
@@ -158,6 +177,15 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
     e.preventDefault();
     const trimmed = input.trim();
     if (!trimmed || streaming) return;
+    if (inputPiiFindings.length > 0) {
+      setExplainError(
+        tr(
+          'U4 隐私前置拦截：提问内容包含个人敏感信息，请先点击「一键脱敏」再发给 AI 导师。',
+          'U4 Privacy Guard: sensitive personal info detected. Click One-Click Redact before sending to AI Mentor.',
+        ),
+      );
+      return;
+    }
     setInput('');
     setExplainError(null);
     setStreaming(true);
@@ -234,7 +262,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           data-testid="mentor-tab-explain"
         >
           <IconChat size={15} />
-          导师
+          {tr('导师', 'Mentor')}
         </button>
         <button
           type="button"
@@ -245,7 +273,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           data-testid="mentor-tab-roleplay"
         >
           <IconStage size={15} />
-          练习场
+          {tr('练习场', 'Practice')}
         </button>
         <button
           type="button"
@@ -256,7 +284,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           data-testid="mentor-tab-twin"
         >
           <IconUserTwin size={15} />
-          分身
+          {tr('分身', 'Twins')}
         </button>
         <button
           type="button"
@@ -267,7 +295,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           data-testid="mentor-tab-cards"
         >
           <IconCard size={15} />
-          卡({cards.length})
+          {tr(`卡(${cards.length})`, `Cards(${cards.length})`)}
         </button>
       </div>
 
@@ -305,10 +333,20 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
             )}
 
             {explainError && (
-              <div className="chip chip-caution" role="alert" data-testid="explain-error">
+              <div className="chip chip-caution" role="alert" data-testid="explain-error" style={{ whiteSpace: 'normal' }}>
                 {explainError}
               </div>
             )}
+
+            <PiiGuardBanner
+              findings={inputPiiFindings}
+              testIdPrefix="pii-mentor"
+              compact
+              onRedact={() => {
+                setInput((prev) => redactPiiText(prev, locale));
+                setExplainError(null);
+              }}
+            />
 
             {/* 对话列表 */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -565,7 +603,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
               className="field-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="把你的卡点发给源点导师……"
+              placeholder={tr('把你的卡点发给源点导师……', 'Ask your AI Mentor about a blocker…')}
               disabled={streaming}
               data-testid="explain-input"
             />
@@ -573,7 +611,8 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
               type="submit"
               className="btn btn-ink"
               disabled={streaming || !input.trim()}
-              aria-label="发送给 AI 导师"
+              aria-label={tr('发送给 AI 导师', 'Send to AI Mentor')}
+              data-testid="explain-send-btn"
             >
               <IconSend size={18} />
             </button>

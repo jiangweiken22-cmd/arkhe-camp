@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import type {
   BmcBlockState,
   BmcCanvasState,
@@ -89,6 +90,7 @@ export const BusinessCanvasStudio: React.FC<BusinessCanvasStudioProps> = ({
   projectSubmissions,
   onSyncToDraft,
 }) => {
+  const { tr } = useI18n();
   const cfg = trackConfig.businessCanvas;
   const storageKey = `yuandian:bmc:v1:${projectId}:${trackConfig.track}`;
 
@@ -365,19 +367,31 @@ export const BusinessCanvasStudio: React.FC<BusinessCanvasStudioProps> = ({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <span className="chip chip-evidence num" data-testid="bmc-evidence-count">
               <IconCheck size={13} />
-              已挂接真人证据 / 实证支撑：{metrics.evidenceLinked} / {metrics.total} 格
+              {tr(
+                `已挂接真人证据 / 实证支撑：${metrics.evidenceLinked} / ${metrics.total} 格`,
+                `Evidence-Backed Blocks: ${metrics.evidenceLinked} / ${metrics.total}`,
+              )}
             </span>
             <span className="chip chip-caution num" data-testid="bmc-risk-count">
-              待验证高风险猜想：{metrics.highRiskUnverified} 格
+              {tr(
+                `待验证高风险猜想：${metrics.highRiskUnverified} 格`,
+                `Unverified Assumptions: ${metrics.highRiskUnverified}`,
+              )}
             </span>
             {cfg.showHypothesisStatus && (
               <span className="chip num" data-testid="bmc-revised-count">
-                实测推翻已修订：{metrics.revisedCount} 格
+                {tr(
+                  `实测推翻已修订：${metrics.revisedCount} 格`,
+                  `Falsified & Revised: ${metrics.revisedCount}`,
+                )}
               </span>
             )}
           </div>
           <span className="xs muted num">
-            已填写 {metrics.filledCount} / {metrics.total} 格
+            {tr(
+              `已填写 ${metrics.filledCount} / ${metrics.total} 格`,
+              `Filled ${metrics.filledCount} / ${metrics.total}`,
+            )}
           </span>
         </div>
         <div className="bmc-progress-track" aria-hidden="true">
