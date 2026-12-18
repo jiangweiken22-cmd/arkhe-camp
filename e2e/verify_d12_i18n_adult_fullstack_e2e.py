@@ -428,9 +428,13 @@ def main() -> None:
             page.get_by_test_id("nav-build").click()
             page.get_by_test_id("build-tab-range").click()
             page.get_by_test_id("fault-range").wait_for(state="visible")
+            expected_ranges = len(list((REPO_ROOT / "content/ranges").glob("*.json")))
+            assert expected_ranges >= 24, f"content/ranges 数量不足 24: {expected_ranges}"
             total_text_24 = page.get_by_test_id("fault-range-total-count").inner_text()
             range_btns_24 = page.locator('[data-testid="fault-range-list"] button').count()
-            assert "24" in total_text_24 and range_btns_24 == 24, f"未解锁全部 24 座靶场: {total_text_24} ({range_btns_24})"
+            assert str(expected_ranges) in total_text_24 and range_btns_24 == expected_ranges, (
+                f"未解锁全部 {expected_ranges} 座靶场: {total_text_24} ({range_btns_24})"
+            )
             page.get_by_test_id("export-debugging-pass-btn").click()
             page.get_by_test_id("debugging-pass-notice").wait_for(state="visible")
 
