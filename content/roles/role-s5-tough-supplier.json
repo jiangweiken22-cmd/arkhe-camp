@@ -249,5 +249,20 @@
       "curious": "你倒是问到点子上了，说说你的具体需求？",
       "interested": "这个量的话，我们可以按你说的价来谈。"
     }
-  }
+  },
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

@@ -180,5 +180,19 @@
         "senior": "补充真实听众的试讲反馈原话与问答准备"
       }
     }
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a"
   ]
 }

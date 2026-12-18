@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "练习场里的「客气的用户」会配合你，你说什么它都能接住。真人不会。它会告诉你哪句问得好，真人只用行动告诉你。\n\nAI 说出来的话是生成的，不是谁真实经历过的。把它当证据，等于拿自己写的答案当考卷。\n\n练习场只用来练怎么问。真话必须去问真人，并且记下真人的原话。",
   "key_points": [
@@ -48,5 +48,20 @@
   "related_cards": [
     "card-s2-mom-test",
     "card-x-ai-transcribe"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

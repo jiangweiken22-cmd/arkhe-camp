@@ -23,7 +23,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "嘴上说不清排版，就画。画框框、画按钮、标上字，拍张照发给能看图的 AI。\n\n它会把你的方块变成像样的界面。但它会自己发挥：加它觉得好看的，改你画的顺序。\n\n所以要并排比对：核心按钮还在你画的那个位置吗？",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-ai-one-sentence-web",
     "card-x-prototype-clarity",
     "card-x-ai-see-and-hear"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

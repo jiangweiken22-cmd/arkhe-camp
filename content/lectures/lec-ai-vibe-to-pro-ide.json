@@ -72,5 +72,19 @@
     "card-x-vibe-error-paste",
     "card-x-vibe-pro-bridge",
     "card-x-vibe-project-rules"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "difficulty": 3,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

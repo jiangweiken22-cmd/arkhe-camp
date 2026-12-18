@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "用的人常常不掏钱：同学用、家长付；学生免费用、学校或商户出。\n\n这两拨人关心的事不一样。用的人关心好不好用，掏钱的人关心值不值。先找对掏钱的那位，再说价值。\n\n写清楚三件事：谁用、谁付、付钱的人最在乎哪一件事。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s5-price-anchor",
     "card-x-price-value-story"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -23,7 +23,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "单页原型最常见尴尬是：用户辛苦填完 5 条记录，一刷新浏览器全清零了。原因是普通变量只活在内存里，页面一刷新就被清空。\n\n如果只是单人工具（如个人错题本、每日打卡），可以让 AI 把状态数组用 `JSON.stringify` 存进浏览器的 `localStorage`，打开页面时再读回来，并顺手加一个“导出 JSON / 重置数据”按钮，方便测试和备份。\n\n同时要分清边界：`localStorage` 只存在当前设备当前浏览器，换台手机看不到；若要全班多人实时同步，才需要后端数据库。",
   "key_points": [
@@ -50,5 +50,19 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-explain-code",
     "card-x-vibe-pro-bridge"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

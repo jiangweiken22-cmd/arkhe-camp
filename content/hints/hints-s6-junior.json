@@ -89,5 +89,19 @@
         "card-x-ai-pitch-rehearsal"
       ]
     }
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a"
   ]
 }

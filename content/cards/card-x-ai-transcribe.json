@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "录音转文字能省很多时间，但机器会听错：人名、方言、口音、连着说的话，都容易错。\n\n转完必须对照录音抽查，一句一句听。原话一个字都不能被 AI 改，改过就不再是证据。\n\n先转，再抽五句对照，错的当场改。改完在作品里注明这是转写稿。",
   "key_points": [
@@ -51,5 +51,20 @@
   ],
   "stuck_point_ids": [
     "s2-no-quotes"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

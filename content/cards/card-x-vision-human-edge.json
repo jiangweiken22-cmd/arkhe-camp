@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】当 AI 几秒钟就能画十张海报、写三百行代码，大家常会困惑：“那人以后还能做什么？”前沿观察恰恰指向一个反常识的结论——生成越廉价，负责选方向和兜底的人类判断力就越值钱。\n\n【现实应用】顶尖团队里，AI 负责快速铺出 10 个草稿，而人类靠三样本事定胜负：①走进现场发现真问题的眼光；②从一堆差不多里挑出真好用、真打动人的品味；③面对承诺、责任和陌生人时建立起的真人信任。\n\n【你能做什么】从今天的项目起，把机械重复交给 AI 加速，把“去真实人群里观察、亲手砍掉多余功能、敢为最终结果负责”牢牢留在自己手里。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-is-not-user",
     "card-x-vision-agent-team",
     "card-x-one-line-vision"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】新一代深度推理模型之所以在数学竞赛和编程排错中突飞猛进，秘诀之一是“可验证奖励”：不用人手把手教每一步，只要给它一把硬尺子（答案对不对、代码跑不跑得通），它就能自己反复试错、验算、反思并越变越强。\n\n【现实应用】工程团队用自动测试和硬指标充当裁判，让 AI 在沙盒里不断修补程序漏洞、优化电路排布和物流路线，只留下通过全部硬检查的方案。\n\n【你能做什么】你在造物台写的“考卷”，本质上就是给自己的 AI 配一把可验证的尺子！给项目定出清楚、不含糊的过关考题，你的小助手就能一轮轮越改越靠谱。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-slow-thinking",
     "card-x-vision-ai-science",
     "card-x-ai-test-and-fix"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

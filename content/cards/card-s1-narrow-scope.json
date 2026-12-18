@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "「改善学习」这种话没法起步。它太大，你明天出门也拍不到一张现场照片。\n\n缩三次：具体人群、具体时间段、具体地点。加完这三个限定，「改善学习」才能变成「初二住校生早自习前十分钟买不到早餐」。\n\n缩到能说出明天几点、去哪儿、看谁，才算缩好了。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s1-problem-not-solution",
     "card-s1-why-now"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

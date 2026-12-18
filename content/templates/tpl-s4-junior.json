@@ -128,5 +128,19 @@
     ],
     "next_decision": "大家有这烦恼但小样看不懂，绕回 ③ 改小样",
     "what_to_change": "3 个人里有 2 个没看懂翻面是什么意思，回 ③ 站把背面加上大字“快没货啦”。"
-  }
+  },
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 45,
+  "age_tracks": [
+    "track_a"
+  ]
 }

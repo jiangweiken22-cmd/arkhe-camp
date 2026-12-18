@@ -121,6 +121,9 @@ export interface EvidenceItem {
   url?: string;
   created_at: string;
   receipt?: EvidenceReceiptRecord | null;
+  receipt_exempt?: boolean;
+  receipt_exempt_reason?: string;
+  receipt_exempt_by?: string;
 }
 
 export interface MentorFeedbackRecord {
@@ -512,12 +515,13 @@ export interface ToolCardSpec {
 export type DualCoreFilterMode = 'all' | 'ai' | 'biz';
 
 export interface ExplainCodeLayer {
-  id: 'security' | 'html' | 'css' | 'js';
+  id: 'security' | 'html' | 'css' | 'js' | string;
   title: string;
   role_summary: string;
   if_removed: string;
   snippet: string;
   line_count: number;
+  line_hint?: string;
 }
 
 export interface ExplainCodeChallenge {
@@ -527,6 +531,8 @@ export interface ExplainCodeChallenge {
   choices: [string, string, string];
   correct_index: 0 | 1 | 2;
   explanation: string;
+  target_variable?: string;
+  verify_tip?: string;
 }
 
 export interface ExplainCodeResponse {
@@ -536,6 +542,33 @@ export interface ExplainCodeResponse {
   layers: ExplainCodeLayer[];
   safety_warnings: string[];
   challenges: ExplainCodeChallenge[];
+  retrieved_anchors?: ExplainRetrievedAnchor[];
+  ghostwrite_refused?: boolean;
+  socratic_questions?: string[];
+}
+
+export interface ReflectionCardEntry {
+  id: string;
+  created_at: string;
+  station: StationNumber;
+  missed: string;
+  why: string;
+  next_step: string;
+}
+
+export interface LearningProgressState {
+  solvedIds: string[];
+  labsVisited: string[];
+  clearedRangeIds: string[];
+  reflections: ReflectionCardEntry[];
+  cohortCode: string;
+  focusBlocksCompleted: number;
+  transitionChecks: {
+    completed_one_project: boolean;
+    two_min_walkthrough: boolean;
+    three_weeks_streak: boolean;
+  };
+  updatedAt: string;
 }
 
 export interface LectureAct {

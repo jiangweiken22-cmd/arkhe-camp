@@ -5,10 +5,14 @@ import {
   FORBIDDEN_EVIDENCE,
   GOOD_QUESTION_TYPES,
   applyReceiptEvidenceCap,
+  audienceModeToTrack,
   computeRubricTotal,
   computeStuckScore,
+  normalizeAudienceMode,
+  normalizeLocale,
   stripForbiddenEvidence,
   validateRoleplayMeta,
+  type AudienceMode,
   type ExplainClientMeta,
   type ExplainRequest,
   type ExplainSseEvent,
@@ -33,7 +37,9 @@ import {
   type StanceLevel,
   type StanceTimelinePoint,
   type StationNumber,
+  type SupportedLocale,
   type Track,
+  type TrackOrAudienceMode,
   type TranscribeResponse,
   type TutorErrorCode,
 } from "../../contracts/tutor-api.js";
@@ -185,6 +191,38 @@ const CATEGORY_RULE_MAP = {
   concern: "r-deep",
 };
 
+export function buildAudienceLocaleDirective(
+  locale: SupportedLocale,
+  audienceMode: AudienceMode,
+): string {
+  const lines: string[] = [];
+  if (locale === "en-US") {
+    lines.push("## Language Directive (en-US)");
+    lines.push(
+      "Respond 100% in natural, idiomatic English for all coaching, Socratic prompts, roleplay dialogue, debriefs, and rubric feedback. Never mix Chinese characters into your response.",
+    );
+  }
+  if (audienceMode === "adult") {
+    lines.push(locale === "en-US" ? "## Audience Mode: Adult Builder Studio" : "## 模式与语气约束：成人工作坊（Adult Builder Studio）");
+    lines.push(
+      locale === "en-US"
+        ? "Adopt a peer independent product and business coach tone. Never address the user as a child or student. Focus on real customer validation, willingness-to-pay, unit economics, cashflow/ROI, stop-loss boundaries, rapid prototyping, and delivery."
+        : "采用平视的独立产品与商业教练语气：严禁使用“小朋友/同学/孩子/小创客”等少儿称呼；直接聚焦真实客户验证、付费意愿、单位经济与现金流/ROI、止损边界、快速原型与上线交付。",
+    );
+  } else if (audienceMode === "track_a") {
+    if (locale === "en-US") {
+      lines.push("## Audience Mode: Track A (Ages 9-11 Explorer)");
+      lines.push("Use warm, plain, concrete everyday English without business or AI acronyms.");
+    }
+  } else if (audienceMode === "track_b") {
+    if (locale === "en-US") {
+      lines.push("## Audience Mode: Track B (Ages 12-15 Builder)");
+      lines.push("Use clear, structured independent-builder English focused on evidence and iterative engineering.");
+    }
+  }
+  return lines.join("\n");
+}
+
 export class TutorEngine {
   private readonly trackConfigs: Record<Track, TrackConfigFile>;
   public readonly d6: D6ModuleService;
@@ -196,7 +234,7 @@ export class TutorEngine {
     public readonly prompts: PromptStore,
     public readonly llm: LlmGateway,
   ) {
-    this.d6 = new D6ModuleService(pb, prompts, llm);
+    this.d6 = new D6ModuleService(pb, prompts, llm, cfg);
     this.retriever = new KnowledgeRetriever(cfg.corpusPath);
     this.trackConfigs = {
       junior: JSON.parse(
@@ -227,13 +265,16 @@ export class TutorEngine {
         vision: true,
         asr: true,
         tts: false,
+        explain_code: true,
+        sketch_to_layout: true,
+        learning_progress: true,
       },
       prompts_loaded: this.prompts.loadedSummary(),
     };
   }
 
   private assertOwnership(user: PbUser, ownerId: string, label: string): void {
-    if (user.role === "kid" && ownerId !== user.id) {
+    if ((user.role === "kid" || user.role === "adult" || user.role === "parent") && ownerId !== user.id) {
       throw new TutorHttpError(403, "FORBIDDEN", `无权访问他人的${label}`);
     }
   }
@@ -244,8 +285,20 @@ export class TutorEngine {
     }
   }
 
-  private resolveUserTrack(user: PbUser): Track {
-    return user.track === "senior" ? "senior" : "junior";
+  private resolveUserTrack(user: PbUser, reqAudienceMode?: TrackOrAudienceMode): Track {
+    if (reqAudienceMode) return audienceModeToTrack(reqAudienceMode);
+    if (user.role === "adult") return "senior";
+    return audienceModeToTrack(user.track);
+  }
+
+  private resolveAudienceMode(user: PbUser, reqAudienceMode?: TrackOrAudienceMode): AudienceMode {
+    if (reqAudienceMode) return normalizeAudienceMode(reqAudienceMode);
+    if (user.role === "adult") return "adult";
+    return normalizeAudienceMode(user.track);
+  }
+
+  private resolveLocale(user: PbUser, reqLocale?: SupportedLocale): SupportedLocale {
+    return normalizeLocale(reqLocale || user.locale);
   }
 
   private async loadPublishedCards(station: StationNumber, track: Track): Promise<CardSummaryItem[]> {
@@ -299,7 +352,9 @@ export class TutorEngine {
     }
     this.assertOwnership(user, project.owner, "项目");
 
-    const track = this.resolveUserTrack(user);
+    const track = this.resolveUserTrack(user, req.audience_mode);
+    const audienceMode = this.resolveAudienceMode(user, req.audience_mode);
+    const locale = this.resolveLocale(user, req.locale);
     const trackCfg = this.getTrackConfig(track);
     const arkheEnabled = trackCfg.arkhe_integration.route_button_enabled;
 
@@ -398,7 +453,8 @@ export class TutorEngine {
       topK: 2,
     });
     const ragSection = formatAnchorsForSystemPrompt(retrievedMatches, track);
-    const rendered = ragSection ? `${baseExplainPrompt}\n\n${ragSection}` : baseExplainPrompt;
+    const audienceDirective = buildAudienceLocaleDirective(locale, audienceMode);
+    const rendered = [baseExplainPrompt, ragSection, audienceDirective].filter(Boolean).join("\n\n");
 
     const history = (session.messages || []).map((m) => ({
       speaker: String(m.speaker || "kid"),
@@ -420,6 +476,8 @@ export class TutorEngine {
       images: req.images,
       proactive: Boolean(req.proactive),
       retrievedMatches,
+      locale,
+      audienceMode,
     });
 
     // 服务端强校验 @@meta 与正文 [[card:<id>]] 引用（绝不放行非法卡片 ID 或跳级提示）
@@ -809,7 +867,9 @@ export class TutorEngine {
       throw new TutorHttpError(409, "SESSION_ENDED", "本次陪练已经结束");
     }
 
-    const track = this.resolveUserTrack(user);
+    const track = this.resolveUserTrack(user, req.audience_mode);
+    const audienceMode = this.resolveAudienceMode(user, req.audience_mode);
+    const locale = this.resolveLocale(user, req.locale);
     const { normRoleId, role } = await this.resolveRoleCard(
       session.role_id || "role-s2-polite-user",
       track,
@@ -890,6 +950,10 @@ export class TutorEngine {
       const stanceSay = role.stance.say_by_level[currentStance] || "";
       rendered += `\n\n## D6 反讨好态度约束（服务端权威裁决）\n当前态度：${currentStance}\n本级说话方式参考：${stanceSay}\n禁止被推销/诱导/催促/讨好说服而直接改口说“一定会买”；在 @@meta 中可申报 stance_claim 与 key_claim，但最终结果由服务端按 locks -> keys 规则裁决。`;
     }
+    const rpAudienceDirective = buildAudienceLocaleDirective(locale, audienceMode);
+    if (rpAudienceDirective) {
+      rendered += `\n\n${rpAudienceDirective}`;
+    }
 
     // ④⑤ 站核验孩子是否携带真实证据（严禁 practice_transcript）
     let hasRealEvidence = false;
@@ -929,6 +993,8 @@ export class TutorEngine {
       investorStyle,
       qaAskedCount,
       remainingSeconds,
+      locale,
+      audienceMode,
     });
 
     // 使用共享契约 validateRoleplayMeta 做防白送强校验与确定性耐心更新
@@ -1168,7 +1234,9 @@ export class TutorEngine {
     }
     this.assertOwnership(user, session.owner, "陪练会话");
 
-    const track = this.resolveUserTrack(user);
+    const track = this.resolveUserTrack(user, req.audience_mode);
+    const audienceMode = this.resolveAudienceMode(user, req.audience_mode);
+    const locale = this.resolveLocale(user, req.locale);
     let role: RoleCardPayload | null = null;
     try {
       role = (await this.resolveRoleCard(session.role_id || "role-s2-polite-user", track)).role;
@@ -1254,7 +1322,8 @@ export class TutorEngine {
       debrief_json: JSON.stringify(role?.debrief || {}),
       cards_catalog: JSON.stringify(cards.map((c) => ({ id: c.id, title: c.title, summary: c.summary }))),
     });
-    const rendered = debriefRag ? `${baseDebriefPrompt}\n\n${debriefRag}` : baseDebriefPrompt;
+    const debriefDirective = buildAudienceLocaleDirective(locale, audienceMode);
+    const rendered = [baseDebriefPrompt, debriefRag, debriefDirective].filter(Boolean).join("\n\n");
 
     const debriefText = await this.llm.generateDebrief({
       systemPrompt: rendered,
@@ -1265,6 +1334,8 @@ export class TutorEngine {
       recommendedCardIds: recommendedCards,
       cards,
       retrievedMatches: debriefMatches,
+      locale,
+      audienceMode,
     });
 
     const endType = (session.end_type as RoleplayEndType) || "kid_ends";
@@ -1336,7 +1407,9 @@ export class TutorEngine {
     const stationRec = await this.pb.getRecord<PbStation>("stations", submission.station);
     if (!stationRec) throw new TutorHttpError(404, "NOT_FOUND", "所属站记录不存在");
 
-    const track = this.resolveUserTrack(user);
+    const track = this.resolveUserTrack(user, req.audience_mode);
+    const audienceMode = this.resolveAudienceMode(user, req.audience_mode);
+    const locale = this.resolveLocale(user, req.locale);
     const trackCfg = this.getTrackConfig(track);
 
     const rubricItems = await this.pb.getPublishedContent("rubric", stationRec.station, track);
@@ -1394,7 +1467,8 @@ export class TutorEngine {
       work_snapshot: JSON.stringify(submission.content || {}),
       evidence_list: JSON.stringify(cleanEvidence),
     });
-    const rendered = reviewRag ? `${baseReviewPrompt}\n\n${reviewRag}` : baseReviewPrompt;
+    const reviewDirective = buildAudienceLocaleDirective(locale, audienceMode);
+    const rendered = [baseReviewPrompt, reviewRag, reviewDirective].filter(Boolean).join("\n\n");
 
     const modelOut = await this.llm.generateReview({
       systemPrompt: rendered,
@@ -1403,6 +1477,8 @@ export class TutorEngine {
       workSnapshot: submission.content || {},
       evidenceList: cleanEvidence,
       retrievedMatches: reviewMatches,
+      locale,
+      audienceMode,
     });
 
     // D6 §B.4：证据分 2 分要求至少 1 条已确认回执（或导师豁免留痕），否则封顶 1 分

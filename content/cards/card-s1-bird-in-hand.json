@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "很多点子死在「等我以后有钱、会写大 App 再说」。其实好项目往往从此刻抓在手里的三样宝开始：我是谁（兴趣与日常经历）、我会什么（画图、拍视频、做表格等现成小本事）、我认识谁（同学、老师、邻居、校门口店老板）。\n\n这叫「手头鸟」思路：先用已有资源拼出这周末就能试错的第一步，而不是画一个必须等别人先投钱才转得动的大饼。\n\n把需要「等别人先帮我……」的前置条件一条条划掉，只留靠自己马上能干的动作。",
   "key_points": [
@@ -48,5 +48,20 @@
     "card-s1-trouble-hunt",
     "card-s3-paper-prototype",
     "card-s5-affordable-loss"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

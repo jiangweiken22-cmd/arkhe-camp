@@ -281,5 +281,21 @@
       "curious": "咦，那点这个会怎样？我想再试试。",
       "interested": "这个我以后肯定想用，能不能再给我玩一次？"
     }
-  }
+  },
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

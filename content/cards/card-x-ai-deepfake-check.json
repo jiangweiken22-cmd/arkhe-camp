@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 只需 5 秒录音就能模仿熟人声音，几秒就能合成一张“排队爆满”的假现场照。在这个“眼见未必为实”的时代，学会鉴别深伪信息是每个少年的必备护身符。\n\n记住三招鉴别法：第一招查物理细节——放大看手指关节、衣服褶皱、影子方向、眼镜反光和背景招牌上的小字有没有扭曲乱码；第二招查来源链条——有没有原图拍摄时间、多角度佐证或权威出处；第三招做独立双源核验——涉及借钱、紧急通知或比赛证据，一定换另一个独立渠道（比如当面或回拨原号码）向真人确认。\n\n既不当骗局受害者，也绝不用合成图伪造项目证据！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-diffusion-denoise",
     "card-x-ai-gan-duel",
     "card-x-ai-synthetic-trap"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

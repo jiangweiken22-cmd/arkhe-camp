@@ -26,7 +26,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "直接问 AI 你班里上周发生了什么，就像逼它“闭卷考试”——它脑子里根本没这份新资料，为了不交白卷，往往会顺口编出一个听起来很真的故事。\n\n开卷查书的做法叫检索增强：先从你的访谈记录、规则文档里挑出最相关的 2 到 3 段，贴给 AI 当“参考书”，再规定它只能照着书里的话回答，还要标明出自哪一段。\n\n记住：参考书越准、废话越少，开卷答得越稳；整本乱贴反而会让它找花眼。",
   "key_points": [
@@ -53,5 +53,20 @@
     "card-x-ai-ground-or-admit",
     "card-x-ai-context-limit",
     "card-x-ai-token-chain"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

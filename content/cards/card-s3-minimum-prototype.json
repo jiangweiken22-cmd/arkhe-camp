@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "原型不是最终产品。它只用来验证一件事：你在上一站发现的那个意外，到底成不成立。\n\n所以只留一个核心动作。想加的东西先写进「刻意不做」清单，等验证完再说。\n\n砍得越狠，试用的人越容易告诉你真相。东西一多，他卡在哪你都分不清。",
   "key_points": [
@@ -49,5 +49,20 @@
   "related_cards": [
     "card-s3-paper-prototype",
     "card-s3-insight-to-proto"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

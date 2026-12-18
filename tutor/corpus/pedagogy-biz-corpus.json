@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "updated_at": "2026-12-17",
-  "description": "源点少年工作台 D11 v0.3 双核并列（AI 四支柱 77 条 × 商业与教研四支柱 59 条）权威知识语料库（8 大支柱 / 136 条）",
+  "version": "2.1.0",
+  "updated_at": "2026-12-18",
+  "description": "源点工作台 D12 双核并列（AI 四支柱 × 商业与教研四支柱）权威知识语料库（8 大支柱 / 142 条）",
   "pillars": [
     "open_tutor_systems",
     "ai_literacy_training",
@@ -4877,6 +4877,225 @@
       "counter_case": "有同学还没问过一个真实用户就先搭了 20 个空文件夹的复杂工程框架，两周过去连首页按钮都没跑通；退回单页验证真需求后再按模块拆分，三天上线可用版本。",
       "socratic_question": "你当前的项目处在「先用单页验证真需求」阶段，还是已经验证成功、准备把哪两块经常变动的逻辑拆成独立模块？",
       "source_citation": "Parnas, D. L. (1972). On the Criteria To Be Used in Decomposing Systems into Modules. Communications of the ACM, 15(12), 1053–1058; Fowler, M. (2015). MonolithFirst."
+    },
+    {
+      "id": "corpus-u4-pii-redaction-01",
+      "pillar": "ai_literacy_training",
+      "title": "隐私脱敏与最少数据够用原则（U4 数据安全边界）",
+      "stations": [
+        2,
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "privacy",
+        "pii_redaction",
+        "data_minimization",
+        "consent",
+        "u4"
+      ],
+      "keywords": [
+        "脱敏",
+        "隐私",
+        "手机号",
+        "姓名",
+        "知情同意",
+        "最少数据",
+        "匿名",
+        "马赛克"
+      ],
+      "theory_anchor": "GDPR 数据最小化（Data Minimization）与隐私默认设计（Privacy by Design）要求：在将一手访谈或用户记录送入外部 AI 模型前，必须先剥离可直接或间接识别个人的敏感字段（PII），仅保留与分析目标直接相关的最小属性。",
+      "junior_guidance": "把访谈笔记发给助手整理前，先给真名、电话号码和门牌号打上马赛克，换成受访者小号，只留真实经历不泄密。",
+      "senior_guidance": "遵循隐私默认设计与最小数据原则：外发给大模型前先完成 PII 脱敏（编号化姓名、移除电话与精确住址），前端与云端严禁硬编码凭据，录音拍照前须留知情同意记录。",
+      "counter_case": "有团队把带 15 位受访者真实手机号的原始表格整张贴进公共模型做总结，导致隐私外泄并失去受访者信任。",
+      "socratic_question": "如果删掉表格里所有能认出具体是谁的信息，只留经历和原话，你的分析还能照常完成吗？",
+      "source_citation": "Cavoukian, A. (2011). Privacy by Design: The 7 Foundational Principles; NIST Privacy Framework v1.0."
+    },
+    {
+      "id": "corpus-b5-three-scenario-cashflow-02",
+      "pillar": "biz_mgmt_theory",
+      "title": "12 个月三情景现金流与冷静期止损线（B5 财务风控）",
+      "stations": [
+        5,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "cashflow",
+        "three_scenario",
+        "stop_loss",
+        "unit_economics",
+        "b5"
+      ],
+      "keywords": [
+        "现金流",
+        "三情景",
+        "止损线",
+        "谷底",
+        "保守情景",
+        "断流",
+        "回本",
+        "预算"
+      ],
+      "theory_anchor": "早期创业与精益财务风控强调以现金谷底（Cash Trough）而非静态年利润评估生存力：需构建保守/基准/乐观三情景 12 个月现金流，并在冷静期预先写明资金、时间与退单止损触发条件。",
+      "junior_guidance": "算账别只算最顺利的那种情况，把卖得少一半的时候也按月算一遍，提前写下最多能接受亏多少、几周卖不动就立刻调整。",
+      "senior_guidance": "用保守（销量减半+回款延迟）、基准、乐观三情景推演 12 个月逐月现金余额，盯紧最低现金谷底，并在投入前锁定资金/周期/退单三条量化止损线。",
+      "counter_case": "有项目只按乐观单量算全年盈利，忽略备货垫资与回款账期，第 2 个月现金见底被迫中断。",
+      "socratic_question": "如果下个月销量只有你预期的一半、回款再晚两周，手头现金最低会降到多少？",
+      "source_citation": "Sarasvathy, S. D. (2001). Affordable Loss Principle; Mullins, J. (2014). The Customer-Funded Business."
+    },
+    {
+      "id": "corpus-b6-premortem-blind-review-03",
+      "pillar": "biz_mgmt_theory",
+      "title": "九席盲审与 18 个月事前验尸预演（B6 决策抗盲点）",
+      "stations": [
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "premortem",
+        "blind_review",
+        "decision_hygiene",
+        "red_team",
+        "b6"
+      ],
+      "keywords": [
+        "盲审",
+        "九席",
+        "失败预演",
+        "事前验尸",
+        "红灯",
+        "死因",
+        "压力测试",
+        "路演质疑"
+      ],
+      "theory_anchor": "Gary Klein 事前验尸法（Pre-Mortem）与匿名多席位盲审证明：假设项目在 18 个月后已经失败并倒推致命死因，可显著降低群体乐观偏误；遮蔽项目光环从客户、财务、合规等独立席位盲审能更早暴露结构性漏洞。",
+      "junior_guidance": "上台展示前先玩一个倒推游戏：假设一年半后项目停掉了，最可能是哪三个原因？现在就把最容易出事的那一处先修好。",
+      "senior_guidance": "运用 Gary Klein 事前验尸法（18 个月失败预演）叠加九席盲审事实包：用客户原话、四周留存与三情景现金流直面客户、财务、交付与合规席位红灯质疑。",
+      "counter_case": "团队在熟人路演中一片掌声，从未做过失败预演，上线后因获客成本高出客单价三倍在一个月内停摆。",
+      "socratic_question": "假设一年半后这个项目做不下去了，你觉得最先出问题的会是没人回头用、算不平账，还是做起来太费劲？",
+      "source_citation": "Klein, G. (2007). Performing a Project Premortem. Harvard Business Review, 85(9), 18-19."
+    },
+    {
+      "id": "corpus-b3-four-week-retention-04",
+      "pillar": "youth_venture_cases",
+      "title": "四周真实留存与自然口碑转介绍（B3 复购闭环）",
+      "stations": [
+        4,
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "retention",
+        "repeat_purchase",
+        "referral",
+        "cohort_tracking",
+        "b3"
+      ],
+      "keywords": [
+        "四周留存",
+        "留存",
+        "复购",
+        "回头率",
+        "转介绍",
+        "口碑",
+        "尝鲜",
+        "流失"
+      ],
+      "theory_anchor": "批次留存分析（Cohort Retention）与自然推荐指标表明：首日试用只反映好奇心，连续 4 周无催促下的主动复访、复购与向同类人群的自然转介绍，才是真实产品市场契合（PMF）的硬信号。",
+      "junior_guidance": "第一天有人试不算真成功，记下同一批人在接下来四周里，不用你天天提醒，还有几个人自己回头用或者主动推荐给朋友。",
+      "senior_guidance": "对首批用户建立 W1–W4 批次留存与自然转介绍台账：区分尝鲜与真实复购，留存断崖下滑时优先访谈流失用户定位真实阻力。",
+      "counter_case": "某校园小工具首日吸引 40 人尝鲜，但第二周主动打开人数归零，说明只满足了一时新鲜感而未解决高频痛点。",
+      "socratic_question": "如果接下来两周你完全不发消息提醒，首批试过的人里还有几位会自己主动回来用？",
+      "source_citation": "Ellis, S. & Brown, M. (2017). Hacking Growth; Croll, A. & Yoskovitz, B. (2013). Lean Analytics."
+    },
+    {
+      "id": "corpus-adult-builder-coaching-05",
+      "pillar": "biz_mgmt_theory",
+      "title": "独立产品人快速验证与平视教练准则（Adult Builder Studio）",
+      "stations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "adult_builder",
+        "concierge_mvp",
+        "willingness_to_pay",
+        "unit_economics",
+        "stop_loss"
+      ],
+      "keywords": [
+        "成人工作坊",
+        "独立产品",
+        "人工跑通",
+        "付费意愿",
+        "换用成本",
+        "预约验证",
+        "交付",
+        "现金流"
+      ],
+      "theory_anchor": "精益客户开发与服务型最小可行原型（Concierge MVP）研究表明：成年独立创作者与产品建设者最常见的失败是过度工程化与延迟收款验证；平视教练应聚焦真实付费信号、换用成本、单位经济与快速交付闭环。",
+      "junior_guidance": "别急着做特别复杂的功能，先用最简单的办法亲手帮前三位用户把事做成，确认大家真愿意反复用再花大力气升级。",
+      "senior_guidance": "成人工作坊采用平视独立产品教练视角：用礼宾式人工交付与透明预约入口压缩验证周期，核验用户换用成本、真实付费转化与三情景现金流边界。",
+      "counter_case": "一位独立开发者闭门三个月写完完整后台才推给客户，结果因未核验客户换用成本，零人愿意迁移旧数据。",
+      "socratic_question": "如果不写任何复杂后台，你这周能不能先用最轻的人工流程帮前三位真实用户走完一次完整体验？",
+      "source_citation": "Ries, E. (2011). The Lean Startup; Fitzpatrick, R. (2013). The Mom Test; Osterwalder, A. (2014). Value Proposition Design."
+    },
+    {
+      "id": "corpus-vibe-bilingual-sketch-audit-06",
+      "pillar": "vibe_agentic_engineering",
+      "title": "多模态草图诚实降级与双语反黑盒代码审计",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "anti_black_box",
+        "explain_code",
+        "sketch_to_layout",
+        "honest_fallback",
+        "bilingual"
+      ],
+      "keywords": [
+        "草图识图",
+        "反黑盒",
+        "代码透视",
+        "诚实降级",
+        "不编造",
+        "双语",
+        "预测挑战",
+        "安全告警"
+      ],
+      "theory_anchor": "可信多模态工程（Reliable Multimodal AI）要求：当视觉通道未配置或超时时必须诚实返回不可用状态，严禁编造虚假识别物体；同时通过 HTML/CSS/JS 分层透视与改变量预测题建立可迁移的工程理解力。",
+      "junior_guidance": "把草图交给工具识别时，如果眼睛模型没开就应该老实说看不见，绝不胡编图里没有的东西；看懂网页代码要一层层拆开再猜一猜改完会怎样。",
+      "senior_guidance": "手绘草图识图遵循诚实失败原则（无视觉通道返回 unavailable 而非编造假组件）；反黑盒代码透视支持中英双语分层解读、安全红线扫描与改变量预测验证。",
+      "counter_case": "某演示原型在未接入视觉模型时硬返回写死的“保温杯/校服”假识别结果，误导使用者以为真识别成功并引发严重信任崩塌。",
+      "socratic_question": "如果工具看不清你画的草图或模型暂时连不上，你希望它老实告诉你，还是随便猜一个假结果应付过去？",
+      "source_citation": "Amodei, D. et al. (2016). Concrete Problems in AI Safety; PRIMM Code Comprehension Framework (Sentance et al., 2019)."
     }
   ]
 }

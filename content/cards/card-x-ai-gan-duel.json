@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 怎么在没有老师逐笔批改的情况下，自己把画练到以假乱真？经典思路叫“生成对抗博弈”：让两个 AI 结成死对头——“画家”负责从零造假图，“鉴伪官”负责把假图和真照片混在一起挑刺。\n\n第一轮画家画得歪歪扭扭，鉴伪官一眼识破；画家根据扣分改进笔法，逼着鉴伪官把眼睛练得更毒。如此对抗成千上万轮，双方的本事都被彼此逼到极高水平。\n\n这种“红蓝对抗”思路对你做项目超管用：别只让 AI 夸你方案好，专门设一个“挑刺鉴伪官”找你海报、原型和路演稿的破绽，作品马上脱胎换骨。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-diffusion-denoise",
     "card-x-ai-deepfake-check",
     "card-x-ai-find-holes"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W7"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "id": "card-s4-referral-loop",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "不靠催的口碑转介绍",
+  "summary": "观察老用户是否自发把你的作品介绍给第二位同类人，并记下他们怎么向别人描述你。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 8,
+  "unit": "B3",
+  "event_ids": [
+    "09",
+    "10"
+  ],
+  "week_ids": [
+    "W8",
+    "W9"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "当一位用户用完你的产品，不但自己继续用，还主动推荐给同样有烦恼的朋友，这比十句“你做得不错”更有含金量。\n\n不要用红包硬换转发，而是在对方体验完后问一句：“如果要介绍给身边一个最需要它的人，你会怎么一句话形容它？”如果对方立刻想到具体人名并愿意转发，记下他的原话，那就是你最好的首页标语。",
+  "key_points": [
+    "自然转介绍证明产品价值超过用户的社交推荐门槛",
+    "用户向朋友复述的那句话，往往比创作者自写文案更精准",
+    "无人愿转介绍时，追问“哪里还不够放心推荐给朋友”"
+  ],
+  "do_it": {
+    "text": "请 2 位真实试用者用一句话向朋友描述你的产品，逐字记下原话并看是否愿意转给具体对象。",
+    "produces": "2 条用户自述推荐原话与真实转介绍记录",
+    "tool": null,
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "核对是否产生了真实新来访者，或记下用户不愿推荐的具体顾虑原话。",
+    "pass_signal": "留有至少 2 条真实用户原话与转介绍结果（成功转介绍或具体顾虑均算有效实证）。"
+  },
+  "example": {
+    "bad": "求朋友帮发朋友圈集赞，把点赞数当成口碑证明。",
+    "good": "记录试用者原话“这能帮我十分钟排完复习表”并追踪其带入的 1 位新试用者。"
+  },
+  "related_cards": [
+    "card-s4-four-week-retention",
+    "card-s5-channel-touchpoint",
+    "card-s4-friends-not-enough"
+  ],
+  "stuck_point_ids": [
+    "s4-biased-sample"
+  ]
+}

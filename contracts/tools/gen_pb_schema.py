@@ -11,7 +11,14 @@ import json
 USERS = "_pb_users_auth_"
 ADMIN = '@request.auth.role = "admin"'
 MENTOR = '@request.auth.role = "mentor"'
+COACH = '@request.auth.role = "coach"'
+INDUSTRY_MENTOR = '@request.auth.role = "industry_mentor"'
 STAFF = f"({MENTOR} || {ADMIN})"
+COACH_OR_STAFF = f"({MENTOR} || {ADMIN} || {COACH} || {INDUSTRY_MENTOR})"
+LEARNER_ROLE = '(@request.auth.role = "kid" || @request.auth.role = "adult")'
+CURRENCIES = ["CNY", "USD", "SGD", "HKD", "EUR", "GBP"]
+AUDIENCE_MODES = ["track_a", "track_b", "adult"]
+LOCALES = ["zh-CN", "en-US"]
 
 
 def cid(name):
@@ -181,12 +188,12 @@ users = {
     "name": "users",
     "type": "auth",
     "system": False,
-    "listRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor")) || {STAFF}',
-    "viewRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor")) || {STAFF}',
-    "createRule": f'(@request.body.role = "kid" && @request.body.mentors:isset = false) || {ADMIN}',
+    "listRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor" || role = "coach" || role = "industry_mentor")) || {STAFF}',
+    "viewRule": f'(@request.auth.id != "" && ({self_only} || role = "mentor" || role = "coach" || role = "industry_mentor")) || {STAFF}',
+    "createRule": f'((@request.body.role = "kid" || @request.body.role = "adult") && @request.body.mentors:isset = false) || {ADMIN}',
     "updateRule": (
         f"({self_only} && {unchanged('role', 'track', 'birth_year', 'mentors')})"
-        f' || ({MENTOR} && role = "kid" && {unchanged("role", "mentors", "birth_year", "email")})'
+        f' || ({MENTOR} && (role = "kid" || role = "adult") && {unchanged("role", "mentors", "birth_year", "email")})'
         f" || {ADMIN}"
     ),
     "deleteRule": ADMIN,
@@ -209,8 +216,10 @@ users = {
             thumbs=[],
             protected=False,
         ),
-        select("role", ["kid", "mentor", "admin"], required=True),
-        select("track", ["junior", "senior"]),
+        select("role", ["kid", "adult", "coach", "mentor", "industry_mentor", "parent", "admin"], required=True),
+        select("track", ["junior", "senior", "track_a", "track_b", "adult"]),
+        select("locale", LOCALES),
+        text("cohort_id", max_=80),
         num("birth_year", min_=1920, max_=2025),
         rel("mentors", USERS, max_select=5),
         *TS,
@@ -222,7 +231,7 @@ users = {
     "passwordAuth": {"enabled": True, "identityFields": ["email"]},
 }
 
-kid_owns = '@request.auth.id != "" && owner = @request.auth.id && @request.auth.role = "kid"'
+kid_owns = f'@request.auth.id != "" && owner = @request.auth.id && {LEARNER_ROLE}'
 
 # ---------- 2. projects ----------
 projects = base(
@@ -257,7 +266,7 @@ stations = base(
     (
         seen_by("project.owner"),
         seen_by("project.owner"),
-        '@request.auth.id != "" && @request.auth.role = "kid" && project.owner = @request.auth.id && status = "active" && return_count = 0 && hint_level_max = 0',
+        f'@request.auth.id != "" && {LEARNER_ROLE} && project.owner = @request.auth.id && status = "active" && return_count = 0 && hint_level_max = 0',
         (
             f'(project.owner = @request.auth.id && (status = "active" || status = "returned")'
             f' && @request.body.status = "submitted"'
@@ -329,6 +338,12 @@ evidence = base(
         boolf("receipt_exempt"),
         text("receipt_exempt_reason", max_=500),
         rel("receipt_exempt_by", USERS),
+        # D12 第 ④ 站集市收款对账与 4 周留存落库字段
+        text("currency", max_=8),
+        num("amount", min_=0, only_int=False),
+        boolf("payment_reconciled"),
+        num("retention_week", min_=0, max_=12, only_int=True),
+        select("retention_outcome", ["none", "revisit", "repeat_purchase", "referral"]),
     ],
     (
         seen_by("owner"),
@@ -477,12 +492,14 @@ builds = base(
         jsonf("layout_json", max_size=100_000),
         jsonf("exam_cases", max_size=200_000),
         text("range_id", max_=80),
+        text("title", max_=120),
+        select("locale", LOCALES),
         boolf("practice_only"),
     ],
     (
         seen_by("owner"),
         seen_by("owner"),
-        None,  # 统一经导师服务 /build/generate 与 /build/exam 安全校验后写入
+        None,  # 统一经导师服务 /build/generate 与 /build/exam 安全校验后写入，防绕过 CSP
         None,
         ADMIN,
     ),
@@ -621,7 +638,12 @@ content_items = base(
         select("tracks", ["junior", "senior"], max_select=2),
         select("domain", DOMAINS),
         select("strand", STRANDS),
-        select("difficulty", ["intro", "advanced"]),
+        text("difficulty", max_=16),
+        text("unit", max_=16),
+        jsonf("event_ids", max_size=4_000),
+        jsonf("week_ids", max_size=4_000),
+        num("duration_minutes", min_=1, max_=360),
+        jsonf("age_tracks", max_size=4_000),
         jsonf("payload", required=True),
         jsonf("authors", required=True, max_size=10_000),
         rel("reviewed_by", USERS, max_select=10),
@@ -695,7 +717,7 @@ panel_runs = base(
     (
         seen_by("project_id.owner"),
         seen_by("project_id.owner"),
-        f'(@request.auth.id != "" && @request.auth.role = "kid" && project_id.owner = @request.auth.id) || {STAFF}',
+        f'(@request.auth.id != "" && {LEARNER_ROLE} && project_id.owner = @request.auth.id) || {STAFF}',
         # 允许项目 owner / 导师进入 pb_hooks 校验；篡改任意锁定字段由 server/pb_hooks 返回 HTTP 409
         f'(project_id.owner = @request.auth.id && {unchanged("project_id")}) || {STAFF}',
         ADMIN,
@@ -703,6 +725,138 @@ panel_runs = base(
     [
         "CREATE INDEX `idx_{t}_project_station` ON `{t}` (`project_id`, `station`)",
         "CREATE INDEX `idx_{t}_project_status` ON `{t}` (`project_id`, `status`)",
+    ],
+)
+
+# ---------- 18. learning_progress（D12：持久化实验室探索、靶场通关、破盒勋章、L1-L5 成长镜子、A→B 转轨自检、三问复盘） ----------
+learning_progress = base(
+    "learning_progress",
+    [
+        rel("owner", USERS, required=True),
+        rel("project", cid("projects")),
+        text("track", max_=24),
+        select("audience_mode", AUDIENCE_MODES),
+        jsonf("lab_explorations", max_size=200_000),
+        jsonf("ranges_cleared", max_size=100_000),
+        jsonf("badges", max_size=100_000),
+        num("growth_level", min_=1, max_=5, only_int=True),
+        jsonf("growth_mirror", max_size=200_000),
+        jsonf("ab_transition_check", max_size=100_000),
+        jsonf("retro_logs", max_size=500_000),
+        text("updated_note", max_=500),
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        f"{kid_owns} || {STAFF}",
+        f'(owner = @request.auth.id && {unchanged("owner")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE INDEX `idx_{t}_owner` ON `{t}` (`owner`)",
+        "CREATE INDEX `idx_{t}_owner_project` ON `{t}` (`owner`, `project`)",
+    ],
+)
+
+# ---------- 19. cohorts（D12：班期排期 / 5天营 / 12周陪跑 / 15场大纲 + 邀请码 join_code + 多币种） ----------
+cohorts = base(
+    "cohorts",
+    [
+        text("code", required=True, max_=40),
+        text("title", required=True, max_=120),
+        select(
+            "program_type",
+            ["five_day_camp", "twelve_week_cohort", "annual_fifteen_events", "adult_workshop"],
+            required=True,
+        ),
+        select("audience_mode", AUDIENCE_MODES, required=True),
+        select("locale", LOCALES, required=True),
+        text("timezone", max_=64),
+        select("currency", CURRENCIES),
+        num("tuition_amount", min_=0, only_int=False),
+        text("join_code", required=True, max_=40),
+        num("join_code_max_uses", min_=0, only_int=True),
+        num("join_code_used_count", min_=0, only_int=True),
+        jsonf("schedule_json", max_size=500_000),
+        select("status", ["draft", "enrolling", "active", "completed", "archived"], required=True),
+        date("start_date"),
+        date("end_date"),
+        rel("mentors", USERS, max_select=10),
+    ],
+    (
+        f'(@request.auth.id != "" && (status = "enrolling" || status = "active")) || {COACH_OR_STAFF}',
+        f'(@request.auth.id != "" && (status = "enrolling" || status = "active")) || {COACH_OR_STAFF}',
+        STAFF,
+        STAFF,
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_code` ON `{t}` (`code`)",
+        "CREATE UNIQUE INDEX `idx_{t}_join_code` ON `{t}` (`join_code`)",
+    ],
+)
+
+# ---------- 20. admissions（D12：营前四步申报与隐私知情同意记录） ----------
+admissions = base(
+    "admissions",
+    [
+        rel("applicant", USERS),
+        rel("cohort", cid("cohorts")),
+        text("applicant_name", required=True, max_=80),
+        text("contact_email", max_=120),
+        select("audience_mode", AUDIENCE_MODES, required=True),
+        select("locale", LOCALES),
+        jsonf("step1_profile", max_size=50_000),
+        jsonf("step2_motivation", max_size=50_000),
+        jsonf("step3_readiness", max_size=50_000),
+        jsonf("step4_consent", max_size=50_000),
+        boolf("privacy_consent_accepted"),
+        date("privacy_consent_at"),
+        text("guardian_name", max_=80),
+        select("currency", CURRENCIES),
+        select("status", ["draft", "submitted", "approved", "waitlisted", "rejected"], required=True),
+        text("review_note", max_=1000),
+        rel("reviewed_by", USERS),
+    ],
+    (
+        f'applicant = @request.auth.id || {STAFF}',
+        f'applicant = @request.auth.id || {STAFF}',
+        f'(@request.auth.id != "" && applicant = @request.auth.id && (@request.body.status = "draft" || @request.body.status = "submitted")) || {STAFF}',
+        f'(applicant = @request.auth.id && status = "draft" && {unchanged("applicant", "reviewed_by", "review_note")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE INDEX `idx_{t}_applicant_status` ON `{t}` (`applicant`, `status`)",
+        "CREATE INDEX `idx_{t}_cohort_status` ON `{t}` (`cohort`, `status`)",
+    ],
+)
+
+# ---------- 21. portfolio_shares（D12：只读公开作品 / 家长观察分享令牌，免混登查看） ----------
+portfolio_shares = base(
+    "portfolio_shares",
+    [
+        rel("owner", USERS, required=True),
+        rel("project", cid("projects"), required=True, cascade=True),
+        text("token_hash", required=True, hidden=True, max_=128),
+        text("label", max_=120),
+        select("audience_mode", AUDIENCE_MODES),
+        select("locale", LOCALES),
+        jsonf("snapshot_json", max_size=500_000),
+        boolf("allow_parent_notes"),
+        date("expires_at", required=True),
+        boolf("revoked"),
+        num("view_count", min_=0, only_int=True),
+    ],
+    (
+        seen_by("owner"),
+        seen_by("owner"),
+        None,  # 经导师服务 /portfolio-shares 超级用户签发哈希令牌
+        f'(owner = @request.auth.id && {unchanged("owner", "project")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_token_hash` ON `{t}` (`token_hash`)",
+        "CREATE INDEX `idx_{t}_project_owner` ON `{t}` (`project`, `owner`)",
     ],
 )
 
@@ -725,6 +879,10 @@ COLLECTIONS = [
     content_items,
     card_usages,
     panel_runs,
+    learning_progress,
+    cohorts,
+    admissions,
+    portfolio_shares,
 ]
 
 if __name__ == "__main__":

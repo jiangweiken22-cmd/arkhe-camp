@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 不知道的事也会说得很顺。你不给它材料，它就会拿很像真的话把空填上。\n\n两个动作能省掉大半麻烦：把要它看的东西贴进去，让它只根据这份材料回答；再补一句，材料里没有就说不知道。\n\n答不上来不是失败，编一个才是。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-x-ai-constraint-vs-vague",
     "card-x-ai-context-limit"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

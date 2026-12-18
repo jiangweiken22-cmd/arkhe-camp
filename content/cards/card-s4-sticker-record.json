@@ -18,7 +18,7 @@
   "tracks": [
     "junior"
   ],
-  "difficulty": "intro",
+  "difficulty": 1,
   "read_minutes": 2,
   "body_md": "「他挺喜欢的」不算反馈。每次试用都要记齐三样：喜欢什么、哪里看不懂、还想不想要。\n\n三张贴纸贴在一张纸上。看不懂那一栏最重要——没人会主动说看不懂，你得盯着他卡住的地方问。\n\n再补一句他的原话，别改写。",
   "key_points": [
@@ -48,5 +48,18 @@
   "related_cards": [
     "card-s4-hands-off-test",
     "card-s4-friends-not-enough"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a"
   ]
 }

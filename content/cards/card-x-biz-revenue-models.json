@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "收钱不只有「做一件卖一件」。常见有四种：单次买断（一次性解决）、定期订阅（按月或按学期持续用）、拼团集采（学校、社团或家委会统一拍板）、基础免费+增值（免费款先体验，进阶服务再付费）。\n\n挑法看两条：用户多久用一次？谁真正手握预算？低频选买断，高频选订阅，学生没钱但集体受益可试集采。\n\n先只锁定一种模式，写清谁在何时、为哪项价值掏这笔钱。",
   "key_points": [
@@ -47,5 +47,19 @@
     "card-s5-channel-touchpoint",
     "card-s5-price-anchor",
     "card-s5-bmc-nine-boxes"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

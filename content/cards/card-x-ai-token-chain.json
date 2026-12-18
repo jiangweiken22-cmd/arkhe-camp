@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "你发给 AI 一句话，它先不是“听懂含义”，而是把句子拆成一块块字词碎片（词元），再根据读过的海量文字，算出下一块最可能接什么，像玩高速文字接龙。\n\n因为是按概率接龙，所以你给的开头和例子越清楚，它接出来的路越稳；如果开头含糊，它就会顺着最常见但未必适合你的套路往下接。\n\n这也解释了为什么它数不清单个字有几个笔画，却能写出通顺的段落——它看见的是词块规律，不是像人一样逐字数。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-ground-or-admit",
     "card-x-ai-slow-thinking",
     "card-x-ai-see-and-hear"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

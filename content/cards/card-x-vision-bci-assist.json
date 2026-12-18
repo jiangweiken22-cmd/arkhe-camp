@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】当一个人因渐冻症或脊髓损伤无法说话和打字时，他的大脑依然清晰活跃。前沿脑机接口与神经解码 AI 能从微弱脑电信号里识别“他正想发哪个音节或移动光标”，结合语言模型实时把想法拼成流畅句子显示出来。\n\n【现实应用】医院与康复研究团队已帮助多位多年无法开口的患者重新和家人对话、自己操控轮椅和电脑，让“科技无障碍”照亮最需要帮助的人群。\n\n【你能做什么】虽然少年不做植入硬件，却能立刻践行同一份同理心：留意身边行动不便、打字慢或沟通困难的人（如老人、低龄弟妹），用大图标、语音输入或一键快捷短语板，帮他们少点五步、轻松表达需求！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-live-senses",
     "card-x-vision-medical-copilot",
     "card-x-vibe-a11y-contrast"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

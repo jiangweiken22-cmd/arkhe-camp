@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】人看一眼照片就能脑补出桌子有多深、门后有多宽，但以前 AI 只把图当扁平像素。如今前沿的“空间智能”模型（3D 重建与空间推理）能仅凭几张普通手机照片，就推算出立体房间的长宽高、遮挡关系与行走路线。\n\n【现实应用】室内设计师几分钟就能把毛坯房照片变成可走动的 3D 样板，影视特效团队能低成本还原真实古街，救援无人机也能在废墟里快速绘制立体地图。\n\n【你能做什么】拍下你杂乱的书桌、教室图书角或义卖小摊位，让看图模型结合空间动线提出 3 条具体收纳与摆放改造点子，再亲手拿尺子量一量把好点子落地！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-world-model",
     "card-x-vision-ancient-scripts",
     "card-x-ai-see-and-hear"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

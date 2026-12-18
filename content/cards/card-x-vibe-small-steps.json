@@ -24,7 +24,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "让 AI 改网页时，最常见的翻车是一口气塞 6 条修改意见：“换配色、加搜索、加音效、改排版、顺便加导出。”结果新功能没做好，原来能点的按钮全崩了，你还不知道哪句改坏的。\n\n小步迭代只有两条铁规矩：第一，每次只提 1 个明确小改动，并强调“不要动其他已正常工作的按钮”；第二，每跑通一版先留个存档，改崩超过两次就立刻回退到上一个好版本，换种更清楚的说法重来。\n\n像打游戏过关前先存档，步子小反而走得最快。",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-vibe-micro-spec",
     "card-x-vibe-explain-code",
     "card-x-ai-test-and-fix"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

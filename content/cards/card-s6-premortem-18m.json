@@ -1,0 +1,71 @@
+{
+  "id": "card-s6-premortem-18m",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "18个月失败预演法",
+  "summary": "假设 18 个月后项目已经关停，倒推最可能的 3 个致命死因并在今天装上预警开关。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "开会问“我们有什么风险”，大家通常只说些无关痛痒的小事。换个问法：快进到 18 个月后，假设这个项目已经彻底失败关闭，请每个人独立写出最可能是哪 3 个原因害死了它。\n\n这种“事前验尸”能打破盲目乐观。把排名前 3 的死因倒推回前 4 周，给每个死因配一个最早能亮起的预警指标和拆雷动作。",
+  "key_points": [
+    "假设已经失败，比空泛讨论“有没有风险”更能挖出真隐患",
+    "聚焦前 3 个致命死因：没人复购、现金断流或交付崩盘",
+    "为每个死因绑定前 4 周可见的早期预警指标"
+  ],
+  "do_it": {
+    "text": "写下你项目 18 个月后关停的 3 个具体死因，并为每个死因写 1 个第 1 个月就能发现的信号。",
+    "produces": "18 个月失败预演清单与早期预警表",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请同伴或导师盲写 1 个他们认为最可能的死因，对照你有没有想到。",
+    "pass_signal": "留有双方写出的死因对照表，并把新发现的盲区补入预警动作。"
+  },
+  "example": {
+    "bad": "“可能竞争有点大，我们会努力做得更好。”",
+    "good": "“死因 1：第 2 周后用户嫌录入麻烦不再打开 -> 预警：次周留存低于 30% 即删掉手动填写。”"
+  },
+  "related_cards": [
+    "card-s6-nine-seat-blind-review",
+    "card-s5-stop-loss-line",
+    "card-s6-evidence-in-pitch"
+  ],
+  "stuck_point_ids": [
+    "s6-scared-of-qa"
+  ]
+}

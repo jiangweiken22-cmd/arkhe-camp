@@ -23,7 +23,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "就算模型号称支持几十万字超长上下文，也不代表它对每个字都一视同仁。斯坦福等机构通过“大海捞针”实验发现一个普遍现象——“中间遗忘”（Lost-in-the-Middle）：模型对开头和结尾的信息抓得最准，注意力曲线在长文中段会明显塌陷。\n\n这意味着，如果你把一条致命禁令（例如“严禁承诺当日发货”）随手埋在 3000 字背景资料的中间段落，AI 很可能漏看并直接违规。\n\n实战排版铁律：参考材料放中间，最高优先级规则放开头，最终输出格式和硬禁令在结尾再重申一遍——首尾夹击，把关键约束放在注意力最高峰！",
   "key_points": [
@@ -50,5 +50,19 @@
     "card-x-ai-attention-beam",
     "card-x-ai-context-limit",
     "card-x-ai-rag-chunking"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

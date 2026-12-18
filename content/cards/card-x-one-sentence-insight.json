@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "把发现压成一句“我原来以为……，其实……”，别人才能一下听懂。\n\n这句话不是写给评委看的，是给你自己看的：写不出来，说明你还没想清楚。\n\n压完念给一个人听。他能用自己的话说回来，这句话就算成了。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-x-quote-wall",
     "card-s2-insight"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W11"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

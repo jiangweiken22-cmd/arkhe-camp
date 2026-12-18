@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "交出去之前，自己先找三个毛病。找得到，说明你摸过自己的东西；找不到，多半是没试。\n\n三个最好找的地方：空着不填会怎样、乱填会怎样、连着点两下会怎样。\n\n找到了先记下来，再一个一个改。改完把同一个动作重做一遍。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-x-ai-role-split",
     "card-x-ai-prototype-to-demo"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

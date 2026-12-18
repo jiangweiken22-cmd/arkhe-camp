@@ -104,8 +104,51 @@ def is_canonical_tool(tool: str) -> bool:
     return False
 
 
-def semantic_checks(kind: str, obj: dict) -> list[str]:
+CURRICULUM_UNIT_RE = re.compile(r"^(U[1-6]|B[1-7]|G[1-4])$")
+EVENT_ID_RE = re.compile(r"^(0[1-9]|1[0-5])$")
+WEEK_ID_RE = re.compile(r"^W([1-9]|1[0-2])$")
+VALID_AGE_TRACKS = {"track_a", "track_b", "adult"}
+
+
+def check_curriculum_6d(obj: dict, require_all: bool = False) -> list[str]:
+    """校验《2027–2028 课程大纲与知识库体系》6 维元数据字段。"""
     errs = []
+    if require_all:
+        for req_f in ("unit", "event_ids", "week_ids", "difficulty", "duration_minutes", "age_tracks"):
+            if req_f not in obj or obj[req_f] is None:
+                errs.append(f"缺少大纲 6 维元数据字段: {req_f}")
+    if "unit" in obj and obj["unit"] is not None:
+        if not isinstance(obj["unit"], str) or not CURRICULUM_UNIT_RE.match(obj["unit"]):
+            errs.append(f"unit={obj['unit']!r} 不符合 U1–U6 / B1–B7 / G1–G4 规范")
+    if "event_ids" in obj and obj["event_ids"] is not None:
+        evs = obj["event_ids"]
+        if not isinstance(evs, list) or not evs or any(not isinstance(x, str) or not EVENT_ID_RE.match(x) for x in evs):
+            errs.append(f"event_ids={evs!r} 必须为非空数组且每项匹配 01–15")
+    if "week_ids" in obj and obj["week_ids"] is not None:
+        wks = obj["week_ids"]
+        if not isinstance(wks, list) or not wks or any(not isinstance(x, str) or not WEEK_ID_RE.match(x) for x in wks):
+            errs.append(f"week_ids={wks!r} 必须为非空数组且每项匹配 W1–W12")
+    if "difficulty" in obj and obj["difficulty"] is not None:
+        d = obj["difficulty"]
+        if isinstance(d, bool) or (isinstance(d, int) and not (1 <= d <= 5)) or (isinstance(d, str) and d not in ("intro", "advanced")) or (not isinstance(d, (int, str))):
+            errs.append(f"difficulty={d!r} 必须为 1–5 整数或 intro/advanced")
+        elif require_all and not (isinstance(d, int) and not isinstance(d, bool) and 1 <= d <= 5):
+            errs.append(f"strict-audit 要求大纲 6 维 difficulty 为 1–5 整数，实际为 {d!r}")
+    if "duration_minutes" in obj and obj["duration_minutes"] is not None:
+        dm = obj["duration_minutes"]
+        if isinstance(dm, bool) or not isinstance(dm, int) or not (1 <= dm <= 360):
+            errs.append(f"duration_minutes={dm!r} 必须为 1–360 整数分钟")
+    if "age_tracks" in obj and obj["age_tracks"] is not None:
+        at = obj["age_tracks"]
+        if not isinstance(at, list) or not at or any(x not in VALID_AGE_TRACKS for x in at):
+            errs.append(f"age_tracks={at!r} 必须为 track_a/track_b/adult 非空子集")
+    return errs
+
+
+def semantic_checks(kind: str, obj: dict, strict_curriculum: bool = False) -> list[str]:
+    errs = []
+    if kind in ("card", "rubric", "template", "hints", "role", "lecture", "range"):
+        errs.extend(check_curriculum_6d(obj, require_all=strict_curriculum))
     if kind == "card":
         body = obj.get("body_md", "")
         non_ws = len(re.sub(r"\s", "", body))
@@ -199,6 +242,8 @@ def semantic_checks(kind: str, obj: dict) -> list[str]:
         for field in ("broken_prompt", "symptom", "pass_rule", "hint_ladder_id"):
             if not str(obj.get(field) or "").strip():
                 errs.append(f"range.{field} 不能为空")
+        if strict_curriculum and not str(obj.get("fault_type") or "").strip():
+            errs.append("strict-audit 要求 range 必须填写 fault_type")
     elif kind == "track":
         st_nums = [s.get("station") for s in obj.get("stations", [])]
         if st_nums != [1, 2, 3, 4, 5, 6]:
@@ -209,7 +254,7 @@ def semantic_checks(kind: str, obj: dict) -> list[str]:
     return errs
 
 
-def validate_object(validators: dict, obj: dict, kind: str = None) -> list[str]:
+def validate_object(validators: dict, obj: dict, kind: str = None, strict_curriculum: bool = False) -> list[str]:
     k = kind or detect_kind(obj)
     if k not in validators:
         return [f"无法识别对象类型: {k}"]
@@ -217,7 +262,7 @@ def validate_object(validators: dict, obj: dict, kind: str = None) -> list[str]:
     for e in sorted(validators[k].iter_errors(obj), key=lambda x: list(x.path)):
         loc = ".".join(str(p) for p in e.path) or "<root>"
         errs.append(f"[schema:{k} @ {loc}] {e.message}")
-    errs.extend(f"[semantic:{k}] {m}" for m in semantic_checks(k, obj))
+    errs.extend(f"[semantic:{k}] {m}" for m in semantic_checks(k, obj, strict_curriculum=strict_curriculum))
     return errs
 
 
@@ -356,6 +401,24 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
     rg1["id"] = "bad-range-01"
     cases.append(("D6_靶场id前缀违规", "range", rg1))
 
+    # 22. D12 大纲 6 维元数据：非法 unit
+    c11 = copy.deepcopy(base_card)
+    c11["unit"] = "X9"
+    cases.append(("D12_非法大纲unit编码", "card", c11))
+
+    # 23. D12 大纲 6 维元数据：非法 event_ids / week_ids / age_tracks
+    c12 = copy.deepcopy(base_card)
+    c12["event_ids"] = ["99"]
+    cases.append(("D12_非法event_ids超范围", "card", c12))
+
+    c13 = copy.deepcopy(base_card)
+    c13["week_ids"] = ["W15"]
+    cases.append(("D12_非法week_ids超范围", "card", c13))
+
+    c14 = copy.deepcopy(base_card)
+    c14["age_tracks"] = ["unknown_track"]
+    cases.append(("D12_非法age_tracks值", "card", c14))
+
     passed = 0
     failures = []
     for name, kind, payload in cases:
@@ -492,7 +555,7 @@ def main():
             kind = detect_kind(obj)
             by_kind[kind] = by_kind.get(kind, 0) + 1
             rel = p.relative_to(args.audit_dir)
-            errs = validate_object(validators, obj, kind=kind)
+            errs = validate_object(validators, obj, kind=kind, strict_curriculum=args.strict_audit)
             if errs:
                 dir_diffs.append((str(rel), errs))
                 print(f"  DIFF {rel} ({kind}): {'; '.join(errs)}")

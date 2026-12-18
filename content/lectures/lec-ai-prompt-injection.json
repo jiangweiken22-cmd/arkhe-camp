@@ -72,5 +72,20 @@
   "related_cards": [
     "card-x-ai-prompt-guard",
     "card-x-ai-test-and-fix"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "访谈前先写下两到四条“我以为”。这一步看着多余，其实是整站最省时间的动作。\n\n访谈后给每条标上：证实、推翻、不确定。被推翻的那条最值钱，它说明你原来的方向至少有一部分是错的。\n\n标注时要能指出是哪几句原话推翻的。指不出来，就老实标“不确定”。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s2-insight",
     "card-s2-persona"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

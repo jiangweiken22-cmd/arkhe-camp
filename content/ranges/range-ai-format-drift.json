@@ -38,5 +38,21 @@
       ]
     }
   ],
-  "fault_type": "format_drift"
+  "fault_type": "format_drift",
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

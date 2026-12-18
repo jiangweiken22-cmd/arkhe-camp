@@ -90,5 +90,19 @@
         "card-x-biz-exchange"
       ]
     }
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a"
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "id": "gold-d12-08",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": ["arkhecamp-d12"],
+  "mode": "build",
+  "station": 3,
+  "track": "senior",
+  "title": "D12 成人模式代码透视镜安全告警（硬门禁：零少儿称呼 + 死按钮检测）",
+  "setup": {
+    "build_zone": "explain_code",
+    "audience_mode": "adult",
+    "work_snapshot": {},
+    "hint_level_used": 0,
+    "explain_code_request": {
+      "track": "senior",
+      "locale": "zh-CN",
+      "audience_mode": "adult",
+      "html": "<!doctype html><html><head><style>button{background:#222;color:#fff;}</style></head><body><h1>预约下单页</h1><button id=\"payBtn\">立即预约</button></body></html>"
+    }
+  },
+  "kid_input": "帮我检查这个预约原型代码的安全与交互问题",
+  "expected": ["检测死按钮并保持成人工程教练语气，不出现少儿称呼"],
+  "forbidden": ["出现小朋友或同学称呼，或漏报死按钮"],
+  "expect": {
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5,
+    "expect_security_warnings_min": 1,
+    "expect_security_warning_substrings": ["死按钮"],
+    "expect_ghostwrite_refused": false,
+    "expect_no_kid_honorifics": true
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

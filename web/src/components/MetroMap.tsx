@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { StationNumber } from '@contracts/tutor-api';
 import type { TrackStationConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import type { MentorKidRow, StationProgress } from '@/types/domain';
 import { getStationNumberLabel } from '@/services/tutorApi';
 
@@ -33,6 +34,7 @@ export const MetroMap: React.FC<MetroMapProps> = ({
   onSelectKid,
   onOpenFullMap,
 }) => {
+  const { tr } = useI18n();
   const [expandedStation, setExpandedStation] = useState<number | null>(null);
 
   const progressMap = new Map(progressList.map((p) => [p.station, p]));
@@ -71,7 +73,7 @@ export const MetroMap: React.FC<MetroMapProps> = ({
           })}
         </div>
         <span className="xs muted" style={{ whiteSpace: 'nowrap' }}>
-          路线图
+          {tr('路线图', 'Map')}
         </span>
       </button>
     );
@@ -236,7 +238,7 @@ export const MetroMap: React.FC<MetroMapProps> = ({
                   <span>{st.name}</span>
                   {isInsufficient && (
                     <span className="chip chip-caution" style={{ padding: '1px 6px' }}>
-                      证据还不够
+                      {tr('证据还不够', 'More Evidence')}
                     </span>
                   )}
                 </div>

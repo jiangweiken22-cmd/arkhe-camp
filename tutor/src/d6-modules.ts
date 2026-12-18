@@ -3,10 +3,17 @@ import {
   FORBIDDEN_EVIDENCE,
   STANCE_LEVELS,
   TWIN_REFUSAL_PHRASE,
+  audienceModeToTrack,
   computePredictionCalibration,
   evaluateRoleplayStance,
+  normalizeAudienceMode,
+  normalizeLocale,
   validateBuildHtml,
   validateTwinCitations,
+  type ArkheOsCallbackRequest,
+  type ArkheOsCallbackResponse,
+  type ArkheOsHandoffRequest,
+  type ArkheOsHandoffResponse,
   type BuildExamCaseResult,
   type BuildExamRequest,
   type BuildExamResponse,
@@ -15,16 +22,20 @@ import {
   type BuildGenerateRequest,
   type BuildGenerateResponse,
   type BuildToolCardSpec,
+  type CreatePortfolioShareRequest,
   type CreatePredictionRequest,
   type CreateReceiptRequest,
   type CreateReceiptResponse,
   type CreateTwinRequest,
   type ExplainModelMeta,
+  type PortfolioShareResponse,
   type PredictionActualItem,
   type PredictionItem,
   type PredictionRecordResponse,
   type PublicReceiptView,
   type RoleStanceConfig,
+  type SketchToLayoutRequest,
+  type SketchToLayoutResponse,
   type StanceLevel,
   type StationNumber,
   type SubmitPredictionActualRequest,
@@ -39,6 +50,7 @@ import {
   type UpdatePredictionRequest,
 } from "../../contracts/tutor-api.js";
 import { explainBuildCode } from "./build-explain.js";
+import { loadConfig, type RuntimeConfig } from "./config.js";
 import { classifyStanceTriggers } from "./d6-stance.js";
 import { TutorHttpError } from "./engine.js";
 import { classifyQuestionType, stripMetaLeak, type LlmGateway } from "./llm.js";
@@ -47,6 +59,7 @@ import {
   escapePbFilter,
   type PbBuild,
   type PbEvidence,
+  type PbPortfolioShare,
   type PbPrediction,
   type PbProject,
   type PbReceipt,
@@ -730,20 +743,32 @@ function escapeHtml(s: string): string {
 // ==================== D6 Service Orchestrator ====================
 
 export class D6ModuleService {
+  private readonly cfg: RuntimeConfig;
+  private readonly arkheOsCallbacks = new Map<string, ArkheOsCallbackRequest & { recorded_at: string }>();
+
   constructor(
     private readonly pb: PocketBaseClient,
     private readonly prompts: PromptStore,
     private readonly llm: LlmGateway,
-  ) {}
+    cfg?: RuntimeConfig,
+  ) {
+    this.cfg = cfg || loadConfig();
+  }
 
   private assertOwnership(user: PbUser, ownerId: string, label: string): void {
-    if (user.role === "kid" && ownerId !== user.id) {
+    if ((user.role === "kid" || user.role === "adult" || user.role === "parent") && ownerId !== user.id) {
       throw new TutorHttpError(403, "FORBIDDEN", `无权访问他人的${label}`);
     }
   }
 
   private resolveTrack(user: PbUser): Track {
-    return user.track === "senior" ? "senior" : "junior";
+    if (user.role === "adult") return "senior";
+    return audienceModeToTrack(user.track);
+  }
+
+  private buildPublicUrl(publicPath: string): string | undefined {
+    if (!this.cfg.publicBaseUrl) return undefined;
+    return `${this.cfg.publicBaseUrl}${publicPath.startsWith("/") ? publicPath : `/${publicPath}`}`;
   }
 
   // ==================== 模块 B：受访者 72h 一次性二维码回执 ====================
@@ -782,11 +807,13 @@ export class D6ModuleService {
       receipt_status: "pending",
     });
 
+    const publicPath = `/receipt/${token}`;
     return {
       receipt_id: rec.id,
       evidence_id: ev.id,
       token,
-      public_path: `/receipt/${token}`,
+      public_path: publicPath,
+      public_url: this.buildPublicUrl(publicPath),
       expires_at: expiresAt,
       status: "pending",
     };
@@ -1513,21 +1540,39 @@ export class D6ModuleService {
       }
     } else if (req.zone === "prototype") {
       if (req.sketch_image) {
-        // 多模态草图转界面：先产出结构化布局 JSON，再生成单页 HTML（§D.7）
-        layoutJson = {
-          title: project.title,
-          source: "vision_sketch",
-          sections: [
-            { id: "hero", type: "header", text: project.title },
-            { id: "steps", type: "checklist", text: req.prototype_brief || "草图识别核心三步" },
-            { id: "cta", type: "button", text: "试一试核心操作" },
-          ],
-          flow_steps: [
-            "首屏展示核心问题与大号主按钮",
-            "点击主按钮记录一次操作",
-            "立即给出清晰完成反馈",
-          ],
-        };
+        const imgUrl =
+          req.sketch_image.url ||
+          (req.sketch_image.data_base64
+            ? `data:${req.sketch_image.mime_type || "image/png"};base64,${req.sketch_image.data_base64}`
+            : "");
+        if (imgUrl && this.llm.isVisionConfigured()) {
+          try {
+            const parsedSketch = await this.llm.analyzeSketchToLayout({
+              imageUrl: imgUrl,
+              locale: "zh-CN",
+              audienceMode: normalizeAudienceMode(user.track, track),
+              hint: req.prototype_brief,
+            });
+            if (parsedSketch) {
+              layoutJson = {
+                title: parsedSketch.title,
+                source: "vision_sketch",
+                components: parsedSketch.components,
+                layout_notes: parsedSketch.layout_notes,
+                mode: "vision",
+              };
+            }
+          } catch {
+            // 视觉识别失败时不编造假组件
+          }
+        }
+        if (!layoutJson) {
+          layoutJson = {
+            source: "unavailable",
+            mode: "unavailable",
+            fallback_reason: "未配置多模态视觉模型通道或识别超时，已保留用户文字需求作为原型依据。",
+          };
+        }
       }
       if (req.raw_html_override) {
         const htmlCheck = validateBuildHtml(req.raw_html_override);
@@ -1843,20 +1888,411 @@ export class D6ModuleService {
       if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
       this.assertOwnership(user, project.owner, "项目");
     }
-    const track: Track =
-      req.track === "senior" || req.track === "junior"
-        ? req.track
-        : user
-          ? this.resolveTrack(user)
-          : "junior";
+    const locale = normalizeLocale(req.locale || user?.locale);
+    const audienceMode = normalizeAudienceMode(
+      req.audience_mode || req.track || (user?.role === "adult" ? "adult" : user?.track),
+      user ? this.resolveTrack(user) : "junior",
+    );
+    const track: Track = audienceModeToTrack(audienceMode);
     return explainBuildCode(
       {
         project_id: req.project_id,
         track,
+        locale,
+        audience_mode: audienceMode,
         html: String(req.html || ""),
         focus_hint: typeof req.focus_hint === "string" ? req.focus_hint : undefined,
       },
       this.llm,
     );
+  }
+
+  // ==================== D12：手绘草图真识图接口（POST /build/sketch-to-layout） ====================
+
+  async handleBuildSketchToLayout(
+    user: PbUser | null,
+    req: SketchToLayoutRequest,
+  ): Promise<SketchToLayoutResponse> {
+    if (!req || typeof req !== "object") {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "请求体必须为 JSON 对象");
+    }
+    if (req.project_id) {
+      if (!user) {
+        throw new TutorHttpError(401, "UNAUTHORIZED", "携带 project_id 时必须提供 PocketBase Bearer 令牌");
+      }
+      const project = await this.pb.getRecord<PbProject>("projects", req.project_id);
+      if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+      this.assertOwnership(user, project.owner, "项目");
+    }
+
+    const locale = normalizeLocale(req.locale || user?.locale);
+    const audienceMode = normalizeAudienceMode(
+      req.audience_mode || (user?.role === "adult" ? "adult" : user?.track),
+      user ? this.resolveTrack(user) : "junior",
+    );
+
+    const rawImg =
+      (typeof req.data_url === "string" && req.data_url.trim()) ||
+      (typeof req.image === "string" && req.image.trim()) ||
+      (typeof req.image_base64 === "string" && req.image_base64.trim()) ||
+      (req.sketch_image?.url && req.sketch_image.url.trim()) ||
+      (req.sketch_image?.data_base64 && req.sketch_image.data_base64.trim()) ||
+      "";
+
+    if (!rawImg) {
+      throw new TutorHttpError(
+        400,
+        "VALIDATION_ERROR",
+        locale === "en-US"
+          ? "Missing sketch image (provide image, image_base64, data_url, or sketch_image)"
+          : "缺少手绘草图图片（请传入 image、image_base64、data_url 或 sketch_image）",
+      );
+    }
+
+    const mime = req.mime_type || req.sketch_image?.mime_type || "image/png";
+    const imageUrl =
+      rawImg.startsWith("data:") || /^https?:\/\//i.test(rawImg)
+        ? rawImg
+        : `data:${mime};base64,${rawImg}`;
+
+    if (!this.llm.isVisionConfigured()) {
+      return {
+        ok: false,
+        fallback_reason:
+          locale === "en-US"
+            ? "Vision recognition channel is not configured (set LLM_BASE_URL, LLM_API_KEY, and VISION_MODEL to enable sketch-to-layout parsing)."
+            : "当前未配置多模态视觉识图通道（请配置 LLM_BASE_URL、LLM_API_KEY 与 VISION_MODEL 后重试）。",
+        mode: "unavailable",
+        locale,
+        audience_mode: audienceMode,
+      };
+    }
+
+    try {
+      const parsed = await this.llm.analyzeSketchToLayout({
+        imageUrl,
+        locale,
+        audienceMode,
+        hint: typeof req.hint === "string" ? req.hint : undefined,
+      });
+      if (!parsed) {
+        return {
+          ok: false,
+          fallback_reason:
+            locale === "en-US"
+              ? "Vision model returned an empty or invalid component tree. Please upload a clearer sketch."
+              : "视觉模型未识别出有效的界面组件结构，请上传更清晰的手绘草图后重试。",
+          mode: "unavailable",
+          locale,
+          audience_mode: audienceMode,
+        };
+      }
+      return {
+        ok: true,
+        title: parsed.title,
+        components: parsed.components,
+        layout_notes: parsed.layout_notes,
+        mode: "vision",
+        locale,
+        audience_mode: audienceMode,
+      };
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      return {
+        ok: false,
+        fallback_reason:
+          locale === "en-US"
+            ? `Vision model request failed or timed out: ${reason}`
+            : `视觉模型识图请求失败或超时：${reason}`,
+        mode: "unavailable",
+        locale,
+        audience_mode: audienceMode,
+      };
+    }
+  }
+
+  // ==================== D12：ArkheCamp ↔ ArkheOS 盲审交接与回调 ====================
+
+  async handleArkheOsHandoff(
+    user: PbUser,
+    req: ArkheOsHandoffRequest,
+  ): Promise<ArkheOsHandoffResponse> {
+    if (!req || typeof req !== "object") {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "请求体必须为 JSON 对象");
+    }
+
+    let projectTitle = String(req.project_title || "").trim();
+    let projectId = String(req.project_id || "").trim();
+    if (projectId) {
+      const project = await this.pb.getRecord<PbProject>("projects", projectId);
+      if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+      this.assertOwnership(user, project.owner, "项目");
+      if (!projectTitle) projectTitle = project.title;
+    }
+    if (!projectTitle) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "缺少 project_id 或 project_title");
+    }
+
+    const locale = normalizeLocale(req.locale || user.locale);
+    const audienceMode = normalizeAudienceMode(
+      req.audience_mode || (user.role === "adult" ? "adult" : user.track),
+      this.resolveTrack(user),
+    );
+    const handoffId = `hof_${crypto.randomBytes(6).toString("hex")}`;
+    const callbackPath = "/api/tutor/bridge/arkheos/callback";
+    const exportPackage: Record<string, unknown> = {
+      schema_version: "arkheos-handoff@1.0",
+      handoff_id: handoffId,
+      exported_at: new Date().toISOString(),
+      source: "arkhecamp",
+      project: {
+        id: projectId || null,
+        title: projectTitle,
+        station: req.station || 5,
+        owner_id: user.id,
+        owner_name: user.name,
+        audience_mode: audienceMode,
+        locale,
+        currency: req.currency || "CNY",
+        summary: String(req.summary || "").trim(),
+      },
+      financials: {
+        cashflow_scenarios: Array.isArray(req.cashflow_scenarios) ? req.cashflow_scenarios : [],
+        stop_loss_line: req.stop_loss_line || null,
+      },
+      validation: {
+        key_assumptions: Array.isArray(req.key_assumptions) ? req.key_assumptions : [],
+        verified_evidence_count: Number(req.verified_evidence_count ?? 0),
+      },
+      callback: {
+        path: callbackPath,
+        url: this.buildPublicUrl(callbackPath) || null,
+      },
+    };
+
+    const targetBase = String(req.target_url || this.cfg.arkheOsBaseUrl || "")
+      .trim()
+      .replace(/\/+$/, "");
+    const targetToken = String(req.target_token || this.cfg.arkheOsApiToken || "").trim();
+
+    if (req.mode === "export_only" || !targetBase) {
+      return {
+        ok: true,
+        handoff_id: handoffId,
+        mode: "export_package",
+        fallback_reason: targetBase
+          ? undefined
+          : locale === "en-US"
+            ? "ARKHEOS_BASE_URL is not configured; generated a standard importable handoff JSON package."
+            : "未配置 ARKHEOS_BASE_URL，已生成标准可导入的 ArkheOS 盲审交接数据包。",
+        export_package: exportPackage,
+      };
+    }
+
+    const endpoint = `${targetBase}/api/handoff/arkhecamp`;
+    try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (targetToken) {
+        headers.Authorization = `Bearer ${targetToken}`;
+        headers["X-ArkheOS-Token"] = targetToken;
+      }
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(exportPackage),
+        signal: AbortSignal.timeout(10_000),
+      });
+      const rawText = await resp.text();
+      let remoteResp: unknown = rawText;
+      try {
+        remoteResp = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        // keep text
+      }
+      if (!resp.ok) {
+        return {
+          ok: true,
+          handoff_id: handoffId,
+          mode: "export_package",
+          dispatched_to: endpoint,
+          remote_status: resp.status,
+          fallback_reason: `远端 ArkheOS 返回 HTTP ${resp.status}，已同步附带标准可导入数据包。`,
+          export_package: exportPackage,
+        };
+      }
+      return {
+        ok: true,
+        handoff_id: handoffId,
+        mode: "dispatched",
+        dispatched_to: endpoint,
+        remote_status: resp.status,
+        remote_response: remoteResp,
+        export_package: exportPackage,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return {
+        ok: true,
+        handoff_id: handoffId,
+        mode: "export_package",
+        dispatched_to: endpoint,
+        fallback_reason: `连接 ArkheOS 失败（${msg}），已生成标准可导入 JSON 数据包。`,
+        export_package: exportPackage,
+      };
+    }
+  }
+
+  async handleArkheOsCallback(req: ArkheOsCallbackRequest): Promise<ArkheOsCallbackResponse> {
+    if (!req || typeof req !== "object" || !req.handoff_id || !req.verdict || !req.summary) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "缺少 handoff_id、verdict 或 summary");
+    }
+    const allowedVerdicts = new Set(["pass", "conditional_pass", "revise", "stop"]);
+    if (!allowedVerdicts.has(req.verdict)) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "verdict 必须为 pass | conditional_pass | revise | stop");
+    }
+    const recordedAt = req.reviewed_at || new Date().toISOString();
+    this.arkheOsCallbacks.set(req.handoff_id, { ...req, recorded_at: recordedAt });
+
+    let persistedToPb = false;
+    if (req.project_id) {
+      try {
+        const proj = await this.pb.getRecord<PbProject>("projects", req.project_id);
+        if (proj) {
+          await this.pb.createRecord("tutor_sessions", {
+            owner: proj.owner,
+            project: proj.id,
+            station: 6,
+            mode: "preview",
+            prompt_id: "bridge-arkheos-callback",
+            prompt_version: "1.0.0",
+            model: "arkheos-blind-review",
+            messages: [
+              {
+                speaker: "tutor",
+                text: req.summary,
+                at: recordedAt,
+                meta: {
+                  handoff_id: req.handoff_id,
+                  verdict: req.verdict,
+                  nine_seat_scores: req.nine_seat_scores || [],
+                  premortem_risks: req.premortem_risks || [],
+                },
+              },
+            ],
+            ended: true,
+            end_type: "completed",
+          });
+          persistedToPb = true;
+        }
+      } catch {
+        persistedToPb = false;
+      }
+    }
+
+    return {
+      ok: true,
+      handoff_id: req.handoff_id,
+      verdict: req.verdict,
+      recorded_at: recordedAt,
+      persisted_to_pb: persistedToPb,
+    };
+  }
+
+  // ==================== D12：公开只读作品分享（portfolio_shares） ====================
+
+  async handleCreatePortfolioShare(
+    user: PbUser,
+    req: CreatePortfolioShareRequest,
+  ): Promise<PortfolioShareResponse> {
+    if (!req?.project_id) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "缺少 project_id");
+    }
+    const project = await this.pb.getRecord<PbProject>("projects", req.project_id);
+    if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+    this.assertOwnership(user, project.owner, "项目");
+
+    const hours = Math.max(1, Math.min(24 * 90, Number(req.expires_in_hours ?? 24 * 30)));
+    const token = crypto.randomBytes(24).toString("hex");
+    const tokenHash = sha256Hex(token);
+    const expiresAt = new Date(Date.now() + hours * 3600 * 1000).toISOString();
+    const locale = normalizeLocale(req.locale || user.locale);
+    const audienceMode = normalizeAudienceMode(
+      req.audience_mode || (user.role === "adult" ? "adult" : user.track),
+      this.resolveTrack(user),
+    );
+
+    const stations = await this.pb.listRecords<PbStation>("stations", {
+      filter: `project = "${escapePbFilter(project.id)}"`,
+      sort: "station",
+      perPage: 10,
+    });
+    const snapshot = {
+      project_title: project.title,
+      current_station: project.current_station,
+      owner_display_name: user.name,
+      audience_mode: audienceMode,
+      locale,
+      stations: stations.map((s) => ({
+        station: s.station,
+        status: s.status,
+      })),
+      generated_at: new Date().toISOString(),
+    };
+
+    const created = await this.pb.createRecord<PbPortfolioShare>("portfolio_shares", {
+      owner: project.owner,
+      project: project.id,
+      token_hash: tokenHash,
+      label: String(req.label || project.title).slice(0, 80),
+      audience_mode: audienceMode,
+      locale,
+      snapshot_json: snapshot,
+      allow_parent_notes: Boolean(req.allow_parent_notes),
+      expires_at: expiresAt,
+      revoked: false,
+      view_count: 0,
+    });
+
+    const publicPath = `/share/${token}`;
+    return {
+      share_id: created.id,
+      token,
+      public_path: publicPath,
+      public_url: this.buildPublicUrl(publicPath),
+      expires_at: expiresAt,
+    };
+  }
+
+  async handleGetPublicPortfolioShare(token: string): Promise<Record<string, unknown>> {
+    const clean = String(token || "").trim();
+    if (!clean || clean.length < 8) {
+      throw new TutorHttpError(404, "NOT_FOUND", "分享链接无效或不存在");
+    }
+    const hash = sha256Hex(clean);
+    const rows = await this.pb.listRecords<PbPortfolioShare>("portfolio_shares", {
+      filter: `token_hash = "${escapePbFilter(hash)}"`,
+      perPage: 1,
+    });
+    const share = rows[0];
+    if (!share || share.revoked) {
+      throw new TutorHttpError(404, "NOT_FOUND", "分享链接不存在或已撤销");
+    }
+    const expMs = parseIsoMs(share.expires_at);
+    if (expMs > 0 && Date.now() > expMs) {
+      throw new TutorHttpError(410 as 404, "NOT_FOUND", "分享链接已过期");
+    }
+    await this.pb.updateRecord("portfolio_shares", share.id, {
+      view_count: Number(share.view_count || 0) + 1,
+    });
+    return {
+      share_id: share.id,
+      label: share.label || "",
+      audience_mode: share.audience_mode || "track_a",
+      locale: share.locale || "zh-CN",
+      allow_parent_notes: Boolean(share.allow_parent_notes),
+      expires_at: share.expires_at,
+      read_only: true,
+      snapshot: share.snapshot_json || {},
+    };
   }
 }

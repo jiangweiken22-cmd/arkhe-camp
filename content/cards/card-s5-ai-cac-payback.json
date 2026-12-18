@@ -1,0 +1,67 @@
+{
+  "id": "card-s5-ai-cac-payback",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "AI验算获客回本周期",
+  "summary": "用对照实验对比两条推广渠道的获客花费，算清每拉来 1 位付费用户要卖几单才回本。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 2,
+  "duration_minutes": 11,
+  "unit": "U5",
+  "event_ids": [
+    "12"
+  ],
+  "week_ids": [
+    "W10"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "哪怕产品单件有毛利，如果拉来一个新顾客花的传单、样品或推广费比首单毛利还高，卖得越多反而亏得越快。\n\n在对照实验里输入两条候选渠道的真实试投花费和实测成交人数，让 AI 按统一公式分别算出单客获客成本（CAC）和回本所需复购单数。如果单靠首单回不了本，就必须对照第 ④ 站的四周留存数据判断能不能撑住。",
+  "key_points": [
+    "单客获客成本 = 渠道总花费（含样品与时间） ÷ 实际付费人数",
+    "回本单数 = 单客获客成本 ÷ 单件真实毛利",
+    "回本单数高于实测复购次数时，必须换渠道或重构客单价"
+  ],
+  "do_it": {
+    "text": "输入你 2 条推广渠道的预估或实测花费，用对照实验对比两者的单客成本与回本单数。",
+    "produces": "双渠道获客成本与回本周期对照算式表",
+    "tool": "造物台·对照实验",
+    "minutes": 9
+  },
+  "check_it": {
+    "method": "data",
+    "text": "复核两条渠道的除法算式，并对照你的实际复购记录判断是否在可承受范围内。",
+    "pass_signal": "留有双渠道计算过程、复核结果与取舍结论（即使两条都暂不划算也照实写明）。"
+  },
+  "example": {
+    "bad": "花 300 元印海报只成交 2 单（每单毛利 20 元），却觉得“卖出了两单很成功”。",
+    "good": "算出单客成本 150 元需复购 8 次才回本，立即放弃海报改为社群免费体验课引流。"
+  },
+  "related_cards": [
+    "card-s5-channel-touchpoint",
+    "card-s4-four-week-retention",
+    "card-s5-ai-cashflow-stress"
+  ],
+  "stuck_point_ids": [
+    "s5-single-revenue-model"
+  ]
+}

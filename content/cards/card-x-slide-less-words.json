@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "幻灯片不是提词器。满屏小字，没人会读，包括评委。\n\n一页只留一句大标题，配一张图或一个核心数字。正文压到 25 字以内。\n\n标题写结论，不写话题。「排队时间缩短一半」比「优化方案」有用得多。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s6-three-minute-structure",
     "card-x-opening-hook"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

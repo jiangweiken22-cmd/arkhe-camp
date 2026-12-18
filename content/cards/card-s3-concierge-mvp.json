@@ -1,0 +1,72 @@
+{
+  "id": "card-s3-concierge-mvp",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "先人工跑通再写复杂功能",
+  "summary": "别急着写全自动后台，先用人工表格或消息手动交付前 3 单，确认真有人要再自动化。",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "B2",
+  "event_ids": [
+    "06",
+    "07"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "最浪费时间的坑，是花三周写完复杂后台和自动匹配，上线后发现根本没人用。更聪明的做法叫“礼宾式最小原型”：前台给用户看最简页面，后台先由你自己手动整理、匹配和发送结果。\n\n亲手跑完前 3 位用户的完整交付，你会立刻摸清哪一步最耗时、用户最在意哪个细节，再决定哪些环节值得写成代码。",
+  "key_points": [
+    "先用人工跑通核心价值交付，再投入开发自动化",
+    "手动服务前 3 位用户能零距离暴露流程卡点与隐藏需求",
+    "只有被验证反复出现的动作才值得写进代码"
+  ],
+  "do_it": {
+    "text": "列出你原型里最复杂的 1 个自动功能，写出本周先用人工替代交付的 3 步流程。",
+    "produces": "可立即执行的人工交付替代方案（3 步）",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "用这套人工流程真实服务 1 位目标用户，记录交付耗时与对方反馈原话。",
+    "pass_signal": "留有真实交付记录、耗时分钟数与用户原话（无论对方是否满意均照实记录）。"
+  },
+  "example": {
+    "bad": "花两周开发自动排课算法，还没给任何一位用户排过课。",
+    "good": "先用表单收集需求，自己手工花 10 分钟排好发给 3 位同学试用。"
+  },
+  "related_cards": [
+    "card-s3-minimum-prototype",
+    "card-s3-fake-door-check",
+    "card-s1-bird-in-hand"
+  ],
+  "stuck_point_ids": [
+    "s3-too-many-features",
+    "s3-feature-bloat"
+  ]
+}

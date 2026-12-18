@@ -65,5 +65,19 @@
   "related_cards": [
     "card-x-ai-role-split",
     "card-x-ai-find-holes"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "difficulty": 3,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

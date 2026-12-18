@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "好朋友最想对你好，也最不情愿说让你失望的话。你问他“我这个点子行不行”，他几乎一定说行。\n\n这不是他撒谎，是他不想让你难过。所以熟人给的信息会系统性地偏乐观，你按它做出来的东西容易没人用。\n\n至少两位受访者要换成不熟的人：别班同学、兴趣班的人、家里人认识但你不熟的。访谈记录的“你和他的关系”那一栏会直接暴露你问了谁。",
   "key_points": [
@@ -49,5 +49,19 @@
   ],
   "stuck_point_ids": [
     "s2-who-to-ask"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

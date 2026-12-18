@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】研究者已能在一个虚拟小镇里放进几十个带着不同记忆、作息和性格的 AI 居民：他们会自己聊天、组织聚会，还会因为一条新规矩产生意想不到的连锁反应。\n\n【现实应用】城市规划师用这类社会沙盘预演新公交线路和疏散方案，互动游戏和历史课堂也用它让角色拥有真实记忆，帮大家从不同立场体会冲突。\n\n【你能做什么】在工作台的练习场和试卖沙盘里，你可以先拿挑剔顾客、守规矩老师和省钱家长做“风险彩排”，提前暴露方案漏洞；但永远记住一条铁律——沙盘彩排只用来找错，绝不能当成真人同意的证据！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-simulation-not-evidence",
     "card-x-vision-agent-team",
     "card-x-vision-world-model"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

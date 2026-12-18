@@ -1,5 +1,6 @@
 import type { StationNumber } from '@contracts/tutor-api';
-import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
+import { getCurrentAudienceMode, getCurrentLocale } from '@/i18n';
+import { isPbAuthenticated, pb, saveBuildToPb, TUTOR_API_URL } from '@/services/pb';
 import { computePredictionScore } from '@/utils/predictionMath';
 import { validateSandboxHtml } from '@/data/d6Builtins';
 import type {
@@ -30,7 +31,10 @@ const PREDICTIONS_STORAGE_KEY = 'yuandian:d6:predictions:v1';
 const BUILDS_STORAGE_KEY = 'yuandian:d6:builds:v1';
 
 function authHeaders(): Record<string, string> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'X-Arkhe-Locale': getCurrentLocale(),
+  };
   if (pb.authStore.token) {
     headers.Authorization = `Bearer ${pb.authStore.token}`;
   }
@@ -663,6 +667,8 @@ export async function runPromptExperiment(params: {
         zone: 'prompt_blocks',
         prompt_blocks: { raw_prompt: params.promptText },
         sample_input: params.inputMaterial,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
       }),
     });
     if (!res.ok) {
@@ -866,6 +872,9 @@ export async function generatePrototypeBuild(params: {
           format: params.promptCards.format,
         },
         parent_build_id: params.parentId || undefined,
+        layout_json: params.sketchLayoutJson ? safeParseJson(params.sketchLayoutJson) : undefined,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
       }),
     });
     if (!res.ok) {
@@ -897,8 +906,22 @@ export async function generatePrototypeBuild(params: {
     parent_id: params.parentId,
     created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
   };
-  if (!isPbAuthenticated()) {
-    saveLocalBuildVersion(rec);
+  // 始终缓存到本地，确保即使后端未返回新建记录或页面刷新也能立即恢复版本
+  saveLocalBuildVersion(rec);
+  if (isPbAuthenticated() && buildId.startsWith('build-') && pb.authStore.record?.id) {
+    const savedPb = await saveBuildToPb({
+      owner: String(pb.authStore.record.id),
+      projectId: params.projectId,
+      version,
+      parentId: params.parentId,
+      html,
+      promptSummary: rec.prompt_summary,
+      promptCards: params.promptCards,
+    });
+    if (savedPb) {
+      saveLocalBuildVersion(savedPb);
+      return savedPb;
+    }
   }
   return rec;
 }
@@ -939,6 +962,8 @@ export async function runBuildExam(params: {
                   .filter(Boolean)
               : undefined,
         })),
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
       }),
     });
     if (!res.ok) {
@@ -1172,7 +1197,11 @@ export async function runConsumerPanelSimulate(
     res = await fetch(`${TUTOR_API_URL}/panel/simulate`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify(req),
+      body: JSON.stringify({
+        ...req,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
   } catch {
     throw new Error(
@@ -1205,7 +1234,11 @@ export async function calibrateConsumerPanel(
     res = await fetch(`${TUTOR_API_URL}/panel/calibrate`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify(req),
+      body: JSON.stringify({
+        ...req,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
   } catch {
     throw new Error(
@@ -1467,4 +1500,131 @@ export function runOfflineDemoPanelCalibrate(req: PanelCalibrateRequest): PanelC
     reflection_prompt:
       '对比「我猜的」「AI 沙盘猜的」和「真人实测」三根柱子：哪一条真人原话最出乎你的意料？下一步准备改哪一点？',
   };
+}
+
+function safeParseJson(raw: string): Record<string, unknown> | undefined {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * D12: 真实调用后端识图转布局接口 POST /api/tutor/build/sketch-to-layout。
+ * 若未配置视觉模型或后端暂不支持，诚实返回 unavailable，绝不伪造假布局。
+ */
+export async function sketchToLayoutOnApi(params: {
+  projectId: string;
+  projectTitle: string;
+  fileName: string;
+  mimeType: string;
+  imageBase64: string;
+}): Promise<{ ok: true; layout: Record<string, unknown> } | { ok: false; message: string }> {
+  const isEn = getCurrentLocale() === 'en-US';
+  const fallbackMsg = isEn
+    ? 'Vision model is not enabled in this environment. Please describe your layout in text (or use the 5-line micro-spec above).'
+    : '当前环境未开启识图模型，请用文字描述布局（或在上方 5 行微规格中写清页面区块）。';
+
+  try {
+    const res = await fetch(`${TUTOR_API_URL}/api/tutor/build/sketch-to-layout`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        project_id: params.projectId,
+        project_title: params.projectTitle,
+        file_name: params.fileName,
+        mime_type: params.mimeType,
+        image_base64: params.imageBase64,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
+    });
+    if (!res.ok) {
+      return { ok: false, message: fallbackMsg };
+    }
+    const data = (await res.json()) as {
+      ok?: boolean;
+      title?: string;
+      components?: unknown[];
+      layout_notes?: string;
+      layout?: Record<string, unknown>;
+      layout_json?: Record<string, unknown>;
+      fallback_reason?: string;
+      error?: { message?: string };
+    };
+    const layout =
+      data.layout ??
+      data.layout_json ??
+      (data.ok && Array.isArray(data.components)
+        ? {
+            title: data.title || params.projectTitle,
+            components: data.components,
+            layout_notes: data.layout_notes || '',
+          }
+        : undefined);
+    if (layout && typeof layout === 'object') {
+      return { ok: true, layout };
+    }
+    return { ok: false, message: data.fallback_reason || data.error?.message || fallbackMsg };
+  } catch {
+    return { ok: false, message: fallbackMsg };
+  }
+}
+
+/**
+ * D12: 一键送入 ArkheOS 深度压力测试桥接接口 POST /api/tutor/bridge/arkheos/handoff
+ */
+export async function handoffToArkheOsOnApi(payload: Record<string, unknown>): Promise<{
+  ok: boolean;
+  handoff_id?: string;
+  summary?: string;
+  message: string;
+}> {
+  const isEn = getCurrentLocale() === 'en-US';
+  try {
+    const res = await fetch(`${TUTOR_API_URL}/api/tutor/bridge/arkheos/handoff`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        ...payload,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        message: isEn
+          ? 'ArkheOS bridge endpoint is offline. Use "Export Standard JSON" below and paste back the approved summary.'
+          : '当前环境未开启 ArkheOS 在线桥接端点，可使用下方「一键导出标准 JSON」导入本地 ArkheOS 推演后回填审定摘要。',
+      };
+    }
+    const data = (await res.json()) as {
+      handoff_id?: string;
+      id?: string;
+      summary?: string;
+      message?: string;
+      fallback_reason?: string;
+    };
+    return {
+      ok: true,
+      handoff_id: data.handoff_id || data.id,
+      summary: data.summary,
+      message:
+        data.message ||
+        data.fallback_reason ||
+        (isEn
+          ? 'Handoff package submitted to ArkheOS for stress-testing.'
+          : '已将项目与三情景现金流数据包送入 ArkheOS 深度压力测试。'),
+    };
+  } catch {
+    return {
+      ok: false,
+      message: isEn
+        ? 'ArkheOS bridge unreachable. Export the standard JSON package below and backfill the summary after stress-testing.'
+        : '暂未连接到 ArkheOS 在线桥接，可直接点击「一键导出标准 JSON」送入本地 ArkheOS，完成后回填审定摘要。',
+    };
+  }
 }

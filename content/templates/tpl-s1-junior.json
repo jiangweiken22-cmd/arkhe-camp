@@ -99,5 +99,19 @@
     ],
     "chosen_trouble": "下雨天放学时校门口雨伞乱堆、经常拿错。",
     "why_this_one": "只要一下雨全班都会遇到，门卫爷爷用粉笔写班号也被雨冲掉了。"
-  }
+  },
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 45,
+  "age_tracks": [
+    "track_a"
+  ]
 }

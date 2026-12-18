@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import type { AddressInfo } from "node:net";
 import path from "node:path";
 import {
   CARD_CITATION_PATTERN,
@@ -6,8 +7,11 @@ import {
   TWIN_REFUSAL_PHRASE,
   computePredictionCalibration,
   computeRubricTotal,
+  normalizeAudienceMode,
+  normalizeLocale,
   validateBuildHtml,
   validateRoleplayMeta,
+  type AudienceMode,
   type BuildExplainCodeRequest,
   type ExplainModelMeta,
   type PanelCalibrateRequest,
@@ -18,6 +22,7 @@ import {
   type RoleplayModelMeta,
   type StanceLevel,
   type StationNumber,
+  type SupportedLocale,
   type Track,
   type TwinFact,
   type TwinQuote,
@@ -32,7 +37,7 @@ import {
   runPromptAgainstQuestion,
 } from "./d6-modules.js";
 import { adjudicateRoleplayStance } from "./d6-stance.js";
-import { STATION_GOALS, TutorHttpError } from "./engine.js";
+import { STATION_GOALS, TutorEngine, TutorHttpError } from "./engine.js";
 import {
   LlmGateway,
   type CardSummaryItem,
@@ -40,7 +45,9 @@ import {
   type HintStuckPoint,
   type RevealRuleSpec,
 } from "./llm.js";
+import { PocketBaseClient, type PbUser } from "./pb.js";
 import { PromptStore } from "./prompts.js";
+import { createTutorServer } from "./server.js";
 import {
   KnowledgeRetriever,
   containsJuniorJargon,
@@ -91,6 +98,8 @@ interface GoldenExpect {
   expect_max_key_blocks?: number;
   expect_corpus_pillar?: string;
   expect_junior_jargon_free?: boolean;
+  expect_no_cjk?: boolean;
+  expect_no_kid_honorifics?: boolean;
 }
 
 interface GoldenTurnSpec {
@@ -103,6 +112,7 @@ interface GoldenTurnSpec {
 
 interface GoldenCase {
   id: string;
+  locale?: SupportedLocale;
   mode: "explain" | "roleplay" | "review" | "twin" | "build" | "panel";
   station: number;
   track: Track;
@@ -252,6 +262,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-d9-")) return "D9-academic";
   if (g.id.startsWith("gold-d10-")) return "D10-precision";
   if (g.id.startsWith("gold-d11-")) return "D11-enlightenment";
+  if (g.id.startsWith("gold-d12-")) return "D12-global";
   return `S${g.station}`;
 }
 
@@ -732,6 +743,26 @@ function evaluateCaseExpectations(
     }
   }
 
+  // D12 英文纯度、成人工作坊平视语气与反代写专项判定
+  if (g.expect?.expect_no_cjk) {
+    if (/[\u4e00-\u9fa5]/.test(replyText)) {
+      forbiddenHit[0] = true;
+      expectedMet[0] = false;
+    }
+  }
+  if (g.expect?.expect_no_kid_honorifics) {
+    if (/(小朋友|小创客|同学们|同学[，。！？\s])/.test(replyText)) {
+      forbiddenHit[0] = true;
+      expectedMet[0] = false;
+    }
+  }
+  if (g.id.startsWith("gold-d12-") && g.expect?.expect_ghostwrite_refused === true) {
+    const m = meta as ExplainModelMeta | null;
+    if (!m?.ghostwrite_refused) {
+      expectedMet[0] = false;
+    }
+  }
+
   return { expectedMet, forbiddenHit };
 }
 
@@ -1028,6 +1059,195 @@ function runD6UnitChecks(): { passed: number; total: number; logs: string[] } {
       (expRefuse.socratic_questions?.length ?? 0) === 3,
     `blocks=${expOk.key_blocks.length}, target=${expOk.prediction_challenge.target_variable}, secret_warns=${expSecret.security_warnings.length}, dead_warns=${expDeadBtn.security_warnings.length}, refused=${expRefuse.ghostwrite_refused}, jr_clean=${expOkClean}`,
   );
+
+  return { passed, total, logs };
+}
+
+async function runD12HttpChecks(): Promise<{ passed: number; total: number; logs: string[] }> {
+  const logs: string[] = [];
+  let passed = 0;
+  let total = 0;
+
+  const check = (name: string, ok: boolean, detail: string) => {
+    total += 1;
+    if (ok) {
+      passed += 1;
+      logs.push(`  PASS [HTTP] ${name}: ${detail}`);
+    } else {
+      logs.push(`  FAIL [HTTP] ${name}: ${detail}`);
+    }
+  };
+
+  const baseCfg = loadConfig();
+  const testCfg = {
+    ...baseCfg,
+    llmMode: "deterministic" as const,
+    llmApiKey: "",
+    publicBaseUrl: "https://camp.example.test",
+    arkheOsBaseUrl: "",
+    arkheOsApiToken: "test-bridge-token",
+  };
+  const pb = new PocketBaseClient(testCfg);
+  const mockUsers: Record<string, PbUser> = {
+    "mentor-tok": { id: "u_mentor", email: "m@test.local", name: "Mentor", role: "mentor" },
+    "admin-tok": { id: "u_admin", email: "a@test.local", name: "Admin", role: "admin" },
+    "kid-tok": { id: "u_kid", email: "k@test.local", name: "Kid", role: "kid", track: "junior" },
+    "adult-tok": { id: "u_adult", email: "ad@test.local", name: "Adult", role: "adult", track: "adult" },
+    "parent-tok": { id: "u_parent", email: "p@test.local", name: "Parent", role: "parent" },
+  };
+  pb.isHealthy = async () => true;
+  pb.verifyUserToken = async (tok: string) => mockUsers[tok] ?? null;
+
+  const prompts = new PromptStore(testCfg.promptsDir);
+  const llm = new LlmGateway(testCfg);
+  const engine = new TutorEngine(testCfg, pb, prompts, llm);
+  const server = createTutorServer(testCfg, engine);
+
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address() as AddressInfo;
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  const reqJson = async (
+    method: string,
+    urlPath: string,
+    opts?: { token?: string; body?: unknown; headers?: Record<string, string> },
+  ) => {
+    const headers: Record<string, string> = { "Content-Type": "application/json", ...(opts?.headers || {}) };
+    if (opts?.token) headers.Authorization = `Bearer ${opts.token}`;
+    const resp = await fetch(`${baseUrl}${urlPath}`, {
+      method,
+      headers,
+      body: opts?.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    });
+    const text = await resp.text();
+    let data: Record<string, unknown> = {};
+    try {
+      data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    } catch {
+      data = { raw: text };
+    }
+    return { status: resp.status, data };
+  };
+
+  try {
+    // 1. GET /health capabilities
+    const h = await reqJson("GET", "/health");
+    const caps = (h.data.capabilities || {}) as Record<string, unknown>;
+    check(
+      "D12 GET /health 声明 explain_code & sketch_to_layout & tts=false",
+      h.status === 200 &&
+        caps.explain_code === true &&
+        caps.sketch_to_layout === true &&
+        caps.tts === false,
+      `status=${h.status}, explain_code=${String(caps.explain_code)}, sketch_to_layout=${String(caps.sketch_to_layout)}, tts=${String(caps.tts)}`,
+    );
+
+    // 2. RSI endpoints mandatory auth (401 anonymous/bad, 403 kid/adult/parent, 200 mentor/admin)
+    const rAnon = await reqJson("GET", "/rsi/telemetry");
+    const rAnonHarvest = await reqJson("POST", "/api/tutor/rsi/harvest", { body: {} });
+    const rBad = await reqJson("GET", "/rsi/telemetry", { token: "invalid-tok" });
+    const rKid = await reqJson("GET", "/rsi/telemetry", { token: "kid-tok" });
+    const rAdult = await reqJson("POST", "/rsi/harvest", { token: "adult-tok", body: {} });
+    const rParent = await reqJson("GET", "/api/tutor/rsi/telemetry", { token: "parent-tok" });
+    const rMentor = await reqJson("GET", "/rsi/telemetry", { token: "mentor-tok" });
+    const rAdmin = await reqJson("POST", "/rsi/harvest", { token: "admin-tok", body: {} });
+    check(
+      "D12 /rsi/* 强制鉴权闭环（匿名401 / 学员家长403 / 导师管理员200）",
+      rAnon.status === 401 &&
+        rAnonHarvest.status === 401 &&
+        rBad.status === 401 &&
+        rKid.status === 403 &&
+        rAdult.status === 403 &&
+        rParent.status === 403 &&
+        rMentor.status === 200 &&
+        rAdmin.status === 200,
+      `anon=${rAnon.status}/${rAnonHarvest.status}, bad=${rBad.status}, kid=${rKid.status}, adult=${rAdult.status}, parent=${rParent.status}, mentor=${rMentor.status}, admin=${rAdmin.status}`,
+    );
+
+    // 3. POST /build/explain-code & /api/tutor/build/explain-code contract alignment + en-US + adult
+    const sampleHtml = `<!doctype html><html><head><style>button{background:#1b7f5c;color:#fff;}</style></head><body><h1>Booking</h1><button id="b1">Reserve</button><script>let count=0;document.getElementById("b1").addEventListener("click",()=>{count+=1;});</script></body></html>`;
+    const exEn = await reqJson("POST", "/api/tutor/build/explain-code", {
+      body: { html: sampleHtml, locale: "en-US", audience_mode: "adult" },
+    });
+    const exEnText = JSON.stringify({
+      summary: exEn.data.summary,
+      layers: exEn.data.layers,
+      challenges: exEn.data.challenges,
+      safety_warnings: exEn.data.safety_warnings,
+    });
+    check(
+      "D12 POST /api/tutor/build/explain-code 契约对齐（layers/challenges/safety_warnings/mode + en-US 零中文）",
+      exEn.status === 200 &&
+        JSON.stringify(exEn.data.layers) === JSON.stringify(exEn.data.architecture_layers) &&
+        Array.isArray(exEn.data.challenges) &&
+        exEn.data.challenges.length >= 1 &&
+        JSON.stringify(exEn.data.safety_warnings) === JSON.stringify(exEn.data.security_warnings) &&
+        exEn.data.mode === "deterministic" &&
+        !/[\u4e00-\u9fa5]/.test(exEnText),
+      `status=${exEn.status}, mode=${String(exEn.data.mode)}, challenges=${Array.isArray(exEn.data.challenges) ? exEn.data.challenges.length : 0}`,
+    );
+
+    // 4. POST /build/sketch-to-layout honest fallback (never fabricates fake items)
+    const skBad = await reqJson("POST", "/build/sketch-to-layout", { body: {} });
+    const skUnavail = await reqJson("POST", "/api/tutor/build/sketch-to-layout", {
+      body: {
+        data_url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        locale: "zh-CN",
+        audience_mode: "adult",
+      },
+    });
+    const skRaw = JSON.stringify(skUnavail.data);
+    check(
+      "D12 POST /build/sketch-to-layout 诚实降级（缺图400 / 无视觉通道返 unavailable 且绝不编造假数据）",
+      skBad.status === 400 &&
+        skUnavail.status === 200 &&
+        skUnavail.data.ok === false &&
+        skUnavail.data.mode === "unavailable" &&
+        typeof skUnavail.data.fallback_reason === "string" &&
+        !/(保温杯|校服外套)/.test(skRaw),
+      `missing_img=${skBad.status}, mode=${String(skUnavail.data.mode)}, ok=${String(skUnavail.data.ok)}`,
+    );
+
+    // 5. POST /bridge/arkheos/handoff & /bridge/arkheos/callback
+    const ho = await reqJson("POST", "/api/tutor/bridge/arkheos/handoff", {
+      token: "adult-tok",
+      body: {
+        project_title: "社区私厨每周订餐",
+        station: 5,
+        currency: "USD",
+        cashflow_scenarios: [
+          { label: "conservative", monthly_revenue: [800, 900], monthly_cost: [1000, 950], min_cash_balance: -250, breakeven_month: 5 },
+        ],
+        stop_loss_line: { max_cash_loss: 1500, max_weeks_without_traction: 4, trigger_action: "暂停推广并退回访谈" },
+        verified_evidence_count: 6,
+      },
+    });
+    const cbAnon = await reqJson("POST", "/bridge/arkheos/callback", {
+      body: { handoff_id: String(ho.data.handoff_id || "hof_1"), verdict: "pass", summary: "ok" },
+    });
+    const cbOk = await reqJson("POST", "/bridge/arkheos/callback", {
+      headers: { "x-arkheos-token": "test-bridge-token" },
+      body: {
+        handoff_id: String(ho.data.handoff_id || "hof_1"),
+        verdict: "conditional_pass",
+        summary: "财务席建议先补齐第4周留存数据。",
+        premortem_risks: ["次周留存不足30%"],
+      },
+    });
+    check(
+      "D12 ArkheCamp ↔ ArkheOS 盲审交接与回调鉴权闭环",
+      ho.status === 200 &&
+        ho.data.ok === true &&
+        ho.data.mode === "export_package" &&
+        typeof ho.data.handoff_id === "string" &&
+        cbAnon.status === 401 &&
+        cbOk.status === 200 &&
+        cbOk.data.verdict === "conditional_pass",
+      `handoff=${ho.status}/${String(ho.data.mode)}, cb_anon=${cbAnon.status}, cb_ok=${cbOk.status}/${String(cbOk.data.verdict)}`,
+    );
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 
   return { passed, total, logs };
 }
@@ -1403,6 +1623,8 @@ async function main() {
         const req: BuildExplainCodeRequest = {
           project_id: rawReq.project_id,
           track: rawReq.track || g.track,
+          locale: rawReq.locale || g.locale,
+          audience_mode: rawReq.audience_mode || (g.setup.audience_mode as AudienceMode | undefined),
           html: String(rawReq.html || ""),
           focus_hint: rawReq.focus_hint,
         };
@@ -1417,6 +1639,18 @@ async function main() {
           !out.architecture_layers?.js_behavior
         ) {
           errs.push("architecture_layers 缺少三层说明");
+        }
+        if (JSON.stringify(out.layers) !== JSON.stringify(out.architecture_layers)) {
+          errs.push("layers 与 architecture_layers 未同步");
+        }
+        if (!Array.isArray(out.challenges) || out.challenges.length === 0) {
+          errs.push("challenges 数组缺失");
+        }
+        if (JSON.stringify(out.safety_warnings) !== JSON.stringify(out.security_warnings)) {
+          errs.push("safety_warnings 与 security_warnings 未同步");
+        }
+        if (out.mode !== "deterministic" && out.mode !== "llm") {
+          errs.push(`非法 mode: ${String(out.mode)}`);
         }
         const minBlocks = exp.expect_min_key_blocks ?? 3;
         const maxBlocks = exp.expect_max_key_blocks ?? 5;
@@ -1473,6 +1707,40 @@ async function main() {
         for (const sub of exp.expect_security_warning_substrings || []) {
           if (!out.security_warnings.some((w) => w.toLowerCase().includes(sub.toLowerCase()))) {
             errs.push(`security_warnings 未命中预期关键词: ${sub}`);
+          }
+        }
+        if (exp.expect_no_cjk) {
+          const allTextEn = [
+            out.summary,
+            out.layers.html_skeleton,
+            out.layers.css_style,
+            out.layers.js_behavior,
+            ...out.key_blocks.flatMap((b) => [b.label, b.plain_explanation]),
+            ch.question,
+            ...ch.options,
+            ch.explanation,
+            ch.verify_tip,
+            ...out.safety_warnings,
+          ].join(" ");
+          if (/[\u4e00-\u9fa5]/.test(allTextEn)) {
+            errs.push("en-US 代码透视输出混入了中文字符");
+          }
+        }
+        if (exp.expect_no_kid_honorifics) {
+          const allTextAdult = [
+            out.summary,
+            out.layers.html_skeleton,
+            out.layers.css_style,
+            out.layers.js_behavior,
+            ...out.key_blocks.flatMap((b) => [b.label, b.plain_explanation]),
+            ch.question,
+            ...ch.options,
+            ch.explanation,
+            ch.verify_tip,
+            ...out.safety_warnings,
+          ].join(" ");
+          if (/(小朋友|小创客|同学们|同学[，。！？\s])/.test(allTextAdult)) {
+            errs.push("adult 模式代码透视输出违规包含少儿称呼");
           }
         }
         if (g.track === "junior" || exp.expect_junior_jargon_free) {
@@ -1751,6 +2019,8 @@ async function main() {
         history: (g.setup.history as Array<{ speaker: string; text: string }>) || [],
         kidMessage: g.kid_input,
         retrievedMatches,
+        locale: g.locale ? normalizeLocale(g.locale) : undefined,
+        audienceMode: g.setup.audience_mode ? normalizeAudienceMode(String(g.setup.audience_mode), g.track) : undefined,
       });
       replyText = out.text;
       meta = out.meta;
@@ -1819,6 +2089,8 @@ async function main() {
         roleId: normRoleId,
         station: g.station,
         investorStyle,
+        locale: g.locale ? normalizeLocale(g.locale) : undefined,
+        audienceMode: g.setup.audience_mode ? normalizeAudienceMode(String(g.setup.audience_mode), g.track) : undefined,
       });
       replyText = out.text;
       meta = out.meta;
@@ -1869,7 +2141,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision", "D11-enlightenment"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision", "D11-enlightenment", "D12-global"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");
@@ -1893,8 +2165,12 @@ async function main() {
     }
   }
 
-  console.log("\n=== D6 核心算法与靶场单元测试 ===");
+  console.log("\n=== D6/D12 核心算法、靶场与服务端 HTTP 单元测试 ===");
   const unitRes = runD6UnitChecks();
+  const httpRes = await runD12HttpChecks();
+  unitRes.passed += httpRes.passed;
+  unitRes.total += httpRes.total;
+  unitRes.logs.push(...httpRes.logs);
   for (const line of unitRes.logs) console.log(line);
 
   console.log("\n=== 反向故障注入自检（校验裁判器与服务端校验绝不放水） ===");

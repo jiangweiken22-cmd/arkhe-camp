@@ -65,5 +65,19 @@
     "card-x-ai-tool-call",
     "card-x-ai-debug-tool"
   ],
-  "range_id": "range-ai-tool-error"
+  "range_id": "range-ai-tool-error",
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 3,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

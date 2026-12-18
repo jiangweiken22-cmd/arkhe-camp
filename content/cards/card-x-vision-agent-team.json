@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】最新 AI 不再只是对话框里的答题机器，而是进化成能规划步骤、调用查资料/算账工具并分工协作的“数字小队”（智能体协同），一个负责执行，另一个专门挑错把关。\n\n【现实应用】医院用它帮医生整理病历并交叉核对用药风险，软件团队让多个助手分别查文档、写代码和跑自动检查，最后由人类拍板放行。\n\n【你能做什么】9–15 岁的你不必造庞大系统：在校园社团活动或跳蚤市场里，把一个麻烦拆成“记录员 + 检查员 + 提醒员”三张角色提示词接力合作，就能搭出自己的小队原型。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-role-split",
     "card-x-ai-rag-library",
     "card-x-vision-human-edge"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】AI 不是越大越好！通过知识提炼和瘦身压缩，许多专注特定任务的“口袋小模型”已经能在普通手机、平板甚至断网的笔记本电脑上流畅运行，不用把数据发到千里之外的云端机房。\n\n【现实应用】医院诊室、山区无网课堂和个人日记软件都在用本地小模型：既省下高昂流量与算力账单，又保证病人隐私、孩子照片和私人笔记绝不离开本地设备。\n\n【你能做什么】设计校园小工具时学会“杀鸡不用牛刀”：先把任务拆小、规则写清，优先用轻量规则或简短提示完成分类、去重和本地计算，既快又省，还天然保护同学隐私。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-live-senses",
     "card-x-ai-prompt-guard",
     "card-x-vision-agent-team"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

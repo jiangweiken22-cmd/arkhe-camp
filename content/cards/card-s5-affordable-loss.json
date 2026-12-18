@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "没真卖过之前，猜「以后能赚几千块」大多是自己哄自己。更稳的做法反过来算：如果这次实验彻底没人买单，我最多亏得起多少零花钱、花得起几小时，且完全不影响正常学习生活？\n\n这就是「可承受损失」底线。比如锁死首轮只投 20 元材料费和 3 小时，只做 5 份最小样品去试卖，绝不一口气囤 100 份货压在床底。\n\n把最坏结果提前关进安全底线内，你反而敢大胆去找陌生人要真实反馈。",
   "key_points": [
@@ -48,5 +48,20 @@
     "card-s5-hidden-costs",
     "card-s1-bird-in-hand",
     "card-s4-test-and-learning-card"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W7",
+    "W9"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

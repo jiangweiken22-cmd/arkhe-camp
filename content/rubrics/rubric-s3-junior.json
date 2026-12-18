@@ -179,5 +179,19 @@
         "senior": "补齐 3 步使用说明并与原型界面一一对应"
       }
     }
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a"
   ]
 }

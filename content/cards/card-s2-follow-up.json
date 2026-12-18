@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "对方说“挺麻烦的”，这句话还能挖出很多东西。麻烦在哪、什么时候最麻烦、后来怎么处理，都要接着问。\n\n最好用三句追问：然后呢、为什么、举个例子。“然后呢”往前推经过，“为什么”问原因，“举个例子”把话落回具体的事。\n\n第二层、第三层的回答往往比第一层真。第一层是客气话，往下挖才出细节。",
   "key_points": [
@@ -49,5 +49,20 @@
   ],
   "stuck_point_ids": [
     "s2-bad-questions"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 8,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

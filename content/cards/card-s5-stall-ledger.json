@@ -18,7 +18,7 @@
   "tracks": [
     "junior"
   ],
-  "difficulty": "intro",
+  "difficulty": 1,
   "read_minutes": 2,
   "body_md": "做一份东西要花多少钱，先一样一样拆开算。纸、笔、材料、打印、包装，各写一行。\n\n把每一行的钱加起来，就是一份的成本。卖价减成本，才是你赚的。\n\n卖一份亏一份的买卖，越努力越亏。",
   "key_points": [
@@ -48,5 +48,18 @@
   "related_cards": [
     "card-s5-hidden-costs",
     "card-s5-price-anchor"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a"
   ]
 }

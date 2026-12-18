@@ -70,5 +70,20 @@
   "related_cards": [
     "card-x-ai-unit-econ"
   ],
-  "range_id": "range-ai-bad-math"
+  "range_id": "range-ai-bad-math",
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

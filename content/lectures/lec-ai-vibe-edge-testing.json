@@ -74,5 +74,20 @@
     "card-x-vibe-mobile-thumb",
     "card-x-vibe-a11y-contrast",
     "card-x-vibe-eval-driven"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

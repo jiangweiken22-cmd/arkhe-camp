@@ -97,5 +97,20 @@
       "不做学生账号登录（太慢，影响 1 秒报时）",
       "不做菜品评分（与当前排队焦虑无关）"
     ]
-  }
+  },
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 60,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

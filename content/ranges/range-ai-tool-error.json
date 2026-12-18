@@ -33,5 +33,21 @@
         "126"
       ]
     }
+  ],
+  "fault_type": "tool_error",
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "三分钟不是随便讲三分钟。六拍各自有秒数：钩子、问题、演示、验证、算账、请求。\n\n每拍标死秒数，加起来不超过 180 秒。功能罗列最容易超时，先砍它。\n\n掐着秒表读一遍，比闷头念十遍有用。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s6-one-minute-story",
     "card-x-slide-less-words"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

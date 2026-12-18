@@ -1,4 +1,5 @@
 import type { RoleplayDifficulty, StationNumber, Track } from '@contracts/tutor-api';
+import type { AudienceMode, Locale } from '@/i18n';
 
 export interface TrackStationConfig {
   station: StationNumber;
@@ -117,10 +118,12 @@ export interface TrackConfig {
   id: `track-${Track}`;
   track: Track;
   version: string;
-  locale: 'zh-CN';
+  locale: 'zh-CN' | 'en-US';
   label: string;
   auth_option_label: string;
   age_range: { min: number; max: number };
+  station4ValidationMode: 'market_booth' | 'retention_cohort';
+  isAdultStudio?: boolean;
   layout: {
     mode: 'single_column' | 'three_column';
     metro_orientation: 'horizontal_bar' | 'vertical_rail';
@@ -214,9 +217,10 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     track: 'junior',
     version: '0.1.0',
     locale: 'zh-CN',
-    label: '探险模式',
-    auth_option_label: '探索模式（9–12 岁）',
-    age_range: { min: 9, max: 12 },
+    label: 'A 轨 · 探险模式',
+    auth_option_label: 'A 轨 · 启蒙造物（9–11 岁）',
+    age_range: { min: 9, max: 11 },
+    station4ValidationMode: 'market_booth',
     layout: {
       mode: 'single_column',
       metro_orientation: 'horizontal_bar',
@@ -280,7 +284,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       exam_require_refusal: false,
       exam_auto_keyword_check: false,
       tool_cards_enabled: false,
-      range_limit: 3,
+      range_limit: 24,
       lecture_style: 'blocks',
     },
     d6_prediction: {
@@ -499,9 +503,10 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
     track: 'senior',
     version: '0.1.0',
     locale: 'zh-CN',
-    label: '工作室模式',
-    auth_option_label: '工作室模式（13 岁及以上 / 成人适用）',
-    age_range: { min: 13, max: 15 },
+    label: 'B 轨 · 工作室模式',
+    auth_option_label: 'B 轨 · 独立开发（12–15 岁）',
+    age_range: { min: 12, max: 15 },
+    station4ValidationMode: 'retention_cohort',
     layout: {
       mode: 'three_column',
       metro_orientation: 'vertical_rail',
@@ -565,7 +570,7 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
       exam_require_refusal: true,
       exam_auto_keyword_check: true,
       tool_cards_enabled: true,
-      range_limit: 6,
+      range_limit: 24,
       lecture_style: 'pipeline',
     },
     d6_prediction: {
@@ -827,6 +832,259 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
 
 export function getTrackConfig(track: Track): TrackConfig {
   return TRACK_CONFIGS[track];
+}
+
+const EN_STATIONS: Record<StationNumber, { name: string; juniorHint: string; seniorHint: string; adultHint: string }> = {
+  1: {
+    name: 'Problem Discovery',
+    juniorHint: 'Pick 1 real everyday annoyance around you',
+    seniorHint: 'Problem statement + vision + why now',
+    adultHint: 'Problem framing + target ICP + timing hypothesis',
+  },
+  2: {
+    name: 'User Discovery',
+    juniorHint: 'Interview 3 real people, record 3 verbatim quotes each',
+    seniorHint: '5 user interviews + persona + key insights',
+    adultHint: '5+ customer discovery interviews + evidence quotes',
+  },
+  3: {
+    name: 'Prototype',
+    juniorHint: 'Sketch or build a tangible prototype & upload photo',
+    seniorHint: 'Clickable single-file interactive demo',
+    adultHint: 'Spec-first clickable MVP & architecture inspection',
+  },
+  4: {
+    name: 'Validation',
+    juniorHint: 'Run live booth trials with 3+ people & reconcile',
+    seniorHint: 'Real-world trials + 4-week cohort retention',
+    adultHint: '10–50 stranger seed trials + 4-week retention curve',
+  },
+  5: {
+    name: 'Unit Economics',
+    juniorHint: 'Map costs, price, and affordable stop-loss',
+    seniorHint: 'Business canvas + 12-month cashflow + pricing',
+    adultHint: '9-block canvas + 12-month 3-scenario after-tax cashflow',
+  },
+  6: {
+    name: 'Showcase',
+    juniorHint: 'Record a 1-min demo & publish issue',
+    seniorHint: 'Pitch deck + 3-min walkthrough + portfolio',
+    adultHint: 'Executive project report & shareable portfolio',
+  },
+};
+
+export function getLocalizedTrackConfig(
+  track: Track,
+  audienceMode: AudienceMode,
+  locale: Locale,
+): TrackConfig {
+  const base = TRACK_CONFIGS[track];
+  const isAdult = audienceMode === 'adult';
+  const isEn = locale === 'en-US';
+
+  if (!isAdult && !isEn) {
+    return base;
+  }
+
+  const nextStations = base.stations.map((st) => {
+    if (!isEn) {
+      if (isAdult) {
+        const adultZhHints: Record<StationNumber, string> = {
+          1: '问题定义 + 目标客群 + 切入时机',
+          2: '5+ 场真实客户访谈 + 原话证据与回执',
+          3: '规格驱动可交互原型 + 反黑盒代码审阅',
+          4: '10–50 陌生种子用户实测 + 4 周留存复购',
+          5: '九宫格画布 + 12 个月三情景现金流 + 止损线',
+          6: '独立项目报告（Project Portfolio）与只读分享',
+        };
+        return { ...st, next_deliverable_hint: adultZhHints[st.station] };
+      }
+      return st;
+    }
+    const enSt = EN_STATIONS[st.station];
+    return {
+      ...st,
+      name: enSt.name,
+      next_deliverable_hint: isAdult
+        ? enSt.adultHint
+        : track === 'junior'
+          ? enSt.juniorHint
+          : enSt.seniorHint,
+    };
+  });
+
+  if (!isEn && isAdult) {
+    return {
+      ...base,
+      isAdultStudio: true,
+      label: '成人工作坊',
+      auth_option_label: '成人工作坊（Adult Builder Studio · 18+）',
+      age_range: { min: 18, max: 99 },
+      copy: {
+        ...base.copy,
+        mode_name: '成人工作坊',
+        submit_button: '提交当前里程碑',
+        preview_button: 'AI 评审预演',
+        raise_hand_button: '联系项目顾问',
+        practice_banner: '模拟练习区 · 此处对话不计入实证证据',
+        debrief_next_starter: '聚焦用户真实过往行为与支付意愿，避免诱导性提问与过早推销。',
+      },
+      aiCore: {
+        ...base.aiCore,
+        welcomeDualCoreTitle: '登录 ArkheCamp · 成人工作坊（Adult Builder Studio）',
+        welcomeDualCoreSubtitle:
+          'AI 原理与规格驱动工程实践 × 真实客户访谈、4 周留存验证与 12 个月三情景现金流推演。',
+      },
+      stations: nextStations,
+    };
+  }
+
+  return {
+    ...base,
+    locale: 'en-US',
+    isAdultStudio: isAdult,
+    label: isAdult
+      ? 'Adult Builder Studio'
+      : track === 'junior'
+        ? 'Track A · Explorer'
+        : 'Track B · Builder',
+    auth_option_label: isAdult
+      ? 'Adult Builder Studio (18+)'
+      : track === 'junior'
+        ? 'Track A · Explorer (Ages 9–11)'
+        : 'Track B · Builder (Ages 12–15)',
+    age_range: isAdult ? { min: 18, max: 99 } : base.age_range,
+    copy: {
+      ...base.copy,
+      mode_name: isAdult
+        ? 'Adult Builder Studio'
+        : track === 'junior'
+          ? 'Explorer Mode'
+          : 'Builder Studio',
+      submit_button: isAdult ? 'Submit Milestone' : 'Submit This Version',
+      preview_button: track === 'junior' ? 'Check Missing Evidence' : 'Review Preview',
+      raise_hand_button: isAdult ? 'Request Mentor Review' : 'Raise Hand for Mentor',
+      practice_banner: 'Practice Arena · Simulated chats never count as evidence',
+      sample_button: track === 'junior' ? 'See an Example' : 'Reference Sample',
+      upgrade_banner:
+        track === 'junior'
+          ? 'Solid work! Ready to try Track B Builder Studio?'
+          : null,
+      new_version_button: 'New Version',
+      diff_toggle_label: 'Compare Diff',
+      debrief_next_starter:
+        'Focus on concrete past behavior, avoid pitching or leading questions, and follow up on real quotes.',
+      interview_add_label: 'Add Interview Record',
+      preview_locked_hint: 'Create and submit a new version to run preview again',
+    },
+    review_display: {
+      ...base.review_display,
+      disclaimer:
+        base.review_display.disclaimer
+          ? 'AI reference estimate only; final assessment is given by a human mentor'
+          : null,
+    },
+    arkhe_integration: {
+      ...base.arkhe_integration,
+      button_label: 'Send to ArkheOS',
+      copied_hint: 'Copied structured prompt for ArkheOS stress-testing. Paste back the approved decision summary as evidence.',
+    },
+    consumerSandbox: {
+      ...base.consumerSandbox,
+      panelTitle:
+        track === 'junior'
+          ? '8-Person Mini Market Trial Sandbox'
+          : '12-Persona Stratified Market Sandbox (SSR Intent)',
+      sealText: 'AI Market Simulation · Must validate with real people (Not valid evidence)',
+      entrySubtitle:
+        'Lock your prediction first, test against simulated customer personas, then calibrate with real-world results.',
+      headerSubtitle:
+        'Commit your forecast, gather sharp objections, then collide with real-world field data.',
+      anchorsChipPrefix: 'Anchored with real interviewees',
+      personaAnchorBadge: 'Real Interviewee Anchor',
+      step1Title: '1. Lock Your Forecast Before Opening the Market',
+      step2Title: '2. Simulated First-Reaction Wall',
+      step3Title: '3. Real-World Field Calibration',
+      receiptsChipPrefix: 'Linked 72h verified receipts',
+      calibrateBtnLabel: 'Submit Real Field Data · Calibrate Forecast',
+      threeBarsTitle: 'My Forecast vs AI Sandbox vs Real World',
+      threeBarsSubtitle: '3-Way Calibration',
+      threeBarsRealLabel: 'Real World',
+      threeBarsAiLabel: 'AI Sandbox',
+      reflectionTitle: 'Calibration Reflection',
+      portfolioCardTitlePrefix: 'Market Sandbox × Real-World Calibration',
+    },
+    businessCanvas: {
+      ...base.businessCanvas,
+      title:
+        base.businessCanvas.mode === 'four_blocks'
+          ? '4-Block Starter Business Canvas'
+          : '9-Block Evidence-Backed Business Model Canvas',
+      subtitle:
+        'Every block is a testable hypothesis—attach real customer evidence and define your stop-loss line.',
+      badgeText:
+        base.businessCanvas.mode === 'four_blocks'
+          ? 'Track A · 4 Core Blocks'
+          : isAdult
+            ? 'Adult Studio · 9-Block Ledger'
+            : 'Track B · 9-Block Hypothesis Ledger',
+      evidenceGuardNotice:
+        'Evidence Gate: Only real interviews, receipts, and field quotes may be linked. AI simulations are excluded.',
+      thresholdLabel: '48h Falsification Threshold',
+      thresholdPlaceholder: 'e.g. At least 2 of 5 target buyers pre-pay $10 within 48h',
+      affordableLoss: {
+        ...base.businessCanvas.affordableLoss,
+        title: 'Affordable Loss Ceiling (Stop-Loss)',
+        moneyLabel: 'Max cash at risk',
+        moneyPlaceholder: 'e.g. 150',
+        hoursLabel: 'Max hours per cycle',
+        hoursPlaceholder: 'e.g. 8',
+        hint: 'Lock your maximum affordable cash & time downside before running the experiment.',
+      },
+      syncButtonLabel: 'Sync Canvas to Station 5 Draft',
+      syncSuccessText: 'Canvas summary, evidence counts & stop-loss synced to Station 5 draft!',
+    },
+    mentorAnchors: {
+      sectionTitle: 'Research & Framework Anchors',
+      toggleExpandLabel: 'Expand research anchors',
+      toggleCollapseLabel: 'Collapse research anchors',
+      sourcePrefix: 'Source',
+      theoryBadgeLabel: 'Framework',
+      caseBadgeLabel: 'Case Study',
+      countSuffix: 'anchors',
+      helperHint: 'Evidence-based frameworks informing this Socratic coaching turn.',
+    },
+    aiCore: {
+      ...base.aiCore,
+      navPillLabel: 'AI Principles & Labs',
+      brandDualCoreSubtitle: 'AI Principles · Spec-First Builds × Real-World Business Evidence',
+      welcomeDualCoreTitle: isAdult
+        ? 'Sign in to ArkheCamp · Adult Builder Studio'
+        : 'Sign in to ArkheCamp Dual-Core Workbench',
+      welcomeDualCoreSubtitle:
+        '1:1 Dual-Core Growth: Real-algorithm AI labs, spec-first builds & 20 frontier domains paired with real customer discovery, 72h verified receipts & unit economics.',
+      hubTitle: 'AI Principles & Frontier Hub · Real-Algorithm Interactive Labs',
+      hubSubtitle:
+        '4 deterministic in-browser labs (Tokenizer & Softmax Temperature, Multi-Head Self-Attention, 2D Embedding Galaxy & RAG Chunking, System-2 Reasoning & Diffusion Denoising) + 20 frontier domains.',
+      hubDisclaimer:
+        'All labs execute deterministic math locally in-browser to build engineering intuition and never replace real user evidence.',
+      vibeMapTitle: '5-Stage Spec-First AI Engineering Roadmap',
+      vibeMapSubtitle:
+        'Spec-First → Vertical Slice → Explain & Inspect → Predict & Eval → Real-World Ship.',
+      frontierTitle: '20 Global Frontier AI Domains',
+      frontierSubtitle:
+        'Explore science, creative media, robotics, and systems engineering—adopt any spark into Station 1.',
+      specBuilderTitle: 'Spec-First 5-Line Micro-Spec Builder',
+      specBuilderSubtitle:
+        'Define user, trigger, state transition, 3 realistic examples, and edge/safety boundaries before generating.',
+      codeXrayTitle: 'Anti-Black-Box Code X-Ray & 3-Choice Prediction Challenge',
+      codeXraySubtitle:
+        'Inspect HTML/CSS/JS architecture layers, scan security risks, and solve variable-change challenges to earn the Box-Breaker badge.',
+      bannerAiTitle: 'Core 1 · AI Principles & Spec-First Builds',
+      bannerBizTitle: 'Core 2 · Business Logic & Real-World Evidence',
+    },
+    stations: nextStations,
+  };
 }
 
 export function getStationConfig(config: TrackConfig, station: StationNumber): TrackStationConfig {

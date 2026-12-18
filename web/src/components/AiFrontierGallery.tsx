@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import {
   FRONTIER_CATEGORIES,
   FRONTIER_DOMAINS,
@@ -35,6 +36,7 @@ export const AiFrontierGallery: React.FC<AiFrontierGalleryProps> = ({
   onOpenBuildBench,
   onAdoptInspiration,
 }) => {
+  const { tr, isEn } = useI18n();
   const aiCfg = trackConfig.aiCore;
   const isExplorer = aiCfg.copyVariant === 'explorer';
   const [category, setCategory] = useState<FrontierCategoryId>('all');
@@ -85,10 +87,10 @@ export const AiFrontierGallery: React.FC<AiFrontierGalleryProps> = ({
           <div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
               <span className="chip chip-ai-core">
-                <IconTool size={13} /> 5 阶段 AI 造物路线图
+                <IconTool size={13} /> {tr('5 阶段 AI 造物路线图', '5-Stage AI Engineering Roadmap')}
               </span>
               <span className="chip">
-                {aiCfg.showEnglishTags
+                {aiCfg.showEnglishTags || isEn
                   ? 'Spec-First → Slice → Inspect → Eval → Ship'
                   : '先想清、再动手、亲手验'}
               </span>
@@ -108,7 +110,7 @@ export const AiFrontierGallery: React.FC<AiFrontierGalleryProps> = ({
               data-testid="gallery-open-labs-btn"
             >
               <IconCpu size={15} />
-              打开 4 大 AI 原理实验室
+              {tr('打开 4 大 AI 原理实验室', 'Open 4 AI Principle Labs')}
             </button>
           )}
         </div>

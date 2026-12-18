@@ -117,5 +117,19 @@
         "card-s2-stop-pitching"
       ]
     }
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a"
   ]
 }

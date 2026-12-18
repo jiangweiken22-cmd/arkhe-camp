@@ -73,5 +73,20 @@
     "card-x-ai-temp-dice",
     "card-x-ai-three-trainings",
     "card-x-ai-latency-cost"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

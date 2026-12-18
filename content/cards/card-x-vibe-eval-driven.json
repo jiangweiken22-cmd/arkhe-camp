@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "普通 Vibe Coding 是“先让 AI 随便写 -> 看着差不多 -> 点两下收工”，结果每次加新功能都会悄悄弄坏老逻辑。高阶玩法叫“评测驱动编程”（Eval-Driven Vibe Coding）：在让 AI 写第一行代码前，先把 3 道硬验收题立在桌面上！\n\n这 3 道验收题固定覆盖三层：①主流程黄金用例（输入标准数据，必须得出精确预期结果）；②边界与防错用例（输入空值、负数或超长字符，必须拦下并友好提示）；③状态回归用例（刷新页面或连续点击 3 次，数据不丢不翻倍）。\n\n把这 3 道验收题附在微规格单底部发给 AI，并要求它“每改完一轮逐条对照自检”，开发质量与迭代速度会同时起飞！",
   "key_points": [
@@ -52,5 +52,19 @@
     "card-x-vibe-edge-breaker",
     "card-x-ai-overfit-parrot",
     "card-x-vision-verifiable-rl"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

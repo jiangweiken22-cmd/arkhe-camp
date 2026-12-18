@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "家里现成的纸不算免费——真要交 50 份，你得去买。运费、打印费、AI 调用费、做坏的损耗，也都会掏钱。\n\n小批量的时候这些看不见，一放大就全冒出来。\n\n算成本时先把量放大到 50 份，漏掉的东西自己会跳出来。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s5-stall-ledger",
     "card-s5-fixed-vs-variable"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "不先定门槛，试完总能替自己找借口：这次人少、这次他心情不好。\n\n试之前写下两条带数字的线：几个人里几个人能独立走完，几个人里几个人愿意留联系方式或再用一次。\n\n试完只看数字，不看感觉。没过线就是没过线。",
   "key_points": [
@@ -48,5 +48,19 @@
   "related_cards": [
     "card-s4-signal-vs-noise",
     "card-s4-when-to-loop"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

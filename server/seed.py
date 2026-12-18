@@ -949,6 +949,9 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
     # 4. 写入 D6 种子数据（幂等）：受访者回执、真人分身、锁定预测与造物台版本（严格不含 C.5）
     d6_seeded = seed_d6_records(pb_url, su_token)
 
+    # 5. 写入 D12 种子数据（幂等）：成人/助教/行业导师/家长角色、多币种班期、学习进度、营前申报与公开作品分享
+    d12_seeded = seed_d12_records(pb_url, su_token, mentors)
+
     stuck_sorted = sorted(stuck_summary, key=lambda x: x["score"], reverse=True)
     return {
         "admin": admin_user["email"],
@@ -957,6 +960,7 @@ def seed_all(pb_url: str, admin_email: str, admin_password: str) -> dict[str, An
         "content_published": published_count,
         "top5_stuck": stuck_sorted[:5],
         "d6": d6_seeded,
+        "d12": d12_seeded,
     }
 
 
@@ -1170,6 +1174,157 @@ def seed_d6_records(pb_url: str, su_token: str) -> dict[str, int]:
                 },
             )
             seeded["builds"] += 1
+
+    return seeded
+
+
+def seed_d12_records(pb_url: str, su_token: str, mentors: list[dict[str, Any]]) -> dict[str, int]:
+    """幂等预置 D12 扩展角色（adult / coach / industry_mentor / parent）、班期 cohorts、learning_progress、admissions 与 portfolio_shares。"""
+    import hashlib
+
+    seeded = {"roles": 0, "cohorts": 0, "learning_progress": 0, "admissions": 0, "portfolio_shares": 0}
+    mentor_ids = [
+        (m[0]["id"] if isinstance(m, tuple) else m["id"])
+        for m in mentors
+        if (m[0].get("id") if isinstance(m, tuple) else m.get("id"))
+    ]
+
+    adult_user, _ = upsert_user(
+        pb_url, su_token, "lin@yuandian.local", "AdultPass123!", "林致远（成人工作坊）", "adult", track="adult", birth_year=1992
+    )
+    upsert_user(pb_url, su_token, "coach1@yuandian.local", "CoachPass123!", "助教小林", "coach")
+    upsert_user(pb_url, su_token, "indmentor1@yuandian.local", "MentorPass123!", "行业导师周明", "industry_mentor")
+    upsert_user(pb_url, su_token, "parent1@yuandian.local", "ParentPass123!", "小雨家长", "parent")
+    seeded["roles"] = 4
+
+    adult_proj = upsert_record(
+        pb_url,
+        "projects",
+        su_token,
+        f'owner = "{adult_user["id"]}" && title = "社区私厨每周订餐助手"',
+        {
+            "owner": adult_user["id"],
+            "title": "社区私厨每周订餐助手",
+            "current_station": 5,
+            "status": "active",
+        },
+    )
+
+    cohort_specs = [
+        {
+            "code": "CAMP-2027-CN-W1",
+            "title": "2027 春季 12 周双核陪跑营（中文）",
+            "program_type": "twelve_week_cohort",
+            "audience_mode": "track_b",
+            "locale": "zh-CN",
+            "timezone": "Asia/Shanghai",
+            "currency": "CNY",
+            "tuition_amount": 3980,
+            "join_code": "ARKHE2027CN",
+            "join_code_max_uses": 30,
+            "join_code_used_count": 4,
+            "schedule_json": {
+                "weeks": [f"W{i}" for i in range(1, 13)],
+                "events": [f"{i:02d}" for i in range(1, 16)],
+            },
+            "status": "enrolling",
+            "mentors": mentor_ids[:2],
+        },
+        {
+            "code": "CAMP-2027-EN-ADULT",
+            "title": "2027 Adult Builder Studio (English / Global)",
+            "program_type": "adult_workshop",
+            "audience_mode": "adult",
+            "locale": "en-US",
+            "timezone": "UTC",
+            "currency": "USD",
+            "tuition_amount": 599,
+            "join_code": "ARKHE2027EN",
+            "join_code_max_uses": 25,
+            "join_code_used_count": 2,
+            "schedule_json": {
+                "weeks": [f"W{i}" for i in range(1, 13)],
+                "events": [f"{i:02d}" for i in range(1, 16)],
+            },
+            "status": "active",
+            "mentors": mentor_ids[:2],
+        },
+    ]
+    seeded_cohorts = []
+    for c_spec in cohort_specs:
+        c_rec = upsert_record(pb_url, "cohorts", su_token, f'code = "{c_spec["code"]}"', c_spec)
+        seeded_cohorts.append(c_rec)
+        seeded["cohorts"] += 1
+
+    upsert_record(
+        pb_url,
+        "learning_progress",
+        su_token,
+        f'owner = "{adult_user["id"]}" && project = "{adult_proj["id"]}"',
+        {
+            "owner": adult_user["id"],
+            "project": adult_proj["id"],
+            "track": "adult",
+            "audience_mode": "adult",
+            "lab_explorations": ["tokenizer_lab", "attention_lab", "rag_lab"],
+            "ranges_cleared": ["range-ai-hallucination", "range-ai-pii-leak-summary"],
+            "badges": ["anti_black_box_l1", "privacy_guardian"],
+            "growth_level": 4,
+            "growth_mirror": {"level": 4, "strengths": ["客户访谈实证", "现金流压力测试"]},
+            "ab_transition_check": {"eligible": True, "checked_at": "2026-12-18"},
+            "retro_logs": [
+                {"date": "2026-12-18", "done": "完成 12 个月三情景现金流表", "stuck": "配送损耗估算", "next_step": "复核 3 位试吃客户复购率"}
+            ],
+        },
+    )
+    seeded["learning_progress"] += 1
+
+    upsert_record(
+        pb_url,
+        "admissions",
+        su_token,
+        f'applicant = "{adult_user["id"]}" && cohort = "{seeded_cohorts[1]["id"]}"',
+        {
+            "applicant": adult_user["id"],
+            "cohort": seeded_cohorts[1]["id"],
+            "applicant_name": "林致远",
+            "contact_email": "lin@yuandian.local",
+            "audience_mode": "adult",
+            "locale": "zh-CN",
+            "step1_profile": {"role": "独立产品人", "goal": "6周完成首单验证"},
+            "step2_motivation": {"problem": "社区熟客每周订餐接龙容易漏单"},
+            "step3_readiness": {"weekly_hours": 8},
+            "step4_consent": {"accepted_rules": True},
+            "privacy_consent_accepted": True,
+            "privacy_consent_at": iso_minutes_ago(60),
+            "currency": "USD",
+            "status": "approved",
+        },
+    )
+    seeded["admissions"] += 1
+
+    exp_share = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=30)).strftime("%Y-%m-%d %H:%M:%S.000Z")
+    share_hash = hashlib.sha256("seed-d12-portfolio-share-lin".encode("utf-8")).hexdigest()
+    upsert_record(
+        pb_url,
+        "portfolio_shares",
+        su_token,
+        f'token_hash = "{share_hash}"',
+        {
+            "owner": adult_user["id"],
+            "project": adult_proj["id"],
+            "token_hash": share_hash,
+            "label": "社区私厨每周订餐助手 · 阶段作品集",
+            "audience_mode": "adult",
+            "locale": "zh-CN",
+            "snapshot_json": {"project_title": adult_proj["title"], "current_station": 5},
+            "allow_parent_notes": False,
+            "expires_at": exp_share,
+            "revoked": False,
+            "view_count": 0,
+        },
+    )
+    seeded["portfolio_shares"] += 1
 
     return seeded
 

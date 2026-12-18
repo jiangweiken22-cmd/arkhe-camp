@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "自己测试网页时，大家总习惯当“乖宝宝”：规规矩矩填“小红”、填“10 元”、轻轻点一下按钮，一看没报错就以为大功告成。可真拿到校园里给同学试用，不出三分钟就会翻车！\n\n专业测试员上线前必做“四项暴力破坏测”：①空输入袭击——什么都不填直接点提交，会不会存进空白条；②超长字轰炸——贴进 100 个字的名字，排版会不会撑爆出屏幕；③捣乱数字——数量填 0、填 -5 或填字母，总价会不会变成负数或乱码；④狂点连击——1 秒连点 5 下“结算”，会不会重复扣 5 次钱。\n\n自己先把它点崩修好，真用户才不会替你踩雷。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vibe-three-states",
     "card-x-vibe-eval-driven",
     "card-x-vibe-error-paste"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

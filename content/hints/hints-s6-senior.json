@@ -115,5 +115,20 @@
         "card-s6-team-division-conflict"
       ]
     }
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

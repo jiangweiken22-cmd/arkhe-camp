@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "很多方案死在“东西做好了，但用户根本没看见”。有效渠道不是喊口号，而是卡在痛点刚发生的那一秒。\n\n比如雨伞容易拿错，最好的位置就是放学走廊伞架旁，而不是回家后再发消息提醒。\n\n写出具体地点、出现时间和对方 5 秒内能做的动作，再去试点测转化。",
   "key_points": [
@@ -47,5 +47,20 @@
   "related_cards": [
     "card-s5-bmc-four-blocks",
     "card-s5-bmc-nine-boxes"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

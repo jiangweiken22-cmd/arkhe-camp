@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "路演不是念说明书。一分钟里要串起六句话：什么烦恼、谁遇到过、你做了什么小样、改过什么、账怎么算、下一步干什么。\n\n六句话之外的东西全删掉。铺垫、感谢、自我介绍，都放在这一分钟之外。\n\n先录一段语音，自己听一遍，数数有没有超时。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-x-opening-hook",
     "card-s6-evidence-in-pitch"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

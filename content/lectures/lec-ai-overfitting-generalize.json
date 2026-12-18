@@ -73,5 +73,20 @@
     "card-x-ai-overfit-parrot",
     "card-x-ai-synthetic-trap",
     "card-x-ai-distill-teacher"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "拿着小样第一次出门试卖，最怕被真人问住，更怕自己盲目乐观。先去练习场的虚拟集市跑一轮，就像登台前的抗打击热身。\n\n开市前先锁住你的猜测，比如“我觉得 10 个人里会有 6 个愿意来换旧书”。再听 8 到 12 位预算、习惯不同的虚拟顾客自由挑刺，盯住他们为什么摇头，别只看谁点头。\n\n但 AI 顾客说会买绝不算证据，模拟只帮你提前练抗打击和找盲区。挑出最扎心的 1 个阻力，带去问线下真人——真人掏钱或给 72 小时回执才算数。",
   "key_points": [
@@ -49,5 +49,20 @@
     "card-x-ai-simulation-not-evidence",
     "card-x-ai-is-not-user",
     "card-s4-friends-not-enough"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

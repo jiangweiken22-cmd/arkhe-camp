@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "三分钟路演不是把商业模式画布九格从头背到尾。听众注意力有限，挑四条主线串成紧凑故事：帮谁解决什么真麻烦、给出什么核心价值、靠哪个路口送到手上、怎么收钱并盖住成本。\n\n每一拍后面立刻挂一条前站真证据——访谈原话、试用前后对比数字或供应商实价，绝不空口断言。\n\n关键合作、备用方案等其余格子放进追问预案，评委一问就能掏出底牌。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-s5-bmc-nine-boxes",
     "card-s6-evidence-in-pitch",
     "card-s6-three-minute-structure"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

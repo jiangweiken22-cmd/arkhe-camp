@@ -633,7 +633,16 @@ def main() -> None:
             page.locator('[data-testid="build-sandbox-iframe"]').wait_for(state="visible", timeout=10000)
 
             page.locator('[data-testid="vibe-code-xray"]').wait_for(state="visible", timeout=6000)
-            page.locator('[data-testid="explain-code-btn"]').click()
+            with page.expect_response(
+                lambda r: r.url.endswith("/build/explain-code") and r.request.method == "POST",
+                timeout=10000,
+            ) as xray_resp:
+                page.locator('[data-testid="explain-code-btn"]').click()
+            xray_payload = xray_resp.value.json()
+            pc = xray_payload.get("prediction_challenge") or {}
+            pred_correct_idx = int(
+                pc.get("correct_index", pc.get("answer_index", 0))
+            )
             page.locator('[data-testid="explain-code-layers"]').wait_for(state="visible", timeout=8000)
             for lid in ("security", "html", "css", "js"):
                 page.locator(f'[data-testid="xray-layer-{lid}"]').wait_for(state="visible", timeout=4000)
@@ -642,7 +651,7 @@ def main() -> None:
             assert "已读懂 2 / 4 块" in page.locator('[data-testid="xray-ack-counter"]').inner_text()
 
             page.locator('[data-testid="prediction-challenge-box"]').wait_for(state="visible", timeout=5000)
-            page.locator('[data-testid="pred-choice-1"]').click()
+            page.locator(f'[data-testid="pred-choice-{pred_correct_idx}"]').click()
             page.locator('[data-testid="pred-submit-btn"]').click()
             feedback_txt = page.locator('[data-testid="pred-feedback-box"]').inner_text()
             assert "预测命中" in feedback_txt and "破盒架构师" in feedback_txt, f"预测挑战反馈异常: {feedback_txt}"

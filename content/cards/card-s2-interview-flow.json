@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "一次访谈十五分钟就够，分成五步：开场、热身、深挖、收尾、致谢。\n\n开场说清你是谁、要问什么、占多久。热身问两三个轻松的具体问题，让他习惯讲事。深挖是本段重点，只问过去发生的事。\n\n收尾复述你听到的重点，问他有没有说错。致谢时多问一句：“下次还能再问你吗？”",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-s2-ask-strangers",
     "card-s2-stop-pitching"
+  ],
+  "unit": "G2",
+  "event_ids": [
+    "02",
+    "08"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 9,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

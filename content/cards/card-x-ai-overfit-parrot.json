@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "假如一个同学把练习册里 10 道题的答案死记硬背下来，考原题能拿 100 分，可老师只要把题里的苹果换成橘子、把 3 元改成 4 元，他就立刻懵了——在机器学习里，这叫“过拟合”，像只学舌的鹦鹉，没学会背后规律（泛化能力）。\n\n调教 AI 小助手也常掉进这个坑：你把 3 道考题直接照抄进提示词里，它跑这 3 题当然满分，但一交给真同学提新问法，马上露馅。\n\n真检验要靠“留存新题”：平时训练和调试用练习题，验收前一定要拿 2 道提示词里从没出现过的新场景去考它，过关才算真懂！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-test-and-fix",
     "card-x-vision-verifiable-rl",
     "card-x-vibe-eval-driven"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

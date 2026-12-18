@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「帮我总结一下」得到的是一大段话。要说「用 3 条、每条不超过 20 字、只讲原因」，得到的才是你要的。\n\n约束就是给 AI 划边界：几条、多长、给谁看、不要什么。约束越具体，来回改的次数越少。\n\n别怕要求多。写清楚，比反复重来省时间。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-x-ai-prompt-four-parts",
     "card-x-ai-json-output"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

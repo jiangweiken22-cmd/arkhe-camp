@@ -24,7 +24,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "让 AI 造网页最怕一句话甩过去：“帮我做个好用又酷的记账页。”需求越空，AI 越爱自己加花哨却跑偏的功能，改十遍都不像你要的。\n\n高手在动手前只花 3 分钟写一份“五行微规格单”：①给谁在什么场景用；②核心 3 步怎么点；③填哪 3 条真示例数据；④屏幕大概要什么感觉；⑤哪 2 个复杂功能这版刻意不做。\n\n把这五行直接喂给 AI，第一版就能八九不离十，省下大半返工时间。",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-vibe-small-steps",
     "card-x-ai-one-sentence-web",
     "card-x-ai-sketch-to-ui"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

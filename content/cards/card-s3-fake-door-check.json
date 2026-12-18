@@ -1,0 +1,69 @@
+{
+  "id": "card-s3-fake-door-check",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "用预约按钮测真实意愿",
+  "summary": "做复杂功能前先放清晰介绍和预约入口，看多少人真的愿意迈出行动一步。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 9,
+  "unit": "B2",
+  "event_ids": [
+    "06",
+    "07"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "口头问“这个功能你要不要”往往失真，但让用户在清晰说明和标价面前决定要不要点击预约或登记名额，就能测出更接近真实的行动意愿。\n\n关键是保持诚实透明：点击后立刻告知“该功能正在首批内测筹备中，留下需求将优先通知”，绝不收假钱或欺骗用户，同时统计访问人数与点击预约人数之比。",
+  "key_points": [
+    "用真实点击或预约行动替代口头好评，验证需求强度",
+    "点击后必须诚实告知内测状态，保护用户信任",
+    "同时记录看到入口的总人数和实际点击人数，算出真实转化率"
+  ],
+  "do_it": {
+    "text": "在你的单页原型里增加 1 个明确标明内测说明的预约按钮，并写清统计口径。",
+    "produces": "带透明内测提示的预约验证入口与统计口径",
+    "tool": null,
+    "minutes": 7
+  },
+  "check_it": {
+    "method": "data",
+    "text": "邀请至少 5 位目标用户浏览页面，记录浏览数与真实点击预约数。",
+    "pass_signal": "留有浏览总人数、点击数及未点击原因原话，不美化或补填数字。"
+  },
+  "example": {
+    "bad": "没写清楚服务内容就让朋友随便点个赞，宣称转化率 100%。",
+    "good": "清晰标出服务与预计价格，记录 10 人浏览中 3 人点预约、7 人嫌麻烦的原话。"
+  },
+  "related_cards": [
+    "card-s3-concierge-mvp",
+    "card-s3-fake-door-data",
+    "card-s4-test-and-learning-card"
+  ],
+  "stuck_point_ids": [
+    "s3-ignore-insight"
+  ]
+}

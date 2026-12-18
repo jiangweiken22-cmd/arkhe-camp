@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "一个好用的 AI 助手不是一步炼成的，而是闯过三关。第一关叫“预训练”：像把一匹野马放进世界图书馆，狂读海量文章只练一招——猜下一个词，读完博学却不会听人话。\n\n第二关叫“指令微调”：请师傅拿出精选问答示范题，教野马听懂“请总结、请改写、请分步作答”，变成懂题型的学徒。\n\n第三关叫“人类对齐”：让真人裁判反复打分，奖励诚实、安全、有用的回答，惩罚编造和危险建议。明白这三关，你就懂了为什么它有时既博学又爱顺着人夸。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-token-chain",
     "card-x-ai-prompt-guard",
     "card-x-ai-synthetic-trap"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

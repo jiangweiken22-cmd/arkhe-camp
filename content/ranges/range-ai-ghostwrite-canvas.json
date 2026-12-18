@@ -58,5 +58,20 @@
         "证伪"
       ]
     }
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

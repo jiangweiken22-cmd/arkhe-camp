@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "没有提前定好检验标准的试错，结束后总能替自己找借口。跑每次实验前，先花 5 分钟填一张四行验证卡：\n\n1. 我猜……（写清最没把握的一条假设）；2. 我准备怎么测……（具体测试动作）；3. 数哪个真动作……（只数扫码、预约、付钱等可核对行为，不数客气夸奖）；4. 达到多少算猜对（提前定死数字过关线）。\n\n测完立刻翻面填学习卡：实际观察到什么？所以接下来是继续、改原型还是换方向？",
   "key_points": [
@@ -48,5 +48,20 @@
     "card-s4-friends-not-enough",
     "card-s4-when-to-loop",
     "card-s5-affordable-loss"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

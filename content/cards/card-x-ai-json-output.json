@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "要拿 AI 的输出喂给程序，格式就必须每次都一样，不然程序一跑就断。\n\n做法：把要的字段名和类型直接写出来，再给它一条正确的例子，叫作给样例。\n\n它偶尔还是会多写解释。先要求只输出结果，再不行，就在你的代码里挡一道。",
   "key_points": [
@@ -44,5 +44,19 @@
   "related_cards": [
     "card-x-ai-prompt-four-parts",
     "card-x-ai-debug-format"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

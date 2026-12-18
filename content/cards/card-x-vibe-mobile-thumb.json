@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "在电脑宽屏上做好的网页，到了校园市集或走廊里，同学和家长几乎 100% 是掏出手机扫码打开！如果按钮只有米粒大、表格要左右滑半天，路人点错两次就直接关掉走人了。\n\n做真能现场试用的小工具，要守住“手机优先”三条尺子：①页面宽度自动适应手机竖屏（375px 宽不出现左右横向滚动条）；②每个可点按钮高度至少 44 像素，像大拇指肚那么大，相邻按钮留出安全空隙防误触；③最重要的主按钮放在单手大拇指轻松够到的中下部区域。\n\n每次交付前，把浏览器窗口拉窄成手机竖条亲手点一遍，才算过关！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vibe-anti-slop-ui",
     "card-x-vibe-a11y-contrast",
     "card-x-vibe-three-states"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 3,
   "body_md": "别一上来就搭数据库和登录。让 AI 先把界面搭出来，填 5 条像真的示例数据，点到哪儿都有东西看就够了。\n\n示例数据要贴着访谈里的人写：他们的原话、真实的数量、常见的时间。假得太假，试用的人会看穿，反馈就变味。\n\n先把点击走通，再谈后台。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s3-insight-to-proto",
     "card-x-ai-sketch-to-ui"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

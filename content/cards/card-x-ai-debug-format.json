@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "说好要三条，它给了五条；说好只要结果，它先写一段解释。这不是它笨，是边界没写死。\n\n三招：把格式写成一条正确样例；明确写只输出这个格式、不要解释；还不行，就在程序里把多出来的部分挡掉。\n\n别指望它一次不犯错，要让它能被你挡回来。",
   "key_points": [
@@ -44,5 +44,19 @@
   "related_cards": [
     "card-x-ai-json-output",
     "card-x-ai-debug-vague-prompt"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

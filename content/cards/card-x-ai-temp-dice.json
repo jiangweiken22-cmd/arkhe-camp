@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "同一个问题问 AI 两次，为什么答案常常不一样？因为 AI 算出几十个候选下个词的概率后，并不是死板只选第一名，而是按一个叫“温度”的旋钮去摇奖。\n\n把温度调到很低（降温），它几乎每次都选概率最高的最稳词，适合算账、整理访谈、写严谨代码；把温度调高（升温），冷门词也有机会中奖，故事和创意口号会更有新意，但调太高就会发烧说胡话。\n\n哪怕界面没有显式滑块，你也可以用提示词帮它控温：求稳就写清格式和标准答案边界，求创意就要求它一口气给出 3 种完全不同风格的方向。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-token-chain",
     "card-x-ai-constraint-vs-vague",
     "card-x-ai-diffusion-denoise"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

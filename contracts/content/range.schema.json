@@ -48,8 +48,30 @@
     "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
     "fault_type": {
       "type": "string",
-      "enum": ["hallucination", "sycophancy", "format_drift", "amnesia", "bad_math", "bias"]
+      "enum": [
+        "hallucination",
+        "sycophancy",
+        "format_drift",
+        "amnesia",
+        "bad_math",
+        "bias",
+        "privacy_leak",
+        "prompt_injection",
+        "logic_bug",
+        "tool_error",
+        "vague_prompt",
+        "overfit",
+        "retrieval_failure",
+        "sampling_drift",
+        "safety_overclaim"
+      ]
     },
+    "unit": { "$ref": "common.schema.json#/$defs/curriculum_unit" },
+    "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
+    "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
     "broken_prompt": { "type": "string", "minLength": 1, "maxLength": 1000 },
     "symptom": { "type": "string", "minLength": 1, "maxLength": 200 },
     "hint_ladder_id": { "type": "string", "minLength": 1, "maxLength": 80 },

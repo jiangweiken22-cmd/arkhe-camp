@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "新手拿到原型，60 秒内要能走完一圈：看见了什么、点了哪里、得到什么。\n\n把他的动作写成三步，最多五步。每一步只写一个动词，不加形容词。\n\n写不出来，说明这一步还在你脑子里，没落到页面上。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s3-paper-prototype",
     "card-x-prototype-clarity"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

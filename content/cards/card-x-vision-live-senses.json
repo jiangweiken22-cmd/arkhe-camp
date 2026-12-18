@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】新一代原生多模态模型不再是“先把图转成字、再把字念出来”的慢拼接，而是能像人一样实时看视频、听语气并立刻接话，延迟压到一秒以内。\n\n【现实应用】视障人士举起手机就能听见前方台阶与红绿灯提示；独居老人对准药盒一拍，就能看清放大版服药时间和注意事项；听障同学也能借助实时字幕和画面解说顺畅上课。\n\n【你能做什么】留意家里长辈或身边同学“看不清、听不清、找不到”的日常小烦恼——比如药盒小字看不清、家电遥控器按钮太多，先用看图模型把说明书转成超大字 3 步卡片，立刻就能帮到真实的人。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-see-and-hear",
     "card-x-vision-pocket-model",
     "card-x-vision-world-model"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

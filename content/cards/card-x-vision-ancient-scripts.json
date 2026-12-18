@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】出土的商代甲骨大多碎成数万片，靠学者肉眼逐片比对茬口与字迹，一辈子也拼不完。如今视觉匹配 AI 能精准扫描每片甲骨的边缘曲线、刻痕深浅和古文字规律，几小时就能帮专家筛出高概率“失散拼图”，还能推演残缺古卷与敦煌壁画的原貌。\n\n【现实应用】博物馆用它加速珍贵古籍数字化、打造互动历史展陈，让沉睡千年的纹样、方言和老手艺重新走进年轻人视野。\n\n【你能做什么】结合你家乡的非遗小吃、博物馆文物或课本古诗词，用看图模型解读文物纹样故事，做出面向小游客的“寻宝导览卡”或文创解谜小游戏！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-co-creative-art",
     "card-x-ai-see-and-hear",
     "card-x-vision-spatial-3d"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

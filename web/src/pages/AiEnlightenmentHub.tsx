@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import {
   ATTENTION_HEADS,
   ATTENTION_PRESETS,
@@ -90,6 +91,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   onBackToWorkbench,
   onAdoptFrontierToStation1,
 }) => {
+  const { tr, isEn } = useI18n();
   const aiCfg = trackConfig.aiCore;
   const isExplorer = aiCfg.copyVariant === 'explorer';
 
@@ -265,10 +267,10 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
         <div className="ai-hub-hero-main">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
             <span className="chip chip-ai-core">
-              <IconCpu size={13} /> 核心一 · AI 原理 · Vibe Coding · 前沿视野
+              <IconCpu size={13} /> {tr('核心一 · AI 原理 · Vibe Coding · 前沿视野', 'Core 1 · AI Principles · Spec-First · Frontier')}
             </span>
             <span className="chip">{trackConfig.label}</span>
-            <span className="chip chip-evidence">零黑盒本地真实算法</span>
+            <span className="chip chip-evidence">{tr('零黑盒本地真实算法', 'Deterministic In-Browser Labs')}</span>
           </div>
           <h1 className="h1" style={{ marginTop: 8 }}>
             {aiCfg.hubTitle}
@@ -289,7 +291,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
             data-testid="hub-go-buildbench-btn"
           >
             <IconTool size={15} />
-            去 AI 造物台实战
+            {tr('去 AI 造物台实战', 'Open AI Build Bench')}
           </button>
           {onBackToWorkbench && (
             <button
@@ -298,14 +300,14 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
               onClick={() => onBackToWorkbench(1)}
               data-testid="hub-go-station1-btn"
             >
-              回到第 ① 站立项
+              {tr('回到第 ① 站立项', 'Back to Station 01')}
             </button>
           )}
         </div>
       </header>
 
       {/* ── 三大主题馆导航 ─────────────────────────────────── */}
-      <nav className="ai-hub-hall-tabs" role="tablist" aria-label="AI 原理与前沿馆分区">
+      <nav className="ai-hub-hall-tabs" role="tablist" aria-label={tr('AI 原理与前沿馆分区', 'AI Principles Hub Sections')}>
         <button
           type="button"
           role="tab"
@@ -315,7 +317,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           data-testid="hub-hall-labs"
         >
           <IconCpu size={15} />
-          馆区一 · 四大 AI 原理交互实验室
+          {tr('馆区一 · 四大 AI 原理交互实验室', 'Hall 1 · 4 Real-Algorithm AI Labs')}
         </button>
         <button
           type="button"
@@ -326,7 +328,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           data-testid="hub-hall-frontier"
         >
           <IconGrid size={15} />
-          馆区二 · 20 大前沿 AI 启发馆
+          {tr('馆区二 · 20 大前沿 AI 启发馆', 'Hall 2 · 20 Frontier AI Domains')}
         </button>
         <button
           type="button"
@@ -337,7 +339,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           data-testid="hub-hall-curriculum"
         >
           <IconBook size={15} />
-          馆区三 · 5 阶 Vibe Coding 与课程全景
+          {tr('馆区三 · 5 阶 Vibe Coding 与课程全景', 'Hall 3 · 5-Stage Engineering Roadmap')}
         </button>
       </nav>
 
@@ -345,12 +347,12 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
       {hall === 'labs' && (
         <section className="ai-labs-container" data-testid="ai-principle-labs">
           {/* 4 实验台切换条 */}
-          <div className="ai-lab-switcher" role="tablist" aria-label="四大交互原理实验台">
+          <div className="ai-lab-switcher" role="tablist" aria-label={tr('四大交互原理实验台', '4 Interactive AI Principle Labs')}>
             {[
-              { id: 'tokenizer' as const, badge: '实验 ①', title: '切词积木 & 温度摇奖机' },
-              { id: 'attention' as const, badge: '实验 ②', title: '自注意力聚光灯' },
-              { id: 'embedding' as const, badge: '实验 ③', title: '语义星空 & 开卷检索 RAG' },
-              { id: 'reasoning' as const, badge: '实验 ④', title: '慢思考推理 & 扩散去噪' },
+              { id: 'tokenizer' as const, badge: isEn ? 'Lab 1' : '实验 ①', title: isEn ? 'Tokenizer & Temperature' : '切词积木 & 温度摇奖机' },
+              { id: 'attention' as const, badge: isEn ? 'Lab 2' : '实验 ②', title: isEn ? 'Self-Attention Spotlight' : '自注意力聚光灯' },
+              { id: 'embedding' as const, badge: isEn ? 'Lab 3' : '实验 ③', title: isEn ? 'Embedding Galaxy & RAG' : '语义星空 & 开卷检索 RAG' },
+              { id: 'reasoning' as const, badge: isEn ? 'Lab 4' : '实验 ④', title: isEn ? 'System-2 Reasoning & Diffusion' : '慢思考推理 & 扩散去噪' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -376,15 +378,20 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                 {/* 左：实时 BPE 子词切分器 */}
                 <div className="section-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                    <h2 className="h3">A. 实时子词切分积木（BPE Tokenizer）</h2>
+                    <h2 className="h3">{tr('A. 实时子词切分积木（BPE Tokenizer）', 'A. Live Subword Tokenizer (BPE)')}</h2>
                     <span className="chip chip-ai-core num" data-testid="tokenizer-count-badge">
-                      {tokenized.tokens.length} 个词块 · {tokenized.charCount} 字符 · {tokenized.byteCount} B
+                      {tr(
+                        `${tokenized.tokens.length} 个词块 · ${tokenized.charCount} 字符 · ${tokenized.byteCount} B`,
+                        `${tokenized.tokens.length} tokens · ${tokenized.charCount} chars · ${tokenized.byteCount} B`,
+                      )}
                     </span>
                   </div>
                   <p className="xs muted">
-                    {isExplorer
-                      ? '大模型并不是按一个一个字母读字，而是先把句子切成常见的“词块积木”，再给每块编一个数字编号！'
-                      : '输入任意中英文与数字，观察贪心 BPE 子词切分与 UTF-8 字节开销；这直接解释了为什么模型数 strawberry 中的 r 容易出错。'}
+                    {isEn
+                      ? 'LLMs read subword chunks rather than individual letters. Test any phrase to see BPE token boundaries and byte costs.'
+                      : isExplorer
+                        ? '大模型并不是按一个一个字母读字，而是先把句子切成常见的“词块积木”，再给每块编一个数字编号！'
+                        : '输入任意中英文与数字，观察贪心 BPE 子词切分与 UTF-8 字节开销；这直接解释了为什么模型数 strawberry 中的 r 容易出错。'}
                   </p>
 
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "用 AI 写带联网功能的网页时，它为了省事常会生成 `const API_KEY = \"sk-...\"` 直接放在前端 HTML 或 JS 里。这是 Vibe Coding 最危险的坑：只要发给别人打开，任何人按 F12 查看源码或网络请求，就能一秒抄走你的密钥并盗刷账单。\n\n前后端安全铁律只有一条：发到用户浏览器里的代码等于“贴在公告栏上的明文”。真实密钥、数据库密码和管理员校验必须放在服务端环境变量（如 `.env` 并加入 `.gitignore`），前端只调用你自己的后端代理接口。\n\n演示期没有后端时，优先用无密钥的本地示例数据或平台内置代理，绝不暴露真密钥。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-ai-prompt-guard",
     "card-x-vibe-project-rules",
     "card-x-vibe-pro-bridge"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

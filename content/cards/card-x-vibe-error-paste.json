@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "Vibe Coding 排障最浪费时间的对话，是丢给 AI 一句“按钮坏了，快修好”。AI 看不到你的屏幕，只能瞎猜 5 种可能，结果越改越偏，把原本好好的代码改得面目全非。\n\n专业工程师喂给 AI 的故障报告固定含四要素：①复现步骤（我先输了什么、再点了哪个按钮）；②预期结果（本来应该总价变 20）；③实际现象（实际显示 NaN 且列表清空）；④控制台原始红字报错（按 F12 打开 Console 复制整行报错和行号）。\n\n再加一句硬约束：“先用两句话解释根因，只改最少必要代码，不要重做整个页面。”一次修好的成功率能翻三倍！",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-fresh-context",
     "card-x-vibe-edge-breaker"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

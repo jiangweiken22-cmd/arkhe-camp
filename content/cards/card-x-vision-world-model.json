@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】传统 AI 只懂纸面文字，不懂“杯子歪了水会洒”。前沿的“世界模型”正在教 AI 像人一样理解重力、遮挡和碰撞，先在脑中预演动作后果，再指挥实体机器人（具身智能）动手。\n\n【现实应用】仓储机械臂能抓起软硬不一的陌生包裹而不捏碎，自动驾驶系统能提前预判鬼探头风险，家庭辅助机器人也在学着帮老人递水整理桌面。\n\n【你能做什么】你可以先从“空间与动线烦恼”入手：观察教室课间拥堵、图书角乱放或实验台安全隐患，用 AI 设计物理摆放规则清单或互动避障路线图，先用纸板模型在现实里验证。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-live-senses",
     "card-x-vision-ai-science",
     "card-x-vision-living-sim"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「我要做一个显示队伍多长的牌子」——这句话里没有烦恼，只有发明。别人听完不知道你在解决什么。\n\n把句子里的产品名、工具名全划掉，只留：谁、在什么场合、被什么卡住了。\n\n对照一下：「中午吃饭时，同学常常排到一半才发现自己排错了窗口」——这才能开始查。",
   "key_points": [
@@ -49,5 +49,20 @@
   "related_cards": [
     "card-s1-trouble-hunt",
     "card-s1-narrow-scope"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

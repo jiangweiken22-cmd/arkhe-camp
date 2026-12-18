@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "真人试讲很贵，AI 试讲很便宜。先让它挑毛病，再拿去讲给人听。\n\n把稿子贴给它，让它做两件事：标出可以删掉的那两成废话；提出三个最尖锐的追问。\n\n它不许代写整稿。路演说的话必须是你自己的。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s6-three-minute-structure",
     "card-s6-evidence-in-pitch"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

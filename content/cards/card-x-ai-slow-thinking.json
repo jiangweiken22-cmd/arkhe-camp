@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "人做题分两种脑力：认出熟人的脸靠“快直觉”一秒搞定，做三步应用题得拿草稿纸“慢思考”。AI 也一样，不打草稿直接蹦答案，全靠第一反应猜，多步逻辑和算账经常翻车。\n\n新一代推理模型强在会先在草稿纸上拆步骤、自我反问、检查漏洞，再给结论。平时写指令时，你也可以明确要求它“先列步骤和算式，检查一遍后再给最终答案”。\n\n但慢思考更耗时，也不保证 100% 对：关键账目和规则，还是得顺着它的草稿自己验算一遍。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-token-chain",
     "card-x-ai-unit-econ",
     "card-x-vision-verifiable-rl"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -51,5 +51,21 @@
         "边界"
       ]
     }
+  ],
+  "fault_type": "sycophancy",
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W1",
+    "W7"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

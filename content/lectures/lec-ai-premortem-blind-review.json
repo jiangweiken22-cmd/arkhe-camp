@@ -1,0 +1,87 @@
+{
+  "id": "lec-ai-premortem-blind-review",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "九席盲审与18个月预演",
+  "summary": "三幕式实战：从 18 个月失败预演倒推致命隐患，再打包真实证据接受九席盲审压测。",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 12,
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 5,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "快进 18 个月：先写一份失败复盘",
+      "narration": "路演前最容易陷入自我感动。假设 18 个月后项目已经关停，逼自己写出最致命的 3 个死因：是次周没人回来、获客太贵，还是交付根本忙不过来？",
+      "classmate_question": "还没上线就假设失败，会不会把好点子说没了？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "把你的商业画布和实测转化数据喂给提示词，要求严格挑出 3 个最可能导致 18 个月内关停的硬伤。"
+      },
+      "check": {
+        "text": "挑出其中最扎心的 1 条，为它绑定第 1 个月的早期预警指标。",
+        "pass_signal": "留有 3 条具体死因及对应的可量化预警信号，不回避弱点。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "九席盲审：遮掉光环只看证据",
+      "narration": "熟人总爱客气捧场，盲审只看事实。把客户原话、四周留存、三情景现金流和隐私边界整理成一页事实包，依次接受客户、财务、合规与竞品席位拷问。",
+      "classmate_question": "如果财务席和合规席同时亮红灯，路演时该藏起来吗？",
+      "do_step": {
+        "tool": "练习场",
+        "instruction": "选择挑剔评委角色，主动出示你最弱的一条现金流或留存数据，演练不辩解、拿证据回应。"
+      },
+      "check": {
+        "text": "复盘练习场记录，标出被问住的问题和对应补证动作。",
+        "pass_signal": "列出至少 2 个高危盲审问题及对应的证据编号或整改计划。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "打包交接：让决策经得起外部复核",
+      "narration": "真正的交付不是一份漂亮 PPT，而是一份外部专家也能直接核验的决策数据包。把假设、实测数字、三情景现金流和止损线打包归档，再决定继续、调整还是止损。",
+      "classmate_question": "如果盲审结果建议先缩范围调整，算不算这次白做了？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "用 3 道核验题自查你的交付数据包是否包含真人证据、现金流谷底与止损触发线。"
+      },
+      "check": {
+        "text": "核对数据包 3 项核心字段完整度并记录最终决策结论。",
+        "pass_signal": "数据包字段齐全且附带明确下一步判定（继续放大 / 局部调整 / 触发止损）。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-s6-nine-seat-blind-review",
+    "card-s6-premortem-18m",
+    "card-s5-three-scenario-cashflow",
+    "card-s4-four-week-retention"
+  ]
+}

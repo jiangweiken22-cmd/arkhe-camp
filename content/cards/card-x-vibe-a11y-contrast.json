@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 很喜欢把提示文字画成“极浅灰色配纯白底”，或者只用红绿两个小圆点区分“成功”和“失败”。在拉上窗帘的电脑房里似乎挺文艺，可一旦拿到操场太阳底下摆摊、或者递给眼神不太好的爷爷奶奶，那些浅灰字直接就隐身了！\n\n好的无障碍与清晰度设计，顺手就能让所有人更好用：①文字和背景要拉开高对比（深墨色字配暖白底，正文不小于 16 像素）；②绝不只靠颜色传信息——成功除了绿色还要配对勾和文字“已保存”，出错配感叹号和具体原因；③重要图标旁配简短中文标签，不让陌生人猜哑谜。\n\n人人一眼看得清，才叫真贴心的好产品。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vibe-anti-slop-ui",
     "card-x-vibe-mobile-thumb",
     "card-x-vision-live-senses"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

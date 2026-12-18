@@ -1,0 +1,73 @@
+{
+  "id": "card-x-ai-data-minimization",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "最少数据够用原则",
+  "summary": "只向工具和表格收集完成当前任务必需的字段，多余隐私一律不收不传。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "duration_minutes": 8,
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "07"
+  ],
+  "week_ids": [
+    "W4",
+    "W6"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "做表单或调模型时，最容易犯的错是“先全收下来，万一以后用得上”。收集得越多，一旦误发或泄露，影响面就越大。\n\n最少数据够用原则要求你先问一句：删掉这一列，当前功能还能跑吗？如果能跑，就不该收集，也不要把整张原始明细表喂给模型，只喂经过裁剪的汇总字段。",
+  "key_points": [
+    "表单和提示词只保留完成目标必需的最小字段",
+    "不收集与核心验证无关的年龄、电话、照片等敏感项",
+    "发给 AI 汇总时优先传裁剪后的统计列而非完整明细"
+  ],
+  "do_it": {
+    "text": "检查你的原型表单或访谈表，划掉 2 个对当前验证非必需的个人信息栏。",
+    "produces": "精简后的最小必要字段清单与理由说明",
+    "tool": "造物台·对照实验",
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "data",
+    "text": "用精简后的字段再跑一遍原型或整理任务，对照结论是否受影响。",
+    "pass_signal": "记录删减前后的字段数与输出差异，确认核心判断未丢失或说明需补回的最小字段。"
+  },
+  "example": {
+    "bad": "预约体验表要求填真实姓名、身份证号、家庭住址和父母手机号。",
+    "good": "预约表只留昵称、期望时段和主要需求 3 个必要栏。"
+  },
+  "related_cards": [
+    "card-x-ai-pii-redaction",
+    "card-x-ai-local-vs-cloud-boundary",
+    "card-s3-minimum-prototype"
+  ],
+  "stuck_point_ids": [
+    "s3-too-many-features"
+  ]
+}

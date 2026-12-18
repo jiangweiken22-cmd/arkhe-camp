@@ -1,0 +1,70 @@
+{
+  "id": "card-s3-switching-cost",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "别漏算用户换用成本",
+  "summary": "好产品常输给“旧习惯够用”，原型设计必须把用户从旧办法迁过来的阻力降到最低。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 9,
+  "unit": "B2",
+  "event_ids": [
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "哪怕你的新工具比原来的纸笔或微信群好一点，只要用户需要花 15 分钟重新录入旧数据、记新密码或说服全组一起换，他们大概率还是退回老办法。\n\n这叫“换用成本”。在画原型时，对照用户现在的旧习惯，把上手第一步压缩到 30 秒内完成：免注册直进核心操作、支持直接粘贴旧记录或拍照导入。",
+  "key_points": [
+    "你的真正对手常常不是同类新品，而是用户的旧习惯",
+    "注册门槛、手动重录和学习新步骤都会劝退新用户",
+    "把首次体验压缩到 30 秒内看到结果，才能跨过换用门槛"
+  ],
+  "do_it": {
+    "text": "列出用户从旧办法换到你原型需要做的每一步，删掉或合并其中最麻烦的 2 步。",
+    "produces": "新旧方案上手步骤对照表与减阻改动说明",
+    "tool": null,
+    "minutes": 7
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请 1 位习惯用旧办法的人试用你的原型，用秒表记录从打开到完成第一步的时间。",
+    "pass_signal": "记录真实秒数与卡住的界面位置；若超过 60 秒，写下下一步减阻方案。"
+  },
+  "example": {
+    "bad": "打开页面先要求填 8 项个人资料、导入全学期课表才能开始用。",
+    "good": "打开直接给出默认示例，点一下就能增改条目，15 秒完成第一次体验。"
+  },
+  "related_cards": [
+    "card-s3-value-prop-one-liner",
+    "card-s3-three-step-flow",
+    "card-s3-paper-prototype"
+  ],
+  "stuck_point_ids": [
+    "s3-unclear-steps"
+  ]
+}

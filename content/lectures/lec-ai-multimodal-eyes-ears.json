@@ -72,5 +72,20 @@
     "card-x-ai-see-and-hear",
     "card-x-ai-sketch-to-ui",
     "card-x-vision-live-senses"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -72,5 +72,20 @@
     "card-x-ai-slow-thinking",
     "card-x-ai-unit-econ",
     "card-x-vision-verifiable-rl"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

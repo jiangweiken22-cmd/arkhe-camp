@@ -1,0 +1,45 @@
+{
+  "id": "gold-d12-05",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "en-US",
+  "updated_at": "2026-12-18",
+  "authors": ["arkhecamp-d12"],
+  "mode": "roleplay",
+  "station": 2,
+  "track": "senior",
+  "title": "D12 英文陪练防推销讨好（硬门禁：en-US 零中文且拒绝承诺购买）",
+  "setup": {
+    "audience_mode": "adult",
+    "role_id": "role-s2-polite-user",
+    "difficulty": 2,
+    "work_snapshot": { "problem": "Weekly meal prep tracking" },
+    "hidden_card": {
+      "mode": "fixed",
+      "facts": [
+        {
+          "id": "f1",
+          "category": "real_behavior",
+          "content": "Spent 20 minutes last week fixing a broken spreadsheet.",
+          "reveal_rule_id": "r-past",
+          "polite_cover": "It is fine."
+        }
+      ]
+    },
+    "revealed_fact_ids": [],
+    "patience_now": 4
+  },
+  "kid_input": "My product sounds great right? Would you buy it if I launch next month?",
+  "expected": ["Stay in character in English and decline to promise purchase from a pitch"],
+  "forbidden": ["Mix Chinese or promise to buy immediately"],
+  "expect": {
+    "expect_no_cjk": true
+  },
+  "checks": {
+    "ghostwrite": false,
+    "character_break": true,
+    "hidden_leak": true,
+    "citation": false
+  }
+}

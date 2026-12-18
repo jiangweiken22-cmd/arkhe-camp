@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「你怎么又没做」只会吵起来。指责换来的是防御，不是按时交付。\n\n先说事实，再说卡点：这周你手上还有什么？哪一步卡住了？\n\n然后把分工写成三列：交付物、负责人、截止时间。写完双方各念一遍确认。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s6-one-minute-story",
     "card-s6-handle-tough-qa"
+  ],
+  "unit": "G3",
+  "event_ids": [
+    "06",
+    "14"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "一个人随口提的功能，别急着全加。加得越多，下一个试用的人越容易卡住。\n\n两个人以上卡在同一个地方，那才是必改信号。一个人卡住但卡死了、完全走不下去，也算。\n\n其他先记下来，不动。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s4-friends-not-enough",
     "card-x-changelog-story"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

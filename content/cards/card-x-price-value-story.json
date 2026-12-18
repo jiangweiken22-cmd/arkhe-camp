@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "一听「太贵」就降价，会越卖越亏，还会让对方觉得你原来在乱开价。\n\n先问一句：你在拿它跟什么比？知道他在比什么，才知道该讲哪一段价值。\n\n然后用一句话讲清：你比那个东西多给了什么，或者少让他损失了什么。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-s5-price-anchor",
     "card-s6-evidence-in-pitch"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W11"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

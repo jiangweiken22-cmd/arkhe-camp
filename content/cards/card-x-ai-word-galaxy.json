@@ -26,7 +26,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "计算机不认汉字偏旁，怎么知道“猫”和“小狗”很近、离“电饭煲”很远？秘密在于词向量：AI 给每个词分配一串长坐标，把整套语言画进一片高维“意思星空”。\n\n常在同一句话里出现、作用相似的词，在星空里就会越聚越近。更神奇的是方向有规律：从“国王”减去“男人”再加上“女人”，坐标落点恰好挨着“女王”！\n\n这正是搜资料、做聚类和查重背后的底层引擎：哪怕两句访谈字面完全不同，只要在星空里离得近，AI 也能把它们归成同一类烦恼。",
   "key_points": [
@@ -53,5 +53,20 @@
     "card-x-ai-token-chain",
     "card-x-ai-rag-library",
     "card-x-ai-attention-beam"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W3"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

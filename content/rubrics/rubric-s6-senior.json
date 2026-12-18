@@ -232,5 +232,20 @@
         "senior": "细化团队成员的具体交付成果，并补充 1 条真实的协作调整记录"
       }
     }
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

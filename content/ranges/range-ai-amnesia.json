@@ -34,5 +34,20 @@
       ]
     }
   ],
-  "fault_type": "amnesia"
+  "fault_type": "amnesia",
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

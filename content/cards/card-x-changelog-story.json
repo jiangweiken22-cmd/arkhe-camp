@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "评委和导师最爱看的不是你现在多好，是你怎么一点点变好的。\n\n三句话就够：改前是什么样、哪句原话让你决定改、改完复测变成什么样。\n\n三句都要有东西可看：截图、原话、数字。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s4-signal-vs-noise",
     "card-s6-evidence-in-pitch"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W11"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

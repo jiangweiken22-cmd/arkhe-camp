@@ -16,10 +16,46 @@
 export const TRACKS = ["junior", "senior"] as const;
 export type Track = (typeof TRACKS)[number];
 
+export const AUDIENCE_MODES = ["track_a", "track_b", "adult"] as const;
+export type AudienceMode = (typeof AUDIENCE_MODES)[number];
+export type TrackOrAudienceMode = Track | AudienceMode | "explorer" | "builder";
+
+export const SUPPORTED_LOCALES = ["zh-CN", "en-US"] as const;
+export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+
+export function normalizeLocale(input?: string | null): SupportedLocale {
+  return String(input || "").trim().toLowerCase().startsWith("en") ? "en-US" : "zh-CN";
+}
+
+export function normalizeAudienceMode(
+  input?: string | null,
+  fallbackTrack?: Track,
+): AudienceMode {
+  const raw = String(input || "").trim().toLowerCase();
+  if (raw === "adult") return "adult";
+  if (raw === "track_b" || raw === "senior" || raw === "builder") return "track_b";
+  if (raw === "track_a" || raw === "junior" || raw === "explorer") return "track_a";
+  return fallbackTrack === "senior" ? "track_b" : "track_a";
+}
+
+export function audienceModeToTrack(mode?: string | null): Track {
+  const raw = String(mode || "").trim().toLowerCase();
+  if (raw === "senior" || raw === "track_b" || raw === "builder" || raw === "adult") return "senior";
+  return "junior";
+}
+
 export const STATIONS = [1, 2, 3, 4, 5, 6] as const;
 export type StationNumber = (typeof STATIONS)[number];
 
-export const USER_ROLES = ["kid", "mentor", "admin"] as const;
+export const USER_ROLES = [
+  "kid",
+  "adult",
+  "coach",
+  "mentor",
+  "industry_mentor",
+  "parent",
+  "admin",
+] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const DOMAINS = [
@@ -256,6 +292,9 @@ export interface HealthResponse {
     asr: boolean;
     /** 固定为 false：全产品不做语音朗读（Ken 2026-12-13） */
     tts: false;
+    explain_code: boolean;
+    sketch_to_layout: boolean;
+    learning_progress: boolean;
   };
   prompts_loaded: Record<string, string>;
 }
@@ -275,6 +314,8 @@ export interface ExplainRequest {
   submission_id?: string;
   message: string;
   images?: ImageAttachmentInput[];
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 export interface ExplainModelMeta {
@@ -326,6 +367,8 @@ export interface RoleplayStartRequest {
   station: StationNumber;
   role_id: string;
   difficulty: RoleplayDifficulty;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 export interface RoleplayStartResponse {
@@ -350,6 +393,8 @@ export interface RoleplayTurnRequest {
   message: string;
   /** ④⑤ 站孩子在对话中出示真实证据时可选传入（服务端也可基于已确认证据自动判定） */
   evidence_ids?: string[];
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 /** 模型在正文最后一行输出的 @@meta JSON（prompt-roleplay，D6 扩展 stance_claim / key_claim） */
@@ -399,6 +444,8 @@ export type RoleplaySseEvent =
 
 export interface RoleplayEndRequest {
   session_id: string;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 export interface RoleplayDebriefStats {
@@ -429,6 +476,8 @@ export interface RoleplayEndResponse {
 
 export interface PreviewRequest {
   submission_id: string;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 export interface PreviewDimensionScore {
@@ -501,6 +550,7 @@ export interface CreateReceiptResponse {
   evidence_id: string;
   token: string;
   public_path: string;
+  public_url?: string;
   expires_at: string;
   status: "pending";
 }
@@ -897,9 +947,11 @@ export interface BuildExamResponse {
 
 export interface BuildExplainCodeRequest {
   project_id?: string;
-  track: Track;
+  track?: TrackOrAudienceMode;
   html: string;
   focus_hint?: string;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
 }
 
 export interface BuildExplainCodeBlock {
@@ -919,21 +971,153 @@ export interface BuildExplainCodeChallenge {
   verify_tip: string;
 }
 
+export interface BuildExplainCodeLayers {
+  html_skeleton: string;
+  css_style: string;
+  js_behavior: string;
+}
+
 export interface BuildExplainCodeResponse {
   summary: string;
-  architecture_layers: {
-    html_skeleton: string;
-    css_style: string;
-    js_behavior: string;
-  };
+  architecture_layers: BuildExplainCodeLayers;
+  /** D12 契约对齐字段：与 architecture_layers 同步 */
+  layers: BuildExplainCodeLayers;
   key_blocks: BuildExplainCodeBlock[];
   prediction_challenge: BuildExplainCodeChallenge;
+  /** D12 契约对齐字段：数组形式，与 prediction_challenge 同步 */
+  challenges: BuildExplainCodeChallenge[];
   security_warnings: string[];
+  /** D12 契约对齐字段：与 security_warnings 同步 */
+  safety_warnings: string[];
   ghostwrite_refused: boolean;
+  /** D12 运行模式标识 */
+  mode: "llm" | "deterministic";
+  locale?: SupportedLocale;
+  audience_mode?: AudienceMode;
   /** D11 可选扩展字段（向后兼容） */
   socratic_questions?: string[];
   retrieved_anchors?: RetrievedKnowledgeAnchor[];
   practice_only?: true;
+}
+
+// ==================== D12：手绘草图真识图接口（POST /build/sketch-to-layout） ====================
+
+export interface SketchComponentNode {
+  id: string;
+  type: "header" | "text" | "input" | "button" | "list" | "card" | "image_slot" | "metric" | "nav" | string;
+  label: string;
+  description?: string;
+  children?: SketchComponentNode[];
+}
+
+export interface SketchToLayoutRequest {
+  project_id?: string;
+  /** 支持 dataURL（data:image/png;base64,...）或纯 base64 字符串 */
+  image?: string;
+  image_base64?: string;
+  data_url?: string;
+  mime_type?: "image/jpeg" | "image/png" | "image/webp" | "image/heic";
+  sketch_image?: ImageAttachmentInput;
+  hint?: string;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
+}
+
+export type SketchToLayoutResponse =
+  | {
+      ok: true;
+      title: string;
+      components: SketchComponentNode[];
+      layout_notes: string;
+      mode: "vision";
+      locale: SupportedLocale;
+      audience_mode: AudienceMode;
+    }
+  | {
+      ok: false;
+      fallback_reason: string;
+      mode: "unavailable";
+      locale: SupportedLocale;
+      audience_mode: AudienceMode;
+    };
+
+// ==================== D12：ArkheCamp ↔ ArkheOS 桥接接口（POST /bridge/arkheos/*） ====================
+
+export interface CashflowScenario {
+  label: "conservative" | "base" | "optimistic";
+  monthly_revenue: number[];
+  monthly_cost: number[];
+  min_cash_balance: number;
+  breakeven_month: number | null;
+}
+
+export interface ArkheOsHandoffRequest {
+  project_id?: string;
+  project_title?: string;
+  station?: 5 | 6;
+  audience_mode?: TrackOrAudienceMode;
+  locale?: SupportedLocale;
+  currency?: string;
+  summary?: string;
+  cashflow_scenarios?: CashflowScenario[];
+  stop_loss_line?: {
+    max_cash_loss: number;
+    max_weeks_without_traction: number;
+    trigger_action: string;
+  };
+  key_assumptions?: string[];
+  verified_evidence_count?: number;
+  target_url?: string;
+  target_token?: string;
+  mode?: "dispatch" | "export_only";
+}
+
+export interface ArkheOsHandoffResponse {
+  ok: true;
+  handoff_id: string;
+  mode: "dispatched" | "export_package";
+  dispatched_to?: string;
+  remote_status?: number;
+  remote_response?: unknown;
+  fallback_reason?: string;
+  export_package: Record<string, unknown>;
+}
+
+export interface ArkheOsCallbackRequest {
+  handoff_id: string;
+  project_id?: string;
+  verdict: "pass" | "conditional_pass" | "revise" | "stop";
+  summary: string;
+  nine_seat_scores?: Array<{ seat: string; score: number; note: string }>;
+  premortem_risks?: string[];
+  reviewed_at?: string;
+}
+
+export interface ArkheOsCallbackResponse {
+  ok: true;
+  handoff_id: string;
+  verdict: ArkheOsCallbackRequest["verdict"];
+  recorded_at: string;
+  persisted_to_pb: boolean;
+}
+
+// ==================== D12：公开只读作品分享（portfolio_shares） ====================
+
+export interface CreatePortfolioShareRequest {
+  project_id: string;
+  label?: string;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
+  expires_in_hours?: number;
+  allow_parent_notes?: boolean;
+}
+
+export interface PortfolioShareResponse {
+  share_id: string;
+  token: string;
+  public_path: string;
+  public_url?: string;
+  expires_at: string;
 }
 
 // ==================== 服务端校验与计分纯函数（供 tutor/ 与测试共用） ====================

@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "问「这事烦不烦」，谁都点头。真痛不痛，要看他为这件事干过什么。\n\n已经花掉时间、花掉钱，或者想出土办法对付的，才是真的在痛。只是嘴上说说、什么也没做的，多半是随口应付你。\n\n所以别问感受，问上次怎么办的。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-s1-trouble-hunt",
     "card-s1-frequency-check"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W3"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

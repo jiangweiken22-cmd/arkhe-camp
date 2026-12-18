@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "很多同学算 AI 产品成本时，把大模型调用当成“免费的空气”，这是第 ⑤ 站商业账本里最致命的隐性漏洞！大模型每次推理都要烧 GPU 电力，按输入加输出的词元（Token）数量计费：贴进来的背景越长、慢思考打的草稿越多、生成图片或视频越高清，单次成本和等待秒数就会成倍飙升。\n\n算一笔真账：假如你做一款 9.9 元/月的校园问答会员，如果每次提问都开最贵推理模型并附带万字长文，一位活跃同学一个月用 300 次，单 API 账单就可能吃光全部收入还倒贴！\n\n优秀产品架构师懂得做“算力预算”：高频静态内容做缓存、简单路由用快小模型、仅关键一步才开慢思考，并把每次调用成本明确写进变动成本。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-ai-distill-teacher",
     "card-x-ai-slow-thinking",
     "card-x-vision-green-compute"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "自己机器上跑得通，不等于能拿给别人看。中间还差三件事：别人能打开、点了有反应、出错不白屏。\n\n先把能点的路径走一遍，再把报错页改成一句人话，然后让一个没看过的人自己点。\n\n他能自己走完，才算能演示。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-s3-three-step-flow",
     "card-x-ai-test-and-fix"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

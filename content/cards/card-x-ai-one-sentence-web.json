@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "把页面拆成三块讲清楚：上面放什么、中间点什么、点完变成什么。再给它 3 条示例数据。\n\nAI 几分钟就能给你一个能点的单页。它做得快，也做得浅——功能一多，它就会漏。\n\n生成的页面你自己每个按钮都点一遍，点不通的就让它改。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s3-paper-prototype",
     "card-x-ai-sketch-to-ui"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

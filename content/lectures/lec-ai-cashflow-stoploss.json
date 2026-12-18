@@ -1,0 +1,87 @@
+{
+  "id": "lec-ai-cashflow-stoploss",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "三情景现金流与止损演练",
+  "summary": "三幕式实战：用保守/基准/乐观三情景找出最低现金谷底，在投入前先锁住三条硬止损线。",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 12,
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 4,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "别只看乐观账本，先找现金谷底",
+      "narration": "很多项目倒下不是因为全年不赚钱，而是前三个月先垫钱备货、回款又慢，半路现金见底。把 12 个月分成保守、基准、乐观三套数字，才能提前看见最危险的那个月。",
+      "classmate_question": "如果保守情景第 2 个月现金就变负了，是不是项目彻底没戏了？",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "填入期初资金、月固定开销与单件毛利，让模型按销量减半的保守假设逐月列出 6 个月余额算式。"
+      },
+      "check": {
+        "text": "用计算器复核余额最低的那 2 个月。",
+        "pass_signal": "标出保守情景最低现金余额与对应月份，确认公式无算术误差。"
+      }
+    },
+    {
+      "act_no": 2,
+      "title": "用对照实验测三档价格敏感度",
+      "narration": "定价高低直接决定你需要卖几单才能打平固定开支。用低、中、高三档价格并排跑对照实验，看清每档的毛利空间和回本单量，再拿去测真实客户反应。",
+      "classmate_question": "那是不是价格定越高、回本单量越少，就一定越好卖？",
+      "do_step": {
+        "tool": "造物台·对照实验",
+        "instruction": "输入你的变动成本，并排生成低/中/高三档价格的单件毛利与月度打平单量。"
+      },
+      "check": {
+        "text": "对比三档回本单量与你第 ④ 站的实测转化人数。",
+        "pass_signal": "写出最现实的一档定价及理由；若三档都难以打平，记录需要降哪项成本。"
+      }
+    },
+    {
+      "act_no": 3,
+      "title": "在冷静期写死三条硬止损线",
+      "narration": "真正开工前最清醒。提前写下最多亏多少钱、连续几周没成交、退单率超多少就立刻刹车，并写明刹车动作，才能防止越陷越深。",
+      "classmate_question": "写止损线听起来有点丧气，会不会影响信心？",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "为你的止损规则写 2 道边界场景题，检查触发条件是否量化清晰、无含糊措辞。"
+      },
+      "check": {
+        "text": "把 3 条止损线发给导师或队友核验可执行性。",
+        "pass_signal": "留有含具体数字与对应撤退动作的 3 条止损规则，并记下核验反馈。"
+      }
+    }
+  ],
+  "related_cards": [
+    "card-s5-three-scenario-cashflow",
+    "card-s5-stop-loss-line",
+    "card-s5-ai-cashflow-stress",
+    "card-s5-ai-pricing-sensitivity"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "card-s5-ai-pricing-sensitivity",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "用AI跑三档定价敏感度",
+  "summary": "用对照实验让 AI 列出低中高三档定价下的毛利和回本单量，再拿去测真实买单反应。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "U5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "定价不能拍脑袋，也不能只问 AI“我该定多少钱”。正确用法是把你实测的单件变动成本、每月固定开销喂给模型，要求它分别按低价、中价、高价三档列出完整算式，算出每档单件毛利和打平所需单量。\n\n记住：AI 只负责帮你快速列算式和对比敏感度，绝不能替你猜买家愿不愿意付，最终价格必须拿去给真人报价实测。",
+  "key_points": [
+    "要求 AI 强制写出每步算式，禁止直接凭感觉给结论",
+    "并排对比低中高三档价格的毛利额与盈亏平衡单量",
+    "AI 算出的三档价格必须回到真实顾客面前测试掉头点"
+  ],
+  "do_it": {
+    "text": "输入你的真实成本数字，用对照实验生成低/中/高三档价格的毛利与回本单量表。",
+    "produces": "三档定价敏感度对照算式表",
+    "tool": "造物台·对照实验",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "用计算器逐项复算 AI 给出的三档毛利与回本单量，核对有无计算偏差。",
+    "pass_signal": "留有手算/计算器复核结果；若发现 AI 算错某一步，标出错误并修正提示词。"
+  },
+  "example": {
+    "bad": "直接问 AI“我的贴纸卖多少钱最赚钱”，照抄它瞎猜的 29 元。",
+    "good": "给 AI 成本 6 元、固定 120 元，要求分别列 10/15/22 元三档算式并自己复算核对。"
+  },
+  "related_cards": [
+    "card-s5-price-anchor",
+    "card-s5-price-reaction-test",
+    "card-s5-ai-unit-econ-audit"
+  ],
+  "stuck_point_ids": [
+    "s5-random-price",
+    "s5-cost-plus-only"
+  ]
+}

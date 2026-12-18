@@ -71,5 +71,19 @@
     "card-x-vibe-mcp-usbc",
     "card-x-ai-react-loop",
     "card-x-ai-tool-call"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 3,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }
