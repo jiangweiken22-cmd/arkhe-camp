@@ -46,6 +46,34 @@ DEFAULT_PB_BINS = [
 ADMIN_EMAIL = "tutor-svc@yuandian.local"
 ADMIN_PASS = "change-me-local"
 
+
+def _contract_engine_version() -> str:
+    """RSI 引擎版本的真相源是 contracts/tutor-api.ts，测试不得硬编码。"""
+    src = (REPO_ROOT / "contracts/tutor-api.ts").read_text(encoding="utf-8")
+    m = re.search(r'RSI_ENGINE_VERSION\s*=\s*"([^"]+)"', src)
+    assert m, "contracts/tutor-api.ts 中找不到 RSI_ENGINE_VERSION"
+    return m.group(1)
+
+
+def _golden_case_count() -> int:
+    """黄金集规模的真相源是 tutor/golden/ 磁盘用例数（1 文件 1 用例）。"""
+    return len(list((REPO_ROOT / "tutor/golden").glob("*.json")))
+
+
+def _corpus_entry_count() -> int:
+    """语料规模的真相源是 tutor/corpus/pedagogy-biz-corpus.json 的 entries 条数。"""
+    data = json.loads(
+        (REPO_ROOT / "tutor/corpus/pedagogy-biz-corpus.json").read_text(encoding="utf-8")
+    )
+    return len(data["entries"])
+
+
+# ponytail: 写死的下限只会越来越松（D10 原本写 >=205/>=60，而实际已是 250/136，
+# 删掉 45 条用例也照样绿）。一律按真相源实际条数断言「一条都不许少」。
+RSI_ENGINE_VERSION = _contract_engine_version()
+GOLDEN_CASE_COUNT = _golden_case_count()
+CORPUS_ENTRY_COUNT = _corpus_entry_count()
+
 JUNIOR_FORBIDDEN_JARGON = [
     "JTBD", "VPC", "COGS", "LTV", "CAC", "ROI", "BKT", "Effectuation",
     "Vanity Metrics", "Test Card", "Learning Card", "MVP", "KPI", "BMC",
@@ -538,9 +566,9 @@ def main() -> None:
         print("\n=== [3] 验证 RSI v2（PB 真轨迹收割 + coverage_gaps + source_citations + precision_benchmark + RBAC） ===")
         st_tel, tel = http_json(f"{tutor_url}/rsi/telemetry", "GET", token=tok_mentor)
         assert st_tel == 200, f"telemetry failed: {st_tel} {tel}"
-        assert tel["engine_version"] == "rsi-reflexion-dspy@0.2.0"
-        assert tel["golden_baseline"]["total_cases"] >= 205
-        assert tel["corpus_inventory"]["total_entries"] >= 60
+        assert tel["engine_version"] == RSI_ENGINE_VERSION
+        assert tel["golden_baseline"]["total_cases"] >= GOLDEN_CASE_COUNT
+        assert tel["corpus_inventory"]["total_entries"] >= CORPUS_ENTRY_COUNT
         assert "pocketbase_live" in (tel.get("data_sources_used") or []), (
             f"未从 PocketBase 收割到真实轨迹: {tel.get('data_sources_used')}"
         )
@@ -553,7 +581,7 @@ def main() -> None:
         # 空 body -> 真实 PB + 种子融合
         st_h0, h0 = http_json(f"{tutor_url}/rsi/harvest", "POST", {}, token=tok_mentor)
         assert st_h0 == 200
-        assert h0["engine_version"] == "rsi-reflexion-dspy@0.2.0"
+        assert h0["engine_version"] == RSI_ENGINE_VERSION
         assert "pocketbase_live" in (h0.get("data_sources_used") or [])
         assert len(h0.get("coverage_gaps") or []) >= 1
         assert len(h0.get("source_citations") or []) >= 2
@@ -648,9 +676,9 @@ def main() -> None:
         )
         cli_out = json.loads(cli_proc.stdout)
         assert cli_out["ok"] is True
-        assert cli_out["engine_version"] == "rsi-reflexion-dspy@0.2.0"
-        assert cli_out["golden_baseline"]["total_cases"] >= 205
-        assert cli_out["corpus_inventory"]["total_entries"] >= 60
+        assert cli_out["engine_version"] == RSI_ENGINE_VERSION
+        assert cli_out["golden_baseline"]["total_cases"] >= GOLDEN_CASE_COUNT
+        assert cli_out["corpus_inventory"]["total_entries"] >= CORPUS_ENTRY_COUNT
         assert cli_out["coverage_gaps_count"] >= 1
         assert len(cli_out["source_citations"]) >= 2
         assert cli_out["precision_benchmark"]["benchmark_passed"] is True

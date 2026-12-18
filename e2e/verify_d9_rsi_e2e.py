@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -40,6 +41,33 @@ DEFAULT_PB_BINS = [
 
 ADMIN_EMAIL = "tutor-svc@yuandian.local"
 ADMIN_PASS = "change-me-local"
+
+
+def _contract_engine_version() -> str:
+    """RSI 引擎版本的单一真相源是 contracts/tutor-api.ts，测试不得硬编码。
+
+    D10 把引擎从 0.1.0 升到 0.2.0 时，本文件 4 处硬编码断言漏改，门禁 6 因此一直红着。
+    改为从契约读取后，再升版不会重演。
+    """
+    src = (REPO_ROOT / "contracts/tutor-api.ts").read_text(encoding="utf-8")
+    m = re.search(r'RSI_ENGINE_VERSION\s*=\s*"([^"]+)"', src)
+    assert m, "contracts/tutor-api.ts 中找不到 RSI_ENGINE_VERSION"
+    return m.group(1)
+
+
+RSI_ENGINE_VERSION = _contract_engine_version()
+
+
+def _golden_case_count() -> int:
+    """黄金集规模的真相源是 tutor/golden/ 磁盘用例数（1 文件 1 用例），测试不得写死下限。
+
+    写死的下限只会越来越松：D9 写 >=183、D10 写 >=205，而实际已有 250 条，
+    删掉 60 条用例也照样绿。改为按磁盘实际条数断言「一条都不许少」。
+    """
+    return len(list((REPO_ROOT / "tutor/golden").glob("*.json")))
+
+
+GOLDEN_CASE_COUNT = _golden_case_count()
 
 _NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -222,13 +250,15 @@ def main() -> None:
         st_tel_dev, tel_dev = http_json(f"{tutor_url}/rsi/telemetry", "GET")
         assert st_tel_dev == 200, f"telemetry dev call failed: {st_tel_dev} {tel_dev}"
         assert tel_dev["ok"] is True
-        assert tel_dev["engine_version"] == "rsi-reflexion-dspy@0.1.0"
-        assert tel_dev["golden_baseline"]["total_cases"] >= 183, f"黄金基线不足 183: {tel_dev}"
+        assert tel_dev["engine_version"] == RSI_ENGINE_VERSION
+        assert tel_dev["golden_baseline"]["total_cases"] >= GOLDEN_CASE_COUNT, (
+            f"黄金基线不足磁盘实际 {GOLDEN_CASE_COUNT} 条: {tel_dev}"
+        )
         assert tel_dev["golden_baseline"]["d9_academic_cases"] >= 12
         assert len(tel_dev["default_signal_snapshot"]["clusters"]) >= 4
 
         st_tel_m, tel_m = http_json(f"{tutor_url}/api/tutor/rsi/telemetry", "GET", token=tok_mentor)
-        assert st_tel_m == 200 and tel_m["engine_version"] == "rsi-reflexion-dspy@0.1.0"
+        assert st_tel_m == 200 and tel_m["engine_version"] == RSI_ENGINE_VERSION
 
         st_tel_kid, _ = http_json(f"{tutor_url}/rsi/telemetry", "GET", token=tok_kid)
         assert st_tel_kid == 403, f"kid 应被 403 拦截，实际 {st_tel_kid}"
@@ -244,7 +274,7 @@ def main() -> None:
         print("\n=== [2] 验证 POST /rsi/harvest（默认种子 + 自定义卡点信号聚类 + 反越权 + 入参校验） ===")
         st_h0, h0 = http_json(f"{tutor_url}/rsi/harvest", "POST", {}, token=tok_mentor)
         assert st_h0 == 200, f"default harvest failed: {st_h0} {h0}"
-        assert h0["ok"] is True and h0["engine_version"] == "rsi-reflexion-dspy@0.1.0"
+        assert h0["ok"] is True and h0["engine_version"] == RSI_ENGINE_VERSION
         assert h0["total_signals_analyzed"] >= 10
         assert len(h0["proposals"]) >= 4
         assert len(h0["golden_candidates"]) == len(h0["proposals"])
@@ -452,8 +482,8 @@ def main() -> None:
         )
         cli_out = json.loads(cli_proc.stdout)
         assert cli_out["ok"] is True
-        assert cli_out["engine_version"] == "rsi-reflexion-dspy@0.1.0"
-        assert cli_out["golden_baseline"]["total_cases"] >= 183
+        assert cli_out["engine_version"] == RSI_ENGINE_VERSION
+        assert cli_out["golden_baseline"]["total_cases"] >= GOLDEN_CASE_COUNT
         assert cli_out["contract_schema_check"]["passed"] is True
         assert all(
             p["status"] == "draft" and p["human_gate_required"] is True
