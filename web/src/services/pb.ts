@@ -13,7 +13,7 @@ import {
   type ValidEvidenceType,
 } from '@contracts/tutor-api';
 import { getTrackConfig } from '@/config/tracks';
-import { getCurrentLocale } from '@/i18n';
+import { getCurrentAudienceMode, getCurrentLocale } from '@/i18n';
 import type {
   BuildVersionRecord,
   CardUsageRecord,
@@ -1791,23 +1791,30 @@ function mapPbBuildRecord(
   const rawCards = (rec.prompt_cards && typeof rec.prompt_cards === 'object'
     ? rec.prompt_cards
     : {}) as Record<string, unknown>;
+  const nestedBlocks = (rawCards.prompt_blocks && typeof rawCards.prompt_blocks === 'object'
+    ? rawCards.prompt_blocks
+    : rawCards) as Record<string, unknown>;
   const rawLayout = (rec.layout_json && typeof rec.layout_json === 'object'
     ? rec.layout_json
     : {}) as Record<string, unknown>;
   const promptCards: PromptBlocks = {
-    role: String(rawCards.role || ''),
-    task: String(rawCards.task || ''),
-    example: String(rawCards.example || rawCards.examples || ''),
-    format: String(rawCards.format || ''),
-    input_material: String(rawCards.input_material || ''),
-    variables: rawCards.variables ? String(rawCards.variables) : undefined,
+    role: String(nestedBlocks.role || ''),
+    task: String(nestedBlocks.task || ''),
+    example: String(nestedBlocks.example || nestedBlocks.examples || ''),
+    format: String(nestedBlocks.format || ''),
+    input_material: String(nestedBlocks.input_material || ''),
+    variables: nestedBlocks.variables ? String(nestedBlocks.variables) : undefined,
   };
   return {
     id: String(rec.id),
     project_id: String(rec.project || fallbackProjectId),
     version: Math.max(1, Number(rec.version || 1)),
     prompt_summary: String(
-      rawCards.summary || rawLayout.prompt_summary || rawCards.task || `原型 v${Number(rec.version || 1)}`,
+      rawCards.prototype_brief ||
+        rawCards.summary ||
+        rawLayout.prompt_summary ||
+        nestedBlocks.task ||
+        `原型 v${Number(rec.version || 1)}`,
     ),
     prompt_cards: promptCards,
     html,
@@ -1818,7 +1825,7 @@ function mapPbBuildRecord(
 }
 
 export async function loadBuildsFromPb(projectId: string): Promise<BuildVersionRecord[]> {
-  if (!isPbAuthenticated()) return [];
+  if (!isPbAuthenticated() || !projectId || projectId.startsWith('proj-')) return [];
   try {
     const rows = await pb.collection('builds').getFullList({
       filter: `project = "${escapeFilter(projectId)}"`,
@@ -1843,47 +1850,56 @@ export async function saveBuildToPb(params: {
   promptCards: PromptBlocks;
   mountedToStation3?: boolean;
 }): Promise<BuildVersionRecord | null> {
-  if (!isPbAuthenticated()) return null;
+  if (!isPbAuthenticated() || !params.projectId || params.projectId.startsWith('proj-')) return null;
   try {
-    const payload: Record<string, unknown> = {
-      owner: params.owner,
-      project: params.projectId,
-      station: params.station ?? 3,
-      zone: 'prototype',
-      version: params.version,
-      html: params.html,
-      prompt_cards: {
-        ...params.promptCards,
-        summary: params.promptSummary,
-      },
-      layout_json: {
-        prompt_summary: params.promptSummary,
-        mounted_to_station3: Boolean(params.mountedToStation3),
-      },
-      practice_only: true,
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'X-Arkhe-Locale': getCurrentLocale(),
     };
-    if (params.parentId && !params.parentId.startsWith('build-')) {
-      payload.parent = params.parentId;
+    if (pb.authStore.token) {
+      headers.Authorization = `Bearer ${pb.authStore.token}`;
     }
-    const created = (await pb.collection('builds').create(payload)) as unknown as Record<string, unknown>;
-    return mapPbBuildRecord(created, params.projectId);
+    const res = await fetch(`${TUTOR_API_URL}/build/generate`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        project_id: params.projectId,
+        station: params.station ?? 3,
+        zone: 'prototype',
+        prototype_brief: params.promptSummary,
+        prompt_blocks: {
+          role: params.promptCards.role,
+          task: params.promptCards.task,
+          examples: params.promptCards.example,
+          format: params.promptCards.format,
+        },
+        parent_build_id: params.parentId && !params.parentId.startsWith('build-') ? params.parentId : undefined,
+        raw_html_override: params.html,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { build_id?: string; version?: number; html?: string };
+    if (!data.build_id) return null;
+    return {
+      id: data.build_id,
+      project_id: params.projectId,
+      version: data.version ?? params.version,
+      prompt_summary: params.promptSummary,
+      prompt_cards: params.promptCards,
+      html: data.html || params.html,
+      parent_id: params.parentId ?? null,
+      mounted_to_station3: Boolean(params.mountedToStation3),
+      created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    };
   } catch {
     return null;
   }
 }
 
-export async function markBuildMountedOnPb(buildId: string, promptSummary: string): Promise<void> {
-  if (!isPbAuthenticated() || buildId.startsWith('build-')) return;
-  try {
-    await pb.collection('builds').update(buildId, {
-      layout_json: {
-        prompt_summary: promptSummary,
-        mounted_to_station3: true,
-      },
-    });
-  } catch {
-    // 忽略 PB 权限或只读字段限制
-  }
+export async function markBuildMountedOnPb(_buildId: string, _promptSummary: string): Promise<void> {
+  // builds 集合按安全契约仅允许导师服务端写入；挂载状态已持久化在第 3 站 submission.content 中
 }
 
 let learningProgressCollectionAvailable: boolean | null = null;
@@ -1914,7 +1930,7 @@ export async function loadLearningProgressFromPb(
   userId: string,
   projectId: string,
 ): Promise<LearningProgressState | null> {
-  if (!isPbAuthenticated()) return null;
+  if (!isPbAuthenticated() || !projectId || projectId.startsWith('proj-')) return null;
   if (!(await isLearningProgressRemoteEnabled())) return null;
   try {
     const rows = await pb.collection('learning_progress').getFullList({
@@ -1925,13 +1941,62 @@ export async function loadLearningProgressFromPb(
     const first = rows[0] as unknown as Record<string, unknown> | undefined;
     if (!first) return null;
     learningProgressRecordIdByProject.set(projectId, String(first.id));
-    const dataBlob =
-      first.progress_json && typeof first.progress_json === 'object'
-        ? first.progress_json
-        : first.payload && typeof first.payload === 'object'
-          ? first.payload
-          : first;
-    return normalizeLearningProgress(dataBlob);
+    const mirrorObj =
+      first.growth_mirror && typeof first.growth_mirror === 'object'
+        ? (first.growth_mirror as Record<string, unknown>)
+        : {};
+    const nestedProgress =
+      mirrorObj.progress_json && typeof mirrorObj.progress_json === 'object'
+        ? (mirrorObj.progress_json as Record<string, unknown>)
+        : first.progress_json && typeof first.progress_json === 'object'
+          ? (first.progress_json as Record<string, unknown>)
+          : {};
+    const noteCohort =
+      typeof first.updated_note === 'string' && first.updated_note.startsWith('cohort:')
+        ? first.updated_note.slice('cohort:'.length).trim()
+        : '';
+    const mergedRaw = {
+      ...nestedProgress,
+      solvedIds: Array.isArray(first.badges)
+        ? first.badges
+        : Array.isArray(nestedProgress.solvedIds)
+          ? nestedProgress.solvedIds
+          : [],
+      labsVisited: Array.isArray(first.lab_explorations)
+        ? first.lab_explorations
+        : Array.isArray(nestedProgress.labsVisited)
+          ? nestedProgress.labsVisited
+          : [],
+      clearedRangeIds: Array.isArray(first.ranges_cleared)
+        ? first.ranges_cleared
+        : Array.isArray(nestedProgress.clearedRangeIds)
+          ? nestedProgress.clearedRangeIds
+          : [],
+      reflections: Array.isArray(first.retro_logs)
+        ? first.retro_logs
+        : Array.isArray(nestedProgress.reflections)
+          ? nestedProgress.reflections
+          : [],
+      cohortCode:
+        typeof mirrorObj.cohortCode === 'string' && mirrorObj.cohortCode
+          ? mirrorObj.cohortCode
+          : noteCohort || (typeof nestedProgress.cohortCode === 'string' ? nestedProgress.cohortCode : ''),
+      focusBlocksCompleted:
+        typeof mirrorObj.focusBlocksCompleted === 'number'
+          ? mirrorObj.focusBlocksCompleted
+          : typeof nestedProgress.focusBlocksCompleted === 'number'
+            ? nestedProgress.focusBlocksCompleted
+            : 0,
+      transitionChecks:
+        first.ab_transition_check && typeof first.ab_transition_check === 'object'
+          ? first.ab_transition_check
+          : nestedProgress.transitionChecks,
+      updatedAt:
+        typeof mirrorObj.updatedAt === 'string' && mirrorObj.updatedAt
+          ? mirrorObj.updatedAt
+          : String(first.updated || nestedProgress.updatedAt || ''),
+    };
+    return normalizeLearningProgress(mergedRaw);
   } catch (err) {
     const { status } = extractPbStatusAndData(err);
     if (status === 404 || status === 400) {
@@ -1946,18 +2011,41 @@ export async function saveLearningProgressToPb(
   projectId: string,
   progress: LearningProgressState,
 ): Promise<boolean> {
-  if (!isPbAuthenticated()) return false;
+  if (!isPbAuthenticated() || !projectId || projectId.startsWith('proj-')) return false;
   if (!(await isLearningProgressRemoteEnabled())) return false;
   try {
     const existingId = learningProgressRecordIdByProject.get(projectId);
+    const uiAud = getCurrentAudienceMode();
+    const pbAudienceMode = uiAud === 'adult' ? 'adult' : uiAud === 'explorer' ? 'track_a' : 'track_b';
+    const pbTrack = uiAud === 'explorer' ? 'junior' : 'senior';
+    const growthLevel = Math.max(
+      1,
+      Math.min(
+        5,
+        1 +
+          Math.min(2, progress.labsVisited.length) +
+          (progress.solvedIds.length > 0 ? 1 : 0) +
+          (progress.clearedRangeIds.length > 0 ? 1 : 0),
+      ),
+    );
     const body = {
       owner: userId,
       project: projectId,
-      solved_ids: progress.solvedIds,
-      labs_visited: progress.labsVisited,
-      cleared_range_ids: progress.clearedRangeIds,
-      cohort_code: progress.cohortCode,
-      progress_json: progress,
+      track: pbTrack,
+      audience_mode: pbAudienceMode,
+      lab_explorations: progress.labsVisited,
+      ranges_cleared: progress.clearedRangeIds,
+      badges: progress.solvedIds,
+      growth_level: growthLevel,
+      growth_mirror: {
+        focusBlocksCompleted: progress.focusBlocksCompleted,
+        cohortCode: progress.cohortCode,
+        updatedAt: progress.updatedAt,
+        progress_json: progress,
+      },
+      ab_transition_check: progress.transitionChecks,
+      retro_logs: progress.reflections,
+      updated_note: progress.cohortCode ? `cohort:${progress.cohortCode}` : '',
     };
     if (existingId) {
       await pb.collection('learning_progress').update(existingId, body);

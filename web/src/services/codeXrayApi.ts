@@ -11,6 +11,7 @@ import type {
 function authHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'X-Arkhe-Locale': getCurrentLocale(),
   };
   if (pb.authStore.token) {
     headers.Authorization = `Bearer ${pb.authStore.token}`;

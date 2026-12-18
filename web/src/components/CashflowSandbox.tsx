@@ -191,26 +191,51 @@ export const CashflowSandbox: React.FC<CashflowSandboxProps> = ({
     };
   }, [seriesByScenario, assumptions.stopLossLimit]);
 
-  const buildStandardHandoffJson = () => ({
-    schema: 'arkhecamp.arkheos.handoff.v1',
-    generated_at: new Date().toISOString(),
-    project_id: projectId,
-    project_title: projectTitle,
-    accountable_owner: assumptions.ownerName || 'Unassigned',
-    currency: assumptions.currency,
-    stop_loss_limit: assumptions.stopLossLimit,
-    tax_rate_pct: assumptions.taxRatePct,
-    assumptions,
-    scenarios_12m: {
-      optimistic_year_end: seriesByScenario.optimistic[11]?.cumulativeCash ?? 0,
-      base_year_end: seriesByScenario.base[11]?.cumulativeCash ?? 0,
-      pessimistic_year_end: seriesByScenario.pessimistic[11]?.cumulativeCash ?? 0,
-      pessimistic_min_cash: pessimisticTrough,
-      stop_loss_breached_in_pessimistic: stopLossBreached,
-    },
-    bmc_canvas_state: activeSubmission.content?.bmc_canvas_state ?? null,
-    real_evidence_count: activeSubmission.evidence.length,
-  });
+  const buildStandardHandoffJson = () => {
+    const toScenario = (label: 'conservative' | 'base' | 'optimistic', rows: MonthRow[]) => {
+      const breakevenRow = rows.find((r) => r.cumulativeCash >= 0);
+      return {
+        label,
+        monthly_revenue: rows.map((r) => r.revenue),
+        monthly_cost: rows.map((r) => r.variableCost + r.fixedCost + r.tax),
+        min_cash_balance: Math.min(...rows.map((r) => r.cumulativeCash)),
+        breakeven_month: breakevenRow ? breakevenRow.month : null,
+      };
+    };
+    return {
+      schema: 'arkhecamp.arkheos.handoff.v1',
+      generated_at: new Date().toISOString(),
+      project_id: projectId,
+      project_title: projectTitle,
+      station: 5,
+      accountable_owner: assumptions.ownerName || 'Unassigned',
+      currency: assumptions.currency,
+      summary: `12M ${assumptions.currency} base yr-end ${seriesByScenario.base[11]?.cumulativeCash ?? 0}, pessimistic trough ${pessimisticTrough}, stop-loss ${assumptions.stopLossLimit}`,
+      stop_loss_limit: assumptions.stopLossLimit,
+      stop_loss_line: {
+        max_cash_loss: assumptions.stopLossLimit,
+        max_weeks_without_traction: 4,
+        trigger_action: `Pause spend & escalate to ${assumptions.ownerName || 'owner'} if loss exceeds ${sym}${assumptions.stopLossLimit}`,
+      },
+      tax_rate_pct: assumptions.taxRatePct,
+      assumptions,
+      cashflow_scenarios: [
+        toScenario('conservative', seriesByScenario.pessimistic),
+        toScenario('base', seriesByScenario.base),
+        toScenario('optimistic', seriesByScenario.optimistic),
+      ],
+      scenarios_12m: {
+        optimistic_year_end: seriesByScenario.optimistic[11]?.cumulativeCash ?? 0,
+        base_year_end: seriesByScenario.base[11]?.cumulativeCash ?? 0,
+        pessimistic_year_end: seriesByScenario.pessimistic[11]?.cumulativeCash ?? 0,
+        pessimistic_min_cash: pessimisticTrough,
+        stop_loss_breached_in_pessimistic: stopLossBreached,
+      },
+      bmc_canvas_state: activeSubmission.content?.bmc_canvas_state ?? null,
+      real_evidence_count: activeSubmission.evidence.length,
+      verified_evidence_count: activeSubmission.evidence.filter((e) => e.receipt?.status === 'confirmed' || e.receipt_exempt).length,
+    };
+  };
 
   const handleArkheOsHandoff = async () => {
     setHandoffBusy(true);

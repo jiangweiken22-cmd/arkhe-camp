@@ -18,7 +18,7 @@ export type Track = (typeof TRACKS)[number];
 
 export const AUDIENCE_MODES = ["track_a", "track_b", "adult"] as const;
 export type AudienceMode = (typeof AUDIENCE_MODES)[number];
-export type TrackOrAudienceMode = Track | AudienceMode;
+export type TrackOrAudienceMode = Track | AudienceMode | "explorer" | "builder";
 
 export const SUPPORTED_LOCALES = ["zh-CN", "en-US"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
@@ -33,14 +33,14 @@ export function normalizeAudienceMode(
 ): AudienceMode {
   const raw = String(input || "").trim().toLowerCase();
   if (raw === "adult") return "adult";
-  if (raw === "track_b" || raw === "senior") return "track_b";
-  if (raw === "track_a" || raw === "junior") return "track_a";
+  if (raw === "track_b" || raw === "senior" || raw === "builder") return "track_b";
+  if (raw === "track_a" || raw === "junior" || raw === "explorer") return "track_a";
   return fallbackTrack === "senior" ? "track_b" : "track_a";
 }
 
 export function audienceModeToTrack(mode?: string | null): Track {
   const raw = String(mode || "").trim().toLowerCase();
-  if (raw === "senior" || raw === "track_b" || raw === "adult") return "senior";
+  if (raw === "senior" || raw === "track_b" || raw === "builder" || raw === "adult") return "senior";
   return "junior";
 }
 
@@ -294,6 +294,7 @@ export interface HealthResponse {
     tts: false;
     explain_code: boolean;
     sketch_to_layout: boolean;
+    learning_progress: boolean;
   };
   prompts_loaded: Record<string, string>;
 }

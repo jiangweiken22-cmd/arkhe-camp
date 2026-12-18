@@ -428,7 +428,10 @@ function setCorsHeaders(req: IncomingMessage, res: ServerResponse, configuredOri
   res.setHeader("Access-Control-Allow-Origin", allowOrigin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, Accept");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization, Accept, X-Arkhe-Locale, X-Arkhe-Audience, X-ArkheOS-Token",
+  );
   res.setHeader("Access-Control-Expose-Headers", "Content-Type");
 }
 

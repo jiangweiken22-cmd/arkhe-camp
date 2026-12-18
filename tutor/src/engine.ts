@@ -267,6 +267,7 @@ export class TutorEngine {
         tts: false,
         explain_code: true,
         sketch_to_layout: true,
+        learning_progress: true,
       },
       prompts_loaded: this.prompts.loadedSummary(),
     };

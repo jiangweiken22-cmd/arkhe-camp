@@ -33,6 +33,7 @@ const BUILDS_STORAGE_KEY = 'yuandian:d6:builds:v1';
 function authHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'X-Arkhe-Locale': getCurrentLocale(),
   };
   if (pb.authStore.token) {
     headers.Authorization = `Bearer ${pb.authStore.token}`;
@@ -1545,15 +1546,28 @@ export async function sketchToLayoutOnApi(params: {
     }
     const data = (await res.json()) as {
       ok?: boolean;
+      title?: string;
+      components?: unknown[];
+      layout_notes?: string;
       layout?: Record<string, unknown>;
       layout_json?: Record<string, unknown>;
+      fallback_reason?: string;
       error?: { message?: string };
     };
-    const layout = data.layout ?? data.layout_json;
+    const layout =
+      data.layout ??
+      data.layout_json ??
+      (data.ok && Array.isArray(data.components)
+        ? {
+            title: data.title || params.projectTitle,
+            components: data.components,
+            layout_notes: data.layout_notes || '',
+          }
+        : undefined);
     if (layout && typeof layout === 'object') {
       return { ok: true, layout };
     }
-    return { ok: false, message: data.error?.message || fallbackMsg };
+    return { ok: false, message: data.fallback_reason || data.error?.message || fallbackMsg };
   } catch {
     return { ok: false, message: fallbackMsg };
   }
@@ -1592,6 +1606,7 @@ export async function handoffToArkheOsOnApi(payload: Record<string, unknown>): P
       id?: string;
       summary?: string;
       message?: string;
+      fallback_reason?: string;
     };
     return {
       ok: true,
@@ -1599,6 +1614,7 @@ export async function handoffToArkheOsOnApi(payload: Record<string, unknown>): P
       summary: data.summary,
       message:
         data.message ||
+        data.fallback_reason ||
         (isEn
           ? 'Handoff package submitted to ArkheOS for stress-testing.'
           : '已将项目与三情景现金流数据包送入 ArkheOS 深度压力测试。'),
