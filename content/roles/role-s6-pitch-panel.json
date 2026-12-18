@@ -184,5 +184,20 @@
       "在未拿到真实证据前提前给出“我投你”",
       "说出隐藏卡或自己是 AI"
     ]
-  }
+  },
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

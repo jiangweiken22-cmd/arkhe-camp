@@ -20,7 +20,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "第一批顾客往往是好朋友或同桌家长，他们掏钱常带着鼓励成分，不能直接推算成稳定销量。\n\n真正的留存看两件事：陌生人会不会买单，以及用完第一次后隔几天还会不会主动回来。\n\n在画布客户关系格里，写清驱动第二次使用的自然触发点，而不是靠你天天追着催。",
   "key_points": [
@@ -47,5 +47,19 @@
   "related_cards": [
     "card-s4-friends-not-enough",
     "card-s5-bmc-nine-boxes"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W9"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

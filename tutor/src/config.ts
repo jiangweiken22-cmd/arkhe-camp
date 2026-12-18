@@ -46,6 +46,9 @@ export interface RuntimeConfig {
   goldenDir: string;
   contentDir: string;
   corpusPath: string;
+  publicBaseUrl: string;
+  arkheOsBaseUrl: string;
+  arkheOsApiToken: string;
 }
 
 export function loadConfig(): RuntimeConfig {
@@ -94,6 +97,9 @@ export function loadConfig(): RuntimeConfig {
     goldenDir: path.join(repoRoot, "tutor", "golden"),
     contentDir: path.join(repoRoot, "content"),
     corpusPath: path.join(repoRoot, "tutor", "corpus", "pedagogy-biz-corpus.json"),
+    publicBaseUrl: (process.env.PUBLIC_BASE_URL || "").trim().replace(/\/+$/, ""),
+    arkheOsBaseUrl: (process.env.ARKHEOS_BASE_URL || "").trim().replace(/\/+$/, ""),
+    arkheOsApiToken: (process.env.ARKHEOS_API_TOKEN || "").trim(),
   };
 }
 
@@ -113,4 +119,8 @@ export function hasLiveLlm(cfg: RuntimeConfig): boolean {
     return cfg.llmMode === "live";
   }
   return true;
+}
+
+export function hasLiveVision(cfg: RuntimeConfig): boolean {
+  return hasLiveLlm(cfg) && Boolean((cfg.visionModel || "").trim());
 }

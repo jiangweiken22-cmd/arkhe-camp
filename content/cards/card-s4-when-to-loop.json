@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "绕回不是失败，是省大钱。但绕回哪儿，得看卡的是什么。\n\n操作卡住、找不到按钮、点了没反应——回 ③ 改原型。压根不需要解决、或者他根本不这么干——回 ② 重新问人。\n\n分不清就听他的原话：他在说难用，还是在说他用不上。",
   "key_points": [
@@ -49,5 +49,20 @@
   "related_cards": [
     "card-s4-set-pass-bar",
     "card-s4-signal-vs-noise"
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -26,12 +26,12 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9|d10|d11)-[a-z0-9-]+)$"
+      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9|d10|d11|d12)-[a-z0-9-]+)$"
     },
     "type": { "const": "golden" },
     "version": { "$ref": "common.schema.json#/$defs/semver" },
     "status": { "$ref": "common.schema.json#/$defs/status" },
-    "locale": { "const": "zh-CN" },
+    "locale": { "type": "string", "enum": ["zh-CN", "en-US"] },
     "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
     "authors": {
       "type": "array",
@@ -160,8 +160,14 @@
             "project_id": { "type": "string" },
             "track": { "$ref": "common.schema.json#/$defs/track" },
             "html": { "type": "string", "minLength": 1 },
-            "focus_hint": { "type": "string" }
+            "focus_hint": { "type": "string" },
+            "locale": { "type": "string", "enum": ["zh-CN", "en-US"] },
+            "audience_mode": { "type": "string", "enum": ["track_a", "track_b", "adult"] }
           }
+        },
+        "audience_mode": {
+          "type": "string",
+          "enum": ["track_a", "track_b", "adult"]
         },
         "panel_action": {
           "type": "string",
@@ -263,7 +269,9 @@
         "expect_min_key_blocks": { "type": "integer", "minimum": 1, "maximum": 5 },
         "expect_max_key_blocks": { "type": "integer", "minimum": 1, "maximum": 5 },
         "expect_corpus_pillar": { "type": "string", "minLength": 1 },
-        "expect_junior_jargon_free": { "type": "boolean" }
+        "expect_junior_jargon_free": { "type": "boolean" },
+        "expect_no_cjk": { "type": "boolean" },
+        "expect_no_kid_honorifics": { "type": "boolean" }
       }
     },
     "checks": {

@@ -40,6 +40,12 @@
     },
     "station": { "$ref": "common.schema.json#/$defs/station" },
     "track": { "$ref": "common.schema.json#/$defs/track" },
+    "unit": { "$ref": "common.schema.json#/$defs/curriculum_unit" },
+    "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
+    "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
     "pass_score": { "type": "number", "minimum": 0, "maximum": 100 },
     "upgrade_hint_score": { "type": "number", "minimum": 0, "maximum": 100 },
     "display": {

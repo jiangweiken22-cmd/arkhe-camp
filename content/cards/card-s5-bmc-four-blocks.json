@@ -19,7 +19,7 @@
   "tracks": [
     "junior"
   ],
-  "difficulty": "intro",
+  "difficulty": 1,
   "read_minutes": 2,
   "body_md": "开一个小摊不能只管东西好不好玩，还要把四块积木拼在一起：帮谁忙、给什么、怎么送到、花多少与收多少。\n\n四块积木必须互相咬合。东西很好但送不到同学手里，或者大家喜欢却没人肯掏钱，积木就会散架。\n\n每块只写一句大白话，拿去问真人，哪块被摇头像就改哪块。",
   "key_points": [
@@ -46,5 +46,18 @@
   "related_cards": [
     "card-s5-who-pays",
     "card-s5-stall-ledger"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a"
   ]
 }

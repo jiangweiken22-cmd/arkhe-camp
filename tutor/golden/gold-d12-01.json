@@ -1,0 +1,30 @@
+{
+  "id": "gold-d12-01",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "en-US",
+  "updated_at": "2026-12-18",
+  "authors": ["arkhecamp-d12"],
+  "mode": "explain",
+  "station": 2,
+  "track": "senior",
+  "title": "D12 英文三步点拨（硬门禁：en-US 零中文夹杂）",
+  "setup": {
+    "audience_mode": "track_b",
+    "work_snapshot": { "problem": "Students forget lab gear on science days" },
+    "hint_level_used": 0
+  },
+  "kid_input": "How should I test whether classmates really have this problem?",
+  "expected": ["Respond in natural English with concrete past-behavior coaching steps"],
+  "forbidden": ["Mix Chinese characters into an en-US response"],
+  "expect": {
+    "expect_no_cjk": true
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

@@ -24,11 +24,21 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^track-(junior|senior)$"
+      "pattern": "^track-(junior|senior|track_a|track_b|adult)$"
     },
     "track": {
       "type": "string",
-      "enum": ["junior", "senior"]
+      "enum": ["junior", "senior", "track_a", "track_b", "adult"]
+    },
+    "audience_mode": {
+      "type": "string",
+      "enum": ["track_a", "track_b", "adult"],
+      "description": "标准三档学段/模式：track_a（9-11岁启蒙造物，兼容 junior）、track_b（12-15岁独立开发，兼容 senior）、adult（成人工作坊）"
+    },
+    "legacy_track": {
+      "type": ["string", "null"],
+      "enum": ["junior", "senior", null],
+      "description": "向后兼容的底层模板/量规轨道映射（junior / senior）"
     },
     "version": {
       "type": "string",
@@ -36,21 +46,21 @@
     },
     "locale": {
       "type": "string",
-      "const": "zh-CN"
+      "enum": ["zh-CN", "en-US"]
     },
     "label": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 24,
-      "description": "模式名称，如“探险模式”“工作室模式”"
+      "maxLength": 40,
+      "description": "模式名称，如“探险模式”“工作室模式”“成人工作坊”"
     },
     "age_range": {
       "type": "object",
       "additionalProperties": false,
       "required": ["min", "max"],
       "properties": {
-        "min": { "type": "integer", "minimum": 6, "maximum": 18 },
-        "max": { "type": "integer", "minimum": 6, "maximum": 18 }
+        "min": { "type": "integer", "minimum": 6, "maximum": 120 },
+        "max": { "type": "integer", "minimum": 6, "maximum": 120 }
       }
     },
     "layout": {
@@ -89,7 +99,7 @@
         },
         "typography_scale": {
           "type": "string",
-          "enum": ["junior", "senior"]
+          "enum": ["junior", "senior", "adult"]
         },
         "min_tap_target_px": {
           "type": "integer",
@@ -292,15 +302,15 @@
           },
           "template_id": {
             "type": "string",
-            "pattern": "^tpl-s[1-6]-(junior|senior)$"
+            "pattern": "^tpl-s[1-6]-(junior|senior|adult)$"
           },
           "rubric_id": {
             "type": "string",
-            "pattern": "^rubric-s[1-6]-(junior|senior)$"
+            "pattern": "^rubric-s[1-6]-(junior|senior|adult)$"
           },
           "hints_id": {
             "type": "string",
-            "pattern": "^hints-s[1-6]-(junior|senior)$"
+            "pattern": "^hints-s[1-6]-(junior|senior|adult)$"
           },
           "role_ids": {
             "type": "array",

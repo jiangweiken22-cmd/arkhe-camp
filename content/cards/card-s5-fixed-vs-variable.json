@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "一份不卖也得付的，是固定成本：摊位费、打样费、软件月费。\n\n多卖一份才多花的，是变动成本：材料、包装、运费。\n\n单份毛利 = 卖价 − 一份的变动成本。回本线就是：固定成本除以单份毛利，等于要卖几份。",
   "key_points": [
@@ -48,5 +48,19 @@
   "related_cards": [
     "card-s5-hidden-costs",
     "card-x-ai-unit-econ"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

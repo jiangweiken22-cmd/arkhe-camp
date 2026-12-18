@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "原话写在便签上，一张一句，贴满一面墙或一块屏。先别分颜色，也别先分类，贴满再说。\n\n贴完再挪：意思相近的挪到一起。挪的过程里你会发现，有些话反复出现，有些只出现一次。\n\n最大那一堆来自几个人？两位以上才算一个发现。只有一位说过的，先留着，别急着当结论。",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-x-one-sentence-insight",
     "card-s2-insight"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

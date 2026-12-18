@@ -67,5 +67,20 @@
     "card-s5-price-anchor",
     "card-s5-fixed-vs-variable",
     "card-x-ai-unit-econ"
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

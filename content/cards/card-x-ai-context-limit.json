@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "对话一长，AI 会忘掉前面的要求。它不是故意的，是能记住的字数有限。\n\n发现它开始答非所问，先别急着重问。把最早那段要求再贴一遍，或者把已经定下的结论压成 3 条，开一个新对话接着做。\n\n重要要求放到最后再说一遍，它记得更牢。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-x-ai-prompt-four-parts",
     "card-x-ai-ground-or-admit"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

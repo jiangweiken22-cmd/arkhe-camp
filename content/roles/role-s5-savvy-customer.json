@@ -288,5 +288,21 @@
       "curious": "哦？这个倒是我没想到的，你详细讲讲。",
       "interested": "行，这个价我觉得值，就它了。"
     }
-  }
+  },
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

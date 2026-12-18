@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "做开卷检索（RAG）时，长文档不能整本塞进模型，必须先切成一块块（Chunking）。但切块是个技术活：如果死板按每 50 字一刀切，很可能把“三年级不开放”和“五年级免费借书”拦腰切断，检索出半截句子，AI 就会张冠李戴。\n\n反过来，如果把 10 页内容揉成一大块，真正有用的那句就会被淹没在海量噪音里，干扰模型判断。\n\n高质切块有三条黄金规矩：①按自然段落或主题边界切，不在句子中间下刀；②每块开头自带元信息标题（如【访谈对象：初二小陈】）；③相邻块留一点重叠缓冲，确保前后因果不断线。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-ai-rag-library",
     "card-x-ai-word-galaxy",
     "card-x-ai-needle-haystack"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

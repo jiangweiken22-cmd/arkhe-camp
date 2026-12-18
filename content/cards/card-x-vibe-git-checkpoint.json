@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "当你的项目从单页沙盒走向多文件仓库，靠复制文件夹起名 `项目最终版_改2_真的最终版` 很快就会彻底失控。专业开发者靠 Git 版本树像玩高难度游戏一样随时存档、开平行支线。\n\n掌握四个动作就能护航 90% 的 Vibe Coding：①每跑通 1 个小功能就 `git commit`，标题写清“改了什么+为何改”，绝不攒一整天才存；②想试激进新改版或让 AI 大改前，先切出独立分支，试崩了直接删分支，主线毫发无伤；③用 `git diff` 逐行审 AI 到底动了哪些文件；④改乱了随时一键回退到上一个全绿提交。\n\n有随时能回滚的安全网，你才敢大胆创新而不怕炸库！",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-pro-bridge",
     "card-x-vibe-project-rules"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

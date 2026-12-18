@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "大多数人不想让你难过。你问“你觉得我的点子好吗？”，他们会说“好呀”。这不是真话，是客气话。\n\n真话藏在过去发生过的事情里。比如不问“你会买自动早餐机吗？”，而是问“上周你有几天没吃早餐？那几天怎么了？”。\n\n对方真的为这件事花过时间、花过钱、想过办法，才说明这个问题是真的。",
   "key_points": [
@@ -49,5 +49,20 @@
   ],
   "stuck_point_ids": [
     "s2-bad-questions"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 7,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】训练和运行超大模型背后是巨量电力与数据中心冷却水消耗。全球前沿研究者正全力攻关“绿色高效智能”：比如混合专家架构（每次只唤醒大脑里最对口的一小块神经元干活，而不是全部亮灯）、模型压缩瘦身，以及让简单查询走本地缓存不重复耗电。\n\n【现实应用】科技公司开始用绿电与液冷机房降低碳足迹，优秀产品团队也坚持“按需选模型”——能用两行普通代码算清楚的加减法，绝不白白调用耗电千倍的大模型！\n\n【你能做什么】做项目时养成“不拿大炮打蚊子”的绿色工程观：能用网页本地按钮、查表和简单规则瞬间搞定的事直接本地算，只在真正需要理解和创作的那一步才请 AI 出马！",
   "key_points": [
@@ -53,5 +53,20 @@
     "card-x-ai-distill-teacher",
     "card-x-ai-latency-cost",
     "card-x-vision-new-materials"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

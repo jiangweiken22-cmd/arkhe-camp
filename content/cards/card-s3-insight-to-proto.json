@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "上一站最值钱的不是原话，是那条推翻你猜测的发现。原型首屏要直接回应它。\n\n做法很笨：把洞察抄在纸上，指着首屏问自己——哪一块是为这条洞察改的？指不出来，就是没接上。\n\n和洞察无关的旧想法，这一轮先删掉。",
   "key_points": [
@@ -48,5 +48,19 @@
   "related_cards": [
     "card-s3-minimum-prototype",
     "card-s3-fake-door-data"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

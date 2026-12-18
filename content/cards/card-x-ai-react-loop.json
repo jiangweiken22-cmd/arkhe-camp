@@ -23,7 +23,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "普通大模型只能一口气把答案憋出来，遇到查实时库存、算复杂表格就束手无策。真正能干活的智能体（Agent）靠的是“ReAct 行动环”：思考（Reason）→ 行动（Act）→ 观察结果（Observe）→ 再思考。\n\n比如帮社团查物资，它先思考“我需要看库存表”，接着调用查表工具，观察到“胶水只剩 2 瓶”，再决定调用算账工具算补货费，最后整合汇报。\n\n但行动环最怕两大失控：工具报错时不停重试陷入死循环，或擅自执行发消息/付款等高危动作。所以设计工具卡必配两道锁：最大循环步数上限（如最多 3 步）+ 失败即停止并向真人求助。",
   "key_points": [
@@ -50,5 +50,19 @@
     "card-x-ai-tool-call",
     "card-x-vibe-mcp-usbc",
     "card-x-vision-agent-team"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

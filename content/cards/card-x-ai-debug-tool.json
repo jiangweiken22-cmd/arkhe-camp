@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "报错先别急着重写整段。按三步查：参数对不对、名字对不对、这一步到底该不该调它。\n\n顺着这条线索一条条看：报错说缺参数、报错说找不到工具、调通了但结果不对。\n\n查完把原因写下来，下次遇到同类错能省一半时间。",
   "key_points": [
@@ -44,5 +44,19 @@
   "related_cards": [
     "card-x-ai-tool-call",
     "card-x-ai-prototype-to-demo"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

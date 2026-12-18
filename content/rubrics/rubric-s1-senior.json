@@ -234,5 +234,20 @@
         "senior": "“为什么是现在”缺少具体变化依据，补 1 条可查证的新变化事实"
       }
     }
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

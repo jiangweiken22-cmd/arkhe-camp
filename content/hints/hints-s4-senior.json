@@ -117,5 +117,20 @@
         "card-s5-affordable-loss"
       ]
     }
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

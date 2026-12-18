@@ -1,0 +1,67 @@
+{
+  "id": "card-s5-ai-cashflow-stress",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "用AI模拟淡季现金流断档",
+  "summary": "用结构化提示词注入“销量腰斩+回款晚一月”压力条件，让 AI 分步验算现金缺口。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 2,
+  "duration_minutes": 12,
+  "unit": "U5",
+  "event_ids": [
+    "12"
+  ],
+  "week_ids": [
+    "W10"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "当你想测算“万一淡季销量掉一半、或者客户拖一个月才结款会怎样”，可以用拼提示词搭一个压力测试脚本：固定输入期初现金、每月固定支出、单件变动成本与收款账期，要求 AI 逐月打印公式与余额。\n\n把输出表格里首次变负的月份圈出来，并用手工表格复核一遍关键月份，提前决定该改预收定金还是压缩固定开支。",
+  "key_points": [
+    "提示词中显式锁定压力条件：销量减半、成本涨 15%、回款延迟",
+    "强制要求逐月列出 期初+流入-流出=期末 的完整算式",
+    "关键断流月份必须手工或表格公式二次复算"
+  ],
+  "do_it": {
+    "text": "用拼提示词构造淡季压力测试指令，输入你的真实账本跑出前 6 个月逐月现金余额。",
+    "produces": "淡季压力测试提示词与 6 个月逐月现金流复算表",
+    "tool": "造物台·拼提示词",
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "data",
+    "text": "挑出余额最低的那 2 个月用表格或计算器复核，并核对是否触碰止损线。",
+    "pass_signal": "留有压力测试算式与复核记录，标明最低现金余额与对应缓解措施。"
+  },
+  "example": {
+    "bad": "只让 AI 总结“这个项目现金流健不健康”，听它一句空口评价。",
+    "good": "输入期初 2000 元与月固费 600 元，压力测试发现第 3 月余额 -350 元，决定改先收 50% 预付款。"
+  },
+  "related_cards": [
+    "card-s5-three-scenario-cashflow",
+    "card-s5-stop-loss-line",
+    "card-s5-ai-cac-payback"
+  ],
+  "stuck_point_ids": [
+    "s5-mix-fixed-variable"
+  ]
+}

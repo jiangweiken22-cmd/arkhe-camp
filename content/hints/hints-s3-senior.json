@@ -116,5 +116,20 @@
         "card-s3-three-step-flow"
       ]
     }
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「大家好，我今天介绍的是……」——这 15 秒已经把人放走了。\n\n换成一个让人心头一紧的画面，或一个具体到反常的数字。比如「我们班每天中午有二十个人排错窗口」。\n\n开场只做一件事：让他想听下一句。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s6-one-minute-story",
     "card-x-slide-less-words"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

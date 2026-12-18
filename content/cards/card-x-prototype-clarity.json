@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「数据上报」「智能矩阵」这种词，孩子看不懂，大人也看不懂。看不懂就不会点。\n\n按钮只写动词：点完会发生什么，就写什么。超过 6 个字就砍，带专业词就换。\n\n一句话检验：把这行字念给没听过你项目的人，他能猜出点完的样子吗？",
   "key_points": [
@@ -46,5 +46,20 @@
   "related_cards": [
     "card-s3-three-step-flow",
     "card-x-ai-sketch-to-ui"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

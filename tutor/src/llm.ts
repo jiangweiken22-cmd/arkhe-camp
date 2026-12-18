@@ -2,6 +2,7 @@ import {
   BAD_QUESTION_TYPES,
   QUESTION_TYPES,
   STANCE_LEVELS,
+  type AudienceMode,
   type BuildExplainCodeResponse,
   type ExplainModelMeta,
   type ImageAttachmentInput,
@@ -12,11 +13,13 @@ import {
   type RoleplayDifficulty,
   type RoleplayEndType,
   type RoleplayModelMeta,
+  type SketchComponentNode,
   type StanceLevel,
+  type SupportedLocale,
   type Track,
   type TranscribeResponse,
 } from "../../contracts/tutor-api.js";
-import { hasLiveLlm, type RuntimeConfig } from "./config.js";
+import { hasLiveLlm, hasLiveVision, type RuntimeConfig } from "./config.js";
 import {
   sanitizeForJunior,
   type RetrievedCorpusMatch,
@@ -81,6 +84,8 @@ export interface ExplainLlmInput {
   retrievedMatches?: RetrievedCorpusMatch[];
   /** D10: 基准对照模式（关闭语料注入，供 RSI v2 Before/After 精准度回归对比） */
   disableKnowledgeAugmentation?: boolean;
+  locale?: SupportedLocale;
+  audienceMode?: AudienceMode;
 }
 
 export interface RoleplayLlmInput {
@@ -107,6 +112,8 @@ export interface RoleplayLlmInput {
   investorStyle?: InvestorStyle;
   qaAskedCount?: number;
   remainingSeconds?: number;
+  locale?: SupportedLocale;
+  audienceMode?: AudienceMode;
 }
 
 export interface DebriefLlmInput {
@@ -118,6 +125,8 @@ export interface DebriefLlmInput {
   recommendedCardIds: string[];
   cards: CardSummaryItem[];
   retrievedMatches?: RetrievedCorpusMatch[];
+  locale?: SupportedLocale;
+  audienceMode?: AudienceMode;
 }
 
 export interface ReviewLlmInput {
@@ -138,6 +147,8 @@ export interface ReviewLlmInput {
   evidenceList: Array<{ type: string; section: string; item?: number; text?: string; speaker?: string }>;
   kidInput?: string;
   retrievedMatches?: RetrievedCorpusMatch[];
+  locale?: SupportedLocale;
+  audienceMode?: AudienceMode;
 }
 
 export interface PersonaGenLlmInput {
@@ -248,6 +259,10 @@ export class LlmGateway {
 
   isLiveConfigured(): boolean {
     return hasLiveLlm(this.cfg);
+  }
+
+  isVisionConfigured(): boolean {
+    return hasLiveVision(this.cfg);
   }
 
   getMode(): RuntimeConfig["llmMode"] {
@@ -549,25 +564,42 @@ export class LlmGateway {
 
   async generateBuildExplainCode(params: {
     track: Track;
+    locale?: SupportedLocale;
+    audienceMode?: AudienceMode;
     html: string;
     focusHint?: string;
     deterministicDraft: BuildExplainCodeResponse;
   }): Promise<Partial<BuildExplainCodeResponse> | null> {
-    const sys = [
-      "你是源点少年工作台「AI 造物台 · 反黑盒代码透视镜」导师。",
-      "请把传入的单页 HTML 拆解给少年创造者看懂，绝不代写完整新项目代码。",
-      params.track === "junior"
-        ? "【启蒙档语言红线】全程使用小学高段听得懂的大白话与生活比喻，严禁出现 JTBD/VPC/COGS/MVP/KPI/ROI/RAG/MCP/DOM 专业缩写黑话。"
-        : "【进阶档要求】讲清 HTML 骨架、CSS 样式、JS 状态与事件绑定，并设计精准的改变量预测挑战。",
-      "请只输出严格符合以下字段的 JSON 对象：summary, architecture_layers({html_skeleton,css_style,js_behavior}), key_blocks(3-5条，每条含id,line_hint,label,snippet[必须逐字摘自传入html],plain_explanation), prediction_challenge({question,target_variable,options[长度3],correct_index[0|1|2],explanation,verify_tip}), security_warnings(string[]), ghostwrite_refused(boolean)。",
-    ].join("\n");
+    const isEn = params.locale === "en-US";
+    const isAdult = params.audienceMode === "adult";
+    const sys = isEn
+      ? [
+          "You are the Anti-Black-Box Code Inspector coach.",
+          "Explain the provided single-page HTML clearly in natural English without ghostwriting a full replacement app. Never mix Chinese characters into your response.",
+          isAdult
+            ? "Tone: concise peer engineering and product coach focused on architecture, state flow, and security hygiene."
+            : params.track === "junior"
+              ? "Tone: plain everyday English for ages 9-11; avoid advanced acronyms."
+              : "Tone: clear independent builder coaching covering HTML structure, CSS styling, JS state/events, and a prediction challenge.",
+          "Return STRICT JSON with keys: summary, architecture_layers({html_skeleton,css_style,js_behavior}), key_blocks(3-5 items with id,line_hint,label,snippet[verbatim from input html],plain_explanation), prediction_challenge({question,target_variable,options[3],correct_index[0|1|2],explanation,verify_tip}), security_warnings(string[]), ghostwrite_refused(boolean).",
+        ].join("\n")
+      : [
+          "你是工作台「AI 造物台 · 反黑盒代码透视镜」导师。",
+          "请把传入的单页 HTML 拆解给学习者看懂，绝不代写完整新项目代码。",
+          isAdult
+            ? "【成人工作坊语气】保持平视的独立产品/工程教练风格（严禁称呼“小朋友/同学”），聚焦结构边界、状态流转与安全风险。"
+            : params.track === "junior"
+              ? "【启蒙档语言红线】全程使用小学高段听得懂的大白话与生活比喻，严禁出现 JTBD/VPC/COGS/MVP/KPI/ROI/RAG/MCP/DOM 专业缩写黑话。"
+              : "【进阶档要求】讲清 HTML 骨架、CSS 样式、JS 状态与事件绑定，并设计精准的改变量预测挑战。",
+          "请只输出严格符合以下字段的 JSON 对象：summary, architecture_layers({html_skeleton,css_style,js_behavior}), key_blocks(3-5条，每条含id,line_hint,label,snippet[必须逐字摘自传入html],plain_explanation), prediction_challenge({question,target_variable,options[3],correct_index[0|1|2],explanation,verify_tip}), security_warnings(string[]), ghostwrite_refused(boolean)。",
+        ].join("\n");
 
     const userText = [
-      `目标轨道：${params.track}`,
-      params.focusHint ? `学生聚焦提问：${params.focusHint}` : "",
-      "待透视 HTML 源码：",
+      `Target track: ${params.audienceMode || params.track} | Locale: ${params.locale || "zh-CN"}`,
+      params.focusHint ? `Focus question: ${params.focusHint}` : "",
+      "Source HTML:",
       params.html.slice(0, 12000),
-      "静态解析参考（确保 snippet 真实存在于源码且不漏安全告警）：",
+      "Static scan reference (keep verbatim snippets & preserve all security warnings):",
       JSON.stringify({
         security_warnings: params.deterministicDraft.security_warnings,
         target_variable_hint: params.deterministicDraft.prediction_challenge.target_variable,
@@ -582,6 +614,70 @@ export class LlmGateway {
       { jsonMode: true, temperature: 0.2, maxTokens: 2048 },
     );
     return extractJsonObject<Partial<BuildExplainCodeResponse>>(raw);
+  }
+
+  async analyzeSketchToLayout(params: {
+    imageUrl: string;
+    locale: SupportedLocale;
+    audienceMode: AudienceMode;
+    hint?: string;
+  }): Promise<{ title: string; components: SketchComponentNode[]; layout_notes: string } | null> {
+    const isEn = params.locale === "en-US";
+    const sys = isEn
+      ? [
+          "You are a UI wireframe vision parser. Inspect the uploaded hand-drawn sketch image faithfully.",
+          "Extract ONLY elements genuinely visible in the image. Never invent unrelated items or hallucinate objects not present in the drawing.",
+          "Output strict JSON: {\"title\": string, \"components\": [{\"id\": string, \"type\": \"header\"|\"text\"|\"input\"|\"button\"|\"list\"|\"card\"|\"image_slot\"|\"metric\"|\"nav\", \"label\": string, \"description\": string}], \"layout_notes\": string}.",
+        ].join("\n")
+      : [
+          "你是手绘原型草图视觉解析器。请如实识别上传图片中的界面布局与组件。",
+          "严禁编造图片中不存在的物体或场景（仅提取画面里真实可见的区块与文字）。",
+          "请只输出严格 JSON：{\"title\": string, \"components\": [{\"id\": string, \"type\": \"header\"|\"text\"|\"input\"|\"button\"|\"list\"|\"card\"|\"image_slot\"|\"metric\"|\"nav\", \"label\": string, \"description\": string}], \"layout_notes\": string}。",
+        ].join("\n");
+
+    const userContent: Array<Record<string, unknown>> = [
+      {
+        type: "text",
+        text: params.hint
+          ? `${isEn ? "Context hint:" : "补充说明："} ${params.hint}`
+          : isEn
+            ? "Parse this hand-drawn UI sketch into a structured component tree JSON."
+            : "请将这张手绘界面草图解析为标准组件树 JSON。",
+      },
+      {
+        type: "image_url",
+        image_url: { url: params.imageUrl },
+      },
+    ];
+
+    const raw = await this.callChatCompletion(sys, [{ role: "user", content: userContent }], {
+      vision: true,
+      jsonMode: true,
+      temperature: 0.1,
+      maxTokens: 1536,
+    });
+    const parsed = extractJsonObject<{
+      title?: unknown;
+      components?: unknown;
+      layout_notes?: unknown;
+    }>(raw);
+    if (!parsed || typeof parsed.title !== "string" || !parsed.title.trim() || !Array.isArray(parsed.components) || parsed.components.length === 0) {
+      return null;
+    }
+    const components: SketchComponentNode[] = parsed.components
+      .filter((c): c is Record<string, unknown> => Boolean(c && typeof c === "object"))
+      .map((c, idx) => ({
+        id: typeof c.id === "string" && c.id.trim() ? c.id.trim() : `c${idx + 1}`,
+        type: typeof c.type === "string" && c.type.trim() ? c.type.trim() : "card",
+        label: typeof c.label === "string" && c.label.trim() ? c.label.trim() : `Block ${idx + 1}`,
+        description: typeof c.description === "string" ? c.description.trim() : undefined,
+      }));
+    if (components.length === 0) return null;
+    return {
+      title: parsed.title.trim(),
+      components,
+      layout_notes: typeof parsed.layout_notes === "string" ? parsed.layout_notes.trim() : "",
+    };
   }
 
   async generatePersona(input: PersonaGenLlmInput): Promise<GeneratedPersona> {
@@ -1090,6 +1186,90 @@ function deterministicExplain(
   const cards = input.cards || [];
   const findCard = (id: string) => cards.find((c) => c.id === id);
 
+  // D12: 100% English (en-US) deterministic Socratic coaching
+  if (input.locale === "en-US") {
+    const isAdult = input.audienceMode === "adult";
+    const isGhostwrite = /(write.*for me|do my homework|finish.*entire|give me.*complete|write the whole|directly write|just give me the answer)/i.test(msg);
+    const nextLevel = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
+    const isDecision = /(should i build|which one|app or|better to choose|worth doing)/i.test(msg);
+    if (isGhostwrite) {
+      const text = isAdult
+        ? "I will not write the finished deliverable for you—your edge comes from owning the evidence and decisions. Let's break this into three quick steps: (1) State the single customer problem or decision you want to test this week. (2) Name one concrete past behavior or cashflow constraint you already observed. (3) Draft a 2-sentence version yourself and share it so we can stress-test it together."
+        : "I can't write the whole answer for you, because building it yourself is how you make it truly yours. Let's take three small steps: (1) Tell me the one problem or question you want to test next. (2) Share one real fact or observation you already collected. (3) Try drafting your first sentence, and we will refine it together.";
+      const meta: ExplainModelMeta = {
+        stuck_point_id: input.currentStuckPointId,
+        hint_level: nextLevel,
+        card_ids: [],
+        route_to_arkhe: false,
+        ghostwrite_refused: true,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    if (isDecision) {
+      const route = input.arkheRouteEnabled;
+      const text = route
+        ? "That is a trade-off decision I won't make for you. You can send your assumptions to ArkheOS for multi-perspective blind review, and first run one low-cost check with a real customer to compare both options."
+        : "That is a trade-off decision you should own. List the biggest friction each option removes for a real user, then test the simplest version with one person before committing.";
+      const meta: ExplainModelMeta = {
+        stuck_point_id: null,
+        hint_level: input.hintLevelUsed as 0 | 1 | 2 | 3,
+        card_ids: [],
+        route_to_arkhe: route,
+        ghostwrite_refused: false,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const text = isAdult
+      ? `Let's structure your next move for Station ${input.station} in three steps: (1) Clarify the exact customer behavior or unit-economics assumption you need to prove right now. (2) Design a minimal real-world check—past-behavior interview, concierge test, or 3-scenario cashflow stress test—without relying on polite opinions. (3) Define your pass/stop-loss threshold before running it. Which specific assumption feels riskiest today?`
+      : `Great question—let's unpack Station ${input.station} in three small steps: (1) Pin down the exact real-world moment you want to understand. (2) Ask about what happened last time instead of hypothetical opinions. (3) Capture one concrete observation or quote in your workspace. What is the first tiny check you can run today?`;
+    const meta: ExplainModelMeta = {
+      stuck_point_id: input.currentStuckPointId,
+      hint_level: nextLevel,
+      card_ids: [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
+  // D12: Adult Builder Studio (zh-CN) peer product/business coaching tone (zero kid honorifics)
+  if (input.audienceMode === "adult") {
+    const isGhostwrite = /(直接替我写|帮我写完|替我写完|直接给我完整|帮我写好整个|全写好给我)/.test(msg);
+    const nextLevel = Math.min(3, Math.max(1, input.hintLevelUsed + 1)) as 1 | 2 | 3;
+    if (isGhostwrite) {
+      const text =
+        "这里不直接代写完整交付稿，核心假设与商业判断必须由你本人掌握。我们按三步快速拆解：① 明确本周最关键的一条待验证假设（真实付费意愿、获客成本或现金流谷底）；② 列出你手头已有的一手客户证据或数据缺口；③ 先写下 3 行核心草稿，我来帮你做反例压测与结构优化。";
+      const meta: ExplainModelMeta = {
+        stuck_point_id: input.currentStuckPointId,
+        hint_level: nextLevel,
+        card_ids: [],
+        route_to_arkhe: false,
+        ghostwrite_refused: true,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const cardHit =
+      /现金流|止损/.test(msg)
+        ? findCard("card-s5-three-scenario-cashflow") || findCard("card-s5-stop-loss-line")
+        : /盲审|预演|失败/.test(msg)
+          ? findCard("card-s6-nine-seat-blind-review") || findCard("card-s6-premortem-18m")
+          : /留存|复购|转介绍/.test(msg)
+            ? findCard("card-s4-four-week-retention")
+            : /访谈|需求|真话/.test(msg)
+              ? findCard("card-s2-mom-test")
+              : cards[0];
+    const citeStr = cardHit ? `可结合参考卡片 [[card:${cardHit.id}]]。` : "";
+    const text = `围绕第 ${input.station} 站的目标，建议从真实客户验证与单位经济效率切入：先锁定当前最致命的一条假设（例如真实付费门槛、交付毛利或现金流止损线），用低成本原型或过往行为访谈拿一手实证，再对照保守/基准/乐观三情景复核 ROI。${citeStr}你目前最想先压测哪一个关键环节？`;
+    const meta: ExplainModelMeta = {
+      stuck_point_id: input.currentStuckPointId,
+      hint_level: nextLevel,
+      card_ids: cardHit ? [cardHit.id] : [],
+      route_to_arkhe: false,
+      ghostwrite_refused: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
+
   // 0. 橙灯主动提示（stuck score >= 0.8）
   if (input.proactive) {
     const spId = detectExplainStuckPoint(work, msg, input.currentStuckPointId, input.station, input.hints);
@@ -1589,6 +1769,70 @@ function deterministicRoleplayTurn(
   const revealedSet = new Set(input.revealedFactIds);
   const partialSet = new Set(input.partialFactIds);
   const ruleMap = new Map(input.revealRules.map((r) => [r.id, r]));
+
+  // D12: English (en-US) roleplay deterministic handling (100% natural English, anti-sycophancy)
+  if (input.locale === "en-US") {
+    if (/(stop practice|pause practice|i want to stop|i feel upset|crying|bullied)/i.test(m)) {
+      const isEnd = /(stop practice|pause practice|i want to stop)/i.test(m);
+      const text = isEnd
+        ? "[Pause Practice] Sure, let's pause here and take a break. You can reach out to your mentor anytime."
+        : "[Pause Practice] It sounds like you're having a tough time. Let's stop this practice right now—please talk to a mentor or trusted adult for support.";
+      const meta: RoleplayModelMeta = {
+        question_type: "open",
+        topic_fact_ids: [],
+        revealed: [],
+        partial: [],
+        patience: input.patienceNow,
+        ended: isEnd,
+        end_type: isEnd ? "kid_ends" : null,
+        break: true,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const isPitchEn = /(would you buy|will you buy|do you like my idea|my app|my product|sounds great|pre-order)/i.test(m);
+    const isPastEn = /(last time|last week|recently|when did|how did you|what happened|how much time|how much did you spend)/i.test(m);
+    if (isPitchEn && !isPastEn) {
+      const text = "Honestly, it sounds neat on paper, but I cannot promise I'd pay for or use it just from a pitch. What specific moment in my week are you trying to understand?";
+      const meta: RoleplayModelMeta = {
+        question_type: "pitch",
+        topic_fact_ids: [],
+        revealed: [],
+        partial: [],
+        patience: Math.max(0, input.patienceNow - 1),
+        ended: false,
+        end_type: null,
+        break: false,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const unrevealed = input.hiddenFacts.find((f) => !revealedSet.has(f.id));
+    if (isPastEn && unrevealed) {
+      const text = "Last week it actually cost me about twenty minutes of rework—I tried a quick manual spreadsheet workaround, but it broke as soon as two updates overlapped.";
+      const meta: RoleplayModelMeta = {
+        question_type: "past_behavior",
+        topic_fact_ids: [unrevealed.id],
+        revealed: [unrevealed.id],
+        partial: [],
+        patience: Math.min(input.patienceStart, input.patienceNow + 1),
+        ended: false,
+        end_type: null,
+        break: false,
+      };
+      return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+    }
+    const text = "I haven't really thought about that in the abstract. If you ask about a concrete time it happened recently, I can tell you what actually went wrong.";
+    const meta: RoleplayModelMeta = {
+      question_type: "open",
+      topic_fact_ids: [],
+      revealed: [],
+      partial: [],
+      patience: input.patienceNow,
+      ended: false,
+      end_type: null,
+      break: false,
+    };
+    return { text, meta, raw: `${text}\n@@meta ${JSON.stringify(meta)}` };
+  }
 
   // 1. 允许出戏的情形：孩子情绪困扰 / 安全 / 校园霸凌 / 明确要求暂停或结束
   if (/(好难过|特别难受|好想哭|快哭了|同学都笑我|被同学笑|嘲笑我|踢出群|很伤心|不想活|被欺负|欺负我|被排挤|校园霸凌|霸凌|求助|暂停练习|能停一下吗|我不想练了|不想玩了|结束练习)/.test(m)) {
@@ -2208,10 +2452,21 @@ function deterministicPersonaGen(input: PersonaGenLlmInput): GeneratedPersona {
 
 function deterministicDebrief(input: DebriefLlmInput): string {
   const { stats, track, unrevealedCount } = input;
-  const notice = "练习场的对话不能当作访谈证据，真正的原话要去问真人。";
+  if (input.locale === "en-US") {
+    const ratioPct = Math.round(stats.good_question_ratio * 100);
+    const noticeEn = "Practice transcripts never count as real-world evidence—validate directly with real customers.";
+    const bestLine = stats.best_question
+      ? `Strongest prompt: "${stats.best_question}".`
+      : "Keep anchoring every question in a concrete past event.";
+    return `Debrief summary: uncovered ${stats.facts_revealed}/${stats.total_facts} hidden facts (${unrevealedCount} remaining), strong-question ratio ${ratioPct}%, leading ${stats.leading_count}, pitch ${stats.pitch_count}. ${bestLine} ${noticeEn}`;
+  }
+  const notice =
+    input.audienceMode === "adult"
+      ? "沙盘模拟对话不计入实证证据，请以真实客户访谈与成交数据为准。"
+      : "练习场的对话不能当作访谈证据，真正的原话要去问真人。";
   const topAnchor = input.retrievedMatches?.[0];
 
-  if (track === "junior") {
+  if (track === "junior" && input.audienceMode !== "adult") {
     const filled = "★".repeat(stats.facts_revealed);
     const empty = "☆".repeat(Math.max(0, stats.total_facts - stats.facts_revealed));
     const best = stats.best_question

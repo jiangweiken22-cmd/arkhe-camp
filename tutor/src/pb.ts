@@ -1,6 +1,8 @@
 import type {
   StationNumber,
+  SupportedLocale,
   Track,
+  TrackOrAudienceMode,
   UserRole,
 } from "../../contracts/tutor-api.js";
 import type { RuntimeConfig } from "./config.js";
@@ -10,7 +12,9 @@ export interface PbUser {
   email: string;
   name: string;
   role: UserRole;
-  track?: Track;
+  track?: TrackOrAudienceMode;
+  locale?: SupportedLocale;
+  cohort_id?: string;
   birth_year?: number;
 }
 
@@ -69,6 +73,28 @@ export interface PbEvidence {
   receipt_exempt?: boolean;
   receipt_exempt_reason?: string;
   receipt_exempt_by?: string;
+  currency?: string;
+  amount?: number;
+  payment_reconciled?: boolean;
+  retention_week?: number;
+  retention_outcome?: string;
+}
+
+export interface PbPortfolioShare {
+  id: string;
+  owner: string;
+  project: string;
+  token_hash: string;
+  label?: string;
+  audience_mode?: string;
+  locale?: SupportedLocale;
+  snapshot_json?: Record<string, unknown>;
+  allow_parent_notes?: boolean;
+  expires_at: string;
+  revoked?: boolean;
+  view_count?: number;
+  created: string;
+  updated: string;
 }
 
 export interface PbReceipt {

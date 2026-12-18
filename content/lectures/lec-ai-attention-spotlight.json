@@ -72,5 +72,20 @@
     "card-x-ai-attention-beam",
     "card-x-ai-needle-haystack",
     "card-x-ai-context-limit"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

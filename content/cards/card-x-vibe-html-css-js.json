@@ -24,7 +24,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "第一次点开 AI 生成的网页代码，几百行英文符号常让人头晕。其实把它们拆成三层积木，三分钟就能看明白：\n\n第一层是 HTML（骨架）：就像房子有几扇窗、几个按钮和哪段文字，尖括号里的 `<h1>`、`button`、`input` 都在搭结构。第二层是 CSS（衣服）：放在 `<style>` 里，管颜色、字体大小、圆角和横排竖排。第三层是 JS（动作开关）：放在 `<script>` 里，管“点这个按钮后数字加 1、或者把新卡片塞进列表”。\n\n分清三层后，你给 AI 提修改意见就超准：文字错了改骨架，丑了换衣服，点不动或算错了直接查动作开关！",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-vibe-explain-code",
     "card-x-vibe-component-lego",
     "card-x-vibe-small-steps"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

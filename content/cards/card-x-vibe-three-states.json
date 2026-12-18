@@ -24,7 +24,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 默认生成的网页往往只画了一种画面：列表里刚好有 3 条漂亮数据、网络秒开、永远不出错。一旦真同学第一次点开，里面一条记录都没有，或者输入空内容点了提交，整个页面就会白屏卡住，让人以为坏了！\n\n从“玩具页”升级成“真产品”，一定要给界面补齐三种状态：①空白态——还没数据时给一句暖心引导和“点这里记第一条”按钮；②等待态——处理或提交时把按钮变灰并显示“正在保存…”，防心急连点；③出错态——输错或断网时用大白话告诉怎么改，绝不沉默装死。\n\n在微规格单里顺手加上“含空态、等待态和错态提示”，你的原型质感瞬间领先一大截。",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-vibe-micro-spec",
     "card-x-vibe-edge-breaker",
     "card-x-vibe-anti-slop-ui"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

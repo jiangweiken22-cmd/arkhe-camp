@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】过去科学家找一种性能更好的电池或太阳能晶体材料，要靠几十年反复在炉子里试错；如今材料探索 AI 能看懂原子排布的几何规律，几天内就能推演筛选出数十万种稳定候选配方，再交给机器人实验室合成验证。\n\n【现实应用】新能源团队正借它研发充电更快、不易起火的固态电池、能吸走废气的环保吸附材料与更轻更坚固的可降解包装。\n\n【你能做什么】9–15 岁的你可以从“身边的能耗与废旧材料”起步：比如观察教室空转电扇、文具塑料浪费或废纸盒再利用，用 AI 梳理校园旧物改造与节能方案，先在一个班级里做 7 天减塑实测。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-ai-science",
     "card-x-vision-green-compute",
     "card-x-vision-weather-earth"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

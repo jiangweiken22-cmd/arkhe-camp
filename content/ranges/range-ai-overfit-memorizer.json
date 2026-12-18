@@ -49,5 +49,22 @@
         "21.6"
       ]
     }
+  ],
+  "fault_type": "overfit",
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

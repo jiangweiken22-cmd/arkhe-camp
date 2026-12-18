@@ -1,0 +1,78 @@
+{
+  "id": "card-x-gen-retro-focus-block",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "25分钟专注与三问复盘",
+  "summary": "每次锁定单一可交付小目标专注 25 分钟，再用 15 分钟三问复盘沉淀下一步。",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "G2",
+  "event_ids": [
+    "02",
+    "08",
+    "13"
+  ],
+  "week_ids": [
+    "W2",
+    "W7",
+    "W11"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "做项目最怕“忙了一整晚，却说不出多出了哪份证据或改动”。把时间切成 25 分钟单任务专注块：开始前只写 1 个可看见的产物，关掉无关窗口，倒计时响了立刻停手。\n\n接着花 15 分钟做三问复盘：今天真做成了什么可核对产物？卡在哪个具体环节？明天第一步花 10 分钟就能动起来的事是什么？",
+  "key_points": [
+    "每个 25 分钟专注块只绑定 1 个可检查的小产出",
+    "15 分钟三问复盘：真产出、真卡点、明天最小第一步",
+    "坚持把复盘写进成长记录，项目节奏才不会越做越散"
+  ],
+  "do_it": {
+    "text": "设定 1 个 25 分钟专注任务，完成后用 3 句话写下本次三问复盘。",
+    "produces": "1 份 25 分钟专注产出与三问复盘记录",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对照开始前写的目标，检查 25 分钟结束时是否留下可复核产物和明天第一步。",
+    "pass_signal": "留有开始目标、实际产出与三问复盘全文（未全部完成也照实记录卡点原因）。"
+  },
+  "example": {
+    "bad": "计划“今晚把原型和商业计划全做完”，东点西点 2 小时毫无成品。",
+    "good": "“25 分钟内只改完原型首页标题并跑通 1 个按钮”，结束后三问复盘定好明天访谈对象。"
+  },
+  "related_cards": [
+    "card-x-gen-three-questions-stuck",
+    "card-s1-bird-in-hand",
+    "card-s4-test-and-learning-card"
+  ],
+  "stuck_point_ids": [
+    "s1-pick-random"
+  ]
+}

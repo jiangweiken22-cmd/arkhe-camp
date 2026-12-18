@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "自己看自己的记录，永远顺眼。得找一个不心疼你的读者。\n\n把试用记录贴给 AI，让它扮挑刺的审稿人：样本够吗？都是熟人吗？结论跳步了吗？\n\n它挑的里最扎心那一条，去现实里补测一位真人来回应。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s4-friends-not-enough",
     "card-s4-set-pass-bar"
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "id": "card-s5-ai-unit-econ-audit",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "让AI挑出漏算的隐性成本",
+  "summary": "用写考卷把你的成本表交给挑剔财务视角逐项质询，揪出包装、损耗、工时与手续费。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "U5",
+  "event_ids": [
+    "11"
+  ],
+  "week_ids": [
+    "W9"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "初版成本表最常见的问题不是加减算错，而是漏项：忘了算废品率、包材运费、支付通道费、模型接口费或自己和同伴的交付工时。\n\n在造物台用写考卷功能，给提示词设计 3 道“财务挑刺题”，逼着 AI 按材料、交付、售后与税费四个维度找漏算项，而不是让它顺着你夸“利润真高”。",
+  "key_points": [
+    "明确要求 AI 扮演挑剔审计视角，禁止夸奖利润率",
+    "固定核查四大高频漏项：损耗返工、包材物流、工具订阅、人工耗时",
+    "每条被揪出的隐性成本都要补回真实账本重新算毛利"
+  ],
+  "do_it": {
+    "text": "贴入你的成本清单，写 3 道财务审计考题测试提示词能否揪出漏算的隐性成本。",
+    "produces": "隐性成本审计考卷记录与补齐后的成本清单",
+    "tool": "造物台·写考卷",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "核对新查出的隐性成本项，逐项填入真实市价或工时估算后重算单件毛利。",
+    "pass_signal": "留有补项前后的单件毛利对比表（无论补项后盈利还是转亏均照实记录）。"
+  },
+  "example": {
+    "bad": "把家里打印机墨水和 2 小时手工时间都算成 0 元。",
+    "good": "经考卷审计补入每份 1.5 元耗材、10% 废品率与 0.6% 收款费，重算真实毛利。"
+  },
+  "related_cards": [
+    "card-s5-hidden-costs",
+    "card-s5-ai-pricing-sensitivity",
+    "card-s5-stall-ledger"
+  ],
+  "stuck_point_ids": [
+    "s5-missing-costs"
+  ]
+}

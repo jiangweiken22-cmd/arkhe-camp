@@ -179,5 +179,19 @@
         "senior": "补充真实目标掏钱人对定价的原话反馈"
       }
     }
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a"
   ]
 }

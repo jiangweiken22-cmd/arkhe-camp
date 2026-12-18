@@ -1,0 +1,69 @@
+{
+  "id": "card-s6-nine-seat-blind-review",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "九席盲审拆盲点",
+  "summary": "遮掉个人情面，用客户、财务、交付、合规等九个独立视角对项目方案做盲审压测。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 5,
+  "read_minutes": 3,
+  "duration_minutes": 13,
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "熟人评审常因为认识你而只挑好听的说，真正的漏洞要到上线赔钱才暴露。九席盲审的做法是把项目核心事实打包，隐去个人光环，分别从挑剔客户、财务风控、渠道增长、供应链交付、合规隐私、竞品替代、长期留存、团队分工与极端压力九个席位逐一拷问。\n\n只要有席位亮红灯，就必须拿出真实证据或修改方案，而不是靠嘴硬辩解。",
+  "key_points": [
+    "用结构化事实包接受多席位独立挑刺，屏蔽熟人客套",
+    "重点看财务现金流、真实替代品与隐私合规三个高危席位",
+    "每条红灯质疑必须对应证据编号或明确整改项"
+  ],
+  "do_it": {
+    "text": "整理 1 页盲审数据包（痛点原话、实测转化、三情景现金流与止损线），列出最怕被问的 3 席。",
+    "produces": "九席盲审自检事实包与高危席位清单",
+    "tool": null,
+    "minutes": 10
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请 1 位不熟悉你项目的人按 3 个高危席位提问，记录你答不上来的盲点。",
+    "pass_signal": "留有真实追问原文与至少 2 项证据缺口或整改动作，不回避红灯问题。"
+  },
+  "example": {
+    "bad": "路演只展示团队热情和精修海报，没附定价底账与退单预案。",
+    "good": "一页给出实测 12 人仅 3 人付费的数据、成本谷底与合规自查表，直面质疑。"
+  },
+  "related_cards": [
+    "card-s6-premortem-18m",
+    "card-s6-handle-tough-qa",
+    "card-s5-bmc-nine-boxes"
+  ],
+  "stuck_point_ids": [
+    "s6-defensive-qa"
+  ]
+}

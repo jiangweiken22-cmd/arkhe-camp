@@ -164,5 +164,20 @@
     ],
     "route_decision": "达到通过门槛，进入 ⑤ 算账",
     "weakest_link": "目前 5 人都是晴天测试，还没验证雨天大家同时涌进一楼食堂时数据会不会滞后。"
-  }
+  },
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 60,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

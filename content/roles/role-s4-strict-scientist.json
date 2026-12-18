@@ -289,5 +289,21 @@
       "curious": "这条证据有点意思，你继续说说具体怎么验证的。",
       "interested": "如果补上这一组验证，我愿意承认你的结论。"
     }
-  }
+  },
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

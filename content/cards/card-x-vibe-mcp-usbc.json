@@ -23,7 +23,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "以前每换一个 AI 模型，想让它查你电脑里的表格、翻社团日历或查库存数据库，工程师都要为每对“模型×工具”单独写一套胶水代码，既零散又难管权限。\n\n如今前沿工程界迅速普及的 MCP（模型上下文协议），就像 AI 世界的 USB-C 万能插头：工具方按统一说明书（工具名、输入参数 Schema、返回格式、读写权限级别）暴露一次接口，任何支持该协议的智能体都能即插即用。\n\n更核心的是安全分层：只读查询（如查库存）可自动放行，写入或对外发送动作（如删数据、发群消息）必须经过人类审批门禁。在造物台配置工具卡，练的正是这一套标准接口思维！",
   "key_points": [
@@ -50,5 +50,19 @@
     "card-x-ai-react-loop",
     "card-x-ai-tool-call",
     "card-x-vibe-data-schema"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

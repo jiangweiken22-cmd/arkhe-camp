@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "画像不是想象出来的一个人，是把你几位受访者的共同点拼起来的一个典型。\n\n三栏就够：他是谁、他现在怎么做、他最痛的是什么。每一栏后面标上依据来自哪几位受访者，写代号就行。\n\n只有一位受访者支撑的条目先别写进画像，它更可能是个例外，写进去会让画像变形。",
   "key_points": [
@@ -48,5 +48,19 @@
   "related_cards": [
     "card-s2-insight",
     "card-s2-record-quotes"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

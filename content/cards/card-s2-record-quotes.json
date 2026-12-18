@@ -20,7 +20,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "“他说早上总是很赶”是你的总结，不是他的话。总结既当不了证据，也换不回细节。\n\n原话长这样：“我上周四排了二十五分钟，前面那个人一直在找饭卡。”有时间、有具体的事、有当时的处境。\n\n能录音就录音；不能就当场逐字写。写完念回给对方听一遍，问他是不是这个意思。",
   "key_points": [
@@ -54,5 +54,20 @@
   ],
   "stuck_point_ids": [
     "s2-no-quotes"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

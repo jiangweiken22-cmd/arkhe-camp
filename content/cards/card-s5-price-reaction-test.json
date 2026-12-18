@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "定价涨两块钱，不是所有人都一起走，而是先逼走预算最紧的那拨人。继续涨到某个价位，原本愿意买的人会突然大片流失，这就是“掉客陡崖价”。\n\n在练习场里，把同一个方案标成三档价，先锁住自己的猜测，再观察不同零花钱预算的虚拟顾客在哪一档开始喊贵、挑刺或掉头离开。\n\n记住：口头说“不贵”不等于真掏钱，AI 顾客的模拟曲线绝不算证据。找出沙盘里的掉客陡崖价后，必须去线下找真人测真实报价，用预付或 72 小时回执的真实转化去校准需求曲线。",
   "key_points": [
@@ -47,5 +47,19 @@
     "card-s5-price-anchor",
     "card-s5-who-pays",
     "card-x-ai-simulation-not-evidence"
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W7",
+    "W9"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

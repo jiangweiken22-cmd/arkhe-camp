@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 3,
   "body_md": "网上标出来的价，通常是 1000 件的价。你要 30 件，按那个价算出来的账全是假的。\n\n问客服三句：30 件什么价？打样和开机费多少？有没有公版的替代工艺？\n\n截图留证，把真实单价填回账本，再看毛利还是不是正的。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s5-fixed-vs-variable",
     "card-x-ai-unit-econ"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

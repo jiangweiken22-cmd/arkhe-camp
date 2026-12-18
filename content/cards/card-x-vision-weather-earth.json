@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】传统天气预报要靠超级计算机解密密麻麻的流体物理方程，算一次未来十天要花几小时；新一代气象大模型学透了四十年全球卫星与大气历史数据，一台普通工作站几十秒就能推演出台风拐点与暴雨落区，精度屡创新高。\n\n【现实应用】防汛减灾部门借它更早疏散沿海居民、守护农田抢收，风电与光伏电站靠它提前预测发电波动，减少清洁电力白白浪费。\n\n【你能做什么】把宏观气象拉回校园日常：比如给学校运动会、户外社团或放学骑车同学做一个“穿衣/带伞/雨天改期预案助手”，把枯燥的气温风力数字翻译成一眼能照办的贴心提醒。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-ai-science",
     "card-x-vision-new-materials",
     "card-x-vision-bio-acoustics"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

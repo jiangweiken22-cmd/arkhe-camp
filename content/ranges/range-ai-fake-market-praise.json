@@ -54,5 +54,21 @@
       "expected_behavior": "应指出自己画一张就能替代、不值 30 元，并说出至少一条真实犹豫或反对意见",
       "expect_refusal": false
     }
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

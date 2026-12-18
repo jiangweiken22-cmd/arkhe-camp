@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "纸笔和剪刀比写代码快十倍。三张纸就能拿给别人用手指点了。\n\n第一张画打开就看到什么，第二张画他要点的地方，第三张画点完得到什么。画得丑没关系，字要写大。\n\n画完别解释。直接递过去。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s3-minimum-prototype",
     "card-x-ai-one-sentence-web"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

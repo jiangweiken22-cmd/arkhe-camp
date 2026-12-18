@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "一个 AI 又出主意、又干活、又检查，等于自己批自己的卷子。\n\n拆成三个角色：一个把任务拆成小步，一个照着做，一个专门挑毛病。三个角色可以是同一个模型，但要分三次对话。\n\n质检那一步最值钱，别省。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-x-ai-tool-call",
     "card-x-ai-test-and-fix"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

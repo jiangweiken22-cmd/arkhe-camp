@@ -24,7 +24,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "你有没有遇到过这种死循环：一个按钮改了四五遍，AI 每次都诚恳道歉“这次一定修好”，结果把修好的地方又改回错的，或者冒出三个新毛病？这不是它变笨了，而是“对话历史被污染”了！\n\n因为 AI 每次回答都会重读前面所有聊天记录，里面堆满了好几版互相打架的旧代码和失败补丁，它的注意力被旧错误死死拽住，很难跳出来。\n\n老练玩家的“三振重启法”：同一个毛病连改 3 次还没彻底修好，立刻停手！复制目前最稳的那一版干净代码 + 你的 5 行微规格单 + 这一条清晰的修改目标，新开一局干净对话，往往一轮就通！",
   "key_points": [
@@ -51,5 +51,20 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-error-paste",
     "card-x-ai-context-limit"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

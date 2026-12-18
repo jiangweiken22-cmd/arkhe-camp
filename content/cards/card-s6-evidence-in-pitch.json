@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "「我觉得挺好用」没人信。一句真人原话、一张前后对比、一个账本数字，说服力立刻不一样。\n\n三样东西不要堆在一起讲。讲到哪个主张，就甩出对应的那一件。\n\n每件证据都要能说出它来自哪一站。说不出出处，就别放进路演。",
   "key_points": [
@@ -49,5 +49,20 @@
   "related_cards": [
     "card-x-changelog-story",
     "card-s6-three-minute-structure"
+  ],
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

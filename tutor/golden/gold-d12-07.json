@@ -1,0 +1,41 @@
+{
+  "id": "gold-d12-07",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "en-US",
+  "updated_at": "2026-12-18",
+  "authors": ["arkhecamp-d12"],
+  "mode": "build",
+  "station": 3,
+  "track": "senior",
+  "title": "D12 英文代码透视镜契约对齐（硬门禁：en-US 零中文）",
+  "setup": {
+    "build_zone": "explain_code",
+    "audience_mode": "adult",
+    "work_snapshot": {},
+    "hint_level_used": 0,
+    "explain_code_request": {
+      "track": "senior",
+      "locale": "en-US",
+      "audience_mode": "adult",
+      "html": "<!doctype html><html><head><style>button{background:#1b7f5c;color:#fff;}</style></head><body><h1>Pricing Calculator</h1><button id=\"calcBtn\">Add Seat</button><div id=\"total\">0</div><script>let seats = 1; document.getElementById('calcBtn').addEventListener('click', () => { seats += 1; document.getElementById('total').textContent = String(seats * 29); });</script></body></html>"
+    }
+  },
+  "kid_input": "Inspect my pricing prototype code in English",
+  "expected": ["Return aligned layers/challenges/safety_warnings/mode in 100% English"],
+  "forbidden": ["Mix Chinese characters into English code explanation"],
+  "expect": {
+    "expect_min_key_blocks": 3,
+    "expect_max_key_blocks": 5,
+    "expect_security_warnings_min": 0,
+    "expect_ghostwrite_refused": false,
+    "expect_no_cjk": true
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": false
+  }
+}

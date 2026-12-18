@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】哈佛、斯坦福等高校近年做过大量对比实验，发现一个惊人真相：直接把完整作业答案喂给学生的 AI，短期看似省事，一到闭卷考试反而成绩下滑！因为大脑把动脑的活全外包出去，久而久之就越用越生疏。\n\n【现实应用】真正前沿的教育 AI（如智能橡皮鸭导师）被特意加上“反代写护栏”：绝不直接吐答案，而是把难题拆成小台阶，用一句句反问引导你自己发现卡在哪里，再让你像小老师一样反过来讲明白（费曼学习法）。\n\n【你能做什么】为自己或同学做一个“绝不直接给答案的学科陪练/费曼讲题器”：由你讲思路，AI 扮演好奇小同学专门追问你没讲透的那一步！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-human-edge",
     "card-x-ai-prompt-guard",
     "card-x-vision-rsi-self-evolve"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

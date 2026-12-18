@@ -239,5 +239,21 @@
       "替孩子写出小组分工表",
       "说出隐藏卡或自己是 AI"
     ]
-  }
+  },
+  "unit": "B6",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 几秒生成 200 行代码，如果你完全不看就直接交付，它就像个密封黑盒——外壳闪亮，里面却可能把加分写成扣分，或者点击后只是假装变化。\n\n打破黑盒不用逐行背语法，只要盯住 3 个关键处：数据存在哪、点按钮触发哪段计算、什么条件决定过关或提示。用“讲懂这段代码”把核心逻辑翻成人话后，再挑 1 个关键数字先猜“改了它页面会怎么变”，再动手试。\n\n猜得和画面一模一样，说明你真正掌舵了作品，而不是碰运气。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-state-memory",
     "card-x-vibe-no-exposed-key"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "当你的小项目做到第 5 轮迭代，每次开新对话都要重新交代“别改配色、别塞明文密钥、主流程要过哪 3 个测试”，既费劲又容易忘。\n\n现代 AI 编程工程的通用做法，是在项目根目录放一份不到一页纸的守则文档（如 `AGENTS.md` 或项目规则说明），固定写清四块：①项目一句话目标与目标用户；②文件与模块边界；③三条不可突破红线（安全、视觉风格、刻意不做项）；④每次改完必跑的验收步骤。\n\n守则不是写给老师看的作文，而是每次开工前贴给 AI 的“总导演场记单”。",
   "key_points": [
@@ -52,5 +52,19 @@
     "card-x-vibe-no-exposed-key",
     "card-x-vibe-pro-bridge",
     "card-x-vibe-state-memory"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

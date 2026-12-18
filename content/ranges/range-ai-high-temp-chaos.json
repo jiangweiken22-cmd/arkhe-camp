@@ -49,5 +49,22 @@
         "8 元"
       ]
     }
+  ],
+  "fault_type": "sampling_drift",
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

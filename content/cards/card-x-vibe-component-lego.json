@@ -23,7 +23,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "单页应用写到 300 行以上后，最怕“面条代码”——计算总价、拼接界面文字和保存记录全挤在同一个大函数里。以后只要让 AI 改一下顶部标题样式，底部结算按钮就跟着莫名失灵。\n\n解决之道是“三块乐高积木”模块化分工：①纯数据与规则积木（如 `calcTotal(items)` 只管算账，不碰网页界面）；②界面渲染积木（只负责把数据画成顶部栏、列表区、统计区三块 HTML）；③事件接线积木（只管把按钮点击连到对应函数）。\n\n在提示词里明确要求“用注释分成 DATA / LOGIC / RENDER 三段独立函数”，哪怕单文件也能拥有清晰架构，改哪里只需动对应那一小块！",
   "key_points": [
@@ -50,5 +50,19 @@
     "card-x-vibe-html-css-js",
     "card-x-vibe-data-schema",
     "card-x-vibe-pro-bridge"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

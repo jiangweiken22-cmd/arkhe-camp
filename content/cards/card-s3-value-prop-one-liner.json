@@ -1,0 +1,71 @@
+{
+  "id": "card-s3-value-prop-one-liner",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "原型首页一句说清价值",
+  "summary": "打开原型 3 秒内让陌生人看懂给谁用、解决什么具体麻烦、比旧办法省在哪。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    3
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "duration_minutes": 8,
+  "unit": "B2",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "很多原型功能做了一大堆，但陌生人点开 10 秒还是不明白“这跟我有什么关系”。商业验证的第一道门槛不是按钮多酷，而是首屏一句话能否精准接住目标用户的痛点。\n\n套用简单结构：帮【哪类人】，在【什么具体时刻】，用【什么做法】省去【哪个麻烦】。写完删掉所有空泛形容词，直接放到原型最顶部。",
+  "key_points": [
+    "首屏一句话必须同时出现目标人群、具体场景和可感知结果",
+    "删掉“智能/高效/一站式”等谁都能套用的空词",
+    "陌生人 5 秒读不懂，说明价值主张还没对齐痛点"
+  ],
+  "do_it": {
+    "text": "按“帮谁在什么时刻省去什么麻烦”改写原型首屏标题，字数控制在 25 字以内。",
+    "produces": "25 字以内原型首屏价值主张标题",
+    "tool": null,
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "给 1 位没听过你项目的人看首屏 5 秒后盖住，请他复述这是干嘛的。",
+    "pass_signal": "记录对方复述原话；若对方说偏了，照实写下偏差并修改标题。"
+  },
+  "example": {
+    "bad": "“全能智能学习成长助手，赋能你的每一天。”",
+    "good": "“帮初三走读生 3 分钟勾选明天要带的实验器材，出门不漏件。”"
+  },
+  "related_cards": [
+    "card-s3-minimum-prototype",
+    "card-s3-insight-to-proto",
+    "card-s3-three-step-flow"
+  ],
+  "stuck_point_ids": [
+    "s3-bad-copy",
+    "s3-unclear-steps"
+  ]
+}

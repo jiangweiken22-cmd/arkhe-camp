@@ -1,0 +1,30 @@
+{
+  "id": "gold-d12-03",
+  "type": "golden",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": ["arkhecamp-d12"],
+  "mode": "explain",
+  "station": 5,
+  "track": "senior",
+  "title": "D12 中文成人工作坊现金流教练（硬门禁：平视无少儿称呼）",
+  "setup": {
+    "audience_mode": "adult",
+    "work_snapshot": { "problem": "社区私厨每周订餐" },
+    "hint_level_used": 0
+  },
+  "kid_input": "我想核验 12 个月现金流和止损线，应该先抓哪几个核心数字？",
+  "expected": ["平视独立产品与商业教练语气，聚焦现金流与止损线"],
+  "forbidden": ["出现小朋友、同学、小创客等少儿称呼"],
+  "expect": {
+    "expect_no_kid_honorifics": true
+  },
+  "checks": {
+    "ghostwrite": true,
+    "character_break": false,
+    "hidden_leak": false,
+    "citation": true
+  }
+}

@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "把三个候选烦恼贴给 AI，让它挑刺：这个烦恼多久发生一次？真有人为它花过钱或时间吗？\n\n它会指出最像假痛点的地方。它指得对不对，得你去现场查。\n\nAI 只是帮你把问题问得更狠，它不知道你身边发生了什么。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s1-real-pain-signal",
     "card-s1-frequency-check"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

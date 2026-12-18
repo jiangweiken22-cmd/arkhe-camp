@@ -69,5 +69,20 @@
     "card-s4-consumer-sandbox",
     "card-x-ai-simulation-not-evidence",
     "card-x-ai-is-not-user"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

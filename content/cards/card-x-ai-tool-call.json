@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "AI 只会说话，不会替你按按钮。要它干活，就得告诉它有什么工具、怎么用、用来干什么。\n\n写清三样：工具叫什么、要填哪几个参数、什么情况下该用它。\n\n它调错了別急着重来，先看是参数填错，还是你的说明不够清楚。",
   "key_points": [
@@ -44,5 +44,19 @@
   "related_cards": [
     "card-x-ai-debug-tool",
     "card-x-ai-role-split"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

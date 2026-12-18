@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】传统软件上线后除非程序员改代码，否则犯一万次同样的错也不会自己长记性。前沿的“自进化智能体”学会了像顶尖学霸一样做复盘：每次任务卡壳，它把失败过程记进“反思错题本”，归纳原因、提出新版规则草案，并放进严苛的自动考卷库里做“改前 vs 改后”对照评测。\n\n【现实应用】连你现在用的源点少年工作台，后台就运行着这样一套人类在环的自进化飞轮——所有改动草案必须跑赢旧版考卷、不踩安全红线，并且最终由真人导师审核拍板，绝不放任 AI 自己偷偷改坏规矩。\n\n【你能做什么】给自己的项目建一本“3 行失败进化日志”：每次被同学用坏或答偏，记下现象、改一条规则、把该场景加进考卷，让作品周周变强！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-verifiable-rl",
     "card-x-vision-socratic-edu",
     "card-x-ai-overfit-parrot"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

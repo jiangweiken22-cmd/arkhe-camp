@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "愿景不是口号。口号让人记不住，画面让人记得住。\n\n用「让……不再……，而是……」写 30 字以内，写的是问题解决后，用户生活里变了的那一处。\n\n写完自己念一遍：里面有没有具体的人、具体的场景。没有就重写。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s1-why-now",
     "card-s6-one-minute-story"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W11"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

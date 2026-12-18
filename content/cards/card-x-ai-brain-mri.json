@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "以前大家都说大模型是“彻底看不透的黑箱”——你输入文字、它吐出答案，中间几十亿个参数到底在想什么没人知道。如今前沿研究开辟了“机械可解释性”方向，像神经科学家给大脑做核磁共振一样去解剖 AI。\n\n研究者发现，模型内部并不是一团乱麻，而是存在对应具体概念的“特征电路”：比如看到金门大桥、代码安全漏洞、诚实拒答或谄媚夸奖时，特定一组特征会同时亮起。甚至调高“金门大桥特征”的强度，模型聊什么都会联想到旧金山！\n\n这不仅帮科学家提前揪出欺骗和偏见回路，也提醒我们：不能只看 AI 表面嘴甜，要用多组反例探针测出它内部真正的行为倾向。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-ai-word-galaxy",
     "card-x-ai-attention-beam",
     "card-x-ai-three-trainings"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

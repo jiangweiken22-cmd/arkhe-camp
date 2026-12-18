@@ -111,5 +111,19 @@
       }
     ],
     "surprise": "我原来以为大家是不想吃，其实是起晚了来不及。"
-  }
+  },
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 45,
+  "age_tracks": [
+    "track_a"
+  ]
 }

@@ -71,5 +71,20 @@
   "related_cards": [
     "card-x-ai-token-chain",
     "card-x-ai-ground-or-admit"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

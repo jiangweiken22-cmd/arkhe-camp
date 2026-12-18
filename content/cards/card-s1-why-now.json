@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 3,
   "body_md": "很多老问题以前没解决，不是没人看见，是条件还没熟。找到最近一年发生的变化，机会才站得住。\n\n变化可以是三种：环境变了（新规定、新场景）、习惯变了（大家改用某个东西）、新工具把成本打下来了。\n\n写的时候要写出具体哪一年、什么事。「科技发达了」这种话不算变化。",
   "key_points": [
@@ -48,5 +48,19 @@
   "related_cards": [
     "card-s1-narrow-scope",
     "card-x-one-line-vision"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

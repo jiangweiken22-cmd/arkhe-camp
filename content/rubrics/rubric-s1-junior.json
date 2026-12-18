@@ -176,5 +176,19 @@
         "senior": "去除问题陈述中的预设方案，补齐现场观察证据"
       }
     }
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a"
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "id": "card-x-ai-local-vs-cloud-boundary",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "本地留存还是发云端",
+  "summary": "分清留在浏览器的本地数据与发往远端模型的数据，严禁把密钥和私密内容外发。",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "U4",
+  "event_ids": [
+    "07",
+    "10"
+  ],
+  "week_ids": [
+    "W6",
+    "W8"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "搭建原型时，数据流动有两条边界：本地边界（如浏览器 localStorage 离线保存）与云端边界（通过后端代理请求外部模型或数据库）。\n\n原始客户联系方式、真实财务凭证与 API 密钥只能留在受控后端或本地脱敏库，绝不能写进前端源码，也不能未经脱敏直接拼进外部模型请求。",
+  "key_points": [
+    "区分浏览器本地存储、自家后端数据库与第三方模型接口三层边界",
+    "API 密钥与管理员口令严禁出现在前端 HTML/JS 中",
+    "发往云端推理前执行字段裁剪与脱敏检查"
+  ],
+  "do_it": {
+    "text": "为你的原型画一张 3 行数据流向表：本地存什么、后端存什么、发模型传什么。",
+    "produces": "原型三层数据边界清单与风险排查项",
+    "tool": "造物台·写考卷",
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "用考卷检查原型源码与提示词，确认无明文密钥且无未脱敏个人字段外发。",
+    "pass_signal": "留有数据边界表与扫描记录；若检出越界字段或凭据，记录具体行号并清理。"
+  },
+  "example": {
+    "bad": "前端网页直接把用户手机号和 sk- 密钥拼进 fetch 发给外部接口。",
+    "good": "演示草稿存 localStorage，真实接口走后端代理，外发文本先做脱敏。"
+  },
+  "related_cards": [
+    "card-x-ai-pii-redaction",
+    "card-x-vibe-no-exposed-key",
+    "card-x-vibe-project-rules"
+  ],
+  "stuck_point_ids": [
+    "s3-ai-prompt-vague"
+  ]
+}

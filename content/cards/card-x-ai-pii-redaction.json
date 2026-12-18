@@ -1,0 +1,72 @@
+{
+  "id": "card-x-ai-pii-redaction",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "给真实数据打马赛克",
+  "summary": "把访谈或订单发给 AI 整理前，先替换姓名、手机号和住址等敏感信息。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "duration_minutes": 8,
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "找 AI 帮忙归类访谈原话时，很多人会直接整段粘贴聊天记录。一旦里面带有真实姓名、电话号码、家庭住址或学校班级，信息就会离开你的掌控。\n\n正确做法叫“脱敏”：把真名换成受访者 A、B，把手机号和门牌号删掉或改成占位符，再交给模型分析。保留真实经历细节，但绝不保留能反查到本人的身份线索。",
+  "key_points": [
+    "姓名、电话、住址、班级与账号必须先替换再输入 AI",
+    "脱敏后只留行为和原话，不影响洞察提炼",
+    "公开展示前再复查一遍截图和表格有没有漏网隐私"
+  ],
+  "do_it": {
+    "text": "挑 2 条访谈笔记，把人名、手机号和具体门牌替换成编号，再贴进工具做归类。",
+    "produces": "脱敏前后的对照检查清单与安全整理结果",
+    "tool": "造物台·拼提示词",
+    "minutes": 6
+  },
+  "check_it": {
+    "method": "data",
+    "text": "逐行扫描送给 AI 的文本，核对是否还残留姓名、电话或住址。",
+    "pass_signal": "留有脱敏前后对比记录；若仍查出 1 处敏感信息，标出并完成替换。"
+  },
+  "example": {
+    "bad": "把“张小明 138xxxx8899 住阳光小区3栋”整条发给 AI 总结。",
+    "good": "替换为“受访者A（初二通勤生）：每周忘带两次卡”后再请 AI 归类。"
+  },
+  "related_cards": [
+    "card-x-ai-data-minimization",
+    "card-x-ai-consent-before-record",
+    "card-s2-mom-test"
+  ],
+  "stuck_point_ids": [
+    "s2-no-quotes"
+  ]
+}

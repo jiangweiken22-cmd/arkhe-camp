@@ -20,7 +20,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 3,
   "body_md": "商业模式画布把生意拆成九格：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作与成本结构。\n\n新手最容易把九宫格写成作文比赛。严谨的做法是：每一格都标注「已有证据」还是「未验证猜想」。\n\n为最关键的两格写下证伪红线——遇到什么反馈就承认假设不成立并重改。",
   "key_points": [
@@ -50,5 +50,19 @@
   "related_cards": [
     "card-s5-who-pays",
     "card-s5-fixed-vs-variable"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W11"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

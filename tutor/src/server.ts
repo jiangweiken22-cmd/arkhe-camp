@@ -71,41 +71,65 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         }
       }
 
-      // D9/D10：Agentic RSI 自迭代引擎端点（支持导师/管理员鉴权或本地开发联调；兼容 /rsi/*、/api/tutor/rsi/*、/v1/tutor/rsi/*；严禁 kid 越权）
-      if (req.method === "GET" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/telemetry$/.test(pathname)) {
-        const maybeToken = extractBearerToken(req);
-        if (maybeToken) {
-          const authUser = await engine.pb.verifyUserToken(maybeToken);
-          if (!authUser) {
-            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
-          }
-          if (authUser.role === "kid") {
-            throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代遥测仅对导师与管理员开放");
-          }
-        }
-        const out = await buildRsiTelemetryAsync(cfg, engine.pb);
+      // D12：公开只读作品分享页（免登录查看）：GET (/api/tutor|/v1/tutor)?/portfolio-shares/:token
+      const publicShareMatch = /^(?:\/(?:api|v1)\/tutor)?\/portfolio-shares\/([^/]+)$/.exec(pathname);
+      if (req.method === "GET" && publicShareMatch) {
+        const shareToken = decodeURIComponent(publicShareMatch[1]);
+        const out = await engine.d6.handleGetPublicPortfolioShare(shareToken);
         sendJson(res, 200, out);
         return;
       }
 
-      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/harvest$/.test(pathname)) {
-        const maybeToken = extractBearerToken(req);
-        if (maybeToken) {
-          const authUser = await engine.pb.verifyUserToken(maybeToken);
-          if (!authUser) {
-            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+      // D12：ArkheOS 盲审回调接口（支持 ARKHEOS_API_TOKEN 或 mentor/admin Bearer 鉴权）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/bridge\/arkheos\/callback$/.test(pathname)) {
+        const headerToken = String(req.headers["x-arkheos-token"] || "").trim();
+        const bearer = extractBearerToken(req);
+        let authorized = Boolean(
+          cfg.arkheOsApiToken && (headerToken === cfg.arkheOsApiToken || bearer === cfg.arkheOsApiToken),
+        );
+        if (!authorized && bearer) {
+          const authUser = await engine.pb.verifyUserToken(bearer);
+          if (authUser && (authUser.role === "mentor" || authUser.role === "admin")) {
+            authorized = true;
           }
-          if (authUser.role === "kid") {
-            throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代引擎仅对导师与管理员开放");
-          }
+        }
+        if (!authorized) {
+          throw new TutorHttpError(401, "UNAUTHORIZED", "缺少有效的 ArkheOS 回调令牌或导师/管理员令牌");
         }
         const body = await readJsonBody(req);
-        const out = await harvestRsiSignalsAsync(body as never, { pb: engine.pb, cfg });
+        const out = await engine.d6.handleArkheOsCallback(body as never);
         sendJson(res, 200, out);
         return;
       }
 
-      // D11：造物台反黑盒代码透视镜（兼容 /build/explain-code、/api/tutor/build/explain-code、/v1/tutor/build/explain-code）
+      // D9/D10/D12：Agentic RSI 管理接口强制鉴权（未携带 Token 返 401，非 mentor/admin 返 403，彻底关闭匿名放行）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/rsi(?:\/.*)?$/.test(pathname)) {
+        const rsiToken = extractBearerToken(req);
+        if (!rsiToken) {
+          throw new TutorHttpError(401, "UNAUTHORIZED", "RSI 管理接口必须携带 PocketBase Bearer 令牌");
+        }
+        const authUser = await engine.pb.verifyUserToken(rsiToken);
+        if (!authUser) {
+          throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+        }
+        if (authUser.role !== "mentor" && authUser.role !== "admin") {
+          throw new TutorHttpError(403, "FORBIDDEN", "RSI 教研自迭代接口仅对导师（mentor）与管理员（admin）开放");
+        }
+        if (req.method === "GET" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/telemetry$/.test(pathname)) {
+          const out = await buildRsiTelemetryAsync(cfg, engine.pb);
+          sendJson(res, 200, out);
+          return;
+        }
+        if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/rsi\/harvest$/.test(pathname)) {
+          const body = await readJsonBody(req);
+          const out = await harvestRsiSignalsAsync(body as never, { pb: engine.pb, cfg });
+          sendJson(res, 200, out);
+          return;
+        }
+        throw new TutorHttpError(404, "NOT_FOUND", `未知 RSI 接口: ${req.method} ${pathname}`);
+      }
+
+      // D11/D12：造物台反黑盒代码透视镜（兼容 /build/explain-code、/api/tutor/build/explain-code、/v1/tutor/build/explain-code）
       if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/build\/explain-code$/.test(pathname)) {
         const maybeToken = extractBearerToken(req);
         let authUser = null;
@@ -117,6 +141,22 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         }
         const body = await readJsonBody(req);
         const out = await engine.d6.handleBuildExplainCode(authUser, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // D12：手绘草图真识图接口（兼容 /build/sketch-to-layout、/api/tutor/build/sketch-to-layout、/v1/tutor/build/sketch-to-layout）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/build\/sketch-to-layout$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        let authUser = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleBuildSketchToLayout(authUser, body as never);
         sendJson(res, 200, out);
         return;
       }
@@ -313,8 +353,8 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         if (!proj) {
           throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
         }
-        if (user.role === "kid" && proj.owner !== user.id) {
-          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他同学的项目");
+        if ((user.role === "kid" || user.role === "adult" || user.role === "parent") && proj.owner !== user.id) {
+          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他用户的项目");
         }
         const out = simulatePanel(validated);
         sendJson(res, 200, out);
@@ -327,10 +367,26 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         if (!proj) {
           throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
         }
-        if (user.role === "kid" && proj.owner !== user.id) {
-          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他同学的项目");
+        if ((user.role === "kid" || user.role === "adult" || user.role === "parent") && proj.owner !== user.id) {
+          throw new TutorHttpError(403, "FORBIDDEN", "无权访问其他用户的项目");
         }
         const out = calibratePanel(validated);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 16. D12：ArkheCamp ↔ ArkheOS 盲审交接接口（POST (/api/tutor|/v1/tutor)?/bridge/arkheos/handoff）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/bridge\/arkheos\/handoff$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleArkheOsHandoff(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 17. D12：创建公开只读作品分享链接（POST (/api/tutor|/v1/tutor)?/portfolio-shares）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/portfolio-shares$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleCreatePortfolioShare(user, body as never);
         sendJson(res, 200, out);
         return;
       }

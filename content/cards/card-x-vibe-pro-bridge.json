@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "在工作台造物台用单文件 HTML 跑通第 ①–④ 站验证，是速度最快的起步方式。但当项目需要多页面、多人协作或接真实后端时，就需要迈向专业工程工具链（如本地 IDE、Git 版本控制与终端 AI 编程助手）。\n\n过渡不是推倒重来，而是把你在造物台练熟的四件套原样带过去：微规格单变成需求文档（Spec），存档回退升级为 Git 分支与提交，人话代码导读变成代码评审（Diff Review），手动点测升级为自动化测试脚本。\n\n记住顺序：先在轻沙盒里把真需求验透，再进重工程；千万别在需求没验证前折腾一周环境配置。",
   "key_points": [
@@ -52,5 +52,19 @@
     "card-x-vibe-project-rules",
     "card-x-vibe-state-memory",
     "card-x-vision-agent-team"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

@@ -19,7 +19,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 3,
   "read_minutes": 2,
   "body_md": "小团队精力有限，最忌讳从零包办全部环节。关键合作就是画清边界：离用户痛点最近的核心体验自己掌握，印制、耗材、场地、拍摄等成熟环节优先向外借力。\n\n判断标准很实在：自己做要学多久、花多少试错成本？找校门口打印店、社团或小批供应商合作是不是更省时间更稳？\n\n别空写「找商家合作」，必须写清对方凭什么愿意帮你——直接付费、互换曝光，还是分工互惠。",
   "key_points": [
@@ -46,5 +46,19 @@
   "related_cards": [
     "card-s5-bmc-nine-boxes",
     "card-s5-supplier-inquiry"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

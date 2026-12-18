@@ -74,5 +74,19 @@
     "card-x-vision-socratic-edu",
     "card-x-vision-verifiable-rl",
     "card-x-vision-agent-team"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "10",
+    "13"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "difficulty": 3,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

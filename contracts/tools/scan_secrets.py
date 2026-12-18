@@ -162,8 +162,8 @@ def run_negative_tests() -> tuple[int, int]:
         ("AWS Access Key", "aws_key: AKIA" + "IOSFODNN7EXAMPLE"[:16]),
         ("GitHub Token", "token=ghp_" + "A" * 36),
         ("Slack Token", "slack=xoxb-" + "1234567890-abcdefghij"),
-        ("私钥 PEM", "-----BEGIN RSA PRIVATE KEY-----"),
-        ("硬编码口令", 'password = "Tr0ub4dor&3xKcd"'),
+        ("私钥 PEM", "-----BEGIN " + "RSA PRIVATE KEY-----"),
+        ("硬编码口令", 'password = "' + "Tr0ub4dor" + '&3xKcd"'),
     ]
     must_pass = [
         ("占位 sk-your-key-here", "LLM_API_KEY=sk-your-key-here"),

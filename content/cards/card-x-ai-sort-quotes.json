@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "把全部原话贴给 AI，让它按意思分组，能帮你看出自己没注意到的重复。\n\n但哪一组算洞察，AI 判断不了。它倾向于把说得漂亮的组分在一起，那不等于重要。\n\n分组后自己检查：每组至少来自两位受访者，删掉 AI 分错的句子，再对照量规“关键洞察”看这一组站不站得住。",
   "key_points": [
@@ -52,5 +52,19 @@
   ],
   "stuck_point_ids": [
     "s2-no-insight"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

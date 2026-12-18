@@ -69,5 +69,20 @@
     "card-s5-bmc-four-blocks",
     "card-s5-bmc-nine-boxes",
     "card-s5-who-pays"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W7",
+    "W9"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

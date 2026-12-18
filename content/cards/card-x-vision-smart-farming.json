@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】传统农田要靠老农逐行巡地，往往等整片叶子发黄才发现缺水或生虫。如今精准农业 AI 结合无人机和手机拍照，只要扫一眼叶片斑点、卷曲弧度和土壤干湿，就能提前几天定位哪块地生了什么病，还能指挥定点微量喷洒。\n\n【现实应用】许多生态农场借它把农药用量砍掉一大半、把灌溉用水省下三成以上，既保护土地水源，又让农民减少靠天吃饭的损失。\n\n【你能做什么】把精准农艺缩小到“教室绿植角或家庭阳台”：很多班级的盆栽总在假期旱死或被同学轮流浇涝！用看图模型拍叶片建一份“植物健康档案 + 轮值浇水防重复提醒卡”，立刻救活教室小花园。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-bio-acoustics",
     "card-x-ai-see-and-hear",
     "card-x-vision-ai-science"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

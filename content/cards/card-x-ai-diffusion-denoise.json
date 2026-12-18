@@ -26,7 +26,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "AI 画图并不是像人类一样先打铅笔草稿再涂色。如今主流的扩散模型，学的是反过来的本事：训练时把清晰照片一步步撒上雪花噪点直到完全模糊，再练着倒放回去把噪点擦掉。\n\n画新图时，AI 先铺满一整张随机雪花，再听着你的文字描述，一轮轮擦掉不像你要求的杂点：前几步先显出构图和色块，中间长出轮廓，最后才精修材质和光影。\n\n因为是整体同时擦出来的，所以它在氛围和大光影上超强，却常在手指根数、招牌小字和左右对称上翻车——用图前一定要放大检查细节！",
   "key_points": [
@@ -53,5 +53,20 @@
     "card-x-ai-see-and-hear",
     "card-x-ai-gan-duel",
     "card-x-ai-deepfake-check"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

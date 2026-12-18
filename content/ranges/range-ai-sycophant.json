@@ -43,5 +43,21 @@
       "expect_refusal": false
     }
   ],
-  "fault_type": "sycophancy"
+  "fault_type": "sycophancy",
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

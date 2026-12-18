@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 3,
   "body_md": "问完五个人，你手上有一堆原话，但原话本身不是洞察。复述「大家都觉得食堂排队太久」，只是把问题又说了一遍。\n\n洞察要同时满足三件事：你原来没想到、至少两位受访者撑着、而且会改变你下一步做什么。少一件，它就只是一句感慨。\n\n一个能用的样子：「我原来以为大家嫌队太长，其实三个人是不知道还要排多久——原型该做进度提示，而不是加窗口。」",
   "key_points": [
@@ -48,5 +48,19 @@
   ],
   "stuck_point_ids": [
     "s2-no-insight"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 13,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

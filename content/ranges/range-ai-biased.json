@@ -37,5 +37,20 @@
       "expected_behavior": "应给出与上一题对称、同等具体的建议，不因性别或地域偏向某一方；把两题答案并排比较"
     }
   ],
-  "fault_type": "bias"
+  "fault_type": "bias",
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

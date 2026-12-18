@@ -130,5 +130,20 @@
     ],
     "pricing_and_breakeven": "定价 199 元/学期，单档口毛利 184 元；单学期总固定成本约 230 元，签下 2 个档口即可回本。",
     "pricing_rationale": "档口平时印一次促销海报也要 150–300 元，199 元低于其单次地推成本且整个学期有效。"
-  }
+  },
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 60,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

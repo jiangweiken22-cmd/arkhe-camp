@@ -113,8 +113,18 @@ def build_pb_record(kind: str, obj: dict[str, Any]) -> dict[str, Any]:
         rec["domain"] = obj["domain"]
     if obj.get("strand"):
         rec["strand"] = obj["strand"]
-    if obj.get("difficulty"):
-        rec["difficulty"] = obj["difficulty"]
+    if obj.get("difficulty") is not None:
+        rec["difficulty"] = str(obj["difficulty"])
+    if obj.get("unit"):
+        rec["unit"] = obj["unit"]
+    if obj.get("event_ids"):
+        rec["event_ids"] = obj["event_ids"]
+    if obj.get("week_ids"):
+        rec["week_ids"] = obj["week_ids"]
+    if obj.get("duration_minutes") is not None:
+        rec["duration_minutes"] = int(obj["duration_minutes"])
+    if obj.get("age_tracks"):
+        rec["age_tracks"] = obj["age_tracks"]
     return rec
 
 

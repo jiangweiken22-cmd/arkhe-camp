@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】如今一个人就能用生成式 AI 协同做出概念分镜、配乐氛围、角色对白和互动网页，把过去需要十人小团队的独立叙事作品门槛降到了少年触手可及的高度。\n\n【现实应用】独立游戏作者、科普漫画团队和校园剧社正在探索“人机共创工作流”：人牢牢把控故事内核、角色真实情感和审美取舍，AI 负责快速铺出 5 种氛围草图与多分支对话试演。\n\n【你能做什么】挑一个你真心关心的主题（比如科普护眼、历史冷知识或校园环保选择），先手定 3 个关键选择分叉点，再用造物台·造原型做成一款真能点着玩的互动文字冒险或迷你绘本！",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-ancient-scripts",
     "card-x-vision-human-edge",
     "card-x-ai-diffusion-denoise"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

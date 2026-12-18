@@ -24,7 +24,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "超大模型虽然聪明，但运行起来费电、慢且贵，装不进手机和普通电脑。工程师怎样造出又小又聪明的模型？两大绝招是“知识蒸馏”与“量化瘦身”。\n\n蒸馏就像名师带徒弟：先让超大教师模型把难题的解题思路、各种候选答案的把握度全讲透，再让体积小十倍的学生模型专门临摹老师的“思考精华”，而不是盲目重读全网废话。\n\n量化则像把 10 位小数的精密账本四舍五入保留 2 位，体积极速缩小到原来的四分之一，速度翻倍，只损失极微小的精度。产品选型时，学会“难活找大模型、高频简单活交给蒸馏小模型”。",
   "key_points": [
@@ -51,5 +51,19 @@
     "card-x-vision-pocket-model",
     "card-x-ai-latency-cost",
     "card-x-vision-green-compute"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "答得空泛，多半是你问得太宽。「怎么做用户调研」只能给你教科书。\n\n换成三样东西再问：具体场景、具体对象、具体要求。把「怎么做调研」改成「我只问了 3 个同学，怎么问出不敷衍的话」。\n\n问得越具体，答得越像人话。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-x-ai-constraint-vs-vague",
     "card-x-ai-debug-format"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "id": "card-s4-four-week-retention",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "四周留存看真回头",
+  "summary": "首日尝鲜不算站稳，追踪同一批用户第 1 到第 4 周是否自己回头再用或复购。",
+  "domain": "market",
+  "strand": "main",
+  "stations": [
+    4,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "第一天很多人愿意捧场试用一次，但这只能证明你拉来了尝鲜，不能证明产品真的进入了他们的生活。真正区分玩具和刚需的尺子，是接下来连续 4 周的真实回头率。\n\n把同一批首批用户建一张 4 周追踪表：不靠你天天催，第 1、2、3、4 周分别还有几个人主动再用或再次下单？如果第 2 周掉到零，先别急着拉新，去问流失的人为什么停了。",
+  "key_points": [
+    "按同一批次用户连续追踪 4 周，区分尝鲜与真习惯",
+    "不催促下的主动复访或复购才是硬核留存信号",
+    "留存断崖下滑时，优先访谈流失用户而非盲目拉新"
+  ],
+  "do_it": {
+    "text": "为你已试用或成交的首批用户建一张 4 周留存记录表，约定每周固定一天核对回头人数。",
+    "produces": "首批用户 W1–W4 留存与流失原因追踪表",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "data",
+    "text": "记录至少 1 个周期的真实回头人数与 1 位未回头用户的原话原因。",
+    "pass_signal": "留有真实分子/分母与流失原话；无论留存高低均照实填写并写出下一步动作。"
+  },
+  "example": {
+    "bad": "只统计“累计 30 人试过”，没看第二天还有几个人在用。",
+    "good": "追踪首批 8 人：W1 6 人、W2 4 人、W3 3 人，访谈 2 位流失者发现提醒太频繁。"
+  },
+  "related_cards": [
+    "card-s4-referral-loop",
+    "card-s5-repeat-vs-oneoff",
+    "card-s4-friends-not-enough"
+  ],
+  "stuck_point_ids": [
+    "s4-only-praise"
+  ]
+}

@@ -144,7 +144,12 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "$ref": "common.schema.json#/$defs/stuck_point_id" }
-    }
+    },
+    "unit": { "$ref": "common.schema.json#/$defs/curriculum_unit" },
+    "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
+    "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" }
   },
   "if": {
     "anyOf": [

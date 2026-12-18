@@ -1,0 +1,69 @@
+{
+  "id": "card-s5-three-scenario-cashflow",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "12个月三情景现金流",
+  "summary": "用保守、基准、乐观三套假设推演 12 个月收支，重点看最低现金谷底而非只看乐观盈利。",
+  "domain": "business_plan",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "duration_minutes": 15,
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "body_md": "单张静态利润表容易掩盖断流风险：账面全年盈利，但如果前三个月先垫付货款和房租、回款慢两周，第 3 个月就会因现金耗尽停摆。\n\n把 12 个月拆成保守（销量打五折、回款延迟）、基准（按实测转化）和乐观三情景，逐月算清流入、流出与期末余额。真正决定生死的不是第 12 个月赚多少，而是保守情景下最低现金谷底你扛不扛得住。",
+  "key_points": [
+    "逐月算现金流入与流出，区分利润和手头可用现金",
+    "保守情景默认销量减半且成本上浮，测出最大资金缺口",
+    "盯紧最低现金谷底月份和首次单月现金打平月份"
+  ],
+  "do_it": {
+    "text": "按你的客单价、变动成本与固定开销，填入保守/基准/乐观三档 12 个月收支表。",
+    "produces": "含最低现金谷底与回本月份的三情景现金流简表",
+    "tool": null,
+    "minutes": 12
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查保守情景的最低现金余额是否超过你的可承受投入上限。",
+    "pass_signal": "给出三情景数字与最低余额月份；若保守情景穿破现金底线，写出降固定成本或缩批次方案。"
+  },
+  "example": {
+    "bad": "只按“每月卖 200 单”算了一笔乐观年利润，没算淡季备货垫资。",
+    "good": "列出保守 40 单/基准 90 单/乐观 150 单，发现保守第 2 月缺口 1800 元并改预售制。"
+  },
+  "related_cards": [
+    "card-s5-stop-loss-line",
+    "card-s5-fixed-vs-variable",
+    "card-s5-affordable-loss"
+  ],
+  "stuck_point_ids": [
+    "s5-mix-fixed-variable"
+  ]
+}

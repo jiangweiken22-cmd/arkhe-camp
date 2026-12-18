@@ -178,5 +178,19 @@
         "senior": "让下一步决定与试用证据保持一致，明确改动点"
       }
     }
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a"
   ]
 }

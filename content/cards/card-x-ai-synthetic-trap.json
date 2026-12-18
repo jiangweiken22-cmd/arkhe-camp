@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "你试过把一张纸连续复印十遍吗？每印一遍，字迹就糊一圈，细微笔锋全丢了。前沿研究证明，AI 也有一模一样的病，叫“模型坍缩”：如果新 AI 总是吃上一代 AI 自己编出来的文字和图片，鲜活独特的真实细节会越磨越平，最后只剩空洞重复的套话。\n\n做项目也是如此！如果你让 AI 自己编 5 份“假同学访谈”，再把假访谈喂给 AI 生成“产品点子”，再让 AI 给点子打高分——你其实在造一座空气城堡，离真实世界越来越远。\n\n越是 AI 泛滥的时代，你亲自跑去操场、食堂和家门口收集的一手真人原话，就越像新鲜水源一样珍贵。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-is-not-user",
     "card-x-ai-simulation-not-evidence",
     "card-x-vision-human-edge"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -233,5 +233,20 @@
         "senior": "对照预设通过门槛核查路由结论，并具体写出当前证据最弱的一环"
       }
     }
+  ],
+  "unit": "B3",
+  "event_ids": [
+    "08",
+    "09"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 3,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

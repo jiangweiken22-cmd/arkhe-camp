@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "如果只跟 AI 说“做个炫酷现代的网站”，它十有八九会吐出一张千篇一律的“廉价塑料模板”：刺眼蓝紫霓虹渐变、满屏发光阴影、七八个花哨图标挤在一起，根本看不出先点哪里。\n\n想让作品像专业工作室出品，给 AI 下四条视觉纪律：①干净底色加充足留白（暖纸白配深墨字最护眼）；②全屏只留 1 个高对比主按钮色，别让每个按钮都抢风头；③禁用浮夸彩虹渐变和乱飘动画；④一屏只讲一个核心焦点，信息按“大标题→短正文→次要标签”拉出明显字号差。\n\n克制和留白，才是最高级的设计感。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vibe-a11y-contrast",
     "card-x-vibe-mobile-thumb",
     "card-x-prototype-clarity"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W11"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

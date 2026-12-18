@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "一年碰上一次的倒霉事，不值得做产品。每周都在发生的麻烦，才值得花时间。\n\n给每个候选烦恼标两个数：一周大概发生几次、影响多少人。两个数都高的留下，一个高一个低的先放一放。\n\n数字要来自你自己的观察或问人，不能凭感觉填。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s1-trouble-hunt",
     "card-s1-real-pain-signal"
+  ],
+  "unit": "B1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

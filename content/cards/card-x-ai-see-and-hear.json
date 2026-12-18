@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "以前的 AI 只能读文字，现在的多模态 AI 既能看图也能听声音。它不是长了眼睛耳朵，而是把一张图切成很多小格子，把一段声音变成波纹图，再全部转成和文字同一种“数字坐标”。\n\n当图里的圆圈和文字里的“按钮”落在坐标地图的附近，它就能看懂你拍的草图、识别作业本上的字，或听出录音里的关键词。\n\n但照片模糊、光线太暗或背景太吵，数字坐标就会乱，它也会看走眼——所以给它看图听声，清晰的输入和事后核对一样重要。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-token-chain",
     "card-x-ai-sketch-to-ui",
     "card-x-vision-live-senses"
+  ],
+  "unit": "U2",
+  "event_ids": [
+    "03",
+    "04"
+  ],
+  "week_ids": [
+    "W3",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

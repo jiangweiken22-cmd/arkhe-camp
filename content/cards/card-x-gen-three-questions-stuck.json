@@ -1,0 +1,77 @@
+{
+  "id": "card-x-gen-three-questions-stuck",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "卡住先写三个具体问题",
+  "summary": "遇到难题先写“我试了什么、哪一步出错、我猜原因”，再向导师或 AI 求助。",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "duration_minutes": 7,
+  "unit": "G1",
+  "event_ids": [
+    "01",
+    "05",
+    "10"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "说一句“老师我不会”或“帮我修一下”，对方根本不知道你卡在思路、步骤还是证据，只能从头猜。\n\n下次卡住超过 5 分钟，先在草稿纸上写三行再求助：1）我刚才具体试了哪一步；2）实际看到的报错或卡点是什么；3）我自己猜最可能的原因是什么。常常写到第三行，你自己就已经找到突破口了。",
+  "key_points": [
+    "求助前先写清：已试步骤、真实卡点现象、自己的初步猜测",
+    "把模糊的“不会做”拆成一个可定位的小问题",
+    "带着三问求助，导师与 AI 给出的点拨会立刻精准三倍"
+  ],
+  "do_it": {
+    "text": "挑一个你今天最拿不准的任务，按“已试步骤/卡点现象/我的猜测”写满三行。",
+    "produces": "一张结构化三问求助卡片",
+    "tool": null,
+    "minutes": 5
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "带着这三行去问同伴或导师，看对方是否不用追问背景就能直接给建议。",
+    "pass_signal": "留有三行求助记录及对方反馈；若对方仍需补问背景，记下漏写的那一项。"
+  },
+  "example": {
+    "bad": "“老师，我第 ② 站做不出来，怎么办？”",
+    "good": "“我问了 2 位同学关于忘带作业，他们只说‘还行’；我猜是我问了‘你觉得好不好’，准备改成问上次忘带经过，这样改行吗？”"
+  },
+  "related_cards": [
+    "card-x-gen-retro-focus-block",
+    "card-s2-mom-test",
+    "card-s6-team-division-conflict"
+  ],
+  "stuck_point_ids": [
+    "s1-no-ideas"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "card-s5-stop-loss-line",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "先画止损线再投钱",
+  "summary": "在冷静期提前写明资金、时间与退单三条硬止损触发条件和对应撤退动作。",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    5,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "duration_minutes": 10,
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "13"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "投入越多时间和钱，人越容易舍不得停手，总想“再加一把劲就能翻盘”，结果把小试错拖成大亏损。\n\n止损线必须在开工前冷静写下，包含三项数字：最多亏多少钱、连续几周无真实成交或复购、退货/差评率超过多少。一旦触发任何一条，按事先约定的动作立刻缩减、转向或收尾，绝不临时讨价还价。",
+  "key_points": [
+    "开工前锁定资金上限、时间上限和质量退单上限",
+    "写清触发后的具体动作：暂停投放、退回访谈或清库收尾",
+    "把止损线给导师或同伴留底，避免陷入沉没成本"
+  ],
+  "do_it": {
+    "text": "写下你本项目的 3 条硬止损线（钱、周数、核心转化）以及每条触发后的具体动作。",
+    "produces": "3 条可核对的止损触发规则与撤退预案",
+    "tool": null,
+    "minutes": 8
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "把你的 3 条止损线拿给导师或合作者看，请对方指出有没有含糊不可测的表述。",
+    "pass_signal": "3 条规则均含明确数字和具体动作，并记录对方提出的至少 1 条核查意见。"
+  },
+  "example": {
+    "bad": "“如果实在做不下去就考虑换方向。”",
+    "good": "“累计净投入满 500 元或连续 3 周有效付费单 < 3 单，立即停止备货并退回第 ② 站重访。”"
+  },
+  "related_cards": [
+    "card-s5-affordable-loss",
+    "card-s5-three-scenario-cashflow",
+    "card-s4-when-to-loop"
+  ],
+  "stuck_point_ids": [
+    "s5-missing-costs"
+  ]
+}

@@ -313,5 +313,21 @@
       "curious": "咦，这个好像有点意思，你再说说？",
       "interested": "这个我倒是真想试试，什么时候能给我一个？"
     }
-  }
+  },
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ]
 }

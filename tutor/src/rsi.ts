@@ -335,7 +335,14 @@ export function validateRsiDraftAsset(
     ) {
       errs.push(`card.stations 非法`);
     }
-    if (draft.difficulty !== "intro" && draft.difficulty !== "advanced") {
+    const validDifficulty =
+      draft.difficulty === "intro" ||
+      draft.difficulty === "advanced" ||
+      (typeof draft.difficulty === "number" &&
+        Number.isInteger(draft.difficulty) &&
+        draft.difficulty >= 1 &&
+        draft.difficulty <= 5);
+    if (!validDifficulty) {
       errs.push(`card.difficulty 非法`);
     }
     if (

@@ -18,7 +18,7 @@
   "tracks": [
     "senior"
   ],
-  "difficulty": "advanced",
+  "difficulty": 4,
   "read_minutes": 2,
   "body_md": "账面算平了，不等于撑得住。销量砍半、成本涨三成，才是真实世界常给的题。\n\n把损益表贴给 AI，让它扮挑剔的会计，算这两种情况下回本线跑到哪儿。\n\n它算完，你拿计算器复核一遍。AI 会算错，尤其在百分比上。",
   "key_points": [
@@ -45,5 +45,19 @@
   "related_cards": [
     "card-s5-supplier-inquiry",
     "card-s5-fixed-vs-variable"
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
   ]
 }

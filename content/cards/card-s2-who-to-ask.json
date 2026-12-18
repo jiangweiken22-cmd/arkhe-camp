@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "你想研究「早上来不及吃早餐」这件事。同桌最容易问到，可他每天有人给他做早餐，问不出什么。容易问，不等于问对了人。\n\n那谁真的会遇到？赶早自习的学生、六点半就出门的上班族、送完孩子还要去开店的人。先列出这些人，再想怎么找到他们。\n\n同一个人群要写出一个你真能找到的对象。「赶早自习的学生」不是具体对象，「每天七点到校的学习委员小周」才是。",
   "key_points": [
@@ -50,5 +50,20 @@
   ],
   "stuck_point_ids": [
     "s2-who-to-ask"
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W3",
+    "W4"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

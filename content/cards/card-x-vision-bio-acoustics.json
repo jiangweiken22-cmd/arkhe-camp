@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】热带雨林和深海里很难架满摄像头，却到处回荡着声音！生物声学 AI 把野外录音转成频谱图，像识字一样分辨几百种珍稀鸟鸣、蛙叫甚至深海鲸歌的节奏规律，还能一秒听出偷伐电锯声。\n\n【现实应用】自然保护区把太阳能录音盒挂在树梢，AI 24 小时监听生态健康、追踪候鸟迁徙并第一时间报警制止盗猎，让护林员拥有了“顺风耳”。\n\n【你能做什么】你也可用身边的“声音线索”立项：记录校园角落不同时段的噪音分布、整理自然角小动物或家里宠物的发声日记，用语音转文字加 AI 整理成校园生态地图或静谧自习提醒工具。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-ai-see-and-hear",
     "card-x-vision-weather-earth",
     "card-x-vision-smart-farming"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

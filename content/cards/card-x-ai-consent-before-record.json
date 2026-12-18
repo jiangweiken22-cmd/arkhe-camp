@@ -1,0 +1,72 @@
+{
+  "id": "card-x-ai-consent-before-record",
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "录音拍照先征得同意",
+  "summary": "访谈录音或试用拍照前先用 10 秒说清用途、去向与拒绝权，尊重受访者。",
+  "domain": "ai",
+  "strand": "ai_thread",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "duration_minutes": 7,
+  "unit": "U4",
+  "event_ids": [
+    "03",
+    "08"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "body_md": "真实原话和试用照片是最宝贵的证据，但前提是对方知情且同意。偷偷录音或未经允许把别人正脸照放进展示稿，会立刻破坏信任。\n\n开始前花 10 秒说清三件事：记录只用于项目改进、不会公开真实姓名和正脸、对方随时可以要求停录或只用文字记。对方点头后再按录制键。",
+  "key_points": [
+    "录音拍照前先告知用途、展示范围与匿名方式",
+    "明确告知对方可以拒绝或随时叫停，改用纸笔记录",
+    "展示作品时对路人或受访者脸部与标识做遮挡"
+  ],
+  "do_it": {
+    "text": "写一段 30 字以内的开场知情同意口播词，并用语音转文字试念一遍检查是否自然。",
+    "produces": "30 字访谈前知情同意开场白",
+    "tool": "语音转文字",
+    "minutes": 5
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "在下次真实访谈或试用前先念出这段话，记录对方选择录音还是文字记录。",
+    "pass_signal": "留有对方明确同意或选择替代方式的实际记录，未出现未经告知直接录制。"
+  },
+  "example": {
+    "bad": "手机藏在桌下直接录音，事后把正脸照片贴上路演页。",
+    "good": "先说“我只记您刚才的建议、不写名字也不拍脸，方便我边听边记吗？”"
+  },
+  "related_cards": [
+    "card-x-ai-pii-redaction",
+    "card-s2-mom-test",
+    "card-s4-hands-off-test"
+  ],
+  "stuck_point_ids": [
+    "s2-who-to-ask"
+  ]
+}

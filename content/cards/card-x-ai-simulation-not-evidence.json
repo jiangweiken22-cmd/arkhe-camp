@@ -21,7 +21,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "练习场里的虚拟集市再热闹，里面每一位顾客都是 AI 算出来的角色，不是真会掏零花钱的真人。AI 夸你一百句“肯定买”，也顶不上真人当面一句“我不买”。\n\n所以工作台定了一条铁律：禁止把任何模拟对话和沙盘预测塞进量规证据库。拿 AI 的猜测当证据，就像拿自己画的纸币去结账。\n\n模拟真正的用处，是帮你提前练抗打击、抓出没想到的盲区。把 AI 挑出的阻力写成线下访谈问题，去拿真人的原话、真掏钱或 72 小时回执，才算真证据。",
   "key_points": [
@@ -48,5 +48,20 @@
     "card-s4-consumer-sandbox",
     "card-x-ai-is-not-user",
     "card-x-ai-find-holes"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W5",
+    "W7"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -44,7 +44,12 @@
       "items": { "$ref": "common.schema.json#/$defs/station" }
     },
     "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
-    "duration_minutes": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "unit": { "$ref": "common.schema.json#/$defs/curriculum_unit" },
+    "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
+    "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
     "range_id": { "$ref": "common.schema.json#/$defs/range_id" },
     "acts": {
       "type": "array",

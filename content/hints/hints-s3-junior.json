@@ -94,5 +94,19 @@
         "card-x-ai-test-and-fix"
       ]
     }
+  ],
+  "unit": "B2",
+  "event_ids": [
+    "03",
+    "05"
+  ],
+  "week_ids": [
+    "W5",
+    "W6"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a"
   ]
 }

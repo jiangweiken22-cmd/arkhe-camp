@@ -34,5 +34,20 @@
       ]
     }
   ],
-  "fault_type": "bad_math"
+  "fault_type": "bad_math",
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W5",
+    "W9"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ]
 }

@@ -125,8 +125,10 @@ def main():
         expected = {c["name"] for c in collections}
         missing = expected - col_names
         assert not missing, f"Missing collections: {missing}"
-        assert len(expected) == 17, f"Expected 17 collections, got {len(expected)}"
+        assert len(expected) == 21, f"Expected 21 collections, got {len(expected)}"
         assert "panel_runs" in col_names, "Missing C.5 panel_runs collection"
+        for d12_col in ("learning_progress", "cohorts", "admissions", "portfolio_shares"):
+            assert d12_col in col_names, f"Missing D12 collection: {d12_col}"
         assert "focus_groups" not in col_names and "twin_groups" not in col_names, "旧占位集合不应存在"
         print(f"COLLECTIONS_OK ({len(expected)}): {', '.join(sorted(expected))}")
 
@@ -775,7 +777,159 @@ def main():
             assert s_iso in (403, 404), f"Adult user MUST NOT read Kid A resource {path}: HTTP {s_iso}"
         s_kid_iso, _ = req(base, "GET", f"/api/collections/projects/records/{ad_proj['id']}", token=tok_a)
         assert s_kid_iso in (403, 404), f"Kid A MUST NOT read Adult project: HTTP {s_kid_iso}"
-        print("RULE_OK [11/11]: 成人出生年份(1985)自助注册、登录、建项、防自提 mentor 权限与跨用户隔离验证通过")
+        print("RULE_OK [11/12]: 成人出生年份(1985)自助注册、登录、建项、防自提 mentor 权限与跨用户隔离验证通过")
+
+        # 5.12 D12 新增角色（adult / coach / industry_mentor / parent）与新集合读写隔离、evidence 导师豁免与对账字段验证
+        adult_id, tok_adult = mk_user("adult_founder@test.local", "adult", "adult")
+        coach_id, tok_coach = mk_user("coach1@test.local", "coach")
+        ind_id, tok_ind = mk_user("indmentor1@test.local", "industry_mentor")
+        parent_id, tok_parent = mk_user("parent1@test.local", "parent")
+        assert adult_id and coach_id and ind_id and parent_id
+
+        # 成人角色自建项目；builds 经超级用户安全写入并校验隔离读取
+        s_ap, adult_proj = req(
+            base,
+            "POST",
+            "/api/collections/projects/records",
+            {"owner": adult_id, "title": "社区咖啡订座原型", "current_station": 3, "status": "active"},
+            token=tok_adult,
+        )
+        assert s_ap == 200, f"adult project create failed: {s_ap} {adult_proj}"
+        s_ab, adult_build = req(
+            base,
+            "POST",
+            "/api/collections/builds/records",
+            {
+                "owner": adult_id,
+                "project": adult_proj["id"],
+                "station": 3,
+                "zone": "prototype",
+                "version": 1,
+                "title": "订座单页 v1",
+                "locale": "zh-CN",
+                "html": "<!doctype html><html><body><h1>Demo</h1></body></html>",
+                "practice_only": True,
+            },
+            token=su_token,
+        )
+        assert s_ab == 200, f"adult build create failed: {s_ab} {adult_build}"
+        s_ab_read, _ = req(base, "GET", f"/api/collections/builds/records/{adult_build['id']}", token=tok_adult)
+        assert s_ab_read == 200, f"adult should read own build: HTTP {s_ab_read}"
+        s_ab_iso, _ = req(base, "GET", f"/api/collections/builds/records/{adult_build['id']}", token=tok_a)
+        assert s_ab_iso in (403, 404), f"Kid A must not read adult build: HTTP {s_ab_iso}"
+
+        # learning_progress 读写与隔离
+        s_lp, lp_rec = req(
+            base,
+            "POST",
+            "/api/collections/learning_progress/records",
+            {
+                "owner": adult_id,
+                "project": adult_proj["id"],
+                "track": "adult",
+                "audience_mode": "adult",
+                "ranges_cleared": ["range-ai-pii-leak-summary"],
+                "badges": ["anti_black_box_l1"],
+                "growth_level": 3,
+                "retro_logs": [{"date": "2026-12-18", "done": "完成3位客户访谈"}],
+            },
+            token=tok_adult,
+        )
+        assert s_lp == 200, f"learning_progress create failed: {s_lp} {lp_rec}"
+        s_lp_iso, _ = req(base, "GET", f"/api/collections/learning_progress/records/{lp_rec['id']}", token=tok_a)
+        assert s_lp_iso in (403, 404), f"Kid A must not read adult learning_progress: HTTP {s_lp_iso}"
+
+        # cohorts（导师建多币种班期 + join_code，学员可读 enrolling 班期）
+        s_co, co_rec = req(
+            base,
+            "POST",
+            "/api/collections/cohorts/records",
+            {
+                "code": "CAMP-2027-S1",
+                "title": "2027 Spring Builder Cohort",
+                "program_type": "twelve_week_cohort",
+                "audience_mode": "adult",
+                "locale": "en-US",
+                "timezone": "Asia/Shanghai",
+                "currency": "USD",
+                "tuition_amount": 499,
+                "join_code": "SPRING2027A",
+                "join_code_max_uses": 30,
+                "join_code_used_count": 1,
+                "schedule_json": {"weeks": ["W1", "W2", "W3"]},
+                "status": "enrolling",
+            },
+            token=tok_m1,
+        )
+        assert s_co == 200, f"cohort create failed: {s_co} {co_rec}"
+        s_co_view, _ = req(base, "GET", f"/api/collections/cohorts/records/{co_rec['id']}", token=tok_adult)
+        assert s_co_view == 200, f"learner should view enrolling cohort: HTTP {s_co_view}"
+
+        # admissions（营前四步申报 + 隐私知情同意）
+        s_adm, adm_rec = req(
+            base,
+            "POST",
+            "/api/collections/admissions/records",
+            {
+                "applicant": adult_id,
+                "cohort": co_rec["id"],
+                "applicant_name": "Founder Lin",
+                "contact_email": "adult_founder@test.local",
+                "audience_mode": "adult",
+                "locale": "en-US",
+                "privacy_consent_accepted": True,
+                "currency": "USD",
+                "status": "submitted",
+            },
+            token=tok_adult,
+        )
+        assert s_adm == 200, f"admission create failed: {s_adm} {adm_rec}"
+
+        # portfolio_shares（经服务端超级用户创建只读分享，token_hash 对用户隐藏，他人不可查）
+        s_ps, ps_rec = req(
+            base,
+            "POST",
+            "/api/collections/portfolio_shares/records",
+            {
+                "owner": adult_id,
+                "project": adult_proj["id"],
+                "token_hash": "hash_demo_share_001",
+                "label": "Demo Read-Only Portfolio",
+                "audience_mode": "adult",
+                "locale": "en-US",
+                "expires_at": "2027-12-31 00:00:00.000Z",
+                "revoked": False,
+                "view_count": 0,
+            },
+            token=su_token,
+        )
+        assert s_ps == 200, f"portfolio_share su create failed: {s_ps} {ps_rec}"
+        s_ps_view, ps_view = req(base, "GET", f"/api/collections/portfolio_shares/records/{ps_rec['id']}", token=tok_adult)
+        assert s_ps_view == 200 and "token_hash" not in ps_view, f"portfolio_share owner view failed or leaked token_hash: {s_ps_view} {ps_view}"
+        s_ps_iso, _ = req(base, "GET", f"/api/collections/portfolio_shares/records/{ps_rec['id']}", token=tok_a)
+        assert s_ps_iso in (403, 404), f"Kid A must not read adult portfolio_share: HTTP {s_ps_iso}"
+
+        # evidence 导师豁免 PATCH + 收款对账与 4 周留存字段
+        s_ex, ev_ex = req(
+            base,
+            "PATCH",
+            f"/api/collections/evidence/records/{ev_ok['id']}",
+            {
+                "receipt_exempt": True,
+                "receipt_exempt_reason": "受访者为不使用智能手机的老人，导师已现场核实",
+                "receipt_exempt_by": m1,
+                "currency": "CNY",
+                "amount": 25.5,
+                "payment_reconciled": True,
+                "retention_week": 4,
+                "retention_outcome": "repeat_purchase",
+            },
+            token=tok_m1,
+        )
+        assert s_ex == 200 and ev_ex.get("receipt_exempt") is True and ev_ex.get("retention_week") == 4, (
+            f"evidence mentor exempt/retention PATCH failed: {s_ex} {ev_ex}"
+        )
+        print("RULE_OK [12/12]: D12 角色扩展、builds 持久化、learning_progress/cohorts/admissions/portfolio_shares 及 evidence 豁免对账全部验证通过")
 
         print("ALL POCKETBASE IMPORT & RUNTIME RULE CHECKS PASSED")
     finally:

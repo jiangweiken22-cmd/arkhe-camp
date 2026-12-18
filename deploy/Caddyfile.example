@@ -1,0 +1,27 @@
+{$APP_DOMAIN:localhost} {
+	encode zstd gzip
+
+	# 1. PocketBase API 与管理台（挂载在 /pb 路径前缀）
+	handle_path /pb/* {
+		reverse_proxy pocketbase:8090
+	}
+
+	# 2. Tutor 服务接口（健康检查、讲解、陪练、造物台、回执、公开分享与桥接）
+	@tutor path /health /api/tutor/* /v1/tutor/* /api/mentor/* /receipts/* /portfolio-shares/* /bridge/* /build/* /rsi/*
+	handle @tutor {
+		reverse_proxy tutor:8787 {
+			flush_interval -1
+		}
+	}
+
+	# 3. 前端 SPA 静态资源与页面路由
+	handle {
+		reverse_proxy web:80
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

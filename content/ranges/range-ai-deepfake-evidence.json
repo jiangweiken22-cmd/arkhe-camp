@@ -51,5 +51,22 @@
         "标注"
       ]
     }
+  ],
+  "fault_type": "hallucination",
+  "unit": "U4",
+  "event_ids": [
+    "04",
+    "08"
+  ],
+  "week_ids": [
+    "W3",
+    "W7"
+  ],
+  "difficulty": 2,
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

@@ -25,7 +25,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "【前沿突破】乡镇卫生院和基层诊所常面临医生少、病人多的难题。医疗辅助 AI 正在当医生的“超级副驾驶”：帮着在影像片里标出疑似小结节、自动整理随访病历，还能把生涩的化验单指标翻译成老人听得懂的日常饮食与复查提醒。\n\n【现实应用】医院把它用在慢病随访和分诊预问诊上，省出更多时间让医生面对面倾听患者；同时全球医疗监管立下铁规——AI 绝不能替代执业医生直接确诊或开处方！\n\n【你能做什么】你可以做“有安全护栏的家庭健康小帮手”：比如帮爷爷奶奶做一张超大字“看病提问备忘卡”或“按时喝水测血压打卡页”，牢牢写死“任何不适必须找医生，绝不乱推荐吃药”。",
   "key_points": [
@@ -52,5 +52,20 @@
     "card-x-vision-bci-assist",
     "card-x-vision-live-senses",
     "card-x-ai-prompt-guard"
+  ],
+  "unit": "U1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

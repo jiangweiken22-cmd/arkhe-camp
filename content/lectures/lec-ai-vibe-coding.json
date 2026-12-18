@@ -74,5 +74,20 @@
     "card-x-vibe-small-steps",
     "card-x-vibe-explain-code",
     "card-x-vibe-project-rules"
+  ],
+  "unit": "U3",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W1",
+    "W5"
+  ],
+  "difficulty": 2,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }

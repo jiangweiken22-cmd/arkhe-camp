@@ -19,7 +19,7 @@
     "junior",
     "senior"
   ],
-  "difficulty": "intro",
+  "difficulty": 2,
   "read_minutes": 2,
   "body_md": "成本只告诉你最低能卖多少，不告诉你该卖多少。\n\n顾客心里有把尺子：他现在花多少钱、花多少时间解决同一件事。那个价就是你的锚。\n\n先查出两个替代品的价，再决定你比它贵在哪、便宜在哪。",
   "key_points": [
@@ -45,5 +45,20 @@
   "related_cards": [
     "card-s5-stall-ledger",
     "card-x-price-value-story"
+  ],
+  "unit": "B5",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
   ]
 }
