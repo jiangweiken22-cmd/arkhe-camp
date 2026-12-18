@@ -1,4 +1,5 @@
 pb_data/
+pb_migrations/
 *.log
 __pycache__/
 *.pyc
