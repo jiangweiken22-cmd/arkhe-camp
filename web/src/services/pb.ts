@@ -2086,6 +2086,35 @@ export async function exemptEvidenceReceiptOnPb(params: {
   return { updatedCount };
 }
 
+let collabRoomsCollectionAvailable: boolean | null = null;
+
+export async function syncCollabRoomMetadataToPb(params: {
+  roomId: string;
+  projectId: string;
+  projectTitle: string;
+  inviteCode?: string;
+}): Promise<boolean> {
+  if (!isPbAuthenticated() || collabRoomsCollectionAvailable === false) return false;
+  try {
+    await pb.collection('collab_rooms').create({
+      room_id: params.roomId,
+      project_id: params.projectId,
+      project_title: params.projectTitle,
+      invite_code: params.inviteCode || '',
+      max_team_members: 4,
+      last_active_at: new Date().toISOString(),
+    });
+    collabRoomsCollectionAvailable = true;
+    return true;
+  } catch (err) {
+    const { status } = extractPbStatusAndData(err);
+    if (status === 404) {
+      collabRoomsCollectionAvailable = false;
+    }
+    return false;
+  }
+}
+
 export function getLocaleHintLabel(): string {
   return getCurrentLocale();
 }

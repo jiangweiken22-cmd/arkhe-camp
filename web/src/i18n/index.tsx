@@ -215,3 +215,13 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 export function useI18n(): I18nContextValue {
   return useContext(I18nContext);
 }
+
+export const COLLAB_I18N_LABELS = {
+  whiteboard: { zh: '协同白板', en: 'Whiteboard' },
+  teamRoom: { zh: '小队会议', en: 'Team Room' },
+  joinVoice: { zh: '加入语音讨论', en: 'Join Voice' },
+  shareScreen: { zh: '共享屏幕', en: 'Share Screen' },
+  followMyView: { zh: '带大家看我这里', en: 'Follow My View' },
+  followMentor: { zh: '跟随老师视角', en: 'Follow Mentor' },
+  sendToBuildBench: { zh: '把白板草图送进造物台', en: 'Send Sketch to Build Bench' },
+} as const;

@@ -1,8 +1,9 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { computeStuckScore, type PreviewResponse, type StationNumber } from '@contracts/tutor-api';
 import { getStationConfig, type TrackConfig } from '@/config/tracks';
 import { useI18n } from '@/i18n';
 import { getTemplateById } from '@/data/contentRegistry';
+import { TUTOR_API_URL } from '@/services/pb';
 import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 
 const WorkbenchToolsDrawer = lazy(() =>
@@ -13,6 +14,12 @@ const SyllabusNavigatorDrawer = lazy(() =>
 );
 const TrackTransitionCard = lazy(() =>
   import('@/components/TrackTransitionCard').then((m) => ({ default: m.TrackTransitionCard })),
+);
+const CollabWhiteboardPanel = lazy(() =>
+  import('@/components/CollabWhiteboardPanel').then((m) => ({ default: m.CollabWhiteboardPanel })),
+);
+const CollabRoomDrawer = lazy(() =>
+  import('@/components/CollabRoomDrawer').then((m) => ({ default: m.CollabRoomDrawer })),
 );
 import type {
   BuildBenchZone,
@@ -37,6 +44,15 @@ import { isAiCoreCard, STATION_DUAL_CORE_MILESTONES } from '@/utils/dualCore';
 export interface WorkbenchPageProps {
   ownerId: string;
   kidName: string;
+  userRole?: 'mentor' | 'student' | 'adult';
+  initialCollabRoomId?: string | null;
+  initialCollabCode?: string | null;
+  onSendWhiteboardSketchToBuildBench?: (payload: {
+    base64: string;
+    dataUrl: string;
+    fileName: string;
+    roomId: string;
+  }) => void;
   project: ProjectRecord;
   trackConfig: TrackConfig;
   progressList: StationProgress[];
@@ -93,6 +109,10 @@ export interface WorkbenchPageProps {
 export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   ownerId,
   kidName,
+  userRole = 'student',
+  initialCollabRoomId = null,
+  initialCollabCode = null,
+  onSendWhiteboardSketchToBuildBench,
   project,
   trackConfig,
   progressList,
@@ -145,6 +165,66 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   const [metroViewMode, setMetroViewMode] = useState<'kid' | 'parent'>('kid');
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [prefillQuestion, setPrefillQuestion] = useState<string | null>(null);
+  const [activeCollabRoomId, setActiveCollabRoomId] = useState<string>(() => initialCollabRoomId || project.id);
+  const [activeCollabTitle, setActiveCollabTitle] = useState<string>(project.title);
+  const [whiteboardOpen, setWhiteboardOpen] = useState(false);
+  const [roomDrawerOpen, setRoomDrawerOpen] = useState<boolean>(() => Boolean(initialCollabRoomId || initialCollabCode));
+  const [collabOnlineCount, setCollabOnlineCount] = useState<number>(0);
+
+  useEffect(() => {
+    if (!initialCollabRoomId) {
+      setActiveCollabRoomId(project.id);
+      setActiveCollabTitle(project.title);
+    }
+  }, [project.id, project.title, initialCollabRoomId]);
+
+  useEffect(() => {
+    if (!initialCollabCode) return;
+    let cancelled = false;
+    fetch(`${TUTOR_API_URL}/api/tutor/collab/rooms/join`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: initialCollabCode.trim().toUpperCase(),
+        user_id: ownerId,
+        nickname: kidName,
+        role: userRole,
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { room_id?: string; project_title?: string; online_count?: number } | null) => {
+        if (cancelled || !data?.room_id) return;
+        setActiveCollabRoomId(data.room_id);
+        if (data.project_title) setActiveCollabTitle(data.project_title);
+        if (typeof data.online_count === 'number') setCollabOnlineCount(data.online_count);
+        setRoomDrawerOpen(true);
+      })
+      .catch(() => {
+        // ignore network hiccup on auto-join
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialCollabCode, ownerId, kidName, userRole]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${TUTOR_API_URL}/api/tutor/collab/rooms/${encodeURIComponent(activeCollabRoomId)}/state`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { online_count?: number; project_title?: string } | null) => {
+        if (cancelled || !data) return;
+        if (typeof data.online_count === 'number') setCollabOnlineCount(data.online_count);
+        if (data.project_title && activeCollabRoomId !== project.id) {
+          setActiveCollabTitle(data.project_title);
+        }
+      })
+      .catch(() => {
+        // ignore when tutor offline
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCollabRoomId, project.id]);
 
   const stationCfg = getStationConfig(trackConfig, currentStation);
   const template = getTemplateById(stationCfg.template_id);
@@ -161,6 +241,111 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   const aiVerifiedCount = aiStationCards.filter((c) => verifiedCardIds.has(c.id)).length;
   const bizVerifiedCount = bizStationCards.filter((c) => verifiedCardIds.has(c.id)).length;
   const stationMilestones = STATION_DUAL_CORE_MILESTONES[currentStation];
+
+  const collabEntryBarEl = (
+    <section
+      className="collab-entry-bar"
+      aria-label={tr('多人实时协同入口', 'Live Collaboration Controls')}
+      data-testid="collab-entry-bar"
+    >
+      <div className="collab-entry-meta">
+        <span className="collab-green-dot" aria-hidden="true" />
+        <strong className="small">{tr('小队实时协作', 'Live Team Collaboration')}</strong>
+        <span className="xs muted">
+          {tr(
+            `房间 ${activeCollabRoomId} · 支持多人白板、2–4 人共编与真人语音连麦`,
+            `Room ${activeCollabRoomId} · Multi-user whiteboard, 2–4 person team & live voice`,
+          )}
+        </span>
+      </div>
+      <div className="collab-entry-actions">
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          onClick={() => setWhiteboardOpen(true)}
+          data-testid="open-collab-whiteboard-btn"
+        >
+          <IconTool size={14} />
+          {tr('协同白板', 'Whiteboard')}
+        </button>
+        <button
+          type="button"
+          className="btn btn-ink btn-sm"
+          onClick={() => setRoomDrawerOpen(true)}
+          data-testid="open-collab-room-btn"
+        >
+          <IconChat size={14} />
+          {tr('小队会议', 'Team Room')}
+          <span className="collab-online-badge num" data-testid="collab-online-badge">
+            <span className="collab-green-dot is-inline" aria-hidden="true" />
+            {collabOnlineCount}
+          </span>
+        </button>
+      </div>
+    </section>
+  );
+
+  const collabModalsEl = (
+    <>
+      {whiteboardOpen && (
+        <Suspense
+          fallback={
+            <div className="collab-whiteboard-overlay">
+              <WarmPaperSkeleton label={tr('正在加载多人实时协同白板…', 'Loading Live Collaborative Whiteboard…')} />
+            </div>
+          }
+        >
+          <CollabWhiteboardPanel
+            roomId={activeCollabRoomId}
+            projectTitle={activeCollabTitle}
+            userId={ownerId}
+            userName={kidName}
+            userRole={userRole}
+            onClose={() => setWhiteboardOpen(false)}
+            onOnlineCountChange={setCollabOnlineCount}
+            onSendSketchToBuildBench={
+              onSendWhiteboardSketchToBuildBench
+                ? (payload) => {
+                    setWhiteboardOpen(false);
+                    onSendWhiteboardSketchToBuildBench(payload);
+                  }
+                : undefined
+            }
+          />
+        </Suspense>
+      )}
+      {roomDrawerOpen && (
+        <Suspense
+          fallback={
+            <div className="collab-drawer-backdrop">
+              <aside className="collab-drawer">
+                <WarmPaperSkeleton compact label={tr('正在连接小队讨论室…', 'Connecting Team Room…')} />
+              </aside>
+            </div>
+          }
+        >
+          <CollabRoomDrawer
+            roomId={activeCollabRoomId}
+            projectTitle={activeCollabTitle}
+            userId={ownerId}
+            userName={kidName}
+            userRole={userRole}
+            initialInviteCode={initialCollabCode}
+            onSwitchRoom={(newRoomId, newTitle) => {
+              setActiveCollabRoomId(newRoomId);
+              if (newTitle) setActiveCollabTitle(newTitle);
+            }}
+            onOnlineCountChange={setCollabOnlineCount}
+            onOpenWhiteboard={() => {
+              setRoomDrawerOpen(false);
+              setWhiteboardOpen(true);
+            }}
+            onClose={() => setRoomDrawerOpen(false)}
+          />
+        </Suspense>
+      )}
+    </>
+  );
 
   const dualCoreBannerEl = (
     <section
@@ -402,12 +587,14 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
         />
 
         <main className="single-col-main">
+          {collabEntryBarEl}
           {dualCoreBannerEl}
           {d12ToolbarsEl}
           {canvasEl}
         </main>
 
         {mentorEl}
+        {collabModalsEl}
 
         {fullMapOpen && (
           <div className="modal-backdrop" onClick={() => setFullMapOpen(false)}>
@@ -502,6 +689,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
 
       <main className="canvas-center">
         <div className="canvas-inner">
+          {collabEntryBarEl}
           {dualCoreBannerEl}
           {d12ToolbarsEl}
           {canvasEl}
@@ -509,6 +697,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       </main>
 
       {mentorEl}
+      {collabModalsEl}
 
       <nav className="mobile-tabbar" aria-label="手机端视图切换">
         <button

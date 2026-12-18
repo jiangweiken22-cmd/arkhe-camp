@@ -44,6 +44,13 @@ export interface BuildBenchPageProps {
   initialBuilds?: BuildVersionRecord[];
   initialZone?: BuildBenchZone;
   contextCard?: KnowledgeCardData | null;
+  incomingSketch?: {
+    base64: string;
+    dataUrl: string;
+    fileName: string;
+    roomId?: string;
+  } | null;
+  onIncomingSketchConsumed?: () => void;
   onBuildsChange?: (builds: BuildVersionRecord[]) => void;
   onMountBuildToStation3?: (build: BuildVersionRecord) => void;
 }
@@ -68,6 +75,8 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   initialBuilds = [],
   initialZone = 'prompt',
   contextCard = null,
+  incomingSketch = null,
+  onIncomingSketchConsumed,
   onBuildsChange,
   onMountBuildToStation3,
 }) => {
@@ -219,6 +228,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
     `做一个「${project.title}」单页互动登记板，能让同学匿名登记并勾选已认领。`,
   );
   const [sketchLayoutJson, setSketchLayoutJson] = useState<string>('');
+  const [incomingSketchPreviewUrl, setIncomingSketchPreviewUrl] = useState<string | null>(null);
   const [customHtmlDraft, setCustomHtmlDraft] = useState<string>('');
   const [showHtmlEditor, setShowHtmlEditor] = useState(false);
   const [protoError, setProtoError] = useState<string | null>(null);
@@ -295,6 +305,49 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       setBoxBreakerSolvedIds(updated.solvedIds);
     }
   };
+
+  useEffect(() => {
+    if (!incomingSketch) return;
+    let cancelled = false;
+    setZone('prototype');
+    setIncomingSketchPreviewUrl(incomingSketch.dataUrl);
+    setProtoError(null);
+    setProtoNotice(
+      tr(
+        `已接收协同白板草图「${incomingSketch.fileName}」，正在调用识图接口解析布局…`,
+        `Received whiteboard sketch "${incomingSketch.fileName}", parsing layout via vision API…`,
+      ),
+    );
+    void sketchToLayoutOnApi({
+      projectId: project.id,
+      projectTitle: project.title,
+      fileName: incomingSketch.fileName,
+      mimeType: 'image/png',
+      imageBase64: incomingSketch.base64,
+    }).then((res) => {
+      if (cancelled) return;
+      if (res.ok) {
+        setSketchLayoutJson(JSON.stringify(res.layout, null, 2));
+        setProtoNotice(
+          tr(
+            `白板草图「${incomingSketch.fileName}」已解析为布局 JSON，点击「生成单文件交互原型」即可生成！`,
+            `Whiteboard sketch "${incomingSketch.fileName}" parsed into layout JSON. Click Generate Prototype!`,
+          ),
+        );
+      } else {
+        setProtoNotice(
+          tr(
+            `已导入白板草图「${incomingSketch.fileName}」（当前未启用视觉大模型识图：${res.message}），可直接补充一句话说明并生成原型。`,
+            `Imported whiteboard sketch "${incomingSketch.fileName}" (vision model unavailable: ${res.message}). Describe your layout below to generate a prototype.`,
+          ),
+        );
+      }
+      onIncomingSketchConsumed?.();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [incomingSketch, project.id, project.title, tr, onIncomingSketchConsumed]);
 
   const handleSketchUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -848,6 +901,19 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                 {cfg.prototype_edit_mode === 'chat_only' ? ` / 上限 ${cfg.prototype_max_rounds} 轮` : ''}
               </span>
             </div>
+
+            {incomingSketchPreviewUrl && (
+              <div className="collab-imported-sketch-box" data-testid="buildbench-whiteboard-sketch-preview">
+                <img
+                  src={incomingSketchPreviewUrl}
+                  alt={tr('来自协同白板的草图预览', 'Imported whiteboard sketch preview')}
+                  className="collab-imported-sketch-img"
+                />
+                <div className="xs muted">
+                  {tr('已从多人协同白板导入草图 PNG', 'Imported PNG sketch from Live Whiteboard')}
+                </div>
+              </div>
+            )}
 
             <textarea
               className="field-textarea"

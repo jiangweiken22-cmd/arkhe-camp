@@ -130,6 +130,8 @@ function readInitialRoute(): {
   accountId: string;
   receiptToken: string | null;
   sharePortfolioToken: string | null;
+  collabRoomId: string | null;
+  collabCode: string | null;
 } {
   const pathMatch = window.location.pathname.match(/^\/receipt\/([^/]+)$/);
   const params = new URLSearchParams(window.location.search);
@@ -137,6 +139,8 @@ function readInitialRoute(): {
     ? decodeURIComponent(pathMatch[1])
     : params.get('receipt');
   const sharePortfolioToken = params.get('share_portfolio');
+  const collabRoomId = params.get('room');
+  const collabCode = params.get('code');
   const v = params.get('view');
   const view: AppView =
     v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' || v === 'ai-core'
@@ -145,7 +149,7 @@ function readInitialRoute(): {
         ? 'ai-core'
         : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
-  return { view, accountId, receiptToken, sharePortfolioToken };
+  return { view, accountId, receiptToken, sharePortfolioToken, collabRoomId, collabCode };
 }
 
 function decodePortfolioSharePayload(raw: string): Record<string, unknown> | null {
@@ -184,6 +188,12 @@ export const App: React.FC = () => {
   const [aiHubLab, setAiHubLab] = useState<'tokenizer' | 'attention' | 'embedding' | 'reasoning'>('tokenizer');
   const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
+  const [pendingWhiteboardSketch, setPendingWhiteboardSketch] = useState<{
+    base64: string;
+    dataUrl: string;
+    fileName: string;
+    roomId: string;
+  } | null>(null);
   const [buildsByProject, setBuildsByProject] = useState<Record<string, BuildVersionRecord[]>>({});
   const [twins, setTwins] = useState<RealPersonTwin[]>([]);
   const [predictions, setPredictions] = useState<PredictionRecord[]>([]);
@@ -924,6 +934,17 @@ export const App: React.FC = () => {
   const handleOpenBuildBench = (zone: BuildBenchZone, card?: KnowledgeCardData) => {
     setBuildZone(zone);
     setBuildContextCard(card ?? null);
+    setActiveView('build');
+  };
+
+  const handleSendWhiteboardSketchToBuildBench = (payload: {
+    base64: string;
+    dataUrl: string;
+    fileName: string;
+    roomId: string;
+  }) => {
+    setPendingWhiteboardSketch(payload);
+    setBuildZone('prototype');
     setActiveView('build');
   };
 
@@ -1855,6 +1876,16 @@ export const App: React.FC = () => {
               <WorkbenchPage
                 ownerId={kidProfileForWorkspace.id}
                 kidName={kidProfileForWorkspace.name}
+                userRole={
+                  activeUser.role === 'mentor' || activeUser.role === 'admin'
+                    ? 'mentor'
+                    : audienceMode === 'adult'
+                      ? 'adult'
+                      : 'student'
+                }
+                initialCollabRoomId={initRoute.collabRoomId}
+                initialCollabCode={initRoute.collabCode}
+                onSendWhiteboardSketchToBuildBench={handleSendWhiteboardSketchToBuildBench}
                 project={currentProject}
                 trackConfig={trackConfig}
                 progressList={currentProgressList}
@@ -1984,6 +2015,8 @@ export const App: React.FC = () => {
                 initialBuilds={buildsByProject[currentProject.id] ?? []}
                 initialZone={buildZone}
                 contextCard={buildContextCard}
+                incomingSketch={pendingWhiteboardSketch}
+                onIncomingSketchConsumed={() => setPendingWhiteboardSketch(null)}
                 onBuildsChange={(next) =>
                   setBuildsByProject((prev) => ({ ...prev, [currentProject.id]: next }))
                 }

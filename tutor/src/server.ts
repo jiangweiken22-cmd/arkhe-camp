@@ -1,10 +1,12 @@
 import crypto from "node:crypto";
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
+import path from "node:path";
 import type {
   StationNumber,
   TutorErrorCode,
   TutorErrorResponse,
 } from "../../contracts/tutor-api.js";
+import { CollabError, CollabHub, normalizeCollabRole } from "./collabHub.js";
 import type { RuntimeConfig } from "./config.js";
 import {
   calibratePanel,
@@ -18,7 +20,18 @@ import type { PbProject } from "./pb.js";
 import { buildRsiTelemetryAsync, harvestRsiSignalsAsync } from "./rsi.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
-  return http.createServer(async (req, res) => {
+  const collabStorageDir = process.env.COLLAB_STORAGE_DIR
+    ? path.resolve(process.env.COLLAB_STORAGE_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "collab-boards");
+  const collabHub = new CollabHub({
+    storageDir: collabStorageDir,
+    publicBaseUrl: cfg.publicBaseUrl,
+    livekitUrl: process.env.LIVEKIT_URL,
+    livekitApiKey: process.env.LIVEKIT_API_KEY,
+    livekitApiSecret: process.env.LIVEKIT_API_SECRET,
+  });
+
+  const server = http.createServer(async (req, res) => {
     const requestId = `req_${crypto.randomBytes(6).toString("hex")}`;
     setCorsHeaders(req, res, cfg.corsOrigin);
 
@@ -157,6 +170,84 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         }
         const body = await readJsonBody(req);
         const out = await engine.d6.handleBuildSketchToLayout(authUser, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // D13：多人实时协作白板、2-4 人小队邀请加入、房间状态与 LiveKit 扩展 Token
+      const collabInviteMatch = /^(?:\/(?:api|v1)\/tutor)?\/collab\/rooms\/([^/]+)\/invite$/.exec(pathname);
+      if (req.method === "POST" && collabInviteMatch) {
+        const maybeToken = extractBearerToken(req);
+        let authUser = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body = await readJsonBody(req);
+        const roomId = decodeURIComponent(collabInviteMatch[1]);
+        const reqOrigin = typeof req.headers.origin === "string" ? req.headers.origin : undefined;
+        const out = collabHub.createInvite({
+          roomId,
+          createdBy: authUser?.id || String(body.user_id || body.userId || "host"),
+          creatorName: authUser?.name || String(body.nickname || body.name || "Host"),
+          creatorRole: normalizeCollabRole(authUser?.role || (typeof body.role === "string" ? body.role : "student")),
+          projectTitle: typeof body.project_title === "string" ? body.project_title : typeof body.projectTitle === "string" ? body.projectTitle : undefined,
+          ttlMinutes: Number(body.ttl_minutes ?? body.ttlMinutes ?? 24 * 60),
+          oneTime: Boolean(body.one_time ?? body.oneTime ?? false),
+          requestOrigin: reqOrigin,
+        });
+        sendJson(res, 200, out);
+        return;
+      }
+
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/collab\/rooms\/join$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        let authUser = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body = await readJsonBody(req);
+        const out = collabHub.joinByInviteCode({
+          code: String(body.code || ""),
+          userId: authUser?.id || (typeof body.user_id === "string" ? body.user_id : typeof body.userId === "string" ? body.userId : undefined),
+          nickname: String(body.nickname || body.name || authUser?.name || ""),
+          role: typeof body.role === "string" ? body.role : authUser?.role,
+        });
+        sendJson(res, 200, out);
+        return;
+      }
+
+      const collabStateMatch = /^(?:\/(?:api|v1)\/tutor)?\/collab\/rooms\/([^/]+)\/state$/.exec(pathname);
+      if (req.method === "GET" && collabStateMatch) {
+        const roomId = decodeURIComponent(collabStateMatch[1]);
+        const out = collabHub.getRoomState(roomId);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      const collabLivekitMatch = /^(?:\/(?:api|v1)\/tutor)?\/collab\/rooms\/([^/]+)\/livekit-token$/.exec(pathname);
+      if (req.method === "POST" && collabLivekitMatch) {
+        const maybeToken = extractBearerToken(req);
+        let authUser = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body = await readJsonBody(req);
+        const roomId = decodeURIComponent(collabLivekitMatch[1]);
+        const out = collabHub.issueLiveKitToken({
+          roomId,
+          userId: authUser?.id || String(body.user_id || body.userId || "guest"),
+          name: authUser?.name || String(body.nickname || body.name || "Guest"),
+          role: normalizeCollabRole(authUser?.role || (typeof body.role === "string" ? body.role : "student")),
+        });
         sendJson(res, 200, out);
         return;
       }
@@ -398,17 +489,25 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         const status =
           err instanceof TutorHttpError
             ? err.httpStatus
-            : errBody.error.code === "MODEL_UNAVAILABLE"
-              ? 503
-              : errBody.error.code === "MODEL_OUTPUT_INVALID"
-                ? 502
-                : 500;
+            : err instanceof CollabError
+              ? err.httpStatus
+              : errBody.error.code === "MODEL_UNAVAILABLE"
+                ? 503
+                : errBody.error.code === "MODEL_OUTPUT_INVALID"
+                  ? 502
+                  : 500;
         sendJson(res, status, errBody);
       } else if (!res.writableEnded) {
         res.end();
       }
     }
   });
+
+  collabHub.attachToHttpServer(server);
+  server.on("close", () => {
+    collabHub.close();
+  });
+  return server;
 }
 
 function setCorsHeaders(req: IncomingMessage, res: ServerResponse, configuredOrigin: string): void {
@@ -469,6 +568,16 @@ function toErrorResponse(err: unknown, requestId: string): TutorErrorResponse {
         code: err.code,
         message: err.message,
         details: err.details,
+        request_id: requestId,
+      },
+    };
+  }
+  if (err instanceof CollabError) {
+    return {
+      error: {
+        code: (err.httpStatus === 404 ? "NOT_FOUND" : err.httpStatus === 409 ? "CONFLICT" : "VALIDATION_ERROR") as TutorErrorCode,
+        message: err.message,
+        details: { collab_code: err.code },
         request_id: requestId,
       },
     };

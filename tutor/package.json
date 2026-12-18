@@ -9,12 +9,18 @@
     "build": "tsc",
     "start": "node dist/tutor/src/index.js",
     "dev": "npm run build && node dist/tutor/src/index.js",
-    "test": "npm run eval:golden",
+    "test": "npm run eval:golden && node --test dist/tutor/src/collabHub.test.js",
+    "test:collab": "npm run build && node --test dist/tutor/src/collabHub.test.js",
     "eval:golden": "npm run build && node dist/tutor/src/eval-golden.js",
     "rsi:iterate": "npm run build && node dist/tutor/src/rsi-cli.js"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.2",
     "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "ws": "^8.23.3",
+    "yjs": "^13.6.33"
   }
 }
