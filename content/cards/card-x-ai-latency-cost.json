@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Smarter Thinking Costs Real Latency and Money",
+  "summary_en": "LLM calls burn real GPU compute by token count and reasoning depth—budget latency and API cost inside your unit economics.",
+  "body_en": "Treating API calls as free air destroys real margins. Longer prompts, deep reasoning traces, and media generation multiply both per-call cost and wait seconds. Budget compute like a pro: cache repeat answers, route routine checks to fast small models, and log per-user API spend in Station 5.",
+  "key_points_en": [
+    "Token volume and reasoning depth drive real dollar cost and latency",
+    "10–30 second slow-thinking delays hurt high-frequency UX",
+    "Include per-user API cost, caching, and rate caps in Station 5 ledgers"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

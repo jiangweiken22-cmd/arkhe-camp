@@ -87,5 +87,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "World Models, Spatial AI & Green Compute",
+  "summary_en": "3-act physical-world AI studio: see how spatial models learn gravity and occlusion, pre-simulate real layouts, and practice frugal green engineering.",
+  "body_en": "Act 1 introduces world models and 3D spatial understanding for physical robotics. Act 2 borrows 'pre-simulation' to plan real booth traffic and room layouts before building. Act 3 champions green AI: use simple signs or lightweight logic whenever heavy compute is overkill.",
+  "key_points_en": [
+    "World models predict physical cause-and-effect before taking action",
+    "Simulate real foot traffic and ergonomics before building physical setups",
+    "Choose lightweight, energy-frugal solutions whenever heavy models are unnecessary"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

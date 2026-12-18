@@ -46,7 +46,7 @@
     "card-s5-stall-ledger",
     "card-s5-fixed-vs-variable"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Catch Hidden Costs Before Scaling to 50 Units",
+  "summary_en": "Spare paper at home isn't free—scale your math to 50 units to expose printing, shipping, API calls, and defects.",
+  "body_en": "Home supplies feel free at quantity 1, yet at 50 units you must buy paper, ink, packaging, shipping, API tokens, and replacements for damaged pieces. Run your cost checklist at 50-unit volume so every hidden expense jumps out early.",
+  "key_points_en": [
+    "Home supplies have real replacement cost at scale",
+    "Model 50-unit volume to uncover hidden operational expenses",
+    "Waste, packaging, shipping, and API usage are the top leaks"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

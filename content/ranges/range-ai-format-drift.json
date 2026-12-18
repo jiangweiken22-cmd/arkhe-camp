@@ -54,5 +54,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Format-Drifting AI",
+  "summary_en": "Output shape changes every run. Lock down an explicit format card and sample output, then re-test consistency.",
+  "symptom_en": "Asked to 'list 3 items', it sometimes returns 5, adds extra intros, or collapses everything onto one messy line.",
+  "pass_rule_en": "At least 1 test catches inconsistent formatting; after locking strict format rules and an example, outputs match the exact template.",
+  "body_en": "Fault symptom: Asked to 'list 3 items', it sometimes returns 5, adds extra intros, or collapses everything onto one messy line. Fix goal: At least 1 test catches inconsistent formatting; after locking strict format rules and an example, outputs match the exact template.",
+  "key_points_en": [
+    "Fault type: format drift",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

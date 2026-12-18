@@ -128,5 +128,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 1 Hint Ladder (Track B / Adult)",
+  "summary_en": "Three-level scaffolds for narrowing broad macro topics, removing embedded solutions, sharpening Why Now, and proving real pain cost.",
+  "body_en": "Three-level scaffolds for narrowing broad macro topics, removing embedded solutions, sharpening Why Now, and proving real pain cost. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Narrowing oversized macro topics to actionable scope",
+    "Stripping disguised solutions out of the problem statement",
+    "Grounding Why Now in concrete current shifts",
+    "Proving real cost beyond casual complaints"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

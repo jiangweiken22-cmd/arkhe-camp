@@ -194,5 +194,23 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "The Curious Principal",
+  "summary_en": "Deliver a crisp 1-minute story and answer three practical campus questions with real proof.",
+  "skill_en": "Pitch your project clearly in 60 seconds and answer 3 warm yet grounded questions with evidence.",
+  "body_en": "A warm school principal who loves student makers yet always asks three down-to-earth questions: Did real classmates actually have this problem? Did anyone test it? Can it run safely on campus? Back every answer with real quotes and ledger numbers.",
+  "key_points_en": [
+    "Open with a vivid 1-sentence hook within the first 10 seconds",
+    "Show real quotes, prototype diffs, and honest unit costs",
+    "Answer campus practicality questions calmly and candidly"
+  ],
+  "public_profile_en": {
+    "one_liner": "Warm, encouraging principal who always probes real classmate need, testing, and school readiness.",
+    "opening_line": "Welcome, young maker! You have one minute on stage at our Maker Fair in front of teachers and classmates. Start whenever you're ready—I'll ask 3 quick questions after!",
+    "kid_goal": "Hook the principal in sentence one, tell your story in 60 seconds, and answer all 3 questions with real project evidence."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

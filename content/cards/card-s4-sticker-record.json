@@ -61,5 +61,17 @@
   "duration_minutes": 14,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Capture Honest Reactions with Three Stickers",
+  "summary_en": "Replace vague 'they liked it' notes by logging three stickers every trial: Liked, Confused, and Want to Keep Using.",
+  "body_en": "Make every test capture three clear boxes—Liked, Confused, and Would Use Again—plus one verbatim quote. The 'Confused' box matters most: people rarely volunteer confusion, so watch closely and ask gently where they paused.",
+  "key_points_en": [
+    "Log three required boxes every test: Liked, Confused, Want",
+    "Confused moments are gold—probe pauses gently",
+    "Attach one exact, unedited user quote every session"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

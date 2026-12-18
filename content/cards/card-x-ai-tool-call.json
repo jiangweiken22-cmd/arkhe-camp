@@ -58,5 +58,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Teach AI to Call Your Tools Cleanly",
+  "summary_en": "LLMs speak text—they cannot click buttons alone; specify Tool Name, Typed Parameters, and When-to-Use cleanly.",
+  "body_en": "To let an AI check data or compute accurately, hand it a crisp tool card declaring three things: exact tool name, required parameters, and trigger conditions. When calls fail, diagnose whether arguments were wrong or your spec was vague—never fake results.",
+  "key_points_en": [
+    "Every tool card defines Name, Parameters, and Trigger Conditions",
+    "Diagnose failures as bad parameters vs. unclear specifications",
+    "Never fabricate tool outputs when a call fails"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

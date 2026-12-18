@@ -65,5 +65,17 @@
   ],
   "stuck_point_ids": [
     "s3-ignore-insight"
-  ]
+  ],
+  "title_en": "Test Demand Honestly with a Waitlist Door",
+  "summary_en": "Before coding a heavy feature, put up a clear offer and signup button to count real clicks—then disclose beta status honestly.",
+  "body_en": "Verbal interest exaggerates demand, while clicking 'Reserve Early Access' beside clear pricing tests real intent. Stay 100% honest: immediately explain the feature is in beta prep, never collect fake payments, and measure clicks divided by total visitors.",
+  "key_points_en": [
+    "Measure real clicks or reservations instead of verbal nods",
+    "Always disclose beta status right after click—protect user trust",
+    "Track visitors vs. clicks to compute real intent conversion"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Turn a Paper Sketch Photo into a Working UI",
+  "summary_en": "Hard to describe layout in words? Draw boxes and buttons on paper, snap a photo for a vision model, then audit every button.",
+  "body_en": "When layout prose gets tangled, grab a marker, draw clear boxes and labels on paper, and feed the photo to a vision-capable model. Because models love improvising extra widgets, inspect the result side by side against your original sketch.",
+  "key_points_en": [
+    "Sketching beats long layout descriptions for clear UI structure",
+    "Vision models often improvise—expect extra or shifted buttons",
+    "Compare generated UI side-by-side against your paper sketch"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

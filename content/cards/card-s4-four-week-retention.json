@@ -68,5 +68,17 @@
   ],
   "stuck_point_ids": [
     "s4-only-praise"
-  ]
+  ],
+  "title_en": "Track Four-Week Retention to Spot Real Habits",
+  "summary_en": "Day-1 curiosity is easy; real demand means the exact same cohort keeps coming back across Weeks 1–4 without nagging.",
+  "body_en": "Trying something once proves curiosity, not staying power. Track your initial cohort across Weeks 1, 2, 3, and 4: how many return or reorder unprompted? If Week 2 drops to zero, pause acquisition and interview churned users immediately.",
+  "key_points_en": [
+    "Track the exact same user cohort across four consecutive weeks",
+    "Unprompted return or repeat purchase proves real value",
+    "When retention drops off a cliff, interview churned users before seeking new ones"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

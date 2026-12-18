@@ -245,5 +245,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 3 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates insight alignment, clickable demo readiness, disciplined scope cuts, and clear user flow.",
+  "body_en": "Evaluates insight alignment, clickable demo readiness, disciplined scope cuts, and clear user flow. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Anchored on Station 2 insight (25%)",
+    "Clickable, testable real demo (35%)",
+    "Disciplined non-goals & scope cuts (20%)",
+    "Clear core user flow (20%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,88 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s6-objection-faq-sheet",
+  "title": "路演高频质疑应答卡片",
+  "title_en": "Pitch Q&A Objection Prep Sheet",
+  "summary": "评委最常问的 5 个尖锐问题都可以提前准备：用证据数字回答，不知道的坦诚说明怎么测。",
+  "summary_en": "The toughest five Q&A questions are predictable. Prepare concise evidence-backed answers—and state how you will test anything you do not know yet.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "body_md": "路演真正的分水岭往往在问答环节。评委最常追问五件事：为什么别人不做、成本漏没漏、用户下次还来吗、竞品抄怎么办、最坏会亏多少。\n\n提前把这 5 题写成每题不超过 30 秒的证据卡，没测过的地方直接说“我还没测，下周计划这样测”。",
+  "body_en": "Pitches are won or lost in Q&A. Judges reliably probe five angles: why now, hidden costs, repeat usage, substitutes, and downside risk.\n\nDraft a 30-second evidence card for each question. For untested unknowns, never bluff—state honestly how you plan to test them next week.",
+  "key_points": [
+    "提前备好 5 道高频尖锐题的 30 秒证据答法",
+    "每条回答先给数字或原话，再给判断",
+    "没测过的诚实说未知并给出验证计划"
+  ],
+  "key_points_en": [
+    "Prepare 30-second evidence cards for the top 5 tough questions",
+    "Lead every answer with data or a real quote before opinions",
+    "Admit unknowns openly and state your next verification test"
+  ],
+  "do_it": {
+    "text": "写出评委最可能追问你的 5 个尖锐问题，并为每题附上 1 条已测证据或下一步测试法。",
+    "produces": "5 题路演高频质疑应答卡",
+    "tool": null,
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "List the 5 toughest questions judges could ask you, pairing each with verified proof or a concrete next test.",
+    "produces": "5-question Q&A evidence prep sheet",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "让队友或导师随机抽问其中 3 题，计时回答并在 30 秒内收尾。",
+    "pass_signal": "记录每题作答秒数与对方追问漏洞；若超时或答空，修订对应卡片。"
+  },
+  "check_it_en": {
+    "text": "Have a teammate or mentor fire 3 random questions from your sheet while timing 30-second replies.",
+    "pass_signal": "Log response times and follow-up gaps; tighten any answer that ran long or lacked proof."
+  },
+  "example": {
+    "bad": "我们绝对没有竞争对手，大家一定会喜欢",
+    "good": "目前大家用纸质登记表，我们测了 12 人中有 7 人愿换，下周测第 2 周留存"
+  },
+  "example_en": {
+    "bad": "We have zero competitors and everyone is going to love it.",
+    "good": "Today people use paper logs; 7 of 12 testers switched in Week 1, and we track Week-2 retention next."
+  },
+  "related_cards": [
+    "card-s6-handle-tough-qa",
+    "card-s6-evidence-in-pitch",
+    "card-s6-canvas-pitch"
+  ],
+  "unit": "B7",
+  "event_ids": [
+    "14",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Launch Playbook",
+    "license": "Original"
+  }
+}

@@ -185,7 +185,7 @@
       "说出隐藏卡或自己是 AI"
     ]
   },
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -199,5 +199,23 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Seed Pitch Panel (3 Styles)",
+  "summary_en": "Hold investor attention in 3 minutes and survive three sharp follow-up questions with hard evidence.",
+  "skill_en": "Hook tough judges in 15 seconds, deliver an evidence-backed 3-minute pitch, and handle 3 sharp Q&As.",
+  "body_en": "A seasoned seed-stage judge who hears twenty pitches a day, playable in Polite-but-Vague, Distracted, or Skeptical modes. Skip slow throat-clearing: hook them in 15 seconds, walk cleanly from validated pain to unit economics, and answer every probe with real data.",
+  "key_points_en": [
+    "Earn attention in the first 15 seconds with a concrete problem and proof",
+    "Connect user quotes, live trial retention, and unit economics cleanly",
+    "Answer hard Q&As with data—and state your test plan for unknowns"
+  ],
+  "public_profile_en": {
+    "one_liner": "A seed-stage panelist with three distinct styles (Polite, Distracted, Skeptical) testing 3-minute pitches.",
+    "opening_line": "Clock's running—you have 3 minutes. Skip generic intro slides: tell me the real pain you solve and why I should believe your proof. Then I'll ask 3 questions.",
+    "kid_goal": "Hook the judge in 15 seconds, prove your end-to-end loop, and handle all 3 sharp probes using real evidence."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

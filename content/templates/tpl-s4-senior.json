@@ -179,5 +179,20 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Live User Trials & Iteration Log",
+  "summary_en": "Set your pass threshold before testing, observe 5+ target users independently, log real stuck points, and justify every change.",
+  "intro_en": "Set your pass threshold before testing, observe 5+ target users independently, log real stuck points, and justify every change.",
+  "body_en": "Lock your pre-test hypothesis and pass bar, run 5+ hands-off user trials, document evidence-driven edits, and audit your weakest remaining proof.",
+  "key_points_en": [
+    "Validation Goal",
+    "Trials",
+    "Iterations",
+    "Route Decision",
+    "Weakest Link"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

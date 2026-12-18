@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-repro-bug-question",
+  "title": "高效求助：给复现步骤不喊坏了",
+  "title_en": "Ask Better Help Questions with Repro Steps",
+  "summary": "只说“报错了/不好用”别人没法帮；讲清你做了哪三步、本来想看到啥、实际看到啥。",
+  "summary_en": "Saying 'it broke' stalls everyone. Share the 3 steps you ran, what you expected, and what actually happened so help lands on the first reply.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "无论是问导师、队友还是问 AI，喊一句“怎么不管用啦”只会换来来回十句猜谜。\n\n高手的提问模板永远只有四行：① 我的目标是什么；② 我刚做了哪几步；③ 实际出现了什么结果/报错；④ 我已经试过哪种排障。",
+  "body_en": "Whether you ask a mentor, teammate, or AI, shouting 'it does not work!' triggers ten rounds of guessing.\n\nUse the 4-line debugging ask: (1) what you aimed to do, (2) exact steps taken, (3) actual output or error, and (4) what you already tried.",
+  "key_points": [
+    "求助先写复现步骤，不丢模糊情绪句",
+    "写清“预期结果 vs 实际结果”的差异",
+    "顺手说明已试过的方法，避免重复建议"
+  ],
+  "key_points_en": [
+    "Lead with reproducible steps instead of vague frustration",
+    "Contrast expected behavior against actual behavior",
+    "Share what you already tried to skip redundant advice"
+  ],
+  "do_it": {
+    "text": "挑一个最近卡住的原型或提示词问题，按 4 行求助模板写清并测试定位。",
+    "produces": "4 行结构化复现求助记录",
+    "tool": "造物台·拼提示词",
+    "minutes": 8
+  },
+  "do_it_en": {
+    "text": "Take a recent prototype or prompt glitch and write a 4-line reproducible help request to diagnose it.",
+    "produces": "4-line reproducible bug report",
+    "tool": "Build Bench · Prompt Blocks"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "对比模糊问法与 4 行复现问法各自收到的排障建议是否直击根因。",
+    "pass_signal": "记录两版提问得到的建议差异；若仍未定位，补充报错截图或输入样例。"
+  },
+  "check_it_en": {
+    "text": "Compare the fix suggestions from a vague ask vs. your 4-line repro ask.",
+    "pass_signal": "Log the difference in clarity; if the bug persists, attach exact sample input or error text."
+  },
+  "example": {
+    "bad": "我的网页按钮坏了，快来帮我修",
+    "good": "点击提交按钮后预期清空输入框并计数+1，实际数字没变且控制台报 undefined"
+  },
+  "example_en": {
+    "bad": "My submit button is broken, please fix it!",
+    "good": "Clicking Submit should increment count and clear input; instead count stays 0 and console throws TypeError."
+  },
+  "related_cards": [
+    "card-x-gen-three-questions-stuck",
+    "card-x-ai-test-and-fix",
+    "card-x-gen-why-how-what-if"
+  ],
+  "unit": "G1",
+  "event_ids": [
+    "05",
+    "06"
+  ],
+  "week_ids": [
+    "W4",
+    "W5"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp General Inquiry Framework",
+    "license": "Original"
+  }
+}

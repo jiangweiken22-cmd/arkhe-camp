@@ -67,5 +67,17 @@
   "stuck_point_ids": [
     "s3-bad-copy",
     "s3-unclear-steps"
-  ]
+  ],
+  "title_en": "State Your Value in One Clear Opening Line",
+  "summary_en": "Within 3 seconds, strangers should see who it's for, what pain it removes, and why it beats their current workaround.",
+  "body_en": "Put one concrete formula right at the top: 'Helps [specific group], during [exact moment], avoid [real hassle] by [simple action].' Delete generic filler like 'smart, seamless, all-in-one.' If a stranger can't paraphrase it in 5 seconds, tighten it.",
+  "key_points_en": [
+    "Name exact user, concrete moment, and tangible relief up top",
+    "Delete empty buzzwords like 'smart' or 'all-in-one'",
+    "Test whether a stranger grasps the promise in 5 seconds"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

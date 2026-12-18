@@ -193,5 +193,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 3 Rubric (Track A)",
+  "summary_en": "Evaluates alignment with Station 2 findings, tangible testable form, and a 3-step user walkthrough.",
+  "body_en": "Evaluates alignment with Station 2 findings, tangible testable form, and a 3-step user walkthrough. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Tied directly to Station 2 discovery (35%)",
+    "Tangible and ready for real testing (40%)",
+    "Clear 3-step usage explanation (25%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

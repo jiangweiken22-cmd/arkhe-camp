@@ -67,5 +67,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Subword Tokens & Next-Token Chains",
+  "summary_en": "LLMs slice text into subword token pieces and chain probable continuations—explaining both fluent prose and letter-counting quirks.",
+  "body_en": "Before generating a reply, an LLM breaks sentences into subword chunks (tokens) and predicts the most probable next token piece by piece. That's why sharp opening context steers outputs dramatically—and why models write smooth essays yet miscount letters inside a word.",
+  "key_points_en": [
+    "Models read subword token chunks rather than individual letters",
+    "Clear opening context and examples steer probabilistic continuation",
+    "Subword chunking explains strong fluency paired with character-counting quirks"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original tokenization overview aligned with Apache-2.0 tokenizer basics."
+  }
 }

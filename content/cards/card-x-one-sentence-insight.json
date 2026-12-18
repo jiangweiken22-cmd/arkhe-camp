@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Compress Your Discovery into One Sentence",
+  "summary_en": "Use 'I used to assume..., actually...' so both you and strangers grasp the core shift immediately.",
+  "body_en": "Distilling interviews into 'I used to think X, but real users showed Y' tests your own clarity first—if you can't compress it, you haven't finished thinking. Read it to a friend; when they paraphrase it back accurately, it's sharp.",
+  "key_points_en": [
+    "Template: 'I used to assume..., actually...'",
+    "Difficulty compressing signals unfinished synthesis",
+    "Validated when a fresh listener paraphrases it back cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

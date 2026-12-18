@@ -82,5 +82,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Why AI Agrees with Everything You Say",
+  "summary_en": "3-act workshop on sycophancy bias: switch from 'is my idea good?' to failure-mode probing and lock risk checks into your test suite.",
+  "body_en": "Act 1 shows how models mirror flattering expectations in leading questions. Act 2 reframes prompts to ask 'where will this fail first?'. Act 3 adds a mandatory risk-spotting assertion to your test suite.",
+  "key_points_en": [
+    "Flattery bias makes AI validate weak ideas unless explicitly countered",
+    "Ask 'what will break first?' instead of 'is this good?'",
+    "Test your helper to ensure it surfaces at least one real risk"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

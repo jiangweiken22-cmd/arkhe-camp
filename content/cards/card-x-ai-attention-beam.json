@@ -66,5 +66,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Self-Attention Spotlights Inside Long Sentences",
+  "summary_en": "Transformers shine weighted spotlights across sentences to figure out which noun each pronoun really refers to.",
+  "body_en": "Compare 'The backpack wouldn't fit in the drawer because it was too small' vs. 'too bulky.' Self-attention lets each word cast spotlights across the entire sentence so 'too bulky' links to 'backpack.' In your prompts, avoid vague pronouns—use crisp names and numbered sections to sharpen attention.",
+  "key_points_en": [
+    "Self-attention links distant words directly across a sentence",
+    "Multiple attention heads track grammar and meaning in parallel",
+    "Clear headings and explicit nouns prevent pronoun mix-ups"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original explanation inspired by Apache-2.0 Transformer self-attention lessons."
+  }
 }

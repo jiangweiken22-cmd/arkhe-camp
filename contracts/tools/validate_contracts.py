@@ -108,6 +108,56 @@ CURRICULUM_UNIT_RE = re.compile(r"^(U[1-6]|B[1-7]|G[1-4])$")
 EVENT_ID_RE = re.compile(r"^(0[1-9]|1[0-5])$")
 WEEK_ID_RE = re.compile(r"^W([1-9]|1[0-2])$")
 VALID_AGE_TRACKS = {"track_a", "track_b", "adult"}
+ALLOWED_OS_LICENSES = {"MIT", "Apache-2.0", "Original"}
+ASCII_LETTER_RE = re.compile(r"[A-Za-z]{2,}")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+FORBIDDEN_INTERNAL_TAGS_RE = re.compile(r"(AI教育出海|OPC辅助|跨境咨询|远程教学)")
+
+
+def has_bilingual_en_fields(obj: dict) -> bool:
+    t = obj.get("title_en")
+    s = obj.get("summary_en")
+    b = obj.get("body_en")
+    kp = obj.get("key_points_en")
+    has_title = isinstance(t, str) and bool(t.strip()) and bool(ASCII_LETTER_RE.search(t))
+    has_summary = isinstance(s, str) and bool(s.strip()) and bool(ASCII_LETTER_RE.search(s))
+    has_body = isinstance(b, str) and bool(b.strip()) and bool(ASCII_LETTER_RE.search(b))
+    has_kp = isinstance(kp, list) and len(kp) > 0 and all(isinstance(x, str) and bool(x.strip()) for x in kp)
+    return has_title and has_summary and (has_body or has_kp)
+
+
+def check_bilingual_and_compliance(obj: dict, require_all: bool = False) -> list[str]:
+    """D13: 校验中英双语字段、合法开源出处及文案红线。"""
+    errs = []
+    serialized = json.dumps(obj, ensure_ascii=False)
+    m_tag = FORBIDDEN_INTERNAL_TAGS_RE.search(serialized)
+    if m_tag:
+        errs.append(f"命中禁用的内部业务标签: {m_tag.group(0)!r}")
+
+    if "open_source_ref" in obj and obj["open_source_ref"] is not None:
+        ref = obj["open_source_ref"]
+        if not isinstance(ref, dict) or ref.get("license") not in ALLOWED_OS_LICENSES:
+            errs.append(f"open_source_ref.license 仅允许 MIT/Apache-2.0/Original，实际为 {ref!r}")
+
+    for en_key in ("title_en", "summary_en", "body_en"):
+        if en_key in obj and obj[en_key] is not None:
+            val = obj[en_key]
+            if not isinstance(val, str) or not val.strip() or not ASCII_LETTER_RE.search(val):
+                errs.append(f"{en_key} 必须为非空有效英文内容")
+            elif CJK_RE.search(val):
+                errs.append(f"{en_key} 不可混杂中文字符: {val[:40]!r}")
+
+    if "key_points_en" in obj and obj["key_points_en"] is not None:
+        kp = obj["key_points_en"]
+        if not isinstance(kp, list) or not kp or any(not isinstance(x, str) or not ASCII_LETTER_RE.search(x) for x in kp):
+            errs.append("key_points_en 必须为非空英文要点数组")
+        elif any(CJK_RE.search(x) for x in kp):
+            errs.append("key_points_en 不可混杂中文字符")
+
+    if require_all:
+        if not has_bilingual_en_fields(obj):
+            errs.append("strict-audit 要求包含完整英文双语字段（title_en + summary_en + body_en/key_points_en）")
+    return errs
 
 
 def check_curriculum_6d(obj: dict, require_all: bool = False) -> list[str]:
@@ -149,6 +199,7 @@ def semantic_checks(kind: str, obj: dict, strict_curriculum: bool = False) -> li
     errs = []
     if kind in ("card", "rubric", "template", "hints", "role", "lecture", "range"):
         errs.extend(check_curriculum_6d(obj, require_all=strict_curriculum))
+        errs.extend(check_bilingual_and_compliance(obj, require_all=strict_curriculum))
     if kind == "card":
         body = obj.get("body_md", "")
         non_ws = len(re.sub(r"\s", "", body))
@@ -419,6 +470,19 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
     c14["age_tracks"] = ["unknown_track"]
     cases.append(("D12_非法age_tracks值", "card", c14))
 
+    # 24-26. D13 双语契约、开源协议红线与内部标签红线
+    c15 = copy.deepcopy(base_card)
+    c15["open_source_ref"] = {"source": "non-commercial-book", "license": "CC-BY-NC-SA"}
+    cases.append(("D13_非商用开源协议拦截", "card", c15))
+
+    c16 = copy.deepcopy(base_card)
+    c16["title_en"] = "混杂中文 Title"
+    cases.append(("D13_英文标题混杂中文拦截", "card", c16))
+
+    c17 = copy.deepcopy(base_card)
+    c17["summary"] = "面向AI教育出海的商业卡"
+    cases.append(("D13_禁用内部业务标签拦截", "card", c17))
+
     passed = 0
     failures = []
     for name, kind, payload in cases:
@@ -548,12 +612,19 @@ def main():
         print(f"=== [只读交叉校验] {args.audit_dir} ===")
         all_files = sorted(args.audit_dir.rglob("*.json"))
         ok_cnt = 0
+        en_cnt = 0
         dir_diffs = []
         by_kind = {}
+        by_unit = {}
         for p in all_files:
             obj = json.loads(p.read_text(encoding="utf-8"))
             kind = detect_kind(obj)
             by_kind[kind] = by_kind.get(kind, 0) + 1
+            u = obj.get("unit")
+            if u:
+                by_unit[u] = by_unit.get(u, 0) + 1
+            if has_bilingual_en_fields(obj):
+                en_cnt += 1
             rel = p.relative_to(args.audit_dir)
             errs = validate_object(validators, obj, kind=kind, strict_curriculum=args.strict_audit)
             if errs:
@@ -562,7 +633,11 @@ def main():
             else:
                 ok_cnt += 1
                 print(f"  OK   {rel} ({kind})")
-        print(f"外部 content/ 只读交叉校验汇总：{ok_cnt}/{len(all_files)} 完全通过，{len(dir_diffs)} 存在契约差异；分布={by_kind}")
+        print(
+            f"外部 content/ 只读交叉校验汇总：{ok_cnt}/{len(all_files)} 完全通过，"
+            f"{len(dir_diffs)} 存在契约差异；has_en_fields={en_cnt}/{len(all_files)}；"
+            f"分布={by_kind}；单元={dict(sorted(by_unit.items()))}"
+        )
         if args.strict_audit and dir_diffs:
             hard_errors.extend(f"{n}: {e}" for n, es in dir_diffs for e in es)
 

@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "When to Loop Back to Station 2 or Station 3",
+  "summary_en": "Looping back saves time and money: usability snags loop to Station 3, while 'I don't even need this' loops to Station 2.",
+  "body_en": "Smart builders loop back early instead of polishing something nobody wants. If users want the outcome yet stumble over buttons, loop to Station 3 to simplify UX. If they don't care about the problem at all, loop to Station 2 to re-interview.",
+  "key_points_en": [
+    "Looping back is smart cost control, never failure",
+    "Usability friction → Station 3; lack of real need → Station 2",
+    "Listen to exact quotes: 'hard to use' vs. 'I wouldn't use it'"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

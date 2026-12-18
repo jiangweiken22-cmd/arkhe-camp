@@ -66,5 +66,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write Three Acceptance Tests Before Coding",
+  "summary_en": "Define 3 hard pass criteria upfront (Core Path, Edge Guard, Reload/Click Stability) so AI builds toward verifiable truth.",
+  "body_en": "Upgrade ad-hoc prompting to Eval-Driven Vibe Coding: attach 3 concrete tests to the bottom of your spec—(1) golden happy-path math, (2) empty/negative input guard, and (3) reload + triple-click stability—and require AI to verify all three after every change.",
+  "key_points_en": [
+    "Write concrete acceptance criteria before generating the first line of code",
+    "Cover core flow, bad-input guards, and reload/rapid-click stability",
+    "Re-run all three checks on every revision to block silent regressions"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

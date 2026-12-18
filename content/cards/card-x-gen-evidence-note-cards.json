@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-evidence-note-cards",
+  "title": "原话卡片笔记：分清事实与感想",
+  "title_en": "Evidence Note Cards: Separate Facts from Opinions",
+  "summary": "好笔记把“别人真实说的话/测到的数据”和“我自己的推测”分两栏写，绝不混成一锅粥。",
+  "summary_en": "Strong research notes keep observed facts and verbatim quotes in one column, and your personal interpretations in another—never blended together.",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    2,
+    4
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "很多访谈记录事后没法用，是因为当时随手写成了“他觉得很好用”——这其实是你的猜想，不是对方原话。\n\n把笔记纸对折：左栏只记原话、时间、次数等硬事实；右栏才写你的推断和下一步想法。这样任何时候都能回溯真相。",
+  "body_en": "Most notes fail later because we write 'she liked it'—an interpretation, not what actually happened.\n\nSplit every note card in two: Left column holds verbatim quotes, timestamps, and counts; Right column holds your interpretation and follow-up ideas. You can always audit your logic back to raw truth.",
+  "key_points": [
+    "左栏只写一字不改的原话和可数事实",
+    "右栏才写自己的解读和改进猜想",
+    "写洞察前先检查左栏有没有硬证据支撑"
+  ],
+  "key_points_en": [
+    "Left column: verbatim quotes and countable observations only",
+    "Right column: your interpretations and next hypotheses",
+    "Never promote a right-column guess without left-column proof"
+  ],
+  "do_it": {
+    "text": "挑 1 份你最近的调研或阅读记录，改写成“左事实/右推断”双栏卡片。",
+    "produces": "1 份双栏事实-推断分离笔记卡",
+    "tool": null,
+    "minutes": 8
+  },
+  "do_it_en": {
+    "text": "Rewrite 1 recent interview or reading note into a two-column Facts vs. Interpretations card.",
+    "produces": "One two-column Fact/Interpretation note card",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查左栏是否混入了“好像、我觉得、很满意”等主观形容词。",
+    "pass_signal": "左栏全部为原话或具体数字，主观解读已移入右栏；若有残留，当场挪列。"
+  },
+  "check_it_en": {
+    "text": "Audit your left column for subjective words like 'seemed', 'probably', or 'liked'.",
+    "pass_signal": "Left column contains only quotes and numbers; any interpretation has been moved right."
+  },
+  "example": {
+    "bad": "今天问了小明，他很喜欢我们的记词本，觉得挺方便",
+    "good": "左栏：小明原话“我每天坐公交看 5 分钟，但字太小看不清”；右栏：放大字号"
+  },
+  "example_en": {
+    "bad": "Asked Sam today—he really liked our vocab card app and found it handy.",
+    "good": "Left: 'I study 5 min on the bus, but the font is too tiny.' Right: test larger font size."
+  },
+  "related_cards": [
+    "card-s2-record-quotes",
+    "card-x-gen-active-paper-reading",
+    "card-x-gen-three-question-retro"
+  ],
+  "unit": "G4",
+  "event_ids": [
+    "03",
+    "07"
+  ],
+  "week_ids": [
+    "W2",
+    "W6"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Reflection & Study Methodology",
+    "license": "Original"
+  }
+}

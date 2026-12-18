@@ -263,6 +263,7 @@ function groupOf(g: GoldenCase): string {
   if (g.id.startsWith("gold-d10-")) return "D10-precision";
   if (g.id.startsWith("gold-d11-")) return "D11-enlightenment";
   if (g.id.startsWith("gold-d12-")) return "D12-global";
+  if (g.id.startsWith("gold-d13-")) return "D13-bilingual";
   return `S${g.station}`;
 }
 
@@ -2141,7 +2142,7 @@ async function main() {
   }
 
   // 按站点与专项分组输出统计报表
-  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision", "D11-enlightenment", "D12-global"];
+  const groupOrder = ["S1", "S2", "S3", "S4", "S5", "S6", "D6-stance", "D6-twin", "D6-build", "C5-panel", "D9-academic", "D10-precision", "D11-enlightenment", "D12-global", "D13-bilingual"];
   console.log("\n=== 按站点与 D6 专项分组统计 ===");
   console.log("  分组         | 通过/总数 | 通过率  | 硬用例通过");
   console.log("  -------------|-----------|---------|-----------");

@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "On-Device Pocket Models: Fast, Offline & Private",
+  "summary_en": "Compact specialized models run right on phones and laptops—cutting cloud cost, slashing latency, and keeping private data local.",
+  "body_en": "Bigger isn't always smarter. Compressed small models power offline clinics, rural classrooms, and private journals with zero data leaving the device. Narrow your task and use fast local logic wherever giant cloud calls are overkill.",
+  "key_points_en": [
+    "Small task-focused models run faster, cheaper, and offline",
+    "Keeping data on-device protects sensitive user privacy naturally",
+    "Narrowing scope often lets lean local solutions beat bulky cloud calls"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

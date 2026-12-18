@@ -68,5 +68,17 @@
   ],
   "stuck_point_ids": [
     "s2-no-quotes"
-  ]
+  ],
+  "title_en": "Anonymize Real User Data Before Prompting AI",
+  "summary_en": "Swap real names for coded IDs and delete phone numbers or home addresses before pasting notes into any AI tool.",
+  "body_en": "Pasting raw chat logs sends personal names, phone numbers, and school/home details outside your control. Redact first: replace names with User A/B and strip phones or addresses. Behavior and quotes stay intact while privacy stays safe.",
+  "key_points_en": [
+    "Replace real names, phones, addresses, and account IDs before AI input",
+    "Anonymized quotes keep 100% of insight value with zero privacy risk",
+    "Re-audit screenshots and tables for stray PII before public demos"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

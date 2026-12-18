@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Clinical Copilots: Assist Doctors, Never Replace Them",
+  "summary_en": "Medical AI helps organize intake notes and translate jargon into plain language—while diagnosis and prescriptions belong strictly to doctors.",
+  "body_en": "In busy clinics, AI copilots pre-screen scans and translate complex lab terms so doctors gain more face time with patients. Build safe family helpers—like large-print doctor-visit question cards or hydration trackers—with ironclad 'no diagnosis, no meds' boundaries.",
+  "key_points_en": [
+    "Medical AI excels at organization and plain-language summaries",
+    "Diagnosing illness or recommending drugs is a strict red line",
+    "Large-print clinic prep cards help elders safely and meaningfully"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

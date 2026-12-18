@@ -1,0 +1,92 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-active-paper-reading",
+  "title": "三遍读材料：先看结论图表再查法",
+  "title_en": "Three-Pass Reading for Technical Papers and Docs",
+  "summary": "读长资料别从头死磕；第一遍扫标题摘要图表，第二遍挑证据局限，第三遍才深挖方法细节。",
+  "summary_en": "Never grind through dense papers word-for-word from page one. Pass 1 scans title, summary, and charts; Pass 2 checks evidence and limits; Pass 3 dives into methods.",
+  "domain": "vision",
+  "strand": "main",
+  "stations": [
+    1,
+    2,
+    5
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "遇到行业报告、开源文档或科普论文，逐字硬啃十分钟就容易犯困。\n\n学会三遍高效读法：第一遍 3 分钟只看标题、小标题和核心图表，答清“它解决了啥”；第二遍盯住实验数据和局限性，看结论靠不靠谱；只有真的要复现时，才走第三遍拆细节。",
+  "body_en": "Reading technical reports or papers line-by-line from paragraph one drains energy fast.\n\nUse the 3-Pass method: Pass 1 (3 min) scans headings, summary, and figures to grasp the main claim. Pass 2 inspects data tables and limitations. Only run Pass 3 on details if you actually plan to build on it.",
+  "key_points": [
+    "第一遍 3 分钟先抓核心问题与图表结论",
+    "第二遍专门找数据样本和作者承认的局限",
+    "读完必须用自己的一句话复述收获"
+  ],
+  "key_points_en": [
+    "Pass 1 grabs the core claim and charts in 3 minutes",
+    "Pass 2 checks sample sizes and stated limitations",
+    "Close every read by summarizing the takeaway in your own words"
+  ],
+  "do_it": {
+    "text": "找 1 篇与你项目相关的行业文章或开源文档，按三遍法记下 3 行结构化读后卡。",
+    "produces": "3 行结构化阅读摘要卡（结论/证据/局限）",
+    "tool": null,
+    "minutes": 12
+  },
+  "do_it_en": {
+    "text": "Pick 1 article or open-source doc relevant to your project and write a 3-line summary card (Claim / Evidence / Limit).",
+    "produces": "3-line structured reading summary card",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "合上原文，看能不能只凭你的 3 行卡片讲清作者结论和 1 条局限。",
+    "pass_signal": "卡片同时包含结论、关键证据和 1 条局限；若漏掉局限，回原文末尾补查。"
+  },
+  "check_it_en": {
+    "text": "Close the source and see if your 3-line card lets you explain both the finding and 1 limitation.",
+    "pass_signal": "Confirm claim, evidence, and 1 limitation are all present; revisit the conclusion if limits are missing."
+  },
+  "example": {
+    "bad": "把 20 页资料从头抄了三页摘录，合上书还是说不清重点",
+    "good": "3 行卡片：结论=开源小模型能离线跑；证据=4GB 内存实测；局限=长文超 4k 易漏字"
+  },
+  "example_en": {
+    "bad": "Copying three pages of quotes and still unable to state the main takeaway.",
+    "good": "3-line card: Claim=compact model runs offline; Proof=4GB RAM test; Limit=accuracy drops past 4k tokens."
+  },
+  "related_cards": [
+    "card-x-gen-evidence-note-cards",
+    "card-x-gen-source-verify-question",
+    "card-x-gen-three-question-retro"
+  ],
+  "unit": "G4",
+  "event_ids": [
+    "02",
+    "10"
+  ],
+  "week_ids": [
+    "W2",
+    "W8"
+  ],
+  "duration_minutes": 14,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Reflection & Study Methodology",
+    "license": "Original"
+  }
+}

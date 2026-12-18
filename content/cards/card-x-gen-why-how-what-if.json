@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-why-how-what-if",
+  "title": "三问法：为什么/怎么发生/改啥",
+  "title_en": "The Three-Question Method: Why, How, What If",
+  "summary": "遇到新现象别急着下结论，连问三句：为什么这样、具体怎么发生、改掉一个条件会怎样。",
+  "summary_en": "Before jumping to conclusions, ask three sharp questions: why it happens, how it unfolds step by step, and what changes if we tweak one factor.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    1,
+    2
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "好提问不是随便问“好不好”，而是把一团模糊拆出因果链。\n\n用三问法打开任何课题：① 为什么这件事让人头疼？② 上一次发生时每一步是怎么走的？③ 如果只改其中一个步骤，结果会怎么变？",
+  "body_en": "Great questions do not ask 'is it good?'—they unpack cause and effect.\n\nUse the 3-Question Method on any topic: (1) Why does this hurt right now? (2) How did it unfold step by step last time? (3) What if we change just one variable?",
+  "key_points": [
+    "问“为什么”找根因，不只停在表面抱怨",
+    "问“怎么发生”还原真实步骤与卡点",
+    "问“如果改掉一点”长出可验证的新实验"
+  ],
+  "key_points_en": [
+    "Ask 'Why' to uncover root causes beyond surface complaints",
+    "Ask 'How' to trace exact steps and friction points",
+    "Ask 'What if' to spark a single testable experiment"
+  ],
+  "do_it": {
+    "text": "挑一个你正在观察的问题，按三问法写下 3 句具体追问放进草稿。",
+    "produces": "围绕当前项目的三问法问题清单",
+    "tool": null,
+    "minutes": 8
+  },
+  "do_it_en": {
+    "text": "Pick one problem you are exploring and write 3 concrete questions following Why / How / What If.",
+    "produces": "3-question inquiry list for your project",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "拿这 3 个问题问 1 位真实同学或家人，听对方是否讲出具体细节。",
+    "pass_signal": "记下对方回答的具体细节；如果对方只答“不知道”，改写那句太抽象的提问。"
+  },
+  "check_it_en": {
+    "text": "Ask a real peer or family member your 3 questions and note if they share concrete details.",
+    "pass_signal": "Record specific details shared; if any question gets a shrug, rewrite it to be more concrete."
+  },
+  "example": {
+    "bad": "你觉得整理书包麻烦吗？",
+    "good": "昨晚整理书包哪一步最费时？如果只改作业清单顺序会省几分钟？"
+  },
+  "example_en": {
+    "bad": "Do you think packing your backpack is annoying?",
+    "good": "Which step took longest when packing last night, and what if your checklist sorted items by class?"
+  },
+  "related_cards": [
+    "card-x-gen-three-questions-stuck",
+    "card-s2-follow-up",
+    "card-s1-trouble-hunt"
+  ],
+  "unit": "G1",
+  "event_ids": [
+    "01",
+    "02"
+  ],
+  "week_ids": [
+    "W1",
+    "W2"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp General Inquiry Framework",
+    "license": "Original"
+  }
+}

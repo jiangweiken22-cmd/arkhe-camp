@@ -46,7 +46,7 @@
     "card-x-opening-hook",
     "card-s6-evidence-in-pitch"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Tell Your Whole Project in One Crisp Minute",
+  "summary_en": "Skip feature manuals—thread 6 clean sentences covering Pain → Proof → Prototype → Iteration → Ledger → Next Step.",
+  "body_en": "A 60-second showcase has room for exactly six sentences: the real pain, who confirmed it, what prototype you built, what changed after testing, how the ledger works, and your next step. Cut long intros and rehearse with a voice memo to check your timer.",
+  "key_points_en": [
+    "Six-beat minute: Pain, Proof, Prototype, Iteration, Ledger, Next Step",
+    "Cut throat-clearing intros and feature lists",
+    "Record a 60-second audio rehearsal and time yourself honestly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -63,5 +63,17 @@
   ],
   "stuck_point_ids": [
     "s5-mix-fixed-variable"
-  ]
+  ],
+  "title_en": "Stress-Test Slow-Season Cashflow with AI",
+  "summary_en": "Inject 'sales cut in half + 30-day payout delay' into a structured prompt to spot the exact month cash runs dry.",
+  "body_en": "Use a structured prompt with starting cash, monthly fixed costs, unit variable costs, and payout lag to print month-by-month equations under severe stress (50% lower sales, +15% cost). Circle the first negative-cash month and verify it by hand.",
+  "key_points_en": [
+    "Model explicit stress shocks: half sales, +15% costs, delayed payouts",
+    "Require explicit Opening + Inflow - Outflow = Closing equations",
+    "Re-check critical cash-trough months by hand or spreadsheet"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

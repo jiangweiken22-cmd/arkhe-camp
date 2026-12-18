@@ -112,5 +112,21 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Minimum Clickable Prototype (Demo)",
+  "summary_en": "Build the smallest real demo testing your top Station 2 insight, and explicitly list what you chose NOT to build.",
+  "intro_en": "Build the smallest real demo testing your top Station 2 insight, and explicitly list what you chose NOT to build.",
+  "body_en": "Anchor the demo on one core insight, link a working prototype or key screens, trace the primary user flow, and declare explicit non-goals and trade-offs.",
+  "key_points_en": [
+    "Target Insight",
+    "Demo Link",
+    "Demo Screenshots",
+    "Core Flow",
+    "Not Doing",
+    "Build Notes"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

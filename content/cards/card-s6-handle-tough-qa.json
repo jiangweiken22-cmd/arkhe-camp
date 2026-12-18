@@ -46,7 +46,7 @@
     "card-s6-evidence-in-pitch",
     "card-s4-set-pass-bar"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How to Handle Tough Judge Q&A Without Bluffing",
+  "summary_en": "Never invent numbers when stumped: own the boundary honestly, show what you did verify, and state your next test.",
+  "body_en": "Making up stats under pressure is the fastest way to lose trust—experienced judges spot bluffs in three follow-ups. Use the calm 3-step reply: (1) acknowledge what you haven't tested yet, (2) share what you did verify, and (3) state exactly how you'll test the gap next.",
+  "key_points_en": [
+    "Never bluff—judges detect invented data within seconds",
+    "Three-step reply: admit boundary → share verified proof → state next test",
+    "Honest boundaries earn respect; faking certainty destroys it"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-prompt-eval-harness",
+  "title": "提示词回归评测集与版本门禁",
+  "title_en": "Prompt Regression Evals & Release Gates",
+  "summary": "改一行提示词可能修好 A 题却弄坏 B 题；建立 10 题固定黄金考卷，每次改动自动回归验收。",
+  "summary_en": "Tweaking one prompt line often fixes Case A while quietly breaking Case B. Maintain a fixed 10-case golden eval suite as your release gate.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 2,
+  "body_md": "凭感觉聊两句觉得“新版变聪明了”，是 AI 产品翻车的最大根源。因为模型输出存在随机性，局部优化极易引入隐性退化。\n\n把上线前最怕踩的坑写成固定黄金评测集：正常高频题 + 边界空输入 + 越界拒答题 + 注入攻击题。任何提示词或模型升级，必须跑过全套门禁才允许发布。",
+  "body_en": "Vibe-checking two replies and declaring 'v2 feels smarter' is the #1 cause of silent AI regressions. Stochastic outputs hide breakages unless tested systematically.\n\nEncode your must-not-fail scenarios into a fixed golden suite: core tasks, empty inputs, out-of-scope refusals, and prompt-injection traps. Ship only when the full gate passes.",
+  "key_points": [
+    "用固定黄金考卷替代“聊两句凭感觉验收”",
+    "考卷覆盖常规题、边界题、拒答题和对抗题",
+    "记录每次版本迭代的通过率变化曲线"
+  ],
+  "key_points_en": [
+    "Replace ad-hoc vibe checks with a fixed golden evaluation suite",
+    "Cover happy paths, edge inputs, refusals, and adversarial traps",
+    "Track pass-rate diffs across every prompt or model version"
+  ],
+  "do_it": {
+    "text": "在造物台写考卷区建立一套含 5 道分类测试题的黄金考卷，并对比 v1 与 v2 通过率。",
+    "produces": "5 题黄金考卷及 v1/v2 回归通过率对比",
+    "tool": "造物台·写考卷",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Build a 5-case categorized golden suite in Test Suite and benchmark v1 vs. v2 pass rates.",
+    "produces": "5-case golden eval suite and v1/v2 pass-rate diff",
+    "tool": "Build Bench · Test Suite"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "统计 v1 与 v2 在同一份考卷上的通过数，检查是否存在旧题退化。",
+    "pass_signal": "留有逐题通过对比表；若 v2 修好新题却弄坏旧题，照实回滚或继续调优。"
+  },
+  "check_it_en": {
+    "text": "Compare per-case pass/fail results between v1 and v2 to catch silent regressions.",
+    "pass_signal": "Save the per-case diff; if v2 broke a previously passing case, roll back or patch before shipping."
+  },
+  "example": {
+    "bad": "改完提示词自己试问了一句正常问题，直接上线给客户用",
+    "good": "跑过 10 道含拒答和注入的黄金集，确认通过率从 7/10 升到 10/10 才发布"
+  },
+  "example_en": {
+    "bad": "Editing a prompt, testing one friendly question, and pushing straight to users.",
+    "good": "Running 10 golden tests (including refusals & injection) and shipping only when score rises from 7/10 to 10/10."
+  },
+  "related_cards": [
+    "card-x-adult-rag-eval-grounding",
+    "card-x-ai-test-and-fix",
+    "card-x-adult-react-tool-loop"
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "10",
+    "11"
+  ],
+  "week_ids": [
+    "W8",
+    "W9"
+  ],
+  "duration_minutes": 17,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original evaluation workflow inspired by Apache-2.0 LLM evaluation & fine-tuning modules."
+  }
+}

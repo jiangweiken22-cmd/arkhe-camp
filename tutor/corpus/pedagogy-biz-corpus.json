@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "updated_at": "2026-12-18",
-  "description": "源点工作台 D12 双核并列（AI 四支柱 × 商业与教研四支柱）权威知识语料库（8 大支柱 / 142 条）",
+  "description": "源点工作台 D13 双核并列中英双语权威知识语料库（8 大支柱 / 150 条，覆盖 B4/B7/G1–G4 与成人高阶实战）",
   "pillars": [
     "open_tutor_systems",
     "ai_literacy_training",
@@ -5096,6 +5096,343 @@
       "counter_case": "某演示原型在未接入视觉模型时硬返回写死的“保温杯/校服”假识别结果，误导使用者以为真识别成功并引发严重信任崩塌。",
       "socratic_question": "如果工具看不清你画的草图或模型暂时连不上，你希望它老实告诉你，还是随便猜一个假结果应付过去？",
       "source_citation": "Amodei, D. et al. (2016). Concrete Problems in AI Safety; PRIMM Code Comprehension Framework (Sentance et al., 2019)."
+    },
+    {
+      "id": "corpus-d13-react-mcp-01",
+      "pillar": "vibe_agentic_engineering",
+      "title": "ReAct 思考-行动-观察循环与 MCP 最小权限工具编排（ReAct & MCP Orchestration）",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "react_loop",
+        "mcp",
+        "multi_agent",
+        "tool_use",
+        "adult_builder",
+        "bilingual"
+      ],
+      "keywords": [
+        "ReAct",
+        "Tool-Use",
+        "MCP",
+        "多智能体",
+        "工具编排",
+        "死循环",
+        "权限分层",
+        "react loop",
+        "tool calling",
+        "multi-agent",
+        "least privilege",
+        "max steps",
+        "agent orchestration"
+      ],
+      "theory_anchor": "ReAct（Thought → Action → Observation）与 Model Context Protocol（MCP）工程范式要求智能体通过带 Schema 的外部工具核验事实，以最小权限切分只读/写入操作，并强制最大步数与失败降级闸门。",
+      "junior_guidance": "让小助手干活时分成先想、再查工具、再看结果三步，写清工具名字和最多试几次，出错就停下来找人帮忙。",
+      "senior_guidance": "用 ReAct 循环替代空想回答，按 MCP 最小权限原则隔离只读查询与写入动作，为每个工具设定清晰 Schema、最大步数上限及超时降级考题（参考 huggingface/agents-course Apache-2.0 与 microsoft/ai-agents-for-beginners MIT）。",
+      "counter_case": "某自动化 Agent 在库存接口超时后无上限重试 20 次并自行编造库存数字，触发误下单事故。",
+      "socratic_question": "如果外部工具突然超时或返回空值，你的智能体会在第几步停下并诚实交给人处理？",
+      "source_citation": "Yao, S. et al. (2023). ReAct (ICLR 2023); huggingface/agents-course (Apache-2.0); microsoft/ai-agents-for-beginners (MIT)."
+    },
+    {
+      "id": "corpus-d13-rag-eval-02",
+      "pillar": "vibe_agentic_engineering",
+      "title": "RAG 双层评测：召回率与生成忠实度防幻觉（RAG Recall & Faithfulness Evals）",
+      "stations": [
+        3,
+        4
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "rag",
+        "chunking",
+        "citation",
+        "eval_harness",
+        "anti_hallucination",
+        "bilingual"
+      ],
+      "keywords": [
+        "RAG",
+        "召回率",
+        "忠实度",
+        "切片",
+        "出处编号",
+        "防幻觉",
+        "跨块串话",
+        "retrieval recall",
+        "faithfulness",
+        "rag evaluation",
+        "chunking",
+        "hallucination",
+        "citations",
+        "out-of-corpus"
+      ],
+      "theory_anchor": "生产级 RAG 调试必须将“检索召回（是否取回正确段落）”与“生成忠实度（是否严格按段落作答且不串块编造）”分层评测，并以库外拒答题锁定防幻觉底线。",
+      "junior_guidance": "给小助手开卷查笔记时，先检查它有没有翻到对的那一页，再检查它是不是只照着笔记回答、没写就说不知道。",
+      "senior_guidance": "按语义小节与适度重叠切片并附带出处标签，分别评测 Top-K 召回命中率、跨产品防串话与库外拒答率（参考 microsoft/generative-ai-for-beginners MIT 与 huggingface/llm-course Apache-2.0）。",
+      "counter_case": "团队未区分检索失败与生成跑偏，盲目升级昂贵模型却未修复截断主语的切片脚本，导致条款张冠李戴依旧发生。",
+      "socratic_question": "当知识库答错一题时，你先确认了是“根本没召回对的段落”，还是“段落对了但模型自己脑补了”？",
+      "source_citation": "Lewis, P. et al. (2020). Retrieval-Augmented Generation (NeurIPS); microsoft/generative-ai-for-beginners (MIT); huggingface/llm-course (Apache-2.0)."
+    },
+    {
+      "id": "corpus-d13-micrograd-03",
+      "pillar": "ai_literacy_training",
+      "title": "反黑盒标量计算图与反向传播梯度直觉（Micrograd & Gradient Intuition）",
+      "stations": [
+        3
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "micrograd",
+        "backprop",
+        "gradient",
+        "anti_black_box",
+        "first_principles",
+        "bilingual"
+      ],
+      "keywords": [
+        "micrograd",
+        "梯度",
+        "反向传播",
+        "计算图",
+        "学习率",
+        "损失函数",
+        "反黑盒",
+        "gradient",
+        "backpropagation",
+        "loss function",
+        "learning rate",
+        "autograd",
+        "neural net"
+      ],
+      "theory_anchor": "以极简标量自动微分计算图（karpathy/micrograd, MIT）拆解前向预测、损失函数与链式法则反向传播，可迅速消除对深度神经网络的神秘黑盒感。",
+      "junior_guidance": "AI 变聪明不是靠魔法，而是算一次误差、往错得更小的方向挪一小步，一次次调整出来的。",
+      "senior_guidance": "通过单步标量前向计算、平方误差与链式法则求导，直观看懂梯度方向、学习率过大的震荡以及过拟合本质（参考 karpathy/micrograd MIT）。",
+      "counter_case": "学习者未理解梯度步长与泛化边界，调参时盲目加大步长或照搬考题进训练集，造成严重震荡与过拟合。",
+      "socratic_question": "如果把学习率调大十倍，权重沿负梯度迈出一步后误差一定会变小吗？为什么？",
+      "source_citation": "Karpathy, A. (2020). micrograd: A tiny scalar-valued autograd engine (MIT License, github.com/karpathy/micrograd)."
+    },
+    {
+      "id": "corpus-d13-unit-econ-pricing-04",
+      "pillar": "biz_mgmt_theory",
+      "title": "成本定价安全垫、三档锚定与单客回本周期（B4 Cost, Pricing & Unit Economics）",
+      "stations": [
+        5
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "unit_economics",
+        "pricing",
+        "margin_buffer",
+        "cac_payback",
+        "b4",
+        "bilingual"
+      ],
+      "keywords": [
+        "毛利垫",
+        "损耗",
+        "三档定价",
+        "单客经济",
+        "回本周期",
+        "订阅",
+        "买断",
+        "定价锚点",
+        "margin buffer",
+        "tier pricing",
+        "unit economics",
+        "cac payback",
+        "pricing anchor",
+        "subscription"
+      ],
+      "theory_anchor": "稳健定价需兼顾三层事实：含 15% 损耗与退换的安全成本底线、基于真实替代品的三档价值锚定、以及覆盖真实获客工时与算力成本的单客回本周期（Payback）。",
+      "junior_guidance": "算小摊成本时多留一点做坏或退货的备用钱，定价前先去看看别人平时花多少钱买类似的东西。",
+      "senior_guidance": "将损耗退换缓冲、API 算力费、支付手续费与交付工时全部计入变动成本，用三档真实交付差异替代单一报价，并拿获客成本上浮 50% 压力测试回本周期。",
+      "counter_case": "某项目按纸面材料 4 元卖 5 元以为稳赚，未算 10% 损毁率与包装运费，卖完 50 单反而倒亏。",
+      "socratic_question": "如果每做 10 份就有 1 份损坏或退单，再算上你的获客花费，现在的定价还留得下安全垫吗？",
+      "source_citation": "Nagle, T. & Müller, G. (2018). The Strategy and Tactics of Pricing; Osterwalder, A. (2010). Business Model Generation."
+    },
+    {
+      "id": "corpus-d13-pitch-demo-launch-05",
+      "pillar": "biz_mgmt_theory",
+      "title": "发布日防翻车演练、创刊号与证据化路演答辩（B7 Pitch & Demo Day Launch）",
+      "stations": [
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "pitch",
+        "demo_day",
+        "issue_zero",
+        "qa_prep",
+        "b7",
+        "bilingual"
+      ],
+      "keywords": [
+        "发布日",
+        "创刊号",
+        "离线录屏",
+        "高频质疑",
+        "路演答辩",
+        "证据卡片",
+        "demo day",
+        "issue zero",
+        "pitch qa",
+        "rehearsal",
+        "offline backup",
+        "launch brief",
+        "objection prep"
+      ],
+      "theory_anchor": "高质量项目发布以可复核证据为核心：准备离线备用演示消除现场断网风险，用创刊号呈现问题→迭代→原话回执闭环，并提前以 30 秒证据卡片覆盖评委 5 大高频追问。",
+      "junior_guidance": "上台前用秒表练两遍、录好 20 秒备用演示视频，把真人原话和小摊数字摆出来，答不上来的大方说下周怎么测。",
+      "senior_guidance": "发布前完成计时彩排、离线演示兜底与 5 题 30 秒证据应答卡，把前五站真实原话、v1→v2 对比和单客账本收进一页创刊号，对未测项坦诚给出下一步验证法。",
+      "counter_case": "某小组路演依赖不稳定公网演示，上台断网冷场一分钟且被追问留存时临场编造数字，直接失去信任。",
+      "socratic_question": "如果发布会现场突然断网，且评委第一个问题就问“第 2 周还有人用吗”，你手边哪份证据能在 30 秒内接住？",
+      "source_citation": "Kawasaki, G. (2015). The Art of the Start 2.0; Duarte, N. (2010). Resonate."
+    },
+    {
+      "id": "corpus-d13-inquiry-three-questions-06",
+      "pillar": "open_tutor_systems",
+      "title": "三问法深度探究、4行复现求助与30秒结构化表达（G1/G2 Inquiry & Expression）",
+      "stations": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "three_questions",
+        "repro_steps",
+        "structured_speaking",
+        "g1",
+        "g2",
+        "bilingual"
+      ],
+      "keywords": [
+        "三问法",
+        "复现步骤",
+        "出处核验",
+        "30秒表达",
+        "一页流程图",
+        "高效求助",
+        "three questions",
+        "repro steps",
+        "verify source",
+        "structured speaking",
+        "workflow diagram"
+      ],
+      "theory_anchor": "通用探究与表达支架将模糊困惑转化为可验证推进：用“为什么/怎么发生/改一个条件会怎样”拆因果，用 4 行复现报告高效求助，用“结论-理由-例子”与 3–5 框流程图清晰表达。",
+      "junior_guidance": "遇到新问题先问为什么、怎么发生的、改一点会怎样；发言先讲一句最重要的结论，再配一个亲眼见过的小例子。",
+      "senior_guidance": "训练三问法深挖因果、4 行结构化故障复现提问与出处三问核验，并在演示中用“结论-理由-证据”与 3–5 步极简流程图替代冗长背景铺垫。",
+      "counter_case": "学习者向导师求助只发一句“网页坏了”或演讲铺垫两分钟才进主题，导致排障低效、听众提前走神。",
+      "socratic_question": "如果把你的问题压缩成“我试了哪步、预期啥、实际啥”三行，或者 30 秒内先亮结论，你会怎么改写第一句？",
+      "source_citation": "Minto, B. (2009). The Pyramid Principle; Rothstein, D. & Santana, L. (2011). Make Just One Change (QFT)."
+    },
+    {
+      "id": "corpus-d13-focus-retro-reading-07",
+      "pillar": "open_tutor_systems",
+      "title": "25分钟里程碑专注、三遍读材料与每周三问复盘（G3/G4 Focus, Reading & Retro）",
+      "stations": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "tracks": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "focus_block",
+        "timeboxing",
+        "three_pass_reading",
+        "weekly_retro",
+        "g3",
+        "g4",
+        "bilingual"
+      ],
+      "keywords": [
+        "25分钟",
+        "里程碑",
+        "分心停车场",
+        "三问复盘",
+        "三遍读材料",
+        "事实与感想",
+        "同伴互评",
+        "25 minutes",
+        "timebox",
+        "parking lot",
+        "three-pass reading",
+        "retrospective",
+        "peer critique"
+      ],
+      "theory_anchor": "元认知自我调节依赖高频小闭环：25 分钟单产物时间盒配分心停车场抵抗切换损耗；三遍阅读法高效筛选材料证据与局限；每周三问复盘（卡点/根因/下一步）持续沉淀个人方法论。",
+      "junior_guidance": "把大活切成 25 分钟能做完的一小块，冒出新点子先记在便签纸上不切窗口，做完答清卡在哪、为什么、下次改哪步。",
+      "senior_guidance": "建立 25 分钟可见产物时间盒、分心停车场、三遍学术/文档阅读法（结论图表→数据局限→方法细节）以及事实/推断双栏笔记与每周三问复盘习惯。",
+      "counter_case": "团队连续熬夜却把整页任务写成“完成整个项目”，中途频繁切窗口且复盘只写“下次加油”，两周后原地踏步。",
+      "socratic_question": "下一个 25 分钟闹钟响起时，哪一件肉眼可见的小产物会摆在桌面上证明这一块真的推进了？",
+      "source_citation": "Keshav, S. (2007). How to Read a Paper (ACM SIGCOMM); Zimmerman, B. J. (2002). Becoming a Self-Regulated Learner."
+    },
+    {
+      "id": "corpus-d13-adult-negotiation-compliance-08",
+      "pillar": "biz_mgmt_theory",
+      "title": "商业谈判 BATNA 与开源/隐私商用合规红线（Negotiation & Compliance）",
+      "stations": [
+        5,
+        6
+      ],
+      "tracks": [
+        "senior"
+      ],
+      "tags": [
+        "negotiation",
+        "batna",
+        "give_get",
+        "compliance",
+        "open_source_license",
+        "adult_builder",
+        "bilingual"
+      ],
+      "keywords": [
+        "谈判底线",
+        "BATNA",
+        "让步交换",
+        "开源协议",
+        "商用合规",
+        "隐私脱敏",
+        "密钥隔离",
+        "negotiation",
+        "batna",
+        "give-get",
+        "open source license",
+        "compliance",
+        "privacy",
+        "mit",
+        "apache"
+      ],
+      "theory_anchor": "独立商业交付的两道护城河：谈判前锁死目标价、底线价与最佳备选方案（BATNA）并严守 Give-Get 让步交换；上线收费前核清 MIT/Apache-2.0 商用协议边界、客户 PII 脱敏与零前端密钥。",
+      "junior_guidance": "遇到别人砍价先问对方在意什么，不随便亏本降价；用别人的图和代码要看清楚能不能用，保护好大家的隐私。",
+      "senior_guidance": "谈判前明确 BATNA 与底线，用范围/账期/案例授权替代单方面降价；商用前执行三项合规自检：依赖与内容协议允许商用（严禁复制 NC 协议原文）、客户隐私脱敏、密钥仅驻服务端。",
+      "counter_case": "某独立开发者被客户压价当场无条件打七折，且交付代码里夹带非商用素材与前端明文密钥，既亏工时又触发合规风险。",
+      "socratic_question": "如果对方要求降价 20%，你的最佳备选方案（BATNA）是什么，以及你准备拿哪项范围或付款条件来等价交换？",
+      "source_citation": "Fisher, R., Ury, W., & Patton, B. (2011). Getting to Yes; Open Source Initiative (MIT & Apache-2.0 Licenses)."
     }
   ]
 }

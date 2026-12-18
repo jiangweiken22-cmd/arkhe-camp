@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Use AI as a Pitch Stopwatch & Tough Critic",
+  "summary_en": "Before rehearsing with busy humans, let AI cut 20% fluff and fire 3 sharp Q&As—without ever ghostwriting your script.",
+  "body_en": "Human rehearsal time is scarce; AI critiques are instant. Paste your own draft and ask for just two things: highlight the 20% fluff to trim, and pose the 3 sharpest judge questions. Never let it rewrite your whole voice—own every word you speak.",
+  "key_points_en": [
+    "Use AI to spot fluff and anticipate tough Q&As before human rehearsals",
+    "Ask for two outputs: 20% cuts and 3 sharp judge questions",
+    "Keep your own voice—never outsource full script writing"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

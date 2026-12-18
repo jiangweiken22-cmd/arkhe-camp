@@ -84,5 +84,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Why AI Confidently Invents Stories (Hallucinations)",
+  "summary_en": "3-act hands-on lab showing why next-token predictors fabricate missing facts and how refusal rules plus tests catch them.",
+  "body_en": "Act 1 shows how next-token prediction smoothly fills gaps with plausible fiction. Act 2 adds explicit 'answer only from notes, else say I don't know' constraints. Act 3 locks in a refusal exam case to prevent regressions.",
+  "key_points_en": [
+    "LLMs predict likely next tokens—they do not look up verified facts by default",
+    "Explicit grounding and refusal rules curb smooth fabrication",
+    "Guard every revision with an out-of-notes refusal test"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original hallucination studio aligned with MIT generative AI safety lessons."
+  }
 }

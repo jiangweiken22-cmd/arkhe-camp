@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Shrink Big Topics to Actionable Scope",
+  "summary_en": "'Improve education' is too vague to inspect; narrow by specific person, time window, and place you can visit tomorrow.",
+  "body_en": "Grand phrases like 'improve studying' leave you nowhere to take a single field photo tomorrow. Narrow three times—specific group, exact time window, and concrete location—until it becomes '8th-grade boarders missing hot breakfast in the 10 minutes before morning homeroom.'",
+  "key_points_en": [
+    "Grand abstract topics cannot be observed or validated",
+    "Apply three filters: specific people, exact time, concrete place",
+    "Stop shrinking when you can visit and observe it tomorrow"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

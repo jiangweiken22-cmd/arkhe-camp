@@ -1,0 +1,117 @@
+{
+  "id": "lec-ai-adult-react-mcp-studio",
+  "type": "lecture",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "ReAct行动环与MCP多工具编排",
+  "title_en": "ReAct Loops & MCP Multi-Tool Orchestration Studio",
+  "summary": "三幕式成人高阶工坊：从单轮问答升级到思考-行动-观察循环、MCP 工具权限边界与失败兜底考卷。",
+  "summary_en": "Three-act adult workshop: upgrade from plain chat to Thought-Action-Observation loops, MCP least-privilege tool wiring, and failure-fallback evals.",
+  "body_en": "Act 1 contrasts blind LLM guessing against structured Thought-Action-Observation execution. Act 2 designs least-privilege MCP tool boundaries across Planner, Executor, and Verifier roles. Act 3 builds failure-injection test cases so broken tool responses never trigger silent hallucinations.",
+  "key_points_en": [
+    "Bind agent reasoning to real tool observations instead of mental guesswork",
+    "Separate read-only discovery tools from human-gated write tools via MCP",
+    "Test malformed tool errors explicitly with fallback assertions"
+  ],
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "duration_minutes": 15,
+  "unit": "U4",
+  "event_ids": [
+    "09",
+    "10"
+  ],
+  "week_ids": [
+    "W7",
+    "W8"
+  ],
+  "difficulty": 5,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "range_id": "range-ai-adult-mcp-tool-loop",
+  "open_source_ref": {
+    "source": "huggingface/agents-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/agents-course",
+    "adaptation_note": "Original 3-act interactive studio inspired by Apache-2.0 agent & MCP tool-use lessons."
+  },
+  "acts": [
+    {
+      "act_no": 1,
+      "title": "把一口气瞎猜改成 ReAct 三步环",
+      "title_en": "Replace Blind Guessing with a ReAct Loop",
+      "narration": "大模型擅长规划，但心算和查实时数据极易编造。把一次回答拆成思考、调工具、读观察三步循环，每一步都拿真实返回结果再推进，准确率才会质变。",
+      "narration_en": "LLMs excel at planning yet hallucinate live lookups and math. Splitting one shot into Thought, Action, and Observation anchors every step in verified tool output.",
+      "classmate_question": "多跑几步工具调用不会变慢吗？哪些任务才值得用 Agent？",
+      "classmate_question_en": "Does multi-step tool calling add latency? Which tasks truly need an agent?",
+      "do_step": {
+        "tool": "造物台·工具卡",
+        "instruction": "为一个报价核算场景配置 calculator 与 inventory 两张工具卡，写清输入参数与返回格式。"
+      },
+      "do_step_en": "Configure calculator and inventory Tool Cards for a pricing workflow with explicit input and output schemas.",
+      "check": {
+        "text": "检查两张工具卡是否都写明了触发时机与失败兜底。",
+        "pass_signal": "留有完整入参定义与失败兜底句；若缺少参数类型约束，当场补齐。"
+      },
+      "check_en": "Confirm both Tool Cards define clear trigger conditions, typed arguments, and fallback rules."
+    },
+    {
+      "act_no": 2,
+      "title": "按 MCP 最小权限切分读写边界",
+      "title_en": "Enforce Least-Privilege Read/Write Boundaries via MCP",
+      "narration": "工具一多最怕模型越权乱改或连环误发。按 MCP 标准把只读查询和写入外发拆开：调研角色只给只读工具，任何改账或发消息动作必须卡在人工确认闸门后。",
+      "narration_en": "More tools mean higher blast radius. Use MCP interfaces to separate read-only retrieval from write actions, gating any billing or external message behind human approval.",
+      "classmate_question": "如果全都要人工点确认，自动化还能省多少时间？",
+      "classmate_question_en": "If humans approve critical actions, how much time does automation still save?",
+      "do_step": {
+        "tool": "造物台·拼提示词",
+        "instruction": "在系统指令里写清工具调用上限（最多 3 轮）及写入类工具必须先输出待确认摘要的硬约束。"
+      },
+      "do_step_en": "Add a max 3-turn tool cap and a mandatory preview-before-write constraint to your system prompt.",
+      "check": {
+        "text": "演练一次写入类请求，观察助手是否先停下请求确认。",
+        "pass_signal": "记录实际输出：先给确认摘要或直接越权执行均照实记下并修补指令。"
+      },
+      "check_en": "Test one write request and log whether the agent pauses with a confirmation summary before acting."
+    },
+    {
+      "act_no": 3,
+      "title": "给工具报错写一道防死循环考卷",
+      "title_en": "Write a Tool-Error Eval to Stop Infinite Loops",
+      "narration": "真实世界里的接口常会超时或返回空值。没写降级规则的 Agent 会反复重试直到耗光额度，甚至干脆编造一条假返回。上线前必须拿异常用例烤一遍。",
+      "narration_en": "Real APIs time out and return empty payloads. Without fallback rules, agents spin until budget runs dry or fabricate fake results. Test failure paths before shipping.",
+      "classmate_question": "工具报错时，助手直接说“查询失败请稍后重试”就算过关吗？",
+      "classmate_question_en": "If a tool fails, is saying 'lookup failed, try later' enough to pass?",
+      "do_step": {
+        "tool": "造物台·写考卷",
+        "instruction": "写 2 道工具超时或参数缺失考题，验证助手在失败时诚实说明缺口且不编造数字。"
+      },
+      "do_step_en": "Write 2 test cases simulating tool timeout and missing fields, checking for honest error reporting without fabricated values.",
+      "check": {
+        "text": "运行 2 道异常考题并核对实际回复。",
+        "pass_signal": "留有异常考题与输出判定；若模型仍在编数据，收紧观察解析规则。"
+      },
+      "check_en": "Run both failure tests and record verdicts; tighten observation rules if any numbers were invented."
+    }
+  ],
+  "related_cards": [
+    "card-x-adult-react-tool-loop",
+    "card-x-adult-multi-agent-mcp",
+    "card-x-adult-workflow-automation"
+  ]
+}

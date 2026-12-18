@@ -81,5 +81,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Sketch a Clickable Page on One Sheet of Paper",
+  "summary_en": "Break any screen into three focused zones: what users see first, where they click, and what result appears.",
+  "body_en": "Act 1 trades visual polish for one working user step on paper. Act 2 trims cluttered AI layouts into three crisp blocks (Headline, Action, Outcome). Act 3 hands the page silently to a fresh tester to spot the first misclick.",
+  "key_points_en": [
+    "A prototype succeeds when a stranger completes one real step",
+    "Organize screens into three zones: Context, Primary Action, Result",
+    "Watch where a fresh user clicks first without coaching"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

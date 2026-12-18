@@ -247,5 +247,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 6 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates 3-minute hook & pacing, end-to-end evidence proof, Q&A rehearsal prep, and transparent team ownership.",
+  "body_en": "Evaluates 3-minute hook & pacing, end-to-end evidence proof, Q&A rehearsal prep, and transparent team ownership. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "15-second hook & 3-minute pacing (30%)",
+    "End-to-end real evidence chain (25%)",
+    "Q&A prep & timed rehearsal feedback (25%)",
+    "Transparent team roles & review (20%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

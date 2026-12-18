@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Generative Agent Sandboxes: Rehearse Before Reality",
+  "summary_en": "Memory-equipped AI personas let teams rehearse policy ripple effects and buyer pushback cheaply—never substituting for real human consent.",
+  "body_en": "Simulated towns of memory-bearing agents help planners spot unexpected bottlenecks before changing real systems. Use ArkheCamp's practice roles and consumer sandboxes to rehearse hard pushback—always verifying final decisions with real humans.",
+  "key_points_en": [
+    "Memory-bearing persona sandboxes expose blind spots at near-zero cost",
+    "Simulating conflicting perspectives uncovers hidden edge cases early",
+    "Simulations are rehearsals only—real launches require real human proof"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

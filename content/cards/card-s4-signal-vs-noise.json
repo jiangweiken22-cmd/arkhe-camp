@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Signal vs. Noise: Which Feedback Deserves a Fix",
+  "summary_en": "Don't chase every one-off feature wish; fix what trips 2+ testers in the same spot—or completely blocks 1 user.",
+  "body_en": "Adding every random feature suggestion bloats your app fast. Treat two or more users hitting the exact same snag—or a total dead-end for one user—as must-fix signal. Park all other wishes in a backlog without touching code yet.",
+  "key_points_en": [
+    "Resist adding every single-person feature wish immediately",
+    "Fix patterns where 2+ people stall, or any total workflow blocker",
+    "Log nice-to-have ideas without destabilizing your core flow"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

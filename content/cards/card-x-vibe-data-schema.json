@@ -66,5 +66,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Lock Your Data Schema Before Generating UI",
+  "summary_en": "Prevent undefined fields and string-math bugs by declaring exact record keys, types, and valid ranges at the top of your spec.",
+  "body_en": "When AI invents field names on the fly, v1 calls it `price` and v3 calls it `cost`—breaking totals. Spend 2 minutes locking a tiny JSON contract upfront (`{ id, item, unitPrice > 0, qty >= 1, paid }`) so forms, storage, and charts stay aligned.",
+  "key_points_en": [
+    "Lock core field names and value types before generating screens",
+    "Explicit numeric types and bounds prevent NaN and string-concat bugs",
+    "Reuse one shared data contract across UI, storage, and exports"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

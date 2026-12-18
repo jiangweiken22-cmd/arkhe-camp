@@ -103,5 +103,17 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 6 Hint Ladder (Track A)",
+  "summary_en": "Three-level scaffolds for crafting a strong opening hook, weaving real evidence into 1-minute talks, and rehearsing tough questions.",
+  "body_en": "Three-level scaffolds for crafting a strong opening hook, weaving real evidence into 1-minute talks, and rehearsing tough questions. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Replacing dull openings with a vivid 1-sentence hook",
+    "Bringing real quotes and ledger numbers into your story",
+    "Rehearsing 2–3 candid questions to build stage confidence"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

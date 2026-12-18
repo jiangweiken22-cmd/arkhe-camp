@@ -64,5 +64,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "ReAct Action Loop: Reason, Act, Observe",
+  "summary_en": "Upgrade passive chat into tool-using agents that think, call tools, read real results—and stop safely under a max-step cap.",
+  "body_en": "Agents solve live tasks via ReAct: Reason about what's missing → Act by calling a tool → Observe the real response → decide next. Always attach two safety locks: a strict max-step cap (e.g., 3 steps) and immediate human escalation on repeated tool failure.",
+  "key_points_en": [
+    "ReAct grounds step-by-step reasoning in real tool observations",
+    "Always read real tool output—never invent missing returns",
+    "Enforce max-step caps and safe halt rules on tool errors"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/agents-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/agents-course",
+    "adaptation_note": "Original ReAct introduction aligned with Apache-2.0 agent fundamentals."
+  }
 }

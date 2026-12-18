@@ -108,5 +108,17 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 3 Hint Ladder (Track A)",
+  "summary_en": "Three-level scaffolds for prototyping without coding fear, cutting feature bloat, and clarifying 3-step usage.",
+  "body_en": "Three-level scaffolds for prototyping without coding fear, cutting feature bloat, and clarifying 3-step usage. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Prototyping visually without fearing code",
+    "Trimming ten wishlist features down to one testable step",
+    "Explaining how a stranger uses the sketch in 3 steps"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

@@ -68,5 +68,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Closed-Book Guessing vs. Open-Book RAG",
+  "summary_en": "Asking an AI about private local notes closed-book invites invention; fetch the top 2–3 matching snippets first for open-book accuracy.",
+  "body_en": "An LLM has never seen your campus interviews or club policies—asking closed-book forces guessing. Open-book Retrieval-Augmented Generation fetches just the top 2–3 relevant snippets, cites which passage backs each point, and admits when notes lack the answer.",
+  "key_points_en": [
+    "Closed-book queries on private or fresh facts invite hallucination",
+    "Fetch the top 2–3 relevant passages instead of pasting a whole binder",
+    "Require source citations and honest refusals when absent"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

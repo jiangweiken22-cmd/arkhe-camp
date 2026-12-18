@@ -68,5 +68,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How Diffusion Models Sculpt Art Out of Noise",
+  "summary_en": "Diffusion doesn't sketch line by line—it iteratively erases random static noise guided by text, layout first and details last.",
+  "body_en": "Trained by reversing gradual image corruption, diffusion models start from pure static and denoise across dozens of steps—rough layout and color first, fine textures last. Because whole scenes emerge together, always zoom in to audit hands, text signs, and perspective.",
+  "key_points_en": [
+    "Diffusion starts from random static and denoises step by step via text",
+    "Macro layout forms early while fine details appear in late steps",
+    "Always zoom in to inspect text labels, hands, and symmetry"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original diffusion overview inspired by MIT image-generation lessons."
+  }
 }

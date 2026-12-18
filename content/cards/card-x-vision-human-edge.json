@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Three Human Skills That Grow Priceless as AI Advances",
+  "summary_en": "As generation gets nearly free, spotting real problems, exercising sharp taste, and earning real human trust become your superpowers.",
+  "body_en": "When AI drafts ten posters in seconds, advantage shifts to three uniquely human strengths: (1) field intuition that spots genuine unmet pains, (2) editorial taste that cuts 80% mediocre output, and (3) real-world integrity and accountability with people.",
+  "key_points_en": [
+    "AI generates volume cheaply yet misses lived human context",
+    "Taste means ruthlessly cutting mediocre options, not praising everything",
+    "Empathy, trust, and real-world accountability remain irreplaceably human"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

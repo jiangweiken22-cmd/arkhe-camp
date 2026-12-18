@@ -82,5 +82,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Value Exchange & Honest Unit Economics",
+  "summary_en": "3-act business first-principles studio: buyers pay for saved pain against substitutes, and 50-unit math exposes hidden costs fast.",
+  "body_en": "Act 1 reframes pricing around saved hassle and current substitute spend rather than builder effort. Act 2 scales math to 50 units to expose printing, packaging, waste, and API costs. Act 3 logs verbatim buyer reactions to real quotes.",
+  "key_points_en": [
+    "Customers pay for solved pain and substitute savings—never builder effort",
+    "Scale unit costs to 50 units to uncover hidden materials and API fees",
+    "Validate every selling price with verbatim reactions from real payers"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

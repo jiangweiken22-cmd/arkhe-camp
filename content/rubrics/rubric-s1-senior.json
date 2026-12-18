@@ -249,5 +249,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 1 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates solution-free problem framing, frequency & cost evidence, one-line vision, and Why Now timing.",
+  "body_en": "Evaluates solution-free problem framing, frequency & cost evidence, one-line vision, and Why Now timing. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Solution-free problem statement (30%)",
+    "Verified pain frequency & cost (25%)",
+    "Crisp one-line vision (20%)",
+    "Grounded Why Now argument (25%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

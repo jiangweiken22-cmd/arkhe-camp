@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-peer-critique-protocol",
+  "title": "同伴互评三句式：先证据再提改",
+  "title_en": "Peer Critique Protocol: Evidence First, Then One Fix",
+  "summary": "互相点评别只说“真棒”或“不好看”；按“我看到… / 我卡在… / 建议试试…”三句给真帮助。",
+  "summary_en": "Skip empty praise or harsh put-downs. Give genuinely helpful peer feedback in three lines: what worked with evidence, where you got stuck, and one concrete tweak.",
+  "domain": "people",
+  "strand": "main",
+  "stations": [
+    4,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 2,
+  "read_minutes": 2,
+  "body_md": "同学互评常走两个极端：要么客气夸一句“做得真棒”毫无收获，要么一句“太难用了”让人泄气。\n\n用三句互评协议让反馈既友善又锋利：① 我具体看到哪一点很清楚；② 我试用到哪一步真的卡住了；③ 如果只改一处，建议先试什么。",
+  "body_en": "Peer reviews often swing between empty flattery ('nice job!') and unhelpful criticism ('this is confusing').\n\nUse the 3-line critique protocol: (1) One specific thing that worked well; (2) The exact step where I hesitated or got stuck; (3) One concrete tweak worth testing next.",
+  "key_points": [
+    "夸奖要指到具体亮点，不敷衍说真棒",
+    "挑刺只说自己真实卡住的步骤，不对人贴标签",
+    "每次互评至少带 1 条可落地的最小改动建议"
+  ],
+  "key_points_en": [
+    "Point to a specific strength instead of generic praise",
+    "Describe the exact step where you got stuck—critique the work, not the person",
+    "End with one small, testable suggestion"
+  ],
+  "do_it": {
+    "text": "试用 1 位同伴的作品或路演稿，按三句式写下真实反馈并交给对方。",
+    "produces": "1 份三句式同伴互评反馈卡",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Try a peer's prototype or pitch draft and write a 3-line critique card using Worked / Stuck / Try Next.",
+    "produces": "One 3-line peer critique card",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "请被点评的同伴确认他是否清楚明白你指出的卡点与建议。",
+    "pass_signal": "记下同伴的回应与是否采纳改动；若对方听不懂，当场指着画面演示。"
+  },
+  "check_it_en": {
+    "text": "Ask your peer if your stuck point and suggestion are clear enough to act on.",
+    "pass_signal": "Log their reaction and whether they will test the tweak; clarify visually if anything felt vague."
+  },
+  "example": {
+    "bad": "你的网页颜色不太好看，感觉有点乱",
+    "good": "首页标题一眼懂；但点进第 2 步找不到返回键；建议在左上角加“回首页”"
+  },
+  "example_en": {
+    "bad": "Your colors look weird and the page feels messy.",
+    "good": "The headline was super clear; I got stuck finding how to go back on step 2; try adding a top-left Back button."
+  },
+  "related_cards": [
+    "card-x-gen-three-question-retro",
+    "card-s4-signal-vs-noise",
+    "card-s6-handle-tough-qa"
+  ],
+  "unit": "G4",
+  "event_ids": [
+    "08",
+    "14"
+  ],
+  "week_ids": [
+    "W7",
+    "W11"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Reflection & Study Methodology",
+    "license": "Original"
+  }
+}

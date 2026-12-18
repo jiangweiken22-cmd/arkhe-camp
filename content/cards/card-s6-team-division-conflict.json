@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Resolve Team Division Conflicts Without Blame",
+  "summary_en": "Blaming triggers defensiveness; uncover your teammate's real bottleneck first, then agree on a clear Deliverable / Owner / Deadline table.",
+  "body_en": "Saying 'Why didn't you finish again?' starts an argument instead of shipping work. Ask calmly what is currently on their plate and where they got stuck. Then write a shared 3-column agreement—Deliverable, Owner, Deadline—and have both teammates read it aloud.",
+  "key_points_en": [
+    "Blame creates defensiveness; curiosity uncovers real blockers",
+    "Ask about workload and exact stuck points before reassigning",
+    "Write Deliverable, Owner, and Deadline explicitly and confirm together"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

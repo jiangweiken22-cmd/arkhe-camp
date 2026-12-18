@@ -113,5 +113,18 @@
   "duration_minutes": 45,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Everyday Trouble Collector",
+  "summary_en": "Spot 3 real frustrations happening around you, then pick the single best one to solve first.",
+  "intro_en": "Spot 3 real frustrations happening around you, then pick the single best one to solve first.",
+  "body_en": "List three genuine everyday annoyances you observed firsthand, choose the one worth tackling first, and explain why it matters now.",
+  "key_points_en": [
+    "Troubles",
+    "Chosen Trouble",
+    "Why This One"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

@@ -248,5 +248,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 4 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates pre-set pass bars, unbiased sampling, failure logging, evidence-linked iterations, and honest gap audits.",
+  "body_en": "Evaluates pre-set pass bars, unbiased sampling, failure logging, evidence-linked iterations, and honest gap audits. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Pre-set pass bar & sample quality (25%)",
+    "Behavioral observation & failure logs (30%)",
+    "Evidence-backed iteration rationale (25%)",
+    "Decision & weakest-evidence self-audit (20%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

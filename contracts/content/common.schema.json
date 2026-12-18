@@ -196,6 +196,43 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"
     },
+    "title_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140,
+      "description": "地道英文标题（分龄适配，非直译）"
+    },
+    "summary_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360,
+      "description": "地道英文摘要"
+    },
+    "body_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400,
+      "description": "地道英文教学正文或操作说明"
+    },
+    "key_points_en": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "英文核心要点列表"
+    },
+    "open_source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "license"],
+      "description": "合法开源教学灵感/参考出处（仅允许 MIT / Apache-2.0 / Original）",
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "license": { "type": "string", "enum": ["MIT", "Apache-2.0", "Original"] },
+        "url": { "type": "string", "pattern": "^https://.*" },
+        "adaptation_note": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    },
     "hidden_fact": {
       "type": "object",
       "additionalProperties": false,

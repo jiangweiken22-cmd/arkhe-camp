@@ -130,5 +130,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 6 Hint Ladder (Track B / Adult)",
+  "summary_en": "Three-level scaffolds for 3-minute pacing, decluttering slides, handling sharp Q&As honestly, and resolving team role conflicts.",
+  "body_en": "Three-level scaffolds for 3-minute pacing, decluttering slides, handling sharp Q&As honestly, and resolving team role conflicts. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Trimming bloated scripts to hit a crisp 3-minute arc",
+    "Turning text-heavy spec decks into visual evidence slides",
+    "Answering tough judge probes with data instead of bluffing",
+    "Clarifying team ownership and resolving friction fairly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "High-Contrast UI That Reads Cleanly in Sunlight",
+  "summary_en": "Faint light-gray text vanishes outdoors or for older eyes; pair crisp dark ink with warm light paper and icon+text status cues.",
+  "body_en": "AI loves pale gray captions and tiny red/green dots that vanish in bright outdoor sun or for colorblind readers. Keep dark ink on light paper (16px+ body), combine color + icon + short label on every status, and label key icons plainly.",
+  "key_points_en": [
+    "Use high-contrast dark ink on light paper with 16px+ readable body text",
+    "Pair color with icons and plain text—never rely on red/green alone",
+    "Test readability under bright light or dimmed screen brightness"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

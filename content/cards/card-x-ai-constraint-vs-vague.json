@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Vague Asks vs. Constrained Prompts",
+  "summary_en": "Constraints draw clear borders—item count, max length, audience, and exclusions—slashing endless back-and-forth edits.",
+  "body_en": "'Summarize this' produces a bloated paragraph. 'List 3 root causes, under 15 words each, for 5th-graders, no jargon' lands on target immediately. Spell out four boundaries—count, length, reader, and what to omit—to save time.",
+  "key_points_en": [
+    "Specify four constraints: count, length, audience, exclusions",
+    "Tighter upfront boundaries cut back-and-forth retries",
+    "Writing clear rules once beats fixing vague drafts five times"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

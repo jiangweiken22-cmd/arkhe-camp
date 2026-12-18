@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "World Models: Teaching Robots Gravity & Cause-and-Effect",
+  "summary_en": "World models let embodied AI mentally simulate gravity, occlusion, and collisions before moving physical arms—a habit useful in real-world planning.",
+  "body_en": "Unlike pure text bots, world models anticipate physical consequences—knowing tilted cups spill—to guide warehouse arms and assistive robots safely. Borrow pre-simulation for physical projects: model crowd flow and cardboard mockups before building full setups.",
+  "key_points_en": [
+    "World models teach AI physical cause-and-effect in 3D space",
+    "Pre-simulating actions cuts costly physical mistakes and collisions",
+    "Physical flow bottlenecks around school or home make tangible projects"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

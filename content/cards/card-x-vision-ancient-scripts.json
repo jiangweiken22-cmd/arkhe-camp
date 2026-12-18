@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Digital Craftspeople: Rejoining Ancient Scripts & Murals",
+  "summary_en": "Vision and geometric AI help historians match shattered ancient fragments and restore faded heritage—sparking interactive local culture projects.",
+  "body_en": "Visual matching models scan fracture curves and brush strokes across tens of thousands of archaeological fragments in hours. Borrow that inspiration responsibly: pair verified museum facts with interactive scavenger hunts for local heritage without ever inventing fake history.",
+  "key_points_en": [
+    "Geometric vision AI accelerates fragment matching across huge archives",
+    "Ground every historical explanation in verified sources—never invent myths",
+    "Local museums and neighborhood heritage make memorable interactive projects"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Three Follow-Up Probes",
+  "summary_en": "Use 'And then?', 'Why?', and 'Can you give an example?' to dig past surface politeness into real detail.",
+  "body_en": "When someone says 'yeah, it's annoying', the real story has barely started. Follow their thread with three simple probes: 'What happened next?', 'Why did that bother you?', and 'Can you walk me through a specific time?' Honest details almost always live two layers deep.",
+  "key_points_en": [
+    "Keep three probes ready: Then what? Why? Specific example?",
+    "Layer 1 is polite surface talk; real truth lives in layers 2–3",
+    "Follow what they just said instead of rushing to your next question"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

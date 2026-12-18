@@ -63,5 +63,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Pause the Pitch: Station 2 Is for Listening",
+  "summary_en": "The second you explain your idea, people switch into polite cheerleader mode; listen first and save pitches for later.",
+  "body_en": "Mentioning 'I'm building a smart line tracker' flips the interviewee into giving encouraging compliments instead of candid stories. Delete every mention of your solution from your interview guide—collect raw evidence now and test prototypes later.",
+  "key_points_en": [
+    "Pitching during discovery trades truth for polite praise",
+    "Station 2's sole job is listening, not persuading",
+    "Remove solution hints from your guide until prototype testing"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

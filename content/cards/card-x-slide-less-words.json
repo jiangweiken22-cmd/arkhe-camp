@@ -46,7 +46,7 @@
     "card-s6-three-minute-structure",
     "card-x-opening-hook"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "One Slide, One Clear Takeaway",
+  "summary_en": "Slides aren't teleprompters—put one conclusion headline plus one visual or key number, keeping body copy under 20 words.",
+  "body_en": "Audience members stop listening the moment they try reading dense slides. Put one takeaway headline (e.g., 'Cut Wait Time in Half', not 'Solution Overview') paired with a single crisp chart, screenshot, or stat.",
+  "key_points_en": [
+    "Limit every slide to one conclusion headline plus one visual or stat",
+    "Keep supporting slide copy ultra-short so eyes return to you",
+    "Write takeaway headlines—never vague topic labels"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

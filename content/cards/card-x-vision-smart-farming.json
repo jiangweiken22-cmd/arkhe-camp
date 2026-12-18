@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Precision Farming: Spot Thirsty Leaves Early",
+  "summary_en": "Vision AI detects leaf stress and pests days earlier to slash pesticide and water waste—an idea you can test in a classroom plant corner.",
+  "body_en": "Spot-checking individual leaves via vision AI lets eco-farms cut pesticide use by half and conserve water. Scale it to your class plant shelf: track leaf health photos and build a shared watering log so plants never get drowned or forgotten over holidays.",
+  "key_points_en": [
+    "Early visual detection replaces wasteful blanket watering and spraying",
+    "Verify AI plant diagnoses against trusted care guides or teachers",
+    "Classroom plant corners and home balconies make ideal living labs"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -87,5 +87,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Can AI Play Favorites? Auditing Bias",
+  "summary_en": "Swap user identities on the exact same question to uncover hidden stereotypes and stop treating AI outputs as public opinion.",
+  "body_en": "Act 1 shows how changing persona cues shifts AI recommendations. Act 2 runs controlled multi-identity swap tests. Act 3 reinforces why AI reflects training averages—never your real local users.",
+  "key_points_en": [
+    "Training patterns and prompt cues introduce systematic skew",
+    "Identity-swap testing exposes hidden recommendation bias",
+    "Never cite AI opinions as proof of real human preferences"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/AI-For-Beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/AI-For-Beginners",
+    "adaptation_note": "Original bias audit studio aligned with MIT-licensed responsible AI topics."
+  }
 }

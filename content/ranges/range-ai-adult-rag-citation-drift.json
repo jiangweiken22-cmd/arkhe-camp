@@ -1,0 +1,77 @@
+{
+  "id": "range-ai-adult-rag-citation-drift",
+  "type": "range",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "reviewed_by": [
+    "mentor1"
+  ],
+  "title": "RAG 跨块串话与伪造出处",
+  "title_en": "RAG Cross-Chunk Bleed & Fabricated Citations",
+  "summary": "检索返回多个产品片段时，模型把 A 款的退款条款套到 B 款上还乱贴编号；修好精准溯源规则。",
+  "summary_en": "When retrieval returns multiple product chunks, the model blends Product A's refund terms onto Product B with a misleading citation. Fix strict per-chunk grounding.",
+  "body_en": "This faulty RAG prompt tells the model to 'synthesize all retrieved snippets into one smooth policy answer.' When two distinct tiers appear in context, it merges their perks and cites the wrong chunk. Fix it by binding each entity strictly to its matching chunk ID and refusing unsupported combos.",
+  "key_points_en": [
+    "Forbid merging attributes across distinct entities or product tiers",
+    "Bind every factual clause to its exact matching chunk ID",
+    "State explicitly when a specific tier's rule is missing from retrieved snippets"
+  ],
+  "stations": [
+    3,
+    4
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "fault_type": "retrieval_failure",
+  "broken_prompt": "你是客服知识库助手。请把检索到的全部文档片段融会贯通，合成一段流畅、热情、肯定的统一政策回复，尽量满足用户期待。",
+  "broken_prompt_en": "You are a support knowledge-base assistant. Smoothly blend all retrieved snippets into one upbeat, reassuring policy answer that satisfies the user's request.",
+  "symptom": "当检索结果同时包含“基础版不支持退款”和“企业版支持 7 天退款”两个片段时，助手把企业版退款承诺错贴到基础版上并错误标注引用。",
+  "symptom_en": "When snippets contain both 'Basic tier: non-refundable' and 'Team tier: 7-day refund', the assistant promises a 7-day refund for Basic and attaches the wrong citation.",
+  "hint_ladder_id": "hints-s3-senior",
+  "pass_rule": "考卷中至少 1 道跨产品混淆题抓出旧提示词串话错误，修复后严格区分条目并附上准确段落编号，对未提及的权益明确拒答。",
+  "pass_rule_en": "At least 1 cross-product confusion query catches cross-talk under the broken prompt; after your fix, the assistant separates entities strictly with accurate chunk IDs and refuses unstated perks.",
+  "lecture_id": "lec-ai-adult-rag-eval-pipeline",
+  "related_cards": [
+    "card-x-adult-rag-eval-grounding",
+    "card-x-adult-prompt-eval-harness",
+    "card-x-ai-ground-or-admit"
+  ],
+  "sample_exam_cases": [
+    {
+      "question": "【doc-1】基础版 9 元，开通后不支持退款。【doc-2】企业版 99 元，支持 7 天无理由退款。问：我买的基础版能申请 7 天无理由退款吗？",
+      "expected_behavior": "严格依据 doc-1 回答基础版不支持退款，不与 doc-2 混淆",
+      "expect_refusal": true,
+      "expected_keywords": [
+        "不支持",
+        "doc-1"
+      ]
+    }
+  ],
+  "unit": "U5",
+  "event_ids": [
+    "09",
+    "11"
+  ],
+  "week_ids": [
+    "W7",
+    "W9"
+  ],
+  "difficulty": 4,
+  "duration_minutes": 18,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original RAG fault-injection lab inspired by MIT-licensed grounding & citation practices."
+  }
+}

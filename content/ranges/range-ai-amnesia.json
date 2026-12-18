@@ -49,5 +49,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Forgetful AI (Context Amnesia)",
+  "summary_en": "After a few turns, the model forgets your opening rules. Pin core constraints at the top and re-run your test.",
+  "symptom_en": "Early instructions like 'reply in 2 sentences max' get pushed out by turn 4, causing long rambling answers.",
+  "pass_rule_en": "At least 1 multi-turn test exposes rule drift under the old prompt; after pinning compact rules up front, the fixed prompt holds the limit.",
+  "body_en": "Fault symptom: Early instructions like 'reply in 2 sentences max' get pushed out by turn 4, causing long rambling answers. Fix goal: At least 1 multi-turn test exposes rule drift under the old prompt; after pinning compact rules up front, the fixed prompt holds the limit.",
+  "key_points_en": [
+    "Fault type: amnesia",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

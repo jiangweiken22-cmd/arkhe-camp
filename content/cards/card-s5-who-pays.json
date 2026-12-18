@@ -46,7 +46,7 @@
     "card-s5-price-anchor",
     "card-x-price-value-story"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Users and Payers Are Often Different People",
+  "summary_en": "Students use while parents pay, or clubs use while schools fund—identify the true payer before talking value.",
+  "body_en": "The person using your product often is not the one opening a wallet. Users care about ease and delight; payers care about outcomes and worth. Write down three facts cleanly: who uses it, who pays for it, and what the payer values most.",
+  "key_points_en": [
+    "Users and budget holders are frequently two different roles",
+    "Users care about usability; payers care about clear value",
+    "Define Who Uses, Who Pays, and What the Payer Cares About"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

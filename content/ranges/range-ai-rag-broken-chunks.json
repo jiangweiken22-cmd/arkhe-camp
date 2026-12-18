@@ -65,5 +65,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Context-Shredding Chunk AI",
+  "summary_en": "Blind character slicing chops off who each rule applies to, causing the AI to mix up Grade 3 and Grade 8 safety policies.",
+  "symptom_en": "Missing subject prefixes make the AI invert hot-glue and 3D-printer eligibility rules across age groups.",
+  "pass_rule_en": "At least 1 cross-role query exposes misattribution; requiring subject metadata per chunk and refusing subject-less fragments fixes the bug.",
+  "body_en": "Fault symptom: Missing subject prefixes make the AI invert hot-glue and 3D-printer eligibility rules across age groups. Fix goal: At least 1 cross-role query exposes misattribution; requiring subject metadata per chunk and refusing subject-less fragments fixes the bug.",
+  "key_points_en": [
+    "Fault type: retrieval failure",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

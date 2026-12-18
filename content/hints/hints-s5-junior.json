@@ -132,5 +132,18 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 5 Hint Ladder (Track A)",
+  "summary_en": "Three-level scaffolds for catching hidden 'free' home materials, anchoring selling prices, budgeting free campus projects, and grounding the 4-block canvas.",
+  "body_en": "Three-level scaffolds for catching hidden 'free' home materials, anchoring selling prices, budgeting free campus projects, and grounding the 4-block canvas. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Counting home supplies at real 50-unit replacement cost",
+    "Anchoring price between unit cost and real substitutes",
+    "Funding material costs even for free school projects",
+    "Testing every 4-block canvas guess with real people"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

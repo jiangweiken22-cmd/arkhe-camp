@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-ip-data-compliance",
+  "title": "开源协议、隐私与商用合规红线",
+  "title_en": "Open-Source Licenses, Data Privacy & Commercial Compliance",
+  "summary": "上线收钱前必查三条红线：依赖库和素材协议允许商用、客户隐私脱敏不喂公网训练、API 密钥零硬编码。",
+  "summary_en": "Before charging a single dollar, audit three red lines: verify commercial-safe licenses (MIT/Apache-2.0), protect user PII from public training, and keep secrets out of client code.",
+  "domain": "strategy",
+  "strand": "ai_thread",
+  "stations": [
+    4,
+    5,
+    6
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "独立开发者最容易在交付后踩中法律与安全雷区。商用前必须完成三项合规自检：① 开源代码、字体与教学素材核对协议——MIT / Apache-2.0 可合规商用并署名，CC-BY-NC / 非商用条款严禁搬运；② 用户手机号、病历等隐私数据先脱敏再入模型，并明示隐私政策；③ 前端与仓库零硬编码密钥。\n\n合规不是绊脚石，而是赢得大客户信任的入场券。",
+  "body_en": "Solo builders often overlook licensing and privacy until a client or platform flags them. Run three pre-launch checks: (1) Audit every library, font, and content asset—MIT and Apache-2.0 allow commercial use with attribution, while non-commercial (NC) licenses must never be copied; (2) Strip PII before calling external APIs and publish a clear privacy notice; (3) Keep all API keys strictly server-side.\n\nClean compliance is a trust asset that unlocks serious buyers.",
+  "key_points": [
+    "商用依赖与教材严格区分 MIT/Apache-2.0 与非商用 NC 协议",
+    "客户隐私数据先脱敏，明示存储位置与删除方式",
+    "密钥只放服务端环境变量，上线前跑密钥扫描"
+  ],
+  "key_points_en": [
+    "Distinguish commercial-safe MIT/Apache-2.0 assets from non-commercial NC licenses",
+    "Redact user PII before external LLM calls and state data handling clearly",
+    "Store API keys only in server env vars and scan repos before release"
+  ],
+  "do_it": {
+    "text": "为你当前项目列一张 3 项合规清单（依赖协议/用户隐私处理/密钥隔离）并逐项勾选核验。",
+    "produces": "3 项商用合规与隐私自检清单",
+    "tool": "造物台·写考卷",
+    "minutes": 12
+  },
+  "do_it_en": {
+    "text": "Create and run a 3-point compliance checklist (licenses, PII handling, secret isolation) for your project.",
+    "produces": "Signed 3-point commercial compliance checklist",
+    "tool": "Build Bench · Test Suite"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查代码与文案中是否存在非商用搬运素材、明文密钥或未脱敏样本。",
+    "pass_signal": "留有扫描或逐项核验记录：0 违规或列出待替换项与截止日期。"
+  },
+  "check_it_en": {
+    "text": "Audit code, assets, and copy for NC-licensed copies, hardcoded secrets, or raw personal data.",
+    "pass_signal": "Log zero violations or list every flagged item with its replacement plan."
+  },
+  "example": {
+    "bad": "直接复制非商用教材原文并把 OpenAI Key 写进前端 HTML 发给客户",
+    "good": "仅改编 MIT/Apache-2.0 开源框架并署名，密钥放服务端代理，客户示例全部脱敏"
+  },
+  "example_en": {
+    "bad": "Pasting CC-BY-NC text into a paid app and embedding an API key in client-side JS.",
+    "good": "Attributing MIT/Apache-2.0 references, proxying API keys server-side, and anonymizing sample records."
+  },
+  "related_cards": [
+    "card-x-adult-spec-driven-vibe",
+    "card-x-adult-workflow-automation",
+    "card-x-adult-negotiation-batna"
+  ],
+  "unit": "U6",
+  "event_ids": [
+    "13",
+    "15"
+  ],
+  "week_ids": [
+    "W11",
+    "W12"
+  ],
+  "duration_minutes": 15,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Adult Builder Studio Curriculum",
+    "license": "Original"
+  }
+}

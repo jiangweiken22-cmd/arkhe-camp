@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Human-Directed Co-Creation: Keep the Story Soul",
+  "summary_en": "Generative visuals and audio shrink production barriers, yet meaningful dilemmas, pacing, and taste always come from human creators.",
+  "body_en": "One student can now prototype storyboards, mood music, and interactive branching tales. Keep humans in the director's chair—set the core dilemma, cut 80% of generic AI fluff, and label human-AI collaboration transparently.",
+  "key_points_en": [
+    "AI speeds up rough drafts and mood boards, not lived human emotion",
+    "Great co-creation means humans own intent, pacing, and subtraction",
+    "Respect copyright and credit human vs. AI roles candidly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

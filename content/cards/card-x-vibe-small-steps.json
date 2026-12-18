@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "One Small Edit at a Time + Checkpoint Rollbacks",
+  "summary_en": "Request one focused change per turn, save after clicking through, and roll back cleanly instead of patching a tangle.",
+  "body_en": "Bundling six unrelated requests into one prompt breaks working buttons and hides what caused it. Make one explicit edit per turn ('don't touch working controls'), checkpoint every passing build, and roll back immediately if two tries make things messier.",
+  "key_points_en": [
+    "One targeted edit per turn makes regressions instant to diagnose",
+    "Save a clean checkpoint after every verified improvement",
+    "Rolling back early beats digging deeper into a tangled patch"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

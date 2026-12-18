@@ -65,5 +65,17 @@
   ],
   "stuck_point_ids": [
     "s6-defensive-qa"
-  ]
+  ],
+  "title_en": "Nine-Seat Blind Review: Strip Away Bias",
+  "summary_en": "Remove personal charm and stress-test a raw evidence brief across 9 independent lenses: customer, finance, ops, compliance, and more.",
+  "body_en": "Friends soften critiques because they like you. Package your raw facts—quotes, 4-week retention, 3-scenario cashflow, privacy boundaries—and run a blind stress test across 9 independent seats (buyer, finance, channel, supply, compliance, rivals, retention, team, extreme shock). Every red flag requires proof or a real fix.",
+  "key_points_en": [
+    "Audit a structured fact brief across 9 independent critical seats",
+    "Pay special attention to cashflow, substitutes, and privacy/compliance",
+    "Answer every red flag with verifiable evidence or concrete revisions"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write Your Assumptions First, Then Try to Break Them",
+  "summary_en": "Write down what you assume before interviewing; the assumptions users disprove are your highest-value gold.",
+  "body_en": "Before interviews, write 2–4 clear statements starting with 'I assume...'. Afterward, label each one Confirmed, Disproved, or Unclear—backed by exact quotes. Disproved assumptions are priceless because they save weeks of building the wrong thing.",
+  "key_points_en": [
+    "Write 2–4 explicit assumptions before your first interview",
+    "Mark each Confirmed, Disproved, or Unclear afterward",
+    "Every label must point to verbatim quotes—never guess"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

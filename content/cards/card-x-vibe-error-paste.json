@@ -65,5 +65,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Feed Repro Steps + Console Errors, Never 'Fix It'",
+  "summary_en": "Share 3 repro steps, Expected vs. Actual behavior, and the exact F12 Console error so AI pinpoints the root cause on try one.",
+  "body_en": "Telling AI 'the button broke' forces wild rewrites. Send a 4-part bug packet: exact steps taken, expected result, actual result, and exact Console error + line number—plus 'explain root cause in 2 lines and make the minimal fix only.'",
+  "key_points_en": [
+    "Never send vague 'it broke' prompts—give steps and expected vs. actual",
+    "Copy exact F12 Console error messages and line numbers as X-ray proof",
+    "Demand a 2-line root cause and minimal surgical patch"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

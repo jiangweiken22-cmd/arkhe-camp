@@ -68,5 +68,17 @@
   "stuck_point_ids": [
     "s3-too-many-features",
     "s3-feature-bloat"
-  ]
+  ],
+  "title_en": "Deliver Manually First Before Coding Automation",
+  "summary_en": "Skip weeks of backend engineering; serve your first 3 users manually with spreadsheets or messages to see what truly matters.",
+  "body_en": "Building complex automated backends before anyone cares wastes weeks. Run a Concierge MVP: show a simple front door while you fulfill the first 3 orders by hand. Hands-on delivery reveals hidden friction and tells you exactly what deserves automation.",
+  "key_points_en": [
+    "Prove value manually before investing in complex backend code",
+    "Fulfilling your first 3 users by hand exposes hidden edge cases",
+    "Automate only steps validated repeatedly by real users"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

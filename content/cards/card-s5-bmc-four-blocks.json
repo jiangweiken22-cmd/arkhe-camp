@@ -59,5 +59,17 @@
   "duration_minutes": 14,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Four-Block Mini Business Canvas (Track A)",
+  "summary_en": "Snap together Who You Help, What You Give, How It Reaches Them, and Spend vs. Earn into one working loop.",
+  "body_en": "A healthy weekend booth aligns four interlocking blocks: who has the pain, what helpful thing you offer, how it gets into their hands, and how money earned covers materials spent. Write one plain sentence per block and revise whichever block real people question.",
+  "key_points_en": [
+    "Four blocks: Who, Value, Delivery, Cost & Price",
+    "All four blocks must lock together or the booth stalls",
+    "Treat every block as a guess until real people confirm it"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

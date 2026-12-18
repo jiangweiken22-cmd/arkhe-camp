@@ -1,0 +1,88 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-s5-subscription-vs-oneoff",
+  "title": "一次买断还是按月续费",
+  "title_en": "One-Time Purchase vs. Recurring Subscription",
+  "summary": "不是所有东西都适合包月；只有持续交付新价值的产品，用户才愿意次月继续掏钱。",
+  "summary_en": "Not every product belongs on a subscription. Recurring billing only survives when customers feel fresh value every cycle.",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 3,
+  "read_minutes": 2,
+  "body_md": "一次性买断收钱快，但下个月要重新找新客人；按月续费现金流更稳，但一旦第二个月没新价值，用户立刻退订。\n\n先看用户多久遇到一次你的痛点：低频工具适合一次买断或按次计费，高频持续服务才考虑包月。",
+  "body_en": "One-time pricing brings upfront cash, but you start next month at zero. Subscriptions build predictable revenue, yet customers cancel fast the moment ongoing value fades.\n\nMatch pricing to pain frequency: occasional tools fit one-time or pay-per-use fees; weekly ongoing workflows earn recurring plans.",
+  "key_points": [
+    "定价模式由痛点发生频率决定",
+    "包月必须有每月持续可见的新交付",
+    "先用单次付费验证，再升级连续订阅"
+  ],
+  "key_points_en": [
+    "Let pain frequency guide one-time vs. recurring billing",
+    "Subscriptions require visible recurring value every cycle",
+    "Prove one-time willingness to pay before launching subscriptions"
+  ],
+  "do_it": {
+    "text": "对比一次买断与按月续费两种方案，写出各自 3 个月的现金流入与流失风险。",
+    "produces": "收费模式 3 个月现金与风险对照表",
+    "tool": null,
+    "minutes": 10
+  },
+  "do_it_en": {
+    "text": "Compare one-time vs. monthly plans over 3 months, listing expected cash inflow and churn risk for each.",
+    "produces": "3-month billing model and churn comparison",
+    "tool": null
+  },
+  "check_it": {
+    "method": "real_person",
+    "text": "向 2 位目标付费用户展示两种收费方式，问他们更习惯哪种付款。",
+    "pass_signal": "原话记录对方偏好及担心的退订/成本理由，按真实反馈选定首期收费模式。"
+  },
+  "check_it_en": {
+    "text": "Present both billing options to 2 target buyers and ask how they prefer to pay.",
+    "pass_signal": "Log verbatim responses and objections, then choose your launch billing model from real evidence."
+  },
+  "example": {
+    "bad": "不管什么小工具都强行收 29 元/月自动扣费",
+    "good": "单次模板包 19 元买断，每周更新题库包才收 9 元/月且随时可停"
+  },
+  "example_en": {
+    "bad": "Forcing a $29/month auto-renew plan for a one-off utility.",
+    "good": "$19 one-time starter pack, plus an optional $9/month cancel-anytime weekly update feed."
+  },
+  "related_cards": [
+    "card-x-biz-revenue-models",
+    "card-s5-three-scenario-cashflow",
+    "card-s5-price-anchor"
+  ],
+  "unit": "B4",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 12,
+  "age_tracks": [
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Business Curriculum",
+    "license": "Original"
+  }
+}

@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Human-in-the-Loop Self-Evolution: Learn from Failure Logs",
+  "summary_en": "Safe self-improving agents log structured mistakes, propose patches tested on frozen golden evals, and ship only after human sign-off.",
+  "body_en": "Instead of reckless self-editing, responsible Recursive Self-Improvement follows four gates: capture structured failure notes, draft targeted fixes, verify zero regressions on a golden eval suite, and require human mentor approval. Keep a 3-line failure log for your own project!",
+  "key_points_en": [
+    "Safe self-evolution loops: Failure Log → Draft Fix → Golden Eval → Human Approval",
+    "Never ship an upgrade that degrades old passing tests or safety rules",
+    "Human sign-off remains the ultimate governance guardrail"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

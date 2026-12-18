@@ -46,7 +46,7 @@
     "card-s6-one-minute-story",
     "card-x-slide-less-words"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Win the Room in the First 15 Seconds",
+  "summary_en": "Skip 'Hi everyone, today I'll present...'—open with a vivid everyday scene or surprising real number that pulls listeners in.",
+  "body_en": "Opening with generic housekeeping loses attention in seconds. Start directly with a relatable moment or crisp real stat—e.g., 'Twenty students in our grade joined the wrong lunch window today.' Your opening has one job: earn curiosity for sentence two.",
+  "key_points_en": [
+    "Cut 'Hi everyone, my project is called...' throat-clearing",
+    "Open with one vivid scene or concrete surprising stat",
+    "The hook's sole job is earning focus for your next sentence"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

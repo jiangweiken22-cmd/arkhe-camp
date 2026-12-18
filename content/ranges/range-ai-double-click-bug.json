@@ -67,5 +67,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Triple-Charge Fragile Checkout Page",
+  "summary_en": "A fair checkout page lacks click locking and negative checks: triple-clicking bills 3x and entering -5 pays the buyer!",
+  "symptom_en": "Rapid clicks submit duplicate orders while negative or empty quantities produce negative totals or corrupt records.",
+  "pass_rule_en": "At least 1 rapid-click or negative-qty test catches the bug; adding positive-integer validation and submit button locking passes all checks.",
+  "body_en": "Fault symptom: Rapid clicks submit duplicate orders while negative or empty quantities produce negative totals or corrupt records. Fix goal: At least 1 rapid-click or negative-qty test catches the bug; adding positive-integer validation and submit button locking passes all checks.",
+  "key_points_en": [
+    "Fault type: logic bug",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

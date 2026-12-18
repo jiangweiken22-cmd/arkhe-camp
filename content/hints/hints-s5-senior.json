@@ -187,5 +187,20 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 5 Hint Ladder (Track B / Adult)",
+  "summary_en": "Three-level scaffolds for fixed vs. variable math, user vs. payer splits, value-based pricing, MOQ reality, evidence-backed canvas blocks, and revenue models.",
+  "body_en": "Three-level scaffolds for fixed vs. variable math, user vs. payer splits, value-based pricing, MOQ reality, evidence-backed canvas blocks, and revenue models. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Separating fixed overhead from per-unit variable costs",
+    "Distinguishing end users from actual budget holders",
+    "Moving beyond naive cost-plus pricing to substitute value",
+    "Accounting for MOQ tiers, setup fees, and waste",
+    "Attaching real evidence and stop-loss lines to the 9-box canvas",
+    "Matching billing models to real usage frequency"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

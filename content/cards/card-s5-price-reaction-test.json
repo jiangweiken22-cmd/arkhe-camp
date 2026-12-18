@@ -61,5 +61,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Price Cliff Test: Who Walks Away First?",
+  "summary_en": "Use the sandbox to locate where demand drops sharply across budgets, then calibrate your curve with real paid trials.",
+  "body_en": "Raising price rarely loses everyone evenly—it hits a sharp 'price cliff' where budget-sensitive segments walk out together. Test three price tiers in the sandbox after locking your guess, then validate the cliff offline with real pre-orders or 72-hour receipts.",
+  "key_points_en": [
+    "Different budget segments hit distinct price-resistance cliffs",
+    "Simulated curves expose blind spots—never real proof",
+    "Calibrate demand curves with offline pre-orders or verified receipts"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

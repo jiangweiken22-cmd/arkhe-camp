@@ -49,5 +49,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Tool-Calling Error AI",
+  "summary_en": "Wrong tool names or mismatched argument types trigger crashes—and the AI still claims 'Done!' Fix schemas and 3-step debugging.",
+  "symptom_en": "The model misspells tool names, passes text where numbers are required, and pretends success after an error.",
+  "pass_rule_en": "At least 1 tool-call test exposes malformed calls; clarifying tool name, typed params, and usage triggers produces clean invocations.",
+  "body_en": "Fault symptom: The model misspells tool names, passes text where numbers are required, and pretends success after an error. Fix goal: At least 1 tool-call test exposes malformed calls; clarifying tool name, typed params, and usage triggers produces clean invocations.",
+  "key_points_en": [
+    "Fault type: tool error",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

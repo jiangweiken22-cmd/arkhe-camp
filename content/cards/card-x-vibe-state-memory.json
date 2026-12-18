@@ -64,5 +64,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Keep Prototype Records Alive with Local Persistence",
+  "summary_en": "In-memory variables wipe on reload; use browser localStorage (with Export/Reset) for single-user tools and know when you need a backend.",
+  "body_en": "Nothing breaks a demo faster than losing 5 freshly entered items on refresh. For single-device tools, persist JSON state in `localStorage` paired with Export/Reset buttons—remembering that multi-user live sync requires a real backend database.",
+  "key_points_en": [
+    "Plain JS variables reset on refresh; localStorage persists single-device state",
+    "Include a Reset/Export button to clear test clutter cleanly",
+    "Use localStorage for solo prototypes; add backends only when multi-user sync is needed"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

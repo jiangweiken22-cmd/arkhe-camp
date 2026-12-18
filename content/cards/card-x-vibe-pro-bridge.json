@@ -66,5 +66,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Graduating from Single-File Sandbox to Pro Tooling",
+  "summary_en": "Validate user demand fast in a single-file sandbox first—then carry your 4 habits (Spec, Git, Diff Review, Tests) into multi-file repos.",
+  "body_en": "Start light in a single-file demo during Stations 1–4 so real users test fast. Once demand is proven and collaboration grows, carry the exact same four habits into local IDEs and multi-file repos: micro-specs → specs, saves → Git branches, code X-ray → PR review, manual tests → CI suites.",
+  "key_points_en": [
+    "Sandbox habits map 1:1 to pro engineering: Specs, Git, Reviews, Tests",
+    "Validate demand lightly before investing in multi-file infrastructure",
+    "Clear specs and verification habits outlast every changing dev tool"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Neural Decoding & Assistive AI: Giving Back Voice",
+  "summary_en": "Brain-computer interfaces translate silent speech intent into text for people with paralysis—reminding builders to notice overlooked accessibility needs.",
+  "body_en": "Frontier neural decoding restores communication for patients who cannot speak or type. You don't need surgical hardware to build with the same empathy: design large-icon voice boards or 3-tap phrase helpers for elders or younger siblings right now.",
+  "key_points_en": [
+    "Assistive AI restores autonomy and expression for underserved users",
+    "Breakthrough ideas often start by noticing everyday barriers others miss",
+    "Large buttons, voice input, and quick-phrase cards create immediate impact"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

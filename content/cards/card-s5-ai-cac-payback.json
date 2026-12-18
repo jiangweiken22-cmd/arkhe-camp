@@ -63,5 +63,17 @@
   ],
   "stuck_point_ids": [
     "s5-single-revenue-model"
-  ]
+  ],
+  "title_en": "Audit Customer Acquisition Payback with AI",
+  "summary_en": "Compare real channel spend and paid conversions side by side to calculate CAC and how many orders cover it.",
+  "body_en": "Positive unit margin still bleeds cash if acquiring each buyer costs more than their first-order profit. Feed real trial spend (flyers, samples, hours) and actual paid buyers into a structured comparison to compute CAC and payback orders against Week-4 retention.",
+  "key_points_en": [
+    "CAC = total channel spend (including samples & time) ÷ paid buyers",
+    "Payback orders = CAC ÷ real unit gross margin",
+    "If payback exceeds observed repeat orders, fix channel or pricing"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

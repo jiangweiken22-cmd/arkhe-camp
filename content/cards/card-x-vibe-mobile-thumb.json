@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Design for One-Handed Phone Thumbs First",
+  "summary_en": "Most live demos happen on phones via QR scan—ensure 375px responsiveness, 44px+ buttons, and zero horizontal scrolling.",
+  "body_en": "Desktop-only layouts break the instant classmates scan your QR code at a live booth. Verify three mobile bars before testing: clean 375px portrait layout with zero sideways scroll, 44px+ tap targets with spacing, and primary actions reachable by one thumb.",
+  "key_points_en": [
+    "Real campus and market trials happen predominantly on vertical phones",
+    "Size clickable buttons to at least 44px height with comfortable gaps",
+    "Test at 375px width to eliminate horizontal scrolling or clipped labels"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

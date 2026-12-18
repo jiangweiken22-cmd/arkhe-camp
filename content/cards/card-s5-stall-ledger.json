@@ -49,7 +49,7 @@
     "card-s5-hidden-costs",
     "card-s5-price-anchor"
   ],
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -61,5 +61,17 @@
   "duration_minutes": 17,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "One-Page Mini-Stall Ledger",
+  "summary_en": "Itemize every cost line, selling price, and unit profit—because selling below cost loses more money the harder you work.",
+  "body_en": "List every single item needed to make one unit—cardstock, printing, string, bags—on its own line and sum them cleanly. Subtract unit cost from selling price to get real unit profit. If profit is negative, selling more only digs a deeper hole.",
+  "key_points_en": [
+    "List every material item on its own line",
+    "Unit Cost = sum of items; Unit Profit = Price − Cost",
+    "Never scale a negative-margin offer"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

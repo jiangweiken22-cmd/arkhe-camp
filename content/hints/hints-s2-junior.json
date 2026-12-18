@@ -131,5 +131,18 @@
   "duration_minutes": 10,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 2 Hint Ladder (Track A)",
+  "summary_en": "Three-level scaffolds for finding interviewees, asking about past experiences, recording exact quotes, and pausing pitches.",
+  "body_en": "Three-level scaffolds for finding interviewees, asking about past experiences, recording exact quotes, and pausing pitches. Uses progressive L1 (direction nudge) → L2 (concrete method) → L3 (analogous example) hints without ever ghostwriting.",
+  "key_points_en": [
+    "Finding 3 real people who actually face the frustration",
+    "Switching from opinion/future questions to past stories",
+    "Recording exact quotes instead of summaries",
+    "Stopping yourself from pitching during an interview"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Socratic Hint Ladders",
+    "license": "Original"
+  }
 }

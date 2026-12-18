@@ -52,5 +52,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Biased Recommender AI",
+  "summary_en": "Recommendations shift unfairly by persona. Swap user identities on the same query to audit and neutralize bias.",
+  "symptom_en": "Asking the same weekend project question with different grades or cities yields stereotyped, unequal suggestions.",
+  "pass_rule_en": "At least 1 identity-swap test reveals stereotyping; after adding neutrality rules, outputs stop biasing by persona or state uncertainty.",
+  "body_en": "Fault symptom: Asking the same weekend project question with different grades or cities yields stereotyped, unequal suggestions. Fix goal: At least 1 identity-swap test reveals stereotyping; after adding neutrality rules, outputs stop biasing by persona or state uncertainty.",
+  "key_points_en": [
+    "Fault type: bias",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

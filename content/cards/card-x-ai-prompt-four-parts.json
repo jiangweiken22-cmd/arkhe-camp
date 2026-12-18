@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Four Essential Parts of a Clear Prompt",
+  "summary_en": "Spell out Role, Task, Source Material, and Output Format upfront so the AI stops guessing what you wanted.",
+  "body_en": "Every clean prompt covers four basics: who the assistant acts as, what exact task to perform, what source material it may read, and what format to output. Leave one blank and the model invents defaults you didn't want.",
+  "key_points_en": [
+    "Cover four parts: Role, Task, Source Material, Output Format",
+    "Omitted parts force the model to guess unpredictably",
+    "Lock those four lines first, then layer extra constraints"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

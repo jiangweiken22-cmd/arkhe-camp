@@ -65,5 +65,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Choose Who Actually Feels the Pain",
+  "summary_en": "Don't just interview whoever sits closest; map who genuinely faces the problem and name real reachable people.",
+  "body_en": "Your deskmate is easy to ask, yet if someone packs their breakfast every day, they can't teach you about morning rush pain. List groups who truly live the problem—early commuters, rushing parents—and name specific individuals you can actually reach.",
+  "key_points_en": [
+    "Easy-to-reach friends often don't experience your target pain",
+    "Define the exact group living the problem first",
+    "List real, reachable people—not abstract demographic labels"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

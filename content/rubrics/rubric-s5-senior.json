@@ -251,5 +251,18 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Station 5 Rubric (Track B / Adult)",
+  "summary_en": "Evaluates business model closure, one-page P&L & breakeven accuracy, substitute pricing anchors, and real buyer proof.",
+  "body_en": "Evaluates business model closure, one-page P&L & breakeven accuracy, substitute pricing anchors, and real buyer proof. Passing threshold: 65/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Coherent business model loop (25%)",
+    "Accurate P&L & breakeven math (30%)",
+    "Substitute-anchored pricing rationale (25%)",
+    "Verified willingness-to-pay evidence (20%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

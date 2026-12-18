@@ -52,5 +52,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Vague-Prompt AI",
+  "summary_en": "Vague inputs earn generic textbook fluff. Add context, audience, and concrete constraints to get actionable steps.",
+  "symptom_en": "Asking 'how do I do user research?' returns broad platitudes that fail to guide a real 3-person campus interview.",
+  "pass_rule_en": "At least 1 test exposes unusable fluff; adding audience, setting, and concrete constraints yields directly runnable steps.",
+  "body_en": "Fault symptom: Asking 'how do I do user research?' returns broad platitudes that fail to guide a real 3-person campus interview. Fix goal: At least 1 test exposes unusable fluff; adding audience, setting, and concrete constraints yields directly runnable steps.",
+  "key_points_en": [
+    "Fault type: vague prompt",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

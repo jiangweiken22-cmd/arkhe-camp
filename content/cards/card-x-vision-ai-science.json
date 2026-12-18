@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "AI for Science: Decoding Proteins, Weather & Materials",
+  "summary_en": "Scientific AI acts like a super-telescope narrowing years of trial-and-error into days—while real lab experiments still make the final call.",
+  "body_en": "AI predicts 3D protein folds in minutes, forecasts storm tracks faster, and screens eco-friendly materials—yet every prediction still goes to real labs for verification. Students can mirror that workflow on school garden leaves, playground noise logs, or recycling audits.",
+  "key_points_en": [
+    "Scientific AI spots patterns across vast search spaces to speed discovery",
+    "AI generates high-value hypotheses; real controlled experiments prove truth",
+    "Local nature logs and classroom data make great student science projects"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

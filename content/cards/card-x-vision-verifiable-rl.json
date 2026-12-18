@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Verifiable Rewards: How Clear Tests Make AI Smarter",
+  "summary_en": "When correctness can be checked objectively—like math or unit tests—reasoning models self-improve through trial, error, and verification.",
+  "body_en": "Breakthrough math and coding models thrive on Verifiable Rewards: concrete automated graders let them iterate until every check passes. Your Build Bench test suite is the exact same superpower—clear pass rules beat vague praise every time.",
+  "key_points_en": [
+    "Objective pass/fail graders unlock rapid trial-and-verify improvement",
+    "Concrete test cases train far better systems than vague compliments",
+    "Designing sharp verification criteria is a defining AI-era leadership skill"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

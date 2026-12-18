@@ -63,5 +63,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Friends Are Too Nice to Tell You the Truth",
+  "summary_en": "Close friends want to support you, biasing feedback rosy; include at least two unfamiliar target users.",
+  "body_en": "Best friends hate disappointing you, so they cheer almost any idea—producing dangerously optimistic noise. Include at least two interviewees you barely know (other classes, clubs, or community members) and log your relationship honestly to audit bias.",
+  "key_points_en": [
+    "Close friends systematically skew feedback too positive",
+    "Include at least two unfamiliar people who fit your target group",
+    "Track interviewee relationships honestly to expose sampling bias"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

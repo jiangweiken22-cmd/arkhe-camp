@@ -68,5 +68,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Green AI: Solving Big Problems with Frugal Compute",
+  "summary_en": "Every giant LLM call burns real electricity and water; sparse architectures, caching, and lightweight local logic build sustainable tech.",
+  "body_en": "Frontier engineering fights compute waste with Mixture-of-Experts routing, model compression, and caching. Adopt frugal engineering early: if 3 lines of plain local code solve a counter or lookup instantly, never burn a heavy cloud LLM call.",
+  "key_points_en": [
+    "Heavy AI inference carries real electricity and environmental costs",
+    "Sparse architectures activate only relevant sub-networks to save energy",
+    "Use lightweight local code for deterministic tasks; reserve AI for real reasoning"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

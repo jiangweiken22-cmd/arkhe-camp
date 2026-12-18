@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Real-Time Multimodal AI for Everyday Assistance",
+  "summary_en": "Sub-second native multimodal models see and hear live to assist visually impaired users and elders—always paired with safety double-checks.",
+  "body_en": "Native live multimodal models guide low-vision walkers past obstacles, enlarge tiny medicine instructions, and caption live talks. Start locally by turning confusing appliance manuals or tiny labels into giant-font 3-step helper cards—always double-checking safety facts.",
+  "key_points_en": [
+    "Native multimodal models fuse live video, audio, and voice with low latency",
+    "Accessibility and elder support offer high-empathy, verifiable impact",
+    "Always double-check medication or safety text against original labels"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -84,5 +84,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Why Virtual Shoppers Never Replace Real Buyers",
+  "summary_en": "3-act sandbox protocol: lock your prediction first, tune out polite hype to uncover tough objections, and collide predictions with real-world trials.",
+  "body_en": "Act 1 locks your own try-rate prediction before opening the market sandbox. Act 2 injects realistic budgets and hassle aversion so virtual personas surface sharp objections. Act 3 takes the toughest question offline to real humans for calibration.",
+  "key_points_en": [
+    "Lock your prediction beforehand to defeat hindsight bias",
+    "Give simulated personas real budgets and skepticism",
+    "Calibrate every simulation against real human trial data"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

@@ -58,5 +58,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Lock Down Structured JSON Outputs for Code",
+  "summary_en": "Software breaks on loose prose—declare exact JSON keys and types, show one valid sample, and parse defensively.",
+  "body_en": "Whenever code consumes LLM output, specify exact field names and value types (string, number, boolean), provide one clean JSON example, forbid markdown wrappers, and wrap parsing in defensive validation.",
+  "key_points_en": [
+    "Code integrations require deterministic schema-compliant outputs",
+    "Specify field names, data types, and one exact valid example",
+    "Always add code-level parsing and schema fallback checks"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

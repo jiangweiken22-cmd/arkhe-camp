@@ -88,5 +88,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Rote-Memorizer Illusion: Overfitting vs. Generalization",
+  "summary_en": "3-act machine learning intuition lab: expose memorized test scores, teach general rules, and always hold out unseen test cases.",
+  "body_en": "Act 1 shows a prompt acing memorized examples yet failing fresh numbers. Act 2 replaces hardcoded answers with general steps plus two diverse examples. Act 3 applies the ML train/test split by holding out 2 unseen eval cases.",
+  "key_points_en": [
+    "Perfect scores on seen examples hide brittle overfitting",
+    "Teach general decision rules rather than pasting exam answers",
+    "Always reserve unseen holdout test cases for final verification"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ML-For-Beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ML-For-Beginners",
+    "adaptation_note": "Original generalization lab inspired by MIT ML train/test split foundations."
+  }
 }

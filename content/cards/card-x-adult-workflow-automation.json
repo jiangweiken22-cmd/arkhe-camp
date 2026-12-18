@@ -1,0 +1,90 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-workflow-automation",
+  "title": "独立工作流自动化与人工闸门",
+  "title_en": "Solo Workflow Automation & Human-in-the-Loop Gates",
+  "summary": "先手工跑通三次再自动化；把重复整理交给定时脚本与 Agent，把付款、外发和删改锁在人工确认闸门后。",
+  "summary_en": "Run a workflow manually three times before automating it. Offload repetitive prep to scripts and agents, while keeping billing, external sends, and deletions behind human approval gates.",
+  "domain": "ai_tools",
+  "strand": "ai_thread",
+  "stations": [
+    3,
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "过早把还不稳定的流程做成全自动，只会以十倍速度批量制造错误。成熟的独立交付遵循“三步自动化阶梯”：① 人工跑通 3 单并写清 SOP；② 把采集、归类、起草自动化；③ 高风险动作（对外发送、收退款、覆盖数据）一律保留人工一键审批闸门。\n\n同时记录每次自动化省下的分钟数与返工率，确保真的提效。",
+  "body_en": "Automating an unstable workflow only scales mistakes ten times faster. Reliable solo automation follows a 3-step ladder: (1) execute 3 deliveries manually to uncover edge cases, (2) automate intake, classification, and drafting, and (3) keep irreversible actions (sends, billing, deletes) behind one-click human approval.\n\nMeasure minutes saved minus rework time to verify real leverage.",
+  "key_points": [
+    "手工跑通 3 次、摸清例外后再写自动化",
+    "可逆准备自动跑，不可逆外发/资金动作设人工闸门",
+    "记录每次运行的失败日志与省时净收益"
+  ],
+  "key_points_en": [
+    "Run manually 3 times to discover edge cases before automating",
+    "Automate reversible prep; gate irreversible sends and payments with human approval",
+    "Log failure rates and net time saved after rework"
+  ],
+  "do_it": {
+    "text": "挑 1 条你每周重复的交付流程，标出可自动步骤、人工闸门和失败回退动作。",
+    "produces": "含人工闸门与回退策略的工作流自动化蓝图",
+    "tool": "造物台·工具卡",
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Map one recurring weekly workflow, marking automated steps, human approval gates, and failure rollbacks.",
+    "produces": "Workflow automation blueprint with approval gates",
+    "tool": "Build Bench · Tool Cards"
+  },
+  "check_it": {
+    "method": "data",
+    "text": "用 3 组真实输入试跑该流程，记录省下时间与异常拦截情况。",
+    "pass_signal": "留有 3 次试跑用时与异常处理记录；若出现未经确认的外发风险，立刻加闸门。"
+  },
+  "check_it_en": {
+    "text": "Dry-run the workflow on 3 real inputs, logging time saved and exception handling.",
+    "pass_signal": "Record runtimes and exceptions; add an explicit approval gate for any unguarded external action."
+  },
+  "example": {
+    "bad": "AI 写完客户周报不经审阅直接自动群发邮件",
+    "good": "自动汇总本周数据并起草周报进草稿箱，本人核对 2 分钟后一键发出"
+  },
+  "example_en": {
+    "bad": "Letting an agent email client weekly reports directly with zero review.",
+    "good": "Auto-generating the data digest into Drafts for a 2-minute human review and one-click send."
+  },
+  "related_cards": [
+    "card-x-adult-multi-agent-mcp",
+    "card-x-adult-react-tool-loop",
+    "card-x-adult-ip-data-compliance"
+  ],
+  "unit": "U4",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ai-agents-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "adaptation_note": "Original workflow design lesson inspired by MIT-licensed agentic automation & safety patterns."
+  }
+}

@@ -64,5 +64,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Lost in the Middle: Why Mid-Prompt Rules Get Skipped",
+  "summary_en": "Even long-context models recall the start and end sharpest while dipping in the middle—bookend critical rules top and bottom.",
+  "body_en": "Needle-in-a-haystack benchmarks reveal a U-shaped attention curve: models follow instructions placed at the very start and very end far better than bans buried mid-document. Put reference excerpts in the middle, hard rules at the top, and a brief compliance reminder at the end.",
+  "key_points_en": [
+    "Attention dips across the middle of long prompts (Lost-in-the-Middle)",
+    "Place hard constraints at the top and restate key bans at the end",
+    "Retrieve the top 3 relevant snippets rather than dumping bulky filler"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

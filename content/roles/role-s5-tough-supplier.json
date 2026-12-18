@@ -250,7 +250,7 @@
       "interested": "这个量的话，我们可以按你说的价来谈。"
     }
   },
-  "unit": "B5",
+  "unit": "B4",
   "event_ids": [
     "11",
     "12"
@@ -264,5 +264,23 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The No-Nonsense Supplier",
+  "summary_en": "Uncover MOQ price tiers, hidden setup/shipping fees, and smart material trade-offs with a real vendor.",
+  "skill_en": "Surface MOQ tiers, hidden prototyping/shipping costs, and cost-saving craft alternatives.",
+  "body_en": "A candid small-batch factory owner tired of buyers quoting 1,000-unit wholesale listings for a 20-unit order. Ask clear questions about minimum order tiers, tooling, shipping, and alternative materials that protect core quality.",
+  "key_points_en": [
+    "Online bulk prices rarely apply to small 20–50 unit pilot batches",
+    "Always ask about setup fees, sampling costs, lead time, and shipping",
+    "Ask the vendor what small spec tweak cuts unit cost without hurting quality"
+  ],
+  "public_profile_en": {
+    "one_liner": "A candid small-batch workshop owner who enforces real MOQ tiers and hidden setup costs.",
+    "opening_line": "Looking for custom batch work? Tell me your quantity and specs. Just know that online low prices start at 1,000 units—under 50 is a totally different rate.",
+    "kid_goal": "Uncover MOQ price tiers plus hidden sampling and shipping fees, and explore lower-cost material options."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

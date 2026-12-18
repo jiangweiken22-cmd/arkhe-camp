@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How Multimodal AI Sees Images & Hears Audio",
+  "summary_en": "Multimodal models slice images into pixel patches and audio into spectrograms, aligning both into the same numeric space as text.",
+  "body_en": "Rather than having biological eyes or ears, multimodal models turn image patches and audio waves into numeric coordinates shared with text. Blurry photos or noisy rooms distort those coordinates—so crisp capture and human double-checking are essential.",
+  "key_points_en": [
+    "Images, audio waves, and text align inside one shared numeric space",
+    "Sharp lighting and clean audio directly improve recognition accuracy",
+    "Always double-check critical text or numbers extracted from media"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

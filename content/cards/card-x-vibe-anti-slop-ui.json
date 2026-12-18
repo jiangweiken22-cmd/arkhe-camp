@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Four Visual Rules to Eliminate Generic AI Slop",
+  "summary_en": "Ban default neon purple gradients and cluttered cards—warm paper whitespace, one accent button, and crisp type hierarchy look pro.",
+  "body_en": "Prompting 'make a modern cool website' triggers generic neon-purple AI templates with glowing shadows everywhere. Enforce four craft rules: warm neutral canvas with generous whitespace, one high-contrast primary action color, zero flashy gradients, and clear heading-to-body type scale.",
+  "key_points_en": [
+    "Explicitly forbid generic purple-blue neon gradients and glowing clutter",
+    "Use warm light paper with one high-contrast primary button color",
+    "Rely on whitespace and clear typographic scale instead of extra icons"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

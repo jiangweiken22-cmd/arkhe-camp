@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Understand Web Pages in 3 Minutes: HTML, CSS & JS",
+  "summary_en": "Every web page splits cleanly into three layers: HTML skeleton (elements), CSS outfit (style), and JS switches (interactivity).",
+  "body_en": "Single-file pages stop looking intimidating once you see three zones: HTML (`<h1>`, `<button>`) builds structure, CSS (`<style>`) handles color and spacing, and JS (`<script>`) runs clicks, math, and updates. Target AI edits to the exact layer that needs work.",
+  "key_points_en": [
+    "HTML defines structure, text, and interactive controls (skeleton)",
+    "CSS defines colors, typography, spacing, and layout (outfit)",
+    "JS handles clicks, calculations, state, and dynamic updates (switches)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

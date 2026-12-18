@@ -50,7 +50,7 @@
     "card-x-changelog-story",
     "card-s6-three-minute-structure"
   ],
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -64,5 +64,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Show Hard Evidence During Your Pitch",
+  "summary_en": "'I think it's great' persuades nobody; drop one verbatim user quote, one before/after diff, and one real ledger number.",
+  "body_en": "Opinions bounce off judges, whereas one real quote, one v1-to-v2 screenshot diff, and one verified unit-cost number earn instant trust. Don't dump them all on one slide—surface each proof point right beside the claim it backs, naming which station produced it.",
+  "key_points_en": [
+    "Three proof formats carry weight: verbatim quotes, before/after diffs, ledger numbers",
+    "Place each piece of proof right next to the claim it supports",
+    "Never put unverified claims without a station source in your pitch"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

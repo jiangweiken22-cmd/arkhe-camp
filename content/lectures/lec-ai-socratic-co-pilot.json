@@ -85,5 +85,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Use AI as a Whetstone, Never a Ghostwriter",
+  "summary_en": "3-act human-AI collaboration studio: reject one-click ghostwriting, train AI to probe logic gaps, and correct AI blind spots with field proof.",
+  "body_en": "Act 1 shows why letting AI write your project leaves you helpless during live Q&A. Act 2 configures an anti-ghostwrite coach that asks one sharp question at a time. Act 3 brings real physical-world observations back to challenge AI assumptions.",
+  "key_points_en": [
+    "Ghostwritten work collapses the moment real humans ask follow-ups",
+    "Configure AI to ask sharp diagnostic questions rather than writing for you",
+    "Use firsthand field observations to correct AI blind spots"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Interactive Studios",
+    "license": "Original"
+  }
 }

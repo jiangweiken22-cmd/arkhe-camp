@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Spatial AI: Rebuilding 3D Rooms from Ordinary Photos",
+  "summary_en": "Spatial intelligence turns flat photos into 3D geometry and traffic flow—great inspiration for redesigning messy desks or booth layouts.",
+  "body_en": "Modern spatial models infer depth, occlusion, and walkable layouts from a handful of phone snapshots. Snap your cluttered desk or market booth to brainstorm 3 ergonomic improvements—then double-check dimensions with a real tape measure before moving furniture.",
+  "key_points_en": [
+    "Spatial AI moves beyond flat pixels to 3D geometry and distance",
+    "Always verify camera perspective estimates with a physical tape measure",
+    "Desk organization and booth traffic flow yield crisp before/after wins"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

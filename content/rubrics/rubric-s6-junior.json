@@ -194,5 +194,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 6 Rubric (Track A)",
+  "summary_en": "Evaluates 1-minute narrative clarity, real evidence showcase, and calm Q&A responsiveness.",
+  "body_en": "Evaluates 1-minute narrative clarity, real evidence showcase, and calm Q&A responsiveness. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Clear 1-minute story (35%)",
+    "Real evidence shown on stage (35%)",
+    "Calm Q&A handling & audience feedback (30%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

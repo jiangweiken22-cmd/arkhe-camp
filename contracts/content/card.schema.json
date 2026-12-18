@@ -149,7 +149,40 @@
     "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
     "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
     "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
-    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" }
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "do_it_en": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "produces"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "produces": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "tool": { "type": ["string", "null"] }
+      }
+    },
+    "check_it_en": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "pass_signal"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "pass_signal": { "type": "string", "minLength": 1, "maxLength": 320 }
+      }
+    },
+    "example_en": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bad", "good"],
+      "properties": {
+        "bad": { "type": "string", "minLength": 1 },
+        "good": { "type": "string", "minLength": 1 }
+      }
+    },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" }
   },
   "if": {
     "anyOf": [

@@ -66,5 +66,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write a 5-Line Micro-Spec Before Generating",
+  "summary_en": "Specify User, 3-Step Flow, 3 Sample Items, Visual Feel, and 2 Explicit Non-Goals in 3 minutes to cut rewrites in half.",
+  "body_en": "Vague one-line requests invite bloated, off-target pages. Spend 3 minutes writing five tight lines: (1) who uses it when, (2) 3-step core click flow, (3) 3 realistic sample records, (4) clean visual vibe, and (5) 2 features deliberately excluded for v1.",
+  "key_points_en": [
+    "Vague requests trigger scope bloat and dead buttons",
+    "Five crisp lines lock audience, 3-step flow, sample data, feel, and non-goals",
+    "Explicitly listing what NOT to build keeps v1 clean and testable"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

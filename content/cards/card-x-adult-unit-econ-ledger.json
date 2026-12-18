@@ -1,0 +1,87 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-adult-unit-econ-ledger",
+  "title": "单客经济账本：CAC与回本周期",
+  "title_en": "Unit Economics Ledger: CAC, Gross Margin & Payback",
+  "summary": "每拉来 1 位付费客花掉的时间和推广费（CAC）必须远小于他在留存期内贡献的净毛利（LTV）。",
+  "summary_en": "Track what each paying customer truly costs to acquire (CAC, including your hours) against the net gross margin they generate over their real retention window (LTV).",
+  "domain": "business",
+  "strand": "main",
+  "stations": [
+    5
+  ],
+  "tracks": [
+    "senior"
+  ],
+  "difficulty": 4,
+  "read_minutes": 3,
+  "body_md": "不少副业或小团队表面单单赚钱，算上拉新花费、API 调用费和人工交付工时后其实越卖越亏。\n\n单客经济账本只盯四个硬数：① 单客真实获客成本（含广告与销售工时）；② 单月/单次变动成本（算力、支付手续费、耗材）；③ 实测复购或留存周期；④ 几单/几个月能收回获客成本（Payback）。",
+  "body_en": "Many side projects look profitable per invoice yet quietly lose money once you count acquisition hours, API tokens, payment fees, and manual onboarding.\n\nYour unit economics ledger tracks four hard numbers: (1) true CAC (cash + sales hours), (2) variable delivery cost (API, fees, materials), (3) observed retention or repeat rate, and (4) CAC payback months.",
+  "key_points": [
+    "把 Token 算力费、支付抽成和人工工时全计入变动成本",
+    "用实测留存周期算 LTV，不用拍脑袋的“3 年假设”",
+    "健康冷启动项目力争 1–3 个月内收回单客获客成本"
+  ],
+  "key_points_en": [
+    "Include API tokens, payment fees, and labor hours in variable costs",
+    "Base LTV on observed retention, never fantasy 3-year assumptions",
+    "Aim for a 1–3 month CAC payback window in bootstrapped launches"
+  ],
+  "do_it": {
+    "text": "填写你的单客经济账本，算清真实 CAC、单客毛利、实测留存期与回本周期。",
+    "produces": "单客经济账本（CAC/毛利/LTV/回本周期）",
+    "tool": null,
+    "minutes": 15
+  },
+  "do_it_en": {
+    "text": "Fill out your Unit Economics Ledger with true CAC, variable cost, gross margin, and payback months.",
+    "produces": "Complete Unit Economics Ledger (CAC / Margin / Payback)",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "将获客成本上浮 50%、留存折半做压力测试，检查是否仍能回本。",
+    "pass_signal": "写出基准与压力两套回本周期数字；若压力下亏损，写明降本或提价杠杆。"
+  },
+  "check_it_en": {
+    "text": "Stress-test your ledger by raising CAC +50% and halving retention to check payback survival.",
+    "pass_signal": "Record baseline and stressed payback months; if stressed margin turns negative, note your fix lever."
+  },
+  "example": {
+    "bad": "每单收 99 元，只扣 10 元服务器费就以为赚了 89 元",
+    "good": "99 元扣 12 元算力/手续费 + 30 元人工交付 + 45 元获客成本，净剩 12 元需提客单或复购"
+  },
+  "example_en": {
+    "bad": "Charging $99, subtracting $10 hosting, and assuming $89 profit.",
+    "good": "$99 minus $12 API/fees, $30 delivery labor, and $45 CAC leaves $12—signaling a need for higher retention or pricing."
+  },
+  "related_cards": [
+    "card-s5-fixed-vs-variable",
+    "card-s5-three-scenario-cashflow",
+    "card-x-adult-cold-start-acquisition"
+  ],
+  "unit": "B4",
+  "event_ids": [
+    "11",
+    "12"
+  ],
+  "week_ids": [
+    "W9",
+    "W10"
+  ],
+  "duration_minutes": 18,
+  "age_tracks": [
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Adult Builder Studio Curriculum",
+    "license": "Original"
+  }
+}

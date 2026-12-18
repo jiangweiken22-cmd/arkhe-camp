@@ -1,0 +1,91 @@
+{
+  "type": "card",
+  "version": "0.1.0",
+  "status": "reviewed",
+  "locale": "zh-CN",
+  "updated_at": "2026-12-18",
+  "authors": [
+    "arkhecamp-curriculum"
+  ],
+  "id": "card-x-gen-three-question-retro",
+  "title": "每周三问复盘：卡点/原因/下步",
+  "title_en": "Weekly Three-Question Retro: Miss, Cause, Next",
+  "summary": "复盘不是写流水账也不是自我检讨；只答三问：哪步没达预期、根因是啥、下周改哪一个动作。",
+  "summary_en": "A sharp retro is neither a diary nor self-blame. Answer just three questions: what missed target, why it happened, and what single habit changes next week.",
+  "domain": "strategy",
+  "strand": "main",
+  "stations": [
+    4,
+    6
+  ],
+  "tracks": [
+    "junior",
+    "senior"
+  ],
+  "difficulty": 1,
+  "read_minutes": 2,
+  "body_md": "做完一整周实验如果只写“很开心、下次更努力”，下周还会踩进同一个坑。\n\n用三问复盘卡把经验变资产：① 本周最意外或没达标的事是哪一件？② 真正原因是什么（证据不足、时间切太大还是提示词漏约束）？③ 下周只改哪 1 个具体动作？",
+  "body_en": "Ending a week with 'it was fun, I will try harder' guarantees repeating the same mistake.\n\nTurn experience into reusable assets with three questions: (1) What missed expectations this week? (2) What was the root cause? (3) What single concrete action will I change next week?",
+  "key_points": [
+    "复盘看具体事实与证据，不写空洞表态",
+    "每次只锁定 1 个最关键的根因",
+    "下一步必须是下周能立刻执行的动作"
+  ],
+  "key_points_en": [
+    "Ground retros in specific events and evidence, never vague wishes",
+    "Pinpoint one root cause instead of listing ten excuses",
+    "Commit to one concrete next-week action you can verify"
+  ],
+  "do_it": {
+    "text": "针对最近完成的一站任务，填写 1 张完整三问复盘卡（卡点/根因/下一步）。",
+    "produces": "1 张可核验的三问复盘记录卡",
+    "tool": null,
+    "minutes": 8
+  },
+  "do_it_en": {
+    "text": "Complete one Three-Question Retro card (Miss / Root Cause / Next Step) for your most recent station.",
+    "produces": "One actionable Three-Question Retro card",
+    "tool": null
+  },
+  "check_it": {
+    "method": "data",
+    "text": "检查复盘卡第 3 项“下一步”是否含具体时间、对象或可衡量动作。",
+    "pass_signal": "写出含具体动作的下一步；若出现“更认真”等空话，立刻改写成具体步骤。"
+  },
+  "check_it_en": {
+    "text": "Check whether your 'Next Step' includes a concrete action, target, or timing.",
+    "pass_signal": "Confirm a verifiable action is written; replace vague phrases like 'work harder' with a concrete step."
+  },
+  "example": {
+    "bad": "本周访谈效果不好，下周我要更努力加油",
+    "good": "卡点：前 2 次问了诱导题；根因：没先写访谈提纲；下步：明早访谈前只列 3 个过去经历题"
+  },
+  "example_en": {
+    "bad": "Interviews did not go great; I will try harder next week.",
+    "good": "Miss: 2 leading questions. Cause: no written guide. Next: draft 3 past-behavior prompts before tomorrow's chat."
+  },
+  "related_cards": [
+    "card-x-gen-retro-focus-block",
+    "card-s4-test-and-learning-card",
+    "card-x-gen-timebox-milestone"
+  ],
+  "unit": "G4",
+  "event_ids": [
+    "08",
+    "15"
+  ],
+  "week_ids": [
+    "W6",
+    "W12"
+  ],
+  "duration_minutes": 10,
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "adult"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Reflection & Study Methodology",
+    "license": "Original"
+  }
+}

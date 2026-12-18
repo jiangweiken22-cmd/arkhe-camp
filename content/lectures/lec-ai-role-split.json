@@ -79,5 +79,19 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Multi-Role Splitting: Planner, Builder & Critic",
+  "summary_en": "Asking one AI turn to plan, build, and grade itself invites self-flattery. Split work across three distinct passes.",
+  "body_en": "Act 1 explains why self-grading in one prompt misses flaws. Act 2 separates Planner, Builder, and Critic into three focused passes. Act 3 feeds each Critic defect back to the Builder until verified clean.",
+  "key_points_en": [
+    "One pass that builds and grades itself overlooks its own errors",
+    "Split complex tasks into Planner, Builder, and Critic roles",
+    "Fix Critic findings one by one and re-verify before shipping"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/ai-agents-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "adaptation_note": "Original multi-role workflow inspired by MIT multi-agent design patterns."
+  }
 }

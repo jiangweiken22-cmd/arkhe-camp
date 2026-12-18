@@ -59,5 +59,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Use Realistic Sample Data Before Building a Database",
+  "summary_en": "Skip logins and databases on draft one; 5 lifelike sample entries from your interviews are enough to test real flows.",
+  "body_en": "Don't burn days wiring authentication and databases before testing the core flow. Seed your clickable prototype with 5 realistic examples pulled from user interviews—authentic names, numbers, and scenarios—so testers react genuinely.",
+  "key_points_en": [
+    "Defer databases and login screens until core interaction works",
+    "Seed 5 realistic sample records grounded in user interviews",
+    "Cartoony fake placeholders ruin tester feedback quality"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

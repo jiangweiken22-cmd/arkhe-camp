@@ -64,5 +64,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Split Large Pages into Three Clean Lego Blocks",
+  "summary_en": "Prevent 600-line spaghetti by separating DATA/LOGIC, RENDER, and EVENTS—so tweaking a header never breaks checkout math.",
+  "body_en": "Single-file pages turn fragile when math, HTML templates, and click handlers tangle inside one giant function. Instruct AI to partition clean DATA/LOGIC (pure calculations), RENDER (layout sections), and EVENTS (click wiring) blocks so edits stay surgical.",
+  "key_points_en": [
+    "Keep pure calculations separate from DOM rendering",
+    "Split headers, lists, and summaries into dedicated render helpers",
+    "Name the exact section to edit so AI leaves working blocks untouched"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

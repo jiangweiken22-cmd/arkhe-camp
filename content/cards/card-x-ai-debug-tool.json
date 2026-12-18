@@ -58,5 +58,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Three-Step Checklist for Tool-Calling Errors",
+  "summary_en": "Before rewriting your whole prompt, check three things in order: parameter types, tool name, and whether to call it at all.",
+  "body_en": "Debug failing tool calls calmly in sequence: (1) did arguments match required types, (2) did the model spell the tool name right, and (3) should this step even invoke that tool? Log the root cause so future bugs take half the time.",
+  "key_points_en": [
+    "Check in order: parameters → tool name → trigger suitability",
+    "Separate 'call succeeded' from 'returned correct business result'",
+    "Record each error pattern to speed up future debugging"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

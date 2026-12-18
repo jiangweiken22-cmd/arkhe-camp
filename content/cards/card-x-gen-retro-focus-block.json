@@ -30,7 +30,7 @@
   "difficulty": 1,
   "read_minutes": 2,
   "duration_minutes": 10,
-  "unit": "G2",
+  "unit": "G3",
   "event_ids": [
     "02",
     "08",
@@ -74,5 +74,17 @@
   ],
   "stuck_point_ids": [
     "s1-pick-random"
-  ]
+  ],
+  "title_en": "25-Minute Deep Focus & 15-Minute Three-Question Retro",
+  "summary_en": "Lock one visible deliverable for 25 distraction-free minutes, then spend 15 minutes reviewing Output, Blocker, and Tomorrow's Step.",
+  "body_en": "Avoid busy evenings with zero tangible proof. Run one 25-minute single-task block tied to a concrete artifact, close extra tabs, and stop when the bell rings. Follow with a 15-minute 3-question retro: what shipped, where I stalled, and tomorrow's 10-minute first step.",
+  "key_points_en": [
+    "Bind every 25-minute sprint to one inspectable micro-deliverable",
+    "Close with 3 questions: Real Output, Real Blocker, Tomorrow's First Step",
+    "Consistent short retros keep momentum steady week after week"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

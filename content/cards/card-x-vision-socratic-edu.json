@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Socratic Tutors: Why Hints Build Stronger Brains Than Answers",
+  "summary_en": "Handing out instant homework answers weakens real mastery; modern learning AI uses Socratic prompts and teach-back so your brain does the lifting.",
+  "body_en": "University studies show answer-dumping bots boost short-term speed yet hurt closed-book mastery. Anti-ghostwrite tutors act like curious rubber ducks—breaking hurdles into small steps and inviting you to explain concepts back (Feynman technique).",
+  "key_points_en": [
+    "Letting AI finish homework is like sending a robot to lift weights for you",
+    "Progressive hints and Socratic questions keep cognitive ownership with learners",
+    "Teaching a concept back to a curious AI exposes gaps fast"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

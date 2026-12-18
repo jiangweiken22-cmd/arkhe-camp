@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "How Often Does It Hurt? Frequency Check",
+  "summary_en": "Skip once-a-year bad luck; focus on frustrations that hit real people every single week.",
+  "body_en": "A rare once-a-year annoyance is not worth building a product around. Look for problems happening weekly. Score each candidate frustration on two observed numbers: how often it strikes per week and how many people feel it—never by gut guess.",
+  "key_points_en": [
+    "Skip rare annual nuisances; target weekly recurring pains",
+    "Check two hard numbers: weekly frequency and affected headcount",
+    "Base numbers on real observation, never guesses"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "From 'Works on My Screen' to Demo-Ready",
+  "summary_en": "Demo-ready means a stranger can open it, every click responds, and errors show plain helpful guidance—never a blank crash.",
+  "body_en": "Before calling a prototype demo-ready, verify three things: someone else can open it cleanly, every visible button works, and bad inputs show friendly guidance instead of a blank screen. Watch one fresh user finish the path solo.",
+  "key_points_en": [
+    "Three readiness bars: opens cleanly, buttons work, friendly error messages",
+    "Replace cryptic crashes with plain-language recovery guidance",
+    "A fresh stranger completing the loop solo confirms demo readiness"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

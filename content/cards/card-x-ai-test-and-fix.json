@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Find Three Bugs Yourself Before Sharing",
+  "summary_en": "Before handing your prototype to anyone, run three fast checks: submit empty, type garbage, and double-click fast.",
+  "body_en": "Testing your own work proves craftsmanship. Always hit three quick stress checks before sharing: empty submit, nonsensical input, and rapid double-clicks. Log every bug found, fix one at a time, and re-run the exact same action to verify.",
+  "key_points_en": [
+    "Three fast pre-share checks: empty submit, messy input, rapid double-click",
+    "Log bugs before patching so nothing gets overlooked",
+    "Always re-run the exact failing action after fixing"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

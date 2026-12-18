@@ -193,5 +193,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 5 Rubric (Track A)",
+  "summary_en": "Evaluates complete material cost tallying, accurate unit profit math, and real willingness-to-pay checks.",
+  "body_en": "Evaluates complete material cost tallying, accurate unit profit math, and real willingness-to-pay checks. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Complete unit material costs with proof (35%)",
+    "Accurate selling price & unit profit math (35%)",
+    "Asked real buyers about willingness to pay (30%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

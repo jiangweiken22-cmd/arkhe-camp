@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Five Beats of a 15-Minute Interview",
+  "summary_en": "Follow Open → Warm-Up → Deep Dive → Recap → Thanks so every user chat stays focused and respectful.",
+  "body_en": "A crisp 15-minute interview needs five beats: Open (who, why, duration), Warm-Up (2 easy context questions), Deep Dive (specific past events), Recap (repeat back key points and ask if you got anything wrong), and Thanks (ask permission to follow up later).",
+  "key_points_en": [
+    "Structure chats in 5 beats: Open, Warm-Up, Deep Dive, Recap, Thanks",
+    "Keep the opening transparent in under 20 seconds",
+    "Always recap what you heard so the user can correct misunderstandings"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

@@ -98,5 +98,20 @@
   "duration_minutes": 45,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Build My First Mini Prototype",
+  "summary_en": "Turn your finding into something people can see and try—paper sketch, craft model, or simple page—with a 3-step guide.",
+  "intro_en": "Turn your finding into something people can see and try—paper sketch, craft model, or simple page—with a 3-step guide.",
+  "body_en": "Tie your prototype directly to your Station 2 finding, upload photos or a clickable link, and explain in 3 simple steps how a stranger uses it.",
+  "key_points_en": [
+    "Insight From S2",
+    "Proto Form",
+    "Proto Media",
+    "Proto Link",
+    "How To Use"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

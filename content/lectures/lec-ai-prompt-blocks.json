@@ -83,5 +83,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Four Building Blocks of Clear Prompts",
+  "summary_en": "Snap together Role, Task, Source Material, and Output Format so the AI stops guessing what you meant.",
+  "body_en": "Act 1 introduces the four core prompt blocks. Act 2 breaks a vague one-liner into four explicit labeled lines. Act 3 locks the output format with an example and tests format stability.",
+  "key_points_en": [
+    "Every reliable prompt defines Role, Task, Material, and Format",
+    "Missing blocks force the model to fill blanks with generic defaults",
+    "Lock output shape with a concrete example and verify via tests"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original prompt-engineering workshop aligned with MIT prompt fundamentals."
+  }
 }

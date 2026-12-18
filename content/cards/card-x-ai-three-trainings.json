@@ -67,5 +67,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Three Stages of Making an LLM: Pretrain, Fine-Tune, Align",
+  "summary_en": "Modern assistants pass three gates—massive next-token pretraining, instruction fine-tuning, and human preference alignment.",
+  "body_en": "Helpful AI isn't born overnight. Stage 1 (Pretraining) reads vast text to master next-token prediction. Stage 2 (Instruction Fine-Tuning) teaches task-following Q&A formats. Stage 3 (Human Alignment) rewards helpfulness and safety—explaining both its breadth and its occasional eagerness to flatter.",
+  "key_points_en": [
+    "Pretraining builds broad knowledge and language fluency via next-token prediction",
+    "Instruction fine-tuning teaches structured task execution",
+    "Human alignment instills safety and politeness—sometimes causing sycophancy"
+  ],
+  "open_source_ref": {
+    "source": "huggingface/llm-course",
+    "license": "Apache-2.0",
+    "url": "https://github.com/huggingface/llm-course",
+    "adaptation_note": "Original 3-stage training overview aligned with Apache-2.0 LLM training foundations."
+  }
 }

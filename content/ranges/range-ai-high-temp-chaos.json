@@ -66,5 +66,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Overheated Rambling AI (High Temperature)",
+  "summary_en": "Unconstrained 'go wild!' prompts make the AI hallucinate sci-fi promises and fake discounts on a simple booth flyer.",
+  "symptom_en": "Asked for a 30-word flea-market sign, it writes a 300-word spaceship poem promising 'buy 1 get 10 free forever.'",
+  "pass_rule_en": "At least 1 practical notice test exposes wild drift; cooling constraints (word cap, facts only, no invented promos) pass all checks.",
+  "body_en": "Fault symptom: Asked for a 30-word flea-market sign, it writes a 300-word spaceship poem promising 'buy 1 get 10 free forever.' Fix goal: At least 1 practical notice test exposes wild drift; cooling constraints (word cap, facts only, no invented promos) pass all checks.",
+  "key_points_en": [
+    "Fault type: sampling drift",
+    "Write at least one test case that triggers the failure on the broken prompt",
+    "Verify your repaired prompt passes the exact same test cleanly"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp AI Fault Ranges",
+    "license": "Original"
+  }
 }

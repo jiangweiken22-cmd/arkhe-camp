@@ -165,7 +165,7 @@
       "初三学姐（试讲用时 3分04秒）：“开头 18 分钟的数据很抓人，建议把最后想请学校批的动作说得更具体。”"
     ]
   },
-  "unit": "B6",
+  "unit": "B7",
   "event_ids": [
     "14",
     "15"
@@ -179,5 +179,20 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "3-Minute Pitch Deck, Video & Team Review",
+  "summary_en": "Present your full problem-to-ledger evidence loop in a 3-minute video, document team roles, and prep 3 sharp Q&As.",
+  "intro_en": "Present your full problem-to-ledger evidence loop in a 3-minute video, document team roles, and prep 3 sharp Q&As.",
+  "body_en": "Draft a 6-beat 3-minute script, record a live prototype demo video, log transparent team division, prepare 3 tough Q&As, and capture timed rehearsal feedback.",
+  "key_points_en": [
+    "Pitch Script",
+    "Pitch Video",
+    "Team Roles",
+    "Qa Defense",
+    "Rehearsal Feedback"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }

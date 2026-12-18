@@ -61,5 +61,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Write Button Labels in Plain Human Language",
+  "summary_en": "Ditch stiff jargon like 'Data Telemetry Submit' for plain action verbs like 'Report Line Time' so newcomers click confidently.",
+  "body_en": "Nobody clicks buttons they don't understand. Label controls with short action verbs describing what happens next—cut past 3–4 words and ban internal jargon. Test aloud with a stranger: can they predict what clicking does?",
+  "key_points_en": [
+    "Use plain action verbs on buttons instead of abstract nouns",
+    "Keep labels short and free of internal or corporate jargon",
+    "Strangers should accurately guess what happens before clicking"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

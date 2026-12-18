@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Temperature Control: Cool for Accuracy, Warm for Ideas",
+  "summary_en": "LLMs roll weighted dice for each next token: low temperature picks the safest word; high temperature unlocks surprise or nonsense.",
+  "body_en": "Temperature reshapes the next-token probability spinner. Keep temperature cool (strict rules, tight formats) for ledgers, evidence sorting, and code; warm it up (ask for 3 distinct styles) for naming and creative brainstorming—always within clear guardrails.",
+  "key_points_en": [
+    "Probabilistic sampling explains why identical prompts vary across runs",
+    "Keep temperature low for math, facts, and structured code",
+    "Warm up safely for brainstorming while enforcing format & honesty bounds"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

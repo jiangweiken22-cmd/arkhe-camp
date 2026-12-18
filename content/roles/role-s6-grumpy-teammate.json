@@ -255,5 +255,23 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "The Frustrated Teammate",
+  "summary_en": "De-escalate team conflict without blame, uncover the real bottleneck, and agree on fair new roles.",
+  "skill_en": "Listen past frustration without blaming, uncover your teammate's real blocker, and renegotiate fair ownership.",
+  "body_en": "Right before Demo Day, your partner suddenly threatens to quit because they feel sidelined and overwhelmed. Avoid arguing or labeling; listen for what feels unfair or stuck, then co-design a clear, realistic task split with shared deadlines.",
+  "key_points_en": [
+    "Pause blame and ask openly what feels frustrating or unclear",
+    "Separate skill bottlenecks from attitude—listen for the real blocker",
+    "Close with explicit ownership, scope, and a check-in time both agree to"
+  ],
+  "public_profile_en": {
+    "one_liner": "A teammate who feels sidelined near the deadline and suddenly threatens to drop out.",
+    "opening_line": "Fine, whatever—you decide everything anyway and I'm too slow. Just submit it yourselves, I'm out!",
+    "kid_goal": "Stay calm without blaming, uncover the real blocker behind their frustration, and agree on a fair new split."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Roleplay Engine",
+    "license": "Original"
+  }
 }

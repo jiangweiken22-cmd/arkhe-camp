@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Accelerating Clean Materials with Scientific AI",
+  "summary_en": "Graph neural networks screen millions of stable crystal formulas in days—before real robotics labs synthesize and prove them.",
+  "body_en": "Materials AI narrows decades of furnace trial-and-error into days to speed safer batteries and biodegradable packaging. Bring that sustainability lens home with a 7-day classroom waste-reduction or energy-saving audit.",
+  "key_points_en": [
+    "Materials AI screens vast atomic combinations rapidly in simulation",
+    "Every predicted formula still requires real physical lab verification",
+    "Local classroom energy and waste audits turn clean-tech ideas into action"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

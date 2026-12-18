@@ -62,5 +62,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Business Is a Fair Two-Way Value Exchange",
+  "summary_en": "Real business leaves both sides better off—one-sided giving is charity, and losing money per sale collapses fast.",
+  "body_en": "Every sustainable business is a voluntary trade: you save someone time, stress, or cost, and they gladly exchange money or resources—leaving both sides ahead. Before building, write two clear sentences: whose hassle you shrink, and why they happily pay.",
+  "key_points_en": [
+    "Both buyer and builder must finish better off for business to last",
+    "One-sided giving is charity; subsidizing losses burns out quickly",
+    "State clearly whose pain you solve and why they gladly pay"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

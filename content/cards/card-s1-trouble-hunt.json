@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Hunt for Real Pains Right Around You",
+  "summary_en": "Strong projects come from watching real frowns and sighs in daily life, not daydreaming at an empty desk.",
+  "body_en": "Walk into places you already visit every week with a notebook and watch for frowns, sighs, or awkward detours. Log just three facts: who, where, and what happened. Spend 5 focused minutes per spot; if nothing surfaces, move to a new scene.",
+  "key_points_en": [
+    "Observe real settings instead of brainstorming in isolation",
+    "Log only who, where, and what went wrong",
+    "Watch one location for 5 minutes, then move if quiet"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

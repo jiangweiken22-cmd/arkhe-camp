@@ -58,5 +58,17 @@
   "age_tracks": [
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Fix Drifting AI Output Formats",
+  "summary_en": "Asked for 3 bullets and got 5 with an essay? Lock a concrete example, ban extra prose, and validate in code.",
+  "body_en": "Format drift happens when boundaries stay implied. Lock it down in three layers: provide one exact target example, explicitly instruct 'output ONLY this format with zero intro text', and add a lightweight parser/guard in code to catch occasional slips.",
+  "key_points_en": [
+    "Format drift signals under-specified structural boundaries",
+    "Three fixes: exact sample, strict no-commentary rule, code validation",
+    "Design guardrails to catch slips instead of hoping for 100% obedience"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

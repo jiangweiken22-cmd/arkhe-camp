@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Finish the Core Experience in Three Steps",
+  "summary_en": "A strong prototype lets a newcomer complete See → Act → Get Result in under 60 seconds.",
+  "body_en": "Map your prototype's core loop in 3 steps (5 max), using one plain action verb per step with zero buzzwords. If you can't write the 3 steps cleanly, that missing link still lives only in your head instead of on screen.",
+  "key_points_en": [
+    "Let newcomers finish See → Act → Result inside 60 seconds",
+    "Describe each step with one clear verb, no fluff",
+    "Missing verbs reveal unfinished UX links"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

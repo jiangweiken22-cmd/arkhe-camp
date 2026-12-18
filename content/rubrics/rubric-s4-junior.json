@@ -192,5 +192,17 @@
   "duration_minutes": 15,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "Station 4 Rubric (Track A)",
+  "summary_en": "Evaluates real 3-person hands-off trials, honest recording of confusion points, and evidence-based next decisions.",
+  "body_en": "Evaluates real 3-person hands-off trials, honest recording of confusion points, and evidence-based next decisions. Passing threshold: 60/100. Real human evidence is required; practice transcripts and simulations never count.",
+  "key_points_en": [
+    "Tested with 3 real people (35%)",
+    "Logged genuine confusion points (35%)",
+    "Made an honest decision from test results (30%)"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Evidence Rubrics",
+    "license": "Original"
+  }
 }

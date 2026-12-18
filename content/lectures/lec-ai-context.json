@@ -85,5 +85,19 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "What Is Context Window?",
+  "summary_en": "Understand how long an AI remembers inside a chat, why early instructions vanish, and how to pin concise rules and source material.",
+  "body_en": "Act 1 demystifies the context window as the model's active desk rather than permanent memory. Act 2 pins 3-bullet summaries up front so key rules survive long chats. Act 3 scopes pasted reference materials cleanly.",
+  "key_points_en": [
+    "LLMs have no permanent chat memory—only the active context window",
+    "Pin concise key constraints at the top of fresh turns",
+    "Control which source excerpts enter context to prevent noise"
+  ],
+  "open_source_ref": {
+    "source": "microsoft/generative-ai-for-beginners",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "adaptation_note": "Original context-management lab aligned with MIT generative AI fundamentals."
+  }
 }

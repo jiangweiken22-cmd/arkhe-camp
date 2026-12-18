@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Stop Hiding the Answer Inside Your Question",
+  "summary_en": "Questions like 'Don't you also hate...?' steer people into agreeing instead of sharing their real truth.",
+  "body_en": "Asking 'Don't you think cafeteria lines waste way too much time?' puts words in their mouth. Strip out loaded phrases ('don't you', 'really annoying', 'wouldn't it be great') and ask neutrally: 'Walk me through how you handled lunch yesterday.'",
+  "key_points_en": [
+    "Words like 'don't you agree' or 'really bad' bias the answer",
+    "Ask neutral questions about what they actually did",
+    "Neutral prompts sound calmer—and unlock far truer answers"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

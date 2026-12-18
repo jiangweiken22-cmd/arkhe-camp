@@ -60,5 +60,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Turn a Clear 3-Block Prompt into a Clickable Web Demo",
+  "summary_en": "Spell out Top Header, Middle Action, Result State, plus 3 realistic sample items—then click every single button yourself.",
+  "body_en": "Describe your page in three concrete sections (what appears on top, what users tap in the middle, what updates below) plus 3 real sample entries from interviews. AI generates a clickable page fast—your job is clicking every single control to catch dead links.",
+  "key_points_en": [
+    "Specify three concrete layout blocks: Top, Action, Result",
+    "Supply 3 realistic sample entries instead of letting AI invent fluff",
+    "Click every generated button yourself and fix every broken path"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

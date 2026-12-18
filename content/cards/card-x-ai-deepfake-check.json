@@ -67,5 +67,17 @@
     "track_a",
     "track_b",
     "adult"
-  ]
+  ],
+  "title_en": "Three Checks to Spot Deepfake Audio & Images",
+  "summary_en": "Verify suspicious media with physical detail inspection, provenance clues, and independent second-channel confirmation.",
+  "body_en": "AI can clone voices in 5 seconds or synthesize crowded-booth photos instantly. Protect yourself with three checks: (1) zoom in on fingers, shadows, reflections, and garbled background text; (2) inspect origin and multi-angle context; (3) confirm urgent or high-stakes claims through a separate trusted channel.",
+  "key_points_en": [
+    "Inspect lighting, shadow direction, hands, and garbled background text",
+    "Never trust unverified single-source viral media without provenance",
+    "Confirm urgent requests via a second independent channel—and never fake project proof"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Dual-Core Curriculum",
+    "license": "Original"
+  }
 }

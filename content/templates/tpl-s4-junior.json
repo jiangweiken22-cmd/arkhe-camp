@@ -142,5 +142,19 @@
   "duration_minutes": 45,
   "age_tracks": [
     "track_a"
-  ]
+  ],
+  "title_en": "3-Person Hands-Off Prototype Trial",
+  "summary_en": "Hand your prototype to 3 real people without coaching, log sticker reactions (liked / confused / wanted), and decide your fix.",
+  "intro_en": "Hand your prototype to 3 real people without coaching, log sticker reactions (liked / confused / wanted), and decide your fix.",
+  "body_en": "Record which version you tested, collect verbatim confusion and delight from 3 real testers, and choose your single highest-impact next change.",
+  "key_points_en": [
+    "Proto Tested",
+    "Trials",
+    "Next Decision",
+    "What To Change"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Station Templates",
+    "license": "Original"
+  }
 }
