@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { TrackConfig } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import {
   DEFAULT_TOOL_CARDS,
   PUBLISHED_LECTURES,
@@ -13,8 +14,10 @@ import {
   runMockToolChain,
   runPromptExperiment,
   saveLocalBuildVersion,
+  sketchToLayoutOnApi,
 } from '@/services/d6Api';
 import { explainBuildCode } from '@/services/codeXrayApi';
+import { markBuildMountedOnPb, saveBuildToPb } from '@/services/pb';
 import type {
   BuildBenchZone,
   BuildVersionRecord,
@@ -33,12 +36,15 @@ import { LecturePlayer } from '@/components/LecturePlayer';
 import { FaultRange } from '@/components/FaultRange';
 
 export interface BuildBenchPageProps {
+  ownerId?: string;
   project: ProjectRecord;
   trackConfig: TrackConfig;
   lectures: LectureData[];
   ranges: RangeData[];
+  initialBuilds?: BuildVersionRecord[];
   initialZone?: BuildBenchZone;
   contextCard?: KnowledgeCardData | null;
+  onBuildsChange?: (builds: BuildVersionRecord[]) => void;
   onMountBuildToStation3?: (build: BuildVersionRecord) => void;
 }
 
@@ -54,14 +60,18 @@ const SOCRATIC_BUILD_HINTS = [
  * - senior：额外开放第五区「工具卡」+ 三栏对照 + HTML 源码与版本树 + 5 题考卷（含拒答题）+ 6 靶全开
  */
 export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
+  ownerId = 'guest',
   project,
   trackConfig,
   lectures,
   ranges,
+  initialBuilds = [],
   initialZone = 'prompt',
   contextCard = null,
+  onBuildsChange,
   onMountBuildToStation3,
 }) => {
+  const { tr } = useI18n();
   const cfg = trackConfig.d6_build_bench;
   const [zone, setZone] = useState<BuildBenchZone>(initialZone);
 
@@ -81,8 +91,8 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
 
   const effectiveRanges = useMemo(() => {
     if (ranges.length > 0) return ranges;
-    return PUBLISHED_RANGES.filter((r) => r.tracks.includes(trackConfig.track));
-  }, [ranges, trackConfig.track]);
+    return PUBLISHED_RANGES;
+  }, [ranges]);
 
   // ── 1. 拼提示词状态 ─────────────────────────────────────
   const [blocks, setBlocks] = useState<PromptBlocks>(() => ({
@@ -178,12 +188,33 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
     }
   };
 
-  // ── 3. 造原型状态（受控 sandbox iframe + 版本树 + 挂载到 ③ 站） ─
-  const [builds, setBuilds] = useState<BuildVersionRecord[]>(() => loadLocalBuildVersions(project.id));
-  const [activeBuildId, setActiveBuildId] = useState<string>(() => {
-    const list = loadLocalBuildVersions(project.id);
-    return list[list.length - 1]?.id ?? '';
+  // ── 3. 造原型状态（受控 sandbox iframe + 版本树 + PB 持久化 + 挂载到 ③ 站） ─
+  const [builds, setBuilds] = useState<BuildVersionRecord[]>(() => {
+    const local = loadLocalBuildVersions(project.id);
+    const byId = new Map<string, BuildVersionRecord>();
+    for (const b of local) byId.set(b.id, b);
+    for (const b of initialBuilds) byId.set(b.id, b);
+    return Array.from(byId.values()).sort((a, b) => a.version - b.version);
   });
+  const [activeBuildId, setActiveBuildId] = useState<string>(() => {
+    const local = loadLocalBuildVersions(project.id);
+    const merged = initialBuilds.length > 0 ? initialBuilds : local;
+    return merged[merged.length - 1]?.id ?? '';
+  });
+
+  useEffect(() => {
+    if (initialBuilds.length === 0) return;
+    setBuilds((prev) => {
+      const byId = new Map<string, BuildVersionRecord>();
+      for (const b of prev) byId.set(b.id, b);
+      for (const b of initialBuilds) byId.set(b.id, b);
+      const next = Array.from(byId.values()).sort((a, b) => a.version - b.version);
+      if (next.length > 0 && !activeBuildId) {
+        setActiveBuildId(next[next.length - 1].id);
+      }
+      return next;
+    });
+  }, [initialBuilds]);
   const [protoInstruction, setProtoInstruction] = useState(
     `做一个「${project.title}」单页互动登记板，能让同学匿名登记并勾选已认领。`,
   );
@@ -267,25 +298,57 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
 
   const handleSketchUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
-    if (!f) return;
-    // 分两步：先由看图模型转成结构化布局 JSON（孩子可见中间结果），再交给编程模型生成 HTML
-    const layoutObj = {
-      source_image: f.name,
-      layout: 'single_column_card',
-      components: [
-        { type: 'header', text: project.title },
-        { type: 'input_row', placeholder: '登记物品与位置', action: '添加' },
-        { type: 'checklist', items: ['保温杯 #2', '校服外套 #5'], toggleable: true },
-      ],
-    };
-    setSketchLayoutJson(JSON.stringify(layoutObj, null, 2));
-    setProtoNotice(`已通过看图模型将草图「${f.name}」解析为结构化布局 JSON，点击生成即可产出单页原型。`);
     e.target.value = '';
+    if (!f) return;
+    setProtoError(null);
+    setProtoNotice(
+      tr(`正在调用识图接口解析手绘草图「${f.name}」…`, `Analyzing sketch "${f.name}" via vision API…`),
+    );
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+      const res = await sketchToLayoutOnApi({
+        projectId: project.id,
+        projectTitle: project.title,
+        fileName: f.name,
+        mimeType: f.type || 'image/png',
+        imageBase64: base64,
+      });
+      if (res.ok) {
+        setSketchLayoutJson(JSON.stringify(res.layout, null, 2));
+        setProtoNotice(
+          tr(
+            `已通过识图模型将草图「${f.name}」解析为结构化布局 JSON，点击生成即可产出单页原型。`,
+            `Parsed sketch "${f.name}" into structured layout JSON. Click Generate to build your prototype.`,
+          ),
+        );
+      } else {
+        setSketchLayoutJson('');
+        setProtoNotice(null);
+        setProtoError(res.message);
+      }
+    };
+    reader.onerror = () => {
+      setProtoNotice(null);
+      setProtoError(
+        tr(
+          '读取本地草图文件失败，请重新选择图片或直接用文字描述布局。',
+          'Failed to read sketch image. Please retry or describe your layout in text.',
+        ),
+      );
+    };
+    reader.readAsDataURL(f);
   };
 
   const handleGenerateProto = async () => {
     if (cfg.prototype_edit_mode === 'chat_only' && builds.length >= cfg.prototype_max_rounds) {
-      setProtoError(`本模式最多迭代 ${cfg.prototype_max_rounds} 轮，请先拿当前原型去找真人试用！`);
+      setProtoError(
+        tr(
+          `本模式最多迭代 ${cfg.prototype_max_rounds} 轮，请先拿当前原型去找真人试用！`,
+          `This mode allows up to ${cfg.prototype_max_rounds} iterations—test your current prototype with real users first!`,
+        ),
+      );
       return;
     }
     setGeneratingProto(true);
@@ -301,38 +364,61 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
         parentId: activeBuild?.id ?? null,
         sketchLayoutJson: sketchLayoutJson || undefined,
       });
-      setBuilds((prev) => [...prev, rec]);
+      const nextBuilds = [...builds.filter((b) => b.id !== rec.id), rec].sort(
+        (a, b) => a.version - b.version,
+      );
+      setBuilds(nextBuilds);
+      onBuildsChange?.(nextBuilds);
       setActiveBuildId(rec.id);
-      setProtoNotice(`已生成单文件安全原型 v${rec.version}（已通过外链与网络请求静态拦截校验）`);
+      setProtoNotice(
+        tr(
+          `已生成并持久化单文件安全原型 v${rec.version}（已通过外链与网络请求静态拦截校验）`,
+          `Generated and saved safe single-file prototype v${rec.version} (passed static security checks)`,
+        ),
+      );
     } catch (err) {
-      setProtoError(err instanceof Error ? err.message : '原型生成失败');
+      setProtoError(err instanceof Error ? err.message : tr('原型生成失败', 'Prototype generation failed'));
     } finally {
       setGeneratingProto(false);
     }
   };
 
-  const handleSaveManualHtml = () => {
+  const handleSaveManualHtml = async () => {
     if (!activeBuild) return;
     const sec = validateSandboxHtml(customHtmlDraft);
     if (!sec.ok) {
-      setProtoError(`安全拦截：${sec.violations.join('；')}`);
+      setProtoError(`${tr('安全拦截：', 'Security Blocked: ')}${sec.violations.join('；')}`);
       return;
     }
     setProtoError(null);
     const nextVer = (builds[builds.length - 1]?.version ?? 0) + 1;
-    const saved: BuildVersionRecord = {
+    let saved: BuildVersionRecord = {
       ...activeBuild,
       id: `build-edit-${Date.now()}`,
       version: nextVer,
       parent_id: activeBuild.id,
-      prompt_summary: `手动修改 HTML（基于 v${activeBuild.version}）`,
+      prompt_summary: tr(`手动修改 HTML（基于 v${activeBuild.version}）`, `Manual HTML edit (from v${activeBuild.version})`),
       html: customHtmlDraft,
       created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
     };
+    const pbSaved = await saveBuildToPb({
+      owner: ownerId,
+      projectId: project.id,
+      version: nextVer,
+      parentId: activeBuild.id,
+      html: customHtmlDraft,
+      promptSummary: saved.prompt_summary,
+      promptCards: activeBuild.prompt_cards,
+    });
+    if (pbSaved) {
+      saved = pbSaved;
+    }
     saveLocalBuildVersion(saved);
-    setBuilds((prev) => [...prev, saved]);
+    const nextBuilds = [...builds, saved];
+    setBuilds(nextBuilds);
+    onBuildsChange?.(nextBuilds);
     setActiveBuildId(saved.id);
-    setProtoNotice(`已保存手动改版为 v${saved.version}`);
+    setProtoNotice(tr(`已保存手动改版为 v${saved.version}`, `Saved manual revision as v${saved.version}`));
   };
 
   // ── 4. 写考卷状态（3 题 / 5 题由 cfg.exam_question_count 驱动） ─
@@ -400,13 +486,13 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   const [toolRunResult, setToolRunResult] = useState<ReturnType<typeof runMockToolChain> | null>(null);
 
   const visibleTabs: Array<{ id: BuildBenchZone; label: string }> = [
-    { id: 'prompt', label: '1. 拼提示词' },
-    { id: 'compare', label: '2. 对照实验' },
-    { id: 'prototype', label: '3. 造原型' },
-    { id: 'exam', label: '4. 写考卷' },
-    ...(cfg.tool_cards_enabled ? [{ id: 'tools' as const, label: '5. 工具卡' }] : []),
-    { id: 'lecture', label: `互动讲堂 (${effectiveLectures.length})` },
-    { id: 'range', label: `故障靶场 (${Math.min(effectiveRanges.length, cfg.range_limit)})` },
+    { id: 'prompt', label: tr('1. 拼提示词', '1. Prompt Blocks') },
+    { id: 'compare', label: tr('2. 对照实验', '2. Compare Lab') },
+    { id: 'prototype', label: tr('3. 造原型', '3. Prototype') },
+    { id: 'exam', label: tr('4. 写考卷', '4. Eval Exam') },
+    ...(cfg.tool_cards_enabled ? [{ id: 'tools' as const, label: tr('5. 工具卡', '5. Tool Cards') }] : []),
+    { id: 'lecture', label: tr(`互动讲堂 (${effectiveLectures.length})`, `Lectures (${effectiveLectures.length})`) },
+    { id: 'range', label: tr(`故障靶场 (${effectiveRanges.length})`, `Fault Ranges (${effectiveRanges.length})`) },
   ];
 
   return (
@@ -886,9 +972,14 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                   onClick={() => {
                     const updated = { ...activeBuild, mounted_to_station3: true };
                     saveLocalBuildVersion(updated);
-                    setBuilds((prev) => prev.map((b) => (b.id === updated.id ? updated : b)));
+                    void markBuildMountedOnPb(updated.id, updated.prompt_summary);
+                    const nextBuilds = builds.map((b) => (b.id === updated.id ? updated : b));
+                    setBuilds(nextBuilds);
+                    onBuildsChange?.(nextBuilds);
                     onMountBuildToStation3(updated);
-                    setProtoNotice(`已将原型 v${activeBuild.version} 挂载到第 03 站作品！`);
+                    setProtoNotice(
+                      tr(`已将原型 v${activeBuild.version} 挂载到第 03 站作品！`, `Mounted prototype v${activeBuild.version} to Station 03!`),
+                    );
                   }}
                   data-testid="mount-proto-station3-btn"
                 >
@@ -962,18 +1053,43 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="explain-code-layers">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
                     <span className="xs muted">{xrayResult.summary}</span>
-                    <span className="chip chip-evidence num" data-testid="xray-ack-counter">
-                      已读懂 {xrayAckIds.size} / {xrayResult.layers.length} 块
-                    </span>
+                    <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <span className="chip" data-testid="xray-source-badge">
+                        {xrayResult.source === 'tutor_api'
+                          ? tr('后端实时解析引擎', 'Live Tutor Analyzer')
+                          : tr('本地静态解析引擎', 'Local Static Analyzer')}
+                      </span>
+                      <span className="chip chip-evidence num" data-testid="xray-ack-counter">
+                        {tr(`已读懂 ${xrayAckIds.size} / ${xrayResult.layers.length} 块`, `Understood ${xrayAckIds.size} / ${xrayResult.layers.length}`)}
+                      </span>
+                    </div>
                   </div>
 
                   {xrayResult.safety_warnings.length > 0 ? (
-                    <div className="chip chip-caution" style={{ whiteSpace: 'normal' }}>
-                      安全自检提醒：{xrayResult.safety_warnings.join('；')}
+                    <div className="chip chip-caution" style={{ whiteSpace: 'normal' }} data-testid="xray-security-warnings">
+                      {tr('安全自检提醒：', 'Security Warnings: ')}
+                      {xrayResult.safety_warnings.join('；')}
                     </div>
                   ) : (
                     <div className="chip chip-evidence">
-                      <IconCheck size={14} /> 代码安全自检通过：0 硬编码密钥、0 外链脚本、0 死按钮风险
+                      <IconCheck size={14} />{' '}
+                      {tr(
+                        '代码安全自检通过：0 硬编码密钥、0 外链脚本、0 死按钮风险',
+                        'Security check passed: 0 hardcoded keys, 0 external scripts, 0 dead buttons',
+                      )}
+                    </div>
+                  )}
+
+                  {xrayResult.retrieved_anchors && xrayResult.retrieved_anchors.length > 0 && (
+                    <div className="section-card" style={{ background: 'var(--paper)', padding: 10 }} data-testid="xray-retrieved-anchors">
+                      <div className="xs muted" style={{ fontWeight: 700 }}>
+                        {tr('关联教研与安全依据：', 'Linked Engineering & Security Anchors:')}
+                      </div>
+                      {xrayResult.retrieved_anchors.map((a) => (
+                        <div key={a.id} className="xs" style={{ marginTop: 4 }}>
+                          <strong>{a.title || a.id}</strong>：{a.plain_summary || a.summary}
+                        </div>
+                      ))}
                     </div>
                   )}
 
@@ -1036,7 +1152,15 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     const isCorrect = submitted && chosen === ch.correct_index;
                     return (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                        <div className="xs muted">{ch.title}</div>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                          <span className="xs muted">{ch.title}</span>
+                          {ch.target_variable && (
+                            <span className="chip chip-ai-core num" data-testid="pred-target-variable">
+                              {tr('目标变量：', 'Target Var: ')}
+                              {ch.target_variable}
+                            </span>
+                          )}
+                        </div>
                         <p className="small" style={{ fontWeight: 700 }}>
                           {ch.question}
                         </p>
@@ -1100,6 +1224,12 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                             <p className="xs" style={{ marginTop: 4 }}>
                               {ch.explanation}
                             </p>
+                            {ch.verify_tip && (
+                              <p className="xs muted" style={{ marginTop: 4 }} data-testid="pred-verify-tip">
+                                {tr('亲手验证建议：', 'Verify it yourself: ')}
+                                {ch.verify_tip}
+                              </p>
+                            )}
                           </div>
                         )}
                       </div>
@@ -1422,7 +1552,12 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
 
       {/* ── Zone 7: 类 DeepTutor 故障靶场 ────────────────────── */}
       {zone === 'range' && (
-        <FaultRange projectId={project.id} ranges={effectiveRanges} trackConfig={trackConfig} />
+        <FaultRange
+          projectId={project.id}
+          projectTitle={project.title}
+          ranges={effectiveRanges}
+          trackConfig={trackConfig}
+        />
       )}
     </div>
   );

@@ -245,10 +245,14 @@ export function getPublishedLectures(items: ContentItemWrapper[], track: Track):
 }
 
 export function getPublishedRanges(items: ContentItemWrapper[], track: Track): RangeData[] {
+  // D12: 解锁全部 24 座已发布故障靶场（按当前档位匹配优先排序，不再截断或隐藏其他靶场）
   return items
-    .filter(
-      (i) => i.content_type === 'range' && i.status === 'published' && i.tracks.includes(track),
-    )
+    .filter((i) => i.content_type === 'range' && i.status === 'published')
+    .sort((a, b) => {
+      const aHit = a.tracks.includes(track) ? 0 : 1;
+      const bHit = b.tracks.includes(track) ? 0 : 1;
+      return aHit - bHit || a.id.localeCompare(b.id);
+    })
     .map((i) => i.payload as RangeData);
 }
 

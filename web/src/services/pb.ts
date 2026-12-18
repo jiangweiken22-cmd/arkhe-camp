@@ -13,7 +13,9 @@ import {
   type ValidEvidenceType,
 } from '@contracts/tutor-api';
 import { getTrackConfig } from '@/config/tracks';
+import { getCurrentLocale } from '@/i18n';
 import type {
+  BuildVersionRecord,
   CardUsageRecord,
   ContentItemWrapper,
   D6ContentType,
@@ -21,6 +23,7 @@ import type {
   EvidenceReceiptRecord,
   ExplainMessage,
   HandRaiseRecord,
+  LearningProgressState,
   MentorFeedbackRecord,
   MentorKidRow,
   MentorMessageRecord,
@@ -31,6 +34,7 @@ import type {
   PredictionItem,
   PredictionRecord,
   ProjectRecord,
+  PromptBlocks,
   RealPersonTwin,
   ReceiptStatus,
   SimulatedConsumerReaction,
@@ -40,6 +44,7 @@ import type {
   SubmissionRecord,
   UserAccount,
 } from '@/types/domain';
+import { hydrateLearningProgressFromRemote, normalizeLearningProgress } from '@/utils/dualCore';
 
 export const PB_URL = import.meta.env.VITE_PB_URL || 'http://127.0.0.1:8090';
 export const TUTOR_API_URL = import.meta.env.VITE_TUTOR_URL || 'http://127.0.0.1:8787';
@@ -581,6 +586,8 @@ export interface HydratedKidWorkspace {
   twins: RealPersonTwin[];
   predictions: PredictionRecord[];
   panelRuns: PanelRunRecord[];
+  builds: BuildVersionRecord[];
+  learningProgress: LearningProgressState;
 }
 
 export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<HydratedKidWorkspace> {
@@ -644,6 +651,8 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     twinsRaw,
     predictionsRaw,
     panelRunsRaw,
+    buildsRaw,
+    remoteLearningProgress,
   ] = await Promise.all([
     pb.collection('stations').getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'station' }),
     pb.collection('submissions').getFullList({ filter: ownerFilter, sort: 'version' }),
@@ -672,6 +681,11 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       .collection('panel_runs')
       .getFullList({ filter: `project_id = "${escapeFilter(projectId)}"`, sort: '-created' })
       .catch(() => []),
+    pb
+      .collection('builds')
+      .getFullList({ filter: `project = "${escapeFilter(projectId)}"`, sort: 'version,created' })
+      .catch(() => []),
+    loadLearningProgressFromPb(user.id, projectId),
   ]);
 
   const receiptByEv = new Map<string, EvidenceReceiptRecord>();
@@ -757,6 +771,9 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       url: e.url ? String(e.url) : undefined,
       created_at: formatShortTime(String(e.created || '')).slice(0, 10),
       receipt: receiptByEv.get(evId) ?? fallbackEvReceipt,
+      receipt_exempt: Boolean(e.receipt_exempt),
+      receipt_exempt_reason: e.receipt_exempt_reason ? String(e.receipt_exempt_reason) : undefined,
+      receipt_exempt_by: e.receipt_exempt_by ? String(e.receipt_exempt_by) : undefined,
     });
     evBySub.set(subId, list);
   }
@@ -966,6 +983,12 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     mapPbPanelRun(raw as unknown as Record<string, unknown>, projectId, user.track),
   );
 
+  const builds: BuildVersionRecord[] = buildsRaw
+    .map((raw) => mapPbBuildRecord(raw as unknown as Record<string, unknown>, projectId))
+    .filter((b): b is BuildVersionRecord => Boolean(b));
+
+  const learningProgress = hydrateLearningProgressFromRemote(projectId, remoteLearningProgress);
+
   return {
     project,
     progressList,
@@ -979,6 +1002,8 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     twins,
     predictions,
     panelRuns,
+    builds,
+    learningProgress,
   };
 }
 
@@ -1360,6 +1385,9 @@ export async function fetchMentorTakeover(
         text: e.text ? String(e.text) : undefined,
         speaker: e.speaker ? String(e.speaker) : undefined,
         created_at: formatShortTime(String(e.created || '')).slice(0, 10),
+        receipt_exempt: Boolean(e.receipt_exempt),
+        receipt_exempt_reason: e.receipt_exempt_reason ? String(e.receipt_exempt_reason) : undefined,
+        receipt_exempt_by: e.receipt_exempt_by ? String(e.receipt_exempt_by) : undefined,
       })),
       preview_result: aiScore ? mapPbScoreToPreview(aiScore, track) : null,
       feedbacks: (data.feedback || [])
@@ -1750,4 +1778,226 @@ export async function updatePanelRunCalibrationOnPb(
     status: 'calibrated',
   })) as unknown as Record<string, unknown>;
   return mapPbPanelRun(updated, params.projectId, params.track);
+}
+
+// ==================== D12: PB builds & learning_progress & evidence 豁免持久化 ====================
+
+function mapPbBuildRecord(
+  rec: Record<string, unknown>,
+  fallbackProjectId: string,
+): BuildVersionRecord | null {
+  const html = typeof rec.html === 'string' ? rec.html : '';
+  if (!html.trim()) return null;
+  const rawCards = (rec.prompt_cards && typeof rec.prompt_cards === 'object'
+    ? rec.prompt_cards
+    : {}) as Record<string, unknown>;
+  const rawLayout = (rec.layout_json && typeof rec.layout_json === 'object'
+    ? rec.layout_json
+    : {}) as Record<string, unknown>;
+  const promptCards: PromptBlocks = {
+    role: String(rawCards.role || ''),
+    task: String(rawCards.task || ''),
+    example: String(rawCards.example || rawCards.examples || ''),
+    format: String(rawCards.format || ''),
+    input_material: String(rawCards.input_material || ''),
+    variables: rawCards.variables ? String(rawCards.variables) : undefined,
+  };
+  return {
+    id: String(rec.id),
+    project_id: String(rec.project || fallbackProjectId),
+    version: Math.max(1, Number(rec.version || 1)),
+    prompt_summary: String(
+      rawCards.summary || rawLayout.prompt_summary || rawCards.task || `原型 v${Number(rec.version || 1)}`,
+    ),
+    prompt_cards: promptCards,
+    html,
+    parent_id: rec.parent ? String(rec.parent) : null,
+    mounted_to_station3: Boolean(rawLayout.mounted_to_station3),
+    created_at: formatShortTime(String(rec.created || '')) || new Date().toISOString().slice(0, 16).replace('T', ' '),
+  };
+}
+
+export async function loadBuildsFromPb(projectId: string): Promise<BuildVersionRecord[]> {
+  if (!isPbAuthenticated()) return [];
+  try {
+    const rows = await pb.collection('builds').getFullList({
+      filter: `project = "${escapeFilter(projectId)}"`,
+      sort: 'version,created',
+    });
+    return rows
+      .map((r) => mapPbBuildRecord(r as unknown as Record<string, unknown>, projectId))
+      .filter((b): b is BuildVersionRecord => Boolean(b));
+  } catch {
+    return [];
+  }
+}
+
+export async function saveBuildToPb(params: {
+  owner: string;
+  projectId: string;
+  station?: StationNumber;
+  version: number;
+  parentId?: string | null;
+  html: string;
+  promptSummary: string;
+  promptCards: PromptBlocks;
+  mountedToStation3?: boolean;
+}): Promise<BuildVersionRecord | null> {
+  if (!isPbAuthenticated()) return null;
+  try {
+    const payload: Record<string, unknown> = {
+      owner: params.owner,
+      project: params.projectId,
+      station: params.station ?? 3,
+      zone: 'prototype',
+      version: params.version,
+      html: params.html,
+      prompt_cards: {
+        ...params.promptCards,
+        summary: params.promptSummary,
+      },
+      layout_json: {
+        prompt_summary: params.promptSummary,
+        mounted_to_station3: Boolean(params.mountedToStation3),
+      },
+      practice_only: true,
+    };
+    if (params.parentId && !params.parentId.startsWith('build-')) {
+      payload.parent = params.parentId;
+    }
+    const created = (await pb.collection('builds').create(payload)) as unknown as Record<string, unknown>;
+    return mapPbBuildRecord(created, params.projectId);
+  } catch {
+    return null;
+  }
+}
+
+export async function markBuildMountedOnPb(buildId: string, promptSummary: string): Promise<void> {
+  if (!isPbAuthenticated() || buildId.startsWith('build-')) return;
+  try {
+    await pb.collection('builds').update(buildId, {
+      layout_json: {
+        prompt_summary: promptSummary,
+        mounted_to_station3: true,
+      },
+    });
+  } catch {
+    // 忽略 PB 权限或只读字段限制
+  }
+}
+
+let learningProgressCollectionAvailable: boolean | null = null;
+const learningProgressRecordIdByProject = new Map<string, string>();
+
+async function isLearningProgressRemoteEnabled(): Promise<boolean> {
+  if (learningProgressCollectionAvailable !== null) return learningProgressCollectionAvailable;
+  if (import.meta.env.VITE_PB_LEARNING_PROGRESS === '1') {
+    learningProgressCollectionAvailable = true;
+    return true;
+  }
+  try {
+    const res = await fetch(`${TUTOR_API_URL}/health`);
+    if (res.ok) {
+      const data = (await res.json()) as { capabilities?: Record<string, unknown> };
+      const supported = Boolean(data?.capabilities?.learning_progress);
+      learningProgressCollectionAvailable = supported;
+      return supported;
+    }
+  } catch {
+    // 后端未在线时回退本地持久化，避免无谓 404 控制台报错
+  }
+  learningProgressCollectionAvailable = false;
+  return false;
+}
+
+export async function loadLearningProgressFromPb(
+  userId: string,
+  projectId: string,
+): Promise<LearningProgressState | null> {
+  if (!isPbAuthenticated()) return null;
+  if (!(await isLearningProgressRemoteEnabled())) return null;
+  try {
+    const rows = await pb.collection('learning_progress').getFullList({
+      filter: `owner = "${escapeFilter(userId)}" && project = "${escapeFilter(projectId)}"`,
+      sort: '-updated',
+    });
+    learningProgressCollectionAvailable = true;
+    const first = rows[0] as unknown as Record<string, unknown> | undefined;
+    if (!first) return null;
+    learningProgressRecordIdByProject.set(projectId, String(first.id));
+    const dataBlob =
+      first.progress_json && typeof first.progress_json === 'object'
+        ? first.progress_json
+        : first.payload && typeof first.payload === 'object'
+          ? first.payload
+          : first;
+    return normalizeLearningProgress(dataBlob);
+  } catch (err) {
+    const { status } = extractPbStatusAndData(err);
+    if (status === 404 || status === 400) {
+      learningProgressCollectionAvailable = false;
+    }
+    return null;
+  }
+}
+
+export async function saveLearningProgressToPb(
+  userId: string,
+  projectId: string,
+  progress: LearningProgressState,
+): Promise<boolean> {
+  if (!isPbAuthenticated()) return false;
+  if (!(await isLearningProgressRemoteEnabled())) return false;
+  try {
+    const existingId = learningProgressRecordIdByProject.get(projectId);
+    const body = {
+      owner: userId,
+      project: projectId,
+      solved_ids: progress.solvedIds,
+      labs_visited: progress.labsVisited,
+      cleared_range_ids: progress.clearedRangeIds,
+      cohort_code: progress.cohortCode,
+      progress_json: progress,
+    };
+    if (existingId) {
+      await pb.collection('learning_progress').update(existingId, body);
+    } else {
+      const created = (await pb.collection('learning_progress').create(body)) as unknown as Record<string, unknown>;
+      if (created?.id) {
+        learningProgressRecordIdByProject.set(projectId, String(created.id));
+      }
+    }
+    learningProgressCollectionAvailable = true;
+    return true;
+  } catch (err) {
+    const { status } = extractPbStatusAndData(err);
+    if (status === 404 || status === 400) {
+      learningProgressCollectionAvailable = false;
+    }
+    return false;
+  }
+}
+
+export async function exemptEvidenceReceiptOnPb(params: {
+  evidenceIds: string[];
+  reason: string;
+  mentorId: string;
+}): Promise<{ updatedCount: number }> {
+  if (!isPbAuthenticated()) return { updatedCount: 0 };
+  let updatedCount = 0;
+  const cleanReason = params.reason.trim().slice(0, 300);
+  for (const evId of params.evidenceIds) {
+    if (!evId || evId.startsWith('ev-')) continue;
+    await pb.collection('evidence').update(evId, {
+      receipt_exempt: true,
+      receipt_exempt_reason: cleanReason,
+      receipt_exempt_by: params.mentorId,
+    });
+    updatedCount += 1;
+  }
+  return { updatedCount };
+}
+
+export function getLocaleHintLabel(): string {
+  return getCurrentLocale();
 }

@@ -18,6 +18,7 @@ import {
 } from '@contracts/tutor-api';
 import { getHintsById, getRoleById, getRubricById } from '@/data/contentRegistry';
 import { getTrackConfig } from '@/config/tracks';
+import { getCurrentAudienceMode, getCurrentLocale } from '@/i18n';
 import { isPbAuthenticated, pb, TUTOR_API_URL } from '@/services/pb';
 import type {
   ExplainRetrievedAnchor,
@@ -56,7 +57,9 @@ export type D6RoleplayEndResponse = Omit<RoleplayEndResponse, 'retrieved_anchors
 export const TUTOR_URL = TUTOR_API_URL;
 
 function authHeaders(): Record<string, string> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
   if (pb.authStore.token) {
     headers.Authorization = `Bearer ${pb.authStore.token}`;
   }
@@ -187,7 +190,11 @@ export async function streamExplain(opts: StreamExplainOptions): Promise<void> {
     const res = await fetch(`${TUTOR_URL}/api/tutor/explain`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify(request),
+      body: JSON.stringify({
+        ...request,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
     if (!res.ok || !res.headers.get('content-type')?.includes('text/event-stream')) {
       throw new Error(await readErrorMessage(res));
@@ -373,7 +380,11 @@ export async function startRoleplay(
     const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/start`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify(req),
+      body: JSON.stringify({
+        ...req,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
@@ -454,7 +465,12 @@ export async function sendRoleplayTurn(params: {
     const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/turn`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ session_id: sessionId, message }),
+      body: JSON.stringify({
+        session_id: sessionId,
+        message,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
     if (!res.ok || !res.headers.get('content-type')?.includes('text/event-stream')) {
       throw new Error(await readErrorMessage(res));
@@ -689,7 +705,11 @@ export async function endRoleplay(sessionId: string): Promise<D6RoleplayEndRespo
     const res = await fetch(`${TUTOR_URL}/api/tutor/roleplay/end`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ session_id: sessionId }),
+      body: JSON.stringify({
+        session_id: sessionId,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));
@@ -789,7 +809,11 @@ export async function runReviewPreview(
     const res = await fetch(`${TUTOR_URL}/api/tutor/preview`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ submission_id: submission.id }),
+      body: JSON.stringify({
+        submission_id: submission.id,
+        locale: getCurrentLocale(),
+        audience_mode: getCurrentAudienceMode(),
+      }),
     });
     if (!res.ok) {
       throw new Error(await readErrorMessage(res));

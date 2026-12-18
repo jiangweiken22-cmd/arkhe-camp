@@ -6,7 +6,15 @@ import type {
   StationNumber,
   Track,
 } from '@contracts/tutor-api';
-import { getStationConfig, getTrackConfig } from '@/config/tracks';
+import { getLocalizedTrackConfig, getStationConfig, getTrackConfig } from '@/config/tracks';
+import {
+  AUDIENCE_MODES,
+  audienceModeToTrack,
+  inferAudienceModeFromAccount,
+  useI18n,
+  type AudienceMode,
+} from '@/i18n';
+import { registerLearningProgressSyncHandler } from '@/utils/dualCore';
 import {
   evaluatePublishGate,
   getCardsForStationAndTrack,
@@ -27,6 +35,7 @@ import {
   createProjectOnPb,
   createSubmissionOnPb,
   ensureStationOnPb,
+  exemptEvidenceReceiptOnPb,
   fetchMentorTakeover,
   flushSubmissionContentKeepaliveOnPb,
   getPbAuthUser,
@@ -36,6 +45,7 @@ import {
   loadMentorDeskFromPb,
   logoutPocketBase,
   releaseKidOnPb,
+  saveLearningProgressToPb,
   sendMentorMessageOnPb,
   submitSubmissionOnPb,
   updateContentItemStatusOnPb,
@@ -68,7 +78,10 @@ import { AuthModal } from '@/components/AuthModal';
 import { IconBrandMark, IconPlus } from '@/components/Icons';
 import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 import type { WorkSaveStatus } from '@/components/WorkCanvas';
-import { WorkbenchPage } from '@/pages/WorkbenchPage';
+
+const WorkbenchPage = lazy(() =>
+  import('@/pages/WorkbenchPage').then((m) => ({ default: m.WorkbenchPage })),
+);
 
 const MentorDeskPage = lazy(() =>
   import('@/pages/MentorDeskPage').then((m) => ({ default: m.MentorDeskPage })),
@@ -112,12 +125,18 @@ function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[
 
 type AppView = 'workbench' | 'ai-core' | 'build' | 'mentor' | 'portfolio';
 
-function readInitialRoute(): { view: AppView; accountId: string; receiptToken: string | null } {
+function readInitialRoute(): {
+  view: AppView;
+  accountId: string;
+  receiptToken: string | null;
+  sharePortfolioToken: string | null;
+} {
   const pathMatch = window.location.pathname.match(/^\/receipt\/([^/]+)$/);
   const params = new URLSearchParams(window.location.search);
   const receiptToken = pathMatch
     ? decodeURIComponent(pathMatch[1])
     : params.get('receipt');
+  const sharePortfolioToken = params.get('share_portfolio');
   const v = params.get('view');
   const view: AppView =
     v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' || v === 'ai-core'
@@ -126,7 +145,22 @@ function readInitialRoute(): { view: AppView; accountId: string; receiptToken: s
         ? 'ai-core'
         : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
-  return { view, accountId, receiptToken };
+  return { view, accountId, receiptToken, sharePortfolioToken };
+}
+
+function decodePortfolioSharePayload(raw: string): Record<string, unknown> | null {
+  try {
+    const b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const bin = atob(pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    const parsed = JSON.parse(json);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
 }
 
 function mergeD6BuiltinContent(items: ContentItemWrapper[]): ContentItemWrapper[] {
@@ -136,9 +170,13 @@ function mergeD6BuiltinContent(items: ContentItemWrapper[]): ContentItemWrapper[
 }
 
 export const App: React.FC = () => {
+  const { locale, isEn, toggleLocale, tr, audienceMode, setAudienceMode } = useI18n();
   const initRoute = readInitialRoute();
 
   const [publicReceiptToken, setPublicReceiptToken] = useState<string | null>(initRoute.receiptToken);
+  const [sharedPortfolioData, setSharedPortfolioData] = useState<Record<string, unknown> | null>(() =>
+    initRoute.sharePortfolioToken ? decodePortfolioSharePayload(initRoute.sharePortfolioToken) : null,
+  );
   const [accounts, setAccounts] = useState<UserAccount[]>([GUEST_ACCOUNT]);
   const [activeAccountId, setActiveAccountId] = useState<string>(initRoute.accountId);
   const [activeView, setActiveView] = useState<AppView>(initRoute.view);
@@ -146,6 +184,7 @@ export const App: React.FC = () => {
   const [aiHubLab, setAiHubLab] = useState<'tokenizer' | 'attention' | 'embedding' | 'reasoning'>('tokenizer');
   const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
+  const [buildsByProject, setBuildsByProject] = useState<Record<string, BuildVersionRecord[]>>({});
   const [twins, setTwins] = useState<RealPersonTwin[]>([]);
   const [predictions, setPredictions] = useState<PredictionRecord[]>([]);
   const [panelRuns, setPanelRuns] = useState<PanelRunRecord[]>([]);
@@ -343,7 +382,22 @@ export const App: React.FC = () => {
   const activeUser = accounts.find((a) => a.id === activeAccountId) ?? accounts[0];
   const kidProfileForWorkspace =
     activeUser.role === 'mentor' || activeUser.role === 'admin' ? accounts[0] : activeUser;
-  const trackConfig = getTrackConfig(kidProfileForWorkspace.track);
+  const trackConfig = useMemo(
+    () => getLocalizedTrackConfig(kidProfileForWorkspace.track, audienceMode, locale),
+    [kidProfileForWorkspace.track, audienceMode, locale],
+  );
+
+  // 注册 PB learning_progress 异步回写同步器
+  useEffect(() => {
+    if (!pbLoggedIn || !activeUser.id || activeUser.id === 'guest') {
+      registerLearningProgressSyncHandler(null);
+      return;
+    }
+    registerLearningProgressSyncHandler((projId, progress) => {
+      void saveLearningProgressToPb(activeUser.id, projId, progress);
+    });
+    return () => registerLearningProgressSyncHandler(null);
+  }, [pbLoggedIn, activeUser.id]);
 
   // 同步 <html data-track="..."> 与令牌密度
   useEffect(() => {
@@ -570,11 +624,13 @@ export const App: React.FC = () => {
     setTwins(ws.twins);
     setPredictions(ws.predictions);
     setPanelRuns(ws.panelRuns);
+    setBuildsByProject((prev) => ({ ...prev, [ws.project.id]: ws.builds }));
+    setAudienceMode(inferAudienceModeFromAccount(u.track, u.birth_year));
     setLoadedContent(ws.contentItems);
     setContentItems(ws.contentItems);
     setContentLoaded(true);
     setActiveView('workbench');
-  }, []);
+  }, [setAudienceMode]);
 
   const handleLogout = useCallback(() => {
     for (const timer of saveTimersRef.current.values()) clearTimeout(timer);
@@ -598,6 +654,7 @@ export const App: React.FC = () => {
     setTwins([]);
     setPredictions([]);
     setPanelRuns([]);
+    setBuildsByProject({});
     setActiveView('workbench');
     if (import.meta.env.VITE_DEMO_CONTENT !== '1') {
       setAccounts([GUEST_ACCOUNT]);
@@ -1107,6 +1164,59 @@ export const App: React.FC = () => {
     );
   };
 
+  const handleSwitchAudienceMode = (nextMode: AudienceMode) => {
+    setAudienceMode(nextMode);
+    const nextTrack = audienceModeToTrack(nextMode);
+    if (kidProfileForWorkspace.track !== nextTrack) {
+      void handleChangeTrack(kidProfileForWorkspace.id, nextTrack);
+    }
+  };
+
+  const handleTriggerLoopback = (station: StationNumber, _reason: string) => {
+    setProgressByProject((prev) => {
+      const list = prev[currentProject.id] ?? currentProgressList;
+      return {
+        ...prev,
+        [currentProject.id]: list.map((p) =>
+          p.station === station
+            ? { ...p, status: 'insufficient', loopback_active: true }
+            : p,
+        ),
+      };
+    });
+  };
+
+  const handleExemptReceipt = async (kidId: string, reason: string) => {
+    const mentorId = activeUser.role === 'mentor' || activeUser.role === 'admin' ? activeUser.id : 'mentor-zhou';
+    const kid = mentorKidsRef.current.find((k) => k.kid_id === kidId);
+    const evIds = (kid?.latest_submission.evidence || []).map((e) => e.id);
+    if (isPbAuthenticated() && evIds.length > 0) {
+      await exemptEvidenceReceiptOnPb({
+        evidenceIds: evIds,
+        reason,
+        mentorId,
+      });
+    }
+    setMentorKids((prev) =>
+      prev.map((k) =>
+        k.kid_id === kidId
+          ? {
+              ...k,
+              latest_submission: {
+                ...k.latest_submission,
+                evidence: k.latest_submission.evidence.map((ev) => ({
+                  ...ev,
+                  receipt_exempt: true,
+                  receipt_exempt_reason: reason,
+                  receipt_exempt_by: mentorId,
+                })),
+              },
+            }
+          : k,
+      ),
+    );
+  };
+
   const handleGradeSubmission = async (
     kidId: string,
     decision: 'pass' | 'return',
@@ -1390,6 +1500,105 @@ export const App: React.FC = () => {
   const effectiveMentorName =
     activeUser.role === 'mentor' || activeUser.role === 'admin' ? activeUser.name : '周老师';
 
+  // D12：只读免登录分享作品集页（?share_portfolio=...）
+  if (sharedPortfolioData) {
+    const spTrack = (sharedPortfolioData.track === 'junior' ? 'junior' : 'senior') as Track;
+    const spCfg = getLocalizedTrackConfig(spTrack, spTrack === 'junior' ? 'explorer' : 'adult', locale);
+    const spProject: ProjectRecord = {
+      id: 'shared-portfolio',
+      owner: 'shared',
+      title: String(sharedPortfolioData.projectTitle || 'ArkheCamp Project'),
+      vision: String(sharedPortfolioData.vision || ''),
+      current_station: 6,
+      status: 'completed',
+      created_at: String(sharedPortfolioData.dateLabel || ''),
+    };
+    const spUser: UserAccount = {
+      id: 'shared',
+      email: '',
+      name: String(sharedPortfolioData.authorName || 'Builder'),
+      role: 'kid',
+      track: spTrack,
+    };
+    const litList = Array.isArray(sharedPortfolioData.litStations)
+      ? (sharedPortfolioData.litStations as number[])
+      : [1, 2];
+    const spProgress: StationProgress[] = spCfg.stations.map((s) => ({
+      station: s.station,
+      status: litList.includes(s.station) ? 'passed' : 'available',
+      elapsed_minutes: 0,
+      return_count: 0,
+      hint_level_max: 0,
+    }));
+    const rawSpreads = Array.isArray(sharedPortfolioData.spreads)
+      ? (sharedPortfolioData.spreads as Array<Record<string, unknown>>)
+      : [];
+    const spSubs: SubmissionRecord[] = rawSpreads.map((sp, i) => ({
+      id: `shared-sub-${i}`,
+      project_id: spProject.id,
+      owner: spUser.id,
+      station: (Number(sp.station) || i + 1) as StationNumber,
+      version: 1,
+      template_id: `tpl-s${Number(sp.station) || i + 1}-${spTrack}`,
+      content: { problem_statement: String(sp.headline || '') },
+      status: 'passed',
+      evidence: Array.isArray(sp.quotes)
+        ? (sp.quotes as Array<{ speaker?: string; text?: string }>).map((q, qi) => ({
+            id: `sh-ev-${i}-${qi}`,
+            submission_id: `shared-sub-${i}`,
+            type: 'quote' as const,
+            section: 'interviews',
+            speaker: q.speaker,
+            text: q.text,
+            created_at: String(sharedPortfolioData.dateLabel || ''),
+          }))
+        : [],
+      feedbacks: [],
+    }));
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <header className="topbar no-print">
+          <div className="topbar-brand">
+            <IconBrandMark size={22} className="topbar-brand-mark" />
+            <span>ArkheCamp · {tr('作品集只读分享', 'Read-Only Portfolio Share')}</span>
+          </div>
+          <div className="topbar-right">
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={toggleLocale}
+              data-testid="locale-toggle-btn"
+            >
+              {isEn ? '中文 / EN' : 'EN / 中文'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                setSharedPortfolioData(null);
+                window.history.replaceState({}, '', '/');
+              }}
+            >
+              {tr('进入工作台', 'Open Workbench')}
+            </button>
+          </div>
+        </header>
+        <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载分享作品集…', 'Loading shared portfolio…')} />}>
+          <PortfolioPage
+            user={spUser}
+            project={spProject}
+            trackConfig={spCfg}
+            progressList={spProgress}
+            submissions={spSubs}
+            cardUsages={[]}
+            mentorName={String(sharedPortfolioData.mentorName || '')}
+            readOnlyShare
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   // Module B：受访者免登录公开回执页（/receipt/:token），极简单屏、不显示任何工作台导航
   if (publicReceiptToken) {
     return (
@@ -1424,30 +1633,30 @@ export const App: React.FC = () => {
         <div className="topbar-brand">
           <IconBrandMark size={22} className="topbar-brand-mark" />
           <div className="topbar-brand-text">
-            <span>源点少年</span>
+            <span>{tr('源点 · ArkheCamp', 'ArkheCamp')}</span>
             <span className="topbar-brand-tagline" data-testid="brand-dual-core-tagline">
               {trackConfig.aiCore.brandDualCoreSubtitle}
             </span>
           </div>
           <span className="chip topbar-status-chip" data-testid="pb-status-chip">
             {pbLoggedIn
-              ? `已登录 · ${activeUser.name}`
+              ? `${tr('已登录', 'Signed in')} · ${activeUser.name}`
               : pbOnline
-                ? '服务在线'
+                ? tr('服务在线', 'Online')
                 : import.meta.env.VITE_DEMO_CONTENT === '1'
-                  ? '离线演示'
-                  : '未登录'}
+                  ? tr('离线演示', 'Offline Demo')
+                  : tr('未登录', 'Guest')}
           </span>
         </div>
 
-        <nav className="topbar-nav" aria-label="主视图切换">
+        <nav className="topbar-nav" aria-label={tr('主视图切换', 'Main Navigation')}>
           <button
             type="button"
             className={`nav-pill ${activeView === 'workbench' ? 'is-active' : ''}`}
             onClick={() => setActiveView('workbench')}
             data-testid="nav-workbench"
           >
-            工作台
+            {tr('工作台', 'Workbench')}
           </button>
           <button
             type="button"
@@ -1463,7 +1672,7 @@ export const App: React.FC = () => {
             onClick={() => setActiveView('build')}
             data-testid="nav-build"
           >
-            AI 造物台
+            {tr('AI 造物台', 'Build Bench')}
           </button>
           <button
             type="button"
@@ -1471,7 +1680,7 @@ export const App: React.FC = () => {
             onClick={() => setActiveView('mentor')}
             data-testid="nav-mentor"
           >
-            导师台
+            {tr('导师台', 'Mentor Desk')}
           </button>
           <button
             type="button"
@@ -1479,11 +1688,37 @@ export const App: React.FC = () => {
             onClick={() => setActiveView('portfolio')}
             data-testid="nav-portfolio"
           >
-            个人创刊号
+            {tr(audienceMode === 'adult' ? '项目报告' : '个人创刊号', 'Project Portfolio')}
           </button>
         </nav>
 
         <div className="topbar-right">
+          {/* 常驻一键中英文切换按钮 */}
+          <button
+            type="button"
+            className="btn btn-outline btn-sm topbar-locale-btn"
+            onClick={toggleLocale}
+            data-testid="locale-toggle-btn"
+            aria-label={tr('切换中英文语言', 'Switch Chinese / English')}
+          >
+            {isEn ? '中文 / EN' : 'EN / 中文'}
+          </button>
+
+          {/* 三档显性模式切换：A 轨 9–11 / B 轨 12–15 / 成人工作坊 */}
+          <select
+            className="select-compact topbar-mode-select"
+            value={audienceMode}
+            onChange={(e) => handleSwitchAudienceMode(e.target.value as AudienceMode)}
+            aria-label={tr('切换学习模式档位', 'Switch Audience Mode')}
+            data-testid="audience-mode-switcher"
+          >
+            {AUDIENCE_MODES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {isEn ? m.shortEn : `${m.shortZh} (${m.ageLabelZh})`}
+              </option>
+            ))}
+          </select>
+
           <select
             className="select-compact"
             value={activeAccountId}
@@ -1499,16 +1734,19 @@ export const App: React.FC = () => {
               }
               setActiveAccountId(id);
               const acc = accounts.find((a) => a.id === id);
+              if (acc) {
+                setAudienceMode(inferAudienceModeFromAccount(acc.track, acc.birth_year));
+              }
               if (acc?.role === 'mentor' || acc?.role === 'admin') setActiveView('mentor');
               else if (activeView === 'mentor') setActiveView('workbench');
             }}
-            aria-label="切换演示账号"
+            aria-label={tr('切换账号', 'Switch account')}
             data-testid="account-switcher"
           >
             {accounts.map((acc) => (
               <option key={acc.id} value={acc.id}>
                 {acc.name}（
-                {acc.role === 'mentor' || acc.role === 'admin' ? '真人导师' : getTrackConfig(acc.track).label}）
+                {acc.role === 'mentor' || acc.role === 'admin' ? tr('真人导师', 'Mentor') : getTrackConfig(acc.track).label}）
               </option>
             ))}
           </select>
@@ -1520,7 +1758,7 @@ export const App: React.FC = () => {
             data-testid="new-project-btn"
           >
             <IconPlus size={15} />
-            新项目
+            {tr('新项目', 'New')}
           </button>
 
           <button
@@ -1529,7 +1767,7 @@ export const App: React.FC = () => {
             onClick={() => setAuthModalOpen(true)}
             data-testid="open-auth-btn"
           >
-            登录/注册
+            {tr('登录/注册', 'Sign In')}
           </button>
 
           {pbLoggedIn && (
@@ -1539,7 +1777,7 @@ export const App: React.FC = () => {
               onClick={handleLogout}
               data-testid="logout-btn"
             >
-              退出登录
+              {tr('退出登录', 'Sign Out')}
             </button>
           )}
         </div>
@@ -1582,6 +1820,22 @@ export const App: React.FC = () => {
             <p className="small muted">
               {trackConfig.aiCore.welcomeDualCoreSubtitle}
             </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {AUDIENCE_MODES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`btn btn-sm ${audienceMode === m.id ? 'btn-ink' : 'btn-outline'}`}
+                  onClick={() => {
+                    setAudienceMode(m.id);
+                    setAuthModalOpen(true);
+                  }}
+                  data-testid={`welcome-mode-${m.id}`}
+                >
+                  {isEn ? m.titleEn : m.titleZh}
+                </button>
+              ))}
+            </div>
             <div>
               <button
                 type="button"
@@ -1589,7 +1843,7 @@ export const App: React.FC = () => {
                 onClick={() => setAuthModalOpen(true)}
                 data-testid="welcome-login-btn"
               >
-                登录 / 注册
+                {tr('登录 / 注册', 'Sign In / Register')}
               </button>
             </div>
           </div>
@@ -1597,99 +1851,105 @@ export const App: React.FC = () => {
       ) : (
         <>
           {activeView === 'workbench' && (
-            <WorkbenchPage
-              ownerId={kidProfileForWorkspace.id}
-              kidName={kidProfileForWorkspace.name}
-              project={currentProject}
-              trackConfig={trackConfig}
-              progressList={currentProgressList}
-              currentStation={currentStation}
-              submissions={stationSubmissions}
-              allProjectSubmissions={submissions.filter((s) => s.project_id === currentProject.id)}
-              activeSubmissionId={activeSubmissionId}
-              cards={stationCards}
-              verifiedCardIds={verifiedCardIds}
-              explainMessages={explainByProject[currentProject.id] ?? []}
-              explainSessionId={explainSessionByKey[versionKey]}
-              hintLevel={hintLevelByProject[currentProject.id] ?? 0}
-              handRaised={handRaises.some(
-                (h) => h.owner === kidProfileForWorkspace.id && h.status !== 'resolved',
-              )}
-              twins={projectTwins}
-              predictions={projectPredictions}
-              panelRuns={projectPanelRuns}
-              saveStatus={saveStatus}
-              saveError={saveError}
-              onRetrySave={handleRetrySave}
-              onSelectStation={handleSelectStation}
-              onSelectVersion={(subId) =>
-                setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: subId }))
-              }
-              onUpdateContent={handleUpdateContent}
-              onAddEvidence={handleAddEvidence}
-              onAttachReceipt={handleAttachReceipt}
-              onOpenPublicReceipt={(token) => setPublicReceiptToken(token)}
-              onTwinCreated={(twin) =>
-                setTwins((prev) => [twin, ...prev.filter((x) => x.id !== twin.id)])
-              }
-              onTwinUpdated={(twin) =>
-                setTwins((prev) => prev.map((x) => (x.id === twin.id ? twin : x)))
-              }
-              onPredictionSaved={(pred) =>
-                setPredictions((prev) => {
-                  const exists = prev.some((x) => x.id === pred.id);
-                  return exists ? prev.map((x) => (x.id === pred.id ? pred : x)) : [pred, ...prev];
-                })
-              }
-              onPanelRunSaved={(run) =>
-                setPanelRuns((prev) => {
-                  const exists = prev.some((x) => x.id === run.id);
-                  return exists ? prev.map((x) => (x.id === run.id ? run : x)) : [run, ...prev];
-                })
-              }
-              onOpenBuildBench={handleOpenBuildBench}
-              onOpenAiCore={handleOpenAiCore}
-              loadedVisionCards={contentItems
-                .filter((w) => w.content_type === 'card' && w.status === 'published' && w.domain === 'vision')
-                .map((w) => w.payload as KnowledgeCardData)}
-              onCreateNewVersion={handleCreateNewVersion}
-              onSubmitVersion={handleSubmitVersion}
-              onSavePreview={(subId, preview: PreviewResponse) =>
-                setSubmissions((prev) =>
-                  prev.map((s) => (s.id === subId ? { ...s, preview_result: preview } : s)),
-                )
-              }
-              onExplainSessionId={(sid) =>
-                setExplainSessionByKey((prev) => ({ ...prev, [versionKey]: sid }))
-              }
-              onAppendExplain={(msg) =>
-                setExplainByProject((prev) => ({
-                  ...prev,
-                  [currentProject.id]: [...(prev[currentProject.id] ?? []), msg],
-                }))
-              }
-              onUpdateExplainText={(msgId, text, cardIds, retrievedAnchors) =>
-                setExplainByProject((prev) => ({
-                  ...prev,
-                  [currentProject.id]: (prev[currentProject.id] ?? []).map((m) =>
-                    m.id === msgId
-                      ? {
-                          ...m,
-                          text,
-                          card_ids: cardIds ?? m.card_ids,
-                          retrieved_anchors: retrievedAnchors ?? m.retrieved_anchors,
-                        }
-                      : m,
-                  ),
-                }))
-              }
-              onHintLevelChange={(lvl) =>
-                setHintLevelByProject((prev) => ({ ...prev, [currentProject.id]: lvl }))
-              }
-              onToggleVerifyCard={handleToggleVerifyCard}
-              onRaiseHand={handleRaiseHand}
-              onUpgradeTrack={() => handleChangeTrack(kidProfileForWorkspace.id, 'senior')}
-            />
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载工作台…', 'Loading Workbench…')} />}>
+              <WorkbenchPage
+                ownerId={kidProfileForWorkspace.id}
+                kidName={kidProfileForWorkspace.name}
+                project={currentProject}
+                trackConfig={trackConfig}
+                progressList={currentProgressList}
+                currentStation={currentStation}
+                submissions={stationSubmissions}
+                allProjectSubmissions={submissions.filter((s) => s.project_id === currentProject.id)}
+                activeSubmissionId={activeSubmissionId}
+                cards={stationCards}
+                verifiedCardIds={verifiedCardIds}
+                explainMessages={explainByProject[currentProject.id] ?? []}
+                explainSessionId={explainSessionByKey[versionKey]}
+                hintLevel={hintLevelByProject[currentProject.id] ?? 0}
+                handRaised={handRaises.some(
+                  (h) => h.owner === kidProfileForWorkspace.id && h.status !== 'resolved',
+                )}
+                twins={projectTwins}
+                predictions={projectPredictions}
+                panelRuns={projectPanelRuns}
+                saveStatus={saveStatus}
+                saveError={saveError}
+                onRetrySave={handleRetrySave}
+                onSelectStation={handleSelectStation}
+                onSelectVersion={(subId) =>
+                  setActiveSubmissionByKey((prev) => ({ ...prev, [versionKey]: subId }))
+                }
+                onUpdateContent={handleUpdateContent}
+                onAddEvidence={handleAddEvidence}
+                onAttachReceipt={handleAttachReceipt}
+                onOpenPublicReceipt={(token) => setPublicReceiptToken(token)}
+                onTwinCreated={(twin) =>
+                  setTwins((prev) => [twin, ...prev.filter((x) => x.id !== twin.id)])
+                }
+                onTwinUpdated={(twin) =>
+                  setTwins((prev) => prev.map((x) => (x.id === twin.id ? twin : x)))
+                }
+                onPredictionSaved={(pred) =>
+                  setPredictions((prev) => {
+                    const exists = prev.some((x) => x.id === pred.id);
+                    return exists ? prev.map((x) => (x.id === pred.id ? pred : x)) : [pred, ...prev];
+                  })
+                }
+                onPanelRunSaved={(run) =>
+                  setPanelRuns((prev) => {
+                    const exists = prev.some((x) => x.id === run.id);
+                    return exists ? prev.map((x) => (x.id === run.id ? run : x)) : [run, ...prev];
+                  })
+                }
+                onOpenBuildBench={handleOpenBuildBench}
+                onOpenAiCore={handleOpenAiCore}
+                loadedVisionCards={contentItems
+                  .filter((w) => w.content_type === 'card' && w.status === 'published' && w.domain === 'vision')
+                  .map((w) => w.payload as KnowledgeCardData)}
+                onCreateNewVersion={handleCreateNewVersion}
+                onSubmitVersion={handleSubmitVersion}
+                onSavePreview={(subId, preview: PreviewResponse) =>
+                  setSubmissions((prev) =>
+                    prev.map((s) => (s.id === subId ? { ...s, preview_result: preview } : s)),
+                  )
+                }
+                onExplainSessionId={(sid) =>
+                  setExplainSessionByKey((prev) => ({ ...prev, [versionKey]: sid }))
+                }
+                onAppendExplain={(msg) =>
+                  setExplainByProject((prev) => ({
+                    ...prev,
+                    [currentProject.id]: [...(prev[currentProject.id] ?? []), msg],
+                  }))
+                }
+                onUpdateExplainText={(msgId, text, cardIds, retrievedAnchors) =>
+                  setExplainByProject((prev) => ({
+                    ...prev,
+                    [currentProject.id]: (prev[currentProject.id] ?? []).map((m) =>
+                      m.id === msgId
+                        ? {
+                            ...m,
+                            text,
+                            card_ids: cardIds ?? m.card_ids,
+                            retrieved_anchors: retrievedAnchors ?? m.retrieved_anchors,
+                          }
+                        : m,
+                    ),
+                  }))
+                }
+                onHintLevelChange={(lvl) =>
+                  setHintLevelByProject((prev) => ({ ...prev, [currentProject.id]: lvl }))
+                }
+                onToggleVerifyCard={handleToggleVerifyCard}
+                onRaiseHand={handleRaiseHand}
+                onUpgradeTrack={() => {
+                  setAudienceMode('builder');
+                  void handleChangeTrack(kidProfileForWorkspace.id, 'senior');
+                }}
+                onTriggerLoopback={handleTriggerLoopback}
+              />
+            </Suspense>
           )}
 
           {activeView === 'ai-core' && (
@@ -1714,21 +1974,26 @@ export const App: React.FC = () => {
           )}
 
           {activeView === 'build' && (
-            <Suspense fallback={<WarmPaperSkeleton label="正在加载 AI 造物台…" />}>
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载 AI 造物台…', 'Loading Build Bench…')} />}>
               <BuildBenchPage
+                ownerId={kidProfileForWorkspace.id}
                 project={currentProject}
                 trackConfig={trackConfig}
                 lectures={publishedLectures}
                 ranges={publishedRanges}
+                initialBuilds={buildsByProject[currentProject.id] ?? []}
                 initialZone={buildZone}
                 contextCard={buildContextCard}
+                onBuildsChange={(next) =>
+                  setBuildsByProject((prev) => ({ ...prev, [currentProject.id]: next }))
+                }
                 onMountBuildToStation3={handleMountBuildToStation3}
               />
             </Suspense>
           )}
 
           {activeView === 'mentor' && (
-            <Suspense fallback={<WarmPaperSkeleton label="正在加载导师台…" />}>
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载导师台…', 'Loading Mentor Desk…')} />}>
               <MentorDeskPage
                 mentorId={effectiveMentorId}
                 mentorName={effectiveMentorName}
@@ -1741,6 +2006,7 @@ export const App: React.FC = () => {
                 onGradeSubmission={handleGradeSubmission}
                 onSendMentorMessage={handleSendMentorMessage}
                 onChangeKidTrack={handleChangeTrack}
+                onExemptReceipt={handleExemptReceipt}
                 onUpdateContentStatus={handleUpdateContentStatus}
                 onAdoptRsiProposal={handleAdoptRsiProposal}
               />
@@ -1748,7 +2014,7 @@ export const App: React.FC = () => {
           )}
 
           {activeView === 'portfolio' && (
-            <Suspense fallback={<WarmPaperSkeleton label="正在排版个人创刊号…" />}>
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在排版项目作品集…', 'Rendering Project Portfolio…')} />}>
               <PortfolioPage
                 user={kidProfileForWorkspace}
                 project={currentProject}
@@ -1758,6 +2024,8 @@ export const App: React.FC = () => {
                 cardUsages={cardUsages.filter((u) => u.project_id === currentProject.id)}
                 predictions={projectPredictions}
                 panelRuns={projectPanelRuns}
+                builds={buildsByProject[currentProject.id] ?? []}
+                mentorName={activeUser.role === 'mentor' ? activeUser.name : undefined}
               />
             </Suspense>
           )}

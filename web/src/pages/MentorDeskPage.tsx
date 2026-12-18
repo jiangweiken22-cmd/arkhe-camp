@@ -6,6 +6,7 @@ import {
   type Track,
 } from '@contracts/tutor-api';
 import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import { getRubricById } from '@/data/contentRegistry';
 import type {
   ContentItemWrapper,
@@ -15,6 +16,7 @@ import type {
 } from '@/types/domain';
 import { IconCheck, IconHand, IconRadar, IconSend } from '@/components/Icons';
 import { EvidenceReceiptBadge } from '@/components/EvidenceReceiptBadge';
+import { GrowthMirrorCard, type ObservableDimensionScore } from '@/components/GrowthMirrorCard';
 import { MetroMap } from '@/components/MetroMap';
 import { WarmPaperSkeleton } from '@/components/WarmPaperSkeleton';
 
@@ -44,6 +46,7 @@ export interface MentorDeskPageProps {
   ) => void | Promise<void>;
   onSendMentorMessage: (kidId: string, body: string, meetingUrl?: string) => void | Promise<void>;
   onChangeKidTrack: (kidId: string, nextTrack: Track) => void | Promise<void>;
+  onExemptReceipt?: (kidId: string, reason: string) => void | Promise<void>;
   onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void | Promise<void>;
   onAdoptRsiProposal?: (proposal: RsiHarvestProposal) => Promise<ContentItemWrapper>;
 }
@@ -62,9 +65,11 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   onGradeSubmission,
   onSendMentorMessage,
   onChangeKidTrack,
+  onExemptReceipt,
   onUpdateContentStatus,
   onAdoptRsiProposal,
 }) => {
+  const { tr } = useI18n();
   const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content' | 'rsi'>('queue');
   const [focusContentId, setFocusContentId] = useState<string | null>(null);
   const sortedKids = useMemo(
@@ -88,6 +93,8 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   const [feedbackText, setFeedbackText] = useState('');
   const [exemptReason, setExemptReason] = useState('');
   const [exemptedKids, setExemptedKids] = useState<Record<string, string>>({});
+  const [exemptBusy, setExemptBusy] = useState(false);
+  const [mentorGrowthLevels, setMentorGrowthLevels] = useState<Record<string, Record<string, 1 | 2 | 3 | 4 | 5>>>({});
   const [msgBody, setMsgBody] = useState('');
   const [meetingUrl, setMeetingUrl] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -132,9 +139,14 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
       {/* 顶部标题与三页签 */}
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div className="xs muted">6–8 人共享队列（无排班 · 防撞单） · 当前导师：{mentorName}</div>
+          <div className="xs muted">
+            {tr(
+              `6–8 人共享队列（无排班 · 防撞单） · 当前导师：${mentorName}`,
+              `Shared Mentor Queue (No Collision) · Mentor: ${mentorName}`,
+            )}
+          </div>
           <h1 className="h1" style={{ marginTop: 2 }}>
-            真人导师台
+            {tr('真人导师台', 'Human Mentor Desk')}
           </h1>
         </div>
 
@@ -145,7 +157,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             onClick={() => setDeskTab('queue')}
             data-testid="mentor-desk-tab-queue"
           >
-            总览队列 ({sortedKids.length})
+            {tr(`总览队列 (${sortedKids.length})`, `Queue (${sortedKids.length})`)}
           </button>
           <button
             type="button"
@@ -153,7 +165,10 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             onClick={() => setDeskTab('hands')}
             data-testid="mentor-desk-tab-hands"
           >
-            举手接力 ({handRaises.filter((h) => h.status !== 'resolved').length})
+            {tr(
+              `举手接力 (${handRaises.filter((h) => h.status !== 'resolved').length})`,
+              `Hand Raises (${handRaises.filter((h) => h.status !== 'resolved').length})`,
+            )}
           </button>
           <button
             type="button"
@@ -161,7 +176,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             onClick={() => setDeskTab('content')}
             data-testid="mentor-desk-tab-content"
           >
-            内容审定 ({contentItems.length})
+            {tr(`内容审定 (${contentItems.length})`, `Content Review (${contentItems.length})`)}
           </button>
           <button
             type="button"
@@ -170,7 +185,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             data-testid="mentor-desk-tab-rsi"
           >
             <IconRadar size={15} />
-            RSI 自迭代雷达
+            {tr('RSI 自迭代雷达', 'RSI Radar')}
           </button>
         </div>
       </header>
@@ -449,34 +464,67 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                         )}
                       </div>
                     ))}
-                    {exemptedKids[selectedKid.kid_id] ? (
-                      <div className="chip chip-evidence">
-                        已豁免回执要求（{mentorName}留痕）：{exemptedKids[selectedKid.kid_id]}
-                      </div>
-                    ) : (
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        <input
-                          type="text"
-                          className="field-input xs"
-                          style={{ flex: '1 1 180px', minHeight: 36 }}
-                          value={exemptReason}
-                          onChange={(e) => setExemptReason(e.target.value)}
-                          placeholder="受访者无手机等特殊情况可写豁免理由留痕……"
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-outline btn-sm"
-                          onClick={() => {
-                            if (!exemptReason.trim()) return;
-                            setExemptedKids((prev) => ({ ...prev, [selectedKid.kid_id]: exemptReason.trim() }));
-                            setNotice(`已为 ${selectedKid.kid_name} 记录回执豁免理由`);
-                            setExemptReason('');
-                          }}
-                        >
-                          豁免回执留痕
-                        </button>
-                      </div>
-                    )}
+                    {(() => {
+                      const persistedExempt = selectedKid.latest_submission.evidence.find(
+                        (e) => e.receipt_exempt || e.receipt_exempt_reason,
+                      );
+                      const activeExemptText =
+                        exemptedKids[selectedKid.kid_id] || persistedExempt?.receipt_exempt_reason || '';
+                      return activeExemptText ? (
+                        <div className="chip chip-evidence" data-testid="mentor-exempt-persisted-badge">
+                          {tr(
+                            `已豁免回执要求（已落库留痕）：${activeExemptText}`,
+                            `Receipt Exemption Saved: ${activeExemptText}`,
+                          )}
+                        </div>
+                      ) : (
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          <input
+                            type="text"
+                            className="field-input xs"
+                            style={{ flex: '1 1 180px', minHeight: 36 }}
+                            value={exemptReason}
+                            onChange={(e) => setExemptReason(e.target.value)}
+                            placeholder={tr(
+                              '受访者无手机等特殊情况可写豁免理由留痕……',
+                              'Exemption reason (e.g. respondent has no phone)…',
+                            )}
+                            data-testid="mentor-exempt-reason-input"
+                          />
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            disabled={exemptBusy || !exemptReason.trim()}
+                            onClick={async () => {
+                              const reason = exemptReason.trim();
+                              if (!reason) return;
+                              setExemptBusy(true);
+                              setErrorBanner(null);
+                              try {
+                                await onExemptReceipt?.(selectedKid.kid_id, reason);
+                                setExemptedKids((prev) => ({ ...prev, [selectedKid.kid_id]: reason }));
+                                setNotice(
+                                  tr(
+                                    `已为 ${selectedKid.kid_name} 写入回执豁免并持久化至数据库`,
+                                    `Persisted receipt exemption for ${selectedKid.kid_name}`,
+                                  ),
+                                );
+                                setExemptReason('');
+                              } catch (err) {
+                                setErrorBanner(
+                                  err instanceof Error ? err.message : tr('豁免落库失败', 'Failed to save exemption'),
+                                );
+                              } finally {
+                                setExemptBusy(false);
+                              }
+                            }}
+                            data-testid="mentor-exempt-receipt-btn"
+                          >
+                            {exemptBusy ? tr('写入中…', 'Saving…') : tr('豁免回执留痕', 'Exempt Receipt')}
+                          </button>
+                        </div>
+                      );
+                    })()}
                   </section>
 
                   <section className="section-card" data-testid="mentor-ai-conversation">
@@ -631,8 +679,65 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                     </div>
                   </section>
 
+                  {/* D12: 5 级可观察能力成长镜子（导师可校准 L1–L5） */}
+                  <GrowthMirrorCard
+                    title={tr(`${selectedKid.kid_name} · 5 级可观察成长镜子`, `${selectedKid.kid_name} · 5-Level Growth Mirror`)}
+                    editable
+                    dimensions={([
+                      {
+                        id: 'discovery',
+                        labelZh: '访谈实证',
+                        labelEn: 'Discovery',
+                        level: mentorGrowthLevels[selectedKid.kid_id]?.discovery ?? (selectedKid.latest_submission.evidence.length >= 3 ? 3 : 2),
+                        evidenceNoteZh: `当前证据 ${selectedKid.latest_submission.evidence.length} 条`,
+                        evidenceNoteEn: `${selectedKid.latest_submission.evidence.length} evidence item(s)`,
+                      },
+                      {
+                        id: 'ai_principles',
+                        labelZh: 'AI 破黑盒',
+                        labelEn: 'AI X-Ray',
+                        level: mentorGrowthLevels[selectedKid.kid_id]?.ai_principles ?? (selectedKid.hint_level_max <= 1 ? 3 : 2),
+                        evidenceNoteZh: `最高提示阶梯 L${selectedKid.hint_level_max}`,
+                        evidenceNoteEn: `Max hint tier L${selectedKid.hint_level_max}`,
+                      },
+                      {
+                        id: 'iteration',
+                        labelZh: '自主迭代',
+                        labelEn: 'Iteration',
+                        level: mentorGrowthLevels[selectedKid.kid_id]?.iteration ?? (selectedKid.latest_submission.version >= 2 ? 3 : 2),
+                        evidenceNoteZh: `当前作品版本 v${selectedKid.latest_submission.version}`,
+                        evidenceNoteEn: `Current version v${selectedKid.latest_submission.version}`,
+                      },
+                      {
+                        id: 'biz_discipline',
+                        labelZh: '商业止损',
+                        labelEn: 'Stop-Loss',
+                        level: mentorGrowthLevels[selectedKid.kid_id]?.biz_discipline ?? (selectedKid.current_station >= 5 ? 3 : 2),
+                        evidenceNoteZh: `当前进度第 0${selectedKid.current_station} 站`,
+                        evidenceNoteEn: `Station 0${selectedKid.current_station}`,
+                      },
+                      {
+                        id: 'communication',
+                        labelZh: '清晰表达',
+                        labelEn: 'Walkthrough',
+                        level: mentorGrowthLevels[selectedKid.kid_id]?.communication ?? 3,
+                        evidenceNoteZh: `退回修订 ${selectedKid.return_count} 次`,
+                        evidenceNoteEn: `${selectedKid.return_count} revision cycle(s)`,
+                      },
+                    ] as ObservableDimensionScore[])}
+                    onChangeLevel={(dimId, nextLevel) =>
+                      setMentorGrowthLevels((prev) => ({
+                        ...prev,
+                        [selectedKid.kid_id]: {
+                          ...(prev[selectedKid.kid_id] || {}),
+                          [dimId]: nextLevel,
+                        },
+                      }))
+                    }
+                  />
+
                   <section className="section-card">
-                    <h3 className="h3">站内文字消息 &amp; 腾讯会议链接</h3>
+                    <h3 className="h3">{tr('站内文字消息 & 远程会议链接', 'In-App Message & Meeting Link')}</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {selectedKid.mentor_messages.map((mm) => (
                         <div key={mm.id} className="bubble bubble-human">
