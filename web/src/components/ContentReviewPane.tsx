@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { ContentStatus, Track } from '@contracts/tutor-api';
 import { TRACK_CONFIGS } from '@/config/tracks';
+import { useI18n } from '@/i18n';
 import {
   evaluatePublishGate,
   getContentTypeLabel,
+  getLocalizedLectureView,
+  getLocalizedRangeView,
+  getLocalizedTemplateView,
 } from '@/data/contentRegistry';
 import type {
   ContentItemWrapper,
@@ -40,6 +44,7 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
   initialSelectedId = null,
   onUpdateStatus,
 }) => {
+  const { isEn } = useI18n();
   const [typeFilter, setTypeFilter] = useState<'all' | D6ContentType>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ContentStatus>('all');
   const [selectedId, setSelectedId] = useState<string>(() => initialSelectedId || items[0]?.id || '');
@@ -74,10 +79,11 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
     }
     if (item.content_type === 'template') {
       const tpl = item.payload as TemplateData;
+      const tplView = getLocalizedTemplateView(tpl, isEn);
       return (
         <div className="kcard">
-          <h3 className="h3">{tpl.title}</h3>
-          <p className="small muted">{tpl.intro}</p>
+          <h3 className="h3">{tplView.title}</h3>
+          <p className="small muted">{tplView.intro}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {tpl.sections.map((s) => (
               <div key={s.id} className="section-card">
@@ -134,6 +140,7 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
     }
     if (item.content_type === 'lecture') {
       const lec = item.payload as LectureData;
+      const lecView = getLocalizedLectureView(lec, isEn);
       return (
         <div className="kcard" data-testid="review-preview-lecture">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
@@ -142,23 +149,23 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
             </span>
             <span className="xs muted num">{lec.acts.length} 幕（禁止自动连播）</span>
           </div>
-          <h3 className="h3">{lec.title}</h3>
-          <p className="small muted">{lec.summary}</p>
+          <h3 className="h3">{lecView.title}</h3>
+          <p className="small muted">{lecView.summary}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {lec.acts.map((act) => (
+            {lecView.acts.map((act) => (
               <div key={act.act_no} className="section-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <strong className="small">
-                    第 {act.act_no} 幕 · {act.title}
+                    第 {act.act_no} 幕 · {act.displayTitle}
                   </strong>
                   <span className={`xs num ${act.narration.length > 120 ? 'stuck-pill-red' : 'muted'}`}>
                     {act.narration.length}/120 字
                   </span>
                 </div>
-                <p className="small">{act.narration}</p>
-                <div className="xs muted">好奇同学问：“{act.classmate_question}”</div>
+                <p className="small">{act.displayNarration}</p>
+                <div className="xs muted">好奇同学问：“{act.displayQuestion}”</div>
                 <div className="xs" style={{ color: 'var(--evidence-ink)' }}>
-                  必停动手（{act.do_step.target_zone}）：{act.do_step.instruction}
+                  必停动手（{act.do_step.target_zone}）：{act.displayDoInstruction}
                 </div>
               </div>
             ))}
@@ -168,6 +175,7 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
     }
     if (item.content_type === 'range') {
       const rng = item.payload as RangeData;
+      const rngView = getLocalizedRangeView(rng, isEn);
       return (
         <div className="kcard" data-testid="review-preview-range">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
@@ -176,17 +184,17 @@ export const ContentReviewPane: React.FC<ContentReviewPaneProps> = ({
               适用档位：{rng.tracks.join(' / ')} · 提示阶梯 {rng.hint_ladder_id}
             </span>
           </div>
-          <h3 className="h3">{rng.title}</h3>
-          <p className="small muted">{rng.summary}</p>
+          <h3 className="h3">{rngView.title}</h3>
+          <p className="small muted">{rngView.summary}</p>
           <div className="section-card">
             <div className="xs muted">初始故障提示词（broken_prompt）</div>
-            <div className="small">{rng.broken_prompt}</div>
+            <div className="small">{rngView.brokenPrompt}</div>
           </div>
           <div className="chip chip-caution" style={{ whiteSpace: 'normal' }}>
-            典型故障现象：{rng.symptom}
+            典型故障现象：{rngView.symptom}
           </div>
           <div className="xs" style={{ color: 'var(--evidence-ink)' }}>
-            过关规则：{rng.pass_rule}
+            过关规则：{rngView.passRule}
           </div>
         </div>
       );

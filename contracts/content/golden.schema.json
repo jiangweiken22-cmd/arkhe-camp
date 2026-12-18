@@ -26,7 +26,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9|d10|d11|d12)-[a-z0-9-]+)$"
+      "pattern": "^(gold-s[1-6]-(explain|roleplay|review)-\\d{2}|gold-(stance|twin|build|panel|d9|d10|d11|d12|d13)-[a-z0-9-]+)$"
     },
     "type": { "const": "golden" },
     "version": { "$ref": "common.schema.json#/$defs/semver" },

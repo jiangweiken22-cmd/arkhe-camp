@@ -1,6 +1,11 @@
 import type { StationNumber } from '@contracts/tutor-api';
 import { getCurrentLocale } from '@/i18n';
-import type { KnowledgeCardData, LearningProgressState, ReflectionCardEntry } from '@/types/domain';
+import type {
+  CoursePathProgressState,
+  KnowledgeCardData,
+  LearningProgressState,
+  ReflectionCardEntry,
+} from '@/types/domain';
 
 export type DualCoreKind = 'ai' | 'biz';
 
@@ -27,6 +32,49 @@ export function getCardCoreLabel(card: Pick<KnowledgeCardData, 'strand' | 'domai
 
 const BOX_BREAKER_KEY = 'yuandian:d11:box_breaker:v1';
 const LEARNING_PROGRESS_KEY = 'yuandian:d12:learning_progress:v1';
+const COURSE_PATH_STORAGE_PREFIX = 'yuandian:course_path_progress:v1:';
+
+function normalizeCoursePathProgress(raw: unknown): CoursePathProgressState | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const obj = raw as Partial<CoursePathProgressState>;
+  const quizScores: Record<string, number> = {};
+  if (obj.quizScores && typeof obj.quizScores === 'object') {
+    for (const [k, v] of Object.entries(obj.quizScores)) {
+      if (typeof v === 'number' && Number.isFinite(v)) quizScores[k] = v;
+    }
+  }
+  return {
+    completedLessonIds: Array.isArray(obj.completedLessonIds)
+      ? Array.from(new Set(obj.completedLessonIds.map(String)))
+      : [],
+    checkedStepIds: Array.isArray(obj.checkedStepIds)
+      ? Array.from(new Set(obj.checkedStepIds.map(String)))
+      : [],
+    quizScores,
+    updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : '',
+  };
+}
+
+function mergeCoursePathProgress(
+  local?: CoursePathProgressState,
+  remote?: CoursePathProgressState,
+): CoursePathProgressState | undefined {
+  if (!local && !remote) return undefined;
+  const mergedScores: Record<string, number> = { ...(local?.quizScores ?? {}) };
+  for (const [k, v] of Object.entries(remote?.quizScores ?? {})) {
+    mergedScores[k] = Math.max(mergedScores[k] ?? 0, v);
+  }
+  return {
+    completedLessonIds: Array.from(
+      new Set([...(local?.completedLessonIds ?? []), ...(remote?.completedLessonIds ?? [])]),
+    ),
+    checkedStepIds: Array.from(
+      new Set([...(local?.checkedStepIds ?? []), ...(remote?.checkedStepIds ?? [])]),
+    ),
+    quizScores: mergedScores,
+    updatedAt: remote?.updatedAt || local?.updatedAt || new Date().toISOString(),
+  };
+}
 
 export interface BoxBreakerProgress {
   solvedIds: string[];
@@ -77,6 +125,7 @@ export function normalizeLearningProgress(raw: unknown): LearningProgressState {
       two_min_walkthrough: Boolean(tc.two_min_walkthrough),
       three_weeks_streak: Boolean(tc.three_weeks_streak),
     },
+    coursePathProgress: normalizeCoursePathProgress(obj.coursePathProgress),
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : '',
   };
 }
@@ -122,6 +171,12 @@ export function saveLearningProgress(
         updatedAt: normalized.updatedAt,
       }),
     );
+    if (normalized.coursePathProgress) {
+      localStorage.setItem(
+        `${COURSE_PATH_STORAGE_PREFIX}${projectId}`,
+        JSON.stringify(normalized.coursePathProgress),
+      );
+    }
   } catch {
     // ignore storage quota errors
   }
@@ -155,9 +210,22 @@ export function hydrateLearningProgressFromRemote(
       three_weeks_streak:
         remote.transitionChecks.three_weeks_streak || local.transitionChecks.three_weeks_streak,
     },
+    coursePathProgress: mergeCoursePathProgress(local.coursePathProgress, remote.coursePathProgress),
     updatedAt: remote.updatedAt || local.updatedAt || new Date().toISOString(),
   };
   return saveLearningProgress(projectId, merged, { skipRemote: true });
+}
+
+export function updateCoursePathProgress(
+  projectId: string,
+  snapshot: CoursePathProgressState,
+): LearningProgressState {
+  const cur = loadLearningProgress(projectId);
+  return saveLearningProgress(projectId, {
+    ...cur,
+    coursePathProgress: normalizeCoursePathProgress(snapshot),
+    updatedAt: snapshot.updatedAt || new Date().toISOString(),
+  });
 }
 
 export function loadBoxBreakerProgress(projectId: string): BoxBreakerProgress {

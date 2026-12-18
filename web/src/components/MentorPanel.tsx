@@ -76,6 +76,8 @@ export interface MentorPanelProps {
   onRaiseHand: (note: string) => void;
   prefillQuestion?: string | null;
   onPrefillConsumed?: () => void;
+  externalFocusCardId?: string | null;
+  onExternalFocusCardConsumed?: () => void;
 }
 
 export const MentorPanel: React.FC<MentorPanelProps> = ({
@@ -109,8 +111,10 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   onRaiseHand,
   prefillQuestion = null,
   onPrefillConsumed,
+  externalFocusCardId = null,
+  onExternalFocusCardConsumed,
 }) => {
-  const { tr, locale } = useI18n();
+  const { tr, locale, isEn } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
@@ -120,6 +124,16 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
   const [expandedAnchorsByMsg, setExpandedAnchorsByMsg] = useState<Record<string, boolean>>({});
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [raiseNote, setRaiseNote] = useState('');
+
+  useEffect(() => {
+    if (externalFocusCardId) {
+      setFocusedCardId(externalFocusCardId);
+      setCardsCoreFilter('all');
+      onChangeTab('cards');
+      setDrawerOpen(true);
+      onExternalFocusCardConsumed?.();
+    }
+  }, [externalFocusCardId, onChangeTab, onExternalFocusCardConsumed]);
 
   useEffect(() => {
     if (prefillQuestion && prefillQuestion.trim()) {
@@ -162,7 +176,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
           data-testid={`card-cite-btn-${cid}`}
         >
           <IconCard size={13} />
-          {card ? card.title : cid}
+          {card ? (isEn && card.title_en ? card.title_en : card.title) : cid}
         </button>,
       );
       lastIndex = regex.lastIndex;
@@ -544,7 +558,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                 onClick={() => setCardsCoreFilter('all')}
                 data-testid="cards-filter-all"
               >
-                全部 ({cards.length})
+                {tr(`全部 (${cards.length})`, `All (${cards.length})`)}
               </button>
               <button
                 type="button"
@@ -552,7 +566,7 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                 onClick={() => setCardsCoreFilter('ai')}
                 data-testid="cards-filter-ai"
               >
-                AI 与 Vibe 核心 ({aiCardsCount})
+                {tr(`AI 与 Vibe 核心 (${aiCardsCount})`, `AI & Vibe Core (${aiCardsCount})`)}
               </button>
               <button
                 type="button"
@@ -560,12 +574,15 @@ export const MentorPanel: React.FC<MentorPanelProps> = ({
                 onClick={() => setCardsCoreFilter('biz')}
                 data-testid="cards-filter-biz"
               >
-                商业逻辑核心 ({bizCardsCount})
+                {tr(`商业逻辑核心 (${bizCardsCount})`, `Business Logic Core (${bizCardsCount})`)}
               </button>
             </div>
             {filteredCards.length === 0 ? (
               <div className="section-card xs muted">
-                本站该分类暂无知识卡，点击「全部」查看本站全部学习卡。
+                {tr(
+                  '本站该分类暂无知识卡，点击「全部」查看本站全部学习卡。',
+                  'No cards in this category for this station yet. Click "All" to view all station cards.',
+                )}
               </div>
             ) : (
               filteredCards.map((card) => (

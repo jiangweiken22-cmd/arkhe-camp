@@ -441,8 +441,8 @@ select {
   .topbar-nav {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 3px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
   }
 
   .nav-pill {
@@ -478,6 +478,19 @@ select {
 }
 
 /* ==================== 工作室三栏 & 探险单栏 ==================== */
+
+.course-path-split {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 859px) {
+  .course-path-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 .shell-three-col {
   display: grid;

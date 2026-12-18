@@ -227,13 +227,14 @@ def main() -> None:
             check=True,
         )
 
-        # 验证 bundle 门禁
-        js_files = list((dist_dir / "assets").glob("*.js"))
-        idx_chunks = [f for f in js_files if f.name.startswith("index-")]
-        assert len(idx_chunks) == 1
-        idx_kb = idx_chunks[0].stat().st_size / 1024.0
+        # 验证 bundle 门禁（从 index.html 精确识别主入口脚本，排除 Excalidraw/Mermaid 异步懒加载分包）
+        index_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+        m_entry = re.search(r'<script[^>]+src="/assets/(index-[^"]+\.js)"', index_html)
+        assert m_entry, f"未在 index.html 找到主入口 script: {index_html}"
+        entry_file = dist_dir / "assets" / m_entry.group(1)
+        idx_kb = entry_file.stat().st_size / 1024.0
         assert idx_kb < 250.0, f"index chunk 超过 250 kB: {idx_kb:.2f} kB"
-        print(f"  [PASS] 生产构建通过，主包 index = {idx_kb:.2f} kB < 250 kB")
+        print(f"  [PASS] 生产构建通过，主包 {entry_file.name} = {idx_kb:.2f} kB < 250 kB")
 
         web_log = open(tmp_dir / "web.log", "w", encoding="utf-8")
         logs.append(web_log)

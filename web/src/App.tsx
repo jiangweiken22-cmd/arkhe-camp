@@ -14,7 +14,7 @@ import {
   useI18n,
   type AudienceMode,
 } from '@/i18n';
-import { registerLearningProgressSyncHandler } from '@/utils/dualCore';
+import { registerLearningProgressSyncHandler, updateCoursePathProgress } from '@/utils/dualCore';
 import {
   evaluatePublishGate,
   getCardsForStationAndTrack,
@@ -95,6 +95,9 @@ const BuildBenchPage = lazy(() =>
 const AiEnlightenmentHub = lazy(() =>
   import('@/pages/AiEnlightenmentHub').then((m) => ({ default: m.AiEnlightenmentHub })),
 );
+const CoursePathPage = lazy(() =>
+  import('@/pages/CoursePathPage').then((m) => ({ default: m.CoursePathPage })),
+);
 const ReceiptPublicPage = lazy(() =>
   import('@/pages/ReceiptPublicPage').then((m) => ({ default: m.ReceiptPublicPage })),
 );
@@ -123,7 +126,7 @@ function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[
   return fallback;
 }
 
-type AppView = 'workbench' | 'ai-core' | 'build' | 'mentor' | 'portfolio';
+type AppView = 'workbench' | 'courses' | 'ai-core' | 'build' | 'mentor' | 'portfolio';
 
 function readInitialRoute(): {
   view: AppView;
@@ -143,11 +146,18 @@ function readInitialRoute(): {
   const collabCode = params.get('code');
   const v = params.get('view');
   const view: AppView =
-    v === 'mentor' || v === 'portfolio' || v === 'workbench' || v === 'build' || v === 'ai-core'
+    v === 'mentor' ||
+    v === 'portfolio' ||
+    v === 'workbench' ||
+    v === 'courses' ||
+    v === 'build' ||
+    v === 'ai-core'
       ? v
-      : v === 'enlightenment' || v === 'labs'
-        ? 'ai-core'
-        : 'workbench';
+      : v === 'course-path' || v === 'curriculum'
+        ? 'courses'
+        : v === 'enlightenment' || v === 'labs'
+          ? 'ai-core'
+          : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
   return { view, accountId, receiptToken, sharePortfolioToken, collabRoomId, collabCode };
 }
@@ -188,6 +198,7 @@ export const App: React.FC = () => {
   const [aiHubLab, setAiHubLab] = useState<'tokenizer' | 'attention' | 'embedding' | 'reasoning'>('tokenizer');
   const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
+  const [requestedCardId, setRequestedCardId] = useState<string | null>(null);
   const [pendingWhiteboardSketch, setPendingWhiteboardSketch] = useState<{
     base64: string;
     dataUrl: string;
@@ -514,6 +525,14 @@ export const App: React.FC = () => {
   const publishedRanges = useMemo(
     () => getPublishedRanges(contentItems, kidProfileForWorkspace.track),
     [contentItems, kidProfileForWorkspace.track],
+  );
+
+  const publishedAllCards = useMemo(
+    () =>
+      contentItems
+        .filter((w) => w.content_type === 'card' && w.status === 'published')
+        .map((w) => w.payload as KnowledgeCardData),
+    [contentItems],
   );
 
   const projectTwins = useMemo(() => {
@@ -955,6 +974,27 @@ export const App: React.FC = () => {
     setAiHubHall(hall);
     if (lab) setAiHubLab(lab);
     setActiveView('ai-core');
+  };
+
+  const handleOpenCourseAsset = (assetId: string) => {
+    if (assetId.startsWith('lec-')) {
+      handleOpenBuildBench('lecture');
+      return;
+    }
+    if (assetId.startsWith('range-')) {
+      handleOpenBuildBench('range');
+      return;
+    }
+    const card = publishedAllCards.find((c) => c.id === assetId);
+    if (card) {
+      if (card.stations.length > 0 && !card.stations.includes(currentStation)) {
+        handleSelectStation(card.stations[0]);
+      }
+      setRequestedCardId(card.id);
+      setActiveView('workbench');
+      return;
+    }
+    setActiveView('workbench');
   };
 
   const handleMountBuildToStation3 = (build: BuildVersionRecord) => {
@@ -1681,6 +1721,14 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`nav-pill ${activeView === 'courses' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('courses')}
+            data-testid="nav-courses"
+          >
+            {tr('系统课表', 'Courses')}
+          </button>
+          <button
+            type="button"
             className={`nav-pill nav-pill-ai-core ${activeView === 'ai-core' ? 'is-active' : ''}`}
             onClick={() => setActiveView('ai-core')}
             data-testid="nav-ai-core"
@@ -1974,6 +2022,8 @@ export const App: React.FC = () => {
                 }
                 onToggleVerifyCard={handleToggleVerifyCard}
                 onRaiseHand={handleRaiseHand}
+                requestedCardId={requestedCardId}
+                onRequestedCardConsumed={() => setRequestedCardId(null)}
                 onUpgradeTrack={() => {
                   setAudienceMode('builder');
                   void handleChangeTrack(kidProfileForWorkspace.id, 'senior');
@@ -1983,14 +2033,34 @@ export const App: React.FC = () => {
             </Suspense>
           )}
 
+          {activeView === 'courses' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载系统课表…', 'Loading Courses…')} />}>
+              <CoursePathPage
+                initialTrack={
+                  audienceMode === 'explorer'
+                    ? 'track_a'
+                    : audienceMode === 'adult'
+                      ? 'adult'
+                      : 'track_b'
+                }
+                projectId={currentProject.id}
+                allCards={publishedAllCards}
+                lectures={publishedLectures}
+                ranges={publishedRanges}
+                onOpenLab={(labTabId) => handleOpenAiCore('labs', labTabId)}
+                onOpenAsset={handleOpenCourseAsset}
+                onBackToWorkbench={() => setActiveView('workbench')}
+                onProgressChange={(snapshot) => updateCoursePathProgress(currentProject.id, snapshot)}
+              />
+            </Suspense>
+          )}
+
           {activeView === 'ai-core' && (
-            <Suspense fallback={<WarmPaperSkeleton label="正在加载 AI 原理与前沿馆…" />}>
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载 AI 原理与前沿馆…', 'Loading AI Core & Frontier…')} />}>
               <AiEnlightenmentHub
                 project={currentProject}
                 trackConfig={trackConfig}
-                allCards={contentItems
-                  .filter((w) => w.content_type === 'card' && w.status === 'published')
-                  .map((w) => w.payload as KnowledgeCardData)}
+                allCards={publishedAllCards}
                 lectures={publishedLectures}
                 ranges={publishedRanges}
                 initialHall={aiHubHall}

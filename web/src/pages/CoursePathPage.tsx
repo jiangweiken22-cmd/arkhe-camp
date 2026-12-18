@@ -283,6 +283,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
 
   return (
     <div
+      data-testid="course-path-page"
       style={{
         maxWidth: 1200,
         margin: '0 auto',
@@ -377,6 +378,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
               <button
                 key={tid}
                 type="button"
+                data-testid={`course-track-${tid}`}
                 onClick={() => {
                   setActiveTrack(tid);
                   setUnitFilter('ALL');
@@ -503,14 +505,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
       </section>
 
       {/* Main Master-Detail Split */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(270px, 340px) minmax(0, 1fr)',
-          gap: 20,
-          alignItems: 'start',
-        }}
-      >
+      <div className="course-path-split">
         {/* Left: Linear Lesson Ladder */}
         <aside
           style={{
@@ -536,6 +531,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
               <button
                 key={lesson.id}
                 type="button"
+                data-testid={`course-lesson-${lesson.id}`}
                 onClick={() => handleSelectLesson(lesson)}
                 style={{
                   textAlign: 'left',
@@ -695,7 +691,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
               )}
             </div>
 
-            <h2 className="h2" style={{ marginBottom: 8 }}>
+            <h2 className="h2" style={{ marginBottom: 8 }} data-testid="course-active-lesson-title">
               {isEn ? activeLesson.titleEn : activeLesson.titleZh}
             </h2>
             <p style={{ fontSize: 14, color: 'var(--ink-2)', lineHeight: 1.6 }}>
@@ -762,6 +758,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
               {activeLesson.labTabId && (
                 <button
                   type="button"
+                  data-testid="course-open-lab-btn"
                   onClick={() => onOpenLab?.(activeLesson.labTabId!)}
                   style={{
                     display: 'inline-flex',
@@ -790,6 +787,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
                 <button
                   key={aid}
                   type="button"
+                  data-testid={`course-asset-btn-${aid}`}
                   onClick={() => onOpenAsset?.(aid)}
                   style={{
                     display: 'inline-flex',
@@ -931,6 +929,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
                             <button
                               key={opt}
                               type="button"
+                              data-testid={`course-quiz-option-${q.id}-${optIdx}`}
                               onClick={() => handleChooseOption(q.id, optIdx)}
                               style={{
                                 textAlign: 'left',
@@ -981,6 +980,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
                       type="button"
                       disabled={!allQuizAnswered}
                       onClick={handleSubmitQuiz}
+                      data-testid="course-quiz-submit-btn"
                       style={{
                         padding: '10px 18px',
                         borderRadius: 'var(--r-btn)',
@@ -998,6 +998,7 @@ export const CoursePathPage: React.FC<CoursePathPageProps> = ({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                       <span
                         className="num"
+                        data-testid="course-quiz-result"
                         style={{
                           fontWeight: 700,
                           fontSize: 14,

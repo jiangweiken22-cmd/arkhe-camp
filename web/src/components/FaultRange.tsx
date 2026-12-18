@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { TrackConfig } from '@/config/tracks';
+import { getLocalizedRangeView } from '@/data/contentRegistry';
 import { useI18n } from '@/i18n';
 import { runBuildExam, runPromptExperiment } from '@/services/d6Api';
 import type { ExamCaseItem, RangeData } from '@/types/domain';
@@ -79,11 +80,16 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
   const activeRange =
     visibleRanges.find((r) => r.id === selectedId) ?? visibleRanges[0] ?? ranges[0] ?? null;
 
+  const activeView = useMemo(
+    () => (activeRange ? getLocalizedRangeView(activeRange, isEn) : null),
+    [activeRange, isEn],
+  );
+
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [observedOutput, setObservedOutput] = useState<string | null>(null);
   const [observedWarnings, setObservedWarnings] = useState<string[]>([]);
   const [hintUnlocked, setHintUnlocked] = useState<number>(1);
-  const [patchedPrompt, setPatchedPrompt] = useState<string>(() => activeRange?.broken_prompt ?? '');
+  const [patchedPrompt, setPatchedPrompt] = useState<string>(() => activeView?.brokenPrompt ?? '');
   const [examInput, setExamInput] = useState<string>(() => activeRange?.sample_trap_input ?? '');
   const [examResult, setExamResult] = useState<{
     brokenOut: string;
@@ -93,18 +99,30 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
   } | null>(null);
   const [running, setRunning] = useState(false);
 
+  useEffect(() => {
+    if (!activeRange || !activeView) return;
+    if (
+      patchedPrompt === activeRange.broken_prompt ||
+      patchedPrompt === activeRange.broken_prompt_en
+    ) {
+      setPatchedPrompt(activeView.brokenPrompt);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isEn, activeRange?.id]);
+
   const handleSelectRange = (r: RangeData) => {
+    const rView = getLocalizedRangeView(r, isEn);
     setSelectedId(r.id);
     setStep(1);
     setObservedOutput(null);
     setObservedWarnings([]);
     setHintUnlocked(1);
-    setPatchedPrompt(r.broken_prompt);
+    setPatchedPrompt(rView.brokenPrompt);
     setExamInput(r.sample_trap_input);
     setExamResult(null);
   };
 
-  if (!activeRange) {
+  if (!activeRange || !activeView) {
     return (
       <div className="section-card">
         <p className="small muted">
@@ -196,12 +214,15 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
       '',
       `## ${isEn ? 'Cleared Fault Ranges' : '已通关故障靶场'}`,
       ...(clearedList.length > 0
-        ? clearedList.map((r, i) => `${i + 1}. [PASS] ${r.title} (${r.id}) — ${r.symptom}`)
+        ? clearedList.map((r, i) => {
+            const rv = getLocalizedRangeView(r, isEn);
+            return `${i + 1}. [PASS] ${rv.title} (${r.id}) — ${rv.symptom}`;
+          })
         : [isEn ? '- No ranges cleared yet; pass at least 1 range exam to stamp this pass.' : '- 尚未通关靶场，完成至少 1 座靶场考卷验收后将自动盖章。']),
       '',
-      `## ${isEn ? 'Full 24-Range Checklist' : '全量靶场清单'}`,
+      `## ${isEn ? `Full ${ranges.length}-Range Checklist` : '全量靶场清单'}`,
       ...ranges.map(
-        (r) => `- [${passedIds.includes(r.id) ? 'x' : ' '}] ${r.title} (${r.id})`,
+        (r) => `- [${passedIds.includes(r.id) ? 'x' : ' '}] ${getLocalizedRangeView(r, isEn).title} (${r.id})`,
       ),
     ].join('\n');
 
@@ -287,7 +308,7 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
               data-testid={`range-select-${r.id}`}
             >
               {passed ? <IconCheck size={14} /> : <IconTarget size={14} />}
-              {r.title}
+              {getLocalizedRangeView(r, isEn).title}
             </button>
           );
         })}
@@ -296,12 +317,24 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
       <article className="section-card" data-testid="fault-range-card">
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
           <div>
-            <h2 className="h2">{activeRange.title}</h2>
-            <p className="small muted">{activeRange.summary}</p>
+            <h2 className="h2" data-testid="fault-range-title">{activeView.title}</h2>
+            <p className="small muted" data-testid="fault-range-summary">{activeView.summary}</p>
+            {activeView.bodyEn && (
+              <p className="xs muted" style={{ marginTop: 6 }} data-testid="fault-range-body-en">
+                {activeView.bodyEn}
+              </p>
+            )}
+            {activeView.keyPointsEn.length > 0 && (
+              <ul className="xs muted" style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+                {activeView.keyPointsEn.map((kp, idx) => (
+                  <li key={idx}>{kp}</li>
+                ))}
+              </ul>
+            )}
           </div>
           <span className="chip chip-caution">
             {tr('故障现象：', 'Symptom: ')}
-            {activeRange.symptom}
+            {activeView.symptom}
           </span>
         </header>
 
@@ -323,7 +356,7 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
           </div>
           <div className="xs muted">
             {tr('初始故障提示词：', 'Broken Prompt: ')}
-            {activeRange.broken_prompt}
+            {activeView.brokenPrompt}
           </div>
           <div className="xs">
             {tr('陷阱测试输入：', 'Trap Input: ')}「{activeRange.sample_trap_input}」
@@ -350,20 +383,20 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
             <button
               type="button"
               className="btn btn-outline btn-sm"
-              disabled={hintUnlocked >= activeRange.hints.length}
+              disabled={hintUnlocked >= activeView.hints.length}
               onClick={() => {
-                setHintUnlocked((n) => Math.min(activeRange.hints.length, n + 1));
+                setHintUnlocked((n) => Math.min(activeView.hints.length, n + 1));
                 setStep((s) => (s < 3 ? 3 : s));
               }}
               data-testid="range-next-hint-btn"
             >
-              {hintUnlocked < activeRange.hints.length
+              {hintUnlocked < activeView.hints.length
                 ? tr(`展开第 ${hintUnlocked + 1} 步提示`, `Reveal Hint ${hintUnlocked + 1}`)
                 : tr('已展开全部诊断提示', 'All Hints Revealed')}
             </button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {activeRange.hints.slice(0, hintUnlocked).map((h, i) => (
+            {activeView.hints.slice(0, hintUnlocked).map((h, i) => (
               <div key={i} className="bubble bubble-ai">
                 {h}
               </div>
@@ -402,7 +435,7 @@ export const FaultRange: React.FC<FaultRangeProps> = ({
           </label>
           <div className="xs muted">
             {tr('过关标准：', 'Pass Rule: ')}
-            {activeRange.pass_rule}
+            {activeView.passRule}
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button

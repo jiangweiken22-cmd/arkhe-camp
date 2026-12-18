@@ -102,6 +102,8 @@ export interface WorkbenchPageProps {
   onHintLevelChange: (lvl: 0 | 1 | 2 | 3) => void;
   onToggleVerifyCard: (card: KnowledgeCardData) => void;
   onRaiseHand: (note: string) => void;
+  requestedCardId?: string | null;
+  onRequestedCardConsumed?: () => void;
   onUpgradeTrack: () => void;
   onTriggerLoopback?: (station: StationNumber, reason: string) => void;
 }
@@ -154,6 +156,8 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
   onHintLevelChange,
   onToggleVerifyCard,
   onRaiseHand,
+  requestedCardId = null,
+  onRequestedCardConsumed,
   onUpgradeTrack,
   onTriggerLoopback,
 }) => {
@@ -567,6 +571,8 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       onRaiseHand={onRaiseHand}
       prefillQuestion={prefillQuestion}
       onPrefillConsumed={() => setPrefillQuestion(null)}
+      externalFocusCardId={requestedCardId}
+      onExternalFocusCardConsumed={onRequestedCardConsumed}
     />
   );
 

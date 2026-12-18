@@ -1394,8 +1394,8 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {lectures.slice(0, 6).map((lec) => (
                   <div key={lec.id} className="ai-lab-subbox">
-                    <strong className="small">{lec.title}</strong>
-                    <div className="xs muted">{lec.summary}</div>
+                    <strong className="small">{isEn && lec.title_en ? lec.title_en : lec.title}</strong>
+                    <div className="xs muted">{isEn && lec.summary_en ? lec.summary_en : lec.summary}</div>
                   </div>
                 ))}
               </div>
@@ -1403,20 +1403,20 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
 
             <div className="section-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3 className="h3">坏 AI 挑错故障靶场（{ranges.length} 关）</h3>
+                <h3 className="h3">{tr(`坏 AI 挑错故障靶场（${ranges.length} 关）`, `AI Fault Debugging Ranges (${ranges.length})`)}</h3>
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
                   onClick={() => onOpenBuildBench('range')}
                 >
-                  进入靶场排错
+                  {tr('进入靶场排错', 'Open Ranges')}
                 </button>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {ranges.slice(0, 6).map((rg) => (
                   <div key={rg.id} className="ai-lab-subbox">
-                    <strong className="small">{rg.title}</strong>
-                    <div className="xs muted">{rg.summary}</div>
+                    <strong className="small">{isEn && rg.title_en ? rg.title_en : rg.title}</strong>
+                    <div className="xs muted">{isEn && rg.summary_en ? rg.summary_en : rg.summary}</div>
                   </div>
                 ))}
               </div>
@@ -1425,12 +1425,17 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
 
           {trackAiCards.length > 0 && (
             <div className="section-card">
-              <h3 className="h3">当前档位 AI 核心知识卡总览（{trackAiCards.length} 张）</h3>
+              <h3 className="h3">
+                {tr(
+                  `当前档位 AI 核心知识卡总览（${trackAiCards.length} 张）`,
+                  `AI Core Knowledge Cards (${trackAiCards.length})`,
+                )}
+              </h3>
               <div className="frontier-vision-cards-row">
                 {trackAiCards.slice(0, 12).map((c) => (
                   <div key={c.id} className="ai-lab-subbox">
-                    <strong className="xs">{c.title}</strong>
-                    <div className="xs muted">{c.summary}</div>
+                    <strong className="xs">{isEn && c.title_en ? c.title_en : c.title}</strong>
+                    <div className="xs muted">{isEn && c.summary_en ? c.summary_en : c.summary}</div>
                   </div>
                 ))}
               </div>

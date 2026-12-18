@@ -368,17 +368,29 @@ function normalizeLecturePayload(
     return {
       act_no: typeof a.act_no === 'number' ? a.act_no : idx + 1,
       title: String(a.title || `第 ${idx + 1} 幕`),
+      title_en: typeof a.title_en === 'string' && a.title_en.trim() ? a.title_en : undefined,
       narration: String(a.narration || a.explain_md || ''),
+      narration_en: typeof a.narration_en === 'string' && a.narration_en.trim() ? a.narration_en : undefined,
       classmate_question: String(a.classmate_question || a.lead || '这一步具体该怎么动手试呢？'),
+      classmate_question_en:
+        typeof a.classmate_question_en === 'string' && a.classmate_question_en.trim()
+          ? a.classmate_question_en
+          : undefined,
       classmate_answer: a.classmate_answer
         ? String(a.classmate_answer)
         : diagramHint || undefined,
+      classmate_answer_en:
+        typeof a.classmate_answer_en === 'string' && a.classmate_answer_en.trim()
+          ? a.classmate_answer_en
+          : undefined,
       do_step: {
         label: String(rawDo.label || (rawDo.tool ? `去${rawDo.tool}动手试` : '去造物台动手试')),
         target_zone: (rawDo.target_zone as 'prompt' | 'compare' | 'prototype' | 'exam' | 'tools') || mapCanonicalToolToZone(rawDo.tool),
         instruction: String(rawDo.instruction || ''),
       },
+      do_step_en: typeof a.do_step_en === 'string' && a.do_step_en.trim() ? a.do_step_en : undefined,
       check: checkStr,
+      check_en: typeof a.check_en === 'string' && a.check_en.trim() ? a.check_en : undefined,
       diagram_steps: diagramSteps.length > 0 ? diagramSteps : ['理解现象', '动手修改', '考卷核验'],
     };
   });
@@ -388,7 +400,22 @@ function normalizeLecturePayload(
     version: String(rec.version || rawPayload.version || '0.1.0'),
     status: String(rec.status || rawPayload.status || 'draft') as ContentStatus,
     title: String(rawPayload.title || rec.title || contentId),
+    title_en:
+      typeof rawPayload.title_en === 'string' && rawPayload.title_en.trim()
+        ? rawPayload.title_en
+        : undefined,
     summary: String(rawPayload.summary || rec.summary || ''),
+    summary_en:
+      typeof rawPayload.summary_en === 'string' && rawPayload.summary_en.trim()
+        ? rawPayload.summary_en
+        : undefined,
+    body_en:
+      typeof rawPayload.body_en === 'string' && rawPayload.body_en.trim()
+        ? rawPayload.body_en
+        : undefined,
+    key_points_en: Array.isArray(rawPayload.key_points_en)
+      ? (rawPayload.key_points_en as string[])
+      : undefined,
     tracks: Array.isArray(rawPayload.tracks) ? (rawPayload.tracks as Track[]) : rawTracks,
     related_cards: Array.isArray(rawPayload.related_cards) ? (rawPayload.related_cards as string[]) : [],
     acts,
@@ -432,13 +459,40 @@ function normalizeRangePayload(
     version: String(rec.version || rawPayload.version || '0.1.0'),
     status: String(rec.status || rawPayload.status || 'draft') as ContentStatus,
     title: String(rawPayload.title || rec.title || contentId),
+    title_en:
+      typeof rawPayload.title_en === 'string' && rawPayload.title_en.trim()
+        ? rawPayload.title_en
+        : undefined,
     summary: String(rawPayload.summary || rec.summary || ''),
+    summary_en:
+      typeof rawPayload.summary_en === 'string' && rawPayload.summary_en.trim()
+        ? rawPayload.summary_en
+        : undefined,
+    body_en:
+      typeof rawPayload.body_en === 'string' && rawPayload.body_en.trim()
+        ? rawPayload.body_en
+        : undefined,
+    key_points_en: Array.isArray(rawPayload.key_points_en)
+      ? (rawPayload.key_points_en as string[])
+      : undefined,
     tracks: Array.isArray(rawPayload.tracks) ? (rawPayload.tracks as Track[]) : rawTracks,
     broken_prompt: String(rawPayload.broken_prompt || ''),
+    broken_prompt_en:
+      typeof rawPayload.broken_prompt_en === 'string' && rawPayload.broken_prompt_en.trim()
+        ? rawPayload.broken_prompt_en
+        : undefined,
     symptom: String(rawPayload.symptom || ''),
+    symptom_en:
+      typeof rawPayload.symptom_en === 'string' && rawPayload.symptom_en.trim()
+        ? rawPayload.symptom_en
+        : undefined,
     hint_ladder_id: String(rawPayload.hint_ladder_id || 'hints-s3-senior'),
     hints,
     pass_rule: String(rawPayload.pass_rule || ''),
+    pass_rule_en:
+      typeof rawPayload.pass_rule_en === 'string' && rawPayload.pass_rule_en.trim()
+        ? rawPayload.pass_rule_en
+        : undefined,
     sample_trap_input: sampleTrap,
     expected_fix_keywords: expectedKws,
     sample_exam_cases: sampleCases,
@@ -472,7 +526,15 @@ function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
           updated_at: String(rawPayload.updated_at || formatShortTime(String(rec.updated || '')) || '2026-12-13'),
           authors: Array.isArray(rec.authors) ? (rec.authors as string[]) : ['教研团队'],
           title: String(rawPayload.title || rec.title || contentId),
+          title_en:
+            typeof rawPayload.title_en === 'string' && rawPayload.title_en.trim()
+              ? rawPayload.title_en
+              : undefined,
           summary: String(rawPayload.summary || rec.summary || ''),
+          summary_en:
+            typeof rawPayload.summary_en === 'string' && rawPayload.summary_en.trim()
+              ? rawPayload.summary_en
+              : undefined,
           domain,
           strand,
           stations: stations.length > 0 ? stations : ([2] as StationNumber[]),
@@ -480,10 +542,29 @@ function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
           difficulty: (rawPayload.difficulty || rec.difficulty || 'core') as 'intro' | 'core' | 'advanced',
           read_minutes: Number(rawPayload.read_minutes || 2),
           body_md: String(rawPayload.body_md || ''),
+          body_en:
+            typeof rawPayload.body_en === 'string' && rawPayload.body_en.trim()
+              ? rawPayload.body_en
+              : undefined,
           key_points: Array.isArray(rawPayload.key_points) ? (rawPayload.key_points as string[]) : [],
+          key_points_en: Array.isArray(rawPayload.key_points_en)
+            ? (rawPayload.key_points_en as string[])
+            : undefined,
           do_it: (rawPayload.do_it as ContentItemWrapper['payload'] | null) ?? null,
+          do_it_en:
+            rawPayload.do_it_en && typeof rawPayload.do_it_en === 'object'
+              ? (rawPayload.do_it_en as { text: string; produces?: string; tool?: string | null })
+              : null,
           check_it: (rawPayload.check_it as ContentItemWrapper['payload'] | null) ?? null,
+          check_it_en:
+            rawPayload.check_it_en && typeof rawPayload.check_it_en === 'object'
+              ? (rawPayload.check_it_en as { text: string; pass_signal?: string })
+              : null,
           example: rawPayload.example as { bad: string; good: string } | undefined,
+          example_en:
+            rawPayload.example_en && typeof rawPayload.example_en === 'object'
+              ? (rawPayload.example_en as { bad: string; good: string })
+              : undefined,
           related_cards: rawPayload.related_cards as string[] | undefined,
           stuck_point_ids: rawPayload.stuck_point_ids as string[] | undefined,
         }
@@ -503,7 +584,15 @@ function mapPbContentItem(rec: Record<string, unknown>): ContentItemWrapper {
     content_type: contentType,
     status: String(rec.status || 'draft') as ContentStatus,
     title: String(rec.title || rawPayload.title || contentId),
+    title_en:
+      typeof rawPayload.title_en === 'string' && rawPayload.title_en.trim()
+        ? rawPayload.title_en
+        : undefined,
     summary: String(rec.summary || rawPayload.summary || ''),
+    summary_en:
+      typeof rawPayload.summary_en === 'string' && rawPayload.summary_en.trim()
+        ? rawPayload.summary_en
+        : undefined,
     stations,
     tracks: rawTracks,
     domain,

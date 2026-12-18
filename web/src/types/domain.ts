@@ -556,6 +556,13 @@ export interface ReflectionCardEntry {
   next_step: string;
 }
 
+export interface CoursePathProgressState {
+  completedLessonIds: string[];
+  checkedStepIds: string[];
+  quizScores: Record<string, number>;
+  updatedAt: string;
+}
+
 export interface LearningProgressState {
   solvedIds: string[];
   labsVisited: string[];
@@ -568,21 +575,28 @@ export interface LearningProgressState {
     two_min_walkthrough: boolean;
     three_weeks_streak: boolean;
   };
+  coursePathProgress?: CoursePathProgressState;
   updatedAt: string;
 }
 
 export interface LectureAct {
   act_no: number;
   title: string;
+  title_en?: string;
   narration: string;
+  narration_en?: string;
   classmate_question: string;
+  classmate_question_en?: string;
   classmate_answer?: string;
+  classmate_answer_en?: string;
   do_step: {
     label: string;
     target_zone: 'prompt' | 'compare' | 'prototype' | 'exam' | 'tools';
     instruction: string;
   };
+  do_step_en?: string;
   check: string;
+  check_en?: string;
   diagram_steps: string[];
 }
 
@@ -592,7 +606,11 @@ export interface LectureData {
   version: string;
   status: ContentStatus;
   title: string;
+  title_en?: string;
   summary: string;
+  summary_en?: string;
+  body_en?: string;
+  key_points_en?: string[];
   tracks: Track[];
   related_cards: string[];
   acts: LectureAct[];
@@ -606,13 +624,20 @@ export interface RangeData {
   version: string;
   status: ContentStatus;
   title: string;
+  title_en?: string;
   summary: string;
+  summary_en?: string;
+  body_en?: string;
+  key_points_en?: string[];
   tracks: Track[];
   broken_prompt: string;
+  broken_prompt_en?: string;
   symptom: string;
+  symptom_en?: string;
   hint_ladder_id: string;
   hints: string[];
   pass_rule: string;
+  pass_rule_en?: string;
   sample_trap_input: string;
   expected_fix_keywords?: string[];
   sample_exam_cases?: Array<{
@@ -688,7 +713,9 @@ export interface KnowledgeCardData {
   updated_at: string;
   authors: string[];
   title: string;
+  title_en?: string;
   summary: string;
+  summary_en?: string;
   domain: Domain;
   strand: Strand;
   stations: StationNumber[];
@@ -696,10 +723,22 @@ export interface KnowledgeCardData {
   difficulty: 'intro' | 'core' | 'advanced';
   read_minutes: number;
   body_md: string;
+  body_en?: string;
   key_points: string[];
+  key_points_en?: string[];
   do_it?: CardDoIt | null;
+  do_it_en?: {
+    text: string;
+    produces?: string;
+    tool?: string | null;
+  } | null;
   check_it?: CardCheckIt | null;
+  check_it_en?: {
+    text: string;
+    pass_signal?: string;
+  } | null;
   example?: { bad: string; good: string };
+  example_en?: { bad: string; good: string };
   related_cards?: string[];
   stuck_point_ids?: string[];
 }
@@ -730,7 +769,12 @@ export interface TemplateData {
   station: StationNumber;
   track: Track;
   title: string;
+  title_en?: string;
+  summary_en?: string;
   intro: string;
+  intro_en?: string;
+  body_en?: string;
+  key_points_en?: string[];
   sections: TemplateFieldDef[];
   submit_rule: {
     required_section_ids: string[];
@@ -830,7 +874,9 @@ export interface ContentItemWrapper {
   content_type: D6ContentType;
   status: ContentStatus;
   title: string;
+  title_en?: string;
   summary: string;
+  summary_en?: string;
   stations: StationNumber[];
   tracks: Track[];
   domain?: Domain;

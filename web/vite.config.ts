@@ -74,6 +74,9 @@ export default defineConfig(({ mode }) => {
             if (id.includes('node_modules/pocketbase')) {
               return 'vendor-pb';
             }
+            if (id.includes('node_modules/@excalidraw/excalidraw/dist/prod/index')) {
+              return 'vendor-excalidraw';
+            }
             return undefined;
           },
         },

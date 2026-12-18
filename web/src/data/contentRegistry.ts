@@ -24,6 +24,98 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   vision: '愿景与格局',
 };
 
+export const DOMAIN_LABELS_EN: Record<Domain, string> = {
+  ai: 'AI Literacy',
+  ai_tools: 'AI Tools',
+  business: 'Business Model',
+  market: 'Market & Users',
+  strategy: 'Strategy',
+  people: 'Interviews & Empathy',
+  business_plan: 'Business Plan',
+  aesthetics: 'Design & Craft',
+  vision: 'Frontier Vision',
+};
+
+export function getLocalizedDomainLabel(domain: Domain, isEn: boolean): string {
+  return isEn ? (DOMAIN_LABELS_EN[domain] ?? 'Knowledge Card') : (DOMAIN_LABELS[domain] ?? '知识卡');
+}
+
+export function pickBilingualText(isEn: boolean, zh?: string | null, en?: string | null): string {
+  if (isEn && typeof en === 'string' && en.trim()) return en;
+  return zh || '';
+}
+
+export function getLocalizedCardView(card: KnowledgeCardData, isEn: boolean) {
+  return {
+    title: pickBilingualText(isEn, card.title, card.title_en),
+    summary: pickBilingualText(isEn, card.summary, card.summary_en),
+    body: pickBilingualText(isEn, card.body_md, card.body_en),
+    keyPoints:
+      isEn && Array.isArray(card.key_points_en) && card.key_points_en.length > 0
+        ? card.key_points_en
+        : card.key_points ?? [],
+    doItText: pickBilingualText(isEn, card.do_it?.text, card.do_it_en?.text),
+    doItProduces: pickBilingualText(isEn, card.do_it?.produces, card.do_it_en?.produces),
+    doItTool: isEn && card.do_it_en?.tool ? card.do_it_en.tool : card.do_it?.tool ?? null,
+    checkItText: pickBilingualText(isEn, card.check_it?.text, card.check_it_en?.text),
+    checkItPassSignal: pickBilingualText(
+      isEn,
+      card.check_it?.pass_signal,
+      card.check_it_en?.pass_signal,
+    ),
+    example:
+      isEn && card.example_en?.bad && card.example_en?.good ? card.example_en : card.example,
+  };
+}
+
+export function getLocalizedLectureView(lec: LectureData, isEn: boolean) {
+  return {
+    title: pickBilingualText(isEn, lec.title, lec.title_en),
+    summary: pickBilingualText(isEn, lec.summary, lec.summary_en),
+    bodyEn: isEn ? lec.body_en : undefined,
+    keyPointsEn: isEn && Array.isArray(lec.key_points_en) ? lec.key_points_en : [],
+    acts: lec.acts.map((act) => ({
+      ...act,
+      displayTitle: pickBilingualText(isEn, act.title, act.title_en),
+      displayNarration: pickBilingualText(isEn, act.narration, act.narration_en),
+      displayQuestion: pickBilingualText(isEn, act.classmate_question, act.classmate_question_en),
+      displayAnswer: pickBilingualText(isEn, act.classmate_answer, act.classmate_answer_en),
+      displayDoInstruction: pickBilingualText(isEn, act.do_step.instruction, act.do_step_en),
+      displayCheck: pickBilingualText(isEn, act.check, act.check_en),
+    })),
+  };
+}
+
+export function getLocalizedRangeView(rng: RangeData, isEn: boolean) {
+  const localizedHints = isEn
+    ? [
+        `L1 Spot the Symptom: Observe the failure output above against "${pickBilingualText(true, rng.symptom, rng.symptom_en)}" and pinpoint which line caused it.`,
+        `L2 Inspect Constraints: Check what boundary rules, citation checks, or fallback clauses are missing from the broken prompt.`,
+        `L3 Patch the Prompt: Rewrite the prompt in your own words to satisfy "${pickBilingualText(true, rng.pass_rule, rng.pass_rule_en)}".`,
+        `L4 Verify via Exam: Click "Run /build/exam to Pass" to confirm the old prompt fails and your patched prompt passes.`,
+      ]
+    : rng.hints;
+  return {
+    title: pickBilingualText(isEn, rng.title, rng.title_en),
+    summary: pickBilingualText(isEn, rng.summary, rng.summary_en),
+    bodyEn: isEn ? rng.body_en : undefined,
+    keyPointsEn: isEn && Array.isArray(rng.key_points_en) ? rng.key_points_en : [],
+    brokenPrompt: pickBilingualText(isEn, rng.broken_prompt, rng.broken_prompt_en),
+    symptom: pickBilingualText(isEn, rng.symptom, rng.symptom_en),
+    passRule: pickBilingualText(isEn, rng.pass_rule, rng.pass_rule_en),
+    hints: localizedHints,
+  };
+}
+
+export function getLocalizedTemplateView(tpl: TemplateData, isEn: boolean) {
+  return {
+    title: pickBilingualText(isEn, tpl.title, tpl.title_en),
+    intro: pickBilingualText(isEn, tpl.intro, tpl.intro_en || tpl.summary_en),
+    bodyEn: isEn ? tpl.body_en : undefined,
+    keyPointsEn: isEn && Array.isArray(tpl.key_points_en) ? tpl.key_points_en : [],
+  };
+}
+
 export const PORTFOLIO_DOMAINS_ORDER: Domain[] = [
   'market',
   'people',
@@ -56,6 +148,8 @@ function pick<T extends { id: string }>(type: D6ContentType, id: string): T {
 type RawContent = ContentItemWrapper['payload'] & {
   authors?: string[];
   updated_at?: string;
+  title_en?: string;
+  summary_en?: string;
 };
 
 function toWrapper(obj: RawContent): ContentItemWrapper {
@@ -63,6 +157,9 @@ function toWrapper(obj: RawContent): ContentItemWrapper {
     id: obj.id,
     content_type: obj.type as D6ContentType,
     status: obj.status,
+    title_en: typeof obj.title_en === 'string' && obj.title_en.trim() ? obj.title_en : undefined,
+    summary_en:
+      typeof obj.summary_en === 'string' && obj.summary_en.trim() ? obj.summary_en : undefined,
     authors: obj.authors ?? ['opus5.5'],
     updated_at: obj.updated_at ?? '2026-12-14',
     payload: obj,
@@ -256,21 +353,21 @@ export function getPublishedRanges(items: ContentItemWrapper[], track: Track): R
     .map((i) => i.payload as RangeData);
 }
 
-export function getContentTypeLabel(type: D6ContentType): string {
+export function getContentTypeLabel(type: D6ContentType, isEn = false): string {
   switch (type) {
     case 'card':
-      return '知识卡';
+      return isEn ? 'Card' : '知识卡';
     case 'rubric':
-      return '量规';
+      return isEn ? 'Rubric' : '量规';
     case 'template':
-      return '模板';
+      return isEn ? 'Template' : '模板';
     case 'hints':
-      return '提示阶梯';
+      return isEn ? 'Hints' : '提示阶梯';
     case 'role':
-      return '角色卡';
+      return isEn ? 'Role' : '角色卡';
     case 'lecture':
-      return '互动讲堂';
+      return isEn ? 'Lecture' : '互动讲堂';
     case 'range':
-      return '故障靶场';
+      return isEn ? 'Range' : '故障靶场';
   }
 }

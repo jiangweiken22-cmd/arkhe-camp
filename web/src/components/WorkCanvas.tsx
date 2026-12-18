@@ -7,7 +7,7 @@ import {
 } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { useI18n } from '@/i18n';
-import { getRubricById } from '@/data/contentRegistry';
+import { getLocalizedTemplateView, getRubricById } from '@/data/contentRegistry';
 import { assertEvidenceTypeAllowed } from '@/services/pb';
 import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
 import { redactPiiObject, scanPiiObject } from '@/utils/piiScanner';
@@ -177,7 +177,8 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   onOpenBuildBench,
   loadedVisionCards = [],
 }) => {
-  const { tr, locale } = useI18n();
+  const { tr, locale, isEn } = useI18n();
+  const tplView = useMemo(() => getLocalizedTemplateView(template, isEn), [template, isEn]);
   const activeSub =
     submissions.find((s) => s.id === activeSubmissionId) ?? submissions[submissions.length - 1];
 
@@ -374,9 +375,12 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         <div className="paper-sheet" data-testid="station-template-preview">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <span className="chip">第 0{template.station} 站 · {trackConfig.label}</span>
-              <h2 className="h2" style={{ marginTop: 6 }}>{template.title}</h2>
-              <p className="small muted">{template.intro}</p>
+              <span className="chip">
+                {tr(`第 0${template.station} 站`, `Station 0${template.station}`)} · {trackConfig.label}
+              </span>
+              <h2 className="h2" style={{ marginTop: 6 }}>{tplView.title}</h2>
+              <p className="small muted">{tplView.intro}</p>
+              {tplView.bodyEn && <p className="xs muted" style={{ marginTop: 4 }}>{tplView.bodyEn}</p>}
             </div>
             <button
               type="button"
@@ -384,7 +388,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
               onClick={onCreateNewVersion}
               data-testid="create-v1-btn"
             >
-              新建 v1 作品
+              {tr('新建 v1 作品', 'Start Draft v1')}
             </button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
@@ -1197,14 +1201,23 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         <header className="sheet-header">
           <div>
             <div className="xs muted num">
-              第 {String(template.station).padStart(2, '0')} 站 · {trackConfig.copy.mode_name}
+              {tr(
+                `第 ${String(template.station).padStart(2, '0')} 站`,
+                `Station ${String(template.station).padStart(2, '0')}`,
+              )}{' '}
+              · {trackConfig.copy.mode_name}
             </div>
-            <h1 className="h1" style={{ marginTop: 4 }}>
-              {template.title}
+            <h1 className="h1" style={{ marginTop: 4 }} data-testid="canvas-template-title">
+              {tplView.title}
             </h1>
-            <p className="small muted" style={{ marginTop: 4 }}>
-              {template.intro}
+            <p className="small muted" style={{ marginTop: 4 }} data-testid="canvas-template-intro">
+              {tplView.intro}
             </p>
+            {tplView.bodyEn && (
+              <p className="xs muted" style={{ marginTop: 4 }} data-testid="canvas-template-body-en">
+                {tplView.bodyEn}
+              </p>
+            )}
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>

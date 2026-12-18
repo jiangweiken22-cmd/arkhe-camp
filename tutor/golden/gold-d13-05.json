@@ -13,7 +13,7 @@
   "track": "junior",
   "title": "D13 A轨 G3/G4 25分钟专注块与三问复盘点拨（硬门禁：零成人黑话 + 命中学习语料）",
   "setup": {
-    "audience_mode": "explorer",
+    "audience_mode": "track_a",
     "work_snapshot": {
       "problem": "做小样时总是分心，做完也不知道怎么复盘"
     },

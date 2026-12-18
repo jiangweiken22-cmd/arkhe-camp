@@ -1,12 +1,12 @@
 **English / 总览** | [简体中文](./README.zh-CN.md)
 
-# 源点少年 · ArkheCamp 少年创业者双核成长工作台
+# ArkheCamp · Dual-Core Bilingual Project & Collaboration Studio
 
-面向 **9–15 岁**少年创业者（及成年学习者体验）的 **「AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证」1:1 双核并列**全栈项目工作台（分 **junior 9–12 岁探险模式** 与 **senior 13+ 工作室模式**），与 Arkhe-OS 完全独立（独立仓库、独立服务、独立数据库、零接口耦合）。全产品严格遵循**不做 TTS 语音朗读**（保留语音转文字 ASR 与拍照上传）、**陪练与分身记录永不当真人证据**、**不替孩子代写**与**孩子视角零红色/零卡住分**四大铁律。
+A full-stack, bilingual (**Chinese / English**) project-based learning studio for ages **9–15 and 18+ adult builders**, pairing **AI Fundamentals & Vibe Coding** 1:1 with **Business Logic & Real-World User Validation**. Built around four strict guardrails: **zero AI text-to-speech (TTS)** (voice-to-text ASR and sketch upload stay enabled), **AI practice transcripts never count as real-world evidence**, **no ghostwriting**, and **zero red warning badges on learner screens**.
 
-- **双核教学体系（D11 v0.3 双核并列升级）**：将 **核心一（AI 基础原理 · Vibe Coding 工程修炼 · 20 大全球前沿视野）** 与 **核心二（商业底层逻辑 · 真人市场实证 · 商业假设画布）** 1:1 对称并列；前台新增按需懒加载的一级主导航 **`AI 原理与前沿馆`（4 大本地真实算法交互实验 + 20 个前沿 AI 领域 + 5 阶 Vibe Coding 路线图）**、全六站双核并轨看板、导师面板双核筛选胶囊、造物台 Spec-First 5 行微规格引导器 + 反黑盒代码透视镜 & 3 选 1 预测挑战，以及《个人创刊号》双核能力总账本
-- **教学资产与语料基线**：内置 `250/250` 份 1:1 双核结构化内容（143 知识卡 / 38 讲堂 / 24 靶场 / 12 模板 / 12 量规 / 12 提示阶梯 / 9 角色）+ `136` 条八支柱双核教研·经管·AI 语料库，交叉引用 100% 闭合、磁盘态 100% `reviewed`；主入口打包受 `< 250 kB` 硬门禁约束（全 chunk `<= 500 kB`，由 D11 E2E 实测断言）
-- **视觉与核心体验**：Editorial Warm Craft Studio v2 暖纸赤陶美学（深青墨 AI 核心徽章 × 赤陶暖琥珀商业核心徽章）、第 ⑤ 站双档交互式商业模式假设画布（BMC Studio）、运行时混合 RAG 导师溯源微卡片与 `rsi-reflexion-dspy@0.2.0` Human-in-the-Loop 全源 RSI 进化台
+- **306 Bilingual Teaching Assets & 40-Lesson Course Paths**: Ships with `306/306` structured Chinese/English assets (`191` knowledge cards, `42` interactive lectures, `28` AI fault-debugging ranges, `12` templates, `12` rubrics, `12` Socratic hint ladders, `9` practice roles), a **40-lesson three-track linear curriculum** (**Track A Ages 9–11 Explorer**, **Track B Ages 12–15 Builder**, **Adult Studio 18+**) with 3-question mastery quizzes and direct lab links, `150` eight-pillar corpus anchors, and `264` golden evaluation cases. Switching to `EN` in the top bar renders authentic English titles, summaries, and lesson bodies directly.
+- **Live Multiplayer Whiteboard & 2–4 Person Team Rooms**: Lazy-loaded **Excalidraw + Yjs CRDT** shared canvas with live teammate cursors, one-click sketch handoff to the Build Bench, 6-character team invite codes (2–4 members), real-time chat & voice notes, and peer-to-peer **WebRTC voice call & screen sharing**.
+- **AI Labs, Code X-Ray & Real-World Evidence**: Top-level `AI Core & Frontier` hub (4 interactive algorithm labs + 20 frontier domains), sandboxed single-file prototype builder with anti-black-box Code X-Ray, 72-hour one-time QR respondent receipts (`/receipt/:token`), 1v1 grounded user twins, consumer sandbox calibration, and 12-month multi-currency cashflow modeling. Main bundle stays strictly `< 250 kB` with independent async chunks for `CoursePathPage` and Excalidraw.
 
 ---
 
@@ -24,7 +24,7 @@
 cp .env.example .env
 
 # 2. 单命令拉起 PocketBase(8090) + 导师服务 tutor/(8787) + 前台 web/(5173)
-#    首次启动会自动建表（17 个集合）、严格导入 content/ 全部 250 份内容并幂等写入种子账号与项目
+#    首次启动会自动建表、严格导入 content/ 全部 306 份双语内容并幂等写入种子账号与项目
 ./server/dev-up.sh
 ```
 
@@ -90,27 +90,29 @@ ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入�
 | **D10 六维融合语料 + 混合 RAG 溯源 + RSI v2 (`0.2.0`)** | 91 条六维权威语料库（`open_tutor_systems` 15 / `ai_literacy_training` 18 / `university_ai_pedagogy` 15 / `biz_mgmt_theory` 17 / `youth_venture_cases` 12 / `agent_rsi_evolution` 14）+ 零重依赖 BM25 混合检索 + 导师回答可折叠溯源微卡片 + `rsi-reflexion-dspy@0.2.0` 全源进化台 | 导师 `explain`/`preview`/`roleplay/end` 动态召回 `retrieved_anchors`（`junior` 显示「小锦囊来源」且 100% 零成人黑话，`senior` 显示「经管与教研理论依据」）；RSI v2 自动收割 PB 真轨迹、诊断六站覆盖盲区并输出 Before/After 精准度净提升与黄金集 100% 零退化门禁；采纳草稿严格锁定 `status='draft'` & `human_gate_required=true` |
 | **D11 双核并列架构 + 四大真实算法 AI 实验室 + 反黑盒造物** | 顶栏一级主导航 `AI 原理与前沿馆`（`AiEnlightenmentHub.tsx` 按需懒加载）内置 **4 大本地真实算法交互实验**（BPE 分词与 Softmax/Top-p 温度采样、Transformer 多头自注意力聚光灯、2D 语义星空与滑窗开卷检索 RAG、System 2 慢思考与 Canvas DDPM 扩散去噪步进器）+ **20 大前沿 AI 领域画廊** + **5 阶段 Vibe Coding 修炼路线图**；全六站 `dual-core-station-banner`、导师面板双核筛选、`BuildBenchPage` Spec-First 5 行微规格 + 反黑盒代码透视镜 & 3 选 1 预测挑战 + 《个人创刊号》双核能力总账本 | `React.lazy` 独立分包确保主入口 JS 严格 `< 250 kB`、全组件 0 硬编码 `track ===` 分支、`junior` 档 100% 零成人黑话、三视口（1440/820/390）0 横向溢出与 0 Console Error；反黑盒代码透视镜支持 `POST /api/tutor/build/explain-code` 并内置真实 HTML 静态解析回退，答对预测挑战点亮「破盒架构师」印记 |
 
+| **D13 双语系统课表 + 多人互动白板** | **306 份中英双语教学资产** + **40 节三轨线性课表**（A 轨 / B 轨 / 成人，3 题过关自测 + 实验室直达）+ **150 条语料 / 264 条黄金集**；工作台内置 **Excalidraw + Yjs 多人实时白板**、2–4 人小队邀请码共编、实时聊天/短语音条与 **WebRTC 语音连麦/屏幕共享** | `CoursePathPage` 与 Excalidraw 均为独立 `React.lazy` 异步分包，主入口 JS `< 250 kB`；切 `EN` 直接渲染真实英文标题、摘要与正文；白板草图可一键送入 AI 造物台 |
+
 ---
 
-## 四、八大生产门禁一键复跑命令
+## 四、自动化生产门禁一键复跑命令
 
-全部 8 项自动化验收均可在本机一键复跑（均要求退出码 `0`）：
+全部自动化验收均可在本机一键复跑（均要求退出码 `0`）：
 
 ```bash
-# 门禁 1：数据契约 + 全量 250 份教学资产与 250 条黄金集严格审计
+# 门禁 1：数据契约 + 全量 306 份双语教学资产与 264 条黄金集严格审计
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
-# 门禁 2：全量 250 份 content/ 交叉引用闭合核验（0 悬空引用、0 自引用、0 孤岛卡、0 档位断层 + 8/8 反向故障注入自检）
+# 门禁 2：全量 306 份 content/ 交叉引用闭合核验（0 悬空引用、0 自引用、0 孤岛卡、0 档位断层 + 8/8 反向故障注入自检）
 python3 contracts/tools/verify_cross_refs.py
 
-# 门禁 3：PocketBase 0.40.6 Schema（17 集合）隔离导入与 11/11 运行时安全规则实测
+# 门禁 3：PocketBase 0.40.6 Schema 隔离导入与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4：独立导师服务类型检查 + 编译 + 250/250 黄金对话回归 + RSI v2 自迭代流水线
+# 门禁 4：独立导师服务类型检查 + 编译 + 264/264 黄金回归 + CollabHub 单测 + RSI v2 自迭代流水线
 (cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
 
-# 门禁 5：前台 TypeScript 严格检查 + Vite 生产构建（主入口 < 250 kB、全 chunk <= 500 kB、0 draft 泄漏）
+# 门禁 5：前台 TypeScript 严格检查 + Vite 生产构建（主入口 < 250 kB、CoursePath 与 Excalidraw 独立分包、0 draft 泄漏）
 (cd web && npm run typecheck && npm run build)
 
 # 门禁 6：全套后端 E2E 终验（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
@@ -132,9 +134,9 @@ node design/tools/shoot.mjs
 |---|---|
 | `contracts/` | PocketBase `0.40.6` Schema（`pb_schema.json`）、前后端共享 TS 契约与纯校验函数（`tutor-api.ts`）、内容 JSON Schema 与校验工具 |
 | `server/` | PocketBase 启动脚本（`start-pb.sh`）、全栈一键启动（`dev-up.sh`）、PB Hooks、内容导入（`import_content.py`）与种子脚本（`seed.py`） |
-| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + D6 + C.5 试卖沙盘 + D11 136 条八支柱双核语料混合 RAG 检索与 `rsi-reflexion-dspy@0.2.0` 引擎 + 250 条黄金集评测） |
-| `web/` | React 19 + Vite + TypeScript 工作台前台（Editorial UI v2、`React.lazy` 按需分包、双档交互商业画布 BMC Studio、导师台 RSI 雷达等） |
-| `content/` | 全部 250 份教研结构化内容（143 知识卡、12 模板、12 量规、12 提示阶梯、9 陪练角色、38 互动讲堂、24 故障靶场） |
+| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + WS/Yjs 协作白板房间 + 150 条八支柱语料混合 RAG 检索与 RSI v2 引擎 + 264 条黄金集评测） |
+| `web/` | React 19 + Vite + TypeScript 工作台前台（Editorial UI v2、`React.lazy` 按需分包、40 节三轨课表、Excalidraw+Yjs 白板、双档交互商业画布 BMC Studio 等） |
+| `content/` | 全部 306 份中英双语结构化教学资产（191 知识卡、42 互动讲堂、28 故障靶场、12 模板、12 量规、12 提示阶梯、9 陪练角色） |
 | `design/` | 设计令牌（`tokens.css`）、组件规范、5 份可交互静态线框（`wireframes/`）与双尺寸截图巡检脚本（`tools/shoot.mjs`） |
 | `e2e/` | 后端与全栈 Playwright 端到端自动化验证套件 |
 | `docs/` | 架构规划（`plan.md`）、教研与 RSI 调研文档、内容格式规范与全六站规格书 |
