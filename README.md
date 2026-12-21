@@ -317,7 +317,7 @@ python3 contracts/tools/scan_secrets.py
 | :--- | :--- | :--- | :--- |
 | [**ArkheOS · 源策**](https://github.com/jiangweiken22-cmd/arkhe-os) | Multi-advisor business stress testing, veto rules, shared whiteboard, voice/screen share, blind voting, and 12 multi-currency calculators | Founders, OPC solo builders, small teams, cross-border advisors | MIT |
 | [**ArkheCamp · 源点少年**](https://github.com/jiangweiken22-cmd/arkhe-camp) *(this repo)* | Hands-on AI and business learning workbench for building and testing project ideas, combining online coursework with a PhD-led human mentor team for youth camps and remote adults | Youth (`9–15`) in hybrid camps, `18+` remote adult learners, overseas AI courses, OPC founders | MIT |
-| [**ArkheCoplay · 源创**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | Indie game and micro-app publishing workflow: develop -> publish -> monthly subscription trials -> shared traffic and referral revenue -> co-creation, crowdfunding, and co-payment -> IP building -> brand co-branding -> derivative iterations and new developers | Indie game and micro-app developers, playtesters, co-creators, brand partners | Zero-GPL commercial-safe dependencies |
+| [**ArkheCoplay · 源创**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | Indie game and micro-app publishing workflow: develop -> publish -> monthly subscription trials -> shared traffic and referral revenue -> co-creation, crowdfunding, and co-payment -> IP building -> brand co-branding -> derivative iterations and new developers | Indie game and micro-app developers, playtesters, co-creators, brand partners | MIT |
 
 ---
 

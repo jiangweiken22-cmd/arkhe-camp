@@ -317,7 +317,7 @@ python3 contracts/tools/scan_secrets.py
 | :--- | :--- | :--- | :--- |
 | [**源策 · ArkheOS**](https://github.com/jiangweiken22-cmd/arkhe-os) | 多顾问商业推演、否决规则、实时白板与语音投票、12 个多币种财务测算与谈判推演工具 | 创业者、OPC 独立经营者、小团队、跨境顾问 | MIT |
 | [**源点少年 · ArkheCamp**](https://github.com/jiangweiken22-cmd/arkhe-camp) *（本仓库）* | AI 与基础商业实操教学工作台，支持用 AI 构建与打磨商业项目想法；结合线上课程与博士背景真人导师后台指导，服务线上线下 Arkhe Youth 孵化营与远程成人学习者 | 孵化营青少年学员（`9–15` 岁）、`18+` 远程成人学习者、海外双语课程、OPC 创业者 | MIT |
-| [**源创 · ArkheCoplay**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | 独立游戏与微应用作品发行流程：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者 | 独立游戏与微应用开发者、试玩用户、共创协作者、合作品牌方 | 零 GPL 商业安全依赖 |
+| [**源创 · ArkheCoplay**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | 独立游戏与微应用作品发行流程：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者 | 独立游戏与微应用开发者、试玩用户、共创协作者、合作品牌方 | MIT |
 
 ---
 
