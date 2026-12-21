@@ -84,7 +84,8 @@ def main():
         cmd = [pb_bin, "serve", f"--http=127.0.0.1:{port}", f"--dir={tmp_dir}/pb_data"]
         if HOOKS_DIR.is_dir():
             cmd.extend([f"--hooksDir={HOOKS_DIR}", "--hooksWatch=false"])
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        pb_log = open(f"{tmp_dir}/pb.log", "w", encoding="utf-8")
+        proc = subprocess.Popen(cmd, stdout=pb_log, stderr=subprocess.STDOUT, text=True)
         for _ in range(50):
             try:
                 st, _ = req(base, "GET", "/api/health")
@@ -939,6 +940,8 @@ def main():
                 proc.wait(timeout=5)
             except Exception:
                 proc.kill()
+        if "pb_log" in locals() and pb_log:
+            pb_log.close()
         shutil.rmtree(tmp_dir, ignore_errors=True)
         print(f"CLEANUP_OK: removed {tmp_dir} (exists={os.path.exists(tmp_dir)})")
 
