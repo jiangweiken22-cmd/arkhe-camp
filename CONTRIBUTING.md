@@ -1,6 +1,6 @@
 # Contributing to ArkheCamp · 源点少年
 
-Thank you for contributing to **ArkheCamp (源点少年)** — an open-source, bilingual (**English / Chinese**) workbench designed to help learners study AI fundamentals and practical business basics hands-on so they can build, test, and refine their own real business project ideas, backed by online teaching and a PhD-led real human mentor team.
+Thank you for contributing to ArkheCamp (`源点少年`), an open-source bilingual (English / Chinese) workbench that helps learners study AI fundamentals and practical business basics hands-on so they can build, test, and refine their own business project ideas, backed by online coursework and a PhD-led human mentor team.
 
 ---
 
@@ -37,7 +37,7 @@ docker compose up -d --build
 ## 3. Bilingual Asset & Documentation Guidelines
 
 - **Bilingual Parity**: New or updated teaching assets under `content/` and user-facing UI strings must provide natural, clear **English** and **Simplified Chinese** text.
-- **Plain Everyday Language**: Write documentation, lesson copy, and error hints in clear, practical everyday language. Avoid empty buzzwords, internal milestone codes, or unverified claims.
+- **Clear Technical Writing**: Write documentation, lesson copy, and error hints concisely and directly. Avoid empty buzzwords, internal milestone codes, or unverified claims.
 - **No Local Paths or Secrets**: Never commit machine-specific paths, `.env` files, or real API keys. Keep placeholders intact in `.env.example` and `deploy/.env.remote.example`.
 
 ---

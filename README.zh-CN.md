@@ -5,55 +5,55 @@
 <h1 align="center">源点少年 · ArkheCamp</h1>
 
 <p align="center">
-  <strong>学习 AI 与基础商业知识并亲自动手实践，用 AI 辅助构建与完善自己的真实商业项目 idea</strong><br />
-  在线教学 + 高规格真人后台老师（博士团队） · 主力服务线上线下结合的 Arkhe Youth 孵化营 · 同步支持远程成人教学与商业辅导
+  <strong>面向 AI 与基础商业实操学习的双语教学工作台，支持用 AI 构建、验证与打磨商业项目想法</strong><br />
+  线上互动课程 + 博士背景真人导师后台指导 · 服务线上线下结合的 Arkhe Youth 孵化营与远程成人学习者
 </p>
 
 <p align="center">
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI 状态" /></a>
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0284c7.svg" alt="Release v1.0.0" /></a>
-  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/双语视频展映-在线流式观看%20(中文%20%7C%20EN)-0f766e.svg" alt="在线双语视频展映" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/产品视频-在线播放%20(中文%20%7C%20EN)-0f766e.svg" alt="双语产品演示视频" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/前端-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
   <img src="https://img.shields.io/badge/后端-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
-  <img src="https://img.shields.io/badge/自动朗读-刻意关闭%20TTS%20(tts%3A%20false)-18181b.svg" alt="零自动 TTS" />
+  <img src="https://img.shields.io/badge/自动朗读-默认关闭%20TTS%20(tts%3A%20false)-18181b.svg" alt="关闭自动 TTS" />
   <img src="https://img.shields.io/badge/双语-中文%20%7C%20English-0ea5e9.svg" alt="中英双语" />
 </p>
 
 ---
 
-## 中英双语产品实机介绍视频
+## 产品演示视频
 
 <table>
   <tr>
-    <th width="50%">中文完整功能介绍（07:30 · 1080p 高清有声）</th>
-    <th width="50%">English Full Product Walkthrough (07:55 · 1080p HD)</th>
+    <th width="50%">中文功能演示（07:30 · 1080p）</th>
+    <th width="50%">English product walkthrough (07:55 · 1080p)</th>
   </tr>
   <tr>
     <td valign="top">
       <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh">
-        <img src="./docs/media/video-cover-zh.jpg" alt="在线观看源点少年 ArkheCamp 中文完整功能介绍" width="100%" />
+        <img src="./docs/media/video-cover-zh.jpg" alt="在线观看源点少年 ArkheCamp 中文功能演示" width="100%" />
       </a>
       <p>
-        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh"><strong>▶ 在线流式观看（支持章节跳播）</strong></a> ·
-        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4"><strong>⬇ 下载高清原片 (69 MB)</strong></a> ·
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh"><strong>在线流式观看（支持章节跳转）</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4"><strong>下载 1080p MP4 (69 MB)</strong></a> ·
         <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
       </p>
       <p>
-        <sub><strong>核心章节：</strong> <code>00:00</code> 真实痛点与博士团队真人后台老师 · <code>00:48</code> 双核并排桌面与 40 节三轨课表 · <code>01:31</code> 4 个 AI 交互实验室 · <code>02:28</code> 5 行规格造物台、代码透视镜与 26 座排错靶场 · <code>03:12</code> 苏格拉底反问与 72h 扫码回执 · <code>04:16</code> 12 人定价沙盘与商业画布 · <code>04:48</code> 协作白板、连麦房与博士导师后台 · <code>06:03</code> 远程成人四大场景与付费真人导师</sub>
+        <sub><strong>章节：</strong> <code>00:00</code> 项目定位与博士导师团队 · <code>00:48</code> 双栏工作台与 40 节三轨课表 · <code>01:31</code> 4 个浏览器 AI 原理实验室 · <code>02:28</code> 5 行规格造物台、代码透视与 26 个排错靶场 · <code>03:12</code> 引导式提问与 72h 扫码回执 · <code>04:16</code> 12 人定价沙盘与商业画布 · <code>04:48</code> 协作白板、WebRTC 房间与导师后台 · <code>06:03</code> 远程成人场景与付费导师说明</sub>
       </p>
     </td>
     <td valign="top">
       <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">
-        <img src="./docs/media/video-cover-en.jpg" alt="Watch ArkheCamp English Product Walkthrough Online" width="100%" />
+        <img src="./docs/media/video-cover-en.jpg" alt="Watch ArkheCamp English product walkthrough online" width="100%" />
       </a>
       <p>
-        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en"><strong>▶ Watch Online (Streaming + Chapter Jump)</strong></a> ·
-        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4"><strong>⬇ Download 1080p MP4 (88 MB)</strong></a> ·
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en"><strong>Watch online (streaming + chapters)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4"><strong>Download 1080p MP4 (88 MB)</strong></a> ·
         <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
       </p>
       <p>
-        <sub><strong>Chapters:</strong> <code>00:00</code> Why Courses Fall Short &amp; PhD Mentors · <code>01:08</code> Dual-Core Workbench &amp; 40 Lessons · <code>02:03</code> 4 Browser AI Labs · <code>02:52</code> 5-Line Spec Build Bench, Code X-Ray &amp; 26 Fault Ranges · <code>03:37</code> Zero Auto-TTS, Socratic Guidance &amp; 72h QR Receipts · <code>04:50</code> Pricing Sandbox &amp; Business Canvas · <code>05:26</code> Live Whiteboard, WebRTC &amp; Mentor Desk · <code>06:36</code> Remote 18+ Adult Scenarios &amp; Paid Mentor Team</sub>
+        <sub><strong>Chapters:</strong> <code>00:00</code> Overview and PhD mentor team · <code>01:08</code> Two-panel workbench and 40 lessons · <code>02:03</code> 4 browser AI labs · <code>02:52</code> 5-line spec build bench, Code X-Ray, and 26 fault ranges · <code>03:37</code> Audio rules, Socratic tutor, and 72h QR receipts · <code>04:50</code> 12-persona pricing sandbox and business canvas · <code>05:26</code> Shared whiteboard, WebRTC rooms, and Mentor Desk · <code>06:36</code> Remote 18+ adult use cases and paid mentor services</sub>
       </p>
     </td>
   </tr>
@@ -61,268 +61,266 @@
 
 ---
 
-## ArkheCamp 解决什么真问题？
+## 项目简介
 
-很多人想学 AI，也想把自己的商业想法做成靠谱的项目，可真动起手来总卡在两头：
+源点少年（ArkheCamp）是一套开源的中英双语在线实操教学工作台，帮助学习者掌握 AI 基础原理与入门商业知识，并在动手实践中借助 AI 构建、测试和完善自己的商业项目想法。
 
-1. **学 AI 只会背几句提示词**：不动手看底层机制，一碰上大模型胡说、跑偏或漏算隐性成本，立刻两眼一抹黑。
-2. **聊商业想法只会被顺着夸**：问普通聊天工具，它只会讨好迎合、直接替你代写方案，既不帮你挑毛病，也带不出能跑的原型。
-3. **不出门见真人**：坐在室内拿 AI 扮演的“礼貌顾客”当用户调研，真走上街头面对真实买家一开口就卡壳。
-4. **卡住了没人及时托底**：遇上硬骨头没人发现、没人点拨，学着学着就悄悄放弃了。
+在项目制的 AI 与商业入门学习中，常见的问题集中在四处：通用聊天工具直接替学员写完方案，学员缺少独立思考过程；把模拟对话当成真实客户调研，缺少外部买家验证；只记提示词模板而不了解采样、检索与幻觉机制；遇到卡点时无人察觉而中途放弃。ArkheCamp 通过软件侧的规则约束与后台真人导师审阅机制解决这些问题。
 
-**源点少年 · ArkheCamp** 就是为解决这些真麻烦而做的中英双语在线实操工作台。它的核心功能很实在：**帮助用户学习 AI 与基础商业知识并亲自动手实践，用 AI 辅助把自己的商业项目 idea 一步步构建并打磨扎实。**
+- **线上教学与博士背景真人导师后台指导**：导师在后台查看学员进度、对话记录与原型作品，针对卡点发送站内指导留言，或进入协作白板与语音房间现场辅导。
+- **服务线上线下结合的 Arkhe Youth 孵化营**：主要面向 9–15 岁青少年的 Arkhe Youth 孵化营（`Track A：9–11 岁` 与 `Track B：12–15 岁`），衔接线下实地观察、客户访谈与线上的 AI 实验、沙盒原型构建及导师跟进。
+- **支持成人（18+）远程在线使用**：开放 `1920–2025` 出生年份自助注册，配备 12 节成人实战课程，可远程用于成人 AI 教学与实践、AI 教育出海、OPC（一人公司）商业辅导与跨境商业咨询。
 
-- **最大特色：在线教学 + 高规格真人后台老师（博士团队）**：软件只是起点，真正帮人破局的是懂技术也懂商业的真人老师。平台背后站着**博士团队领衔的高规格真人后台老师**，随时跟进卡点、审阅作品、给出针对性指点。
-- **主力服务场景：线上线下结合的 Arkhe Youth 孵化营**：主力服务我们**线上线下结合的 Arkhe Youth 孵化营**（覆盖 9–11 岁启蒙课与 12–15 岁独立开发课），把线下营地的观察走访、小组共创与线上的 AI 实验、安全造物、真人回执和博士导师跟进无缝串在一起。
-- **外延场景：同样支持远程供成人使用**：除了孵化营，平台完全支持 **18+ 成人自助注册（出生年份 1920–2025 全面开放）与远程在线使用**，自然延伸至 **远程 AI 教学与实践**、**AI 教育出海**、**OPC（一人公司）商业辅导** 与 **跨境商业咨询服务** 四大场景。
-
-它是 **Arkhe 生态三部曲** 的第二环：
+在 Arkhe 系列项目中，ArkheCamp 处于商业推演与作品发行之间的教学实践环节：
 
 ```text
-[1] 源策 · ArkheOS      ──►  想明白：多专家商业推演、硬否决、白板语音投票与现金流止损
-        │
-        ▼
-[2] 源点少年 · ArkheCamp ──►  学懂并用起来：学 AI 与基础商业知识并动手实践，在博士团队真人导师托底下用 AI 打磨自己的商业项目 idea
-        │
-        ▼
-[3] 源创 · ArkheCoplay   ──►  发出去、做长青：开发 → 上架 → 月度订阅试玩试用 → 流量共享与流量红利 → 众创众筹众付 → IP 打造 → 跨界联名变现 → 迭代裂变与新开发者
+[1] 源策 · ArkheOS      --> 投入前风险推演：多顾问商业评估、否决规则、现金流测算与盲投表决
+        |
+        v
+[2] 源点少年 · ArkheCamp --> 学习与项目孵化：AI 原理实验、商业验证流程与博士导师后台指导
+        |
+        v
+[3] 源创 · ArkheCoplay   --> 作品发行与商业化：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者
 ```
 
 ---
 
-## 写进系统底层的四条教学守则
+## 系统设计规则
 
-1. **绝不替人代写方案**：让 AI 直接替你写作业或填商业计划，系统会干脆拒绝，改用苏格拉底式反问一步步带你理清思路，每条追问都可展开背后 **150 条经管与教研依据** 查出处。
-2. **跟 AI 聊天绝不能当真实调研证据**：演练场故意不留提交证据按钮，数据库与权限层三道硬规则直接封死——练归练，必须去问现实里的人，用 **72 小时免登录手机扫码理解力回执** 留真话。
-3. **全站刻意关闭自动朗读（`capabilities.tts: false`）**：保留语音转文字输入（ASR）、拍照输入和真人实时语音连麦，但彻底关闭机器自动朗读，让每个学习者都自己读、自己想、自己开口表达。
-4. **学员界面不放焦虑型告警，卡点直达博士导师台**：学员端始终温和鼓励、不标刺眼警告；系统在后台按卡住程度自动把最需要帮忙的人置顶给真人老师，及时介入破局。
+1. **引导提问，不直接代写**：当学员要求 AI 导师代写作业或直接生成商业计划书时，系统会拒绝代写，改为基于 150 条经管与教学文献提出追问，引导学员自己梳理论据。
+2. **模拟对话与真实调研证据隔离**：客户访谈演练界面不提供提交证据入口，服务端与数据库规则同时拦截将 AI 模拟对话写入实证记录的操作。学员需要访谈现实中的受访者，通过 72 小时免登录手机扫码回执收集外部反馈。
+3. **默认关闭自动语音朗读（`capabilities.tts: false`）**：全站关闭机器自动朗读（TTS），保留语音转文字输入（ASR）、图片上传与真人 WebRTC 实时语音通话，促使学员主动阅读并用自己的语言表达。
+4. **卡点预警仅向导师端展示**：学员界面不展示失败警告或卡点分数；后台按卡点分值自动排序求助队列，方便真人导师及时认领跟进。
 
 ---
 
-## 核心功能一览
+## 功能模块
 
-打开 ArkheCamp，界面把 **AI 学习动手** 和 **商业项目打磨（六站闭环）** 一比一并排摆在桌面上，学完马上用。右上角一点，全部界面与 **306 份结构化双语教学资料** 在中文和英文之间实时切换。
+工作台主界面将 AI 原理实验与六个商业验证站点并排布置，顶部语言按钮可在中文与英文之间实时切换界面文案及全部 306 份双语教学材料。
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-01.jpg" alt="双核并排工作台与苏格拉底防代写引导" width="100%" />
-      <p><strong>1. 双核 1:1 并排桌面与苏格拉底防代写导师</strong><br /><sub>左边学 AI 原理与动手原型，右边跑六站真实商业验证。让 AI 替你写方案会被干脆拒绝，改用可展开 150 条经管教研出处的追问带你理清思路。</sub></p>
+      <img src="./docs/media/shot-zh-01.jpg" alt="双栏工作台与苏格拉底引导导师" width="100%" />
+      <p><strong>1. 双栏工作台与引导式对话导师</strong><br /><sub>左侧学习 AI 原理与构建沙盒原型，右侧推进六站商业验证。对话导师不代写方案，仅通过关联 150 条经管与教研文献的追问引导思考。</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-02.jpg" alt="40 节三轨线性系统课表（含青少年与 18+ 成人）" width="100%" />
-      <p><strong>2. 40 节三轨双语课表（覆盖青少年与 18+ 成人实战）</strong><br /><sub>分设 9–11 岁启蒙课（12 节）、12–15 岁独立开发课（16 节）与 18+ 成人实战课（12 节，1920–2025 出生年份开放注册），每课直连实验室与过关自测。</sub></p>
+      <img src="./docs/media/shot-zh-02.jpg" alt="40 节三轨线性系统课表" width="100%" />
+      <p><strong>2. 40 节三轨双语线性课表（覆盖青少年与 18+ 成人）</strong><br /><sub>包含 9–11 岁启蒙课（12 节）、12–15 岁开发课（16 节）与 18+ 成人实战课（12 节，1920–2025 出生年份开放注册），每课关联对应实验室与课后测验。</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-03.jpg" alt="浏览器内可拖参数的 AI 交互原理实验室" width="100%" />
-      <p><strong>3. 4 个可拖参数的浏览器 AI 原理交互实验室</strong><br /><sub>亲手看分词切分、拉动温度滑杆看概率采样、点词追注意力弧线、测开卷检索拒答门禁与扩散去噪，不靠死记硬背理解大模型机制。</sub></p>
+      <img src="./docs/media/shot-zh-03.jpg" alt="浏览器内可调参数的 AI 原理实验室" width="100%" />
+      <p><strong>3. 4 个可调参数的浏览器 AI 原理实验室</strong><br /><sub>在浏览器内观察分词切分、调节采样温度、查看自注意力权重连线、测试检索拒答门禁，并逐帧观察图像扩散去噪过程。</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-04.jpg" alt="12 人定价试卖沙盘与博士团队真人后台导师台" width="100%" />
-      <p><strong>4. 12 人定价陡崖沙盘与博士团队真人后台导师台</strong><br /><sub>先锁预测再看 12 人定价曲线与线下真人三方对账；后台共享防撞单队列按卡住程度置顶学员，由博士团队真人老师认领审阅、定向留言破局。</sub></p>
+      <img src="./docs/media/shot-zh-04.jpg" alt="12 人定价沙盘与博士导师后台" width="100%" />
+      <p><strong>4. 12 人定价沙盘与博士导师后台</strong><br /><sub>锁定实测前预测值，对比 12 人定价需求曲线与线下访谈回执；导师后台提供防撞单认领队列、站内留言与课程质量审定。</sub></p>
     </td>
   </tr>
 </table>
 
-### 1. 三条路线共 40 节系统课 + 306 份双语教学资产
+### 1. 三轨共 40 节线性课程与 306 份双语教学材料
 
-- **Track A（9–11 岁启蒙课，`12` 节）**：大字号清晰排版、零成人商业黑话，支持语音转文字和拍照输入。
-- **Track B（12–15 岁独立开发课，`16` 节）**：把 AI 原理实验、安全造物与真实商业验证连成完整项目闭环。
-- **Adult 18+（成人实战课，`12` 节）**：出生年份 `1920–2025` 全面开放注册，面向成人学习者、教育者与独立创业者落地真实商业项目。
-- 每节课都自带步骤图解、对应实验室直达入口、3 项动手打卡清单和 3 道过关自测（答对 ≥2/3 解锁下一课）。
-- **306 份结构化中英双语资产（`content/`）**：`191` 张知识卡、`42` 节互动精讲、磁盘 `28` 座实战排错靶场（学员态默认开放 `26` 座，另 `2` 座留待导师审定放行）、`12` 套站点模板、`12` 套评分量规、`12` 级苏格拉底提示阶梯与 `9` 位陪练角色。
+- **Track A（9–11 岁启蒙路线，`12` 节）**：采用适合小学生的日常用语和较大字号排版，避免堆砌成人商业术语，支持语音转文字输入与拍照上传。
+- **Track B（12–15 岁开发路线，`16` 节）**：将 AI 原理实验、沙盒原型构建与线下客户访谈和商业验证串联成完整项目练习。
+- **Adult 18+（成人实战路线，`12` 节）**：面向 `1920–2025` 出生年份开放自助注册，适合成人学习者、教师与独立创业者推进实际商业项目。
+- 每节课包含概念图示、对应实验室入口、3 项实操清单与 3 道过关测验（答对至少 `2/3` 解锁下一课）。
+- **306 份结构化双语材料（`content/`）**：包含 `191` 张知识卡、`42` 节互动讲义（默认开放 `40` 节，另 `2` 节处于 `reviewed` 待导师审定状态）、`28` 个排错靶场（默认开放 `26` 个，另 `2` 个处于 `reviewed` 待导师审定状态）、`12` 套站点模板、`12` 套评分量规、`12` 套引导提示阶梯与 `9` 个访谈陪练角色。
 
-### 2. AI 动手核心：4 个交互原理实验室、安全造物台与排错靶场
+### 2. 浏览器 AI 原理实验室、沙盒造物台与排错靶场
 
-- **4 个浏览器内可拖参数的 AI 交互原理实验室**：
-  1. **分词与概率实验室**：输入一句话，亲眼看模型怎么切词，拉动温度滑杆看它按概率选出下一个字、为什么有时保守有时瞎编。
-  2. **注意力聚焦实验室**：点击句子里的任意一个词，弧线立刻连出模型把目光盯在上下文的哪儿。
-  3. **向量与开卷检索（RAG）实验室**：边调文档切片和重叠滑杆，边拿资料外的问题考它，亲眼看系统老实说“不知道”、不瞎编。
-  4. **快直觉 vs 慢思考 & 图像扩散去噪实验室**：对比快慢思考步骤，还能在画布上逐帧看雪花噪点一步步擦成清晰画面。
-- **20 项 AI 前沿图鉴 + 5 阶段动手路线图**：覆盖 5 大类共 `20` 个前沿 AI 领域图鉴，配合 `5` 阶段动手构建路线图，帮脑子里的想法找到清晰落地路径。
-- **先写 5 行规格的安全造物台 & 反黑盒代码透视镜**：
-  - 规定不能上来瞎聊，必须先写清 **5 行微规格**（给谁用、怎么触发、界面怎么变、示例数据、安全边界）再让 AI 生成原型。
-  - 成品跑在**断网隔离的安全沙盒**里，不加载外链脚本、不乱连外网也不漏信息。
-  - 点开**代码透视镜**，安全围栏、HTML 结构、CSS 样式、JS 交互逻辑拆得明明白白，还得答对一道「改参数预测结果」三选一小挑战，防止只会抄黑盒代码。
-- **“抓坏 AI”实战排错靶场 & 42 节互动精讲**：
-  - 学员端默认开放 **26 座实战排错靶场**（资料库共 **28 座**，另有 `2` 座保留在 `reviewed` 状态演示真人导师审定门禁），里面放着会瞎编、会顺着夸、会漏算隐性成本、会追虚荣指标的“坏 AI”，让你写测试用例亲手挑错、修好指令再通关。
-  - 配套 **42 节互动精讲**（种子默认开放 `40` 节，另 `2` 节留待导师审定演示），边看流程图边打卡，卡住随时打断发问。
+- **4 个浏览器内确定性交互 AI 实验室**：
+  1. **分词与概率采样实验室**：输入文本查看子词切分结果，拖动温度（Temperature）滑杆观察下一个词的采样概率分布变化及产生事实偏差的原因。
+  2. **自注意力权重实验室**：点击句中任意词语，查看该词与上下文各词之间的注意力权重连线。
+  3. **向量空间与检索增强（RAG）实验室**：调整文档分块大小与重叠度，使用资料范围外的问题测试检索拒答门禁（缺少依据时返回未收录提示）。
+  4. **快慢推理与图像扩散去噪实验室**：对比单步直觉输出与多步推理过程，并在画布上逐帧查看噪声还原为清晰图像的步骤。
+- **20 项 AI 领域参考卡与 5 阶段实践路线图**：按 `5` 个分类整理 `20` 个 AI 细分方向参考卡，配套 `5` 阶段项目动手路线图。
+- **5 行规格造物台与代码结构透视（Code X-Ray）**：
+  - 生成原型前需先填写 5 行微规格：目标用户、触发条件、界面响应、示例数据与安全边界。
+  - 生成的前端原型运行在断网隔离沙盒内，不加载外部脚本，也不发起外网请求。
+  - 代码结构透视面板拆分展示沙盒安全边界、HTML 结构、CSS 样式与 JS 交互逻辑，并附带一道“修改变量后预测运行结果”的三选一测验。
+- **AI 故障排错靶场与互动讲义**：
+  - 学员端默认开放 `26` 个排错靶场（磁盘共 `28` 个，保留 `2` 个用于演示导师发布审定门禁），内置存在事实编造、迎合提问、漏算成本或只看表面指标等缺陷的示例助手；学员需编写测试用例复现缺陷并修改提示词通过校验。
+  - 配套 `42` 节互动讲义（默认开放 `40` 节，`2` 节待导师审定），结合流程图与步骤检查点，支持随时中断提问。
 
-### 3. 商业项目打磨核心：六站真实商业验证闭环
+### 3. 六站商业项目验证流程
 
-按六站一步步把想法做扎实：**① 发现真问题 → ② 理解真用户 → ③ 做出安全原型 → ④ 找真人实测验证 → ⑤ 算清商业模式 → ⑥ 生成个人项目作品集**。
+项目验证按六个站点推进：1. 识别具体问题 -> 2. 访谈目标用户 -> 3. 构建沙盒原型 -> 4. 线下实测收证 -> 5. 核算商业模式 -> 6. 导出项目作品集。
 
-- **苏格拉底反问 + 150 条经管与教研依据**：拒绝代写，追问下方可随时展开 `150` 条学术与教学依据出处（低龄模式全程使用生活化白话）。
-- **5 档冷淡客户演练场**：出门访谈前先跟挑剔冷淡的虚拟客户热身——你一硬推销或诱导提问，对方警惕度立刻升高、直接冷脸拒绝。演练场不留提交按钮，三层技术规则拦截拿 AI 聊天当真证据。
-- **72 小时免登录手机扫码理解力回执（`/receipt/:token`）**：找现实里的真实用户聊聊后，生成一次性扫码回执。对方不用注册也不用下软件，微信或手机扫码即可核对原话、留下真话和 1–5 分意愿分（支持语音转文字），后台自动拦截同设备自己给自己填假单。
-- **绝不编造的一对一真实受访者数字分身**：只引用已确认的真实访谈记录；只要问到原话里没提过的事，它会老实回答 **「这个你得去问真的他」**，顺手把问题记进待问清单，绝不替真人编态度。
-- **先锁预测 + 12 人定价沙盘 + 线下真人三方对账**：看实测数据前，数据库先锁住你的猜测（HTTP `409` 防事后改口）；接着跑 **12 人定价沙盘** 把一涨价就掉客的陡崖拐点画在曲线上；最后把“你的猜测 vs 沙盘估算 vs 线下真人实测”三方一撞，差距一目了然。
-- **商业画布与个人项目作品集**：低龄学员用 4 块积木画布算清零花钱与时间底线；大龄学员与成人用 9 宫格商业画布把成本、收入和 48 小时证伪行动挂上真人证据，最后自动生成带双核总账本、九域能力雷达图与公开只读分享链接的个人项目作品集。
+- **关联 150 条经管与教研文献的引导导师**：每次追问下方均可展开引用卡片查看出处（低龄路线自动切换为浅显表述）。
+- **5 档戒备度客户访谈演练场**：供正式外出访谈前练习提问方式。若出现强行推销或诱导式提问，模拟受访者的戒备值会升高直至结束对话；三层技术校验确保演练对话无法充当实证提交。
+- **72 小时免登录手机扫码回执（`/receipt/:token`）**：完成线下访谈或试用后生成一次性二维码。受访者用手机扫码即可免注册核对访谈记录、填写反馈并给出 `1–5` 分评分（支持语音转文字），服务端自动拦截同设备自填操作。
+- **基于真实访谈记录的一对一受访者分身**：仅依据已确认的真实访谈记录作答。当问到访谈原话未涉及的内容时，分身固定回复 **「这个你得去问真的他」**，并将该问题自动加入下一次线下追访清单。
+- **预测值锁定、12 人定价沙盘与三方数据对照**：录入线下实测结果前，数据库先锁定学员的预测值（后续修改请求返回 HTTP `409`）；随后运行 12 人定价沙盘定位价格敏感拐点，将初始预测、沙盘估算与线下实测回执三组数据并排对照。
+- **商业模式画布与个人项目作品集**：9–11 岁路线使用包含零花钱与时间成本约束的四宫格画布；12–15 岁与 18+ 成人路线使用九宫格商业模式画布，将收入成本假设关联到真人回执与 48 小时证伪行动，最终汇总为含学习进度账本、九域能力雷达图与只读分享链接的个人项目作品集。
 
-### 4. 多人实时协作白板、小队连麦房与博士团队导师后台
+### 4. 多人协作白板、小队 WebRTC 房间与导师后台
 
-- **多人实时同步协作白板（`Excalidraw` + `Yjs`）**：自带 **3 套教学模板**（六站便签墙、商业模式九宫格、原型线框草图框），支持博士老师开启**带看视角**带大家聚焦同一画面并做实时批注，画好的草图一键导出送回造物台继续做原型。
-- **2–4 人小队房间（`WebRTC` 实时语音 + 屏幕共享）**：用 **6 位短码或二维码** 拉队友进房，支持实时语音连麦、共享屏幕和实时文字讨论。
-- **博士团队真人后台导师台 & 人工终审质量雷达**：
-  - **共享防撞单队列**：按卡住程度自动置顶最需要帮忙的学员，一键认领数据库锁单防止两位老师撞单。
-  - **定向文字留言与空降指导**：老师看完对话记录可直接发站内定向文字留言（`mentor_messages`），也可凭 6 位短码进入小队白板和语音房现场带看。
-  - **内容安全门禁与 264 题黄金回归质检**：后台拿 **264 道黄金回归基准题** 与 **150 条教研语料** 持续排查盲区；所有课程改进草稿默认锁定，必须经过真人博士老师逐条审定签字后才能对学员开放。
-
----
-
-## 主力服务孵化营 + 外延远程成人场景与付费真人导师
-
-### 1. 主力服务：线上线下结合的 Arkhe Youth 孵化营
-ArkheCamp 主力服务于我们**线上线下结合的 Arkhe Youth 孵化营**，把线下营地的实地观察、面对面讨论和真实走访，与线上的 AI 实验、安全造物、72 小时真人扫码回执及博士团队导师后台打通，陪伴学员把一个想法踏踏实实做成经得起现实检验的项目。
-
-### 2. 外延场景：完全支持远程在线供成年人使用
-凭借中英一键切换、12 节成人实战课、4 个算法实验室、安全造物台、真人回执和远程白板连麦，ArkheCamp 非常适合四大远程成人场景：
-1. **远程 AI 教学与实践** — 成人自助注册（`1920–2025`），系统学习 AI 原理与动手实践，在白板和语音房中与导师及伙伴远程共创。
-2. **AI 教育出海** — 全站 306 份双语教学资料与 40 节系统课实时中英切换，开箱支持海外课堂、国际孵化营与双语教学机构。
-3. **OPC（一人公司）商业辅导** — 帮独立开发者和一人公司主理人把 AI 快速原型能力与真实客户验证（冷淡演练、72h 真人回执、定价陡崖沙盘、商业画布）合二为一。
-4. **跨境商业咨询服务** — 结构化的中英双语实证留痕与六站项目成果集，可直接衔接到 **源策 · ArkheOS** 做深度商业决策复审。
-
-### 3. 开源底座 + 付费真人商业导师与 AI 导师团队（透明说明）
-
-> **免费与付费边界说得明明白白：**
-> - **平台软件底座完全开源免费（[MIT 协议](./LICENSE)）**：全套 306 份双语资料、40 节系统课、4 个 AI 实验室、28 座靶场定义、协作白板、小队连麦房与导师后台均开放源码，可免费审计与自托管运行。
-> - **真人商业导师与 AI 导师团队（博士团队领衔 · 付费服务）**：这是我们最独到的核心价值——平台背后真正站着高规格博士团队领衔的**真人商业导师与 AI 导师团队**。无论你参加线上线下结合的 Arkhe Youth 孵化营，还是身处任何地方以成人身份远程打磨项目，都可以随时向真人导师咨询、留言、请求线上连线或预约专题会议。**我们坦诚说明：高规格真人导师的咨询、留言、连线与会议辅导属于付费服务，按需选购。**
+- **多人实时同步白板（`Excalidraw` + `Yjs`）**：内置 3 套模板（六站便签墙、商业画布网格、原型线框图），支持导师开启带看视角同步画面与实时批注，白板草图可一键导出至造物台生成原型。
+- **2–4 人小队房间（`WebRTC` 实时语音与屏幕共享）**：通过 6 位房间短码或二维码邀请成员进入，支持实时文字讨论、点对点语音通话与屏幕共享。
+- **博士导师后台与人工审定门禁**：
+  - **防撞单共享队列**：按卡点分值自动排序求助学员，支持一键认领加锁，避免多位导师重复处理同一工单。
+  - **站内定向留言与房间介入**：导师可审阅完整对话记录、发送站内指导留言（`mentor_messages`），或使用 6 位短码进入小队白板和语音房间辅导。
+  - **264 题回归评测与内容发布门禁**：后台基于 `264` 道黄金回归测试用例与 `150` 条文献条目做质量审计；自动生成的课程修订草稿默认处于锁定状态，须经真人导师逐条审定确认后才对学员生效。
 
 ---
 
-## 诚实边界与当前待完善说明
+## 适用场景与服务说明
 
-| 方面 | 当前已实测可用 | 诚实边界 / 待完善项 |
+### 1. 线上线下结合的 Arkhe Youth 孵化营
+
+ArkheCamp 是 Arkhe Youth 青少年线下线上结合孵化营的核心教学系统：线下营期负责实地观察、小组讨论与面对面用户访谈，线上工作台承接 AI 原理实验、沙盒原型构建、72 小时扫码回执回收与博士导师持续批改指导。
+
+### 2. 远程成人教学与商业辅导场景
+
+除青少年孵化营外，成年学习者、教学机构与独立创业者可全程远程使用本平台，覆盖四类场景：
+
+1. **远程 AI 教学与实践**：支持成人自助注册（`1920–2025`），使用 12 节成人实战课、4 个算法实验室、26 个开放排错靶场、协作白板与 WebRTC 语音房间开展远程实训。
+2. **AI 教育出海**：全站界面、306 份教学材料与 40 节课程支持中英实时切换，可直接用于海外双语课堂与国际训练营。
+3. **OPC（一人公司）商业辅导**：帮助独立开发者与个体创业者结合 AI 原型工具与外部客户验证流程（访谈演练、72h 扫码回执、定价沙盘、商业画布与证伪任务）。
+4. **跨境商业咨询服务**：完整的双语访谈回执记录与六站项目档案可衔接至 **源策（ArkheOS）** 做进一步的多顾问决策推演。
+
+### 3. 开源许可与付费导师服务范围
+
+> **代码开源与服务收费说明**
+> - **软件平台代码免费开源（[MIT 协议](./LICENSE)）**：工作台前后端代码、306 份双语教学材料、40 节课程、4 个 AI 实验室、28 个排错靶场定义、协作白板、WebRTC 房间与导师后台均按 MIT 协议开源，可免费查阅和自托管部署。
+> - **真人商业导师与 AI 导师团队（付费服务）**：平台背后配备由博士背景成员领衔的真人商业导师与 AI 导师团队。无论是参加 Arkhe Youth 孵化营，还是成人远程学习与打磨商业项目，均可申请真人导师咨询、站内留言指导、线上连线或预约专题会议；真人商业导师与 AI 导师的咨询、留言、连线与会议辅导属于单独的付费服务。
+
+---
+
+## 当前限制
+
+| 模块 | 已实现功能 | 当前限制与后续计划 |
 | :--- | :--- | :--- |
-| **语音与朗读** | **全站刻意关闭自动朗读（`capabilities.tts: false`）**；小队房支持 **WebRTC 实时语音连麦与屏幕共享**，表单与 `/receipt/:token` 支持 **语音转文字（ASR）** 与拍照输入。 | 实时语音严格用于小队连麦，**不做异步短语音条**；全站刻意不做机器自动朗读。 |
-| **靶场与讲堂门禁** | 资料库磁盘共存 **28 座** 排错靶场、**42 节** 互动精讲（总计 `306` 份资产）；种子初始化默认向学员开放 **26 座靶场** 与 **40 节讲堂**，保留 `2` 座靶场与 `2` 节讲堂处于 `reviewed` 待审状态以演示真人老师审定门禁。 | 对外始终如实区分“学员默认开放 `26` 座 / 磁盘共 `28` 座”与“开放 `40` 节 / 磁盘共 `42` 节”；真人导师在后台一键审定后即可全部放行。 |
-| **导师端白板与留言** | 已落地共享防撞单队列、学员对话查看、站内定向文字留言（`mentor_messages`）、白板带看批注及 264 题回归质检。 | 导师当前凭小队 **6 位短码或邀请链接**（`?room=...&code=...`）进入白板；导师队列卡片上的“一键直进学生白板”按钮列在后续计划中；`mentor_messages` 暂不含微信/短信外部推送。 |
-| **独立质检 CLI 与远程部署模板** | 全部核心契约校验（`306` 资产 + `264` 黄金题）、跨资产引用闭合、PocketBase `21` 集合实测规则、密钥扫描、`tutor` 编译与 `264/264` 黄金回归 + `4/4` 协作单测 + `npm run rsi:iterate` 草稿严格审计、`web` 类型检查与生产构建，以及专用 `deploy/.env.remote.example` 模板均实测通过。 | 自动合成的课程改进草稿按安全设计仅写入待审草稿区，未经真人博士老师逐条审定签字前绝不直接覆盖 `content/` 正式教学资产。 |
+| **语音与朗读** | 全站关闭自动语音朗读（`capabilities.tts: false`）；小队房间支持 WebRTC 实时语音通话与屏幕共享，表单及 `/receipt/:token` 支持语音转文字（ASR）与拍照上传。 | 不提供异步短语音消息条，也不提供机器自动朗读。 |
+| **靶场与讲义发布门禁** | 磁盘 `content/` 共包含 `28` 个排错靶场与 `42` 节互动讲义（合计 `306` 份教学材料）；默认种子数据向学员开放 `26` 个靶场与 `40` 节讲义，保留 `2` 个靶场与 `2` 节讲义处于 `reviewed` 待审状态以演示导师审定流程。 | 其余 `2` 个靶场与 `2` 节讲义需由导师登录后台审定通过后才会向学员端展示。 |
+| **导师进入白板与消息通知** | 已支持防撞单共享队列、对话记录查看、站内定向文字留言（`mentor_messages`）、白板带看批注与 `264` 题回归质检。 | 导师目前需通过小队 6 位短码或邀请链接（`?room=...&code=...`）进入学生白板，队列卡片上的一键直达按钮尚未开发；`mentor_messages` 仅限站内展示，暂未接入短信或微信外部推送。 |
+| **课程修订草稿 CLI** | 契约校验（`306` 份材料 + `264` 道回归题）、跨资产引用检查、PocketBase `21` 集合权限校验、密钥扫描、`tutor` 编译与 `264/264` 回归测试 + `4/4` 协作单测 + `npm run rsi:iterate` 草稿审计、`web` 生产构建及 `deploy/.env.remote.example` 均已验证通过。 | `npm run rsi:iterate` 生成的改进草稿仅写入待审草稿区或临时目录，未经真人导师后台审定不会覆盖 `content/` 正式材料。 |
 
 ---
 
-## 快速上手
+## 快速启动
 
-### 运行准备
+### 环境要求
 
 - **Node.js `22+`** 与 **`npm`**
-- **Python `3.10+`**（需 `jsonschema`；运行浏览器 E2E 需 `playwright` 与 Chrome）
-- **PocketBase `0.40.6`**（自动查找 `~/.cache/yw-pb/0.40.6/pocketbase`、系统 `PATH` 或通过 `PB_BIN` 指定）
+- **Python `3.10+`**（需安装 `jsonschema`；运行浏览器 E2E 测试另需 `playwright` 与 Chrome）
+- **PocketBase `0.40.6`**（启动脚本自动查找 `~/.cache/yw-pb/0.40.6/pocketbase`、系统 `PATH` 或环境变量 `PB_BIN`）
 
-### 1. 30 秒本机一键启动（零 API 密钥也能完整体验）
+### 1. 本机启动（无需配置 API 密钥即可离线运行）
 
 ```bash
-# 可选：如需接入 OpenAI 兼容大模型网关再复制配置（不配也可直接离线体验）
+# 可选：如需连接 OpenAI 兼容大模型网关可复制配置（跳过此步可直接离线运行）
 cp .env.example .env
 
-# 单命令同时拉起 PocketBase (:8090) + 导师服务 (:8787) + 前台 (:5173)
-# 首次启动自动导入 21 个数据集合、306 份双语教学资产与预置演示账号
+# 单条命令启动 PocketBase (:8090) + 导师服务 (:8787) + 前端工作台 (:5173)
+# 首次运行自动导入 21 个数据集合、306 份双语教学材料与演示账号
 ./server/dev-up.sh
 ```
 
-启动后打开：
-- **工作台前台**：`http://127.0.0.1:5173`
+本机访问地址：
+- **工作台前端**：`http://127.0.0.1:5173`
 - **导师服务健康检查（`capabilities.tts: false`）**：`http://127.0.0.1:8787/health`
-- **PocketBase 后台**：`http://127.0.0.1:8090/_/`
+- **PocketBase 管理后台**：`http://127.0.0.1:8090/_/`
 
-常用参数：`SKIP_SEED=1 ./server/dev-up.sh`（跳过重复导数据）、`START_WEB=0 ./server/dev-up.sh`（仅启后端）。按 `Ctrl+C` 优雅停止全部三进程。
+可选参数：`SKIP_SEED=1 ./server/dev-up.sh`（跳过重复导入种子数据）、`START_WEB=0 ./server/dev-up.sh`（仅启动后端服务）。按 `Ctrl+C` 可同时停止三个进程。
 
 ### 2. 预置演示账号（`server/seed.py`）
 
-| 角色 | 登录邮箱 | 密码 | 体验重点 |
+| 角色 | 登录邮箱 | 密码 | 预置数据与测试用途 |
 | :--- | :--- | :--- | :--- |
-| **真人导师 1** | `mentor1@yuandian.local` | `MentorPass123!` | 共享防撞单队列、定向留言、质量雷达与内容审定门禁 |
+| **真人导师 1** | `mentor1@yuandian.local` | `MentorPass123!` | 防撞单共享队列、定向留言、质量审计与内容审定门禁 |
 | **真人导师 2 / 3** | `mentor2@yuandian.local` / `mentor3@yuandian.local` | `MentorPass123!` | 多导师并发认领锁单测试 |
-| **Track A 学员（10 岁小雨）** | `xiaoyu@yuandian.local` | `KidPass123!` | 启蒙路线、语音/拍照输入、四块积木画布 |
-| **Track B 学员（14 岁阿杰）** | `ajie@yuandian.local` | `KidPass123!` | 独立开发路线、一对一真人分身、12 人定价曲线、九宫格画布 |
-| **成人实战学员（18+ 林致远）** | `lin@yuandian.local` | `AdultPass123!` | 成人实战工作坊路线与真实项目全流程 |
-| **全闭环演示学员（浩然）** | `kid07@yuandian.local` | `KidPass123!` | 已含确认扫码回执 + 真人分身 + 三方校准分 + 原型 |
-| **卡住队列演示学员** | `stuck1@yuandian.local` – `stuck3@yuandian.local` | `KidPass123!` | 高卡住分置顶于导师共享求助队列 |
+| **Track A 学员（10 岁小雨）** | `xiaoyu@yuandian.local` | `KidPass123!` | 启蒙路线、语音/拍照输入、四宫格画布 |
+| **Track B 学员（14 岁阿杰）** | `ajie@yuandian.local` | `KidPass123!` | 开发路线、一对一受访者分身、12 人定价曲线、九宫格画布 |
+| **成人实战学员（18+ 林致远）** | `lin@yuandian.local` | `AdultPass123!` | 成人实战路线与六站项目流程 |
+| **完整流程示例学员（浩然）** | `kid07@yuandian.local` | `KidPass123!` | 含已确认扫码回执、受访者分身、三方校准数据与沙盒原型 |
+| **卡点队列演示学员** | `stuck1@yuandian.local` 至 `stuck3@yuandian.local` | `KidPass123!` | 高卡点分值账号，排在导师求助队列顶部 |
 | **管理员 / PB 超级管理员** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | 全局管理与 PocketBase 21 集合后台 |
 
-*（18+ 成人学习者也可直接在注册弹窗选择 `1920–2025` 出生年份自助注册。）*
+*（18+ 成人用户也可直接在登录页注册弹窗中选择 `1920–2025` 出生年份自助注册。）*
 
-### 3. Docker 容器启动（本机一键容器体验或云端自动 HTTPS 部署）
+### 3. Docker Compose 部署
 
-本机零域名容器体验（映射 `127.0.0.1` 的 `:5173`、`:8787`、`:8090`）：
+本机容器运行（映射 `127.0.0.1` 的 `:5173`、`:8787`、`:8090`）：
 
 ```bash
 docker compose up -d --build
 ```
 
-云服务器 Docker + Caddy 自动 HTTPS 部署详见 [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md)：
+云服务器 Docker + Caddy 自动 HTTPS 部署（详细步骤见 [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md)）：
 
 ```bash
 cp deploy/.env.remote.example .env
-# 参照 deploy/REMOTE_DEPLOY.md 填入 APP_DOMAIN、PUBLIC_BASE_URL、CORS_ORIGIN、强口令 PB_ADMIN_PASSWORD 与可选 LLM_* / ARKHEOS_* 密钥
+# 按 deploy/REMOTE_DEPLOY.md 填写 APP_DOMAIN、PUBLIC_BASE_URL、CORS_ORIGIN、PB_ADMIN_PASSWORD 及可选 LLM_* / ARKHEOS_* 密钥
 docker compose -f docker-compose.remote.yml up -d --build
 ```
 
-### 4. 自检命令
+### 4. 校验与测试命令
 
 ```bash
-# 1. 校验 306 份双语资产、264 道黄金回归题、跨资产引用闭合与 PocketBase 21 集合实测规则
+# 1. 校验 306 份双语材料、264 道黄金回归题、跨资产引用与 PocketBase 21 集合权限规则
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 python3 contracts/tools/verify_cross_refs.py
 python3 contracts/tools/verify_pb_schema.py
 
-# 2. 导师服务类型检查、编译、264/264 黄金回归评测、CollabHub 单元测试与草稿质检 CLI
+# 2. 导师服务类型检查、编译、264/264 黄金回归评测、CollabHub 单元测试与草稿审计 CLI
 (cd tutor && npm run typecheck && npm run build && npm test && npm run rsi:iterate)
 
 # 3. 前端类型检查与生产构建
 (cd web && npm run typecheck && npm run build)
 
-# 4. 仓库密钥安全扫描
+# 4. 仓库跟踪文件密钥扫描
 python3 contracts/tools/scan_secrets.py
 ```
 
 ---
 
-## 目录说明
+## 目录结构
 
-| 目录 | 作用 |
+| 目录 | 说明 |
 | :--- | :--- |
-| `contracts/` | PocketBase `0.40.6` 数据结构（`pb_schema.json`，`21` 个集合）、共享接口契约、内容校验、跨引用闭合与密钥扫描工具。 |
-| `server/` | 单命令全栈启动（`dev-up.sh`）、PocketBase 启动（`start-pb.sh`）、钩子、双语资产导入（`import_content.py`）与演示数据种子（`seed.py`）。 |
-| `tutor/` | Node/TS 导师与协作服务（苏格拉底引导、冷淡客户演练、一对一真实分身、ASR/识图、共享导师队列、Yjs 白板与 WebRTC 信令中继、`150` 条语料检索、`264` 题黄金回归）。 |
-| `web/` | React 19 + Vite 6 前端工作台（`40` 节三轨课表、`4` 个 AI 交互实验室、`20` 项前沿图鉴、安全造物台与代码透视镜、多人白板、小队连麦房、商业画布与导师后台）。 |
-| `content/` | 全部 `306` 份结构化中英双语教学资产（`191` 知识卡、`42` 互动精讲、`28` 排错靶场、`12` 模板、`12` 量规、`12` 提示阶梯、`9` 陪练角色）。 |
-| `deploy/` | Dockerfiles（`Dockerfile.pb`、`Dockerfile.tutor`、`Dockerfile.web`）、`Caddyfile.example`、`.env.remote.example` 与远程部署指南 `REMOTE_DEPLOY.md`。 |
-| `e2e/` | 后端与 Playwright 浏览器端到端自动化验证测试（`16` 个脚本）。 |
+| `contracts/` | PocketBase `0.40.6` 数据结构（`pb_schema.json`，`21` 个集合）、共享接口类型、JSON Schema 校验器、跨引用检查器与密钥扫描脚本。 |
+| `server/` | 单命令启动脚本（`dev-up.sh`）、PocketBase 启动脚本（`start-pb.sh`）、钩子、双语材料导入器（`import_content.py`）与演示数据种子（`seed.py`）。 |
+| `tutor/` | Node/TypeScript 导师与协作服务：引导提问、客户访谈演练、受访者分身、语音转文字与识图接口、导师队列、Yjs 白板与 WebRTC 信令服务、`150` 条文献检索器与 `264` 题回归评测。 |
+| `web/` | React 19 + Vite 6 前端工作台：`40` 节三轨课表、`4` 个浏览器 AI 实验室、`20` 项 AI 领域卡、5 行规格造物台与代码结构透视、多人协作白板、WebRTC 房间、商业画布与导师后台。 |
+| `content/` | `306` 份结构化中英双语教学材料（`191` 张知识卡、`42` 节互动讲义、`28` 个排错靶场、`12` 套模板、`12` 套量规、`12` 套提示阶梯、`9` 个陪练角色）。 |
+| `deploy/` | 容器镜像构建文件（`Dockerfile.pb`、`Dockerfile.tutor`、`Dockerfile.web`）、`Caddyfile.example`、`.env.remote.example` 与远程部署说明 `REMOTE_DEPLOY.md`。 |
+| `e2e/` | 后端接口与 Playwright 浏览器端到端验证脚本（共 `16` 个脚本）。 |
 
 ---
 
-## 在线双语视频展映与高清原片下载
+## 视频在线观看与下载
 
-- **在线双语流式展映页（GitHub Pages）**：<https://jiangweiken22-cmd.github.io/arkhe-camp/>
-  - 直达中文视频（`07:30` · `1080p 高清有声`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh>
-  - 直达英文视频（`07:55` · `1080p HD`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en>
-- **Release 高清原片下载（[`v1.0.0`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0)）**：
+- **在线双语视频播放页（GitHub Pages）**：<https://jiangweiken22-cmd.github.io/arkhe-camp/>
+  - 中文功能演示（`07:30` · `1080p`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh>
+  - 英文功能演示（`07:55` · `1080p`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en>
+- **Release 视频文件下载（[`v1.0.0`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0)）**：
   - 中文 1080p MP4（`07:30` · `69 MB`）：[`ArkheCamp-Overview-ZH.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4)
   - 英文 1080p MP4（`07:55` · `88 MB`）：[`ArkheCamp-Overview-EN.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4)
 
 ---
 
-## 参与贡献与安全策略
+## 贡献与安全
 
-- 贡献指南与门禁校验清单：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
-- 安全架构边界与漏洞私密上报：[`SECURITY.md`](./SECURITY.md)
+- 贡献流程与校验要求：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- 安全架构说明与漏洞上报方式：[`SECURITY.md`](./SECURITY.md)
 
 ---
 
-## Arkhe 生态三部曲
+## Arkhe 相关项目
 
-| 项目 | 解决什么问题 | 适用人群 | 开源许可 |
+| 项目 | 功能范围 | 适用对象 | 开源协议 |
 | :--- | :--- | :--- | :--- |
-| [**源策 · ArkheOS**](https://github.com/jiangweiken22-cmd/arkhe-os) | 多专家推演、硬否决、白板语音投票、12 个多币种算账与谈判推演，帮你在掏钱前看清风险 | 创业者、OPC 独立主理人、小团队、跨境顾问、青少年思考者 | MIT |
-| [**源点少年 · ArkheCamp**](https://github.com/jiangweiken22-cmd/arkhe-camp) *（本仓库）* | 帮助用户学习 AI 与基础商业知识并亲自动手实践，用 AI 辅助构建与完善自己的商业项目 idea；在线教学 + 博士团队真人后台老师，主力服务线上线下结合的 Arkhe Youth 孵化营并支持远程成人使用 | 线上线下孵化营学员（`9–15` 岁）、`18+` 远程成人学习者、海外 AI 课程、OPC 创业者 | MIT |
-| [**源创 · ArkheCoplay**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | 覆盖「开发 → 上架 → 月度订阅试玩试用 → 流量共享与流量红利 → 众创众筹众付 → IP 打造 → 跨界联名变现 → 迭代裂变与新开发者」的完整作品成长闭环 | 独立游戏与微应用开发者、试玩官、开发搭子、跨界品牌方 | 零 GPL 商业安全依赖 |
+| [**源策 · ArkheOS**](https://github.com/jiangweiken22-cmd/arkhe-os) | 多顾问商业推演、否决规则、实时白板与语音投票、12 个多币种财务测算与谈判推演工具 | 创业者、OPC 独立经营者、小团队、跨境顾问 | MIT |
+| [**源点少年 · ArkheCamp**](https://github.com/jiangweiken22-cmd/arkhe-camp) *（本仓库）* | AI 与基础商业实操教学工作台，支持用 AI 构建与打磨商业项目想法；结合线上课程与博士背景真人导师后台指导，服务线上线下 Arkhe Youth 孵化营与远程成人学习者 | 孵化营青少年学员（`9–15` 岁）、`18+` 远程成人学习者、海外双语课程、OPC 创业者 | MIT |
+| [**源创 · ArkheCoplay**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | 独立游戏与微应用作品发行流程：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者 | 独立游戏与微应用开发者、试玩用户、共创协作者、合作品牌方 | 零 GPL 商业安全依赖 |
 
 ---
 
 ## 开源许可
 
-基于 [**MIT License**](./LICENSE) 开源。
+本项目基于 [MIT License](./LICENSE) 开源。
