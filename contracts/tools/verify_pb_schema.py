@@ -48,7 +48,7 @@ def req(base: str, method: str, path: str, body=None, token: str = None):
         headers["Authorization"] = f"Bearer {token}"
     r = urllib.request.Request(base + path, data=data, headers=headers, method=method)
     try:
-        with _NO_PROXY_OPENER.open(r, timeout=10) as resp:
+        with _NO_PROXY_OPENER.open(r, timeout=45) as resp:
             raw = resp.read().decode("utf-8")
             return resp.status, (json.loads(raw) if raw else None)
     except urllib.error.HTTPError as e:
