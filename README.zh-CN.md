@@ -10,12 +10,54 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI 状态" /></a>
+  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0284c7.svg" alt="Release v1.0.0" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/双语视频展映-在线流式观看%20(中文%20%7C%20EN)-0f766e.svg" alt="在线双语视频展映" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/前端-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
   <img src="https://img.shields.io/badge/后端-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
   <img src="https://img.shields.io/badge/自动朗读-刻意关闭%20TTS%20(tts%3A%20false)-18181b.svg" alt="零自动 TTS" />
   <img src="https://img.shields.io/badge/双语-中文%20%7C%20English-0ea5e9.svg" alt="中英双语" />
 </p>
+
+---
+
+## 中英双语产品实机介绍视频
+
+<table>
+  <tr>
+    <th width="50%">中文完整功能介绍（07:30 · 1080p 高清有声）</th>
+    <th width="50%">English Full Product Walkthrough (07:55 · 1080p HD)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh">
+        <img src="./docs/media/video-cover-zh.jpg" alt="在线观看源点少年 ArkheCamp 中文完整功能介绍" width="100%" />
+      </a>
+      <p>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh"><strong>▶ 在线流式观看（支持章节跳播）</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4"><strong>⬇ 下载高清原片 (69 MB)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
+      </p>
+      <p>
+        <sub><strong>核心章节：</strong> <code>00:00</code> 真实痛点与博士团队真人后台老师 · <code>00:48</code> 双核并排桌面与 40 节三轨课表 · <code>01:31</code> 4 个 AI 交互实验室 · <code>02:28</code> 5 行规格造物台、代码透视镜与 26 座排错靶场 · <code>03:12</code> 苏格拉底反问与 72h 扫码回执 · <code>04:16</code> 12 人定价沙盘与商业画布 · <code>04:48</code> 协作白板、连麦房与博士导师后台 · <code>06:03</code> 远程成人四大场景与付费真人导师</sub>
+      </p>
+    </td>
+    <td valign="top">
+      <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">
+        <img src="./docs/media/video-cover-en.jpg" alt="Watch ArkheCamp English Product Walkthrough Online" width="100%" />
+      </a>
+      <p>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en"><strong>▶ Watch Online (Streaming + Chapter Jump)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4"><strong>⬇ Download 1080p MP4 (88 MB)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
+      </p>
+      <p>
+        <sub><strong>Chapters:</strong> <code>00:00</code> Why Courses Fall Short &amp; PhD Mentors · <code>01:08</code> Dual-Core Workbench &amp; 40 Lessons · <code>02:03</code> 4 Browser AI Labs · <code>02:52</code> 5-Line Spec Build Bench, Code X-Ray &amp; 26 Fault Ranges · <code>03:37</code> Zero Auto-TTS, Socratic Guidance &amp; 72h QR Receipts · <code>04:50</code> Pricing Sandbox &amp; Business Canvas · <code>05:26</code> Live Whiteboard, WebRTC &amp; Mentor Desk · <code>06:36</code> Remote 18+ Adult Scenarios &amp; Paid Mentor Team</sub>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -60,6 +102,29 @@
 ## 核心功能一览
 
 打开 ArkheCamp，界面把 **AI 学习动手** 和 **商业项目打磨（六站闭环）** 一比一并排摆在桌面上，学完马上用。右上角一点，全部界面与 **306 份结构化双语教学资料** 在中文和英文之间实时切换。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-zh-01.jpg" alt="双核并排工作台与苏格拉底防代写引导" width="100%" />
+      <p><strong>1. 双核 1:1 并排桌面与苏格拉底防代写导师</strong><br /><sub>左边学 AI 原理与动手原型，右边跑六站真实商业验证。让 AI 替你写方案会被干脆拒绝，改用可展开 150 条经管教研出处的追问带你理清思路。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-zh-02.jpg" alt="40 节三轨线性系统课表（含青少年与 18+ 成人）" width="100%" />
+      <p><strong>2. 40 节三轨双语课表（覆盖青少年与 18+ 成人实战）</strong><br /><sub>分设 9–11 岁启蒙课（12 节）、12–15 岁独立开发课（16 节）与 18+ 成人实战课（12 节，1920–2025 出生年份开放注册），每课直连实验室与过关自测。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-zh-03.jpg" alt="浏览器内可拖参数的 AI 交互原理实验室" width="100%" />
+      <p><strong>3. 4 个可拖参数的浏览器 AI 原理交互实验室</strong><br /><sub>亲手看分词切分、拉动温度滑杆看概率采样、点词追注意力弧线、测开卷检索拒答门禁与扩散去噪，不靠死记硬背理解大模型机制。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-zh-04.jpg" alt="12 人定价试卖沙盘与博士团队真人后台导师台" width="100%" />
+      <p><strong>4. 12 人定价陡崖沙盘与博士团队真人后台导师台</strong><br /><sub>先锁预测再看 12 人定价曲线与线下真人三方对账；后台共享防撞单队列按卡住程度置顶学员，由博士团队真人老师认领审阅、定向留言破局。</sub></p>
+    </td>
+  </tr>
+</table>
 
 ### 1. 三条路线共 40 节系统课 + 306 份双语教学资产
 
@@ -179,9 +244,15 @@ cp .env.example .env
 
 *（18+ 成人学习者也可直接在注册弹窗选择 `1920–2025` 出生年份自助注册。）*
 
-### 3. 远程 Docker + Caddy 自动 HTTPS 部署
+### 3. Docker 容器启动（本机一键容器体验或云端自动 HTTPS 部署）
 
-详见 [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md)：
+本机零域名容器体验（映射 `127.0.0.1` 的 `:5173`、`:8787`、`:8090`）：
+
+```bash
+docker compose up -d --build
+```
+
+云服务器 Docker + Caddy 自动 HTTPS 部署详见 [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md)：
 
 ```bash
 cp deploy/.env.remote.example .env
@@ -224,12 +295,21 @@ python3 contracts/tools/scan_secrets.py
 
 ---
 
-## 中英文产品介绍视频
+## 在线双语视频展映与高清原片下载
 
-| 语言 | 成片文件 | 说明 |
-| :--- | :--- | :--- |
-| **中文完整介绍** | `ArkheCamp_项目详细介绍.mp4` | `07:30` · `1920×1080` · `30fps` — 完整演示双核桌面、4 个算法实验室、安全造物台、72h 真人回执、白板连麦、博士导师后台与远程成人付费导师服务 *（见 [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases)）* |
-| **英文完整介绍** | `ArkheCamp_Project_Overview_EN.mp4` | `07:55` · `1920×1080` · `30fps` — 全程英文实机演示双核工作台、孵化营与四大远程成人场景 *（见 [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases)）* |
+- **在线双语流式展映页（GitHub Pages）**：<https://jiangweiken22-cmd.github.io/arkhe-camp/>
+  - 直达中文视频（`07:30` · `1080p 高清有声`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh>
+  - 直达英文视频（`07:55` · `1080p HD`）：<https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en>
+- **Release 高清原片下载（[`v1.0.0`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0)）**：
+  - 中文 1080p MP4（`07:30` · `69 MB`）：[`ArkheCamp-Overview-ZH.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4)
+  - 英文 1080p MP4（`07:55` · `88 MB`）：[`ArkheCamp-Overview-EN.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4)
+
+---
+
+## 参与贡献与安全策略
+
+- 贡献指南与门禁校验清单：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- 安全架构边界与漏洞私密上报：[`SECURITY.md`](./SECURITY.md)
 
 ---
 

@@ -1,0 +1,51 @@
+name: Feature or Curriculum Proposal
+description: Propose a hands-on AI lab, fault-debugging range, lesson improvement, or mentor workflow enhancement
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose practical improvements that help learners master AI and foundational business skills hands-on. Remember our core boundaries: **no ghostwriting**, **no simulated chats counted as real evidence**, **zero automatic TTS (`tts: false`)**, and **human mentor review before curriculum assets go live**.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposal Category
+      options:
+        - Bilingual Teaching Asset (Knowledge Card / Lecture / Fault Range)
+        - Interactive AI Algorithm Lab or Build Bench Capability
+        - Real-World Business Validation / 72h Receipt / Canvas Workflow
+        - Multiplayer Whiteboard / Team Room / PhD Mentor Desk
+        - Self-Hosting, CI & Developer Tooling
+    validations:
+      required: true
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Target Learner / User Group
+      options:
+        - Track A (Ages 9–11 Explorer)
+        - Track B (Ages 12–15 Builder)
+        - Adult Builder Studio (Ages 18+ / OPC / Remote AI Education / Cross-Border Advisory)
+        - Human Mentors (Mentor Desk)
+        - All Tracks
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learner or Mentor Problem Solved
+      description: Explain in plain everyday words what real friction this solves
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Design & Verification Criteria
+      description: How it works in both English and Chinese, and how we can test it deterministically
+    validations:
+      required: true

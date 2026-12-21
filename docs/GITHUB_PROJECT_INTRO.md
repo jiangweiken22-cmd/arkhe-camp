@@ -2,9 +2,16 @@
 
 > **Core Positioning**: Help learners master AI and foundational business knowledge through hands-on practice so they can use AI to build, test, and refine their own real business project ideas — distinguished by **online teaching + a high-caliber real human mentor team (PhD-led)**. Primarily serves our **hybrid online-offline Arkhe Youth Incubator Camp**, and also works **remotely for adult learners** across Remote AI Teaching & Hands-on Practice, Global AI Education, One-Person Company (OPC) Business Coaching, and Cross-Border Business Advisory — with transparently **paid real human business & AI mentor services**.
 
-## Official Arkhe Ecosystem Repositories
+## Official Arkhe Ecosystem Repositories & Online Video Showcase
 
 - **ArkheCamp (源点少年)**: https://github.com/jiangweiken22-cmd/arkhe-camp
+- **Online Bilingual Video Showcase (GitHub Pages)**: https://jiangweiken22-cmd.github.io/arkhe-camp/
+  - English Walkthrough Stream (`07:55`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en
+  - 中文完整功能介绍流式播放 (`07:30`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh
+- **Release `v1.0.0` & 1080p MP4 Assets**: https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0
+  - English 1080p MP4 (`07:55`, `88 MB`): https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4
+  - 中文 1080p MP4 (`07:30`, `69 MB`): https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4
+- **Social Preview Image (`1280×640`)**: `docs/media/social-preview.png`
 - **ArkheOS (源策)**: https://github.com/jiangweiken22-cmd/arkhe-os
 - **ArkheCoplay (源创)**: https://github.com/jiangweiken22-cmd/arkhe-coplay
 
@@ -133,9 +140,14 @@ ai-education, edtech, socratic-tutor, project-based-learning, bilingual, ai-lite
 - **Real-World 6-Station Business Validation**: Socratic no-ghostwriting tutor (150 research citations), 5-level skeptical customer drills, 72-hour login-free mobile QR receipts (`/receipt/:token`), honest 1-on-1 user twins, locked forecasts (`HTTP 409`), 12-persona pricing sandbox, interactive Business Model Canvas, and personal project portfolio.
 - **Multiplayer Whiteboard, Team Rooms & PhD-Led Mentor Desk**: `Excalidraw + Yjs` whiteboard with 3 templates, mentor guide view, and one-click PNG export to Build Bench; 2–4 person WebRTC real-time voice & screen-share rooms via 6-char invite codes; claim-locked shared mentor queue, direct `mentor_messages`, and 264-test human-approved curriculum review.
 
-### Product Intro Videos
-- **English**: `ArkheCamp_Project_Overview_EN.mp4` (`07:55`, `1920×1080`, `30fps`)
-- **Chinese**: `ArkheCamp_项目详细介绍.mp4` (`07:30`, `1920×1080`, `30fps`)
+### Product Intro Videos (`v1.0.0` Release & Online Streaming)
+- **Online Bilingual Streaming Showcase**: https://jiangweiken22-cmd.github.io/arkhe-camp/
+- **English (`07:55`, `1920×1080`, `88 MB`)**:
+  - Stream Online: https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en
+  - Download 1080p MP4: https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4
+- **中文 (`07:30`, `1920×1080`, `69 MB`)**:
+  - 在线流式观看: https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh
+  - 下载 1080p MP4: https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4
 
 ### Honest Scope & Boundaries
 - Zero automatic AI text-to-speech (`capabilities.tts: false`) by pedagogical design.

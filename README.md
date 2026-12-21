@@ -10,12 +10,54 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0284c7.svg" alt="Release v1.0.0" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/Video%20Showcase-Watch%20Online%20(EN%20%7C%20中文)-0f766e.svg" alt="Online Bilingual Video Showcase" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
   <img src="https://img.shields.io/badge/Backend-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
   <img src="https://img.shields.io/badge/Auto%20TTS-Disabled%20by%20Design%20(tts%3A%20false)-18181b.svg" alt="Zero Auto TTS" />
   <img src="https://img.shields.io/badge/Bilingual-English%20%7C%20中文-0ea5e9.svg" alt="Bilingual EN / ZH" />
 </p>
+
+---
+
+## Bilingual Product Walkthrough Videos
+
+<table>
+  <tr>
+    <th width="50%">English Full Product Walkthrough (07:55 · 1080p HD)</th>
+    <th width="50%">中文完整功能介绍 (07:30 · 1080p 高清有声)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">
+        <img src="./docs/media/video-cover-en.jpg" alt="Watch ArkheCamp English Product Walkthrough Online" width="100%" />
+      </a>
+      <p>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en"><strong>▶ Watch Online (Streaming + Chapter Jump)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4"><strong>⬇ Download 1080p MP4 (88 MB)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
+      </p>
+      <p>
+        <sub><strong>Chapters:</strong> <code>00:00</code> Why Courses Fall Short &amp; PhD Mentors · <code>01:08</code> Dual-Core Workbench &amp; 40 Lessons · <code>02:03</code> 4 Browser AI Labs · <code>02:52</code> 5-Line Spec Build Bench, Code X-Ray &amp; 26 Fault Ranges · <code>03:37</code> Zero Auto-TTS, Socratic Guidance &amp; 72h QR Receipts · <code>04:50</code> Pricing Sandbox &amp; Business Canvas · <code>05:26</code> Live Whiteboard, WebRTC &amp; Mentor Desk · <code>06:36</code> Remote 18+ Adult Scenarios &amp; Paid Mentor Team</sub>
+      </p>
+    </td>
+    <td valign="top">
+      <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh">
+        <img src="./docs/media/video-cover-zh.jpg" alt="在线观看源点少年 ArkheCamp 中文完整功能介绍" width="100%" />
+      </a>
+      <p>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh"><strong>▶ 在线流式观看（支持章节跳播）</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4"><strong>⬇ 下载高清原片 (69 MB)</strong></a> ·
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0">Release v1.0.0</a>
+      </p>
+      <p>
+        <sub><strong>核心章节：</strong> <code>00:00</code> 真实痛点与博士团队真人后台老师 · <code>00:48</code> 双核并排桌面与 40 节三轨课表 · <code>01:31</code> 4 个 AI 交互实验室 · <code>02:28</code> 5 行规格造物台、代码透视镜与 26 座排错靶场 · <code>03:12</code> 苏格拉底反问与 72h 扫码回执 · <code>04:16</code> 12 人定价沙盘与商业画布 · <code>04:48</code> 协作白板、连麦房与博士导师后台 · <code>06:03</code> 远程成人四大场景与付费真人导师</sub>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -60,6 +102,29 @@ ArkheCamp is the second pillar of the **Arkhe Ecosystem Trilogy**:
 ## Core Features
 
 At the center of ArkheCamp sit **two equal cores side by side** — **AI Principles & Building** on one side, and **Business Validation across 6 Project Stations** on the other — so you apply every concept immediately. One click in the top bar switches the entire interface and all **306 structured bilingual teaching assets** live between **English** and **Chinese**.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-en-01.jpg" alt="Dual-Core Workbench & Socratic Guidance" width="100%" />
+      <p><strong>1. Dual-Core Workbench &amp; Socratic Anti-Ghostwriting Mentor</strong><br /><sub>AI principles and 6-station business validation sit 1:1 side by side. Ask the mentor to write your assignment and it declines, guiding you with questions backed by 150 research citations.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-en-02.jpg" alt="40-Lesson 3-Track Linear Course Paths" width="100%" />
+      <p><strong>2. 40 Guided Bilingual Lessons Across Youth &amp; 18+ Adult Tracks</strong><br /><sub>Track A (Ages 9–11, 12 lessons), Track B (Ages 12–15, 16 lessons), and Adult Builder Studio (Ages 18+, 12 lessons, open birth years 1920–2025) with direct lab links and mastery checks.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-en-03.jpg" alt="Interactive Browser AI Algorithm Labs" width="100%" />
+      <p><strong>3. 4 Parameter-Draggable In-Browser AI Algorithm Labs</strong><br /><sub>Inspect subword tokens, drag temperature sliders, trace attention arcs, test RAG refusal gates, and step through diffusion denoising right in the browser without memorizing buzzwords.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/media/shot-en-04.jpg" alt="12-Persona Pricing Sandbox & PhD-Led Human Mentor Desk" width="100%" />
+      <p><strong>4. 12-Persona Pricing Sandbox &amp; PhD-Led Human Mentor Desk</strong><br /><sub>Compare locked forecasts against the 12-persona pricing cliff and real-buyer results, while our PhD-led mentor team claims stuck learners and reviews work on the Mentor Desk.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ### 1. Structured Bilingual Course Paths (40 Linear Lessons, 3 Tracks)
 
@@ -179,9 +244,15 @@ Useful flags: `SKIP_SEED=1 ./server/dev-up.sh` (skip re-seeding), `START_WEB=0 .
 
 *(Adult 18+ learners can also self-register directly in the sign-up dialog across birth years `1920–2025`.)*
 
-### 3. Remote Hosting with Docker & Automatic HTTPS
+### 3. Docker Compose (Local Zero-TLS or Remote Automatic HTTPS)
 
-See [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md) for the full variable reference:
+For local containerized testing on `127.0.0.1` (`:5173`, `:8787`, `:8090`):
+
+```bash
+docker compose up -d --build
+```
+
+For public cloud deployment with Caddy automatic HTTPS, see [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md):
 
 ```bash
 cp deploy/.env.remote.example .env
@@ -224,12 +295,21 @@ python3 contracts/tools/scan_secrets.py
 
 ---
 
-## Product Walkthrough Videos
+## Online Video Showcase & Release Downloads
 
-| Language | Deliverable | Details |
-| :--- | :--- | :--- |
-| **English Overview** | `ArkheCamp_Project_Overview_EN.mp4` | `07:55` · `1920×1080` · `30fps` — full walkthrough of both cores, 4 AI labs, Build Bench, 72h QR receipts, whiteboard/WebRTC rooms, PhD Mentor Desk & remote adult coaching *(published on [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases))* |
-| **Chinese Overview (中文完整介绍)** | `ArkheCamp_项目详细介绍.mp4` | `07:30` · `1920×1080` · `30fps` — full Chinese walkthrough of ArkheCamp dual-core studio, youth incubator camp, remote adult scenarios & paid human mentor team *(published on [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases))* |
+- **Online Bilingual Streaming Player (GitHub Pages)**: <https://jiangweiken22-cmd.github.io/arkhe-camp/>
+  - Direct English Player (`07:55` · `1080p HD`): <https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en>
+  - Direct Chinese Player (`07:30` · `1080p HD`): <https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh>
+- **Release Assets ([`v1.0.0`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0))**:
+  - English 1080p MP4 (`07:55` · `88 MB`): [`ArkheCamp-Overview-EN.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4)
+  - Chinese 1080p MP4 (`07:30` · `69 MB`): [`ArkheCamp-Overview-ZH.mp4`](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4)
+
+---
+
+## Community & Security
+
+- Contribution workflow & verification gates: [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- Security architecture & private vulnerability reporting: [`SECURITY.md`](./SECURITY.md)
 
 ---
 

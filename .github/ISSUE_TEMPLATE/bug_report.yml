@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a reproducible defect in the workbench, AI labs, Build Bench, Tutor service, or PocketBase rules
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **ArkheCamp (源点少年)** reliable! Please share clear reproduction details below. *(Never paste real API keys or personal data.)*
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Web Workbench & 40-Lesson Course Paths (web/)
+        - 4 AI Algorithm Labs / Build Bench / Code X-Ray / Fault Ranges
+        - 6-Station Business Validation / 72h QR Receipt / Pricing Sandbox
+        - Multiplayer Whiteboard (Yjs) / WebRTC Team Rooms
+        - Tutor Service & PhD Mentor Desk (tutor/)
+        - PocketBase Schema, Hooks & Seed Data (contracts/ & server/)
+        - Docker / Remote Deployment (deploy/)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface Language When Observed
+      options:
+        - English (EN)
+        - Simplified Chinese (中文)
+        - Both EN and 中文
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps from a clean `./server/dev-up.sh` or Docker run
+      placeholder: |
+        1. Sign in as `ajie@yuandian.local`
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (OS, Browser, Node & Python)
+      placeholder: "Ubuntu 24.04 / macOS 15, Chrome 131, Node 22.14, Python 3.12"
+    validations:
+      required: false

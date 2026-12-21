@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    name: Contracts, PocketBase Schema, Tutor & Web Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python contract validator dependencies
+        run: python3 -m pip install --upgrade pip jsonschema referencing
+
+      - name: Set up Node.js 22.14.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+
+      - name: Install PocketBase 0.40.6 (Linux amd64)
+        run: |
+          set -euo pipefail
+          PB_DIR="$HOME/.cache/yw-pb/0.40.6"
+          mkdir -p "$PB_DIR"
+          curl -fsSL "https://github.com/pocketbase/pocketbase/releases/download/v0.40.6/pocketbase_0.40.6_linux_amd64.zip" -o /tmp/pb.zip
+          echo "0e1f609158ed945f809f8a02ae012aa0427129c66ebb63c1aee76f2c0309373f  /tmp/pb.zip" | sha256sum -c -
+          unzip -q -o /tmp/pb.zip -d "$PB_DIR"
+          chmod +x "$PB_DIR/pocketbase"
+          rm -f /tmp/pb.zip
+          "$PB_DIR/pocketbase" --version
+
+      - name: Validate 306 bilingual assets & 264 golden contracts
+        run: |
+          python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
+          python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
+
+      - name: Verify cross-references, PocketBase 21-collection rules & secret hygiene
+        run: |
+          python3 contracts/tools/verify_cross_refs.py
+          PB_BIN="$HOME/.cache/yw-pb/0.40.6/pocketbase" python3 contracts/tools/verify_pb_schema.py
+          python3 contracts/tools/scan_secrets.py
+
+      - name: Tutor service typecheck, build, golden regression, CollabHub tests & draft synthesis check
+        run: |
+          cd tutor
+          npm ci
+          npm run typecheck
+          npm run build
+          npm test
+          npm run rsi:iterate
+
+      - name: Frontend typecheck & production build
+        run: |
+          cd web
+          npm ci
+          npm run typecheck
+          npm run build

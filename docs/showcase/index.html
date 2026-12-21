@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArkheCamp · 源点少年 — Bilingual Product Walkthrough</title>
+  <meta name="description" content="Watch the full 1080p product walkthrough of ArkheCamp (源点少年): hands-on AI & practical business learning studio backed by a PhD-led real human mentor team for our hybrid Arkhe Youth Incubator Camp and remote adult learners." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ArkheCamp · 源点少年 — Bilingual Product Walkthrough" />
+  <meta property="og:description" content="Learn AI & foundational business hands-on to build and refine your own real business project idea. Online teaching + PhD-led real human mentor team." />
+  <meta property="og:url" content="https://jiangweiken22-cmd.github.io/arkhe-camp/" />
+  <meta property="og:image" content="https://jiangweiken22-cmd.github.io/arkhe-camp/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ArkheCamp · 源点少年 — Product Walkthrough" />
+  <meta name="twitter:description" content="Hands-on AI & business workbench backed by PhD-led real human mentors — stream in English (07:55) or Chinese (07:30)." />
+  <meta name="twitter:image" content="https://jiangweiken22-cmd.github.io/arkhe-camp/social-preview.png" />
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --bg-hover: #283548;
+      --ink-main: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent-brand: #38bdf8;
+      --accent-brand-strong: #0284c7;
+      --accent-secondary: #34d399;
+      --line-subtle: rgba(148, 163, 184, 0.2);
+      --line-strong: rgba(56, 189, 248, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.88);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-brand);
+      box-shadow: 0 0 12px var(--accent-brand);
+    }
+
+    .brand-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-brand-strong);
+      color: #ffffff;
+    }
+
+    .top-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-main);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero-head {
+      max-width: 920px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-brand);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+    }
+
+    .player-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000000;
+    }
+
+    .player-bar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line-subtle);
+      background: rgba(17, 24, 39, 0.95);
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .live-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-elevated);
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent-brand-strong);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 10px;
+    }
+
+    .chapter-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+
+    .chapter-btn.active {
+      border-color: var(--accent-brand);
+      background: rgba(2, 132, 199, 0.2);
+    }
+
+    .chapter-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--accent-brand);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chapter-label {
+      font-size: 0.89rem;
+      line-height: 1.42;
+      color: var(--ink-main);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .highlight-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 7px;
+      color: var(--ink-main);
+    }
+
+    .highlight-box p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .trilogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .trilogy-card {
+      display: block;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .trilogy-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .trilogy-card.current {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .trilogy-step {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .trilogy-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .trilogy-desc {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-main);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>ArkheCamp · 源点少年</span>
+        <span class="brand-badge" id="ui-badge">MIT Open Source</span>
+      </div>
+      <div class="nav-controls">
+        <div class="lang-switch" role="tablist" aria-label="Language Switch">
+          <button type="button" class="lang-btn" id="btn-en" data-lang="en">English (07:55)</button>
+          <button type="button" class="lang-btn" id="btn-zh" data-lang="zh">简体中文 (07:30)</button>
+        </div>
+        <a class="top-link" id="ui-top-repo" href="https://github.com/jiangweiken22-cmd/arkhe-camp" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-head">
+      <span class="eyebrow" id="ui-eyebrow">Bilingual Full Product Walkthrough · 1080p HD</span>
+      <h1 id="ui-title">Learn AI &amp; Practical Business Hands-On — Build Your Own Business Project Idea</h1>
+      <p class="hero-sub" id="ui-subtitle">
+        Online teaching + a high-caliber, PhD-led real human mentor team. Primarily serving our hybrid online-offline Arkhe Youth Incubator Camp, and running remotely for adult learners across remote AI teaching, global AI education, OPC solo-founder coaching, and cross-border business advisory.
+      </p>
+    </section>
+
+    <section class="player-shell" aria-label="Product Walkthrough Player">
+      <div class="video-wrap">
+        <video
+          id="player"
+          controls
+          preload="metadata"
+          playsinline
+          poster="./video-cover-en.jpg"
+          src="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4"
+        ></video>
+      </div>
+      <div class="player-bar">
+        <div class="now-playing">
+          <span class="live-pill" id="ui-stream-pill">HTTP Range Stream</span>
+          <span id="ui-now-label">English Walkthrough · 07:55 · 1920×1080 · 88 MB</span>
+        </div>
+        <div class="action-row">
+          <a class="btn btn-primary" id="ui-download-btn" href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4">
+            ⬇ Download 1080p MP4 (88 MB)
+          </a>
+          <a class="btn" id="ui-release-btn" href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            Release v1.0.0
+          </a>
+          <a class="btn" id="ui-repo-btn" href="https://github.com/jiangweiken22-cmd/arkhe-camp" target="_blank" rel="noopener">
+            ← Back to GitHub Repo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title" id="ui-chapters-title">Chapter Timestamps (Click to Jump)</h2>
+        <span class="section-hint" id="ui-chapters-hint">Click any chapter below to seek and play immediately</span>
+      </div>
+      <div class="chapters-grid" id="chapters-list"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title" id="ui-highlights-title">What Makes ArkheCamp Different</h2>
+      </div>
+      <div class="highlights-grid" id="highlights-list"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title" id="ui-trilogy-title">Explore the Arkhe Ecosystem Trilogy</h2>
+        <span class="section-hint" id="ui-trilogy-hint">Think clearly → Learn &amp; build with real mentors → Ship &amp; grow</span>
+      </div>
+      <div class="trilogy-grid" id="trilogy-list"></div>
+    </section>
+
+    <footer>
+      <div id="ui-footer-note">ArkheCamp (源点少年) · Free MIT Open-Source Workbench + Paid PhD-Led Real Human Business &amp; AI Mentor Team</div>
+      <div class="footer-links">
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0</a>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">English Video</a>
+        <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh">中文视频</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const VIDEO_DATA = {
+      en: {
+        htmlLang: "en",
+        docTitle: "ArkheCamp · 源点少年 — Full Product Walkthrough (English · 07:55)",
+        badge: "MIT Open Source",
+        topRepo: "GitHub Repo ↗",
+        eyebrow: "Bilingual Full Product Walkthrough · 1080p HD",
+        title: "Learn AI & Practical Business Hands-On — Build Your Own Business Project Idea",
+        subtitle: "Online teaching + a high-caliber, PhD-led real human mentor team. Primarily serving our hybrid online-offline Arkhe Youth Incubator Camp, and running remotely for adult learners across remote AI teaching, global AI education, OPC solo-founder coaching, and cross-border business advisory.",
+        poster: "./video-cover-en.jpg",
+        src: "https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-EN.mp4",
+        streamPill: "HTTP Range Stream",
+        nowLabel: "English Walkthrough · 07:55 · 1920×1080 · 88 MB",
+        downloadLabel: "⬇ Download 1080p MP4 (88 MB)",
+        releaseLabel: "Release v1.0.0",
+        repoLabel: "← Back to GitHub Repo",
+        chaptersTitle: "Chapter Timestamps (Click to Jump)",
+        chaptersHint: "Click any chapter below to seek and play immediately",
+        highlightsTitle: "What Makes ArkheCamp Different",
+        trilogyTitle: "Explore the Arkhe Ecosystem Trilogy",
+        trilogyHint: "Think clearly → Learn & build with real mentors → Ship & grow",
+        footerNote: "ArkheCamp (源点少年) · Free MIT Open-Source Workbench + Paid PhD-Led Real Human Business & AI Mentor Team",
+        chapters: [
+          { sec: 0, time: "00:00", label: "Why Most AI & Business Courses Fall Short (4 Real Walls)" },
+          { sec: 36, time: "00:36", label: "What ArkheCamp Is: Online Teaching + PhD-Led Human Mentors" },
+          { sec: 68, time: "01:08", label: "Dual-Core Side-by-Side Workbench & Live EN/ZH Switch (306 Assets)" },
+          { sec: 97, time: "01:37", label: "40 Guided Lessons Across 3 Tracks (Ages 9–11, 12–15 & 18+ Adults)" },
+          { sec: 123, time: "02:03", label: "4 In-Browser AI Algorithm Labs & 20 Frontier AI Domains" },
+          { sec: 172, time: "02:52", label: "5-Line Spec Build Bench, Isolated Sandbox, Code X-Ray & 26 Open Fault Ranges" },
+          { sec: 217, time: "03:37", label: "Business Core: Zero Auto-TTS & Socratic Guidance (150 Research Sources)" },
+          { sec: 252, time: "04:12", label: "5-Level Skeptical Customer Drills, 72h QR Receipts & Honest User Twins" },
+          { sec: 290, time: "04:50", label: "Locked Forecasts, 12-Persona Pricing Sandbox, Business Canvas & Portfolio" },
+          { sec: 326, time: "05:26", label: "Live Multiplayer Whiteboard (Excalidraw + Yjs) & 2–4 Person WebRTC Rooms" },
+          { sec: 361, time: "06:01", label: "PhD-Led Human Mentor Desk, Stuck Queue & 264-Test Review Gate" },
+          { sec: 396, time: "06:36", label: "Remote 18+ Adult Scenarios (OPC / Global AI Ed / Advisory) & Paid Mentors" }
+        ],
+        highlights: [
+          {
+            title: "Hands-On AI + Real Business Validation",
+            body: "Study how models tokenize, attend, retrieve, and reason in 4 browser labs, write 5-line specs in an isolated Build Bench, and validate ideas across 6 stations with 72-hour login-free mobile QR receipts."
+          },
+          {
+            title: "Online Teaching + PhD-Led Human Mentors",
+            body: "Our Socratic tutor refuses ghostwriting (grounded in 150 sources), while our PhD-led real human mentor team monitors stuck scores on the Mentor Desk, sends direct written guidance, and joins live whiteboards."
+          },
+          {
+            title: "Hybrid Arkhe Youth Camp & Remote 18+ Adults",
+            body: "Primarily powers our hybrid online-offline Arkhe Youth Incubator Camp (ages 9–15), and runs completely remotely for adults (birth years 1920–2025) across Remote AI Teaching, Global AI Ed, OPC Coaching & Cross-Border Advisory."
+          },
+          {
+            title: "Open-Source Workbench + Paid Human Mentors",
+            body: "The entire platform and all 306 bilingual assets are MIT open source (zero automatic TTS by design). Live consultations, targeted messages, 1-on-1 calls, and coaching meetings with our human business & AI mentor team are paid services."
+          }
+        ],
+        trilogy: [
+          {
+            step: "Part 1 · Decision Stress-Testing",
+            name: "ArkheOS · 源策",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-os",
+            desc: "Multi-advisor business stress tests, hard vetoes, live whiteboard, blind voting, and 12 multi-currency calculators before you commit money.",
+            current: false
+          },
+          {
+            step: "Part 2 · Hands-On AI & Business Studio (Current)",
+            name: "ArkheCamp · 源点少年",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-camp",
+            desc: "Learn AI & business basics hands-on to build and refine your own project idea — online teaching + PhD-led real human mentors for youth camps and remote adults.",
+            current: true
+          },
+          {
+            step: "Part 3 · Indie Publishing & Co-Creation",
+            name: "ArkheCoplay · 源创",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-coplay",
+            desc: "Develop → publish → monthly trial pass → shared traffic & referral dividends → co-create/crowdfund/co-pay → IP building → brand co-branding → remix & new builders.",
+            current: false
+          }
+        ]
+      },
+      zh: {
+        htmlLang: "zh-CN",
+        docTitle: "源点少年 · ArkheCamp — 中文完整功能介绍（07:30 · 1080p 高清）",
+        badge: "MIT 开源",
+        topRepo: "返回 GitHub 仓库 ↗",
+        eyebrow: "中英双语产品实机完整演示 · 1080p 高清有声",
+        title: "学习 AI 与基础商业知识并亲自动手实践，用 AI 构建与完善自己的商业项目 idea",
+        subtitle: "最大特色是「在线教学 + 高规格真人后台老师（博士团队）」。主力服务线上线下结合的 Arkhe Youth 孵化营，同时完全支持远程供成年人用于远程 AI 教学与实践、AI 教育出海、OPC（一人公司）商业辅导与跨境商业咨询服务。",
+        poster: "./video-cover-zh.jpg",
+        src: "https://github.com/jiangweiken22-cmd/arkhe-camp/releases/download/v1.0.0/ArkheCamp-Overview-ZH.mp4",
+        streamPill: "在线高清流式播放",
+        nowLabel: "中文完整功能介绍 · 07:30 · 1920×1080 · 69 MB",
+        downloadLabel: "⬇ 下载 1080p MP4 原片 (69 MB)",
+        releaseLabel: "查看 Release v1.0.0",
+        repoLabel: "← 返回 GitHub 仓库",
+        chaptersTitle: "章节时间点导览（点击即刻跳播）",
+        chaptersHint: "点击下方任意章节按钮即可直接跳转到对应秒数播放",
+        highlightsTitle: "源点少年 ArkheCamp 四大核心特色",
+        trilogyTitle: "查看 Arkhe 生态三部曲",
+        trilogyHint: "想明白（源策） → 学懂并亲手做扎实（源点少年） → 发出去长青成长（源创）",
+        footerNote: "源点少年 ArkheCamp · MIT 免费开源软件底座 + 付费真人商业与 AI 导师团队（博士团队领衔）",
+        chapters: [
+          { sec: 0, time: "00:00", label: "解决两大真痛点：在线教学 + 博士团队高规格真人后台老师" },
+          { sec: 48, time: "00:48", label: "双核 1:1 并排桌面、306 份双语资产切换与 40 节三轨系统课（含 18+ 成人）" },
+          { sec: 91, time: "01:31", label: "4 个可拖参数 AI 原理实验室 + 20 项前沿图鉴与 5 阶段动手路线图" },
+          { sec: 148, time: "02:28", label: "5 行需求安全造物台、反黑盒代码透视镜、26 座开放排错靶场与互动精讲" },
+          { sec: 192, time: "03:12", label: "苏格拉底反问拒绝代写（150 条依据）与 5 档冷淡客户演练场" },
+          { sec: 224, time: "03:44", label: "72 小时免登录手机扫码理解力回执与不瞎编的一对一真实受访者分身" },
+          { sec: 256, time: "04:16", label: "先锁预测、12 人定价陡崖沙盘、三方对账、商业画布与九域雷达作品集" },
+          { sec: 288, time: "04:48", label: "多人实时协作白板、2–4 人 WebRTC 语音共享屏小队房与零自动朗读说明" },
+          { sec: 326, time: "05:26", label: "博士后台导师台：防撞单求助队列、定向留言与 264 题黄金回归人工终审" },
+          { sec: 363, time: "06:03", label: "四大远程成人场景：远程 AI 教学、AI 教育出海、OPC 辅导与跨境商业咨询" },
+          { sec: 395, time: "06:35", label: "透明边界：MIT 开源底座免费 + 付费真人商业与 AI 导师团队（咨询/留言/连线/会议）" }
+        ],
+        highlights: [
+          {
+            title: "AI 原理实验 + 六站真实商业验证并排练",
+            body: "在浏览器里亲手拖动 4 个算法实验室参数、写 5 行规格造安全沙盒原型、闯 26 座排错靶场；出门用 72 小时免登录扫码回执收真人反馈，跑 12 人定价沙盘与商业画布。"
+          },
+          {
+            title: "在线教学 + 博士团队高规格真人后台老师",
+            body: "苏格拉底引导拒绝替人代写方案（附 150 条经管教研出处），全站刻意关闭机器自动朗读；后台按卡住程度自动把最需要帮助的学员置顶给真人博士老师及时托底。"
+          },
+          {
+            title: "主力服务 Arkhe Youth 孵化营 + 远程成人可用",
+            body: "主力服务线上线下结合的 Arkhe Youth 孵化营（9–15 岁），同时全面开放 18+ 成人自助注册（1920–2025），适配远程 AI 教学与实践、AI 教育出海、OPC 商业辅导与跨境商业咨询。"
+          },
+          {
+            title: "MIT 免费开源底座 + 付费真人导师随时连线",
+            body: "全套软件工作台与 306 份双语教学资料基于 MIT 协议免费开源；平台背后的博士团队真人商业导师与 AI 导师支持随时咨询、留言、请求连线或预约专题会议（真人导师属于付费服务）。"
+          }
+        ],
+        trilogy: [
+          {
+            step: "第一环 · 商业决策推演",
+            name: "源策 · ArkheOS",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-os",
+            desc: "多专家推演、硬否决、实时白板语音投票与 12 个多币种算账工具，帮你在投入真金白银前把风险看清。",
+            current: false
+          },
+          {
+            step: "第二环 · AI 与商业实操工作台（当前）",
+            name: "源点少年 · ArkheCamp",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-camp",
+            desc: "帮用户学习 AI 与基础商业知识并动手实践，用 AI 构建与完善商业项目 idea；在线教学 + 博士团队真人后台老师。",
+            current: true
+          },
+          {
+            step: "第三环 · 作品发行与共创生态",
+            name: "源创 · ArkheCoplay",
+            url: "https://github.com/jiangweiken22-cmd/arkhe-coplay",
+            desc: "开发 → 上架 → 月度订阅试玩试用 → 流量共享与流量红利 → 众创众筹众付 → IP 打造 → 跨界联名变现 → 迭代裂变与新开发者。",
+            current: false
+          }
+        ]
+      }
+    };
+
+    const player = document.getElementById("player");
+    const btnEn = document.getElementById("btn-en");
+    const btnZh = document.getElementById("btn-zh");
+    const chaptersList = document.getElementById("chapters-list");
+    const highlightsList = document.getElementById("highlights-list");
+    const trilogyList = document.getElementById("trilogy-list");
+
+    let currentLang = "en";
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("lang") || "").toLowerCase();
+      if (raw === "zh" || raw === "cn" || raw === "zh-cn") return "zh";
+      if (raw === "en") return "en";
+      return "en";
+    }
+
+    function setLanguage(lang, updateUrl) {
+      currentLang = lang === "zh" ? "zh" : "en";
+      const d = VIDEO_DATA[currentLang];
+
+      document.documentElement.lang = d.htmlLang;
+      document.title = d.docTitle;
+
+      btnEn.classList.toggle("active", currentLang === "en");
+      btnZh.classList.toggle("active", currentLang === "zh");
+
+      document.getElementById("ui-badge").textContent = d.badge;
+      document.getElementById("ui-top-repo").textContent = d.topRepo;
+      document.getElementById("ui-eyebrow").textContent = d.eyebrow;
+      document.getElementById("ui-title").textContent = d.title;
+      document.getElementById("ui-subtitle").textContent = d.subtitle;
+      document.getElementById("ui-stream-pill").textContent = d.streamPill;
+      document.getElementById("ui-now-label").textContent = d.nowLabel;
+
+      const dlBtn = document.getElementById("ui-download-btn");
+      dlBtn.textContent = d.downloadLabel;
+      dlBtn.href = d.src;
+
+      document.getElementById("ui-release-btn").textContent = d.releaseLabel;
+      document.getElementById("ui-repo-btn").textContent = d.repoLabel;
+      document.getElementById("ui-chapters-title").textContent = d.chaptersTitle;
+      document.getElementById("ui-chapters-hint").textContent = d.chaptersHint;
+      document.getElementById("ui-highlights-title").textContent = d.highlightsTitle;
+      document.getElementById("ui-trilogy-title").textContent = d.trilogyTitle;
+      document.getElementById("ui-trilogy-hint").textContent = d.trilogyHint;
+      document.getElementById("ui-footer-note").textContent = d.footerNote;
+
+      if (player.getAttribute("src") !== d.src) {
+        player.pause();
+        player.setAttribute("poster", d.poster);
+        player.setAttribute("src", d.src);
+        player.load();
+      }
+
+      chaptersList.innerHTML = "";
+      d.chapters.forEach((ch, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-btn" + (index === 0 ? " active" : "");
+        btn.dataset.sec = String(ch.sec);
+
+        const timeEl = document.createElement("span");
+        timeEl.className = "chapter-time";
+        timeEl.textContent = ch.time;
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "chapter-label";
+        labelEl.textContent = ch.label;
+
+        btn.appendChild(timeEl);
+        btn.appendChild(labelEl);
+        btn.addEventListener("click", () => jumpToChapter(ch.sec));
+        chaptersList.appendChild(btn);
+      });
+
+      highlightsList.innerHTML = "";
+      d.highlights.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "highlight-box";
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+        const p = document.createElement("p");
+        p.textContent = item.body;
+        card.appendChild(h3);
+        card.appendChild(p);
+        highlightsList.appendChild(card);
+      });
+
+      trilogyList.innerHTML = "";
+      d.trilogy.forEach((item) => {
+        const a = document.createElement("a");
+        a.className = "trilogy-card" + (item.current ? " current" : "");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+
+        const step = document.createElement("div");
+        step.className = "trilogy-step";
+        step.textContent = item.step;
+
+        const name = document.createElement("div");
+        name.className = "trilogy-name";
+        name.textContent = item.name + " ↗";
+
+        const desc = document.createElement("div");
+        desc.className = "trilogy-desc";
+        desc.textContent = item.desc;
+
+        a.appendChild(step);
+        a.appendChild(name);
+        a.appendChild(desc);
+        trilogyList.appendChild(a);
+      });
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    function jumpToChapter(seconds) {
+      const seekAndPlay = () => {
+        player.currentTime = seconds;
+        const playPromise = player.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (player.readyState >= 1) {
+        seekAndPlay();
+      } else {
+        player.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+        player.load();
+      }
+      player.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      highlightChapterForTime(seconds);
+    }
+
+    function highlightChapterForTime(sec) {
+      const chapters = VIDEO_DATA[currentLang].chapters;
+      let activeIdx = 0;
+      for (let i = 0; i < chapters.length; i++) {
+        if (sec >= chapters[i].sec) activeIdx = i;
+      }
+      const buttons = chaptersList.querySelectorAll(".chapter-btn");
+      buttons.forEach((b, idx) => b.classList.toggle("active", idx === activeIdx));
+    }
+
+    player.addEventListener("timeupdate", () => {
+      highlightChapterForTime(player.currentTime || 0);
+    });
+
+    btnEn.addEventListener("click", () => setLanguage("en", true));
+    btnZh.addEventListener("click", () => setLanguage("zh", true));
+
+    setLanguage(detectInitialLang(), false);
+
+    const initParams = new URLSearchParams(window.location.search);
+    const startSec = Number.parseInt(initParams.get("t") || "", 10);
+    if (!Number.isNaN(startSec) && startSec > 0) {
+      jumpToChapter(startSec);
+    }
+  </script>
+</body>
+</html>
