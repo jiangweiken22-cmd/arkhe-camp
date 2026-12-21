@@ -1142,39 +1142,72 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                 {/* 左：System 1 快直觉 vs System 2 慢思考步进 */}
                 <div className="section-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                    <h2 className="h3">A. 快直觉 vs 慢思考步进（Reasoning Stepper）</h2>
+                    <h2 className="h3">
+                      {tr(
+                        'A. 快直觉 vs 慢思考步进（Reasoning Stepper）',
+                        'A. Fast Intuition vs. Step-by-Step Reasoning',
+                      )}
+                    </h2>
                     <span className="chip chip-ai-core num" data-testid="reasoning-step-badge">
-                      已验算 {reasonStep} / {activeReasonCase.steps.length} 步 · ~{usedReasoningTokens} tokens
+                      {tr(
+                        `已验算 ${reasonStep} / ${activeReasonCase.steps.length} 步 · ~${usedReasoningTokens} tokens`,
+                        `Verified ${reasonStep} / ${activeReasonCase.steps.length} steps · ~${usedReasoningTokens} tokens`,
+                      )}
                     </span>
                   </div>
 
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {REASONING_CASES.map((rc) => (
-                      <button
-                        key={rc.id}
-                        type="button"
-                        className={`btn btn-sm ${reasonCaseId === rc.id ? 'btn-ink' : 'btn-outline'}`}
-                        onClick={() => setReasonCaseId(rc.id)}
-                        data-testid={`reason-case-${rc.id}`}
-                      >
-                        {rc.title.split('：')[0]}
-                      </button>
-                    ))}
+                    {REASONING_CASES.map((rc) => {
+                      const caseLabelEn: Record<string, string> = {
+                        'strawberry-r': 'Letter-Counting Trap',
+                        'breakfast-profit': 'Unit-Math Trap',
+                        'version-compare': 'Decimal Comparison Trap',
+                      };
+                      return (
+                        <button
+                          key={rc.id}
+                          type="button"
+                          className={`btn btn-sm ${reasonCaseId === rc.id ? 'btn-ink' : 'btn-outline'}`}
+                          onClick={() => setReasonCaseId(rc.id)}
+                          data-testid={`reason-case-${rc.id}`}
+                        >
+                          {isEn ? (caseLabelEn[rc.id] ?? rc.id) : rc.title.split('：')[0]}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div className="ai-lab-prompt-strip">{activeReasonCase.question}</div>
+                  <div className="ai-lab-prompt-strip">
+                    {isEn
+                      ? reasonCaseId === 'strawberry-r'
+                        ? 'How many letter "r"s appear in the English word "strawberry"?'
+                        : reasonCaseId === 'breakfast-profit'
+                          ? 'A breakfast box sells for $10, materials cost $6.50, fixed box fee is $18—what is net profit on 20 boxes?'
+                          : 'Which software version number is larger: 9.11 or 9.9?'
+                      : activeReasonCase.question}
+                  </div>
 
                   {/* 快直觉踩坑对照 */}
                   <div className="ai-lab-caution-box">
                     <strong className="xs">
-                      {isExplorer ? '一眼抢答（不打草稿）' : 'System 1 快直觉一步抢答'}：
+                      {isEn
+                        ? 'System 1 Instant Guess (No Scratchpad):'
+                        : `${isExplorer ? '一眼抢答（不打草稿）' : 'System 1 快直觉一步抢答'}：`}
                     </strong>
                     <div className="small" style={{ fontWeight: 700, marginTop: 2 }}>
-                      {activeReasonCase.fastGuess}
+                      {isEn
+                        ? reasonCaseId === 'strawberry-r'
+                          ? '2 (Quick intuition sees the word as subword chunks and misses the double r!)'
+                          : reasonCaseId === 'breakfast-profit'
+                            ? '$70 (Skipped subtracting the $18 fixed packaging setup fee!)'
+                            : '9.11 looks bigger because 11 > 9 (Confused decimal places with semantic versions!)'
+                        : activeReasonCase.fastGuess}
                     </div>
-                    <div className="xs muted" style={{ marginTop: 2 }}>
-                      {activeReasonCase.fastWhyWrong}
-                    </div>
+                    {!isEn && (
+                      <div className="xs muted" style={{ marginTop: 2 }}>
+                        {activeReasonCase.fastWhyWrong}
+                      </div>
+                    )}
                   </div>
 
                   {/* 慢思考分步草稿 */}
@@ -1188,13 +1221,28 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                             <strong className="xs num">
-                              草稿第 {st.stepNo} 步 · {st.checkLabel}
+                              {isEn
+                                ? `Scratchpad Step ${st.stepNo}`
+                                : `草稿第 ${st.stepNo} 步 · ${st.checkLabel}`}
                             </strong>
                             <span className={`chip num ${unlocked ? 'chip-evidence' : ''}`}>
-                              {unlocked ? '已校验' : '待展开'}
+                              {unlocked ? tr('已校验', 'Verified') : tr('待展开', 'Locked')}
                             </span>
                           </div>
-                          {unlocked && <p className="xs" style={{ marginTop: 4 }}>{st.thought}</p>}
+                          {unlocked && (
+                            <p className="xs" style={{ marginTop: 4 }}>
+                              {isEn
+                                ? reasonCaseId === 'strawberry-r'
+                                  ? [
+                                      'Split into 10 individual characters: s-t-r-a-w-b-e-r-r-y.',
+                                      'Check positions 1–5 (s-t-r-a-w): position 3 is "r" -> running count = 1.',
+                                      'Check positions 6–10 (b-e-r-r-y): positions 8 and 9 are both "r" -> +2.',
+                                      'Sum verified counts: 1 + 2 = 3 occurrences of "r".',
+                                    ][st.stepNo - 1] || st.thought
+                                  : `Verified intermediate reasoning step ${st.stepNo}.`
+                                : st.thought}
+                            </p>
+                          )}
                         </div>
                       );
                     })}
@@ -1207,7 +1255,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       disabled={reasonStep <= 1}
                       onClick={() => setReasonStep((s) => Math.max(1, s - 1))}
                     >
-                      退回一步
+                      {tr('退回一步', 'Step Back')}
                     </button>
                     <button
                       type="button"
@@ -1216,11 +1264,20 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       onClick={() => setReasonStep((s) => Math.min(activeReasonCase.steps.length, s + 1))}
                       data-testid="reason-next-step-btn"
                     >
-                      展开下一验算步
+                      {tr('展开下一验算步', 'Unlock Next Reasoning Step')}
                     </button>
                     {reasonStep === activeReasonCase.steps.length && (
                       <span className="chip chip-evidence" data-testid="reason-verified-answer">
-                        <IconCheck size={14} /> 验算结论：{activeReasonCase.verifiedAnswer}
+                        <IconCheck size={14} />{' '}
+                        {isEn
+                          ? `Verified Answer: ${
+                              reasonCaseId === 'strawberry-r'
+                                ? '3 letter "r"s (positions 3, 8, 9)'
+                                : reasonCaseId === 'breakfast-profit'
+                                  ? '$52 net profit'
+                                  : '9.9 > 9.11 as decimals'
+                            }`
+                          : `验算结论：${activeReasonCase.verifiedAnswer}`}
                       </span>
                     )}
                   </div>
@@ -1229,35 +1286,46 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                 {/* 右：真实 DDPM 余弦调度 Canvas 扩散去噪步进器 */}
                 <div className="section-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                    <h2 className="h3">B. 扩散去噪步进器（Diffusion Stepper）</h2>
+                    <h2 className="h3">
+                      {tr('B. 扩散去噪步进器（Diffusion Stepper）', 'B. Diffusion Denoising Stepper')}
+                    </h2>
                     <span className="chip chip-ai-core num" data-testid="diffusion-snr-badge">
                       Step {diffOutput.step}/{diffOutput.maxSteps} · SNR {diffOutput.snrDb} dB
                     </span>
                   </div>
                   <p className="xs muted">
-                    {isExplorer
-                      ? 'AI 画画不是一笔一划描边，而是从满屏雪花噪点出发，一步步把杂点擦掉、让目标画面清晰浮现！'
-                      : '实时运行余弦噪声调度 x_t = √ᾱ_t · x_0 + √(1 - ᾱ_t) · ε，从 Step 0 纯高斯雪花逐步收敛到 Step 20 清晰草图。'}
+                    {isEn
+                      ? 'Runs live cosine noise schedule x_t = √ᾱ_t · x_0 + √(1 − ᾱ_t) · ε, converging from Step 0 Gaussian static to a crisp Step 20 image.'
+                      : isExplorer
+                        ? 'AI 画画不是一笔一划描边，而是从满屏雪花噪点出发，一步步把杂点擦掉、让目标画面清晰浮现！'
+                        : '实时运行余弦噪声调度 x_t = √ᾱ_t · x_0 + √(1 - ᾱ_t) · ε，从 Step 0 纯高斯雪花逐步收敛到 Step 20 清晰草图。'}
                   </p>
 
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {DIFFUSION_PATTERNS.map((pt) => (
-                      <button
-                        key={pt.id}
-                        type="button"
-                        className={`btn btn-sm ${diffPatternId === pt.id ? 'btn-ink' : 'btn-outline'}`}
-                        onClick={() => setDiffPatternId(pt.id)}
-                        data-testid={`diff-pattern-${pt.id}`}
-                      >
-                        {pt.title}
-                      </button>
-                    ))}
+                    {DIFFUSION_PATTERNS.map((pt) => {
+                      const patEn: Record<string, string> = {
+                        sunrise: 'Mountain Sunrise',
+                        badge: 'Smile Badge',
+                        rocket: 'Explorer Rocket',
+                      };
+                      return (
+                        <button
+                          key={pt.id}
+                          type="button"
+                          className={`btn btn-sm ${diffPatternId === pt.id ? 'btn-ink' : 'btn-outline'}`}
+                          onClick={() => setDiffPatternId(pt.id)}
+                          data-testid={`diff-pattern-${pt.id}`}
+                        >
+                          {isEn ? (patEn[pt.id] ?? pt.id) : pt.title}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {/* 双 Canvas 实时渲染：左=去噪中图像，右=当前待剥离噪声场 */}
                   <div className="diffusion-canvas-row">
                     <div className="diffusion-canvas-card">
-                      <span className="xs muted">当前去噪画面（x_t）</span>
+                      <span className="xs muted">{tr('当前去噪画面（x_t）', 'Denoising Frame (x_t)')}</span>
                       <canvas
                         ref={denoiseCanvasRef}
                         width={192}
@@ -1269,7 +1337,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       />
                     </div>
                     <div className="diffusion-canvas-card">
-                      <span className="xs muted">剩余噪声强度（ε）</span>
+                      <span className="xs muted">{tr('剩余噪声强度（ε）', 'Residual Noise Field (ε)')}</span>
                       <canvas
                         ref={noiseCanvasRef}
                         width={144}
@@ -1278,15 +1346,20 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                         data-testid="diffusion-noise-canvas"
                       />
                       <div className="xs num muted" style={{ textAlign: 'center' }}>
-                        信号权重 {(diffOutput.signalWeight * 100).toFixed(0)}% · 噪声权重{' '}
-                        {(diffOutput.noiseWeight * 100).toFixed(0)}%
+                        {tr(
+                          `信号权重 ${(diffOutput.signalWeight * 100).toFixed(0)}% · 噪声权重 ${(diffOutput.noiseWeight * 100).toFixed(0)}%`,
+                          `Signal ${(diffOutput.signalWeight * 100).toFixed(0)}% · Noise ${(diffOutput.noiseWeight * 100).toFixed(0)}%`,
+                        )}
                       </div>
                     </div>
                   </div>
 
                   <label className="ai-slider-row">
                     <span className="xs" style={{ fontWeight: 700 }}>
-                      拖动去噪步数（Step 0 雪花噪点 → Step 20 清晰轮廓）：
+                      {tr(
+                        '拖动去噪步数（Step 0 雪花噪点 → Step 20 清晰轮廓）：',
+                        'Drag Denoising Step (Step 0 Static → Step 20 Clean Shape): ',
+                      )}
                       <strong className="num">Step {diffStep}</strong>
                     </span>
                     <input
@@ -1307,7 +1380,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       className="btn btn-outline btn-sm"
                       onClick={() => setDiffStep(0)}
                     >
-                      <IconRefresh size={14} /> 回到纯噪点 (Step 0)
+                      <IconRefresh size={14} /> {tr('回到纯噪点 (Step 0)', 'Reset to Pure Noise (Step 0)')}
                     </button>
                     <button
                       type="button"
@@ -1316,7 +1389,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       onClick={() => setDiffStep((s) => Math.min(DIFF_MAX_STEPS, s + 4))}
                       data-testid="diffusion-step-forward-btn"
                     >
-                      去噪前进 +4 步
+                      {tr('去噪前进 +4 步', 'Denoise +4 Steps')}
                     </button>
                   </div>
                 </div>

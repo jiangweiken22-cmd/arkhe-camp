@@ -99,6 +99,37 @@ async function main(): Promise<void> {
         `validate_contracts.py rejected RSI drafts (exit ${py.status}):\n${py.stdout}\n${py.stderr}`,
       );
     }
+
+    const crossRefPy = spawnSync(
+      "python3",
+      [
+        "-c",
+        `import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]) / "contracts" / "tools"))
+import verify_cross_refs as vcr
+assets = vcr.load_assets()
+for p in sorted(Path(sys.argv[2]).glob("*.json")):
+    obj = json.loads(p.read_text(encoding="utf-8"))
+    obj["__path"] = f"rsi_draft/{p.name}"
+    assets[obj["id"]] = obj
+res = vcr.check_closure(assets)
+errs = res["dangling"] + res["self_refs"] + res["islands"] + res["track_gaps"]
+if errs:
+    print("\\n".join(errs), file=sys.stderr)
+    sys.exit(1)
+`,
+        cfg.repoRoot,
+        tmpDir,
+      ],
+      { encoding: "utf-8" },
+    );
+    if (crossRefPy.status !== 0) {
+      throw new Error(
+        `verify_cross_refs.py closure check rejected RSI drafts (exit ${crossRefPy.status}):\n${crossRefPy.stderr}`,
+      );
+    }
+
     contractCheckPassed = true;
     const summaryLine = (py.stdout || "")
       .split("\n")

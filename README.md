@@ -1,144 +1,248 @@
-**English / 总览** | [简体中文](./README.zh-CN.md)
+<p align="center">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-# ArkheCamp · Dual-Core Bilingual Project & Collaboration Studio
+<h1 align="center">ArkheCamp · 源点少年</h1>
 
-A full-stack, bilingual (**Chinese / English**) project-based learning studio for ages **9–15 and 18+ adult builders**, pairing **AI Fundamentals & Vibe Coding** 1:1 with **Business Logic & Real-World User Validation**. Built around four strict guardrails: **zero AI text-to-speech (TTS)** (voice-to-text ASR and sketch upload stay enabled), **AI practice transcripts never count as real-world evidence**, **no ghostwriting**, and **zero red warning badges on learner screens**.
+<p align="center">
+  <strong>Learn AI &amp; Practical Business Hands-On — Use AI to Build, Test, and Refine Your Own Business Project Idea</strong><br />
+  Online Teaching + High-Caliber Real Human Mentor Team (PhD-Led) · Built for Our Hybrid Online-Offline Arkhe Youth Incubator Camp &amp; Remote Adult Learners
+</p>
 
-- **306 Bilingual Teaching Assets & 40-Lesson Course Paths**: Ships with `306/306` structured Chinese/English assets (`191` knowledge cards, `42` interactive lectures, `28` AI fault-debugging ranges, `12` templates, `12` rubrics, `12` Socratic hint ladders, `9` practice roles), a **40-lesson three-track linear curriculum** (**Track A Ages 9–11 Explorer**, **Track B Ages 12–15 Builder**, **Adult Studio 18+**) with 3-question mastery quizzes and direct lab links, `150` eight-pillar corpus anchors, and `264` golden evaluation cases. Switching to `EN` in the top bar renders authentic English titles, summaries, and lesson bodies directly.
-- **Live Multiplayer Whiteboard & 2–4 Person Team Rooms**: Lazy-loaded **Excalidraw + Yjs CRDT** shared canvas with live teammate cursors, one-click sketch handoff to the Build Bench, 6-character team invite codes (2–4 members), real-time chat & voice notes, and peer-to-peer **WebRTC voice call & screen sharing**.
-- **AI Labs, Code X-Ray & Real-World Evidence**: Top-level `AI Core & Frontier` hub (4 interactive algorithm labs + 20 frontier domains), sandboxed single-file prototype builder with anti-black-box Code X-Ray, 72-hour one-time QR respondent receipts (`/receipt/:token`), 1v1 grounded user twins, consumer sandbox calibration, and 12-month multi-currency cashflow modeling. Main bundle stays strictly `< 250 kB` with independent async chunks for `CoursePathPage` and Excalidraw.
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
+  <img src="https://img.shields.io/badge/Backend-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
+  <img src="https://img.shields.io/badge/Auto%20TTS-Disabled%20by%20Design%20(tts%3A%20false)-18181b.svg" alt="Zero Auto TTS" />
+  <img src="https://img.shields.io/badge/Bilingual-English%20%7C%20中文-0ea5e9.svg" alt="Bilingual EN / ZH" />
+</p>
 
 ---
 
-## 一、30 秒本机一键启动
+## Why ArkheCamp Exists
 
-### 前置依赖
-- **Node.js** `22+` 与 `npm`
-- **Python** `3.10+`（含 `jsonschema`；运行浏览器 E2E 时需 `playwright` 与本机 Chrome）
-- **PocketBase** **`0.40.6`**（已自动搜索 `~/.cache/yw-pb/0.40.6/pocketbase`、系统 `PATH` 或通过 `PB_BIN` 指定）
+Most people who want to learn AI and turn a business idea into a real project run into the same four walls:
 
-### 一键拉起全栈三进程
+1. **Ghostwriting instead of thinking** — asking a generic chatbot to write the whole plan stops you from learning how to reason for yourself.
+2. **Fake customer validation** — staying indoors chatting with a polite bot that agrees with everything leaves you unprepared the moment a real buyer pushes back.
+3. **Buzzwords without mechanism** — memorizing prompt tricks without seeing why models hallucinate, drift, or miss hidden costs breaks down on real problems.
+4. **Getting stuck alone** — when a learner hits a hard step and nobody catches it in time, they quietly give up.
+
+**ArkheCamp (源点少年)** is an interactive, bilingual (**English / Chinese**) workbench built to solve those exact problems. Its core purpose is straightforward: **help learners master AI fundamentals and practical business basics through hands-on practice, so they can use AI to build, test, and refine their own real business project ideas.**
+
+- **Our Signature Strength — Online Teaching + High-Caliber Real Human Mentors (PhD-Led Team)**: Software alone cannot replace experienced human guidance. Behind the online workbench stands a **PhD-led real human mentor team** ready to spot stuck learners, review real work, and give direct feedback.
+- **Primary Home — Hybrid Online-Offline Arkhe Youth Incubator Camp**: ArkheCamp primarily powers our **hybrid online-offline Arkhe Youth Incubator Camp** for ages **9–15** (`Track A: Ages 9–11` and `Track B: Ages 12–15`), connecting in-person camp exploration and real-world customer interviews with continuous online AI labs, safe prototyping, and mentor follow-up.
+- **Extended Remote Use for Adults (18+)**: Beyond our youth camp, the exact same platform runs **completely remotely for adult learners and independent founders** (`Adult Builder Studio 18+`, open self-registration for birth years `1920–2025`), supporting **Remote AI Teaching & Hands-on Practice**, **Global AI Education**, **One-Person Company (OPC) Business Coaching**, and **Cross-Border Business Advisory**.
+
+ArkheCamp is the second pillar of the **Arkhe Ecosystem Trilogy**:
+
+```text
+[1] ArkheOS (源策)      ──►  Think clearly: multi-advisor stress tests, vetoes, cashflow checks & team alignment
+        │
+        ▼
+[2] ArkheCamp (源点少年) ──►  Learn & build: hands-on AI + business fundamentals to build & refine your own project idea with PhD-led human mentors
+        │
+        ▼
+[3] ArkheCoplay (源创)   ──►  Ship & grow: develop → publish → monthly trial pass → shared traffic & referral dividends → co-create/crowdfund/co-pay → IP building → brand co-branding → remix & new builders
+```
+
+---
+
+## Four Learning Rules Built Into the System
+
+1. **No Ghostwriting**: Ask the AI mentor to write your assignment or fill out your business plan, and it declines — switching to Socratic questions backed by **150 management and pedagogy reference sources** so you work out the answer yourself.
+2. **AI Roleplay Never Counts as Real Evidence**: Practice rooms deliberately omit any "submit as evidence" button, and the database layer blocks simulated AI chat logs from being saved as proof. Learners must interview real people and collect **72-hour login-free mobile QR receipts**.
+3. **Zero Automatic AI Voice Read-Aloud (`capabilities.tts: false`)**: We intentionally turn off automatic text-to-speech across the entire platform while keeping speech-to-text voice input (ASR), photo upload, and real human voice calls — so every learner reads actively and speaks in their own words.
+4. **Calm Student Workspace, Proactive Mentor Queue**: Learners never face stressful failure alarms on screen; stuck-score alerts appear only on the Mentor Desk so real human teachers can step in warmly before someone gives up.
+
+---
+
+## Core Features
+
+At the center of ArkheCamp sit **two equal cores side by side** — **AI Principles & Building** on one side, and **Business Validation across 6 Project Stations** on the other — so you apply every concept immediately. One click in the top bar switches the entire interface and all **306 structured bilingual teaching assets** live between **English** and **Chinese**.
+
+### 1. Structured Bilingual Course Paths (40 Linear Lessons, 3 Tracks)
+
+- **Track A — Ages 9–11 Explorer (`12` lessons)**: Clear everyday language with zero adult business jargon, larger readable layout, speech-to-text voice input, and photo capture.
+- **Track B — Ages 12–15 Builder (`16` lessons)**: Connects hands-on AI building directly to real-world customer discovery and venture testing.
+- **Adult Builder Studio — Ages 18+ (`12` lessons)**: Open registration across birth years `1920–2025`, tailored for adult learners, educators, independent creators, and solo founders building practical projects.
+- Every lesson combines visual concept briefs, direct jumps into the matching interactive lab, a 3-item hands-on checklist, and a 3-question mastery check (`>= 2/3` unlocks the next lesson).
+- **306 Structured Bilingual Assets (`content/`)**: `191` knowledge cards, `42` interactive lectures, `28` fault-debugging ranges on disk (`26` open to learners by default; `2` held in `reviewed` status for mentor approval), `12` station templates, `12` scoring rubrics, `12` Socratic hint ladders, and `9` practice personas.
+
+### 2. Hands-On AI Core — 4 Interactive Algorithm Labs, Safe Build Bench & Fault Ranges
+
+- **4 Deterministic In-Browser AI Algorithm Labs**:
+  1. **Tokenizer & Softmax Lab**: Type a sentence, inspect how models split text into subword tokens, and drag the temperature slider to see firsthand why language models sample predictably or start hallucinating.
+  2. **Self-Attention Spotlight Lab**: Click any word and trace live attention arcs showing which words in a sentence the model connects.
+  3. **Embedding Galaxy & Open-Book Retrieval (RAG) Lab**: Adjust chunk size and overlap sliders, ask out-of-source questions, and watch the refusal gate honestly say "I don't know" instead of inventing facts.
+  4. **Fast vs. Slow Thinking & Diffusion Denoising Lab**: Compare quick intuition against step-by-step reasoning, and step frame by frame as image noise clears into a crisp picture.
+- **20 Frontier AI Domains + 5-Stage Build Roadmap**: A structured reference gallery of `20` frontier AI topics across `5` categories alongside a `5`-stage hands-on project roadmap to connect core principles to real engineering.
+- **Spec-First Build Bench & Code X-Ray**:
+  - Before generating a prototype, learners write a plain **5-line micro-spec** (who it is for, what triggers it, how the screen responds, sample data, and safety boundaries).
+  - Generated prototypes run inside an **offline isolated sandbox** with zero external scripts and zero outbound network calls.
+  - **Code X-Ray** breaks down the security fence, HTML structure, CSS styling, and JS interaction logic — and asks a 3-choice *"What happens if you change this variable?"* challenge so nobody copies black-box code blindly.
+- **Catch the "Bad AI" Fault-Debugging Ranges & 42 Interactive Lectures**:
+  - **26 open fault ranges** for learners (`28` stored on disk, with `2` reserved in `reviewed` state to demonstrate the mentor publishing gate) feature intentionally flawed AI assistants that hallucinate, flatter, miss hidden costs, or chase vanity metrics. Learners write test cases to catch the bug and repair the prompt before passing.
+  - **42 interactive lectures** (`40` open in seeded default, `2` kept in `reviewed` state for mentor gate review) pair flow diagrams and step checkpoints with interruptible Q&A whenever a learner gets stuck.
+
+### 3. Real-World Business Core — 6-Station Project Validation Loop
+
+Work through six connected project stations: **1. Spot a Real Problem → 2. Understand Real Users → 3. Build a Safe Prototype → 4. Test with Real People → 5. Map the Business Model → 6. Publish Your Project Portfolio**.
+
+- **Socratic Mentor Grounded in 150 Research Sources**: Guides thinking through follow-up questions with expandable citation cards drawn from `150` management and pedagogy entries (adapted to plain everyday wording for younger learners).
+- **5-Level Skeptical Customer Practice Simulator**: Rehearse customer interviews before talking to real buyers. Pitch too aggressively or ask leading questions, and the respondent's skepticism spikes until they end the chat. Three technical safeguards ensure practice transcripts can never be submitted as real evidence.
+- **72-Hour Login-Free Mobile QR Receipts (`/receipt/:token`)**: Generate a one-time QR code for real people you interview or test with. Respondents scan on their phone without creating an account or installing an app, verify your recorded quote, leave honest feedback and a `1–5` score (with speech-to-text support), while the server blocks same-device self-submission.
+- **Honest 1-on-1 User Twins**: Built strictly from verified real interview records. Ask anything the real person never mentioned, and the twin refuses to fabricate — replying **"You need to ask the real person"** and logging the missing question straight onto your next interview checklist.
+- **Locked Forecast + 12-Persona Pricing Sandbox + Reality Calibration**: Before running real tests, the database locks your forecast (returning HTTP `409` on edits so nobody rewrites guesses in hindsight). Then run the **12-persona pricing sandbox** to spot the price-cliff inflection point, and compare **your guess vs. sandbox estimate vs. real-world buyer results** side by side.
+- **Interactive Business Model Canvas & Project Portfolio**: Ages 9–11 build on a 4-block canvas grounded in affordable pocket-money/time loss; ages 12–15 and adults 18+ build a 9-block business canvas attaching real human proof and 48-hour falsification actions — compiling into a structured **Personal Project Portfolio** with a dual-core ledger, 9-domain skill radar, and read-only share link.
+
+### 4. Multiplayer Live Whiteboard, Team Rooms & PhD-Led Human Mentor Desk
+
+- **Multiplayer Live Whiteboard (`Excalidraw` + `Yjs`)**: Real-time shared canvas with **3 built-in templates** (`6-Station Sticky Wall`, `Business Canvas Grid`, `Prototype Wireframe`), live **Mentor Guide View** with follow-along viewport and live annotations, and **one-click export of a sketch straight to the Build Bench**.
+- **2–4 Person Team Rooms (`WebRTC` Voice & Screen Share)**: Pull teammates in via a **6-character short code or QR code**, discuss in real-time text chat, and start peer-to-peer **live voice calls and screen sharing** right inside the room.
+- **PhD-Led Human Mentor Desk & Human-Approved Quality Radar**:
+  - **Shared Claim-Locked Queue**: Automatically sorts learners by stuck score so silent struggles rise to the top, with one-click claim locking so two mentors never duplicate work on the same learner.
+  - **Direct Guidance & Live Room Drop-In**: Mentors inspect learner progress and transcripts, send targeted in-app written guidance (`mentor_messages`), or enter any team whiteboard and voice room using its 6-character code.
+  - **Human-in-the-Loop Curriculum Quality Gate**: Audits all six stations against **264 golden regression tests** and **150 reference anchors**. Every proposed content improvement stays locked in `draft` / `reviewed` status until a real human mentor explicitly reviews and signs off.
+
+---
+
+## Hybrid Youth Camp, Remote Adult Scenarios & Paid Human Mentor Team
+
+### 1. Primary Focus: Hybrid Online-Offline Arkhe Youth Incubator Camp
+ArkheCamp anchors our **hybrid online-offline Arkhe Youth Incubator Camp**, connecting offline group workshops, field observation, and real customer interviews with online AI labs, isolated prototyping, 72-hour QR receipts, and continuous coaching from our PhD-led mentor team.
+
+### 2. Remote Adult Use Across Four Real Scenarios
+Outside the youth incubator camp, adult learners and organizations can run ArkheCamp completely remotely for:
+1. **Remote AI Teaching & Hands-on Practice** — Direct self-registration (`1920–2025`), 12-lesson Adult Builder Studio, 4 interactive AI labs, 26 open fault ranges, live whiteboards, and WebRTC team calls.
+2. **Global AI Education & Bilingual EdTech Expansion** — Live `EN` ↔ `中文` switching across 306 structured bilingual assets and 40 lessons for international cohorts and overseas AI workshops.
+3. **One-Person Company (OPC) Business Coaching** — Pairs rapid AI prototyping with disciplined real-buyer proof (cold-customer drills, 72-hour QR receipts, locked forecasts, pricing curves, and falsifiable business canvases).
+4. **Cross-Border Business Advisory** — Bilingual evidence trails and six-station project dossiers integrate directly with **ArkheOS** for structured executive review.
+
+### 3. Open-Source Software + Paid Real Human Business & AI Mentor Team
+
+> **Transparent Service Boundary:**
+> - **Platform Software — Free & Open Source ([MIT License](./LICENSE))**: The entire workbench, all 306 bilingual assets, 40 lessons, 4 AI labs, 28 fault-range definitions, live whiteboard, WebRTC team rooms, and Mentor Desk are open source and free to inspect and self-host.
+> - **Real Human Business & AI Mentor Team (PhD-Led) — Paid Services**: Behind ArkheCamp stands our real human business and AI mentor team. Whether you join our hybrid Arkhe Youth Incubator Camp or work remotely as an adult learner or solo founder, you can consult our mentors anytime — leave messages, request a 1-on-1 call, or book a live coaching session. **To be completely clear: consultation, targeted messaging, live calls, and meetings with our human business and AI mentor team are paid services.**
+
+---
+
+## Honest Scope & Current Boundaries
+
+| Area | Available Today | Honest Boundary / Planned Next |
+| :--- | :--- | :--- |
+| **Voice & Audio** | **Zero automatic AI text-to-speech (`capabilities.tts: false`)** by design. Peer-to-peer **WebRTC real-time voice calls & screen sharing** work in team rooms, and **speech-to-text input (ASR)** + photo capture work on forms and `/receipt/:token`. | **No asynchronous short voice notes** (no recorded voice-message bubbles), and intentionally **no automatic read-aloud**. |
+| **Fault Ranges & Lectures Gate** | Disk library holds **28** fault ranges and **42** interactive lectures (`306` assets total). Default seeded learner runtime opens **26** ranges and **40** lectures, holding `2` ranges and `2` lectures in `reviewed` state to demonstrate the real human-mentor publishing gate. | We report both numbers plainly (**26 open / 28 on disk**; **40 open / 42 on disk**). Mentors can approve the remaining items directly in Mentor Desk. |
+| **Mentor Whiteboard & Messaging** | Claim-locked shared mentor queue, conversation viewer, direct in-app written guidance (`mentor_messages`), live whiteboard guide view via 6-char room code, and 264-case quality audit. | Mentors currently join a team whiteboard using its **6-character invite code or link** (`?room=...&code=...`). A one-click *"Open student whiteboard"* button directly on Mentor Desk queue cards is planned; `mentor_messages` stays in-app with no external SMS/WeChat push yet. |
+| **Standalone Quality CLI & Remote Env Template** | All core contract checks (`306` assets + `264` golden), cross-reference closure, PocketBase `21`-collection rules, secret scan, `tutor` build + `264/264` golden + `4/4` CollabHub tests + `npm run rsi:iterate` strict draft synthesis audit, `web` production build, and dedicated `deploy/.env.remote.example` pass cleanly. | Auto-synthesized improvement drafts intentionally write only to untracked scratch or mentor-review status and never overwrite `content/` directly without human mentor approval. |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- **Node.js `22+`** and **`npm`**
+- **Python `3.10+`** (with `jsonschema`; plus `playwright` + Chrome if running browser E2E suites)
+- **PocketBase `0.40.6`** (auto-detected from `~/.cache/yw-pb/0.40.6/pocketbase`, `PATH`, or `PB_BIN`)
+
+### 1. Run Locally in 30 Seconds (Zero API Keys Needed)
 
 ```bash
-# 1.（可选）如需接入真实大模型网关，先复制环境变量模板并填入密钥
+# Optional: connect an OpenAI-compatible LLM gateway (skip to run offline immediately)
 cp .env.example .env
 
-# 2. 单命令拉起 PocketBase(8090) + 导师服务 tutor/(8787) + 前台 web/(5173)
-#    首次启动会自动建表、严格导入 content/ 全部 306 份双语内容并幂等写入种子账号与项目
+# Single command starts PocketBase (:8090) + Tutor service (:8787) + Web UI (:5173)
+# First launch imports all 21 PocketBase collections, 306 bilingual assets, and demo accounts
 ./server/dev-up.sh
 ```
 
-启动完成后访问：
-- **工作台前台（Web UI）**：`http://127.0.0.1:5173`
-- **导师服务健康检查（Tutor API）**：`http://127.0.0.1:8787/health`
-- **PocketBase 管理后台**：`http://127.0.0.1:8090/_/`
+Open in your browser:
+- **Workbench Web UI**: `http://127.0.0.1:5173`
+- **Tutor Health Check** (`capabilities.tts: false`): `http://127.0.0.1:8787/health`
+- **PocketBase Admin**: `http://127.0.0.1:8090/_/`
 
-按 `Ctrl+C` 即可优雅停止全部三进程并清理子进程树，无残留占用。
+Useful flags: `SKIP_SEED=1 ./server/dev-up.sh` (skip re-seeding), `START_WEB=0 ./server/dev-up.sh` (backend only). Press `Ctrl+C` to stop all three processes cleanly.
 
-### 接入真实大模型网关（文字 / 看图 / ASR，无 TTS）
+### 2. Pre-Seeded Demo Accounts (`server/seed.py`)
 
-默认未填 `LLM_API_KEY`（或保留 `.env.example` 中的占位符 `sk-your-key-here`）时，`tutor/` 自动以 `LLM_MODE=auto` 运行内置确定性契约引擎，**零密钥即可 100% 完整体验与验收**。
+| Role | Email | Password | What to Try |
+| :--- | :--- | :--- | :--- |
+| **Human Mentor 1** | `mentor1@yuandian.local` | `MentorPass123!` | Shared claim-locked queue, direct mentor messages, quality radar & Content Review gate |
+| **Human Mentor 2 / 3** | `mentor2@yuandian.local` / `mentor3@yuandian.local` | `MentorPass123!` | Multi-mentor claim lock testing |
+| **Track A Learner (Age 10)** | `xiaoyu@yuandian.local` | `KidPass123!` | Explorer track, voice/photo input, 4-block canvas |
+| **Track B Learner (Age 14)** | `ajie@yuandian.local` | `KidPass123!` | Builder track, 1-on-1 user twin, 12-persona pricing curve, 9-block canvas |
+| **Adult Studio Learner (18+)** | `lin@yuandian.local` | `AdultPass123!` | Adult Builder Studio track & real project workflow |
+| **Full-Loop Sample Learner** | `kid07@yuandian.local` | `KidPass123!` | Verified QR receipt + user twin + reality calibration + prototype |
+| **Stuck-Queue Demo Learners** | `stuck1@yuandian.local` – `stuck3@yuandian.local` | `KidPass123!` | High stuck-score learners ranked at top of Mentor Queue |
+| **Admin / PB Superuser** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | Global admin & PocketBase 21-collection dashboard |
 
-如需连接真实 **LiteLLM / DeepSeek / 通义千问 / 任意 OpenAI 兼容网关**，在 `.env`（或启动前环境变量）中配置：
+*(Adult 18+ learners can also self-register directly in the sign-up dialog across birth years `1920–2025`.)*
+
+### 3. Remote Hosting with Docker & Automatic HTTPS
+
+See [`deploy/REMOTE_DEPLOY.md`](./deploy/REMOTE_DEPLOY.md) for the full variable reference:
 
 ```bash
-LLM_MODE=auto                              # auto=真模型优先、故障平滑回退 | live=强制真模型(失败返503) | deterministic=离线确定性
-LLM_BASE_URL=https://api.deepseek.com/v1   # 兼容带 /v1 或不带 /v1 的网关基地址
-LLM_API_KEY=sk-your-key-here               # 仅本地填写，严禁提交入库
-TEXT_MODEL=deepseek-chat                   # 文字导师/陪练/分身/评审预演/造物台（兼容 LLM_MODEL）
-VISION_MODEL=qwen-vl-max                   # 多模态看图（作业/原型草图识别）
-ASR_MODEL=paraformer-v2                    # 语音转文字（仅语音输入，全产品禁用 TTS 朗读）
+cp deploy/.env.remote.example .env
+# Fill in APP_DOMAIN, PUBLIC_BASE_URL, CORS_ORIGIN, strong PB_ADMIN_PASSWORD, and optional LLM_* / ARKHEOS_* keys
+docker compose -f docker-compose.remote.yml up -d --build
 ```
 
-> 常用启动开关：`SKIP_SEED=1 ./server/dev-up.sh`（跳过重复导入与种子）、`START_WEB=0 ./server/dev-up.sh`（仅启后端两进程）。
-
----
-
-## 二、预置演示与测试账号速查表
-
-运行 `./server/dev-up.sh`（或 `python3 server/seed.py`）后，系统自动幂等写入以下账号（来源：[server/seed.py](server/seed.py)）：
-
-| 角色 / 场景 | 登录邮箱 | 密码 | 档位 / 身份 | 预置项目与演示看点 |
-|---|---|---|---|---|
-| **PocketBase 超级管理员** | `tutor-svc@yuandian.local` | `change-me-local` | Superuser | 登录 `http://127.0.0.1:8090/_/` 查看全部 17 个集合（含 `panel_runs`）与安全规则 |
-| **系统管理员** | `admin@yuandian.local` | `AdminPass123!` | `admin` | 内容与全营全局管理权限 |
-| **真人导师 1（共享队列 + RSI）** | `mentor1@yuandian.local` | `MentorPass123!` | `mentor`（林老师） | 共享队列防撞单认领、RSI 自迭代雷达扫描与提案采纳、内容审定发布 |
-| **真人导师 2（共享队列）** | `mentor2@yuandian.local` | `MentorPass123!` | `mentor`（陈老师） | 与 `mentor1` 并发验证共享队列互斥认领（第二人不可抢占已认领单） |
-| **真人导师 3（共享队列）** | `mentor3@yuandian.local` | `MentorPass123!` | `mentor`（周老师） | 共享队列多导师协作测试 |
-| **标准 `junior` 孩子** | `xiaoyu@yuandian.local` | `KidPass123!` | `junior`（10 岁·小雨） | 《书包小提醒》第 ② 站探险模式：大字单栏、语音输入/拍照上传、第 ⑤ 站四块积木商业画布 |
-| **标准 `senior` 孩子** | `ajie@yuandian.local` | `KidPass123!` | `senior`（14 岁·阿杰） | 《考前错题雷达》工作室模式：真人分身、试卖沙盘、第 ⑤ 站九宫格商业假设画布 |
-| **高卡住分红灯孩子 #1–#3** | `stuck1`–`stuck3@yuandian.local` | `KidPass123!` | `junior` / `senior` | 卡住分 **2.000 / 1.900 / 1.800（红灯）**，稳居共享队列前三 |
-| **D6 全闭环样本孩子** | `kid07@yuandian.local` | `KidPass123!` | `senior`（浩然） | 《单词碎片抽认卡》第 ③ 站：已预置**已确认受访者回执 + 真人分身 + 实测校准分（96 分）+ 造物台微原型** |
-
-> 另外还预置 `kid06`–`kid20@yuandian.local`（统一密码 `KidPass123!`，覆盖 ①–⑥ 全六站与两档位）及 6 份未发布内容供导师台内容审定测试。同时支持成人出生年份（1920–2025）自助注册标准学习者账号。
-
----
-
-## 三、D0–D11 & C.5 核心差异化能力导览
-
-| 阶段 / 模块 | 核心能力 | 关键实现与硬边界 |
-|---|---|---|
-| **D0–D5 全六站主干** | ① 发现问题 → ② 理解用户 → ③ 做出原型 → ④ 真人验证（支持环线绕回 ②/③）→ ⑤ 商业模式 → ⑥ 展示发布；两套界面（`junior` / `senior`）+ 真人导师台共享队列 | 知识卡强制含「做一做 + 验一验」发布门槛；AI 导师 3 级提示不跳级、不代写、引用 `[[card:<id>]]` 强校验；陪练与模拟记录（`practice_transcript` / `panel_simulation`）三层禁当证据；`submissions → stations` 状态自动同步且不倒退 `passed` |
-| **D6-A 反讨好态度阶梯** | 陪练角色默认冷淡/怀疑/抵触，按 `resistant → skeptical → indifferent → curious → interested` 五级阶梯演进 | 服务端权威裁决 `locks → keys`：推销/诱导/催促/讨好必冻结或降级；无真实证据最高封顶 `curious` |
-| **D6-B 72h 一次性受访者回执** | 为每条访谈/试用原话生成 **72 小时一次性二维码链接**（`/receipt/:token`），受访者手机免登录确认、补原话并打 1–5 分 | 服务端核销即焚、同账号/设备自核销拦截；量规证据分拿满分 2 分需至少 1 条已确认回执 |
-| **D6-C 1v1 真人分身 + 先预测后实测** | 基于真人访谈原话生成 1v1 分身；找真人前写预测并一键锁定，实测后回填计算 **Brier 分数与过度自信指数** | 原话外问题强替换固定拒答「**这个你得去问真的他**」并入待问清单；锁定后修改返 `409 PREDICTION_LOCKED` |
-| **C.5 多消费者试卖沙盘 + 真人实测对撞** | 8 位小顾客试卖集市（`junior`）与 12 人分层消费者沙盘（`senior`），先押注锁定预期再与线下真人实测对撞校准 | 第 17 个集合 `panel_runs` 锁死初始方案、定价与模拟结果（篡改返 `409 PANEL_RUN_LOCKED`）；无实证方案模拟付费率硬封顶 ≤ 45% |
-| **D6-D 互动讲堂 + 故障靶场 + AI 造物台** | 16 节多角色互动讲堂 + 11 个故障靶场 + AI 造物台五区（拼提示词 / 对照实验 / 造原型 / 写考卷 / 工具卡） | `validateBuildHtml` 强检与 CSP 注入，100% 拦截外链与网络请求并在 `<iframe sandbox="allow-scripts">` 内运行 |
-| **D9-1 Human-in-the-Loop RSI 自迭代飞轮** | `GET /rsi/telemetry`、`POST /rsi/harvest`、`npm run rsi:iterate` + 导师台「RSI 自迭代教研雷达」 | 聚合卡点 → Reflexion 诊断 → 自动产出通过 `contracts/` 强校验的 `draft` 提案与对抗黄金样本；导师采纳入库 `reviewed` 后经「内容审定」终审发布 `published`，绝不自动直发学生端 |
-| **D9-2 高校 AI 与经管教研包（155 资产）** | 新增效应推理（手头鸟、可承受损失）、验证卡/学习卡、商业交换与收入模型、防 AI 代填画布/虚荣指标靶场等 18 份结构化资产 | 155/155 严格通过 `validate_contracts.py --strict-audit` 与交叉引用闭合检查（0 孤岛卡） |
-| **D9-3 Editorial UI v2 + 双档交互商业画布** | 编辑部暖纸赤陶视觉升级（主按钮纯白文字 WCAG AA `>= 4.5`、磨砂暖白登录遮罩零露边）+ 第 ⑤ 站双档交互式商业模式假设画布（BMC Studio） | `junior` 四块活力积木 + 可承受损失底线；`senior` 九宫格 + 假设三态胶囊 + 48h 过关线 + 真人证据挂接，双向同步 PocketBase 草稿；主入口 JS `< 250 kB`、0 `draft` 泄漏 |
-| **D10 六维融合语料 + 混合 RAG 溯源 + RSI v2 (`0.2.0`)** | 91 条六维权威语料库（`open_tutor_systems` 15 / `ai_literacy_training` 18 / `university_ai_pedagogy` 15 / `biz_mgmt_theory` 17 / `youth_venture_cases` 12 / `agent_rsi_evolution` 14）+ 零重依赖 BM25 混合检索 + 导师回答可折叠溯源微卡片 + `rsi-reflexion-dspy@0.2.0` 全源进化台 | 导师 `explain`/`preview`/`roleplay/end` 动态召回 `retrieved_anchors`（`junior` 显示「小锦囊来源」且 100% 零成人黑话，`senior` 显示「经管与教研理论依据」）；RSI v2 自动收割 PB 真轨迹、诊断六站覆盖盲区并输出 Before/After 精准度净提升与黄金集 100% 零退化门禁；采纳草稿严格锁定 `status='draft'` & `human_gate_required=true` |
-| **D11 双核并列架构 + 四大真实算法 AI 实验室 + 反黑盒造物** | 顶栏一级主导航 `AI 原理与前沿馆`（`AiEnlightenmentHub.tsx` 按需懒加载）内置 **4 大本地真实算法交互实验**（BPE 分词与 Softmax/Top-p 温度采样、Transformer 多头自注意力聚光灯、2D 语义星空与滑窗开卷检索 RAG、System 2 慢思考与 Canvas DDPM 扩散去噪步进器）+ **20 大前沿 AI 领域画廊** + **5 阶段 Vibe Coding 修炼路线图**；全六站 `dual-core-station-banner`、导师面板双核筛选、`BuildBenchPage` Spec-First 5 行微规格 + 反黑盒代码透视镜 & 3 选 1 预测挑战 + 《个人创刊号》双核能力总账本 | `React.lazy` 独立分包确保主入口 JS 严格 `< 250 kB`、全组件 0 硬编码 `track ===` 分支、`junior` 档 100% 零成人黑话、三视口（1440/820/390）0 横向溢出与 0 Console Error；反黑盒代码透视镜支持 `POST /api/tutor/build/explain-code` 并内置真实 HTML 静态解析回退，答对预测挑战点亮「破盒架构师」印记 |
-
-| **D13 双语系统课表 + 多人互动白板** | **306 份中英双语教学资产** + **40 节三轨线性课表**（A 轨 / B 轨 / 成人，3 题过关自测 + 实验室直达）+ **150 条语料 / 264 条黄金集**；工作台内置 **Excalidraw + Yjs 多人实时白板**、2–4 人小队邀请码共编、实时聊天/短语音条与 **WebRTC 语音连麦/屏幕共享** | `CoursePathPage` 与 Excalidraw 均为独立 `React.lazy` 异步分包，主入口 JS `< 250 kB`；切 `EN` 直接渲染真实英文标题、摘要与正文；白板草图可一键送入 AI 造物台 |
-
----
-
-## 四、自动化生产门禁一键复跑命令
-
-全部自动化验收均可在本机一键复跑（均要求退出码 `0`）：
+### 4. Verification Commands
 
 ```bash
-# 门禁 1：数据契约 + 全量 306 份双语教学资产与 264 条黄金集严格审计
+# 1. Validate 306 bilingual assets, 264 golden cases, cross-references & PocketBase 21-collection rules
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
-
-# 门禁 2：全量 306 份 content/ 交叉引用闭合核验（0 悬空引用、0 自引用、0 孤岛卡、0 档位断层 + 8/8 反向故障注入自检）
 python3 contracts/tools/verify_cross_refs.py
-
-# 门禁 3：PocketBase 0.40.6 Schema 隔离导入与 11/11 运行时安全规则实测
 python3 contracts/tools/verify_pb_schema.py
 
-# 门禁 4：独立导师服务类型检查 + 编译 + 264/264 黄金回归 + CollabHub 单测 + RSI v2 自迭代流水线
-(cd tutor && npm run typecheck && npm run build && npm test && npm run eval:golden && npm run rsi:iterate)
+# 2. Tutor typecheck, build, 264/264 golden regression tests, CollabHub unit tests & draft audit CLI
+(cd tutor && npm run typecheck && npm run build && npm test && npm run rsi:iterate)
 
-# 门禁 5：前台 TypeScript 严格检查 + Vite 生产构建（主入口 < 250 kB、CoursePath 与 Excalidraw 独立分包、0 draft 泄漏）
+# 3. Frontend typecheck & production build
 (cd web && npm run typecheck && npm run build)
 
-# 门禁 6：全套后端 E2E 终验（主干 + D6 + C.5 + D9 RSI + D10 混合 RAG & RSI v2）
-python3 e2e/verify_backend_e2e.py && python3 e2e/verify_d6_backend_e2e.py && python3 e2e/verify_c5_panel_e2e.py && python3 e2e/verify_d9_rsi_e2e.py && python3 e2e/verify_d10_precision_rsi_e2e.py
-
-# 门禁 7：全套 Playwright 浏览器 E2E 终验（成人注册 + 主干 + D6 + C.5 + 人设 UX + D9 UI/BMC + D9/D10/D11 零 Mock 多视口全栈）
-python3 e2e/verify_adult_auth_e2e.py && python3 e2e/verify_fullstack_e2e.py && python3 e2e/verify_d6_fullstack_e2e.py && python3 e2e/verify_c5_fullstack_e2e.py && python3 e2e/verify_persona_ux_e2e.py && python3 e2e/verify_d9_ui_bmc_e2e.py && python3 e2e/verify_d9_fullstack_e2e.py && python3 e2e/verify_d10_fullstack_e2e.py && python3 e2e/verify_d11_ai_enlightenment_e2e.py
-
-# 门禁 8：密钥扫描 0 泄漏（661 个跟踪文件 + 11/11 反向自检）+ 全套设计线框双视口截图巡检
+# 4. Secret scan across all tracked files
 python3 contracts/tools/scan_secrets.py
-node design/tools/shoot.mjs
 ```
 
 ---
 
-## 五、仓库目录结构与开源许可
+## Repository Layout
 
-| 目录 | 职责说明 |
-|---|---|
-| `contracts/` | PocketBase `0.40.6` Schema（`pb_schema.json`）、前后端共享 TS 契约与纯校验函数（`tutor-api.ts`）、内容 JSON Schema 与校验工具 |
-| `server/` | PocketBase 启动脚本（`start-pb.sh`）、全栈一键启动（`dev-up.sh`）、PB Hooks、内容导入（`import_content.py`）与种子脚本（`seed.py`） |
-| `tutor/` | 独立 Node/TS 导师服务（讲解/陪练/预演/ASR/导师队列 + WS/Yjs 协作白板房间 + 150 条八支柱语料混合 RAG 检索与 RSI v2 引擎 + 264 条黄金集评测） |
-| `web/` | React 19 + Vite + TypeScript 工作台前台（Editorial UI v2、`React.lazy` 按需分包、40 节三轨课表、Excalidraw+Yjs 白板、双档交互商业画布 BMC Studio 等） |
-| `content/` | 全部 306 份中英双语结构化教学资产（191 知识卡、42 互动讲堂、28 故障靶场、12 模板、12 量规、12 提示阶梯、9 陪练角色） |
-| `design/` | 设计令牌（`tokens.css`）、组件规范、5 份可交互静态线框（`wireframes/`）与双尺寸截图巡检脚本（`tools/shoot.mjs`） |
-| `e2e/` | 后端与全栈 Playwright 端到端自动化验证套件 |
-| `docs/` | 架构规划（`plan.md`）、教研与 RSI 调研文档、内容格式规范与全六站规格书 |
+| Directory | Purpose |
+| :--- | :--- |
+| `contracts/` | PocketBase `0.40.6` schema (`pb_schema.json`, `21` collections), shared TypeScript API contracts, content JSON schemas, cross-reference verifier, and secret scanner. |
+| `server/` | One-command launcher (`dev-up.sh`), PocketBase startup (`start-pb.sh`), PB hooks, bilingual asset importer (`import_content.py`), and demo data seeder (`seed.py`). |
+| `tutor/` | Node/TS Tutor & collaboration service (Socratic guidance, skeptical customer simulator, grounded user twins, ASR/vision, mentor queue, Yjs whiteboard & WebRTC signaling hub, `150`-entry research retriever, `264`-case golden evaluation). |
+| `web/` | React 19 + Vite 6 frontend (`40`-lesson course paths, `4` interactive AI algorithm labs, `20` frontier domains, spec-first Build Bench + Code X-Ray, Excalidraw+Yjs whiteboard, WebRTC team rooms, Business Model Canvas, Mentor Desk). |
+| `content/` | All `306` structured English/Chinese learning assets (`191` cards, `42` lectures, `28` fault ranges, `12` templates, `12` rubrics, `12` hint ladders, `9` roles). |
+| `deploy/` | Dockerfiles (`Dockerfile.pb`, `Dockerfile.tutor`, `Dockerfile.web`), `Caddyfile.example`, `.env.remote.example`, and `REMOTE_DEPLOY.md`. |
+| `e2e/` | Backend and Playwright browser end-to-end verification suites (`16` scripts). |
 
-License: [MIT License](./LICENSE)
+---
+
+## Product Walkthrough Videos
+
+| Language | Deliverable | Details |
+| :--- | :--- | :--- |
+| **English Overview** | `ArkheCamp_Project_Overview_EN.mp4` | `07:55` · `1920×1080` · `30fps` — full walkthrough of both cores, 4 AI labs, Build Bench, 72h QR receipts, whiteboard/WebRTC rooms, PhD Mentor Desk & remote adult coaching *(published on [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases))* |
+| **Chinese Overview (中文完整介绍)** | `ArkheCamp_项目详细介绍.mp4` | `07:30` · `1920×1080` · `30fps` — full Chinese walkthrough of ArkheCamp dual-core studio, youth incubator camp, remote adult scenarios & paid human mentor team *(published on [GitHub Releases](https://github.com/jiangweiken22-cmd/arkhe-camp/releases))* |
+
+---
+
+## Arkhe Ecosystem Trilogy
+
+| Project | What It Does | Who It Serves | License |
+| :--- | :--- | :--- | :--- |
+| [**ArkheOS · 源策**](https://github.com/jiangweiken22-cmd/arkhe-os) | Multi-advisor business stress-testing, hard vetoes, live whiteboard, voice/screen share, blind voting & 12 multi-currency calculators | Founders, OPC solo builders, small teams, cross-border advisors, young thinkers | MIT |
+| [**ArkheCamp · 源点少年**](https://github.com/jiangweiken22-cmd/arkhe-camp) *(This repo)* | Hands-on AI & practical business learning studio to build and refine real business project ideas — online teaching + PhD-led real human mentor team for our hybrid Arkhe Youth Incubator Camp & remote adult learners | Youth (`9–15`) in hybrid incubator camps, `18+` remote adult learners, global AI courses, OPC founders | MIT |
+| [**ArkheCoplay · 源创**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | Full indie game & micro-app growth loop: develop → publish → monthly subscription trial → shared traffic & referral dividends → co-create/crowdfund/co-pay → IP building → brand co-branding → remix & new builders | Indie game & micro-app builders, playtesters, co-creators, brand partners | Zero-GPL commercial-safe dependencies |
+
+---
+
+## License
+
+Released under the [**MIT License**](./LICENSE).

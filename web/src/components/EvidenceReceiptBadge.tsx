@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useI18n } from '@/i18n';
 import type { EvidenceItem, EvidenceReceiptRecord } from '@/types/domain';
 import { buildQrMatrix } from '@/utils/qrSvg';
 import { IconCheck, IconClose, IconExternal, IconQr, IconShieldCheck } from '@/components/Icons';
@@ -58,6 +59,7 @@ export const EvidenceReceiptBadge: React.FC<{
   isMentorView?: boolean;
   onSimulateConfirm?: (evId: string) => void;
 }> = ({ evidence, showUnverifiedHint = false, isMentorView = false }) => {
+  const { tr } = useI18n();
   const [open, setOpen] = useState(false);
   const rcpt = evidence.receipt;
   const isVerified = rcpt?.status === 'confirmed';
@@ -72,10 +74,10 @@ export const EvidenceReceiptBadge: React.FC<{
           className="chip chip-evidence receipt-seal-btn"
           onClick={() => setOpen(true)}
           data-testid={`receipt-verified-chip-${evidence.id}`}
-          title="点击查看真人回执证据溯源"
+          title={tr('点击查看真人回执证据溯源', 'View verified QR receipt provenance')}
         >
           <IconShieldCheck size={14} />
-          <span>真人回执已核验</span>
+          <span>{tr('真人回执已核验', '72h Receipt Verified')}</span>
         </button>
       ) : isDenied ? (
         <button
@@ -84,7 +86,7 @@ export const EvidenceReceiptBadge: React.FC<{
           onClick={() => setOpen(true)}
           data-testid={`receipt-denied-chip-${evidence.id}`}
         >
-          受访者标记“不是我”
+          {tr('受访者标记“不是我”', 'Respondent Flagged Not Me')}
         </button>
       ) : isPending ? (
         <button
@@ -93,7 +95,7 @@ export const EvidenceReceiptBadge: React.FC<{
           onClick={() => setOpen(true)}
           data-testid={`receipt-pending-chip-${evidence.id}`}
         >
-          回执待对方确认
+          {tr('回执待对方确认', 'Receipt Pending')}
         </button>
       ) : showUnverifiedHint ? (
         <button
@@ -102,7 +104,7 @@ export const EvidenceReceiptBadge: React.FC<{
           onClick={() => setOpen(true)}
           data-testid={`receipt-unverified-chip-${evidence.id}`}
         >
-          未获回执（个人记录）
+          {tr('未获回执（个人记录）', 'Unverified Self-Note')}
         </button>
       ) : null}
 

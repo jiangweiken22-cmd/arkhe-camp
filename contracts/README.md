@@ -45,7 +45,7 @@ PROMPTS_DIR=../tutor/prompts
 python3 contracts/tools/gen_pb_schema.py > contracts/pb_schema.json
 
 # 2. 启动临时 /tmp PocketBase 0.40.6，导入全部 12 个集合并实测 5 类运行时访问规则，完成后自动清理 /tmp
-PB_BIN=/Users/ken/.cache/yw-pb/0.40.6/pocketbase \
+PB_BIN="$HOME/.cache/yw-pb/0.40.6/pocketbase" \
   python3 contracts/tools/verify_pb_schema.py
 ```
 
@@ -70,7 +70,7 @@ npx --yes -p typescript tsc --noEmit --strict --target ES2022 --module ESNext co
 python3 contracts/tools/validate_contracts.py
 
 # 只读审计外部知识卡目录或完整 content/ 目录（不修改目标目录）
-python3 contracts/tools/validate_contracts.py --audit-dir /Users/ken/yw-dsflash/content --strict-audit
+python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 ```
 
 ### 3.4 交叉引用闭合核验（门禁 2）

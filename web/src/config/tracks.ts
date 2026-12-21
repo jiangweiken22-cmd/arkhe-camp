@@ -831,7 +831,9 @@ export const TRACK_CONFIGS: Record<Track, TrackConfig> = {
 };
 
 export function getTrackConfig(track: Track): TrackConfig {
-  return TRACK_CONFIGS[track];
+  const raw = String(track || '');
+  const safeTrack: Track = raw === 'junior' || raw === 'track_a' ? 'junior' : 'senior';
+  return TRACK_CONFIGS[safeTrack];
 }
 
 const EN_STATIONS: Record<StationNumber, { name: string; juniorHint: string; seniorHint: string; adultHint: string }> = {
@@ -878,8 +880,10 @@ export function getLocalizedTrackConfig(
   audienceMode: AudienceMode,
   locale: Locale,
 ): TrackConfig {
-  const base = TRACK_CONFIGS[track];
-  const isAdult = audienceMode === 'adult';
+  const raw = String(track || '');
+  const safeTrack: Track = raw === 'junior' || raw === 'track_a' ? 'junior' : 'senior';
+  const base = TRACK_CONFIGS[safeTrack];
+  const isAdult = audienceMode === 'adult' || raw === 'adult';
   const isEn = locale === 'en-US';
 
   if (!isAdult && !isEn) {

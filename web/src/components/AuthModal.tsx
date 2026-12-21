@@ -5,6 +5,7 @@ import {
   AUDIENCE_MODES,
   audienceModeToTrack,
   inferAudienceModeFromAccount,
+  normalizeTrack,
   useI18n,
   type AudienceMode,
 } from '@/i18n';
@@ -133,14 +134,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
         try {
           const auth = await loginPocketBase(trimmedEmail, password);
           const rec = auth.record as Record<string, unknown>;
-          const userTrack = (rec.track as Track) || 'senior';
+          const userTrack = normalizeTrack(rec.track);
+          const userRole = (rec.role as UserAccount['role']) || 'kid';
           const userBirthYear = rec.birth_year ? Number(rec.birth_year) : undefined;
-          setAudienceMode(inferAudienceModeFromAccount(userTrack, userBirthYear));
+          setAudienceMode(inferAudienceModeFromAccount(rec.track, userBirthYear, String(rec.role || '')));
           await onAuthenticated({
             id: String(rec.id),
             email: String(rec.email),
             name: String(rec.name || trimmedEmail.split('@')[0]),
-            role: (rec.role as UserAccount['role']) || 'kid',
+            role: userRole,
             track: userTrack,
             birth_year: userBirthYear,
           });
@@ -231,8 +233,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
           id: String(rec.id),
           email: String(rec.email),
           name: String(rec.name || trimmedName),
-          role: 'kid',
-          track: (rec.track as Track) || track,
+          role: (rec.role as UserAccount['role']) || 'kid',
+          track: normalizeTrack(rec.track || track),
           birth_year: rec.birth_year ? Number(rec.birth_year) : effectiveBirthYear,
         });
         onClose();
@@ -429,8 +431,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ pbOnline = false, onClose,
                       <option key={cfg.track} value={cfg.track}>
                         {isEn
                           ? cfg.age_range.max <= 11
-                            ? 'Track A · Explorer (Ages 9–11)'
-                            : 'Track B / Adult · Builder Studio (12+)'
+                            ? 'Track A · Explorer (9–11)'
+                            : 'Track B / Adult Studio (12+)'
                           : cfg.auth_option_label}
                       </option>
                     ))}

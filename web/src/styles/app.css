@@ -334,8 +334,8 @@ select {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  padding: 10px 20px;
+  gap: 8px 10px;
+  padding: 8px 16px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -357,6 +357,18 @@ select {
   color: var(--signal);
 }
 
+.topbar-brand-tagline {
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+}
+
+@media (max-width: 1640px) {
+  .topbar-brand-tagline {
+    display: none;
+  }
+}
+
 .topbar-status-chip {
   max-width: 200px;
   overflow: hidden;
@@ -376,12 +388,12 @@ select {
 
 .nav-pill {
   min-height: 34px;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 7px;
   border: var(--bw-hair) solid transparent;
   background: transparent;
   color: var(--ink-2);
-  font-size: var(--fs-sm);
+  font-size: 13px;
   font-weight: var(--fw-medium);
   cursor: pointer;
   white-space: nowrap;
@@ -403,10 +415,16 @@ select {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   justify-content: flex-end;
   min-width: 0;
+}
+
+.topbar-right .select-compact {
+  max-width: 196px;
+  padding: 0 28px 0 10px;
+  font-size: 13px;
 }
 
 .select-compact {
@@ -3343,18 +3361,35 @@ select {
   font-weight: var(--fw-bold);
 }
 
-/* 全六站顶部 1:1 对称双核并轨看板 */
+/* 全六站顶部 1:1 对称双核并轨看板（窄中栏/平板自适应单列堆叠防挤压截断） */
 .dual-core-station-banner {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
   gap: 12px;
   margin-bottom: var(--sp-4);
 }
 
-@media (max-width: 767px) {
-  .dual-core-station-banner {
+@media (max-width: 1220px) {
+  .shell-three-col .dual-core-station-banner {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.dual-core-pillar-head .chip {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.dual-core-pillar-actions .btn,
+.sandbox-falsify-box .btn {
+  white-space: normal;
+  height: auto;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  line-height: 1.3;
+  text-align: center;
+  max-width: 100%;
 }
 
 .dual-core-pillar {

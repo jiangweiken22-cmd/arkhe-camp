@@ -71,15 +71,27 @@ export function setStoredAudienceMode(next: AudienceMode): void {
   }
 }
 
+export function normalizeTrack(raw?: unknown): Track {
+  return raw === 'junior' || raw === 'track_a' ? 'junior' : 'senior';
+}
+
 export function audienceModeToTrack(mode: AudienceMode): Track {
   return mode === 'explorer' ? 'junior' : 'senior';
 }
 
-export function inferAudienceModeFromAccount(track: Track, birthYear?: number): AudienceMode {
-  if (birthYear && new Date().getFullYear() - birthYear >= 18) {
+export function inferAudienceModeFromAccount(
+  track?: unknown,
+  birthYear?: number,
+  role?: string,
+): AudienceMode {
+  if (
+    track === 'adult' ||
+    role === 'adult' ||
+    (birthYear && new Date().getFullYear() - birthYear >= 18)
+  ) {
     return 'adult';
   }
-  return track === 'junior' ? 'explorer' : 'builder';
+  return normalizeTrack(track) === 'junior' ? 'explorer' : 'builder';
 }
 
 export function trText(zh: string, en: string, locale: Locale = currentLocaleState): string {

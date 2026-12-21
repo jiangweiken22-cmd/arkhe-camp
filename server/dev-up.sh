@@ -34,6 +34,7 @@ export PB_HOST="${PB_HOST:-127.0.0.1}"
 export PB_PORT="${PB_PORT:-8090}"
 export PB_URL="${PB_URL:-http://${PB_HOST}:${PB_PORT}}"
 export PB_DIR="${PB_DIR:-${ROOT_DIR}/server/pb_data}"
+export PB_MIGRATIONS_DIR="${PB_MIGRATIONS_DIR:-${ROOT_DIR}/server/pb_migrations}"
 export PB_HOOKS_DIR="${PB_HOOKS_DIR:-${ROOT_DIR}/server/pb_hooks}"
 export PB_ADMIN_EMAIL="${PB_ADMIN_EMAIL:-tutor-svc@yuandian.local}"
 export PB_ADMIN_PASSWORD="${PB_ADMIN_PASSWORD:-change-me-local}"
@@ -48,7 +49,7 @@ export JUDGE_MODEL="${JUDGE_MODEL:-claude-sonnet}"
 export TUTOR_HOST="${TUTOR_HOST:-127.0.0.1}"
 export TUTOR_PORT="${TUTOR_PORT:-8787}"
 export WEB_HOST="${WEB_HOST:-127.0.0.1}"
-export WEB_PORT="${WEB_PORT:-5173}"
+export WEB_PORT="${WEB_PORT:-${VITE_PORT:-5173}}"
 export CORS_ORIGIN="${CORS_ORIGIN:-http://${WEB_HOST}:${WEB_PORT},http://localhost:${WEB_PORT}}"
 export PROMPTS_DIR="${PROMPTS_DIR:-${ROOT_DIR}/tutor/prompts}"
 
@@ -125,6 +126,7 @@ PIDS+=($!)
 echo "[dev-up] 等待 PocketBase (${PB_URL}) 就绪..."
 wait_http "${PB_URL}/api/health" "PocketBase" 80
 "${ROOT_DIR}/server/start-pb.sh" --import-schema-only
+python3 "${ROOT_DIR}/server/migrate_collab_collections.py"
 
 # 2. 导入 Schema、内容与种子数据（幂等）
 if [[ "${SKIP_SEED}" != "1" ]]; then

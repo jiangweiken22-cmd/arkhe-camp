@@ -7,7 +7,7 @@ import {
 } from '@contracts/tutor-api';
 import type { TrackConfig } from '@/config/tracks';
 import { useI18n } from '@/i18n';
-import { getLocalizedTemplateView, getRubricById } from '@/data/contentRegistry';
+import { getLocalizedTemplateSection, getLocalizedTemplateView, getRubricById } from '@/data/contentRegistry';
 import { assertEvidenceTypeAllowed } from '@/services/pb';
 import { runReviewPreview, transcribeAudioFile } from '@/services/tutorApi';
 import { redactPiiObject, scanPiiObject } from '@/utils/piiScanner';
@@ -277,7 +277,10 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
       >
         <div className="station1-gallery-bar">
           <span className="xs muted">
-            第 ① 站 AI 前沿灵感点火画廊（20 个前沿领域 + 5 阶段 AI 造物路线图，按需懒加载）：
+            {tr(
+              '第 ① 站 AI 前沿灵感点火画廊（20 个前沿领域 + 5 阶段 AI 造物路线图，按需懒加载）：',
+              'Station 1 Frontier AI Spark Gallery (20 Frontier Domains + 5-Stage Engineering Roadmap):',
+            )}
           </span>
           <button
             type="button"
@@ -285,7 +288,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             onClick={() => setStation1GalleryOpen((v) => !v)}
             data-testid="station1-gallery-toggle"
           >
-            {station1GalleryOpen ? '收起前沿灵感画廊' : '展开 20 大前沿领域与 5 阶路线图'}
+            {station1GalleryOpen
+              ? tr('收起前沿灵感画廊', 'Collapse Frontier Gallery')
+              : tr('展开 20 大前沿领域与 5 阶路线图', 'Expand 20 Frontier Domains & Roadmap')}
           </button>
         </div>
         {station1SparkNote && (
@@ -326,10 +331,13 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                 <span className="chip chip-caution">
-                  <IconShieldCheck size={13} /> AI 试卖预测 · 不可充当量规证据
+                  <IconShieldCheck size={13} />{' '}
+                  {tr('AI 试卖预测 · 不可充当量规证据', 'AI Trial Forecast · Never Counts as Real Evidence')}
                 </span>
                 {latestPanelRun?.calibration?.reality_breaker_unlocked && (
-                  <span className="chip chip-evidence">已完成真人实测校准</span>
+                  <span className="chip chip-evidence">
+                    {tr('已完成真人实测校准', 'Real-World Calibration Complete')}
+                  </span>
                 )}
               </div>
               <h2 className="h2" style={{ marginTop: 6 }}>
@@ -346,7 +354,9 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
               data-testid="open-consumer-sandbox-btn"
             >
               <IconSpark size={16} />
-              {sandboxOpen ? '收起试卖沙盘' : '打开试卖沙盘'}
+              {sandboxOpen
+                ? tr('收起试卖沙盘', 'Collapse Market Sandbox')
+                : tr('打开试卖沙盘', 'Open Market Sandbox')}
             </button>
           </div>
         </div>
@@ -392,12 +402,15 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             </button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
-            {template.sections.map((sec) => (
-              <div key={sec.id} className="section-card">
-                <strong className="small">{sec.label}</strong>
-                {sec.help && <p className="xs muted">{sec.help}</p>}
-              </div>
-            ))}
+            {template.sections.map((sec) => {
+              const secView = getLocalizedTemplateSection(sec.id, sec.label, sec.help, isEn);
+              return (
+                <div key={sec.id} className="section-card">
+                  <strong className="small">{secView.label}</strong>
+                  {secView.help && <p className="xs muted">{secView.help}</p>}
+                </div>
+              );
+            })}
           </div>
         </div>
         {renderStation1GallerySection()}
@@ -576,6 +589,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
   const renderSectionEditor = (sec: TemplateFieldDef) => {
     const val = activeSub.content[sec.id];
     const sectionEvidence = activeSub.evidence.filter((ev) => ev.section === sec.id);
+    const secLoc = getLocalizedTemplateSection(sec.id, sec.label, sec.help, isEn);
 
     const renderProminentMediaBar = (onVoiceText: (t: string) => void) =>
       trackConfig.input.prominent_media_controls ? (
@@ -586,7 +600,11 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             onClick={() => startVoiceDictation(sec.id, onVoiceText)}
           >
             <IconMic size={24} />
-            <span>{recordingField === sec.id ? '正在听写…' : '语音转文字'}</span>
+            <span>
+              {recordingField === sec.id
+                ? tr('正在听写…', 'Listening…')
+                : tr('语音转文字', 'Voice to Text')}
+            </span>
           </button>
           <button
             type="button"
@@ -597,7 +615,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
             }}
           >
             <IconCamera size={24} />
-            <span>拍照上传证据</span>
+            <span>{tr('拍照上传证据', 'Upload Photo Proof')}</span>
           </button>
         </div>
       ) : null;
@@ -612,19 +630,19 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
         <div className="section-head">
           <div>
             <h3 className="h3">
-              {sec.label}
-              {sec.required && <span className="xs muted"> · 必填</span>}
+              {secLoc.label}
+              {sec.required && <span className="xs muted"> · {tr('必填', 'Required')}</span>}
             </h3>
-            {sec.help && <p className="xs muted">{sec.help}</p>}
+            {secLoc.help && <p className="xs muted">{secLoc.help}</p>}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             {sectionEvidence.length > 0 ? (
               <span className="chip chip-evidence">
                 <IconCheck size={14} />
-                真人证据 {sectionEvidence.length} 条
+                {tr(`真人证据 ${sectionEvidence.length} 条`, `Real Proof (${sectionEvidence.length})`)}
               </span>
             ) : sec.evidence_slot ? (
-              <span className="chip chip-caution">待补真人证据</span>
+              <span className="chip chip-caution">{tr('待补真人证据', 'Needs Real Proof')}</span>
             ) : null}
             <button
               type="button"
@@ -632,7 +650,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
               onClick={() => setShowAddEvidenceFor(showAddEvidenceFor === sec.id ? null : sec.id)}
             >
               <IconClip size={15} />
-              挂证据
+              {tr('挂证据', 'Attach Proof')}
             </button>
           </div>
         </div>
@@ -844,7 +862,7 @@ export const WorkCanvas: React.FC<WorkCanvasProps> = ({
                   }}
                 >
                   <IconPlus size={16} />
-                  添加一条
+                  {tr('添加一条', 'Add Item')}
                 </button>
               </div>
             </div>

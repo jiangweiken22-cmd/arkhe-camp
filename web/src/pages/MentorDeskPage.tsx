@@ -5,9 +5,9 @@ import {
   type PreviewDimensionScore,
   type Track,
 } from '@contracts/tutor-api';
-import { getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
-import { useI18n } from '@/i18n';
-import { getRubricById } from '@/data/contentRegistry';
+import { getLocalizedTrackConfig, getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
+import { inferAudienceModeFromAccount, useI18n } from '@/i18n';
+import { getLocalizedRubricDimName, getRubricById } from '@/data/contentRegistry';
 import type {
   ContentItemWrapper,
   HandRaiseRecord,
@@ -69,7 +69,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   onUpdateContentStatus,
   onAdoptRsiProposal,
 }) => {
-  const { tr } = useI18n();
+  const { tr, locale } = useI18n();
   const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content' | 'rsi'>('queue');
   const [focusContentId, setFocusContentId] = useState<string | null>(null);
   const sortedKids = useMemo(
@@ -191,25 +191,25 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
       </header>
 
       {/* 顶部统计指标 */}
-      <section className="mentor-stats" aria-label="导师台核心指标">
+      <section className="mentor-stats" aria-label={tr('导师台核心指标', 'Mentor Desk Metrics')}>
         <div className="stat-tile">
-          <div className="xs muted">在营孩子总数</div>
+          <div className="xs muted">{tr('在营孩子总数', 'Active Learners')}</div>
           <div className="h1 num">{sortedKids.length}</div>
         </div>
         <div className="stat-tile">
-          <div className="xs muted">红灯预警（≥1.2）</div>
+          <div className="xs muted">{tr('红灯预警（≥1.2）', 'High Priority (≥1.2)')}</div>
           <div className="h1 num" style={{ color: 'var(--mentor-alert-ink)' }}>
             {redCount}
           </div>
         </div>
         <div className="stat-tile">
-          <div className="xs muted">橙灯提醒（≥0.8）</div>
+          <div className="xs muted">{tr('橙灯提醒（≥0.8）', 'Watch List (≥0.8)')}</div>
           <div className="h1 num" style={{ color: 'var(--mentor-warn-ink)' }}>
             {orangeCount}
           </div>
         </div>
         <div className="stat-tile">
-          <div className="xs muted">待批注作品数</div>
+          <div className="xs muted">{tr('待批注作品数', 'Pending Reviews')}</div>
           <div className="h1 num">{pendingCount}</div>
         </div>
       </section>
@@ -241,12 +241,12 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
               }}
             >
               <div className="h3" style={{ marginBottom: 8 }}>
-                地铁图多孩子总览（同站 &gt;6 人自动折叠）
+                {tr('地铁图多孩子总览（同站 >6 人自动折叠）', 'Station Progress Map (Auto-folds >6 per station)')}
               </div>
               <MetroMap
                 view="mentor"
                 orientation="vertical"
-                trackStations={TRACK_CONFIGS.senior.stations}
+                trackStations={getLocalizedTrackConfig(TRACK_CONFIGS.senior.track, 'builder', locale).stations}
                 progressList={TRACK_CONFIGS.senior.stations.map((s) => ({
                   station: s.station,
                   status: 'available',
@@ -262,7 +262,9 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} data-testid="mentor-queue-list">
-              <div className="xs muted">按卡住分降序（红灯 ≥1.2、橙灯 ≥0.8 自动置顶）</div>
+              <div className="xs muted">
+                {tr('按卡住分降序（红灯 ≥1.2、橙灯 ≥0.8 自动置顶）', 'Sorted by stuck score (≥1.2 high priority, ≥0.8 watch)')}
+              </div>
               {sortedKids.map((kid, idx) => {
                 const pillCls =
                   kid.stuck_level === 'red'
@@ -270,6 +272,11 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                     : kid.stuck_level === 'orange'
                       ? 'stuck-pill-orange'
                       : 'stuck-pill-green';
+                const kidTrackLabel = getLocalizedTrackConfig(
+                  kid.track,
+                  kid.age >= 18 ? 'adult' : inferAudienceModeFromAccount(kid.track),
+                  locale,
+                ).label;
                 return (
                   <button
                     key={kid.kid_id}
@@ -284,27 +291,31 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                         <span className="num xs weak">#{idx + 1}</span>
                         <strong>{kid.kid_name}</strong>
-                        <span className="chip">{TRACK_CONFIGS[kid.track].label}</span>
+                        <span className="chip">{kidTrackLabel}</span>
                       </div>
                       <span className={`chip num ${pillCls}`}>
-                        卡住分 {kid.stuck_score.toFixed(2)}
+                        {tr(`卡住分 ${kid.stuck_score.toFixed(2)}`, `Stuck ${kid.stuck_score.toFixed(2)}`)}
                       </span>
                     </div>
                     <div className="xs muted">
-                      第 0{kid.current_station} 站 · {kid.project_title}
+                      {tr(`第 0${kid.current_station} 站`, `Station 0${kid.current_station}`)} · {kid.project_title}
                     </div>
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                       {kid.hand_raised && (
                         <span className="chip stuck-pill-orange">
                           <IconHand size={12} />
-                          已举手
+                          {tr('已举手', 'Hand Raised')}
                         </span>
                       )}
                       {kid.claimed_by_name && (
-                        <span className="chip">{kid.claimed_by_name}处理中</span>
+                        <span className="chip">
+                          {tr(`${kid.claimed_by_name}处理中`, `Claimed by ${kid.claimed_by_name}`)}
+                        </span>
                       )}
                       {kid.pending_submissions > 0 && (
-                        <span className="chip">待批注 {kid.pending_submissions}</span>
+                        <span className="chip">
+                          {tr(`待批注 ${kid.pending_submissions}`, `Pending ${kid.pending_submissions}`)}
+                        </span>
                       )}
                     </div>
                   </button>
@@ -331,7 +342,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <h2 className="h2">{selectedKid.kid_name}</h2>
-                    <span className="xs muted num">{selectedKid.age} 岁</span>
+                    <span className="xs muted num">{tr(`${selectedKid.age} 岁`, `Age ${selectedKid.age}`)}</span>
                     <span
                       className={`chip num ${
                         selectedKid.stuck_level === 'red'
@@ -341,38 +352,51 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                             : 'stuck-pill-green'
                       }`}
                     >
-                      卡住分 {selectedKid.stuck_score.toFixed(2)}
+                      {tr(`卡住分 ${selectedKid.stuck_score.toFixed(2)}`, `Stuck ${selectedKid.stuck_score.toFixed(2)}`)}
                     </span>
                     {selectedKid.claimed_by_name && (
                       <span className="chip" data-testid="claimed-badge">
-                        {selectedKid.claimed_by_name}处理中
+                        {tr(`${selectedKid.claimed_by_name}处理中`, `Claimed by ${selectedKid.claimed_by_name}`)}
                       </span>
                     )}
                   </div>
                   <div className="small muted" style={{ marginTop: 4 }}>
-                    项目：{selectedKid.project_title} · 第 0{selectedKid.current_station} 站（已用时{' '}
-                    {selectedKid.elapsed_minutes}m / 预期 {selectedKid.expected_minutes}m · 提示 L
-                    {selectedKid.hint_level_max} · 退回 {selectedKid.return_count} 次）
+                    {tr(
+                      `项目：${selectedKid.project_title} · 第 0${selectedKid.current_station} 站（已用时 ${selectedKid.elapsed_minutes}m / 预期 ${selectedKid.expected_minutes}m · 提示 L${selectedKid.hint_level_max} · 退回 ${selectedKid.return_count} 次）`,
+                      `Project: ${selectedKid.project_title} · Station 0${selectedKid.current_station} (${selectedKid.elapsed_minutes}m / est. ${selectedKid.expected_minutes}m · Hint L${selectedKid.hint_level_max} · ${selectedKid.return_count} returns)`,
+                    )}
                   </div>
                 </div>
 
                 {/* 防撞单接手 + 手动调档 */}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <span className="xs muted">档位：</span>
-                    {ALL_TRACKS.map((cfg) => (
-                      <button
-                        key={cfg.track}
-                        type="button"
-                        className={`btn btn-sm ${selectedKid.track === cfg.track ? 'btn-ink' : 'btn-outline'}`}
-                        onClick={() => {
-                          onChangeKidTrack(selectedKid.kid_id, cfg.track);
-                          setNotice(`已将 ${selectedKid.kid_name} 调整为「${cfg.label}」`);
-                        }}
-                      >
-                        {cfg.label}
-                      </button>
-                    ))}
+                    <span className="xs muted">{tr('档位：', 'Track:')}</span>
+                    {ALL_TRACKS.map((cfg) => {
+                      const locLabel = getLocalizedTrackConfig(
+                        cfg.track,
+                        inferAudienceModeFromAccount(cfg.track),
+                        locale,
+                      ).label;
+                      return (
+                        <button
+                          key={cfg.track}
+                          type="button"
+                          className={`btn btn-sm ${selectedKid.track === cfg.track ? 'btn-ink' : 'btn-outline'}`}
+                          onClick={() => {
+                            onChangeKidTrack(selectedKid.kid_id, cfg.track);
+                            setNotice(
+                              tr(
+                                `已将 ${selectedKid.kid_name} 调整为「${cfg.label}」`,
+                                `Switched ${selectedKid.kid_name} to ${locLabel}`,
+                              ),
+                            );
+                          }}
+                        >
+                          {locLabel}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {isClaimedByMe ? (
@@ -385,15 +409,20 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                         setErrorBanner(null);
                         try {
                           await onReleaseKid(selectedKid.kid_id);
-                          setNotice(`已释放 ${selectedKid.kid_name} 回到共享队列`);
+                          setNotice(
+                            tr(
+                              `已释放 ${selectedKid.kid_name} 回到共享队列`,
+                              `Released ${selectedKid.kid_name} back to shared queue`,
+                            ),
+                          );
                         } catch (err) {
-                          setErrorBanner(err instanceof Error ? err.message : '释放接手失败');
+                          setErrorBanner(err instanceof Error ? err.message : tr('释放接手失败', 'Failed to release learner'));
                         } finally {
                           setClaiming(false);
                         }
                       }}
                     >
-                      释放接手
+                      {tr('释放接手', 'Release Claim')}
                     </button>
                   ) : (
                     <button
@@ -405,9 +434,14 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                         setErrorBanner(null);
                         try {
                           await onClaimKid(selectedKid.kid_id);
-                          setNotice(`已接手 ${selectedKid.kid_name}（状态已锁定为“${mentorName}处理中”）`);
+                          setNotice(
+                            tr(
+                              `已接手 ${selectedKid.kid_name}（状态已锁定为“${mentorName}处理中”）`,
+                              `Claimed ${selectedKid.kid_name} (locked to ${mentorName})`,
+                            ),
+                          );
                         } catch (err) {
-                          setErrorBanner(err instanceof Error ? err.message : '接手失败');
+                          setErrorBanner(err instanceof Error ? err.message : tr('接手失败', 'Failed to claim learner'));
                         } finally {
                           setClaiming(false);
                         }
@@ -415,10 +449,10 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                       data-testid="claim-kid-btn"
                     >
                       {claiming
-                        ? '接手中…'
+                        ? tr('接手中…', 'Claiming…')
                         : isClaimedByOther
-                          ? `${selectedKid.claimed_by_name}处理中`
-                          : '立即接手'}
+                          ? tr(`${selectedKid.claimed_by_name}处理中`, `Claimed by ${selectedKid.claimed_by_name}`)
+                          : tr('立即接手', 'Claim Learner')}
                     </button>
                   )}
                 </div>
@@ -429,23 +463,33 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <section className="section-card" data-testid="mentor-latest-submission">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                      <h3 className="h3">当前作品版本（v{selectedKid.latest_submission.version}）</h3>
+                      <h3 className="h3">
+                        {tr(
+                          `当前作品版本（v${selectedKid.latest_submission.version}）`,
+                          `Latest Submission (v${selectedKid.latest_submission.version})`,
+                        )}
+                      </h3>
                       {typeof selectedKid.takeover_ms === 'number' && (
                         <span className="chip num" data-testid="takeover-latency">
-                          接手加载 {selectedKid.takeover_ms}ms
+                          {tr(`接手加载 ${selectedKid.takeover_ms}ms`, `Loaded in ${selectedKid.takeover_ms}ms`)}
                         </span>
                       )}
                     </div>
                     <div className="xs muted" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
                       <span>
-                        已挂真人证据 {selectedKid.latest_submission.evidence.length} 条 · 已获真人回执{' '}
+                        {tr(
+                          `已挂真人证据 ${selectedKid.latest_submission.evidence.length} 条 · 已获真人回执 `,
+                          `Linked evidence: ${selectedKid.latest_submission.evidence.length} · Verified receipts: `,
+                        )}
                         <strong className="num">
                           {selectedKid.latest_submission.evidence.filter((e) => e.receipt?.status === 'confirmed').length}
-                        </strong>{' '}
-                        条
+                        </strong>
+                        {tr(' 条', '')}
                       </span>
                       {selectedKid.latest_submission.evidence.every((e) => e.receipt?.status !== 'confirmed') && (
-                        <span className="chip chip-caution">无回执证据分上限 1 分（可豁免留痕）</span>
+                        <span className="chip chip-caution">
+                          {tr('无回执证据分上限 1 分（可豁免留痕）', 'Max 1 pt without receipt (exemption available)')}
+                        </span>
                       )}
                     </div>
                     {selectedKid.latest_submission.evidence.map((ev) => (
@@ -528,7 +572,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                   </section>
 
                   <section className="section-card" data-testid="mentor-ai-conversation">
-                    <h3 className="h3">孩子与 AI 导师完整对话</h3>
+                    <h3 className="h3">{tr('孩子与 AI 导师完整对话', 'Learner & Socratic AI Transcript')}</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {selectedKid.ai_conversation.map((m) => (
                         <div
@@ -545,8 +589,8 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                             {m.role === 'kid'
                               ? selectedKid.kid_name
                               : m.role === 'human_mentor'
-                                ? `${m.author_name}（真人）`
-                                : 'AI 导师'}
+                                ? tr(`${m.author_name}（真人）`, `${m.author_name} (Human Mentor)`)
+                                : tr('AI 导师', 'Socratic AI')}
                           </div>
                           <div>{m.text}</div>
                         </div>
@@ -558,18 +602,28 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                 {/* 右侧：量规逐维打分（含 AI 分差值校准）+ 批注 + 站内消息/腾讯会议 */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <section className="section-card">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                      <h3 className="h3">量规逐维打分</h3>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                      <h3 className="h3">{tr('量规逐维打分', 'Rubric Assessment')}</h3>
                       <div className="num">
-                        <strong>{computedHumanTotal}</strong> 分{' '}
+                        <strong>{computedHumanTotal}</strong> {tr('分', 'pts')}{' '}
                         <span className="xs muted">
-                          （较 AI 预估 {aiEstimateTotal} 分差值 {scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta}）
+                          {tr(
+                            `（较 AI 预估 ${aiEstimateTotal} 分差值 ${scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta}）`,
+                            `(vs. AI est. ${aiEstimateTotal}, delta ${scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta})`,
+                          )}
                         </span>
                       </div>
                     </div>
 
                     {rubricDimensions.map((d) => {
                       const val = dimScores[d.id] ?? { quality: 2 as const, evidence: 2 as const };
+                      const dimTitle =
+                        locale === 'en-US'
+                          ? String(
+                              (d as unknown as { name_en?: string }).name_en ||
+                                getLocalizedRubricDimName(d.id, d.name, true),
+                            )
+                          : d.name;
                       return (
                         <div
                           key={d.id}
@@ -583,11 +637,12 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                           }}
                         >
                           <div className="small" style={{ fontWeight: 700 }}>
-                            {d.name}（权重 {Math.round(d.weight * 100)}%）
+                            {dimTitle}
+                            {tr(`（权重 ${Math.round(d.weight * 100)}%）`, ` (Weight ${Math.round(d.weight * 100)}%)`)}
                           </div>
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                             <label className="xs">
-                              质量(0-3)：
+                              {tr('质量(0-3)：', 'Quality (0–3): ')}
                               <select
                                 className="select-compact"
                                 value={val.quality}
@@ -609,7 +664,7 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                               </select>
                             </label>
                             <label className="xs">
-                              证据(0-2)：
+                              {tr('证据(0-2)：', 'Evidence (0–2): ')}
                               <select
                                 className="select-compact"
                                 value={val.evidence}
@@ -639,42 +694,63 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                       className="field-textarea"
                       value={feedbackText}
                       onChange={(e) => setFeedbackText(e.target.value)}
-                      placeholder="写给孩子的批注与下一步建议……"
+                      placeholder={tr('写给孩子的批注与下一步建议……', 'Write rubric feedback & concrete next steps…')}
+                      data-testid="mentor-feedback-textarea"
                     />
                     <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                       <button
                         type="button"
                         className="btn btn-outline btn-sm"
+                        data-testid="mentor-grade-return-btn"
                         onClick={() => {
                           onGradeSubmission(
                             selectedKid.kid_id,
                             'return',
-                            feedbackText.trim() || '请按量规补齐真人原话与现场证据后再次提交。',
+                            feedbackText.trim() ||
+                              tr(
+                                '请按量规补齐真人原话与现场证据后再次提交。',
+                                'Please attach verbatim real-user quotes and field evidence per the rubric, then resubmit.',
+                              ),
                             currentDimList,
                             computedHumanTotal,
                           );
                           setFeedbackText('');
-                          setNotice(`已退回 ${selectedKid.kid_name} 的作品并记录量规差值`);
+                          setNotice(
+                            tr(
+                              `已退回 ${selectedKid.kid_name} 的作品并记录量规差值`,
+                              `Returned ${selectedKid.kid_name}'s submission with rubric feedback`,
+                            ),
+                          );
                         }}
                       >
-                        批注退回修改
+                        {tr('批注退回修改', 'Return for Revision')}
                       </button>
                       <button
                         type="button"
                         className="btn btn-ink btn-sm"
+                        data-testid="mentor-grade-pass-btn"
                         onClick={() => {
                           onGradeSubmission(
                             selectedKid.kid_id,
                             'pass',
-                            feedbackText.trim() || '证据扎实，通过本站！可以进入下一站。',
+                            feedbackText.trim() ||
+                              tr(
+                                '证据扎实，通过本站！可以进入下一站。',
+                                'Solid field evidence—Station passed! You may proceed to the next station.',
+                              ),
                             currentDimList,
                             computedHumanTotal,
                           );
                           setFeedbackText('');
-                          setNotice(`已通过 ${selectedKid.kid_name} 的本站作品（${computedHumanTotal} 分）`);
+                          setNotice(
+                            tr(
+                              `已通过 ${selectedKid.kid_name} 的本站作品（${computedHumanTotal} 分）`,
+                              `Approved ${selectedKid.kid_name}'s submission (${computedHumanTotal} pts)`,
+                            ),
+                          );
                         }}
                       >
-                        通过本站
+                        {tr('通过本站', 'Approve Station')}
                       </button>
                     </div>
                   </section>
@@ -758,33 +834,47 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
                       className="field-input"
                       value={msgBody}
                       onChange={(e) => setMsgBody(e.target.value)}
-                      placeholder="给孩子发一条站内文字消息……"
+                      placeholder={tr('给孩子发一条站内文字消息……', 'Send a targeted in-app mentor message…')}
+                      data-testid="mentor-message-input"
                     />
                     <input
                       type="url"
                       className="field-input"
                       value={meetingUrl}
                       onChange={(e) => setMeetingUrl(e.target.value)}
-                      placeholder="可选：粘贴腾讯会议链接（https://meeting.tencent.com/...）"
+                      placeholder={tr(
+                        '可选：粘贴腾讯会议链接（https://meeting.tencent.com/...）',
+                        'Optional: Paste video meeting link (https://...)',
+                      )}
                     />
                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                       <button
                         type="button"
                         className="btn btn-ink btn-sm"
+                        data-testid="mentor-send-message-btn"
                         onClick={() => {
                           if (!msgBody.trim() && !meetingUrl.trim()) return;
                           onSendMentorMessage(
                             selectedKid.kid_id,
-                            msgBody.trim() || '点击下方链接进入腾讯会议，我们语音聊 5 分钟。',
+                            msgBody.trim() ||
+                              tr(
+                                '点击下方链接进入腾讯会议，我们语音聊 5 分钟。',
+                                'Join the meeting link below for a quick 5-minute mentor check-in.',
+                              ),
                             meetingUrl.trim() || undefined,
                           );
                           setMsgBody('');
                           setMeetingUrl('');
-                          setNotice(`已向 ${selectedKid.kid_name} 发送站内消息`);
+                          setNotice(
+                            tr(
+                              `已向 ${selectedKid.kid_name} 发送站内消息`,
+                              `Sent in-app mentor message to ${selectedKid.kid_name}`,
+                            ),
+                          );
                         }}
                       >
                         <IconSend size={15} />
-                        发送消息
+                        {tr('发送消息', 'Send Message')}
                       </button>
                     </div>
                   </section>

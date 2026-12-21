@@ -56,8 +56,9 @@ PLACEHOLDER = re.compile(
     r")$"
 )
 
-# .env.example 中必须保持占位形态的变量
-MUST_STAY_PLACEHOLDER = ("LLM_API_KEY", "LITELLM_API_KEY", "PB_ADMIN_PASSWORD")
+# 示例环境文件中必须保持占位形态的变量
+MUST_STAY_PLACEHOLDER = ("LLM_API_KEY", "LITELLM_API_KEY", "PB_ADMIN_PASSWORD", "ARKHEOS_API_TOKEN")
+ENV_EXAMPLE_FILES = (".env.example", "deploy/.env.remote.example")
 
 # 故意携带假凭据的测试夹具：这些文件的全部命中是考题本身，不是泄漏。
 # ponytail: 按文件白名单而非放宽正则 —— 放宽正则会让真泄漏一起溜过去。
@@ -135,22 +136,25 @@ def check_allowlist_fresh() -> list[str]:
 
 
 def check_env_example() -> list[str]:
-    """.env.example 的敏感变量必须仍是占位符。"""
-    path = REPO_ROOT / ".env.example"
-    if not path.exists():
-        return [".env.example 缺失（示例配置是新同学的唯一入口，不应删除）"]
+    """.env.example 与 deploy/.env.remote.example 的敏感变量必须存在且仍是占位符。"""
     problems = []
-    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        stripped = line.strip()
-        if stripped.startswith("#") or "=" not in stripped:
+    for rel in ENV_EXAMPLE_FILES:
+        path = REPO_ROOT / rel
+        if not path.exists():
+            problems.append(f"{rel} 缺失（示例配置是本地/远程部署入口，不应缺失）")
             continue
-        key, _, val = stripped.partition("=")
-        if key.strip() in MUST_STAY_PLACEHOLDER:
-            v = val.strip().strip("\"'")
-            if v and not PLACEHOLDER.match(v):
-                problems.append(
-                    f".env.example:{lineno}: {key.strip()} 不再是占位符（疑似填入真实值）"
-                )
+        problems.extend(scan_file(path))
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith("#") or "=" not in stripped:
+                continue
+            key, _, val = stripped.partition("=")
+            if key.strip() in MUST_STAY_PLACEHOLDER:
+                v = val.strip().strip("\"'")
+                if v and not PLACEHOLDER.match(v):
+                    problems.append(
+                        f"{rel}:{lineno}: {key.strip()} 不再是占位符（疑似填入真实值）"
+                    )
     return problems
 
 

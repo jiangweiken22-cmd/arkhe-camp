@@ -13,7 +13,7 @@ import {
   type ValidEvidenceType,
 } from '@contracts/tutor-api';
 import { getTrackConfig } from '@/config/tracks';
-import { getCurrentAudienceMode, getCurrentLocale } from '@/i18n';
+import { getCurrentAudienceMode, getCurrentLocale, normalizeTrack } from '@/i18n';
 import type {
   BuildVersionRecord,
   CardUsageRecord,
@@ -82,7 +82,7 @@ export function getPbAuthUser(): UserAccount | null {
     email: String(rec.email || ''),
     name: String(rec.name || String(rec.email || '').split('@')[0] || '用户'),
     role: (rec.role as UserRole) || 'kid',
-    track: (rec.track as Track) || 'senior',
+    track: normalizeTrack(rec.track),
     birth_year: rec.birth_year ? Number(rec.birth_year) : undefined,
   };
 }
@@ -680,7 +680,8 @@ export interface HydratedKidWorkspace {
 }
 
 export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<HydratedKidWorkspace> {
-  const trackCfg = getTrackConfig(user.track);
+  const safeTrack = normalizeTrack(user.track);
+  const trackCfg = getTrackConfig(safeTrack);
   const ownerFilter = `owner = "${escapeFilter(user.id)}"`;
 
   const [projectsRaw, contentRaw] = await Promise.all([
@@ -708,7 +709,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
       owner: user.id,
       station: String(st1.id),
       version: 1,
-      template_id: `tpl-s1-${user.track}`,
+      template_id: `tpl-s1-${safeTrack}`,
       template_version: '0.1.0',
       content: {},
       status: 'draft',
@@ -889,7 +890,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
     const s = raw as unknown as Record<string, unknown>;
     const subId = String(s.submission);
     if (String(s.scorer_type) === 'ai_estimate' && !aiPreviewBySub.has(subId)) {
-      aiPreviewBySub.set(subId, mapPbScoreToPreview(s, user.track));
+      aiPreviewBySub.set(subId, mapPbScoreToPreview(s, safeTrack));
     }
   }
 
@@ -1069,7 +1070,7 @@ export async function loadKidWorkspaceFromPb(user: UserAccount): Promise<Hydrate
   });
 
   const panelRuns: PanelRunRecord[] = panelRunsRaw.map((raw) =>
-    mapPbPanelRun(raw as unknown as Record<string, unknown>, projectId, user.track),
+    mapPbPanelRun(raw as unknown as Record<string, unknown>, projectId, safeTrack),
   );
 
   const builds: BuildVersionRecord[] = buildsRaw
@@ -1364,16 +1365,17 @@ export async function loadMentorDeskFromPb(): Promise<HydratedMentorDesk> {
 
   const currentYear = new Date().getFullYear();
   const kids: MentorKidRow[] = queueData.items.map((item) => {
+    const safeItemTrack = normalizeTrack(item.track);
     const kidHrs = handRaises.filter((h) => h.project_id === item.project_id);
     const openHrIds = kidHrs.filter((h) => h.status === 'open').map((h) => h.id);
     const claimedHrIds = kidHrs.filter((h) => h.status === 'claimed').map((h) => h.id);
-    const age = item.birth_year ? Math.max(8, currentYear - item.birth_year) : item.track === 'junior' ? 10 : 14;
+    const age = item.birth_year ? Math.max(8, currentYear - item.birth_year) : safeItemTrack === 'junior' ? 10 : 14;
     return {
       kid_id: item.kid_id,
       kid_name: item.kid_name,
       kid_email: item.kid_email,
       age,
-      track: item.track,
+      track: safeItemTrack,
       project_id: item.project_id,
       project_title: item.project_title,
       current_station: item.current_station,
@@ -1396,7 +1398,7 @@ export async function loadMentorDeskFromPb(): Promise<HydratedMentorDesk> {
         owner: item.kid_id,
         station: item.current_station,
         version: 1,
-        template_id: `tpl-s${item.current_station}-${item.track}`,
+        template_id: `tpl-s${item.current_station}-${safeItemTrack}`,
         content: {},
         status: 'draft',
         evidence: [],
@@ -2184,15 +2186,29 @@ export async function syncCollabRoomMetadataToPb(params: {
   inviteCode?: string;
 }): Promise<boolean> {
   if (!isPbAuthenticated() || collabRoomsCollectionAvailable === false) return false;
+  const nowIso = new Date().toISOString();
   try {
-    await pb.collection('collab_rooms').create({
-      room_id: params.roomId,
-      project_id: params.projectId,
-      project_title: params.projectTitle,
-      invite_code: params.inviteCode || '',
-      max_team_members: 4,
-      last_active_at: new Date().toISOString(),
+    const existing = await pb.collection('collab_rooms').getList(1, 1, {
+      filter: pb.filter('room_id = {:rid}', { rid: params.roomId }),
     });
+    if (existing.items.length > 0) {
+      const rec = existing.items[0];
+      await pb.collection('collab_rooms').update(rec.id, {
+        project_id: params.projectId,
+        project_title: params.projectTitle,
+        ...(params.inviteCode ? { invite_code: params.inviteCode } : {}),
+        last_active_at: nowIso,
+      });
+    } else {
+      await pb.collection('collab_rooms').create({
+        room_id: params.roomId,
+        project_id: params.projectId,
+        project_title: params.projectTitle,
+        invite_code: params.inviteCode || '',
+        max_team_members: 4,
+        last_active_at: nowIso,
+      });
+    }
     collabRoomsCollectionAvailable = true;
     return true;
   } catch (err) {

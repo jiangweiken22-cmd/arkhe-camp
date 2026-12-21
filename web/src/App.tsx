@@ -6,11 +6,12 @@ import type {
   StationNumber,
   Track,
 } from '@contracts/tutor-api';
-import { getLocalizedTrackConfig, getStationConfig, getTrackConfig } from '@/config/tracks';
+import { getLocalizedTrackConfig, getStationConfig } from '@/config/tracks';
 import {
   AUDIENCE_MODES,
   audienceModeToTrack,
   inferAudienceModeFromAccount,
+  normalizeTrack,
   useI18n,
   type AudienceMode,
 } from '@/i18n';
@@ -576,7 +577,11 @@ export const App: React.FC = () => {
     [cardUsages, currentProject.id],
   );
 
-  const hydrateAfterPbAuth = useCallback(async (u: UserAccount) => {
+  const hydrateAfterPbAuth = useCallback(async (rawUser: UserAccount) => {
+    const u: UserAccount = {
+      ...rawUser,
+      track: normalizeTrack(rawUser.track),
+    };
     for (const timer of saveTimersRef.current.values()) clearTimeout(timer);
     saveTimersRef.current.clear();
     pendingSavesRef.current.clear();
@@ -654,7 +659,7 @@ export const App: React.FC = () => {
     setPredictions(ws.predictions);
     setPanelRuns(ws.panelRuns);
     setBuildsByProject((prev) => ({ ...prev, [ws.project.id]: ws.builds }));
-    setAudienceMode(inferAudienceModeFromAccount(u.track, u.birth_year));
+    setAudienceMode(inferAudienceModeFromAccount(rawUser.track, u.birth_year, u.role));
     setLoadedContent(ws.contentItems);
     setContentItems(ws.contentItems);
     setContentLoaded(true);
@@ -1527,7 +1532,10 @@ export const App: React.FC = () => {
     e.preventDefault();
     if (!newProjectTitle.trim()) return;
     let projId = `proj-${Date.now()}`;
-    if (isPbAuthenticated() && kidProfileForWorkspace.role === 'kid') {
+    if (
+      isPbAuthenticated() &&
+      (kidProfileForWorkspace.role === 'kid' || kidProfileForWorkspace.role === 'adult')
+    ) {
       const created = await createProjectOnPb(
         kidProfileForWorkspace.id,
         newProjectTitle.trim(),
@@ -1788,37 +1796,49 @@ export const App: React.FC = () => {
             ))}
           </select>
 
-          <select
-            className="select-compact"
-            value={activeAccountId}
-            onChange={(e) => {
-              const id = e.target.value;
-              const isDemo = demoAccountIdsRef.current.has(id);
-              if (isDemo) {
-                logoutPocketBase();
-                setPbLoggedIn(false);
-                setSubmissions(loadOfflineSubmissions(seedSubmissionsRef.current));
-                setSaveStatus('idle');
-                setSaveError(null);
-              }
-              setActiveAccountId(id);
-              const acc = accounts.find((a) => a.id === id);
-              if (acc) {
-                setAudienceMode(inferAudienceModeFromAccount(acc.track, acc.birth_year));
-              }
-              if (acc?.role === 'mentor' || acc?.role === 'admin') setActiveView('mentor');
-              else if (activeView === 'mentor') setActiveView('workbench');
-            }}
-            aria-label={tr('切换账号', 'Switch account')}
-            data-testid="account-switcher"
-          >
-            {accounts.map((acc) => (
-              <option key={acc.id} value={acc.id}>
-                {acc.name}（
-                {acc.role === 'mentor' || acc.role === 'admin' ? tr('真人导师', 'Mentor') : getTrackConfig(acc.track).label}）
-              </option>
-            ))}
-          </select>
+          {accounts.length > 1 && (
+            <select
+              className="select-compact"
+              value={activeAccountId}
+              onChange={(e) => {
+                const id = e.target.value;
+                const isDemo = demoAccountIdsRef.current.has(id);
+                if (isDemo) {
+                  logoutPocketBase();
+                  setPbLoggedIn(false);
+                  setSubmissions(loadOfflineSubmissions(seedSubmissionsRef.current));
+                  setSaveStatus('idle');
+                  setSaveError(null);
+                }
+                setActiveAccountId(id);
+                const acc = accounts.find((a) => a.id === id);
+                if (acc) {
+                  setAudienceMode(inferAudienceModeFromAccount(acc.track, acc.birth_year, acc.role));
+                }
+                if (acc?.role === 'mentor' || acc?.role === 'admin') setActiveView('mentor');
+                else if (activeView === 'mentor') setActiveView('workbench');
+              }}
+              aria-label={tr('切换账号', 'Switch account')}
+              data-testid="account-switcher"
+            >
+              {accounts.map((acc) => {
+                const displayName = acc.id === 'guest' ? tr('未登录访客', 'Guest') : acc.name;
+                const roleOrTrackLabel =
+                  acc.role === 'mentor' || acc.role === 'admin'
+                    ? tr('真人导师', 'Mentor')
+                    : getLocalizedTrackConfig(
+                        acc.track,
+                        inferAudienceModeFromAccount(acc.track, acc.birth_year, acc.role),
+                        locale,
+                      ).label;
+                return (
+                  <option key={acc.id} value={acc.id}>
+                    {isEn ? `${displayName} (${roleOrTrackLabel})` : `${displayName}（${roleOrTrackLabel}）`}
+                  </option>
+                );
+              })}
+            </select>
+          )}
 
           <button
             type="button"
@@ -1881,7 +1901,10 @@ export const App: React.FC = () => {
               </span>
               <div>
                 <div className="xs muted">
-                  ArkheCamp · 双核成长工作台（AI 原理·Vibe Coding·前沿视野 × 商业底层逻辑·真人实证）
+                  {tr(
+                    'ArkheCamp · 双核成长工作台（AI 原理·安全造物·前沿视野 × 商业底层逻辑·真人实证）',
+                    'ArkheCamp · Dual-Core Hands-On Workbench (AI Principles & Safe Building × Real-World Business Validation)',
+                  )}
                 </div>
                 <h2 className="h2" style={{ marginTop: 2 }}>{trackConfig.aiCore.welcomeDualCoreTitle}</h2>
               </div>

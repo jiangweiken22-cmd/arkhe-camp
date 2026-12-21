@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+!deploy/.env.remote.example
 .DS_Store
 __pycache__/
 *.pyc

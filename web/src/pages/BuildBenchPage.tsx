@@ -80,7 +80,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   onBuildsChange,
   onMountBuildToStation3,
 }) => {
-  const { tr } = useI18n();
+  const { isEn, tr } = useI18n();
   const cfg = trackConfig.d6_build_bench;
   const [zone, setZone] = useState<BuildBenchZone>(initialZone);
 
@@ -224,8 +224,10 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       return next;
     });
   }, [initialBuilds]);
-  const [protoInstruction, setProtoInstruction] = useState(
-    `做一个「${project.title}」单页互动登记板，能让同学匿名登记并勾选已认领。`,
+  const [protoInstruction, setProtoInstruction] = useState(() =>
+    isEn
+      ? `Build a single-page interactive check-in board for "${project.title}" where users can register items and mark them claimed.`
+      : `做一个「${project.title}」单页互动登记板，能让同学匿名登记并勾选已认领。`,
   );
   const [sketchLayoutJson, setSketchLayoutJson] = useState<string>('');
   const [incomingSketchPreviewUrl, setIncomingSketchPreviewUrl] = useState<string | null>(null);
@@ -237,13 +239,23 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
 
   // D11: Spec-First 五行微规格引导器状态
   const [specOpen, setSpecOpen] = useState(true);
-  const [specLines, setSpecLines] = useState({
-    who: `需要「${project.title}」的同班同学与走读生`,
-    trigger: '输入物品或问题要点后点击主按钮立即提交登记',
-    state: '清单立即追加 1 条编号卡片，支持点击切换“已处理”状态',
-    data: '示例 1：蓝色保温杯（窗台）；示例 2：校服外套（后排）；示例 3：错题本（讲台）',
-    edge: '空输入时礼貌拦截提醒，严禁收集手机号或发起外网请求',
-  });
+  const [specLines, setSpecLines] = useState(() =>
+    isEn
+      ? {
+          who: `Target users and early adopters of "${project.title}"`,
+          trigger: 'Type an item or issue note and click the primary submit button',
+          state: 'Immediately appends a numbered card to the list with a one-click status toggle',
+          data: 'Sample 1: Insulated bottle (window); Sample 2: Hoodie (back row); Sample 3: Notebook (desk)',
+          edge: 'Politely block empty input; never collect phone numbers or send external network requests',
+        }
+      : {
+          who: `需要「${project.title}」的同班同学与走读生`,
+          trigger: '输入物品或问题要点后点击主按钮立即提交登记',
+          state: '清单立即追加 1 条编号卡片，支持点击切换“已处理”状态',
+          data: '示例 1：蓝色保温杯（窗台）；示例 2：校服外套（后排）；示例 3：错题本（讲台）',
+          edge: '空输入时礼貌拦截提醒，严禁收集手机号或发起外网请求',
+        },
+  );
   const specFilledCount = Object.values(specLines).filter((v) => v.trim().length > 0).length;
 
   // D11: 反黑盒代码透视镜 & 3 选 1 改变量预测挑战状态
@@ -264,16 +276,30 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   }, [activeBuild?.id]);
 
   const handleApplySpecToInstruction = () => {
-    const compiled = [
-      `【Spec-First 五行微规格 · ${project.title}】`,
-      `1. 给谁用：${specLines.who.trim() || '目标用户'}`,
-      `2. 点哪里触发：${specLines.trigger.trim() || '点击主操作按钮'}`,
-      `3. 状态与画面变化：${specLines.state.trim() || '实时更新界面状态'}`,
-      `4. 3 条真实感示例数据：${specLines.data.trim() || '3 条校园常见示例'}`,
-      `5. 空输入与安全边界：${specLines.edge.trim() || '空输入温和提示，禁止外网请求'}`,
-    ].join('\n');
+    const compiled = isEn
+      ? [
+          `[Spec-First 5-Line Micro-Spec · ${project.title}]`,
+          `1. Who it is for: ${specLines.who.trim() || 'Target users'}`,
+          `2. Trigger action: ${specLines.trigger.trim() || 'Click primary action button'}`,
+          `3. Screen & state response: ${specLines.state.trim() || 'Update UI state immediately'}`,
+          `4. 3 realistic sample entries: ${specLines.data.trim() || '3 realistic domain examples'}`,
+          `5. Empty input & safety bounds: ${specLines.edge.trim() || 'Politely block empty input; no outbound network requests'}`,
+        ].join('\n')
+      : [
+          `【Spec-First 五行微规格 · ${project.title}】`,
+          `1. 给谁用：${specLines.who.trim() || '目标用户'}`,
+          `2. 点哪里触发：${specLines.trigger.trim() || '点击主操作按钮'}`,
+          `3. 状态与画面变化：${specLines.state.trim() || '实时更新界面状态'}`,
+          `4. 3 条真实感示例数据：${specLines.data.trim() || '3 条校园常见示例'}`,
+          `5. 空输入与安全边界：${specLines.edge.trim() || '空输入温和提示，禁止外网请求'}`,
+        ].join('\n');
     setProtoInstruction(compiled);
-    setProtoNotice('已将 5 行微规格合成为结构化造物指令，点击「生成单文件交互原型」即可开工！');
+    setProtoNotice(
+      tr(
+        '已将 5 行微规格合成为结构化造物指令，点击「生成单文件交互原型」即可开工！',
+        'Synthesized 5-line micro-spec into a structured prototype instruction — click "Generate Single-File Interactive Prototype" to build!',
+      ),
+    );
   };
 
   const handleExplainCode = async () => {
@@ -295,6 +321,13 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       setXrayLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (xrayResult && !xrayLoading) {
+      void handleExplainCode();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isEn]);
 
   const handleSubmitPrediction = (challengeId: string, correctIndex: number) => {
     const picked = selectedChoices[challengeId];
@@ -553,14 +586,20 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <div className="xs muted">
-            亲手用 AI 造东西，再亲手写考卷检验它 · {trackConfig.label}（非开放式闲聊框）
+            {tr(
+              `亲手用 AI 造东西，再亲手写考卷检验它 · ${trackConfig.label}（非开放式闲聊框）`,
+              `Spec-First Building & Adversarial Prompt Testing · ${trackConfig.label} (Structured Studio, No Ghostwriting)`,
+            )}
           </div>
           <h1 className="h1" style={{ marginTop: 4 }}>
-            AI 造物台 · {project.title}
+            {tr(`AI 造物台 · ${project.title}`, `Build Bench · ${project.title}`)}
           </h1>
           {contextCard && (
             <div className="chip chip-evidence" style={{ marginTop: 6 }} data-testid="build-context-card-chip">
-              来自知识卡「{contextCard.title}」的动手任务：{contextCard.do_it?.tool || '造物台'}
+              {tr(
+                `来自知识卡「${contextCard.title}」的动手任务：${contextCard.do_it?.tool || '造物台'}`,
+                `Linked from Card "${contextCard.title_en || contextCard.title}"`,
+              )}
             </div>
           )}
         </div>
@@ -574,7 +613,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
             data-testid="build-socratic-hint-btn"
           >
             <IconSpark size={15} />
-            {socraticLevel === 0 ? '卡住了？看苏格拉底提示' : `下一级提示（当前 L${socraticLevel}/3）`}
+            {socraticLevel === 0
+              ? tr('卡住了？看苏格拉底提示', 'Stuck? View Socratic Hint')
+              : tr(`下一级提示（当前 L${socraticLevel}/3）`, `Next Hint Tier (L${socraticLevel}/3)`)}
           </button>
         </div>
       </header>
@@ -803,9 +844,11 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                  <span className="chip chip-ai-core">Spec-First · 先立规矩再造物</span>
+                  <span className="chip chip-ai-core">
+                    {tr('Spec-First · 先立规矩再造物', 'Spec-First · Rules Before Code')}
+                  </span>
                   <span className="chip chip-evidence num" data-testid="spec-filled-count">
-                    已完成 {specFilledCount} / 5 行
+                    {tr(`已完成 ${specFilledCount} / 5 行`, `${specFilledCount} / 5 Lines Ready`)}
                   </span>
                 </div>
                 <h2 className="h3" style={{ marginTop: 4 }}>
@@ -819,7 +862,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                 onClick={() => setSpecOpen((v) => !v)}
                 data-testid="toggle-spec-builder-btn"
               >
-                {specOpen ? '收起五行引导' : '展开五行引导'}
+                {specOpen ? tr('收起五行引导', 'Collapse 5-Line Spec') : tr('展开五行引导', 'Expand 5-Line Spec')}
               </button>
             </div>
 
@@ -827,7 +870,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
               <>
                 <div className="spec-lines-grid">
                   <label className="spec-line-field">
-                    <span className="xs" style={{ fontWeight: 700 }}>① 给谁用（目标用户）</span>
+                    <span className="xs" style={{ fontWeight: 700 }}>
+                      {tr('① 给谁用（目标用户）', '1. Target User (Who is it for?)')}
+                    </span>
                     <input
                       type="text"
                       className="field-input"
@@ -837,7 +882,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     />
                   </label>
                   <label className="spec-line-field">
-                    <span className="xs" style={{ fontWeight: 700 }}>② 点哪里触发（核心交互动作）</span>
+                    <span className="xs" style={{ fontWeight: 700 }}>
+                      {tr('② 点哪里触发（核心交互动作）', '2. Core Trigger (What user action starts it?)')}
+                    </span>
                     <input
                       type="text"
                       className="field-input"
@@ -847,7 +894,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     />
                   </label>
                   <label className="spec-line-field">
-                    <span className="xs" style={{ fontWeight: 700 }}>③ 状态 / 画面怎么变（预期反馈）</span>
+                    <span className="xs" style={{ fontWeight: 700 }}>
+                      {tr('③ 状态 / 画面怎么变（预期反馈）', '3. State & Screen Response (Expected feedback)')}
+                    </span>
                     <input
                       type="text"
                       className="field-input"
@@ -857,7 +906,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     />
                   </label>
                   <label className="spec-line-field">
-                    <span className="xs" style={{ fontWeight: 700 }}>④ 3 条真实感示例数据</span>
+                    <span className="xs" style={{ fontWeight: 700 }}>
+                      {tr('④ 3 条真实感示例数据', '4. Three Realistic Sample Data Items')}
+                    </span>
                     <input
                       type="text"
                       className="field-input"
@@ -867,7 +918,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     />
                   </label>
                   <label className="spec-line-field is-full">
-                    <span className="xs" style={{ fontWeight: 700 }}>⑤ 空输入或出错提示什么（安全与异常边界）</span>
+                    <span className="xs" style={{ fontWeight: 700 }}>
+                      {tr('⑤ 空输入或出错提示什么（安全与异常边界）', '5. Empty Input & Safety Boundaries (Offline sandbox rules)')}
+                    </span>
                     <input
                       type="text"
                       className="field-input"
@@ -885,7 +938,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                     data-testid="spec-apply-btn"
                   >
                     <IconSpark size={15} />
-                    把 5 行规格合成造物指令
+                    {tr('把 5 行规格合成造物指令', 'Compile 5-Line Spec into Build Prompt')}
                   </button>
                 </div>
               </>
@@ -895,10 +948,12 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
           <div className="mentor-detail-grid">
             <div className="section-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <h2 className="h3">一句话 / 草图生成单页微原型</h2>
+              <h2 className="h3">{tr('一句话 / 草图生成单页微原型', 'Prompt or Sketch → Safe Single-Page Prototype')}</h2>
               <span className="chip num">
-                已迭代 {builds.length} 版
-                {cfg.prototype_edit_mode === 'chat_only' ? ` / 上限 ${cfg.prototype_max_rounds} 轮` : ''}
+                {tr(`已迭代 ${builds.length} 版`, `${builds.length} version(s)`)}
+                {cfg.prototype_edit_mode === 'chat_only'
+                  ? tr(` / 上限 ${cfg.prototype_max_rounds} 轮`, ` / max ${cfg.prototype_max_rounds}`)
+                  : ''}
               </span>
             </div>
 
@@ -926,7 +981,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
               <label className="btn btn-outline btn-sm" style={{ cursor: 'pointer' }}>
                 <IconCamera size={15} />
-                上传手绘草图（转布局 JSON）
+                {tr('上传手绘草图（转布局 JSON）', 'Upload Sketch (to Layout JSON)')}
                 <input
                   type="file"
                   accept="image/*"
@@ -944,10 +999,10 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
               >
                 <IconTool size={15} />
                 {generatingProto
-                  ? '安全生成中…'
+                  ? tr('安全生成中…', 'Generating Safely…')
                   : builds.length > 0
-                    ? '改一改并生成新版本'
-                    : '生成单文件交互原型'}
+                    ? tr('改一改并生成新版本', 'Refine & Build New Version')
+                    : tr('生成单文件交互原型', 'Generate Safe Prototype')}
               </button>
             </div>
 
@@ -974,7 +1029,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
             {builds.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-                  <span className="xs muted">版本历史（支持回退对比）：</span>
+                  <span className="xs muted">{tr('版本历史（支持回退对比）：', 'Version History (Click to inspect):')}</span>
                   {cfg.prototype_edit_mode === 'html_and_tree' && (
                     <button
                       type="button"
@@ -982,7 +1037,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                       onClick={() => setShowHtmlEditor((v) => !v)}
                       data-testid="toggle-html-editor-btn"
                     >
-                      {showHtmlEditor ? '收起 HTML 源码' : '查看 / 编辑 HTML 源码'}
+                      {showHtmlEditor
+                        ? tr('收起 HTML 源码', 'Hide HTML Source')
+                        : tr('查看 / 编辑 HTML 源码', 'View / Edit HTML Source')}
                     </button>
                   )}
                 </div>
@@ -1026,9 +1083,12 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
           <div className="section-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <div>
-                <h2 className="h3">受控沙盒实时预览</h2>
+                <h2 className="h3">{tr('受控沙盒实时预览', 'Isolated Sandbox Live Preview')}</h2>
                 <div className="xs muted">
-                  sandbox=&quot;allow-scripts&quot; · 禁止外链脚本、禁止网络请求、禁止同源越权
+                  {tr(
+                    'sandbox="allow-scripts" · 禁止外链脚本、禁止网络请求、禁止同源越权',
+                    'sandbox="allow-scripts" · Zero external scripts, zero outbound network, zero origin access',
+                  )}
                 </div>
               </div>
               {activeBuild && onMountBuildToStation3 && (
@@ -1049,7 +1109,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                   }}
                   data-testid="mount-proto-station3-btn"
                 >
-                  一键挂载到 ③ 站作品
+                  {tr('一键挂载到 ③ 站作品', 'Mount to Station 03')}
                 </button>
               )}
             </div>
@@ -1088,11 +1148,16 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                   <span className="chip chip-ai-core">
-                    <IconShieldCheck size={13} /> 破黑盒 · 读懂代码再迭代
+                    <IconShieldCheck size={13} />{' '}
+                    {tr('破黑盒 · 读懂代码再迭代', 'De-Blackbox · Inspect Before Iterating')}
                   </span>
                   {boxBreakerSolvedIds.length > 0 && (
                     <span className="chip chip-evidence" data-testid="box-breaker-badge">
-                      <IconSpark size={13} /> 破盒架构师印记（已破解 {boxBreakerSolvedIds.length} 题）
+                      <IconSpark size={13} />{' '}
+                      {tr(
+                        `破盒架构师印记（已破解 ${boxBreakerSolvedIds.length} 题）`,
+                        `Box-Breaker Badge (${boxBreakerSolvedIds.length} solved)`,
+                      )}
                     </span>
                   )}
                 </div>
@@ -1109,7 +1174,11 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                 data-testid="explain-code-btn"
               >
                 <IconCpu size={15} />
-                {xrayLoading ? '正在透视解析…' : xrayResult ? '重新透视当前原型代码' : '讲懂这段代码'}
+                {xrayLoading
+                  ? tr('正在透视解析…', 'Inspecting Code…')
+                  : xrayResult
+                    ? tr('重新透视当前原型代码', 'Re-Inspect Prototype Code')
+                    : tr('讲懂这段代码', 'Explain This Code')}
               </button>
             </div>
 
@@ -1179,11 +1248,14 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                               }
                               data-testid={`explain-code-ack-${layer.id}`}
                             />
-                            我读懂了这一块
+                            {tr('我读懂了这一块', 'Understood')}
                           </label>
                         </div>
                         <p className="xs">{layer.role_summary}</p>
-                        <p className="xs muted">删掉会怎样：{layer.if_removed}</p>
+                        <p className="xs muted">
+                          {tr('删掉会怎样：', 'If removed: ')}
+                          {layer.if_removed}
+                        </p>
                         <pre className="xray-code-pre">{layer.snippet}</pre>
                       </div>
                     );
@@ -1193,7 +1265,9 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                 {/* 右栏：3 选 1 改变量预测挑战 */}
                 <div className="pred-challenge-panel" data-testid="prediction-challenge-box">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-                    <strong className="small">先预测再验证 · 3 选 1 改变量挑战</strong>
+                    <strong className="small">
+                      {tr('先预测再验证 · 3 选 1 改变量挑战', 'Predict Before Running · 3-Choice Variable Challenge')}
+                    </strong>
                     <div style={{ display: 'flex', gap: 4 }}>
                       {xrayResult.challenges.map((ch, i) => (
                         <button
@@ -1204,7 +1278,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                           onClick={() => setActivePredIdx(i)}
                           data-testid={`pred-tab-${i}`}
                         >
-                          题 {i + 1}
+                          {tr(`题 ${i + 1}`, `Q${i + 1}`)}
                         </button>
                       ))}
                     </div>
@@ -1264,7 +1338,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                             onClick={() => handleSubmitPrediction(ch.id, ch.correct_index)}
                             data-testid="pred-submit-btn"
                           >
-                            锁定我的预测并核验
+                            {tr('锁定我的预测并核验', 'Lock Prediction & Verify')}
                           </button>
                           {activePredIdx < xrayResult.challenges.length - 1 && (
                             <button
@@ -1272,7 +1346,7 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                               className="btn btn-outline btn-sm"
                               onClick={() => setActivePredIdx((i) => i + 1)}
                             >
-                              下一道预测题 →
+                              {tr('下一道预测题 →', 'Next Challenge →')}
                             </button>
                           )}
                         </div>

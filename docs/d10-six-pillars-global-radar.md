@@ -3,7 +3,7 @@
 > 产出：ArkheCamp · DeepSeek Flash（批量任务集群）
 > 路径：`/tmp/yuandian-d10-external-radar/D10_six_pillars_global_radar.md`
 > 配套语料：`/tmp/yuandian-d10-external-radar/external_pedagogy_biz_cases.json`（48 条）
-> 基线：`/Users/ken/yuandian-workbench` 只读参考（`content/` 155 份资产、`docs/rsi-and-pedagogy-research.md`）
+> 基线：仓库根目录只读参考（`content/` 155 份资产、`docs/rsi-and-pedagogy-research.md`）
 > 检索时间：2026-12-16（web 检索，来源列表见 §7）
 
 ## 0. 证据级别与阅读说明

@@ -705,14 +705,14 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
       {mentorEl}
       {collabModalsEl}
 
-      <nav className="mobile-tabbar" aria-label="手机端视图切换">
+      <nav className="mobile-tabbar" aria-label={tr('手机端视图切换', 'Mobile view switcher')}>
         <button
           type="button"
           className={mobileTab === 'map' ? 'is-active' : undefined}
           onClick={() => setMobileTab('map')}
         >
           <IconMap size={18} />
-          <span>旅程</span>
+          <span>{tr('旅程', 'Path')}</span>
         </button>
         <button
           type="button"
@@ -720,7 +720,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
           onClick={() => setMobileTab('canvas')}
         >
           <IconDoc size={18} />
-          <span>作品</span>
+          <span>{tr('作品', 'Canvas')}</span>
         </button>
         <button
           type="button"
@@ -728,7 +728,7 @@ export const WorkbenchPage: React.FC<WorkbenchPageProps> = ({
           onClick={() => setMobileTab('mentor')}
         >
           <IconChat size={18} />
-          <span>导师</span>
+          <span>{tr('导师', 'Mentor')}</span>
         </button>
       </nav>
     </div>

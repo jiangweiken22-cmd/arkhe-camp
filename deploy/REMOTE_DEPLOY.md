@@ -54,8 +54,10 @@ curl -sS "https://${APP_DOMAIN}/health"
 服务健康后，执行 Schema 幂等导入、全量内容库校验导入与初始角色准备：
 
 ```bash
-# 1. 导入 21 个 PocketBase 集合定义
+# 1. 导入 21 个 PocketBase 核心集合定义与实时协作房间集合
 PB_URL="https://${APP_DOMAIN}/pb" ./server/start-pb.sh --import-schema-only
+PB_URL="https://${APP_DOMAIN}/pb" PB_ADMIN_EMAIL="${PB_ADMIN_EMAIL}" PB_ADMIN_PASSWORD="${PB_ADMIN_PASSWORD}" \
+  python3 server/migrate_collab_collections.py
 
 # 2. 校验并幂等导入 content/ 全量课程资产（所有资产默认以 reviewed 态入库，由导师审定发布）
 python3 server/import_content.py \

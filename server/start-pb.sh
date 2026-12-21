@@ -11,6 +11,7 @@ PB_HOST="${PB_HOST:-127.0.0.1}"
 PB_PORT="${PB_PORT:-8090}"
 PB_URL="${PB_URL:-http://${PB_HOST}:${PB_PORT}}"
 PB_DIR="${PB_DIR:-${ROOT_DIR}/server/pb_data}"
+PB_MIGRATIONS_DIR="${PB_MIGRATIONS_DIR:-${ROOT_DIR}/server/pb_migrations}"
 PB_HOOKS_DIR="${PB_HOOKS_DIR:-${ROOT_DIR}/server/pb_hooks}"
 PB_ADMIN_EMAIL="${PB_ADMIN_EMAIL:-tutor-svc@yuandian.local}"
 PB_ADMIN_PASSWORD="${PB_ADMIN_PASSWORD:-change-me-local}"
@@ -35,7 +36,7 @@ elif [[ "${1:-}" == "--import-schema-only" ]]; then
   IMPORT_SCHEMA_ONLY=1
 fi
 
-mkdir -p "${PB_DIR}"
+mkdir -p "${PB_DIR}" "${PB_MIGRATIONS_DIR}"
 
 if [[ "${IMPORT_SCHEMA_ONLY}" -eq 0 ]]; then
   echo "[start-pb] PB_BIN=${RESOLVED_PB_BIN} ($("${RESOLVED_PB_BIN}" --version))"
@@ -99,6 +100,7 @@ if [[ "${INIT_ONLY}" -eq 1 ]]; then
   "${RESOLVED_PB_BIN}" serve \
     --http="${PB_HOST}:${PB_PORT}" \
     --dir="${PB_DIR}" \
+    --migrationsDir="${PB_MIGRATIONS_DIR}" \
     --hooksDir="${PB_HOOKS_DIR}" \
     --hooksWatch=false >/tmp/yw-pb-init.log 2>&1 &
   PB_PID=$!
@@ -118,5 +120,6 @@ fi
 exec "${RESOLVED_PB_BIN}" serve \
   --http="${PB_HOST}:${PB_PORT}" \
   --dir="${PB_DIR}" \
+  --migrationsDir="${PB_MIGRATIONS_DIR}" \
   --hooksDir="${PB_HOOKS_DIR}" \
   --hooksWatch=false

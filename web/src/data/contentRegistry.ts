@@ -45,27 +45,203 @@ export function pickBilingualText(isEn: boolean, zh?: string | null, en?: string
   return zh || '';
 }
 
+const CANONICAL_TOOL_LABELS_EN: Record<string, string> = {
+  '造物台·拼提示词': 'Build Bench: Prompt Blocks',
+  '造物台·对照实验': 'Build Bench: Compare Lab',
+  '造物台·造原型': 'Build Bench: Prototype Sandbox',
+  '造物台·写考卷': 'Build Bench: Eval Exam',
+  '造物台·工具卡': 'Build Bench: Tool Cards',
+  '语音转文字': 'Speech-to-Text',
+  '看图模型': 'Vision Sketch Model',
+  '练习场': 'Practice Simulator',
+};
+
+export function localizeCanonicalTool(tool?: string | null, isEn = false): string | null {
+  if (!tool) return null;
+  if (!isEn) return tool;
+  if (CANONICAL_TOOL_LABELS_EN[tool]) return CANONICAL_TOOL_LABELS_EN[tool];
+  if (tool.includes('+')) {
+    return tool
+      .split('+')
+      .map((s) => CANONICAL_TOOL_LABELS_EN[s.trim()] ?? s.trim())
+      .join(' + ');
+  }
+  return tool;
+}
+
 export function getLocalizedCardView(card: KnowledgeCardData, isEn: boolean) {
+  const title = pickBilingualText(isEn, card.title, card.title_en);
+  const summary = pickBilingualText(isEn, card.summary, card.summary_en);
+  const body = pickBilingualText(isEn, card.body_md, card.body_en);
+  const keyPoints =
+    isEn && Array.isArray(card.key_points_en) && card.key_points_en.length > 0
+      ? card.key_points_en
+      : card.key_points ?? [];
+  const rawToolEn = isEn && card.do_it_en?.tool ? card.do_it_en.tool : localizeCanonicalTool(card.do_it?.tool, isEn);
+
+  const fallbackDoTextEn = rawToolEn
+    ? `Open ${rawToolEn} and apply "${title}" to your current project draft (${card.do_it?.minutes ?? 5} min).`
+    : `Apply "${title}" directly to your current station draft (${card.do_it?.minutes ?? 5} min).`;
+  const fallbackProducesEn = card.do_it?.target_section_id
+    ? `Updated "${card.do_it.target_section_id}" section entry grounded in "${keyPoints[0] ?? title}"`
+    : `Concrete draft update & action record for "${title}"`;
+
+  const method = card.check_it?.method ?? 'data';
+  const fallbackCheckTextEn =
+    method === 'real_person'
+      ? `Validate your updated draft with at least 1 real person offline and record their exact words verbatim.`
+      : method === 'rubric'
+        ? `Cross-check your draft line by line against the station rubric criteria for "${title}".`
+        : `Verify every number, constraint, and assumption in your draft with countable real-world facts.`;
+  const fallbackPassSignalEn =
+    method === 'real_person'
+      ? `Recorded a concrete past-event quote (time, context, and action) rather than polite praise.`
+      : `Documented verifiable figures or evidence showing whether your assumption held or needs revision.`;
+
   return {
-    title: pickBilingualText(isEn, card.title, card.title_en),
-    summary: pickBilingualText(isEn, card.summary, card.summary_en),
-    body: pickBilingualText(isEn, card.body_md, card.body_en),
-    keyPoints:
-      isEn && Array.isArray(card.key_points_en) && card.key_points_en.length > 0
-        ? card.key_points_en
-        : card.key_points ?? [],
-    doItText: pickBilingualText(isEn, card.do_it?.text, card.do_it_en?.text),
-    doItProduces: pickBilingualText(isEn, card.do_it?.produces, card.do_it_en?.produces),
-    doItTool: isEn && card.do_it_en?.tool ? card.do_it_en.tool : card.do_it?.tool ?? null,
-    checkItText: pickBilingualText(isEn, card.check_it?.text, card.check_it_en?.text),
-    checkItPassSignal: pickBilingualText(
-      isEn,
-      card.check_it?.pass_signal,
-      card.check_it_en?.pass_signal,
-    ),
-    example:
-      isEn && card.example_en?.bad && card.example_en?.good ? card.example_en : card.example,
+    title,
+    summary,
+    body,
+    keyPoints,
+    doItText: isEn ? (card.do_it_en?.text?.trim() || fallbackDoTextEn) : (card.do_it?.text || ''),
+    doItProduces: isEn ? (card.do_it_en?.produces?.trim() || fallbackProducesEn) : (card.do_it?.produces || ''),
+    doItTool: rawToolEn,
+    checkItText: isEn ? (card.check_it_en?.text?.trim() || fallbackCheckTextEn) : (card.check_it?.text || ''),
+    checkItPassSignal: isEn
+      ? (card.check_it_en?.pass_signal?.trim() || fallbackPassSignalEn)
+      : (card.check_it?.pass_signal || ''),
+    example: isEn
+      ? card.example_en?.bad && card.example_en?.good
+        ? card.example_en
+        : undefined
+      : card.example,
   };
+}
+
+const TEMPLATE_SECTION_EN: Record<string, { label: string; help?: string }> = {
+  troubles: { label: '3 Everyday Annoyances I Spotted', help: 'Record who ran into what trouble and when—add a photo or sketch if possible.' },
+  chosen_trouble: { label: 'The 1 Problem I Will Solve First', help: 'Pick the most frequent and frustrating problem from your list above.' },
+  why_this_one: { label: 'Why This Problem Matters', help: 'How many times a week does it happen? How do people get by right now?' },
+  candidate_problems: { label: 'Candidate Problem List', help: 'List 3 observed real-world problems first, then eliminate false needs.' },
+  problem_statement: { label: 'Problem Statement', help: 'State clearly: Who + in what context + faces what friction + at what cost (time/money/stress), without mixing in your solution.' },
+  one_line_vision: { label: 'One-Line Vision', help: 'How users’ lives improve once this problem is solved (under 25 words for your portfolio cover).' },
+  why_now: { label: 'Why Now', help: 'What recent shift in tools, habits, or context makes solving this worthwhile right now?' },
+  field_observations: { label: 'Initial Field Observations', help: 'Attach at least 2 real observations: field photos, timed logs, or verbatim quotes overheard.' },
+  my_trouble: { label: 'Problem Under Investigation', help: 'Carried over from Station 1 (you may refine it).' },
+  questions: { label: 'Questions I Plan to Ask', help: 'Start with concrete past-event prompts like "When was the last time…"' },
+  interviews: { label: 'Real-Person Interview Log' },
+  surprise: { label: 'My Biggest Surprise', help: 'After listening to 3 real people, what surprised you most?' },
+  problem: { label: 'Problem Statement', help: 'Carried over from Station 1 (editable).' },
+  assumptions: { label: 'Pre-Interview Hypotheses', help: 'Write down your guesses before interviewing so you can compare afterward.' },
+  question_guide: { label: 'Interview Guide', help: 'Focus on concrete past behavior and leave room for follow-up questions.' },
+  persona_who: { label: 'User Persona: Who They Are' },
+  persona_behavior: { label: 'User Persona: Current Workaround' },
+  persona_pain: { label: 'User Persona: Sharpest Pain Point' },
+  persona_sources: { label: 'Persona Evidence Sources', help: 'Cite interviewee codes (e.g. U1, U3) backing each persona trait.' },
+  insights: { label: 'Key Insights', help: 'Insight = unexpected finding + interviewee codes + implication for your Station 3 prototype.' },
+  assumption_check: { label: 'Assumed vs. Actual Reality', help: 'Which pre-interview hypotheses were confirmed and which were refuted?' },
+  insight_from_s2: { label: 'Key Finding to Address', help: 'Keep your Station 2 surprise front and center while building your prototype.' },
+  proto_form: { label: 'Prototype Format' },
+  proto_media: { label: 'Prototype Photo or Screenshot', help: 'Upload a clear photo or screenshot of your working prototype.' },
+  proto_link: { label: 'Prototype Link (Optional)', help: 'Paste your interactive demo link if built as a web micro-app.' },
+  how_to_use: { label: 'How Someone Uses It (3 Steps)', help: 'Without you coaching beside them: what do they see first, tap second, and get third?' },
+  target_insight: { label: 'Single Hypothesis This Prototype Tests', help: 'Test only 1–2 critical hypotheses in a single prototype iteration.' },
+  demo_link: { label: 'Interactive Demo Link', help: 'Clickable prototype URL or video walkthrough link for physical builds.' },
+  demo_screenshots: { label: 'Key Screen / Build Snapshots', help: 'Upload primary screen and core interaction snapshots.' },
+  core_flow: { label: '60-Second Core User Flow', help: 'Step-by-step path from landing on your prototype to completing the core action within 60s.' },
+  not_doing: { label: 'Deliberate Non-Goals (Scope Cuts)', help: 'List at least 2 features intentionally cut from v1 (e.g. login, store, points) and why.' },
+  build_notes: { label: 'Build Tools & Trade-Off Notes', help: 'Which tools or materials did you use, how long did it take, and what changed?' },
+  proto_tested: { label: 'Prototype Version Tested', help: 'Specify whether you tested a paper sketch, physical model, or web prototype.' },
+  trials: { label: 'Live User Trial Log', help: 'Test on 5+ target users hands-off—record completion, hesitation quotes, and real behavior.' },
+  next_decision: { label: 'Post-Trial Decision' },
+  what_to_change: { label: 'Top Change for Next Iteration', help: 'Focus on the #1 place where real testers hesitated or got confused.' },
+  validation_goal: { label: 'Pre-Locked Validation Hypothesis & Pass Bar', help: 'Define exact pass/fail numbers upfront (e.g. ≥4 of 5 complete unassisted in 60s).' },
+  iterations: { label: 'Evidence-Driven Revisions', help: 'Log at least 1 revision cycle: before, after, and the tester code that triggered it.' },
+  route_decision: { label: 'Validation Verdict & Next Route' },
+  weakest_link: { label: 'Weakest Link in Current Evidence', help: 'State sample-size, context, or unverified-assumption limits honestly.' },
+  cost_items: { label: 'Cost Breakdown per Unit', help: 'Include materials, printing, packaging, and any supplies paid by family—leave nothing at zero.' },
+  unit_cost: { label: 'Total Cost per Unit' },
+  sell_price: { label: 'Planned Price / Fee Model', help: 'If free to users, specify who covers the material and operating cost.' },
+  unit_profit: { label: 'Unit Margin (Price − Unit Cost)' },
+  price_checks: { label: 'Real Cost & Willingness-to-Pay Proof', help: 'Attach supplier price screenshots/receipts + 2 verbatim buyer price reactions.' },
+  bmc_payer_value: { label: 'Business Canvas · Payer vs. User & Core Value', help: 'Distinguish end-user from payer (e.g. student vs. parent/client) and state why they pay.' },
+  bmc_channel_revenue: { label: 'Business Canvas · Acquisition Channels & Revenue Model', help: 'How do buyers discover you? Per-unit purchase, subscription, or group order?' },
+  fixed_costs: { label: 'One-Page P&L · Fixed Costs', help: 'Itemize domain, hosting/API monthly fees, tooling, prototyping, or booth costs.' },
+  variable_costs: { label: 'One-Page P&L · Variable Unit Costs', help: 'Itemize materials, printing, per-call API cost, packaging, shipping, and waste.' },
+  pricing_and_breakeven: { label: 'Pricing, Unit Margin & Breakeven Volume', help: 'State price, unit margin (price − variable cost), and breakeven units (fixed cost ÷ unit margin).' },
+  pricing_rationale: { label: 'Pricing Rationale & Substitute Benchmark', help: 'What do buyers currently pay for substitutes, and why is your price higher or lower?' },
+  price_evidence: { label: 'Supplier Quotes & Buyer Willingness-to-Pay Proof', help: 'At least 3 real proof items: supplier quote, substitute price snapshot, and verbatim buyer quote.' },
+  pitch_story: { label: 'My 1-Minute Project Story', help: '6 beats: real problem → verbatim quote → prototype → test revision → unit math → next step.' },
+  pitch_recording: { label: 'Demo Video or Live Presentation Photo', help: 'Upload a ~1-min walkthrough video or photo presenting to peers/mentors.' },
+  qa_prep: { label: '2–3 Anticipated Q&A Responses', help: 'Prepare evidence-backed answers to the toughest questions listeners will ask.' },
+  audience_feedback: { label: 'Verbatim Audience Feedback', help: 'Present to 1–2 real listeners and record their exact comments.' },
+  pitch_script: { label: '3-Minute Pitch Script (6-Beat Structure)', help: '15s hook → problem & proof → live demo → validation data → unit economics → clear ask.' },
+  pitch_video: { label: '3-Minute Walkthrough Video (with Live Demo)', help: 'Upload full walkthrough link/video showing working prototype and key real-world evidence.' },
+  team_roles: { label: 'Team Roles & Collaboration Retrospective', help: 'Document each member’s ownership, key contribution, and one alignment adjustment.' },
+  qa_defense: { label: 'Top 3 Tough Question Defenses', help: 'Pre-empt 3 hard challenges (real pain, evidence gaps, unit economics) with real data.' },
+  rehearsal_feedback: { label: 'Timed Rehearsal & Listener Critiques', help: 'Rehearse with 2+ real listeners (peers, clients, or human mentors) and log elapsed time + quotes.' },
+};
+
+export function getLocalizedTemplateSection(
+  secId: string,
+  zhLabel: string,
+  zhHelp: string | undefined,
+  isEn: boolean,
+): { label: string; help?: string } {
+  if (!isEn) return { label: zhLabel, help: zhHelp };
+  const hit = TEMPLATE_SECTION_EN[secId];
+  return hit ? { label: hit.label, help: hit.help ?? zhHelp } : { label: zhLabel, help: zhHelp };
+}
+
+const RUBRIC_DIM_EN: Record<string, string> = {
+  real_troubles: 'Spotted Real Everyday Problems',
+  clear_choice: 'Well-Reasoned Problem Selection',
+  problem_not_solution: 'Clear Problem Before Jumping to Invention',
+  problem_clarity: 'Problem Clarity & Solution-Free Framing',
+  pain_severity: 'True Pain Severity (Frequency × Cost)',
+  vision_focus: 'Focused One-Line Vision',
+  why_now_grounding: 'Grounded Why-Now Timing',
+  right_people: 'Interviewed the Right Real People',
+  real_quotes: 'Captured Verbatim Real Quotes',
+  my_finding: 'Genuine Personal Discovery',
+  sample: 'Target Respondent Sample Quality',
+  questioning: 'Non-Leading Question Quality',
+  facts: 'Verbatim Quotes & Behavioral Facts',
+  persona: 'Evidence-Backed User Persona',
+  insight: 'Actionable Key Insights',
+  matches_insight: 'Prototype Matches Station 2 Insight',
+  tangible_proto: 'Tangible & Testable Prototype',
+  clear_steps: 'Self-Explanatory in 3 Steps',
+  insight_alignment: 'Tight Alignment with Station 2 Insight',
+  clickable_demo: 'Clickable & Testable Demo',
+  scope_restraint: 'Scope Restraint (Deliberate Non-Goals)',
+  self_explanatory_flow: '60-Second Flow Clarity',
+  real_trials: 'Tested with 3+ Real People',
+  honest_stickers: 'Logged Honest Confusion Points',
+  evidence_decision: 'Evidence-Driven Next Decision',
+  test_rigor: 'Validation Design & Sample Rigor',
+  behavior_evidence: 'Behavioral Observation & Failure Log',
+  iteration_logic: 'What Changed & Why (Evidence Link)',
+  honest_self_critique: 'Honest Evidence Weak-Link Critique',
+  honest_cost: 'Complete Unit Cost Accounting',
+  math_accuracy: 'Accurate Price & Margin Math',
+  willing_to_pay: 'Verified Real Buyer Willingness to Pay',
+  bmc_coherence: 'Coherent Business Model Loop',
+  pnl_accuracy: 'One-Page P&L & Breakeven Accuracy',
+  pricing_justification: 'Pricing Rationale & Substitute Anchor',
+  market_price_proof: 'Verified Market Price Proof',
+  story_complete: 'Clear 1-Minute Project Story',
+  real_evidence_shown: 'Backed by Real Human Proof',
+  live_qa_and_feedback: 'Live Q&A & Real Listener Feedback',
+  narrative_and_pacing: '3-Minute Narrative Hook & Pacing',
+  evidence_backed_claims: 'End-to-End Evidence-Backed Claims',
+  qa_resilience: 'Tough Q&A Defense & Rehearsal Proof',
+  team_accountability: 'Team Ownership & Collaboration Clarity',
+};
+
+export function getLocalizedRubricDimName(dimId: string, zhName: string, isEn: boolean): string {
+  if (!isEn) return zhName;
+  return RUBRIC_DIM_EN[dimId] ?? zhName;
 }
 
 export function getLocalizedLectureView(lec: LectureData, isEn: boolean) {

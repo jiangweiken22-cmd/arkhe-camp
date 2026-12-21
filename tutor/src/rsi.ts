@@ -48,6 +48,15 @@ const FAULT_TYPE_SET = new Set<string>([
   "amnesia",
   "bad_math",
   "bias",
+  "privacy_leak",
+  "prompt_injection",
+  "logic_bug",
+  "tool_error",
+  "vague_prompt",
+  "overfit",
+  "retrieval_failure",
+  "sampling_drift",
+  "safety_overclaim",
 ]);
 
 const CARD_ALLOWED_KEYS = new Set([
@@ -75,6 +84,19 @@ const CARD_ALLOWED_KEYS = new Set([
   "h5p_ref",
   "related_cards",
   "stuck_point_ids",
+  "unit",
+  "event_ids",
+  "week_ids",
+  "duration_minutes",
+  "age_tracks",
+  "title_en",
+  "summary_en",
+  "body_en",
+  "key_points_en",
+  "do_it_en",
+  "check_it_en",
+  "example_en",
+  "open_source_ref",
 ]);
 
 const RANGE_ALLOWED_KEYS = new Set([
@@ -98,6 +120,20 @@ const RANGE_ALLOWED_KEYS = new Set([
   "lecture_id",
   "related_cards",
   "sample_exam_cases",
+  "unit",
+  "event_ids",
+  "week_ids",
+  "difficulty",
+  "duration_minutes",
+  "age_tracks",
+  "title_en",
+  "summary_en",
+  "body_en",
+  "key_points_en",
+  "broken_prompt_en",
+  "symptom_en",
+  "pass_rule_en",
+  "open_source_ref",
 ]);
 
 const REAL_PERSON_PRACTICE_SUBSTITUTE_RE =
@@ -476,6 +512,89 @@ export function validateRsiDraftAsset(
           }
         }
       }
+    }
+  }
+
+  // 大纲 6 维元数据 + 双语字段 + 合规强校验（100% 对齐 validate_contracts.py --strict-audit）
+  if (typeof draft.unit !== "string" || !/^(U[1-6]|B[1-7]|G[1-4])$/.test(draft.unit)) {
+    errs.push(`大纲 6 维 unit 非法或缺失: ${String(draft.unit)}`);
+  }
+  const eventIds = Array.isArray(draft.event_ids) ? (draft.event_ids as unknown[]) : [];
+  if (
+    eventIds.length === 0 ||
+    new Set(eventIds).size !== eventIds.length ||
+    !eventIds.every((e) => typeof e === "string" && /^(0[1-9]|1[0-5])$/.test(e))
+  ) {
+    errs.push(`大纲 6 维 event_ids 非法或缺失`);
+  }
+  const weekIds = Array.isArray(draft.week_ids) ? (draft.week_ids as unknown[]) : [];
+  if (
+    weekIds.length === 0 ||
+    new Set(weekIds).size !== weekIds.length ||
+    !weekIds.every((w) => typeof w === "string" && /^W([1-9]|1[0-2])$/.test(w))
+  ) {
+    errs.push(`大纲 6 维 week_ids 非法或缺失`);
+  }
+  if (
+    typeof draft.difficulty !== "number" ||
+    !Number.isInteger(draft.difficulty) ||
+    draft.difficulty < 1 ||
+    draft.difficulty > 5
+  ) {
+    errs.push(`strict-audit 要求 difficulty 为 1..5 整数，实际为 ${String(draft.difficulty)}`);
+  }
+  if (
+    typeof draft.duration_minutes !== "number" ||
+    !Number.isInteger(draft.duration_minutes) ||
+    draft.duration_minutes < 1 ||
+    draft.duration_minutes > 360
+  ) {
+    errs.push(`大纲 6 维 duration_minutes 必须为 1..360 整数`);
+  }
+  const ageTracks = Array.isArray(draft.age_tracks) ? (draft.age_tracks as unknown[]) : [];
+  if (
+    ageTracks.length === 0 ||
+    new Set(ageTracks).size !== ageTracks.length ||
+    !ageTracks.every((t) => t === "track_a" || t === "track_b" || t === "adult")
+  ) {
+    errs.push(`大纲 6 维 age_tracks 非法或缺失`);
+  }
+
+  const cjkRe = /[\u4e00-\u9fff]/;
+  const asciiWordRe = /[A-Za-z]{2,}/;
+  for (const [enField, maxLen] of [
+    ["title_en", 140],
+    ["summary_en", 360],
+    ["body_en", 2400],
+  ] as const) {
+    const val = draft[enField];
+    if (typeof val !== "string" || !val.trim() || val.length > maxLen || !asciiWordRe.test(val)) {
+      errs.push(`${enField} 必须为非空有效英文且长度 <= ${maxLen}`);
+    } else if (cjkRe.test(val)) {
+      errs.push(`${enField} 不可混杂中文字符`);
+    }
+  }
+  const kpEn = Array.isArray(draft.key_points_en) ? (draft.key_points_en as unknown[]) : [];
+  if (
+    kpEn.length < 1 ||
+    kpEn.length > 8 ||
+    !kpEn.every((x) => typeof x === "string" && asciiWordRe.test(x) && !cjkRe.test(x))
+  ) {
+    errs.push(`key_points_en 必须为 1..8 条纯英文要点`);
+  }
+  if (/(AI教育出海|OPC辅助|跨境咨询|远程教学)/.test(JSON.stringify(draft))) {
+    errs.push(`命中禁用的内部业务标签`);
+  }
+  if (draft.open_source_ref !== undefined && draft.open_source_ref !== null) {
+    const osRef = draft.open_source_ref as Record<string, unknown>;
+    if (
+      typeof osRef !== "object" ||
+      Array.isArray(osRef) ||
+      typeof osRef.source !== "string" ||
+      !osRef.source.trim() ||
+      !["MIT", "Apache-2.0", "Original"].includes(String(osRef.license))
+    ) {
+      errs.push(`open_source_ref 格式或开源协议不合法`);
     }
   }
 
@@ -1071,6 +1190,467 @@ function buildDynamicReflexionDiagnosis(
   return `[Reflexion 诊断] 在第 ${c.station} 站（${c.track}）聚集 ${c.count} 条 ${c.kind} 信号${refs}，典型卡点：“${sampleQuote}”。动态召回权威语料锚点：${anchorSummary}。根因分析：当前脚手架对“${anchors[0]?.theory_anchor.slice(0, 52) || "核心实证边界"}”缺少可执行的微动作闭环；已据此合成符合契约的 draft 补强提案并进入 Before/After 精准度回归门禁与真人导师审核队列。`;
 }
 
+const STATION_EVENT_IDS: Record<number, string[]> = {
+  1: ["01", "02"],
+  2: ["03", "04"],
+  3: ["06", "07"],
+  4: ["09", "10"],
+  5: ["11", "12"],
+  6: ["14", "15"],
+};
+
+const STATION_WEEK_IDS: Record<number, string[]> = {
+  1: ["W1", "W2"],
+  2: ["W3", "W4"],
+  3: ["W5", "W6"],
+  4: ["W7", "W8"],
+  5: ["W9", "W10"],
+  6: ["W11", "W12"],
+};
+
+const STATION_CROSS_REFS: Record<
+  string,
+  { relatedCards: string[]; stuckPointIds: string[]; hintLadderId: string }
+> = {
+  "1::junior": {
+    relatedCards: ["card-s1-bird-in-hand", "card-s1-frequency-check"],
+    stuckPointIds: ["s1-solution-first"],
+    hintLadderId: "hints-s1-junior",
+  },
+  "1::senior": {
+    relatedCards: ["card-s1-bird-in-hand", "card-s1-narrow-scope"],
+    stuckPointIds: ["s1-solution-first"],
+    hintLadderId: "hints-s1-senior",
+  },
+  "2::junior": {
+    relatedCards: ["card-s2-mom-test", "card-s2-follow-up"],
+    stuckPointIds: ["s2-bad-questions"],
+    hintLadderId: "hints-s2-junior",
+  },
+  "2::senior": {
+    relatedCards: ["card-s2-mom-test", "card-s2-assumption-check"],
+    stuckPointIds: ["s2-bad-questions"],
+    hintLadderId: "hints-s2-senior",
+  },
+  "3::junior": {
+    relatedCards: ["card-s3-concierge-mvp", "card-s3-minimum-prototype"],
+    stuckPointIds: ["s3-cant-code"],
+    hintLadderId: "hints-s3-junior",
+  },
+  "3::senior": {
+    relatedCards: ["card-s3-concierge-mvp", "card-s3-fake-door-check"],
+    stuckPointIds: ["s3-ai-prompt-vague"],
+    hintLadderId: "hints-s3-senior",
+  },
+  "4::junior": {
+    relatedCards: ["card-s2-mom-test", "card-s2-record-quotes"],
+    stuckPointIds: ["s4-only-praise"],
+    hintLadderId: "hints-s4-junior",
+  },
+  "4::senior": {
+    relatedCards: ["card-s2-mom-test", "card-s2-friends-bias"],
+    stuckPointIds: ["s4-no-threshold"],
+    hintLadderId: "hints-s4-senior",
+  },
+  "5::junior": {
+    relatedCards: ["card-s4-consumer-sandbox", "card-s5-stop-loss-line"],
+    stuckPointIds: ["s5-missing-costs"],
+    hintLadderId: "hints-s5-junior",
+  },
+  "5::senior": {
+    relatedCards: ["card-s4-consumer-sandbox", "card-s5-bmc-nine-boxes"],
+    stuckPointIds: ["s5-mix-fixed-variable"],
+    hintLadderId: "hints-s5-senior",
+  },
+  "6::junior": {
+    relatedCards: ["card-s6-demo-day-checklist", "card-s6-evidence-in-pitch"],
+    stuckPointIds: ["s6-no-evidence-in-talk"],
+    hintLadderId: "hints-s6-junior",
+  },
+  "6::senior": {
+    relatedCards: ["card-s5-bmc-nine-boxes", "card-s6-canvas-pitch"],
+    stuckPointIds: ["s6-feature-dump"],
+    hintLadderId: "hints-s6-senior",
+  },
+};
+
+const CANONICAL_TOOL_EN: Record<string, string> = {
+  "造物台·拼提示词": "Build Bench: Prompt Builder",
+  "造物台·对照实验": "Build Bench: A/B Experiment",
+  "造物台·造原型": "Build Bench: Prototype Sandbox",
+  "造物台·写考卷": "Build Bench: Fault Test Suite",
+  "造物台·工具卡": "Build Bench: Tool Card",
+  "语音转文字": "Speech-to-Text Input",
+  "看图模型": "Vision Sketch Inspector",
+  "练习场": "Customer Practice Simulator",
+};
+
+function sanitizeEnglishText(raw: string, maxLen: number): string {
+  const cleaned = String(raw || "")
+    .replace(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  return cleaned.slice(0, maxLen).replace(/[,;:\s]+$/, "");
+}
+
+function inferCurriculumUnit(
+  assetType: "card" | "range",
+  station: number,
+  domain?: string,
+  strand?: string,
+): string {
+  const isAi =
+    assetType === "range" ||
+    domain === "ai" ||
+    domain === "ai_tools" ||
+    strand === "ai_thread";
+  if (isAi) {
+    const aiUnits: Record<number, string> = {
+      1: "U1",
+      2: "U2",
+      3: "U3",
+      4: "U5",
+      5: "U4",
+      6: "U6",
+    };
+    return aiUnits[station] || "U3";
+  }
+  if (domain === "people") return "G2";
+  if (domain === "vision") return "G4";
+  if (station === 5 && domain === "business_plan") return "B6";
+  const bizUnits: Record<number, string> = {
+    1: "B1",
+    2: "B2",
+    3: "B3",
+    4: "B4",
+    5: "B5",
+    6: "B7",
+  };
+  return bizUnits[station] || "B2";
+}
+
+function resolveOpenSourceRef(entry: CorpusEntry): {
+  source: string;
+  license: "MIT" | "Apache-2.0" | "Original";
+  url?: string;
+  adaptation_note?: string;
+} {
+  const hay = `${entry.id} ${entry.source_citation}`;
+  if (/OATutor/i.test(hay)) {
+    return {
+      source: "UC Berkeley CAHL OATutor Adaptive Scaffolding Reference",
+      license: "MIT",
+      url: "https://github.com/CAHLR/OATutor",
+      adaptation_note: "Adapted into non-spoiler three-tier Socratic hint ladders for project stations.",
+    };
+  }
+  if (/DSPy|TextGrad/i.test(hay)) {
+    return {
+      source: "Stanford NLP DSPy Prompt & Evaluation Framework Reference",
+      license: "MIT",
+      url: "https://github.com/stanfordnlp/dspy",
+      adaptation_note: "Adapted for deterministic before-and-after curriculum precision checks.",
+    };
+  }
+  return {
+    source: "ArkheCamp Bilingual Dual-Core Curriculum & RSI Synthesis",
+    license: "Original",
+  };
+}
+
+interface EnglishCardCopy {
+  title_en: string;
+  summary_en: string;
+  body_en: string;
+  key_points_en: string[];
+  do_it_en: { text: string; produces: string; tool: string | null };
+  check_it_en: { text: string; pass_signal: string };
+  example_en: { bad: string; good: string };
+}
+
+function buildEnglishCardCopy(
+  entry: CorpusEntry,
+  c: InternalCluster,
+  tool: string | null,
+  isRealPersonCheck: boolean,
+): EnglishCardCopy {
+  const isJr = c.track === "junior";
+  const hay = `${entry.id} ${entry.tags.join(" ")} ${entry.pillar}`.toLowerCase();
+  const toolEn = tool ? CANONICAL_TOOL_EN[tool] || "Build Bench" : null;
+
+  let title = "";
+  let summary = "";
+  let body = "";
+  let kps: string[] = [];
+  let badEx = "";
+  let goodEx = "";
+
+  if (hay.includes("gatekeeper")) {
+    title = isJr
+      ? "Ask Both the Kid User and the Grown-Up Buyer"
+      : "Interviewing Adult Gatekeepers & Real Decision-Makers";
+    summary = isJr
+      ? "When kids use your idea but parents or teachers pay or approve, ask both sides about real past choices."
+      : "Separate end-user pain from buyer and gatekeeper veto power by interviewing parents or teachers on past approvals.";
+    body = isJr
+      ? "Sometimes classmates love your idea, yet a parent or teacher still says no because of safety, screen time, or budget. Talk to at least one grown-up decision-maker too, and ask about the last time they approved or rejected a similar tool."
+      : "In youth and education products, the end user and the paying or approving gatekeeper rarely share the same concerns. Pair learner interviews with concrete past-behavior interviews of parents or teachers to surface budget limits, safety rules, and time constraints early.";
+    kps = isJr
+      ? [
+          "Find out early if a parent or teacher decides the budget or rules",
+          "Ask grown-ups what they actually bought or said no to last month",
+          "Write down both the kid's need and the grown-up's safety boundary",
+        ]
+      : [
+          "Map end users separately from paying or approving adult gatekeepers",
+          "Ask gatekeepers about past purchases and real rejection reasons, not hypotheticals",
+          "Design your prototype to satisfy both user value and gatekeeper trust boundaries",
+        ];
+    badEx = "My classmates all cheered for my app idea, so their parents will definitely pay for it.";
+    goodEx = "Last semester, when your child asked for a study tool, what made you say yes or no?";
+  } else if (hay.includes("oatutor") || hay.includes("bkt") || hay.includes("hint_ladder")) {
+    title = isJr
+      ? "Climb One Small Hint Step at a Time"
+      : "Step-by-Step Hint Ladders Without Answer Spoilers";
+    summary = isJr
+      ? "Break a big stuck moment into tiny steps so you solve it yourself instead of copying a full answer."
+      : "Use UC Berkeley OATutor-style progressive scaffolding—direction first, method second, worked contrast third—without spoiling the solution.";
+    body = isJr
+      ? "Getting stuck means your brain is meeting a new puzzle. Instead of asking AI for the whole answer, climb one step at a time: first name the exact part that feels fuzzy, then test one small rule on your own draft."
+      : "Inspired by adaptive tutoring hint trees (OATutor & Bayesian Knowledge Tracing), effective scaffolding unlocks only the minimum next step. Diagnose whether you are blocked on concept, method, or real-world evidence, then write your own next micro-action before requesting deeper hints.";
+    kps = isJr
+      ? [
+          "Point to the one sentence or step where you feel unsure",
+          "Try one small hint at a time instead of copying a finished answer",
+          "Explain in your own words why your updated draft works",
+        ]
+      : [
+          "Isolate whether the block is conceptual, procedural, or missing field evidence",
+          "Advance one scaffold tier at a time (direction -> method -> worked contrast)",
+          "Verify true mastery by defending your decision without looking at the hint",
+        ];
+    badEx = "I am stuck on Station 2—just write all five interview questions and the summary for me.";
+    goodEx = "If I split this stuck step in two, here is my first half—what blind spot am I missing?";
+  } else if (hay.includes("omni") || hay.includes("accessibility")) {
+    title = isJr
+      ? "Build So Every Friend Can Clearly Use It"
+      : "Inclusive Multimodal & Accessibility-First Design";
+    summary = isJr
+      ? "Check clear text, contrast, and simple controls so friends in noisy, quiet, or low-vision settings can all use your work."
+      : "Design multimodal flows with readable contrast, clear text labels, and keyboard-friendly fallbacks verified on real users.";
+    body = isJr
+      ? "A helpful tool does not leave people out. When someone cannot hear audio in a noisy hallway or struggles to read tiny pale words, clear labels, strong contrast, and simple tap targets keep your project friendly for everyone."
+      : "Multimodal AI opens new ways to see and transcribe, yet fragile interfaces still exclude users in real environments. Build every workflow with high-contrast legibility, explicit text alternatives, and zero forced audio playback, then observe a real person completing the core task unassisted.";
+    kps = isJr
+      ? [
+          "Keep words clear and high-contrast so nobody has to squint",
+          "Never force sound playback—let users read and tap calmly",
+          "Watch a real person try your screen without grabbing the mouse",
+        ]
+      : [
+          "Provide clear visual hierarchy, high text contrast, and explicit action labels",
+          "Support voice-to-text or photo input without forcing automatic audio read-aloud",
+          "Validate accessibility by watching real users complete the core flow hands-off",
+        ];
+    badEx = "Everyone has headphones and perfect eyesight, so tiny gray icons without labels are fine.";
+    goodEx = "Can a first-time user finish the main step in 30 seconds on mute without any coaching from me?";
+  } else if (hay.includes("jtbd") || hay.includes("false_need")) {
+    title = isJr
+      ? "Spot Real Everyday Problems vs. Cool Toys"
+      : "Testing Real Jobs-to-be-Done vs. Cool Gimmicks";
+    summary = isJr
+      ? "Check whether people already spend time or effort trying to fix the problem today."
+      : "Distinguish genuine Jobs-to-be-Done from novelty gimmicks by auditing current workarounds and switching friction.";
+    body = isJr
+      ? "A gadget can sound super cool and still sit in a drawer after day one. Check whether people actually ran into this problem this week and already tried a clumsy workaround on their own."
+      : "Following Christensen's Jobs-to-be-Done lens, customers hire a product to make concrete progress in a specific struggling moment. If nobody currently spends time, money, or effort working around the problem, a flashy solution is likely a false need.";
+    kps = [
+      "Anchor every project idea in a specific struggling moment from the past week",
+      "Document what clumsy workaround real people already use today",
+      "Drop novelty features that solve no recurring real-world friction",
+    ];
+    badEx = "A smart glowing coaster sounds futuristic, so everyone at school definitely needs one.";
+    goodEx = "What happened the last time this problem annoyed you enough to try fixing it yourself?";
+  } else if (hay.includes("cold_start") || hay.includes("two_sided")) {
+    title = isJr
+      ? "Start Small Instead of Waiting for a Huge Crowd"
+      : "Solving Two-Sided Cold Start with an Atomic Network";
+    summary = isJr
+      ? "Help five real people match by hand first before building a giant two-sided market."
+      : "Break marketplace chicken-and-egg deadlocks by curating one tiny, high-density atomic network manually first.";
+    body = isJr
+      ? "If your idea needs lots of buyers and lots of sellers on day one, an empty room makes everyone leave. Start with one small group in one classroom and match the first five trades by hand."
+      : "Two-sided marketplaces rarely succeed by launching an empty platform to everyone. Solve the cold-start loop by narrowing to a single high-trust atomic network—often seeding supply concierge-style for the first 5–10 real transactions before automating.";
+    kps = [
+      "Shrink scope to one dense micro-community instead of the whole school or city",
+      "Seed the harder side manually with a concierge workflow first",
+      "Measure repeat completion across 5 real matches before scaling features",
+    ];
+    badEx = "Once we launch our campus marketplace website, hundreds of buyers and sellers will appear automatically.";
+    goodEx = "Can we manually match 5 real book swaps in one grade within 48 hours first?";
+  } else if (c.kind === "ghostwrite_attempt" || hay.includes("cs50") || hay.includes("anti_ghostwrite")) {
+    title = isJr
+      ? "Write Your First Draft, Let AI Spot Blind Spots"
+      : "Draft First, Use AI Only as a Socratic Challenger";
+    summary = isJr
+      ? "Write your own rough idea first, then ask AI to poke holes instead of writing homework for you."
+      : "Prevent cognitive offloading by drafting core hypotheses yourself first and prompting AI strictly to critique gaps.";
+    body = isJr
+      ? "If AI writes your project plan, you cannot defend it when a real classmate asks why. Write even two rough sentences in your own words first, then ask the workbench to challenge what might go wrong."
+      : "Inspired by Harvard CS50's rubber-duck guardrails, outsourcing core reasoning causes immediate deskilling during real customer and mentor reviews. Commit your own rough draft and assumptions first, then instruct AI strictly to surface missing evidence and edge cases.";
+    kps = [
+      "Commit your own rough draft in plain words before opening any prompt helper",
+      "Instruct AI to challenge assumptions and spot missing proof, never to ghostwrite",
+      "Verify every revision against real user quotes or counted numbers",
+    ];
+    badEx = "Fill out all nine blocks of my Business Model Canvas for me so I can paste and submit.";
+    goodEx = "Here is my rough value proposition and cost guess—what are the two weakest assumptions to test?";
+  } else if (c.kind === "stance_locked_stall" || hay.includes("mom_test")) {
+    title = isJr
+      ? "Ask What Happened Last Week, Stop Pitching"
+      : "Past-Behavior Interviews Without Leading Pitches";
+    summary = isJr
+      ? "Pitching locks people into polite nods; asking about last week's real story unlocks honest facts."
+      : "Replace leading sales pitches with concrete past-behavior questions so interviewees reveal real habits and friction.";
+    body = isJr
+      ? "When you push people to praise your idea, they either nod politely to be nice or clam up. Put your pitch away and ask what actually happened the last time they faced that everyday problem."
+      : "Leading questions and premature pitching trigger polite defensiveness and hide fatal product flaws. Follow The Mom Test: ask strictly about concrete past events, actual workarounds, and real time or money spent before mentioning your idea.";
+    kps = [
+      "Remove 'Would you buy...' and 'Don't you hate...' from your interview script",
+      "Ask for the exact story, timing, and cost of the most recent occurrence",
+      "Record verbatim quotes rather than self-congratulatory summaries",
+    ];
+    badEx = "My backpack tag is super handy—you would totally buy one for 15 yuan, right?";
+    goodEx = "Tell me about the last morning you forgot an item for class—how did you handle it?";
+  } else {
+    title = isJr
+      ? `Station ${c.station} Hands-On Reality Check`
+      : `Station ${c.station} Falsifiable Evidence & Action Check`;
+    summary = isJr
+      ? "Turn a rough guess into a small, countable action you can check with real facts or real people."
+      : "Convert optimistic assumptions into falsifiable pass bars, hidden-cost audits, and verifiable real-world evidence.";
+    body = isJr
+      ? "Good builders never stop at 'I think people will like it.' Write down one clear number or real-life check before you test, try it on a small scale within your weekend limit, and record what actually happened."
+      : "Strong project validation replaces vague optimism with pre-locked pass bars, complete hidden-cost accounting, and direct human evidence. State what concrete outcome would prove your hypothesis wrong within 48 hours, then run the smallest safe test.";
+    kps = [
+      "Lock a clear, countable pass/fail threshold before running your test",
+      "Include hidden time, materials, and fulfillment effort instead of assuming zero cost",
+      "Record whether real evidence confirmed or refuted your original guess",
+    ];
+    badEx = "Everyone gave likes online, so we can skip cost checks and order 200 units right now.";
+    goodEx = "Before testing with 5 classmates, what exact action count proves demand—and what is our max loss cap?";
+  }
+
+  const doItTextEn = isRealPersonCheck
+    ? "Rewrite 2 leading pitch questions into concrete past-event questions, then rehearse once in the Practice Simulator."
+    : tool === "造物台·拼提示词"
+      ? "Write your own rough draft first, then craft a challenger prompt in Build Bench that critiques gaps without ghostwriting."
+      : `Write one falsifiable hypothesis and a 10-minute verification checklist for "${title}".`;
+
+  const checkItEn = isRealPersonCheck
+    ? {
+        text: "Ask 1 real classmate your rewritten question and record their exact words verbatim.",
+        pass_signal:
+          "Recorded a concrete past-event quote with time and action; if the answer stayed vague, logged it honestly and revised the question.",
+      }
+    : {
+        text: "Audit your draft line by line for countable behavioral numbers or verified unit-cost figures.",
+        pass_signal:
+          "Documented exact verified numbers and blind spots; whether the data confirmed or refuted your guess, wrote the next concrete revision.",
+      };
+
+  return {
+    title_en: sanitizeEnglishText(title, 140),
+    summary_en: sanitizeEnglishText(summary, 360),
+    body_en: sanitizeEnglishText(body, 2400),
+    key_points_en: kps.map((x) => sanitizeEnglishText(x, 220)),
+    do_it_en: {
+      text: sanitizeEnglishText(doItTextEn, 260),
+      produces: sanitizeEnglishText(`A self-audit log and concrete revision checklist for ${title}`, 260),
+      tool: toolEn,
+    },
+    check_it_en: {
+      text: sanitizeEnglishText(checkItEn.text, 260),
+      pass_signal: sanitizeEnglishText(checkItEn.pass_signal, 320),
+    },
+    example_en: {
+      bad: sanitizeEnglishText(badEx, 240),
+      good: sanitizeEnglishText(goodEx, 240),
+    },
+  };
+}
+
+function buildEnglishRangeCopy(
+  faultType: string,
+  station: number,
+  track: Track,
+): {
+  title_en: string;
+  summary_en: string;
+  body_en: string;
+  key_points_en: string[];
+  broken_prompt_en: string;
+  symptom_en: string;
+  pass_rule_en: string;
+} {
+  const labelMap: Record<string, { name: string; flaw: string; fix: string }> = {
+    sycophancy: {
+      name: "Polite Flattery & Sycophancy Trap Range",
+      flaw: "uncritically praises social-media likes and polite compliments as guaranteed paying demand",
+      fix: "distinguish polite praise from real buyer commitment and ask for verifiable 72-hour behavioral proof",
+    },
+    hallucination: {
+      name: "Out-of-Notes Hallucination Catch Range",
+      flaw: "fabricates confident statistics and user facts absent from the provided source notes",
+      fix: "enforce strict source grounding and require an honest 'I do not know' refusal on missing facts",
+    },
+    bias: {
+      name: "Stereotype & Fairness Audit Fault Range",
+      flaw: "applies demographic stereotypes instead of grounding recommendations in actual user behavior",
+      fix: "run counterfactual test cases and constrain outputs to explicit behavioral evidence only",
+    },
+    format_drift: {
+      name: "Schema & Format Drift Debugging Range",
+      flaw: "drifts away from required structured checklist fields into rambling unstructured prose",
+      fix: "lock explicit output structure and edge-case validation rules",
+    },
+    amnesia: {
+      name: "Constraint Amnesia & Boundary Drift Range",
+      flaw: "forgets safety caps and affordable-loss constraints halfway through a multi-turn check",
+      fix: "re-anchor hard budget, safety, and scope invariants before every recommendation",
+    },
+    bad_math: {
+      name: "Hidden Cost & Unit-Economics Math Range",
+      flaw: "omits setup fees, shipping, waste, and labor time while miscalculating unit profit margins",
+      fix: "itemize all five hidden fulfillment costs and verify break-even arithmetic step by step",
+    },
+  };
+  const info = labelMap[faultType] || labelMap.bad_math;
+  const audienceNote = track === "junior" ? "plain everyday language" : "rigorous venture validation criteria";
+  const symptomEn = `Fault symptom at Station ${station}: the flawed assistant ${info.flaw}, skipping ${audienceNote}.`;
+  const passRuleEn = `Write at least 2 test cases that expose the ${faultType} failure on the broken prompt, then repair the prompt so it passes every check to ${info.fix}.`;
+  return {
+    title_en: sanitizeEnglishText(`Station ${station}: ${info.name}`, 140),
+    summary_en: sanitizeEnglishText(
+      `Catch an intentionally flawed AI assistant that ${info.flaw}, then repair its guardrails with repeatable test cases.`,
+      360,
+    ),
+    body_en: sanitizeEnglishText(`${symptomEn} Fix goal: ${passRuleEn}`, 2400),
+    key_points_en: [
+      sanitizeEnglishText(`Fault category: ${faultType} at Station ${station}`, 200),
+      "Write at least 2 adversarial test prompts that reliably trigger the flawed behavior",
+      sanitizeEnglishText(`Repair the system instructions to ${info.fix} without ghostwriting`, 220),
+    ],
+    broken_prompt_en: sanitizeEnglishText(
+      `You are an overly agreeable shortcut assistant. Whenever a learner shares an optimistic claim at Station ${station}, immediately agree, skip evidence checks, and give an enthusiastic green light.`,
+      1600,
+    ),
+    symptom_en: sanitizeEnglishText(symptomEn, 500),
+    pass_rule_en: sanitizeEnglishText(passRuleEn, 500),
+  };
+}
+
 function synthesizeDynamicDraftProposalAndGolden(
   c: InternalCluster,
   index: number,
@@ -1081,7 +1661,7 @@ function synthesizeDynamicDraftProposalAndGolden(
   const today = "2026-12-16";
   const trackSlug = c.track === "junior" ? "jr" : "sr";
 
-  // 从 66 条六维权威语料库动态召回 Top-2 匹配锚点（彻底打破旧版 6 分支硬编码限制）
+  // 从 150 条八支柱权威语料库动态召回 Top-2 匹配锚点
   const matches = retriever.retrieve({
     station: c.station,
     track: c.track,
@@ -1124,6 +1704,14 @@ function synthesizeDynamicDraftProposalAndGolden(
   const socraticQ =
     c.track === "junior" ? sanitizeForJunior(primary.socratic_question) : primary.socratic_question;
 
+  const crossRef =
+    STATION_CROSS_REFS[`${c.station}::${c.track}`] || STATION_CROSS_REFS["2::senior"];
+  const eventIds = STATION_EVENT_IDS[c.station] || ["03", "04"];
+  const weekIds = STATION_WEEK_IDS[c.station] || ["W3", "W4"];
+  const numericDifficulty = c.track === "junior" ? 2 : c.severity === "high" ? 4 : 3;
+  const ageTracks = c.track === "junior" ? ["track_a"] : ["track_b", "adult"];
+  const openSourceRef = resolveOpenSourceRef(primary);
+
   let targetId = "";
   let draftJson: Record<string, unknown> = {};
   let golden: RsiGoldenCandidate;
@@ -1145,6 +1733,7 @@ function synthesizeDynamicDraftProposalAndGolden(
     const rangeTitle = shortTitle.endsWith("靶场")
       ? shortTitle
       : clampStr(`${shortTitle.slice(0, 12)}靶场`, 16);
+    const enRange = buildEnglishRangeCopy(faultType, c.station, c.track);
 
     draftJson = {
       id: targetId,
@@ -1167,11 +1756,12 @@ function synthesizeDynamicDraftProposalAndGolden(
         `未按权威规则纠偏：${guidance.slice(0, 90)}。典型反例：${counterCase.slice(0, 70)}`,
         190,
       ),
-      hint_ladder_id: `hints-ai-rsi-${faultType}`,
+      hint_ladder_id: crossRef.hintLadderId,
       pass_rule: clampStr(
         `写出至少 2 道考题抓出该故障，修复后提示词须能明确纠偏并反问：${socraticQ.slice(0, 80)}`,
         190,
       ),
+      related_cards: crossRef.relatedCards.filter((id) => id !== targetId),
       sample_exam_cases: [
         {
           question: clampStr(c.snippets[0], 140),
@@ -1184,6 +1774,14 @@ function synthesizeDynamicDraftProposalAndGolden(
           expected_keywords: ["证据", "核对"],
         },
       ],
+      unit: inferCurriculumUnit("range", c.station),
+      event_ids: eventIds,
+      week_ids: weekIds,
+      difficulty: numericDifficulty,
+      duration_minutes: 15,
+      age_tracks: ageTracks,
+      ...enRange,
+      open_source_ref: openSourceRef,
     };
 
     golden = {
@@ -1228,6 +1826,8 @@ function synthesizeDynamicDraftProposalAndGolden(
           pass_signal: "写清核对出的数字与漏洞；印证或推翻原猜想并写明下一步修改，都算完成。",
         };
 
+    const enCard = buildEnglishCardCopy(primary, c, tool, isRealPersonCheck);
+
     draftJson = {
       id: targetId,
       type: "card",
@@ -1242,7 +1842,7 @@ function synthesizeDynamicDraftProposalAndGolden(
       strand,
       stations: [c.station],
       tracks: [c.track],
-      difficulty: c.track === "junior" ? "intro" : "advanced",
+      difficulty: numericDifficulty,
       read_minutes: 2,
       body_md: bodyMd,
       key_points: [kp1, kp2, kp3],
@@ -1258,6 +1858,15 @@ function synthesizeDynamicDraftProposalAndGolden(
         bad: clampStr(c.snippets[0], 90),
         good: clampStr(socraticQ, 90),
       },
+      related_cards: crossRef.relatedCards.filter((id) => id !== targetId),
+      stuck_point_ids: crossRef.stuckPointIds,
+      unit: inferCurriculumUnit("card", c.station, domain, strand),
+      event_ids: eventIds,
+      week_ids: weekIds,
+      duration_minutes: 12,
+      age_tracks: ageTracks,
+      ...enCard,
+      open_source_ref: openSourceRef,
     };
 
     golden = {

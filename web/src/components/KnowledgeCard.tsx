@@ -135,8 +135,8 @@ export const KnowledgeCard: React.FC<KnowledgeCardProps> = ({
 }) => {
   const { tr, isEn } = useI18n();
   const view = getLocalizedCardView(card, isEn);
-  const isLong = view.body.length > 220;
-  const [expanded, setExpanded] = useState(!isLong && !compact);
+  const isLong = view.body.length > 260;
+  const [expanded, setExpanded] = useState((!isLong && !compact) || (isEn && !view.example));
   const aiCore = isAiCoreCard(card);
 
   return (
