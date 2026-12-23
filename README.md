@@ -321,6 +321,30 @@ python3 contracts/tools/scan_secrets.py
 
 ---
 
+## Frequently Asked Questions
+
+### What is ArkheCamp, and who is it built for?
+
+ArkheCamp is an open-source, bilingual English and Chinese workbench for learning AI principles and foundational business skills through hands-on project building. Learners study how models work, build sandboxed web prototypes, gather feedback from real people, and refine their own business project ideas. Its core model pairs online coursework and interactive labs with a PhD-led human mentor team monitoring progress from the Mentor Desk. ArkheCamp primarily serves the online-offline Arkhe Youth Incubator Camp for ages 9-15 (Track A for ages 9-11 and Track B for ages 12-15), and also opens self-registration for 18+ adults across birth years 1920-2025.
+
+### How does ArkheCamp prevent AI from writing assignments or faking customer validation?
+
+ArkheCamp enforces four rules in software and database permissions. First, the Socratic tutor refuses requests to write assignments or business plans, responding with guiding questions grounded in 150 management and pedagogy references. Second, practice customer interview rooms omit evidence submission buttons, and backend database rules reject simulated chat logs as proof; learners must collect real external feedback through 72-hour login-free mobile QR receipts (`/receipt/:token`) with same-device self-submission blocked. Third, automatic AI voice read-aloud is disabled (`capabilities.tts: false`) while speech-to-text input and live WebRTC calls stay active. Fourth, stuck scores appear only on the Mentor Desk queue.
+
+### What AI labs, lessons, and business validation tools are included in the repository?
+
+The repository ships 40 linear bilingual lessons across three tracks (12 for ages 9-11, 16 for ages 12-15, and 12 for 18+ adult builders) plus 306 structured English and Chinese teaching assets. Four deterministic browser labs let learners inspect tokenization and temperature sampling, self-attention weights, RAG chunking and refusal gates, and diffusion denoising. Learners also use 26 open AI fault-debugging ranges, a 5-line spec offline Build Bench with Code X-Ray, a 5-level skeptical customer simulator, 1-on-1 grounded user twins, locked pre-test forecasts, a 12-persona pricing sandbox, a Business Model Canvas, Excalidraw and Yjs whiteboards, and 2-4 person WebRTC rooms.
+
+### How do I install and run ArkheCamp locally without paying for LLM API keys?
+
+Local setup requires Node.js 22 or newer, Python 3.10 or newer with `jsonschema`, and PocketBase 0.40.6. You can start the entire stack offline with zero API keys by running `./server/dev-up.sh`, which launches PocketBase on port 8090, the Tutor and collaboration service on port 8787, and the React 19 Vite frontend on port 5173. On first boot, the script imports all 21 PocketBase collections, 306 bilingual assets, and pre-seeded mentor, youth, and adult demo accounts. Optional OpenAI-compatible LLM gateways can be configured via `.env`. Docker Compose files and a Caddy HTTPS guide are included for remote self-hosting.
+
+### Can adults use ArkheCamp remotely, and what is the difference between open-source code and paid mentors?
+
+Yes. Adult learners, educators, and independent founders use ArkheCamp remotely for four scenarios: remote AI teaching and hands-on practice, bilingual or overseas AI education programs, one-person company (OPC) business coaching, and cross-border business advisory that feeds directly into ArkheOS for pre-investment stress testing. All software code, 306 bilingual assets, 40 lessons, browser labs, whiteboards, WebRTC rooms, and the Mentor Desk are MIT-licensed and free to self-host. Behind the platform, the PhD-led team of real human business and AI mentors offers separate paid services on request, including written consultations, async messaging, live 1-on-1 calls, and scheduled review meetings.
+
+---
+
 ## License
 
 Released under the [MIT License](./LICENSE).

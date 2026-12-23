@@ -1,0 +1,38 @@
+# ArkheCamp (源点少年)
+
+> Open-source bilingual AI and entrepreneurship incubator workbench with 40 lessons, 4 browser AI labs, 26 fault-debugging ranges, 72-hour login-free QR validation receipts, and a PhD-led human mentor desk.
+
+ArkheCamp helps learners understand AI fundamentals and business basics through hands-on project work, building and validating their own business project ideas. It combines online interactive labs and Socratic tutoring with a PhD-led human mentor team, primarily serving the hybrid Arkhe Youth Incubator Camp (ages 9-15) while supporting remote 18+ adults for remote AI teaching, overseas AI education, one-person company (OPC) coaching, and cross-border business consulting.
+
+## Canonical Links
+
+- [GitHub Repository](https://github.com/jiangweiken22-cmd/arkhe-camp): Source code, 306 bilingual teaching assets, tests, and MIT license
+- [English README](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.md): Full product architecture, seeded demo accounts, and quick start
+- [Chinese README (简体中文)](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.zh-CN.md): Full Chinese documentation
+- [Bilingual Walkthrough Video Player](https://jiangweiken22-cmd.github.io/arkhe-camp/): Stream 1080p English (07:55) and Chinese (07:30) walkthroughs with chapters
+- [Release v1.0.0 Downloads](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0): Direct 1080p MP4 downloads
+- [MIT License](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/LICENSE): Permissive open-source license
+
+## Core Capabilities
+
+- **40 Bilingual Lessons & 306 Assets**: Track A (Ages 9-11, 12 lessons), Track B (Ages 12-15, 16 lessons), and Adult Builder Studio (18+, 12 lessons, birth years 1920-2025) with live EN/ZH switching.
+- **4 Browser AI Algorithm Labs & 26 Fault Ranges**: Interactive tokenization/temperature, self-attention spotlight, RAG chunking/refusal gates, diffusion denoising, 5-line spec offline Build Bench with Code X-Ray, and 26 open AI debugging ranges (28 on disk with 2 in mentor review).
+- **6-Station Business Validation**: Socratic tutor backed by 150 management and pedagogy citations (never writes assignments), 5-level skeptical interview simulator blocked from faking proof, 72-hour login-free mobile QR receipts (`/receipt/:token`), grounded 1-on-1 user twins, locked pre-test forecasts (`HTTP 409`), and 12-persona pricing sandbox.
+- **Collaboration & PhD Mentor Desk**: Excalidraw + Yjs whiteboard, 2-4 person WebRTC voice and screen share, automatic TTS disabled (`capabilities.tts: false`), claim-locked stuck queue visible only to mentors, and 264-case regression audit.
+- **Remote Adult Scenarios & Paid Mentors**: Open-source software is free under MIT; paid human business and AI mentors are available separately for consultations, messaging, calls, and meetings.
+
+## Quick Start
+
+- Requires Node.js `22+`, Python `3.10+` (`jsonschema`), and PocketBase `0.40.6`, or Docker Compose.
+- Zero-API-key offline start: `./server/dev-up.sh` launches PocketBase (`:8090`), Tutor service (`:8787`), and Web UI (`:5173`) with all 21 collections, 306 assets, and demo accounts imported automatically.
+
+## Related Arkhe Repositories
+
+- [ArkheOS (源策)](https://github.com/jiangweiken22-cmd/arkhe-os): Local-first AI boardroom for pre-investment risk review and cashflow modeling
+- [ArkheCoplay (源创)](https://github.com/jiangweiken22-cmd/arkhe-coplay): Self-hosted web game & micro-app publishing, sandbox trial, and revenue split platform
+
+## FAQ Highlights
+
+- **Anti-cheating & real validation**: Socratic tutor declines to write plans; database rules block simulated chat logs from being submitted as real buyer proof.
+- **Offline startup**: `./server/dev-up.sh` starts locally without LLM API keys and imports all demo accounts and 306 teaching assets.
+- **Software vs. human mentors**: Code and teaching assets are MIT-licensed; live PhD-led human business and AI mentor guidance is a separate paid service.
