@@ -1,0 +1,188 @@
+{
+  "id": "elective-e1-web-games",
+  "code": "E1",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "track_c"
+  ],
+  "estimated_weeks": 4,
+  "prerequisites_zh": "完成必修课前 40%（掌握 5 行微规格与基础 HTML/CSS/JS 反黑盒测试）",
+  "prerequisites_en": [
+    "First 40% of Core Required track (5-line micro-spec and basic HTML/CSS/JS inspection)"
+  ],
+  "title_zh": "E1 独立 Web 小游戏与微应用造物工坊",
+  "title_en": "E1 Independent Web Games & Micro-App Studio",
+  "summary_zh": "从 60 FPS Canvas 游戏循环、触控与 9:16 试玩分享录屏到 30 秒首玩钩子、60 秒捉虫赏金与万分比分润合约，做出能一键上架 ArkheCoplay 的独立可玩作品。",
+  "summary_en": "Master 60 FPS HTML5 Canvas loops, touch UX, 30-second play hooks, 60-second bug-bounty response, and revenue-share packs ready to launch on ArkheCoplay.",
+  "syllabus_units": [
+    {
+      "unit_id": "E1-U1",
+      "hours": 3,
+      "title_zh": "零依赖单文件 Canvas 引擎与 60 FPS 核心循环",
+      "title_en": "Zero-Dependency Single-File Canvas Loop at 60 FPS",
+      "outcome_zh": "手写时间步长（dt）循环、碰撞检测与确定性随机种子，跑通离线单文件 HTML 包。",
+      "outcome_en": "Implement delta-time game loops, collision math, and deterministic seeds in a single offline HTML file."
+    },
+    {
+      "unit_id": "E1-U2",
+      "hours": 3,
+      "title_zh": "30 秒首玩钩子、触控适配与无障碍反馈",
+      "title_en": "30-Second Play Hook, Touch Controls & Accessibility",
+      "outcome_zh": "确保陌生玩家零教程 30 秒内理解核心玩法，适配手机竖屏触控与键盘双操作。",
+      "outcome_en": "Design intuitive onboarding playable within 30 seconds on both mobile touch and desktop keyboard."
+    },
+    {
+      "unit_id": "E1-U3",
+      "hours": 3,
+      "title_zh": "玩家留存调优、关卡数值曲线与 60 秒捉虫赏金演练",
+      "title_en": "Retention Curves, Difficulty Tuning & 60-Second Bug Bounties",
+      "outcome_zh": "用 10 位陌生玩家静默试玩录像定位流失秒数，建立快速复现修补闭环。",
+      "outcome_en": "Use 10 silent stranger playtests to fix drop-off spikes and resolve live bug reports fast."
+    },
+    {
+      "unit_id": "E1-U4",
+      "hours": 3,
+      "title_zh": "独立包安全审计、9:16 展示与协作者万分比分润",
+      "title_en": "Sandbox Safety Audit, 9:16 Showcase & Co-Creator Splits",
+      "outcome_zh": "通过零外网请求、零硬编码密钥审查，配置协作者透明分润表并直发 ArkheCoplay。",
+      "outcome_en": "Pass zero-network sandbox checks, record a 9:16 demo clip, and package collaborator splits for ArkheCoplay."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "singlefile-arcade-pack",
+      "title_zh": "零依赖单文件可玩小游戏发布包",
+      "title_en": "Zero-Dependency Single-File Playable Game Pack",
+      "scope_zh": "纯 HTML/JS/Canvas 实现一款可在浏览器离线运行的原创机制小游戏，含难度曲线、最高分本地记录与 10 项边界测试。",
+      "scope_en": "Build an original offline-ready browser game in pure HTML/JS/Canvas with difficulty pacing, local high scores, and 10 edge tests.",
+      "verifiable_pass_criteria_zh": "单文件体积 <500 KB、零外部网络请求、通过 3 位陌生玩家 30 秒静音首玩与 0 控制台报错。",
+      "verifiable_pass_criteria_en": "Single file under 500 KB, zero external network calls, 0 console errors, verified by 3 silent stranger trials.",
+      "automated_check_command": "npx playwright test tests/game-sandbox-smoke.spec.ts"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "microsoft/AI-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/AI-For-Beginners",
+      "adaptation_note": "MIT reference for beginner interactive AI game and agent demos."
+    },
+    {
+      "source": "ArkheCamp Original Build Bench Game Curriculum",
+      "license": "Original",
+      "usage_scope": "original",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "Original single-file sandbox game engineering & Coplay publishing track."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Buildspace Archived Builder Sprint Repos (External Reference)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/buildspace",
+      "summary": "Archived weekly-demo builder sprint inspiration; check per-repo licenses externally.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "启发每周公开演进展示的造物冲刺社区存档，仅作外部参考。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "当小游戏衍生付费皮肤或联名实体周边时，可一键送入 ArkheOS 做版权与现金流终审。",
+    "arkheos_hook_en": "When monetizing game packs or merch, export cashflow assumptions to ArkheOS for blind review.",
+    "arkhecoplay_hook_zh": "本自选方向直通 ArkheCoplay 独立包上传（kind=package），上线即参与 30 秒沙盒试玩、60 秒捉虫赏金与众筹分润。",
+    "arkhecoplay_hook_en": "Direct exit ramp to ArkheCoplay package upload for 30-second sandbox play, bug bounties, and transparent revenue sharing.",
+    "community_pr_track_zh": "优秀开源引擎模板可按 MIT 提交至 community/tiny-labs/ 供低龄同学二次创作。",
+    "community_pr_track_en": "Top MIT game-loop templates can be merged into community/tiny-labs/ for younger learners."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E1",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E1 独立 Web 小游戏与微应用造物工坊",
+  "summary": "从 60 FPS Canvas 游戏循环、触控与 9:16 试玩分享录屏到 30 秒首玩钩子、60 秒捉虫赏金与万分比分润合约，做出能一键上架 ArkheCoplay 的独立可玩作品。",
+  "prerequisites": [
+    "完成必修课前 40%（掌握 5 行微规格与基础 HTML/CSS/JS 反黑盒测试）"
+  ],
+  "prerequisites_summary_zh": "完成必修课前 40%（掌握 5 行微规格与基础 HTML/CSS/JS 反黑盒测试）",
+  "prerequisites_summary_en": "First 40% of Core Required track (5-line micro-spec and basic HTML/CSS/JS inspection)",
+  "modules": [
+    {
+      "unit_id": "E1-U1",
+      "hours": 3,
+      "title_zh": "零依赖单文件 Canvas 引擎与 60 FPS 核心循环",
+      "title_en": "Zero-Dependency Single-File Canvas Loop at 60 FPS",
+      "outcome_zh": "手写时间步长（dt）循环、碰撞检测与确定性随机种子，跑通离线单文件 HTML 包。",
+      "outcome_en": "Implement delta-time game loops, collision math, and deterministic seeds in a single offline HTML file."
+    },
+    {
+      "unit_id": "E1-U2",
+      "hours": 3,
+      "title_zh": "30 秒首玩钩子、触控适配与无障碍反馈",
+      "title_en": "30-Second Play Hook, Touch Controls & Accessibility",
+      "outcome_zh": "确保陌生玩家零教程 30 秒内理解核心玩法，适配手机竖屏触控与键盘双操作。",
+      "outcome_en": "Design intuitive onboarding playable within 30 seconds on both mobile touch and desktop keyboard."
+    },
+    {
+      "unit_id": "E1-U3",
+      "hours": 3,
+      "title_zh": "玩家留存调优、关卡数值曲线与 60 秒捉虫赏金演练",
+      "title_en": "Retention Curves, Difficulty Tuning & 60-Second Bug Bounties",
+      "outcome_zh": "用 10 位陌生玩家静默试玩录像定位流失秒数，建立快速复现修补闭环。",
+      "outcome_en": "Use 10 silent stranger playtests to fix drop-off spikes and resolve live bug reports fast."
+    },
+    {
+      "unit_id": "E1-U4",
+      "hours": 3,
+      "title_zh": "独立包安全审计、9:16 展示与协作者万分比分润",
+      "title_en": "Sandbox Safety Audit, 9:16 Showcase & Co-Creator Splits",
+      "outcome_zh": "通过零外网请求、零硬编码密钥审查，配置协作者透明分润表并直发 ArkheCoplay。",
+      "outcome_en": "Pass zero-network sandbox checks, record a 9:16 demo clip, and package collaborator splits for ArkheCoplay."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "singlefile-arcade-pack",
+      "title_zh": "零依赖单文件可玩小游戏发布包",
+      "title_en": "Zero-Dependency Single-File Playable Game Pack",
+      "scope_zh": "纯 HTML/JS/Canvas 实现一款可在浏览器离线运行的原创机制小游戏，含难度曲线、最高分本地记录与 10 项边界测试。",
+      "scope_en": "Build an original offline-ready browser game in pure HTML/JS/Canvas with difficulty pacing, local high scores, and 10 edge tests.",
+      "verifiable_pass_criteria_zh": "单文件体积 <500 KB、零外部网络请求、通过 3 位陌生玩家 30 秒静音首玩与 0 控制台报错。",
+      "verifiable_pass_criteria_en": "Single file under 500 KB, zero external network calls, 0 console errors, verified by 3 silent stranger trials.",
+      "automated_check_command": "npx playwright test tests/game-sandbox-smoke.spec.ts"
+    }
+  ],
+  "ecosystem_export": "arkhecoplay",
+  "green_resources": [
+    {
+      "source": "microsoft/AI-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/AI-For-Beginners",
+      "adaptation_note": "MIT reference for beginner interactive AI game and agent demos."
+    },
+    {
+      "source": "ArkheCamp Original Build Bench Game Curriculum",
+      "license": "Original",
+      "usage_scope": "original",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "Original single-file sandbox game engineering & Coplay publishing track."
+    }
+  ]
+}

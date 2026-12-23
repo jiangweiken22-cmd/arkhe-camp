@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-08",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "一人公司第 3 个月：接 50 万大客专属定制，还是守住标准化 SaaS？",
+  "title_en": "OPC Month 3: Take a 500k RMB Custom Enterprise Deal or Protect Your Standard SaaS?",
+  "summary_zh": "你的一人公司账上现金只够撑 5 个月，月订阅营收刚爬到 2.5 万；唯一巨头客户愿付 50 万做私有定制，但要求排他 1 年且锁死源码。",
+  "summary_en": "Your solo company has 5 months of runway and 25k RMB MRR. One enterprise offers 500k RMB for a custom private build with 1-year exclusivity and source lock-in.",
+  "story_zh": "你独自经营一家垂直外贸单证核验 AI 工具（OPC）刚满 3 个月：目前有 25 家小微外贸商按月付费 1,000 元（MRR 2.5 万），月自然增长 20%，但扣除云算力、合规与个人生活费每月净亏 1.2 万，个人现金跑道只剩 5 个月。此时一家年出口 20 亿的集团看中了你的产品，愿出 50 万元签 6 个月定制合同，预付 40%（20 万元）当场解渴，但附加三条硬条件：① 必须按他们内部老旧 ERP 接口重改 70% 功能；② 交付全部定制源码归对方；③ 12 个月内不得再向同行业竞争对手提供同类产品。",
+  "story_en": "You are 3 months into running a solo AI trade-document verification SaaS: 25 small exporters pay 1,000 RMB/month (25k MRR) growing 20% monthly, yet compute, compliance, and living expenses leave a 12k RMB monthly burn and 5 months of personal runway. A major trading group offers a 500k RMB 6-month custom contract with 40% upfront (200k RMB cash immediately), carrying three strict clauses: rebuild 70% of features around their legacy ERP, transfer full custom source rights, and accept a 12-month non-compete across the entire export sector.",
+  "decision_prompt_zh": "周一上午 10 点对方采购总监等你答复，你会签哪份谈判反提案？",
+  "decision_prompt_en": "Their procurement lead calls at 10 AM Monday. Which decision or counter-offer do you put forward?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "果断拒绝排他与源码买断，反提 30 万“标准内核 + 私有插件”方案（保留底层版权与行业销售权）",
+      "label_en": "Reject exclusivity and core IP transfer; counter with 300k RMB for standard core plus private adapter (keeping base IP and industry rights)",
+      "rationale_zh": "用 Give-Get 原则降价换核心主权：既拿回急需的现金安全垫，又保住未来继续卖给全行业的复利资产。",
+      "rationale_en": "Applies Give-Get negotiation: trades headline price for IP sovereignty so cash runway extends while your SaaS survives.",
+      "second_order_risk_zh": "大厂法务流程僵化，很可能直接拒绝反提案并转找外包公司，你依然要面对 5 个月跑道倒计时。",
+      "second_order_risk_en": "Rigid corporate legal teams may walk away outright, returning you straight to your 5-month runway clock.",
+      "id": "A",
+      "label": "果断拒绝排他与源码买断，反提 30 万“标准内核 + 私有插件”方案（保留底层版权与行业销售权）",
+      "rationale": "用 Give-Get 原则降价换核心主权：既拿回急需的现金安全垫，又保住未来继续卖给全行业的复利资产。",
+      "second_order_risk": "大厂法务流程僵化，很可能直接拒绝反提案并转找外包公司，你依然要面对 5 个月跑道倒计时。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "接下 50 万合同换取 2 年现金自由，把标准版先交给小客自助维护，1 年后携资金和行业深知再启航",
+      "label_en": "Sign the 500k RMB deal for 2 years of cash safety, freeze SaaS expansion for 12 months, and relaunch funded afterward",
+      "rationale_zh": "先活下来才有资格谈宏图；50 万纯现金加上真实大厂 ERP 踩坑经验，远比硬撑断流强。",
+      "rationale_en": "Survival precedes scale; 500k RMB plus deep enterprise ERP domain knowledge beats running out of cash.",
+      "second_order_risk_zh": "排他期内 25 家老客陆续流失，你实质上沦为这家集团的廉价外包个人承包商，1 年后很难重回产品轨道。",
+      "second_order_risk_en": "Your 25 SaaS clients churn during the freeze, turning you into a single-client contractor trapped in maintenance creep.",
+      "id": "B",
+      "label": "接下 50 万合同换取 2 年现金自由，把标准版先交给小客自助维护，1 年后携资金和行业深知再启航",
+      "rationale": "先活下来才有资格谈宏图；50 万纯现金加上真实大厂 ERP 踩坑经验，远比硬撑断流强。",
+      "second_order_risk": "排他期内 25 家老客陆续流失，你实质上沦为这家集团的廉价外包个人承包商，1 年后很难重回产品轨道。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "彻底拒绝大客，立刻把月费提价到 1,500 元并推“半年付送 1 月”快速拉升标准版现金流",
+      "label_en": "Decline the enterprise deal cleanly, raise SaaS price to 1,500 RMB/month, and offer semi-annual prepay to close runway gap",
+      "rationale_zh": "守住纯产品心智与 20% 月增速，只要多签 10 家标准客或收齐预付费，第 3 个月就能盈亏打平。",
+      "rationale_en": "Protects product focus and 20% monthly compounding; 10 new accounts or prepay renewals hit breakeven within 90 days.",
+      "second_order_risk_zh": "一旦提价导致转化放缓或下月获客不及预期，现金在第 4 个月就会触碰硬止损红线。",
+      "second_order_risk_en": "If higher pricing stalls conversions for two months, personal cash hits the hard stop-loss floor.",
+      "id": "C",
+      "label": "彻底拒绝大客，立刻把月费提价到 1,500 元并推“半年付送 1 月”快速拉升标准版现金流",
+      "rationale": "守住纯产品心智与 20% 月增速，只要多签 10 家标准客或收齐预付费，第 3 个月就能盈亏打平。",
+      "second_order_risk": "一旦提价导致转化放缓或下月获客不及预期，现金在第 4 个月就会触碰硬止损红线。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "拆分主体：把 50 万拆成 8 万 3 周付费诊断试点，先收现金验对方配合度，再谈长期版权边界",
+      "label_en": "Unbundle into an 80k RMB 3-week paid discovery & prototype sprint before signing any IP or exclusivity terms",
+      "rationale_zh": "用小额付费诊断测试对方是不是真付费好客户、需求有没有隐形无底洞，同时延缓跑道危机。",
+      "rationale_en": "Tests enterprise bureaucracy and scope creep with real paid cash while buying immediate runway before any IP lock.",
+      "second_order_risk_zh": "大厂采购常偏好一次性打包压价，可能嫌拆阶段走两遍审批太麻烦。",
+      "second_order_risk_en": "Enterprise procurement often dislikes running two separate approval cycles and may insist on a single bid.",
+      "id": "D",
+      "label": "拆分主体：把 50 万拆成 8 万 3 周付费诊断试点，先收现金验对方配合度，再谈长期版权边界",
+      "rationale": "用小额付费诊断测试对方是不是真付费好客户、需求有没有隐形无底洞，同时延缓跑道危机。",
+      "second_order_risk": "大厂采购常偏好一次性打包压价，可能嫌拆阶段走两遍审批太麻烦。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c08-f1",
+      "question_zh": "表面 50 万的定制合同，如果大厂需求变更拖延 4 个月、验收卡款 60%，算上你停掉的 20% 月增长复利，实际隐性机会成本是多少？",
+      "question_en": "If scope creep stretches the 500k project by 4 months and delays final payout, what is the true opportunity cost against 20% monthly compounding MRR?",
+      "probes_assumption_zh": "拆解表面现金数字背后的定制交付泥潭与复利损失。",
+      "probes_assumption_en": "Quantifies scope-creep drag and lost compounding behind headline contract value."
+    },
+    {
+      "id": "c08-f2",
+      "question_zh": "在这场谈判里，你的 BATNA（最佳替代方案）到底是什么？知道自己还能撑 5 个月，会怎么改变你的报价底气？",
+      "question_en": "What is your true BATNA in this negotiation, and how does knowing you hold 5 months of runway change your leverage?",
+      "probes_assumption_zh": "训练谈判底线与筹码评估能力。",
+      "probes_assumption_en": "Applies BATNA discipline to real founder cash pressure."
+    },
+    {
+      "id": "c08-f3",
+      "question_zh": "为什么“排他 12 个月”比“降价 20 万”对一人公司更致命？",
+      "question_en": "Why is a 12-month industry non-compete far more dangerous to a solo SaaS than a 200k RMB price cut?",
+      "probes_assumption_zh": "识别不可逆结构性条款与可恢复价格让步的本质差异。",
+      "probes_assumption_en": "Distinguishes structural lock-in clauses from reversible price concessions."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "看真实数字：你目前 25 家月付客已有 20% 月增速，5 个月内打平概率极高，根本还没到卖身求活的地步。用 30 万换保留底座代码和行业销售权，大厂愿谈就双赢，不愿谈正好躲过外包陷阱。",
+      "opening_en": "Check the numbers: 25 paying accounts growing 20% monthly puts breakeven within reach before cash runs out. Countering at 300k while retaining core IP turns a trap into a win-win filter.",
+      "challenge_zh": "选 B 签 50 万排他合同的人，你算过一年后重零获客的成本吗？大厂一旦拖延验收，你连老客基本盘都没了。",
+      "challenge_en": "To Option B backers: once exclusivity kills your 25 accounts and corporate sign-off drags past Month 9, what asset do you actually own?"
+    },
+    "skeptic": {
+      "stance_option_id": "D",
+      "opening_zh": "直接拿 30 万反提案去碰大厂法务大概率吃闭门羹，而拒绝大客又可能低估小微外贸客的流失率。先签 8 万三周收费诊断，拿现金、看清 ERP 脏数据再拍板，才符合实证风控。",
+      "opening_en": "Countering corporate legal on IP cold often fails, while banking on small-client growth carries churn risk. An 80k 3-week paid discovery sprint collects cash and reveals hidden ERP chaos first.",
+      "challenge_zh": "选 C 直接涨价 50% 的同学，外贸小老板对价格极其敏感，如果涨价导致流失率从 3% 跳到 15%，你的 5 个月跑道会瞬间缩成 2 个半月。",
+      "challenge_en": "To Option C backers: small exporters are price-sensitive. If a 50% hike jumps churn from 3% to 15%, your 5-month runway shrinks to 10 weeks."
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "一人公司第 3 个月：接 50 万大客专属定制，还是守住标准化 SaaS？",
+  "summary": "你的一人公司账上现金只够撑 5 个月，月订阅营收刚爬到 2.5 万；唯一巨头客户愿付 50 万做私有定制，但要求排他 1 年且锁死源码。",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你独自经营一家垂直外贸单证核验 AI 工具（OPC）刚满 3 个月：目前有 25 家小微外贸商按月付费 1,000 元（MRR 2.5 万），月自然增长 20%，但扣除云算力、合规与个人生活费每月净亏 1.2 万，个人现金跑道只剩 5 个月。此时一家年出口 20 亿的集团看中了你的产品，愿出 50 万元签 6 个月定制合同，预付 40%（20 万元）当场解渴，但附加三条硬条件：① 必须按他们内部老旧 ERP 接口重改 70% 功能；② 交付全部定制源码归对方；③ 12 个月内不得再向同行业竞争对手提供同类产品。",
+  "scenario_en": "You are 3 months into running a solo AI trade-document verification SaaS: 25 small exporters pay 1,000 RMB/month (25k MRR) growing 20% monthly, yet compute, compliance, and living expenses leave a 12k RMB monthly burn and 5 months of personal runway. A major trading group offers a 500k RMB 6-month custom contract with 40% upfront (200k RMB cash immediately), carrying three strict clauses: rebuild 70% of features around their legacy ERP, transfer full custom source rights, and accept a 12-month non-compete across the entire export sector.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "表面 50 万的定制合同，如果大厂需求变更拖延 4 个月、验收卡款 60%，算上你停掉的 20% 月增长复利，实际隐性机会成本是多少？",
+    "在这场谈判里，你的 BATNA（最佳替代方案）到底是什么？知道自己还能撑 5 个月，会怎么改变你的报价底气？",
+    "为什么“排他 12 个月”比“降价 20 万”对一人公司更致命？"
+  ],
+  "socratic_questions_en": [
+    "If scope creep stretches the 500k project by 4 months and delays final payout, what is the true opportunity cost against 20% monthly compounding MRR?",
+    "What is your true BATNA in this negotiation, and how does knowing you hold 5 months of runway change your leverage?",
+    "Why is a 12-month industry non-compete far more dangerous to a solo SaaS than a 200k RMB price cut?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

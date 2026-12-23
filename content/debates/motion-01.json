@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-01",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "recommended_formats": [
+    "karl_popper",
+    "oxford_style"
+  ],
+  "title_zh": "AI 编程工具应纳入日常作业，还是仅限实践课开放？",
+  "title_en": "Should AI Coding Tools Be Allowed in Daily Homework or Restricted to Studio Labs?",
+  "motion_zh": "本方主张：中小学应将 AI 编程辅助工具正式纳入日常作业并配合过程答辩考核，而非仅限特定实践课开放。",
+  "motion_en": "This House believes K-12 schools should integrate AI coding assistants into daily assignments with oral process checks instead of restricting them to isolated lab sessions.",
+  "context_zh": "随着代码辅助工具在 2025–2026 普及，学校正争论低龄与初中阶段应尽早训练人机协同审查能力，还是先隔离工具打牢手写基本功。",
+  "context_en": "As coding assistants become ubiquitous, schools debate whether students should practice human-AI code review early or first build solo syntax mastery without tools.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "真实工程场景中阅读、调试与验收代码的时间远超手敲模板，日常带提示日志与口头抽问可更早训练反黑盒审查习惯。",
+      "en": "Real engineering spends far more time reading, testing, and debugging than typing boilerplate; daily assignments with prompt logs and oral checks train audit habits early."
+    },
+    {
+      "zh": "日常一刀切禁用只会让家庭条件好的学生私下偷偷用，校内公开规范反而缩小隐性工具鸿沟。",
+      "en": "Blanket homework bans reward silent home usage; transparent classroom norms narrow tool-access inequality."
+    },
+    {
+      "zh": "配合“预测修改验证”边界测试任务，学生必须真懂变量与控制流才能过关。",
+      "en": "Pairing assignments with predict-edit-verify edge tests still forces genuine understanding of variables and control flow."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "认知科学中的“合意困难”规律表明，初学者跳过独立排查语法与逻辑错误的阶段，会造成脆弱的表面流畅与去技能化。",
+      "en": "Cognitive science on desirable difficulty shows novices who skip solo debugging develop brittle surface fluency and deskilling."
+    },
+    {
+      "zh": "普通班 40 名学生每晚交作业，老师根本没有时间对每份 AI 辅助代码做一对一口头过程抽查。",
+      "en": "Teachers managing 40 students nightly lack realistic hours to run individual oral code-authorship audits."
+    },
+    {
+      "zh": "在独立实践课集中开放 AI 工具、在日常基础课保留纯手写练习，能清晰兼顾基本功与高阶造物。",
+      "en": "Keeping core drills tool-free while opening AI in dedicated project studios balances fundamentals with synthesis."
+    }
+  ],
+  "steelman_flip_prompt_zh": "请用 30 秒站在对方立场，给出对方关于“基本功退化”或“规范缩小鸿沟”最有力的一条机制论证。",
+  "steelman_flip_prompt_en": "Spend 30 seconds arguing your opponent's strongest mechanism on either skill atrophy or equitable tool norms.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果班上只有 1 位老师面对 45 位学生，你如何在 15 分钟内低成本区分谁真读懂了 AI 生成的代码？",
+      "question_en": "With 1 teacher and 45 students, how do you verify genuine code comprehension in under 15 minutes?",
+      "weak_answer_trap_zh": "只回答“相信学生自觉”或“靠 AI 检测器自动判分”。",
+      "weak_answer_trap_en": "Relying purely on the honor system or noisy AI text detectors."
+    },
+    {
+      "question_zh": "数学课允许高中用计算器前，小学仍要练九九乘法表。编程里的“九九乘法表”边界究竟划在哪个年龄或阶段？",
+      "question_en": "Math still teaches multiplication tables before calculators. Where exactly sits the equivalent baseline boundary in coding?",
+      "weak_answer_trap_zh": "回避分龄界定，一概而论所有年级用同一标准。",
+      "weak_answer_trap_en": "Refusing to differentiate 9-year-old beginners from 15-year-old builders."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-02",
+    "YC-03",
+    "YC-01"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "AI 编程工具应纳入日常作业，还是仅限实践课开放？",
+  "debate_subtype": "motion",
+  "debate_format": "karl_popper",
+  "summary": "随着代码辅助工具在 2025–2026 普及，学校正争论低龄与初中阶段应尽早训练人机协同审查能力，还是先隔离工具打牢手写基本功。",
+  "summary_zh": "随着代码辅助工具在 2025–2026 普及，学校正争论低龄与初中阶段应尽早训练人机协同审查能力，还是先隔离工具打牢手写基本功。",
+  "summary_en": "As coding assistants become ubiquitous, schools debate whether students should practice human-AI code review early or first build solo syntax mastery without tools.",
+  "motion": "本方主张：中小学应将 AI 编程辅助工具正式纳入日常作业并配合过程答辩考核，而非仅限特定实践课开放。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "请用 30 秒站在对方立场，给出对方关于“基本功退化”或“规范缩小鸿沟”最有力的一条机制论证。",
+    "prompt_en": "Spend 30 seconds arguing your opponent's strongest mechanism on either skill atrophy or equitable tool norms."
+  }
+}

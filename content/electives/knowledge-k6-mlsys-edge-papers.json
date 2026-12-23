@@ -1,0 +1,288 @@
+{
+  "id": "knowledge-k6-mlsys-edge-papers",
+  "code": "K6",
+  "tier_order": 6,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 8,
+  "prerequisites_zh": "完成 K3 外加 K4 或 K5（熟悉 PyTorch、CUDA/GPU 基础概念与论文精读）",
+  "prerequisites_en": [
+    "Completed K3 plus either K4 or K5 (PyTorch, systems basics, paper reading)"
+  ],
+  "title_zh": "K6 知识课第六阶：AI Systems、推理引擎、可解释性与 arXiv 论文复现俱乐部",
+  "title_en": "K6 Deep Knowledge Tier 6: AI Systems, Inference Engines, Mechanistic Interp & Paper Club",
+  "summary_zh": "面向顶尖技术与学术型学习者的长期拔尖体系：GPU Roofline 与 Triton FlashAttention-2、分布式训练与推理引擎（vLLM/SGLang/llama.cpp/MLX）、机械可解释性与博士导师带队的 arXiv 复现 / 上游开源 PR。",
+  "summary_en": "Capstone frontier tier: GPU Roofline and Triton FlashAttention-2, distributed serving (vLLM/SGLang/llama.cpp/MLX), mechanistic interpretability, and PhD-mentored arXiv reproductions or upstream OSS PRs.",
+  "syllabus_units": [
+    {
+      "unit_id": "K6-U1",
+      "hours": 6,
+      "title_zh": "GPU 访存层级、Roofline 模型与 Triton FlashAttention-2",
+      "title_en": "GPU Memory Hierarchy, Roofline Math & Triton FlashAttention-2",
+      "outcome_zh": "分清 Prefill 计算受限与 Decode 访存受限，手写分块 SRAM FlashAttention 核并核验加速比。",
+      "outcome_en": "Separate compute-bound Prefill from memory-bound Decode and code a tiled Triton FlashAttention kernel."
+    },
+    {
+      "unit_id": "K6-U2",
+      "hours": 6,
+      "title_zh": "高吞吐推理引擎与端侧量化压测（vLLM / SGLang / llama.cpp / MLX）",
+      "title_en": "Serving Engines & Quantization Benchmarks (vLLM/SGLang/llama.cpp/MLX)",
+      "outcome_zh": "压测 PagedAttention、RadixAttention 前缀复用与投机解码在不同并发下的 TTFT 与 ITL 曲线。",
+      "outcome_en": "Benchmark Paged/RadixAttention prefix reuse and speculative decoding TTFT/ITL under concurrency."
+    },
+    {
+      "unit_id": "K6-U3",
+      "hours": 6,
+      "title_zh": "机械可解释性、诱导头定位与自动化红队安全评测",
+      "title_en": "Mechanistic Interpretability, Induction Heads & Red-Team Auditing",
+      "outcome_zh": "使用 TransformerLens 对小模型做激活修补定位诱导头，并在 inspect_ai 中编写红队安全套件。",
+      "outcome_en": "Locate induction heads via activation patching in TransformerLens and write an inspect_ai red-team suite."
+    },
+    {
+      "unit_id": "K6-U4",
+      "hours": 8,
+      "title_zh": "博士导师带队：近 6 个月 arXiv 消融表复现或上游开源 PR 落地",
+      "title_en": "PhD-Mentored arXiv Table-1 Reproduction or Upstream OSS PR",
+      "outcome_zh": "组队在预算算力内复现顶会核心消融表，或向 sglang/vllm/inspect_ai/lerobot 提交并合入真实 PR。",
+      "outcome_en": "Reproduce core ablations from a recent arXiv paper on budgeted GPUs or land a real upstream OSS PR."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "triton-flash-attn-and-kv-bench",
+      "title_zh": "方向 A（系统向）：Triton FlashAttention-2 核与本地推理吞吐压测",
+      "title_en": "Track A (Systems): Triton FlashAttention-2 Kernel & Serving Benchmark",
+      "scope_zh": "实现前向分块注意力核并与 PyTorch SDPA 对齐精度，同时压测 llama.cpp/MLX/vLLM 在不同并发下的 TTFT 与吞吐。",
+      "scope_en": "Implement tiled forward FlashAttention verified against PyTorch SDPA plus a concurrency TTFT/throughput benchmark.",
+      "verifiable_pass_criteria_zh": "数值误差 <1e-3、长序列显存占用线性 O(N)、输出含 Roofline 瓶颈诊断的完整压测报告。",
+      "verifiable_pass_criteria_en": "Parity <1e-3, O(N) sequence memory profile, and complete Roofline latency report.",
+      "automated_check_command": "pytest tests/test_triton_flash_attn.py"
+    },
+    {
+      "repo_template_name": "mech-interp-and-redteam-probe",
+      "title_zh": "方向 B（安全与可解释向）：诱导头激活修补 + 红队安全套件",
+      "title_en": "Track B (Interp & Safety): Induction-Head Patching + Red-Team Eval",
+      "scope_zh": "基于 TransformerLens 复现诱导头因果干预实验，并产出 30 题 inspect_ai 对抗注入与越权评测包。",
+      "scope_en": "Reproduce induction-head causal patching in TransformerLens plus a 30-case inspect_ai safety audit.",
+      "verifiable_pass_criteria_zh": "清晰量化修补前后 logit 差异，安全套件可稳定复现基线模型的越权漏洞并验证修补后下降。",
+      "verifiable_pass_criteria_en": "Quantifies logit-diff shifts from patching and reproduces before/after safety vulnerability drops.",
+      "automated_check_command": "pytest tests/test_interp_and_safety.py"
+    },
+    {
+      "repo_template_name": "arxiv-repro-or-oss-pr",
+      "title_zh": "方向 C（学术与开源向）：arXiv 核心消融复现仓或上游 PR",
+      "title_en": "Track C (Research & OSS): arXiv Ablation Repo or Merged Upstream PR",
+      "scope_zh": "在博士导师评审下提交 1 份带一键复现脚本的 MIT 论文复现仓，或 1 个面向顶级绿标开源仓的合规 PR。",
+      "scope_en": "Ship a clean MIT paper-reproduction repo with one-command ablation scripts or a reviewed upstream OSS PR.",
+      "verifiable_pass_criteria_zh": "通过博士导师代码审查、DCO 版权来源承诺及自动化单测，正式记入个人开源档案。",
+      "verifiable_pass_criteria_en": "Clears PhD mentor code review, DCO provenance check, and automated CI tests.",
+      "automated_check_command": "python3 scripts/verify_repro_manifest.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "stanford-cs336/assignment2-systems & karpathy/llm.c",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment2-systems",
+      "adaptation_note": "MIT Triton FlashAttention-2, distributed DDP/ZeRO, and raw C/CUDA LLM kernels."
+    },
+    {
+      "source": "datawhalechina/hugging-infra (Part 03-05) & datawhalechina/hello-rocm",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/hugging-infra",
+      "adaptation_note": "Verified Dual-GREEN (CC BY 4.0 text + Apache-2.0 code) systems and operator optimization labs."
+    },
+    {
+      "source": "harvard-edge/cs249r_book/tree/main/mlsysim",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/harvard-edge/cs249r_book/tree/main/mlsysim",
+      "adaptation_note": "Strictly the Apache-2.0 mlsysim Roofline/energy simulator sub-component only."
+    },
+    {
+      "source": "vllm-project/vllm & sgl-project/sglang & ggml-org/llama.cpp & ml-explore/mlx-examples & mit-han-lab/omniserve",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/sgl-project/sglang",
+      "adaptation_note": "MIT and Apache-2.0 production serving engines for benchmarking and upstream PR targets."
+    },
+    {
+      "source": "TransformerLensOrg/TransformerLens & ARENA-education/arena-slides & UKGovernmentBEIS/inspect_ai",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/TransformerLensOrg/TransformerLens",
+      "adaptation_note": "Verified MIT mechanistic interpretability and automated safety auditing toolkits."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Datawhale Zero-to-SGLang (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/zero-to-sglang",
+      "summary": "CC BY-NC-SA serving tutorial; external reading link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 开源推理系统学习笔记，严禁复制仅作外链参考。"
+    },
+    {
+      "source": "ARENA 3.0 Materials (Unlicensed, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/ARENA-education/ARENA_materials",
+      "summary": "Unlicensed mechanistic interpretability repo; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "暂缺 LICENSE 的机制可解释性练习库，仅外部查阅绝不搬运。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "把推理延迟/吞吐优化方案转化为企业级算力降本商业咨询提案并在 ArkheOS 验证收益。",
+    "arkheos_hook_en": "Convert serving-optimization skills into B2B inference-cost audits vetted in ArkheOS.",
+    "arkhecoplay_hook_zh": "将 Roofline 或 Attention 热力图交互模拟器打包发布至 ArkheCoplay 社区。",
+    "arkhecoplay_hook_en": "Publish interactive Roofline or attention-head visualizers on ArkheCoplay.",
+    "community_pr_track_zh": "核心出口：在博士导师指导下向 community/paper-reproductions/ 或 vLLM/SGLang/LeRobot/inspect_ai 提交上游 PR。",
+    "community_pr_track_en": "Primary exit ramp: land PhD-reviewed PRs into community/paper-reproductions/ or upstream vLLM/SGLang/inspect_ai."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K6",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K6 知识课第六阶：AI Systems、推理引擎、可解释性与 arXiv 论文复现俱乐部",
+  "summary": "面向顶尖技术与学术型学习者的长期拔尖体系：GPU Roofline 与 Triton FlashAttention-2、分布式训练与推理引擎（vLLM/SGLang/llama.cpp/MLX）、机械可解释性与博士导师带队的 arXiv 复现 / 上游开源 PR。",
+  "tier": 6,
+  "prerequisites": [
+    "完成 K3 外加 K4 或 K5（熟悉 PyTorch、CUDA/GPU 基础概念与论文精读）"
+  ],
+  "prerequisites_summary_zh": "完成 K3 外加 K4 或 K5（熟悉 PyTorch、CUDA/GPU 基础概念与论文精读）",
+  "prerequisites_summary_en": "Completed K3 plus either K4 or K5 (PyTorch, systems basics, paper reading)",
+  "modules": [
+    {
+      "unit_id": "K6-U1",
+      "hours": 6,
+      "title_zh": "GPU 访存层级、Roofline 模型与 Triton FlashAttention-2",
+      "title_en": "GPU Memory Hierarchy, Roofline Math & Triton FlashAttention-2",
+      "outcome_zh": "分清 Prefill 计算受限与 Decode 访存受限，手写分块 SRAM FlashAttention 核并核验加速比。",
+      "outcome_en": "Separate compute-bound Prefill from memory-bound Decode and code a tiled Triton FlashAttention kernel."
+    },
+    {
+      "unit_id": "K6-U2",
+      "hours": 6,
+      "title_zh": "高吞吐推理引擎与端侧量化压测（vLLM / SGLang / llama.cpp / MLX）",
+      "title_en": "Serving Engines & Quantization Benchmarks (vLLM/SGLang/llama.cpp/MLX)",
+      "outcome_zh": "压测 PagedAttention、RadixAttention 前缀复用与投机解码在不同并发下的 TTFT 与 ITL 曲线。",
+      "outcome_en": "Benchmark Paged/RadixAttention prefix reuse and speculative decoding TTFT/ITL under concurrency."
+    },
+    {
+      "unit_id": "K6-U3",
+      "hours": 6,
+      "title_zh": "机械可解释性、诱导头定位与自动化红队安全评测",
+      "title_en": "Mechanistic Interpretability, Induction Heads & Red-Team Auditing",
+      "outcome_zh": "使用 TransformerLens 对小模型做激活修补定位诱导头，并在 inspect_ai 中编写红队安全套件。",
+      "outcome_en": "Locate induction heads via activation patching in TransformerLens and write an inspect_ai red-team suite."
+    },
+    {
+      "unit_id": "K6-U4",
+      "hours": 8,
+      "title_zh": "博士导师带队：近 6 个月 arXiv 消融表复现或上游开源 PR 落地",
+      "title_en": "PhD-Mentored arXiv Table-1 Reproduction or Upstream OSS PR",
+      "outcome_zh": "组队在预算算力内复现顶会核心消融表，或向 sglang/vllm/inspect_ai/lerobot 提交并合入真实 PR。",
+      "outcome_en": "Reproduce core ablations from a recent arXiv paper on budgeted GPUs or land a real upstream OSS PR."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "triton-flash-attn-and-kv-bench",
+      "title_zh": "方向 A（系统向）：Triton FlashAttention-2 核与本地推理吞吐压测",
+      "title_en": "Track A (Systems): Triton FlashAttention-2 Kernel & Serving Benchmark",
+      "scope_zh": "实现前向分块注意力核并与 PyTorch SDPA 对齐精度，同时压测 llama.cpp/MLX/vLLM 在不同并发下的 TTFT 与吞吐。",
+      "scope_en": "Implement tiled forward FlashAttention verified against PyTorch SDPA plus a concurrency TTFT/throughput benchmark.",
+      "verifiable_pass_criteria_zh": "数值误差 <1e-3、长序列显存占用线性 O(N)、输出含 Roofline 瓶颈诊断的完整压测报告。",
+      "verifiable_pass_criteria_en": "Parity <1e-3, O(N) sequence memory profile, and complete Roofline latency report.",
+      "automated_check_command": "pytest tests/test_triton_flash_attn.py"
+    },
+    {
+      "repo_template_name": "mech-interp-and-redteam-probe",
+      "title_zh": "方向 B（安全与可解释向）：诱导头激活修补 + 红队安全套件",
+      "title_en": "Track B (Interp & Safety): Induction-Head Patching + Red-Team Eval",
+      "scope_zh": "基于 TransformerLens 复现诱导头因果干预实验，并产出 30 题 inspect_ai 对抗注入与越权评测包。",
+      "scope_en": "Reproduce induction-head causal patching in TransformerLens plus a 30-case inspect_ai safety audit.",
+      "verifiable_pass_criteria_zh": "清晰量化修补前后 logit 差异，安全套件可稳定复现基线模型的越权漏洞并验证修补后下降。",
+      "verifiable_pass_criteria_en": "Quantifies logit-diff shifts from patching and reproduces before/after safety vulnerability drops.",
+      "automated_check_command": "pytest tests/test_interp_and_safety.py"
+    },
+    {
+      "repo_template_name": "arxiv-repro-or-oss-pr",
+      "title_zh": "方向 C（学术与开源向）：arXiv 核心消融复现仓或上游 PR",
+      "title_en": "Track C (Research & OSS): arXiv Ablation Repo or Merged Upstream PR",
+      "scope_zh": "在博士导师评审下提交 1 份带一键复现脚本的 MIT 论文复现仓，或 1 个面向顶级绿标开源仓的合规 PR。",
+      "scope_en": "Ship a clean MIT paper-reproduction repo with one-command ablation scripts or a reviewed upstream OSS PR.",
+      "verifiable_pass_criteria_zh": "通过博士导师代码审查、DCO 版权来源承诺及自动化单测，正式记入个人开源档案。",
+      "verifiable_pass_criteria_en": "Clears PhD mentor code review, DCO provenance check, and automated CI tests.",
+      "automated_check_command": "python3 scripts/verify_repro_manifest.py"
+    }
+  ],
+  "ecosystem_export": "oss_pr",
+  "green_resources": [
+    {
+      "source": "stanford-cs336/assignment2-systems & karpathy/llm.c",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment2-systems",
+      "adaptation_note": "MIT Triton FlashAttention-2, distributed DDP/ZeRO, and raw C/CUDA LLM kernels."
+    },
+    {
+      "source": "datawhalechina/hugging-infra (Part 03-05) & datawhalechina/hello-rocm",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/hugging-infra",
+      "adaptation_note": "Verified Dual-GREEN (CC BY 4.0 text + Apache-2.0 code) systems and operator optimization labs."
+    },
+    {
+      "source": "harvard-edge/cs249r_book/tree/main/mlsysim",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/harvard-edge/cs249r_book/tree/main/mlsysim",
+      "adaptation_note": "Strictly the Apache-2.0 mlsysim Roofline/energy simulator sub-component only."
+    },
+    {
+      "source": "vllm-project/vllm & sgl-project/sglang & ggml-org/llama.cpp & ml-explore/mlx-examples & mit-han-lab/omniserve",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/sgl-project/sglang",
+      "adaptation_note": "MIT and Apache-2.0 production serving engines for benchmarking and upstream PR targets."
+    },
+    {
+      "source": "TransformerLensOrg/TransformerLens & ARENA-education/arena-slides & UKGovernmentBEIS/inspect_ai",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/TransformerLensOrg/TransformerLens",
+      "adaptation_note": "Verified MIT mechanistic interpretability and automated safety auditing toolkits."
+    }
+  ]
+}

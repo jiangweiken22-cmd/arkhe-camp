@@ -48,10 +48,17 @@ SCHEMA_FILES = {
     "role": CONTENT_SCHEMA_DIR / "role.schema.json",
     "lecture": CONTENT_SCHEMA_DIR / "lecture.schema.json",
     "range": CONTENT_SCHEMA_DIR / "range.schema.json",
+    "seminar": CONTENT_SCHEMA_DIR / "seminar.schema.json",
+    "debate": CONTENT_SCHEMA_DIR / "debate.schema.json",
+    "simulation": CONTENT_SCHEMA_DIR / "simulation.schema.json",
+    "elective": CONTENT_SCHEMA_DIR / "elective.schema.json",
+    "catalog_course": CONTENT_SCHEMA_DIR / "catalog-course.schema.json",
     "golden": CONTENT_SCHEMA_DIR / "golden.schema.json",
     "judge_result": CONTENT_SCHEMA_DIR / "judge-result.schema.json",
     "track": CONTRACTS_DIR / "track.schema.json",
 }
+
+NEW_PILLAR_DIRS = ("seminars", "debates", "simulations", "electives")
 
 # 验一验规则 2：method=real_person 时严禁用练习场/AI角色/分身代替真人
 REAL_PERSON_PRACTICE_SUBSTITUTE_RE = re.compile(
@@ -86,8 +93,23 @@ def detect_kind(obj: dict) -> str:
     if not isinstance(obj, dict):
         return "unknown"
     t = obj.get("type")
-    if t in ("card", "rubric", "template", "hints", "role", "lecture", "range", "golden"):
+    if t in (
+        "card",
+        "rubric",
+        "template",
+        "hints",
+        "role",
+        "lecture",
+        "range",
+        "seminar",
+        "debate",
+        "simulation",
+        "elective",
+        "golden",
+    ):
         return t
+    if "schema_version" in obj and "courses" in obj and isinstance(obj.get("courses"), list):
+        return "catalog_course"
     if "track" in obj and "stations" in obj and "layout" in obj:
         return "track"
     if "case_id" in obj and "results" in obj and "overall" in obj:
@@ -107,8 +129,36 @@ def is_canonical_tool(tool: str) -> bool:
 CURRICULUM_UNIT_RE = re.compile(r"^(U[1-6]|B[1-7]|G[1-4])$")
 EVENT_ID_RE = re.compile(r"^(0[1-9]|1[0-5])$")
 WEEK_ID_RE = re.compile(r"^W([1-9]|1[0-2])$")
-VALID_AGE_TRACKS = {"track_a", "track_b", "adult"}
-ALLOWED_OS_LICENSES = {"MIT", "Apache-2.0", "Original"}
+VALID_AGE_TRACKS = {"track_a", "track_b", "track_c", "adult"}
+VALID_PILLAR_TYPES = {
+    "core_required",
+    "elective",
+    "knowledge_frontier",
+    "cross_disciplinary",
+    "case_seminar",
+    "structured_debate",
+    "lab_practicum",
+}
+ALLOWED_OS_LICENSES = {
+    "Original",
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "CC0-1.0",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+    "External-Link-Only",
+}
+PERMISSIVE_ADAPT_LICENSES = {
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "CC0-1.0",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+}
 ASCII_LETTER_RE = re.compile(r"[A-Za-z]{2,}")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 FORBIDDEN_INTERNAL_TAGS_RE = re.compile(r"(AI教育出海|OPC辅助|跨境咨询|远程教学)")
@@ -137,7 +187,24 @@ def check_bilingual_and_compliance(obj: dict, require_all: bool = False) -> list
     if "open_source_ref" in obj and obj["open_source_ref"] is not None:
         ref = obj["open_source_ref"]
         if not isinstance(ref, dict) or ref.get("license") not in ALLOWED_OS_LICENSES:
-            errs.append(f"open_source_ref.license 仅允许 MIT/Apache-2.0/Original，实际为 {ref!r}")
+            errs.append(f"open_source_ref.license 不在白名单 {sorted(ALLOWED_OS_LICENSES)} 中，实际为 {ref!r}")
+        else:
+            scope = ref.get("usage_scope")
+            lic = ref.get("license")
+            if scope == "adapted_permissive" and lic not in PERMISSIVE_ADAPT_LICENSES:
+                errs.append(f"open_source_ref.usage_scope=adapted_permissive 仅允许宽松开源许可，实际为 {lic!r}")
+            if scope == "external_link_only" or lic == "External-Link-Only":
+                url_val = str(ref.get("url") or "").strip()
+                if not url_val.startswith("https://"):
+                    errs.append(f"external_link_only 条目必须提供合法 https:// URL，实际为 {url_val!r}")
+                for note_key in ("adaptation_note", "summary"):
+                    nv = ref.get(note_key)
+                    if isinstance(nv, str) and len(nv) > 320:
+                        errs.append(f"external_link_only.{note_key} 长度 {len(nv)} > 320")
+
+    if "pillar_type" in obj and obj["pillar_type"] is not None:
+        if obj["pillar_type"] not in VALID_PILLAR_TYPES:
+            errs.append(f"pillar_type={obj['pillar_type']!r} 不在六大支柱白名单中")
 
     for en_key in ("title_en", "summary_en", "body_en"):
         if en_key in obj and obj[en_key] is not None:
@@ -191,7 +258,7 @@ def check_curriculum_6d(obj: dict, require_all: bool = False) -> list[str]:
     if "age_tracks" in obj and obj["age_tracks"] is not None:
         at = obj["age_tracks"]
         if not isinstance(at, list) or not at or any(x not in VALID_AGE_TRACKS for x in at):
-            errs.append(f"age_tracks={at!r} 必须为 track_a/track_b/adult 非空子集")
+            errs.append(f"age_tracks={at!r} 必须为 track_a/track_b/track_c/adult 非空子集")
     return errs
 
 
@@ -200,6 +267,16 @@ def semantic_checks(kind: str, obj: dict, strict_curriculum: bool = False) -> li
     if kind in ("card", "rubric", "template", "hints", "role", "lecture", "range"):
         errs.extend(check_curriculum_6d(obj, require_all=strict_curriculum))
         errs.extend(check_bilingual_and_compliance(obj, require_all=strict_curriculum))
+    elif kind in ("seminar", "debate", "simulation", "elective"):
+        errs.extend(check_curriculum_6d(obj, require_all=False))
+        errs.extend(check_bilingual_and_compliance(obj, require_all=False))
+        for extra_list in ("green_resources", "external_further_reading"):
+            refs = obj.get(extra_list)
+            if isinstance(refs, list):
+                for idx, ref in enumerate(refs):
+                    if isinstance(ref, dict):
+                        sub_errs = check_bilingual_and_compliance({"open_source_ref": ref}, require_all=False)
+                        errs.extend(f"{extra_list}[{idx}]: {e}" for e in sub_errs)
     if kind == "card":
         body = obj.get("body_md", "")
         non_ws = len(re.sub(r"\s", "", body))
@@ -483,6 +560,43 @@ def run_negative_tests(validators: dict) -> tuple[int, int, list[str]]:
     c17["summary"] = "面向AI教育出海的商业卡"
     cases.append(("D13_禁用内部业务标签拦截", "card", c17))
 
+    # 27-30. 六大支柱与双绿许可扩展反向拦截
+    c18 = copy.deepcopy(base_card)
+    c18["open_source_ref"] = {
+        "source": "External NC Textbook",
+        "license": "External-Link-Only",
+        "usage_scope": "external_link_only",
+    }
+    cases.append(("D14_external_link_only缺URL拦截", "card", c18))
+
+    c19 = copy.deepcopy(base_card)
+    c19["open_source_ref"] = {
+        "source": "Misdeclared Adapt",
+        "license": "External-Link-Only",
+        "usage_scope": "adapted_permissive",
+        "url": "https://example.com/book",
+    }
+    cases.append(("D14_adapted_permissive禁标External-Link-Only", "card", c19))
+
+    c20 = copy.deepcopy(base_card)
+    c20["pillar_type"] = "unknown_pillar"
+    cases.append(("D14_非法pillar_type拦截", "card", c20))
+
+    sem_bad = {
+        "id": "sem-bad-tts",
+        "type": "seminar",
+        "version": "1.0.0",
+        "status": "draft",
+        "locale": "zh-CN",
+        "updated_at": "2026-12-23",
+        "authors": ["arkhe"],
+        "title": "测试讨论课",
+        "summary": "摘要",
+        "pillar_type": "case_seminar",
+        "tts_text": "违规自动朗读",
+    }
+    cases.append(("D14_seminar含tts_text拦截", "seminar", sem_bad))
+
     passed = 0
     failures = []
     for name, kind, payload in cases:
@@ -588,6 +702,27 @@ def main():
     neg_ok, neg_total, neg_fail = run_negative_tests(validators)
     hard_errors.extend(neg_fail)
     print(f"反向测试结果：{neg_ok}/{neg_total} 项准确拦截")
+
+    # 4.5 自动扫描新增六大支柱目录（存在且非空时自动校验，空/增量构建阶段不报错）
+    if not args.audit_dir:
+        content_root = REPO_ROOT / "content"
+        for sub in NEW_PILLAR_DIRS:
+            sub_dir = content_root / sub
+            if not sub_dir.is_dir():
+                continue
+            sub_files = sorted(sub_dir.glob("*.json"))
+            if not sub_files:
+                continue
+            print(f"=== [新增支柱自动校验] content/{sub}/ ({len(sub_files)} 份) ===")
+            for p in sub_files:
+                obj = json.loads(p.read_text(encoding="utf-8"))
+                kind = detect_kind(obj)
+                errs = validate_object(validators, obj, kind=kind, strict_curriculum=False)
+                if errs:
+                    hard_errors.extend(f"content/{sub}/{p.name}: {e}" for e in errs)
+                    print(f"  FAIL {p.name} ({kind}): {errs}")
+                else:
+                    print(f"  OK   {p.name} ({kind})")
 
     # 5. 可选：只读审计外部知识卡或完整 content/ 目录
     audit_diffs = []

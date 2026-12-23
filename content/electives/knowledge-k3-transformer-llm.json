@@ -1,0 +1,272 @@
+{
+  "id": "knowledge-k3-transformer-llm",
+  "code": "K3",
+  "tier_order": 3,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 5,
+  "prerequisites_zh": "完成 K2（PyTorch 训练环、自动微分与交叉熵）",
+  "prerequisites_en": [
+    "Completed K2 (PyTorch training loops, autograd, cross-entropy)"
+  ],
+  "title_zh": "K3 知识课第三阶：现代 Transformer 与大语言模型底层手搓",
+  "title_en": "K3 Deep Knowledge Tier 3: Modern Transformer & LLM Internals from Scratch",
+  "summary_zh": "逐行实现 2025–2026 现代 LLM 架构：正则感知 UTF-8 BPE 分词器、RoPE、RMSNorm、SwiGLU、GQA、KV Cache、BF16 混合精度、Chinchilla 缩放律、MinHash 数据清洗与 MoE 路由。",
+  "summary_en": "Build a modern LLM end to end: regex UTF-8 BPE tokenizer, RoPE, RMSNorm, SwiGLU, GQA, KV Cache, BF16, Chinchilla scaling laws, MinHash deduplication, and MoE routing.",
+  "syllabus_units": [
+    {
+      "unit_id": "K3-U1",
+      "hours": 6,
+      "title_zh": "字节级 BPE 分词器与多语言 UTF-8 无损编解码",
+      "title_en": "Byte-Level BPE Tokenization & Lossless UTF-8 Round-Trip",
+      "outcome_zh": "参照 minbpe 与 CS336 A1 手写带正则预切分和特殊词元的 BPE 训练与编码器。",
+      "outcome_en": "Implement regex-aware BPE training and encoding with exact multilingual UTF-8 round-trip."
+    },
+    {
+      "unit_id": "K3-U2",
+      "hours": 7,
+      "title_zh": "现代 Decoder-Only 骨架：RoPE、RMSNorm、SwiGLU、GQA 与 KV Cache",
+      "title_en": "Modern Decoder Stack: RoPE, RMSNorm, SwiGLU, GQA & KV Cache",
+      "outcome_zh": "手写 Llama/Qwen 风格模块并验证带 KV Cache 与全序列重算输出误差 <1e-5。",
+      "outcome_en": "Code a Llama/Qwen-style block verifying KV-cached decoding matches full recompute within 1e-5."
+    },
+    {
+      "unit_id": "K3-U3",
+      "hours": 6,
+      "title_zh": "单卡预训练、BF16 混合精度、Chinchilla 缩放律与 MoE 路由",
+      "title_en": "Single-GPU Pretraining, BF16, Chinchilla Laws & MoE Routing",
+      "outcome_zh": "在单卡训练 15M–50M 语言模型并绘制 IsoFLOP 缩放曲线与负载均衡 MoE 辅助损失。",
+      "outcome_en": "Pretrain a 15M–50M model on one GPU, plot IsoFLOP curves, and test load-balanced MoE routing."
+    },
+    {
+      "unit_id": "K3-U4",
+      "hours": 5,
+      "title_zh": "预训练网页语料清洗：MinHash LSH 去重与 PII 过滤",
+      "title_en": "Pretraining Data Curation: MinHash LSH Dedup & PII Filtering",
+      "outcome_zh": "参照 CS336 A4 实现启发式质量过滤、MinHash 近似去重与邮箱/证件隐私清洗。",
+      "outcome_en": "Build HTML extraction, heuristic quality filters, MinHash LSH dedup, and PII scrubbing."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "my-bpe-tokenizer",
+      "title_zh": "多语言正则 BPE 分词器",
+      "title_en": "Multilingual Regex BPE Tokenizer",
+      "scope_zh": "纯 Python/Cython 实现 BPE 词表训练与编解码，支持中英文、表情符与特殊控制词元。",
+      "scope_en": "Train and run a regex-split BPE tokenizer handling Chinese, English, emojis, and special tokens.",
+      "verifiable_pass_criteria_zh": "1,000 条中英混合样本 100% 无损往返编解码，压缩比验证达标。",
+      "verifiable_pass_criteria_en": "100% lossless round-trip across 1,000 bilingual samples with verified compression ratio.",
+      "automated_check_command": "pytest tests/test_bpe_roundtrip.py"
+    },
+    {
+      "repo_template_name": "nano-modern-llm",
+      "title_zh": "纯 PyTorch 现代架构预训练小模型（15M–50M）",
+      "title_en": "Pure-PyTorch Modern Nano-LLM (15M–50M)",
+      "scope_zh": "集成 RoPE、RMSNorm、SwiGLU、GQA 与 KV Cache，在 TinyStories/FineWeb-Edu 跑通单卡预训练并输出验证 bpb 曲线。",
+      "scope_en": "Pretrain a RoPE+RMSNorm+SwiGLU+GQA model with KV Cache on TinyStories/FineWeb-Edu logging validation bpb.",
+      "verifiable_pass_criteria_zh": "KV Cache 输出与无缓存前向误差 <1e-5、验证 loss 稳定下降且可生成连贯英文/中文短文。",
+      "verifiable_pass_criteria_en": "KV-cache parity <1e-5 vs uncached forward pass with smooth validation loss drop.",
+      "automated_check_command": "pytest tests/test_modern_transformer_kv.py"
+    },
+    {
+      "repo_template_name": "data-curation-pipeline",
+      "title_zh": "MinHash LSH 去重与网页语料清洗管道",
+      "title_en": "MinHash LSH Deduplication & Web Filtering Pipeline",
+      "scope_zh": "实现 5-gram MinHash LSH 近似去重、语言识别过滤与 PII 脱敏器。",
+      "scope_en": "Implement 5-gram MinHash LSH dedup, quality heuristics, and PII scrubbing on raw web dumps.",
+      "verifiable_pass_criteria_zh": "注入的 200 条近似重复与 PII 样本检出率 >=98%，误删干净样本 <2%。",
+      "verifiable_pass_criteria_en": ">=98% recall on injected near-duplicates and PII with <2% false removal.",
+      "automated_check_command": "pytest tests/test_data_curation.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "karpathy/minbpe & karpathy/nanoGPT & karpathy/nanochat",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/karpathy/nanochat",
+      "adaptation_note": "MIT minimal BPE, GPT-2, and end-to-end 2026 nanochat training stack."
+    },
+    {
+      "source": "stanford-cs336/assignment1-basics & assignment3-scaling & assignment4-data & spring2025-lectures",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment1-basics",
+      "adaptation_note": "Verified MIT CS336 assignments 1, 3, 4 and spring2025-lectures only (unlicensed lectures/assignment5 excluded)."
+    },
+    {
+      "source": "rasbt/LLMs-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "adaptation_note": "Verified Apache-2.0 repo code/notebooks (Manning print book prose excluded)."
+    },
+    {
+      "source": "huggingface/course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/course",
+      "adaptation_note": "Canonical Apache-2.0 12-chapter Hugging Face LLM and tokenizers course."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Datawhale Happy-LLM & DIY-LLM (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/happy-llm",
+      "summary": "CC BY-NC-SA Chinese from-scratch LLM guides; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 中文大模型从零实现教程，严禁复制入仓，仅作外部阅读参考。"
+    },
+    {
+      "source": "Stanford CS336 Main Lectures Repo (Unlicensed, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/stanford-cs336/lectures",
+      "summary": "Unlicensed lecture repo; strictly external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "未附带 LICENSE 的高校讲义主仓，仅外链查阅，绝不搬运入仓。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "算清训练与推理 FLOPs 成本曲线，为创业算力采购与自托管决策提供一手数据。",
+    "arkheos_hook_en": "Feed real FLOPs and KV-cache math into ArkheOS compute-strategy stress tests.",
+    "arkhecoplay_hook_zh": "把 BPE 切词或 KV Cache 显存计算器做进交互沙盒发布至 Coplay。",
+    "arkhecoplay_hook_en": "Publish interactive BPE or KV-cache visualizers on ArkheCoplay.",
+    "community_pr_track_zh": "在博士导师审校下向 community/tiny-labs/ 提交带完整单测的新架构变体复现。",
+    "community_pr_track_en": "Submit unit-tested architecture variants to community/tiny-labs/ with PhD mentor review."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K3",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K3 知识课第三阶：现代 Transformer 与大语言模型底层手搓",
+  "summary": "逐行实现 2025–2026 现代 LLM 架构：正则感知 UTF-8 BPE 分词器、RoPE、RMSNorm、SwiGLU、GQA、KV Cache、BF16 混合精度、Chinchilla 缩放律、MinHash 数据清洗与 MoE 路由。",
+  "tier": 3,
+  "prerequisites": [
+    "完成 K2（PyTorch 训练环、自动微分与交叉熵）"
+  ],
+  "prerequisites_summary_zh": "完成 K2（PyTorch 训练环、自动微分与交叉熵）",
+  "prerequisites_summary_en": "Completed K2 (PyTorch training loops, autograd, cross-entropy)",
+  "modules": [
+    {
+      "unit_id": "K3-U1",
+      "hours": 6,
+      "title_zh": "字节级 BPE 分词器与多语言 UTF-8 无损编解码",
+      "title_en": "Byte-Level BPE Tokenization & Lossless UTF-8 Round-Trip",
+      "outcome_zh": "参照 minbpe 与 CS336 A1 手写带正则预切分和特殊词元的 BPE 训练与编码器。",
+      "outcome_en": "Implement regex-aware BPE training and encoding with exact multilingual UTF-8 round-trip."
+    },
+    {
+      "unit_id": "K3-U2",
+      "hours": 7,
+      "title_zh": "现代 Decoder-Only 骨架：RoPE、RMSNorm、SwiGLU、GQA 与 KV Cache",
+      "title_en": "Modern Decoder Stack: RoPE, RMSNorm, SwiGLU, GQA & KV Cache",
+      "outcome_zh": "手写 Llama/Qwen 风格模块并验证带 KV Cache 与全序列重算输出误差 <1e-5。",
+      "outcome_en": "Code a Llama/Qwen-style block verifying KV-cached decoding matches full recompute within 1e-5."
+    },
+    {
+      "unit_id": "K3-U3",
+      "hours": 6,
+      "title_zh": "单卡预训练、BF16 混合精度、Chinchilla 缩放律与 MoE 路由",
+      "title_en": "Single-GPU Pretraining, BF16, Chinchilla Laws & MoE Routing",
+      "outcome_zh": "在单卡训练 15M–50M 语言模型并绘制 IsoFLOP 缩放曲线与负载均衡 MoE 辅助损失。",
+      "outcome_en": "Pretrain a 15M–50M model on one GPU, plot IsoFLOP curves, and test load-balanced MoE routing."
+    },
+    {
+      "unit_id": "K3-U4",
+      "hours": 5,
+      "title_zh": "预训练网页语料清洗：MinHash LSH 去重与 PII 过滤",
+      "title_en": "Pretraining Data Curation: MinHash LSH Dedup & PII Filtering",
+      "outcome_zh": "参照 CS336 A4 实现启发式质量过滤、MinHash 近似去重与邮箱/证件隐私清洗。",
+      "outcome_en": "Build HTML extraction, heuristic quality filters, MinHash LSH dedup, and PII scrubbing."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "my-bpe-tokenizer",
+      "title_zh": "多语言正则 BPE 分词器",
+      "title_en": "Multilingual Regex BPE Tokenizer",
+      "scope_zh": "纯 Python/Cython 实现 BPE 词表训练与编解码，支持中英文、表情符与特殊控制词元。",
+      "scope_en": "Train and run a regex-split BPE tokenizer handling Chinese, English, emojis, and special tokens.",
+      "verifiable_pass_criteria_zh": "1,000 条中英混合样本 100% 无损往返编解码，压缩比验证达标。",
+      "verifiable_pass_criteria_en": "100% lossless round-trip across 1,000 bilingual samples with verified compression ratio.",
+      "automated_check_command": "pytest tests/test_bpe_roundtrip.py"
+    },
+    {
+      "repo_template_name": "nano-modern-llm",
+      "title_zh": "纯 PyTorch 现代架构预训练小模型（15M–50M）",
+      "title_en": "Pure-PyTorch Modern Nano-LLM (15M–50M)",
+      "scope_zh": "集成 RoPE、RMSNorm、SwiGLU、GQA 与 KV Cache，在 TinyStories/FineWeb-Edu 跑通单卡预训练并输出验证 bpb 曲线。",
+      "scope_en": "Pretrain a RoPE+RMSNorm+SwiGLU+GQA model with KV Cache on TinyStories/FineWeb-Edu logging validation bpb.",
+      "verifiable_pass_criteria_zh": "KV Cache 输出与无缓存前向误差 <1e-5、验证 loss 稳定下降且可生成连贯英文/中文短文。",
+      "verifiable_pass_criteria_en": "KV-cache parity <1e-5 vs uncached forward pass with smooth validation loss drop.",
+      "automated_check_command": "pytest tests/test_modern_transformer_kv.py"
+    },
+    {
+      "repo_template_name": "data-curation-pipeline",
+      "title_zh": "MinHash LSH 去重与网页语料清洗管道",
+      "title_en": "MinHash LSH Deduplication & Web Filtering Pipeline",
+      "scope_zh": "实现 5-gram MinHash LSH 近似去重、语言识别过滤与 PII 脱敏器。",
+      "scope_en": "Implement 5-gram MinHash LSH dedup, quality heuristics, and PII scrubbing on raw web dumps.",
+      "verifiable_pass_criteria_zh": "注入的 200 条近似重复与 PII 样本检出率 >=98%，误删干净样本 <2%。",
+      "verifiable_pass_criteria_en": ">=98% recall on injected near-duplicates and PII with <2% false removal.",
+      "automated_check_command": "pytest tests/test_data_curation.py"
+    }
+  ],
+  "ecosystem_export": "oss_pr",
+  "green_resources": [
+    {
+      "source": "karpathy/minbpe & karpathy/nanoGPT & karpathy/nanochat",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/karpathy/nanochat",
+      "adaptation_note": "MIT minimal BPE, GPT-2, and end-to-end 2026 nanochat training stack."
+    },
+    {
+      "source": "stanford-cs336/assignment1-basics & assignment3-scaling & assignment4-data & spring2025-lectures",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment1-basics",
+      "adaptation_note": "Verified MIT CS336 assignments 1, 3, 4 and spring2025-lectures only (unlicensed lectures/assignment5 excluded)."
+    },
+    {
+      "source": "rasbt/LLMs-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "adaptation_note": "Verified Apache-2.0 repo code/notebooks (Manning print book prose excluded)."
+    },
+    {
+      "source": "huggingface/course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/course",
+      "adaptation_note": "Canonical Apache-2.0 12-chapter Hugging Face LLM and tokenizers course."
+    }
+  ]
+}

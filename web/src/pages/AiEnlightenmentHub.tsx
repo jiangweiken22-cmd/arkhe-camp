@@ -18,7 +18,6 @@ import {
   runSlidingWindowRag,
   sampleFromDistribution,
   tokenizeBpeGreedy,
-  type AiLabTabId,
   type AttentionHeadId,
   type DiffusionPatternId,
   type FrontierDomainItem,
@@ -32,6 +31,8 @@ import type {
 } from '@/types/domain';
 import { isAiCoreCard, markAiLabVisited } from '@/utils/dualCore';
 import { AiFrontierGallery } from '@/components/AiFrontierGallery';
+import { HardcoreLabsSuite, type HardcoreLabId } from '@/components/labs/HardcoreLabsSuite';
+import type { CourseLabTabId, ExtendedLabTabId } from '@/data/coursePaths';
 import {
   IconBook,
   IconCheck,
@@ -45,6 +46,18 @@ import {
 
 export type AiHubHallId = 'labs' | 'frontier' | 'curriculum';
 
+const HARDCORE_LAB_IDS: ReadonlySet<string> = new Set<HardcoreLabId>([
+  'micrograd',
+  'rlvr',
+  'kv_roofline',
+  'ai_margin',
+  'agent_eval',
+]);
+
+function isHardcoreLabId(id?: string): id is HardcoreLabId {
+  return Boolean(id && HARDCORE_LAB_IDS.has(id));
+}
+
 export interface AiEnlightenmentHubProps {
   project: ProjectRecord;
   trackConfig: TrackConfig;
@@ -52,7 +65,8 @@ export interface AiEnlightenmentHubProps {
   lectures: LectureData[];
   ranges: RangeData[];
   initialHall?: AiHubHallId;
-  initialLab?: Exclude<AiLabTabId, 'frontier'>;
+  initialLab?: ExtendedLabTabId;
+  initialLabTab?: ExtendedLabTabId;
   onOpenBuildBench: (zone: BuildBenchZone, card?: KnowledgeCardData) => void;
   onBackToWorkbench?: (station?: 1) => void;
   onAdoptFrontierToStation1?: (domain: FrontierDomainItem) => void;
@@ -87,6 +101,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   ranges,
   initialHall = 'labs',
   initialLab = 'tokenizer',
+  initialLabTab,
   onOpenBuildBench,
   onBackToWorkbench,
   onAdoptFrontierToStation1,
@@ -94,23 +109,39 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   const { tr, isEn } = useI18n();
   const aiCfg = trackConfig.aiCore;
   const isExplorer = aiCfg.copyVariant === 'explorer';
+  const requestedLab: ExtendedLabTabId = initialLabTab ?? initialLab ?? 'tokenizer';
 
   const [hall, setHall] = useState<AiHubHallId>(initialHall);
-  const [activeLab, setActiveLab] = useState<Exclude<AiLabTabId, 'frontier'>>(initialLab);
+  const [labTier, setLabTier] = useState<'foundations' | 'hardcore'>(() =>
+    isHardcoreLabId(requestedLab) ? 'hardcore' : 'foundations',
+  );
+  const [activeLab, setActiveLab] = useState<CourseLabTabId>(() =>
+    isHardcoreLabId(requestedLab) ? 'tokenizer' : requestedLab,
+  );
+  const [activeHardcoreLab, setActiveHardcoreLab] = useState<HardcoreLabId>(() =>
+    isHardcoreLabId(requestedLab) ? requestedLab : 'micrograd',
+  );
 
   useEffect(() => {
     setHall(initialHall);
   }, [initialHall]);
 
   useEffect(() => {
-    setActiveLab(initialLab);
-  }, [initialLab]);
+    const nextTarget: ExtendedLabTabId = initialLabTab ?? initialLab ?? 'tokenizer';
+    if (isHardcoreLabId(nextTarget)) {
+      setLabTier('hardcore');
+      setActiveHardcoreLab(nextTarget);
+    } else {
+      setLabTier('foundations');
+      setActiveLab(nextTarget);
+    }
+  }, [initialLab, initialLabTab]);
 
   useEffect(() => {
     if (hall === 'labs') {
-      markAiLabVisited(project.id, activeLab);
+      markAiLabVisited(project.id, labTier === 'hardcore' ? activeHardcoreLab : activeLab);
     }
-  }, [hall, activeLab, project.id]);
+  }, [hall, labTier, activeLab, activeHardcoreLab, project.id]);
 
   // ── 馆区过滤出的已发布 AI 核心卡与前沿视野卡 ──────────────
   const trackAiCards = useMemo(
@@ -317,7 +348,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           data-testid="hub-hall-labs"
         >
           <IconCpu size={15} />
-          {tr('馆区一 · 四大 AI 原理交互实验室', 'Hall 1 · 4 Real-Algorithm AI Labs')}
+          {tr('馆区一 · 9 大 AI 原理与硬核实验室', 'Hall 1 · 9 Deterministic AI Labs')}
         </button>
         <button
           type="button"
@@ -343,16 +374,101 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
         </button>
       </nav>
 
-      {/* ==================== 馆区一：四大原生交互式 AI 原理实验室 ==================== */}
+      {/* ==================== 馆区一：9 大原生交互式 AI 原理与硬核实验室 ==================== */}
       {hall === 'labs' && (
         <section className="ai-labs-container" data-testid="ai-principle-labs">
+          {/* 两级实验矩阵切换：基础原理实验 (4) + 硬核前沿与 AI 经济实验 (5) */}
+          <div
+            role="tablist"
+            aria-label={tr('九大实验室分级矩阵', '9-Lab Two-Tier Matrix')}
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: 10,
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={labTier === 'foundations'}
+              data-testid="ai-lab-tier-foundations"
+              onClick={() => setLabTier('foundations')}
+              style={{
+                textAlign: 'left',
+                padding: '12px 14px',
+                borderRadius: 'var(--r-btn)',
+                border: labTier === 'foundations' ? '2px solid var(--ai-core)' : '1px solid var(--rule)',
+                background: labTier === 'foundations' ? 'var(--ai-core-wash)' : 'var(--surface)',
+                color: 'var(--ink)',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 4,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <strong className="small" style={{ color: labTier === 'foundations' ? 'var(--ai-core-ink)' : 'var(--ink)' }}>
+                  {tr('基础原理实验 (4)', 'Foundations Labs (4)')}
+                </strong>
+                <span className="chip chip-ai-core num">4</span>
+              </div>
+              <span className="xs muted">
+                {tr(
+                  'BPE & Softmax · Self-Attention · Embedding & RAG · Reasoning & Diffusion',
+                  'BPE & Softmax · Self-Attention · Embedding & RAG · Reasoning & Diffusion',
+                )}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={labTier === 'hardcore'}
+              data-testid="ai-lab-tier-hardcore"
+              onClick={() => setLabTier('hardcore')}
+              style={{
+                textAlign: 'left',
+                padding: '12px 14px',
+                borderRadius: 'var(--r-btn)',
+                border: labTier === 'hardcore' ? '2px solid var(--signal)' : '1px solid var(--rule)',
+                background: labTier === 'hardcore' ? 'var(--signal-20)' : 'var(--surface)',
+                color: 'var(--ink)',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 4,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <strong className="small" style={{ color: labTier === 'hardcore' ? 'var(--signal-ink)' : 'var(--ink)' }}>
+                  {tr('硬核前沿与 AI 经济实验 (5)', 'Hardcore Frontier & AI Margin Labs (5)')}
+                </strong>
+                <span className="chip chip-evidence num">5</span>
+              </div>
+              <span className="xs muted">
+                {tr(
+                  'Micrograd Autograd · SFT/DPO/GRPO · KV-Cache & Roofline · AI Unit Margin · 20-Case Agent Eval',
+                  'Micrograd Autograd · SFT/DPO/GRPO · KV-Cache & Roofline · AI Unit Margin · 20-Case Agent Eval',
+                )}
+              </span>
+            </button>
+          </div>
+
+          {labTier === 'hardcore' ? (
+            <HardcoreLabsSuite
+              lang={isEn ? 'en' : 'zh'}
+              initialLab={activeHardcoreLab}
+              onSelectLab={setActiveHardcoreLab}
+            />
+          ) : (
+            <>
           {/* 4 实验台切换条 */}
           <div className="ai-lab-switcher" role="tablist" aria-label={tr('四大交互原理实验台', '4 Interactive AI Principle Labs')}>
             {[
-              { id: 'tokenizer' as const, badge: isEn ? 'Lab 1' : '实验 ①', title: isEn ? 'Tokenizer & Temperature' : '切词积木 & 温度摇奖机' },
-              { id: 'attention' as const, badge: isEn ? 'Lab 2' : '实验 ②', title: isEn ? 'Self-Attention Spotlight' : '自注意力聚光灯' },
-              { id: 'embedding' as const, badge: isEn ? 'Lab 3' : '实验 ③', title: isEn ? 'Embedding Galaxy & RAG' : '语义星空 & 开卷检索 RAG' },
-              { id: 'reasoning' as const, badge: isEn ? 'Lab 4' : '实验 ④', title: isEn ? 'System-2 Reasoning & Diffusion' : '慢思考推理 & 扩散去噪' },
+              { id: 'tokenizer' as const, badge: isEn ? 'Lab 1' : '实验 ①', title: isEn ? 'BPE & Softmax' : 'BPE 切词 & Softmax 温度' },
+              { id: 'attention' as const, badge: isEn ? 'Lab 2' : '实验 ②', title: isEn ? 'Self-Attention' : '自注意力聚光灯' },
+              { id: 'embedding' as const, badge: isEn ? 'Lab 3' : '实验 ③', title: isEn ? 'Embedding & RAG' : '语义星空 & 开卷 RAG' },
+              { id: 'reasoning' as const, badge: isEn ? 'Lab 4' : '实验 ④', title: isEn ? 'Reasoning & Diffusion' : '慢思考推理 & 扩散去噪' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -1396,6 +1512,8 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
               </div>
             </div>
           )}
+            </>
+          )}
         </section>
       )}
 
@@ -1406,6 +1524,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           variant="hub"
           loadedVisionCards={loadedVisionCards}
           onOpenLab={(lab) => {
+            setLabTier('foundations');
             setActiveLab(lab);
             setHall('labs');
           }}

@@ -1628,3 +1628,166 @@ export async function handoffToArkheOsOnApi(payload: Record<string, unknown>): P
     };
   }
 }
+
+export interface CoplayPublishGuide {
+  endpoint: string;
+  steps: string[];
+  requirements: string[];
+}
+
+export interface CoplayExportResult {
+  ok: boolean;
+  mode?: 'uploaded' | 'offline_bundle';
+  exportId?: string;
+  fileName?: string;
+  standaloneHtml?: string;
+  dispatchedTo?: string;
+  publishGuide?: CoplayPublishGuide;
+  message: string;
+  error?: string;
+}
+
+function ensureStandaloneCspHtml(rawHtml: string, title: string): string {
+  const cspTag =
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:;">';
+  if (/http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(rawHtml)) {
+    return rawHtml;
+  }
+  if (/<head[^>]*>/i.test(rawHtml)) {
+    return rawHtml.replace(/<head[^>]*>/i, (m) => `${m}\n  ${cspTag}`);
+  }
+  const safeTitle = title.replace(/[<>]/g, '');
+  return `<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  ${cspTag}\n  <title>${safeTitle}</title>\n</head>\n<body>\n${rawHtml}\n</body>\n</html>`;
+}
+
+function buildDefaultCoplayGuide(fileName: string, isEn: boolean): CoplayPublishGuide {
+  if (isEn) {
+    return {
+      endpoint: '/api/uploads',
+      steps: [
+        `Keep the downloaded CSP-validated bundle "${fileName}" (or rename to index.html).`,
+        'Upload it in ArkheCoplay Creator Studio (kind=package) and run the 30s trial sandbox check.',
+        'Enable 60s playtest bounties so community players can submit reproducible bug reports.',
+        'Configure transparent revenue split rules for co-creators before publishing.',
+      ],
+      requirements: [
+        '30s trial ready: instant load with zero login wall and zero external scripts.',
+        '60s playtest bounties: deterministic state and clean offline single-file HTML.',
+        'Revenue split: MIT-compatible bundle metadata ready for collaborator payouts.',
+      ],
+    };
+  }
+  return {
+    endpoint: '/api/uploads',
+    steps: [
+      `保留已下载的 CSP 安全单页包「${fileName}」（或重命名为 index.html）。`,
+      '打开 ArkheCoplay 创作者工作室上传独立包（kind=package），跑通 30 秒免登沙盒试玩自检。',
+      '开启 60 秒捉虫赏金（60s playtest bounties），收集真实玩家的可复现体验反馈。',
+      '确认协作者透明分润比例（revenue split）后即可正式上架。',
+    ],
+    requirements: [
+      '30 秒试玩就绪：零外链脚本、零网络请求、即开即玩。',
+      '60 秒捉虫赏金：单文件离线 HTML 配合严格 CSP 安全头。',
+      '透明分润机制：自带版本清单与协作分润说明。',
+    ],
+  };
+}
+
+/**
+ * D14: 一键导出造物原型至 ArkheCoplay（POST /api/tutor/bridge/coplay/export），
+ * 未登录或远端离线时自动回退为本地 CSP 校验独立 HTML 包下载与发布指引。
+ */
+export async function exportPrototypeToCoplay(params: {
+  projectId?: string;
+  buildId?: string;
+  title: string;
+  summary?: string;
+  html: string;
+  version?: string;
+}): Promise<CoplayExportResult> {
+  const isEn = getCurrentLocale() === 'en-US';
+  const sec = validateSandboxHtml(params.html);
+  if (!sec.ok) {
+    return {
+      ok: false,
+      message: isEn
+        ? `Blocked by ArkheCoplay sandbox policy: ${sec.violations.join('; ')}`
+        : `未通过 ArkheCoplay 沙盒安全校验：${sec.violations.join('；')}`,
+      error: sec.violations.join('; '),
+    };
+  }
+
+  const slug =
+    params.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40) || 'arkhecamp-prototype';
+  const safeVersion = (params.version || '1.0.0').replace(/[^a-zA-Z0-9._-]/g, '') || '1.0.0';
+  const fallbackFileName = `${slug}-v${safeVersion}.html`;
+  const fallbackHtml = ensureStandaloneCspHtml(params.html, params.title);
+  const fallbackGuide = buildDefaultCoplayGuide(fallbackFileName, isEn);
+
+  if (isPbAuthenticated()) {
+    try {
+      const res = await fetch(`${TUTOR_API_URL}/api/tutor/bridge/coplay/export`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          project_id: params.projectId,
+          build_id: params.buildId,
+          title: params.title,
+          summary: params.summary || '',
+          html: params.html,
+          version: safeVersion,
+          locale: getCurrentLocale(),
+          audience_mode: getCurrentAudienceMode(),
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          ok?: boolean;
+          mode?: string;
+          export_id?: string;
+          file_name?: string;
+          standalone_html?: string;
+          dispatched_to?: string;
+          fallback_reason?: string;
+          publish_guide?: CoplayPublishGuide;
+        };
+        const isUploaded = data.mode === 'uploaded' || data.mode === 'dispatched';
+        return {
+          ok: true,
+          mode: isUploaded ? 'uploaded' : 'offline_bundle',
+          exportId: data.export_id,
+          fileName: data.file_name || fallbackFileName,
+          standaloneHtml: data.standalone_html || fallbackHtml,
+          dispatchedTo: data.dispatched_to,
+          publishGuide: data.publish_guide || fallbackGuide,
+          message: isUploaded
+            ? isEn
+              ? `Uploaded verified prototype package to ArkheCoplay (${data.export_id || 'ok'}).`
+              : `已成功直传安全原型包至 ArkheCoplay（编号 ${data.export_id || 'ok'}）。`
+            : data.fallback_reason ||
+              (isEn
+                ? 'Generated CSP-validated standalone HTML bundle for ArkheCoplay upload.'
+                : '已生成通过 CSP 校验的离线单页 HTML 包，可直接上传至 ArkheCoplay。'),
+        };
+      }
+    } catch {
+      // 网络不可达时平滑降级为本地 CSP 离线包
+    }
+  }
+
+  return {
+    ok: true,
+    mode: 'offline_bundle',
+    exportId: `cpk_local_${Date.now().toString(36)}`,
+    fileName: fallbackFileName,
+    standaloneHtml: fallbackHtml,
+    publishGuide: fallbackGuide,
+    message: isEn
+      ? 'Downloaded CSP-validated standalone HTML bundle with ArkheCoplay publish guide (30s trial, 60s playtest bounties, revenue split).'
+      : '已下载通过 CSP 安全校验的独立单页 HTML 包，并附 ArkheCoplay 上架指引（30 秒试玩、60 秒捉虫赏金与透明分润）。',
+  };
+}

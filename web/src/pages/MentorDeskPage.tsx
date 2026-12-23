@@ -8,6 +8,7 @@ import {
 import { getLocalizedTrackConfig, getStationConfig, TRACK_CONFIGS } from '@/config/tracks';
 import { inferAudienceModeFromAccount, useI18n } from '@/i18n';
 import { getLocalizedRubricDimName, getRubricById } from '@/data/contentRegistry';
+import { isPbAuthenticated } from '@/services/pb';
 import type {
   ContentItemWrapper,
   HandRaiseRecord,
@@ -26,6 +27,14 @@ const ContentReviewPane = lazy(() =>
 
 const RsiIterationPane = lazy(() =>
   import('@/components/RsiIterationPane').then((m) => ({ default: m.RsiIterationPane })),
+);
+
+const CatalogBrowserPanel = lazy(() =>
+  import('@/components/CatalogBrowserPanel').then((m) => ({ default: m.CatalogBrowserPanel })),
+);
+
+const CourseUploadStudioPage = lazy(() =>
+  import('@/pages/CourseUploadStudioPage').then((m) => ({ default: m.CourseUploadStudioPage })),
 );
 
 export interface MentorDeskPageProps {
@@ -49,6 +58,9 @@ export interface MentorDeskPageProps {
   onExemptReceipt?: (kidId: string, reason: string) => void | Promise<void>;
   onUpdateContentStatus: (id: string, status: ContentStatus, reviewNote?: string) => void | Promise<void>;
   onAdoptRsiProposal?: (proposal: RsiHarvestProposal) => Promise<ContentItemWrapper>;
+  onLaunchClassroom?: (sourceType: string, sourceId: string, customTopic?: string) => void;
+  onOpenLab?: (labId: string) => void;
+  onOpenDeepTutor?: (topic: string) => void;
 }
 
 const ALL_TRACKS = Object.values(TRACK_CONFIGS);
@@ -68,9 +80,14 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
   onExemptReceipt,
   onUpdateContentStatus,
   onAdoptRsiProposal,
+  onLaunchClassroom,
+  onOpenLab,
+  onOpenDeepTutor,
 }) => {
   const { tr, locale } = useI18n();
-  const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content' | 'rsi'>('queue');
+  const [deskTab, setDeskTab] = useState<'queue' | 'hands' | 'content' | 'rsi' | 'assign' | 'upload-review'>('queue');
+  const studioLang: 'zh' | 'en' = locale === 'en-US' ? 'en' : 'zh';
+  const studioMentorUserId = isPbAuthenticated() ? mentorId : undefined;
   const [focusContentId, setFocusContentId] = useState<string | null>(null);
   const sortedKids = useMemo(
     () => [...kids].sort((a, b) => b.stuck_score - a.stuck_score),
@@ -186,6 +203,22 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
           >
             <IconRadar size={15} />
             {tr('RSI 自迭代雷达', 'RSI Radar')}
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'assign' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('assign')}
+            data-testid="mentor-desk-tab-assign"
+          >
+            {tr('课程指派台', 'Assign Courses')}
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${deskTab === 'upload-review' ? 'btn-ink' : 'btn-outline'}`}
+            onClick={() => setDeskTab('upload-review')}
+            data-testid="mentor-desk-tab-upload-review"
+          >
+            {tr('上传课件审校', 'Upload Review')}
           </button>
         </div>
       </header>
@@ -957,6 +990,37 @@ export const MentorDeskPage: React.FC<MentorDeskPageProps> = ({
               setDeskTab('content');
             }}
           />
+        </Suspense>
+      )}
+
+      {/* 页签 5：课程指派台（千课检索 + 导师批量指派必修/知识/拓展/实验课） */}
+      {deskTab === 'assign' && (
+        <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载千课指派台…', 'Loading Course Assignment Desk…')} />}>
+          <div data-testid="mentor-assign-courses-pane">
+            <CatalogBrowserPanel
+              lang={studioLang}
+              role="mentor"
+              userId={studioMentorUserId}
+              onLaunchClassroom={onLaunchClassroom}
+              onOpenLab={onOpenLab}
+              onOpenDeepTutor={onOpenDeepTutor}
+            />
+          </div>
+        </Suspense>
+      )}
+
+      {/* 页签 6：上传课件审校（视频/改造分数/DCO-SPDX 合规审校 + 一键上架千课库） */}
+      {deskTab === 'upload-review' && (
+        <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载上传课件审校台…', 'Loading Upload Review Queue…')} />}>
+          <div data-testid="mentor-upload-review-pane">
+            <CourseUploadStudioPage
+              lang={studioLang}
+              role="mentor"
+              userId={studioMentorUserId}
+              initialTab="review"
+              onLaunchClassroom={onLaunchClassroom}
+            />
+          </div>
         </Suspense>
       )}
     </div>

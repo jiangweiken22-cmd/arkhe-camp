@@ -1,0 +1,189 @@
+{
+  "id": "elective-e2-opc-ai-saas",
+  "code": "E2",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 5,
+  "prerequisites_zh": "熟悉基本 Web/Python 开发及单客单位经济核算",
+  "prerequisites_en": [
+    "Basic Web or Python coding plus unit-economics fundamentals"
+  ],
+  "title_zh": "E2 一人公司（OPC）与垂直 AI 工具/SaaS 实战",
+  "title_en": "E2 One-Person Company (OPC) & Vertical AI SaaS Studio",
+  "summary_zh": "跑通一人公司完整闭环：垂直刚需选品、礼宾式人工首单、大小模型路由守住 45%–60% AI 毛利、人工审批闸门自动化与可持续复购收费。",
+  "summary_en": "Build a cash-positive solo AI business: vertical pain selection, concierge first sales, tiered routing protecting 45%–60% margin, human-gated automation, and repeat billing.",
+  "syllabus_units": [
+    {
+      "unit_id": "E2-U1",
+      "hours": 4,
+      "title_zh": "垂直刚需切口与抗原生模型吞噬诊断",
+      "title_en": "Vertical Beachhead Selection & Anti-Wrapper Audit",
+      "outcome_zh": "筛选 3 个高切换成本垂直工作流，完成 15 场陌生客户过去行为访谈。",
+      "outcome_en": "Filter 3 high-switching-cost workflows and run 15 past-behavior stranger interviews."
+    },
+    {
+      "unit_id": "E2-U2",
+      "hours": 4,
+      "title_zh": "礼宾式人工首单与 SOP 提炼",
+      "title_en": "Concierge Paid Orders & Exception SOP Mapping",
+      "outcome_zh": "手工加 AI 草稿交付前 3 笔付费单，完整记录脏输入与客户例外需求。",
+      "outcome_en": "Deliver the first 3 paid orders manually with AI prep to capture every dirty edge case."
+    },
+    {
+      "unit_id": "E2-U3",
+      "hours": 4,
+      "title_zh": "AI 算力毛利工程：大小模型路由、前缀缓存与 30 题 Eval",
+      "title_en": "AI Gross-Margin Engineering: Routing, Caching & 30-Case Eval",
+      "outcome_zh": "搭建自动化 Eval 与小模型分层路由，把单客推理成本压低 55%+ 守住毛利线。",
+      "outcome_en": "Ship an eval-gated tiered router plus prefix caching cutting per-user token COGS by 55%+."
+    },
+    {
+      "unit_id": "E2-U4",
+      "hours": 4,
+      "title_zh": "租户隔离自动化、人工审批闸门与 Stripe/MoR 收款",
+      "title_en": "Tenant Isolation, Human Gates & Recurring Checkout",
+      "outcome_zh": "上线多租户隔离与不可逆写操作草稿闸门，接入合规订阅与阶梯额度计费。",
+      "outcome_en": "Deploy strict tenant isolation, human approval gates, and metered subscription checkout."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "opc-vertical-ai-starter",
+      "title_zh": "带 Eval 路由与单客毛利看板的垂直 AI 微 SaaS",
+      "title_en": "Vertical AI Micro-SaaS With Eval Router & Margin Ledger",
+      "scope_zh": "交付 1 个真实垂直任务自动化工具，包含按租户隔离数据目录、大小模型路由配置、30 题回归评测与人工发送审批台。",
+      "scope_en": "Ship a live vertical AI tool featuring per-tenant storage, tiered model routing, 30-case regression evals, and a human approval queue.",
+      "verifiable_pass_criteria_zh": "30 题 Eval 通过率 >=90%、实测单客贡献毛利 >=50%、完成 >=3 位陌生客户真实试用或首单回执。",
+      "verifiable_pass_criteria_en": "Eval pass rate >=90% on 30 cases, measured unit contribution margin >=50%, and >=3 verified stranger trial or payment receipts.",
+      "automated_check_command": "pytest evals/test_routing_margin.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "Digital Entrepreneurship: Impact on Business and Society (UMN OTL / Springer Open)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/digital-entrepreneurship-impact-on-business-and-society",
+      "adaptation_note": "CC BY digital venture positioning and platform strategy concepts adapted for solo AI SaaS."
+    },
+    {
+      "source": "microsoft/ai-agents-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "adaptation_note": "MIT agent orchestration, memory, and human-gate security patterns."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Y Combinator Startup Library (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.ycombinator.com/library",
+      "summary": "Proprietary founder essays on user discovery, pricing, and MVPs; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "关于用户访谈、MVP 与定价的经典创业文章库，仅作外部阅读链接。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "结课直接把单客毛利账本、12 月三情景现金流与 Eval 证据推送至 ArkheOS 九席硬否决终审。",
+    "arkheos_hook_en": "Push unit-margin ledgers, 12-month cashflows, and eval logs directly to ArkheOS 9-seat hard-veto review.",
+    "arkhecoplay_hook_zh": "将工具前端交互体验包发布到 ArkheCoplay 获取首批种子试玩与捉虫反馈。",
+    "arkhecoplay_hook_en": "Publish an interactive sandbox slice on ArkheCoplay for early stranger trials and bug feedback.",
+    "community_pr_track_zh": "经脱敏后的真实运营复盘可按 CC BY 4.0 提交至 community/field-cases/。",
+    "community_pr_track_en": "Anonymized solo-launch postmortems can be contributed under CC BY 4.0 to community/field-cases/."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E2",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E2 一人公司（OPC）与垂直 AI 工具/SaaS 实战",
+  "summary": "跑通一人公司完整闭环：垂直刚需选品、礼宾式人工首单、大小模型路由守住 45%–60% AI 毛利、人工审批闸门自动化与可持续复购收费。",
+  "prerequisites": [
+    "熟悉基本 Web/Python 开发及单客单位经济核算"
+  ],
+  "prerequisites_summary_zh": "熟悉基本 Web/Python 开发及单客单位经济核算",
+  "prerequisites_summary_en": "Basic Web or Python coding plus unit-economics fundamentals",
+  "modules": [
+    {
+      "unit_id": "E2-U1",
+      "hours": 4,
+      "title_zh": "垂直刚需切口与抗原生模型吞噬诊断",
+      "title_en": "Vertical Beachhead Selection & Anti-Wrapper Audit",
+      "outcome_zh": "筛选 3 个高切换成本垂直工作流，完成 15 场陌生客户过去行为访谈。",
+      "outcome_en": "Filter 3 high-switching-cost workflows and run 15 past-behavior stranger interviews."
+    },
+    {
+      "unit_id": "E2-U2",
+      "hours": 4,
+      "title_zh": "礼宾式人工首单与 SOP 提炼",
+      "title_en": "Concierge Paid Orders & Exception SOP Mapping",
+      "outcome_zh": "手工加 AI 草稿交付前 3 笔付费单，完整记录脏输入与客户例外需求。",
+      "outcome_en": "Deliver the first 3 paid orders manually with AI prep to capture every dirty edge case."
+    },
+    {
+      "unit_id": "E2-U3",
+      "hours": 4,
+      "title_zh": "AI 算力毛利工程：大小模型路由、前缀缓存与 30 题 Eval",
+      "title_en": "AI Gross-Margin Engineering: Routing, Caching & 30-Case Eval",
+      "outcome_zh": "搭建自动化 Eval 与小模型分层路由，把单客推理成本压低 55%+ 守住毛利线。",
+      "outcome_en": "Ship an eval-gated tiered router plus prefix caching cutting per-user token COGS by 55%+."
+    },
+    {
+      "unit_id": "E2-U4",
+      "hours": 4,
+      "title_zh": "租户隔离自动化、人工审批闸门与 Stripe/MoR 收款",
+      "title_en": "Tenant Isolation, Human Gates & Recurring Checkout",
+      "outcome_zh": "上线多租户隔离与不可逆写操作草稿闸门，接入合规订阅与阶梯额度计费。",
+      "outcome_en": "Deploy strict tenant isolation, human approval gates, and metered subscription checkout."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "opc-vertical-ai-starter",
+      "title_zh": "带 Eval 路由与单客毛利看板的垂直 AI 微 SaaS",
+      "title_en": "Vertical AI Micro-SaaS With Eval Router & Margin Ledger",
+      "scope_zh": "交付 1 个真实垂直任务自动化工具，包含按租户隔离数据目录、大小模型路由配置、30 题回归评测与人工发送审批台。",
+      "scope_en": "Ship a live vertical AI tool featuring per-tenant storage, tiered model routing, 30-case regression evals, and a human approval queue.",
+      "verifiable_pass_criteria_zh": "30 题 Eval 通过率 >=90%、实测单客贡献毛利 >=50%、完成 >=3 位陌生客户真实试用或首单回执。",
+      "verifiable_pass_criteria_en": "Eval pass rate >=90% on 30 cases, measured unit contribution margin >=50%, and >=3 verified stranger trial or payment receipts.",
+      "automated_check_command": "pytest evals/test_routing_margin.py"
+    }
+  ],
+  "ecosystem_export": "arkheos",
+  "green_resources": [
+    {
+      "source": "Digital Entrepreneurship: Impact on Business and Society (UMN OTL / Springer Open)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/digital-entrepreneurship-impact-on-business-and-society",
+      "adaptation_note": "CC BY digital venture positioning and platform strategy concepts adapted for solo AI SaaS."
+    },
+    {
+      "source": "microsoft/ai-agents-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "adaptation_note": "MIT agent orchestration, memory, and human-gate security patterns."
+    }
+  ]
+}

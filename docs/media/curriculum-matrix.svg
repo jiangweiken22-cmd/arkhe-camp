@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="atlas-title atlas-desc">
+  <title id="atlas-title">ArkheCamp 1,060-Course Academic Matrix (12 Departments x 7 Pillars)</title>
+  <desc id="atlas-desc">Heatmap matrix showing all 1,060 official ArkheCamp bilingual courses across 12 academic departments, 7 curriculum pillars, and 4 age/learner tracks.</desc>
+  <defs>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F4C5C"/>
+      <stop offset="62%" stop-color="#1E6B73"/>
+      <stop offset="100%" stop-color="#C25224"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAF8F4"/>
+  <rect x="1" y="1" width="1198" height="618" rx="15" fill="none" stroke="#E4DDD0" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#topBar)"/>
+  <text x="36" y="42" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#0F4C5C">ARKHECAMP OPEN CURRICULUM ATLAS · MIT + CC-BY-4.0</text>
+  <text x="36" y="70" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="22" font-weight="800" fill="#18181B">1,060 Official Courses: 12 Departments × 7 Pillars</text>
+  <text x="36" y="90" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="12.5" fill="#52525B">十二大学部 × 七大支柱全景热力矩阵 · 9 Browser AI Labs · 28 Debug Ranges · 4 ArkheSim · DeepTutor &amp; OpenMAIC</text>
+  <rect x="808" y="28" width="114" height="54" rx="10" fill="#FFFFFF" stroke="#E4DDD0" stroke-width="1"/>
+  <text x="865" y="53" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="18" font-weight="800" fill="#0F4C5C">1,060</text>
+  <text x="865" y="71" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#52525B">Official Courses</text>
+  <rect x="932" y="28" width="114" height="54" rx="10" fill="#FFFFFF" stroke="#E4DDD0" stroke-width="1"/>
+  <text x="989" y="53" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="18" font-weight="800" fill="#1E6B73">9 + 28</text>
+  <text x="989" y="71" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#52525B">Labs &amp; Ranges</text>
+  <rect x="1056" y="28" width="114" height="54" rx="10" fill="#FFFFFF" stroke="#E4DDD0" stroke-width="1"/>
+  <text x="1113" y="53" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="18" font-weight="800" fill="#C25224">100%</text>
+  <text x="1113" y="71" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#52525B">Green Licensed</text>
+  <rect x="36" y="108" width="966" height="38" rx="8" fill="#18181B"/>
+  <text x="50" y="131" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#FAF8F4">Academic Department (十二大学部)</text>
+  <text x="358" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">REQ</text>
+  <text x="358" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">必修课</text>
+  <text x="446" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">KNW</text>
+  <text x="446" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">知识课</text>
+  <text x="534" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">LAB</text>
+  <text x="534" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">实验课</text>
+  <text x="622" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">ELV</text>
+  <text x="622" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">自选课</text>
+  <text x="710" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">EXT</text>
+  <text x="710" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">拓展课</text>
+  <text x="798" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">SEM</text>
+  <text x="798" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">讨论课</text>
+  <text x="886" y="124" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FDE68A">DEB</text>
+  <text x="886" y="139" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FAF8F4">辩论课</text>
+  <text x="966" y="131" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#FAF8F4">Total</text>
+  <rect x="36" y="152" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="169" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-01</text>
+  <text x="102" y="169" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">数学基座</text>
+  <text x="192" y="169" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">AI Math</text>
+  <rect x="316" y="152" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="152" width="84" height="27" rx="5" fill="#21747A"/>
+  <text x="446" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">60</text>
+  <rect x="492" y="152" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="534" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">19</text>
+  <rect x="580" y="152" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">3</text>
+  <rect x="668" y="152" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="152" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="844" y="152" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">1</text>
+  <rect x="932" y="152" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="170" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">99</text>
+  <rect x="36" y="183" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="200" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-02</text>
+  <text x="102" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">大模型与后训练</text>
+  <text x="192" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">LLMs &amp; RL</text>
+  <rect x="316" y="183" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="183" width="84" height="27" rx="5" fill="#0F4C5C"/>
+  <text x="446" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">80</text>
+  <rect x="492" y="183" width="84" height="27" rx="5" fill="#21747A"/>
+  <text x="534" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">51</text>
+  <rect x="580" y="183" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="622" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="668" y="183" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="183" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="798" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">12</text>
+  <rect x="844" y="183" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">1</text>
+  <rect x="932" y="183" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="201" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">154</text>
+  <rect x="36" y="214" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="231" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-03</text>
+  <text x="102" y="231" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">Agent 与评测</text>
+  <text x="192" y="231" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Agents &amp; Evals</text>
+  <rect x="316" y="214" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="214" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="446" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">40</text>
+  <rect x="492" y="214" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="534" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">39</text>
+  <rect x="580" y="214" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">8</text>
+  <rect x="668" y="214" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="214" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">8</text>
+  <rect x="844" y="214" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">5</text>
+  <rect x="932" y="214" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="232" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">110</text>
+  <rect x="36" y="245" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="262" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-04</text>
+  <text x="102" y="262" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">AI 系统与端侧</text>
+  <text x="192" y="262" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">AI Systems</text>
+  <rect x="316" y="245" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="245" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="446" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">40</text>
+  <rect x="492" y="245" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="534" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">25</text>
+  <rect x="580" y="245" width="84" height="27" rx="5" fill="#21747A"/>
+  <text x="622" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">47</text>
+  <rect x="668" y="245" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="245" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">8</text>
+  <rect x="844" y="245" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">5</text>
+  <rect x="932" y="245" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="263" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">135</text>
+  <rect x="36" y="276" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="293" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-05</text>
+  <text x="102" y="293" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">精益创业验证</text>
+  <text x="192" y="293" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Lean Venture</text>
+  <rect x="316" y="276" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="276" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="276" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="580" y="276" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="668" y="276" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="276" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">9</text>
+  <rect x="844" y="276" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">4</text>
+  <rect x="932" y="276" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="294" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">39</text>
+  <rect x="36" y="307" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="324" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-06</text>
+  <text x="102" y="324" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">经济财务定价</text>
+  <text x="192" y="324" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">MBA Core</text>
+  <rect x="316" y="307" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="307" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="307" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="534" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">13</text>
+  <rect x="580" y="307" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">11</text>
+  <rect x="668" y="307" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="307" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">9</text>
+  <rect x="844" y="307" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">11</text>
+  <rect x="932" y="307" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">54</text>
+  <rect x="36" y="338" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="355" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-07</text>
+  <text x="102" y="355" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">战略与增长</text>
+  <text x="192" y="355" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Strategy &amp; GTM</text>
+  <rect x="316" y="338" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="338" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="338" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">5</text>
+  <rect x="580" y="338" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="622" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">25</text>
+  <rect x="668" y="338" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="710" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="756" y="338" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="844" y="338" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="932" y="338" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="356" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">66</text>
+  <rect x="36" y="369" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="386" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-08</text>
+  <text x="102" y="386" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">OPC 与出海</text>
+  <text x="192" y="386" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Indie &amp; OPC</text>
+  <rect x="316" y="369" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="369" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="369" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">2</text>
+  <rect x="580" y="369" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="622" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">15</text>
+  <rect x="668" y="369" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="369" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="798" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">9</text>
+  <rect x="844" y="369" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="932" y="369" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="387" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">42</text>
+  <rect x="36" y="400" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="417" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-09</text>
+  <text x="102" y="417" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">复杂系统博弈</text>
+  <text x="192" y="417" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Systems &amp; Games</text>
+  <rect x="316" y="400" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="400" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="400" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="580" y="400" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="622" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">32</text>
+  <rect x="668" y="400" width="84" height="27" rx="5" fill="#21747A"/>
+  <text x="710" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">48</text>
+  <rect x="756" y="400" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="798" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="844" y="400" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">7</text>
+  <rect x="932" y="400" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="418" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">103</text>
+  <rect x="36" y="431" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="448" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-10</text>
+  <text x="102" y="448" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">认知与科技史</text>
+  <text x="192" y="448" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Cognition &amp; Design</text>
+  <rect x="316" y="431" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="431" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="431" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">3</text>
+  <rect x="580" y="431" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="622" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">24</text>
+  <rect x="668" y="431" width="84" height="27" rx="5" fill="#21747A"/>
+  <text x="710" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">58</text>
+  <rect x="756" y="431" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="798" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="844" y="431" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="886" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="932" y="431" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="449" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">105</text>
+  <rect x="36" y="462" width="274" height="27" rx="5" fill="#FFFFFF" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="479" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-11</text>
+  <text x="102" y="479" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">合规与治理</text>
+  <text x="192" y="479" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Law &amp; Governance</text>
+  <rect x="316" y="462" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="462" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="462" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">6</text>
+  <rect x="580" y="462" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">8</text>
+  <rect x="668" y="462" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="710" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">24</text>
+  <rect x="756" y="462" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="798" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">18</text>
+  <rect x="844" y="462" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="886" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">27</text>
+  <rect x="932" y="462" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="480" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">93</text>
+  <rect x="36" y="493" width="274" height="27" rx="5" fill="#F7F4EC" stroke="#ECE6DA" stroke-width="0.8"/>
+  <text x="46" y="510" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">DEPT-12</text>
+  <text x="102" y="510" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" font-weight="700" fill="#18181B">思辨与辩论</text>
+  <text x="192" y="510" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Logic &amp; Debate</text>
+  <rect x="316" y="493" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="358" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">10</text>
+  <rect x="404" y="493" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="446" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="492" y="493" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="534" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">1</text>
+  <rect x="580" y="493" width="84" height="27" rx="5" fill="#E3F0EE"/>
+  <text x="622" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#12454E">1</text>
+  <rect x="668" y="493" width="84" height="27" rx="5" fill="#F3EFE6"/>
+  <text x="710" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#A19B8F">·</text>
+  <rect x="756" y="493" width="84" height="27" rx="5" fill="#66ABA7"/>
+  <text x="798" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#FFFFFF">31</text>
+  <rect x="844" y="493" width="84" height="27" rx="5" fill="#B9DCD8"/>
+  <text x="886" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0E3C45">17</text>
+  <rect x="932" y="493" width="68" height="27" rx="5" fill="#EFECE4"/>
+  <text x="966" y="511" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="800" fill="#18181B">60</text>
+  <rect x="36" y="526" width="966" height="32" rx="7" fill="#EFEAE0" stroke="#D8D0C0" stroke-width="1"/>
+  <text x="50" y="546" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="800" fill="#18181B">PILLAR TOTALS (七大支柱合计)</text>
+  <text x="358" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">120</text>
+  <text x="446" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">220</text>
+  <text x="534" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">180</text>
+  <text x="622" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">180</text>
+  <text x="710" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">140</text>
+  <text x="798" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">120</text>
+  <text x="886" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#0F4C5C">100</text>
+  <rect x="932" y="529" width="68" height="26" rx="5" fill="#C25224"/>
+  <text x="966" y="546" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#FFFFFF">1,060</text>
+  <rect x="1020" y="108" width="144" height="450" rx="10" fill="#FFFFFF" stroke="#E4DDD0" stroke-width="1"/>
+  <text x="1034" y="132" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="800" fill="#18181B">4 Learner Tracks</text>
+  <text x="1034" y="147" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10" fill="#71717A">Multi-track applicability</text>
+  <text x="1034" y="164" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#27272A">Track A · 9-11</text>
+  <text x="1150" y="164" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#C25224">161</text>
+  <rect x="1034" y="169" width="116" height="8" rx="4" fill="#F1ECE2"/>
+  <rect x="1034" y="169" width="17" height="8" rx="4" fill="#C25224"/>
+  <text x="1034" y="197" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#27272A">Track B · 12-15</text>
+  <text x="1150" y="197" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706">443</text>
+  <rect x="1034" y="202" width="116" height="8" rx="4" fill="#F1ECE2"/>
+  <rect x="1034" y="202" width="48" height="8" rx="4" fill="#D97706"/>
+  <text x="1034" y="230" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#27272A">Track C · 16-18</text>
+  <text x="1150" y="230" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">996</text>
+  <rect x="1034" y="235" width="116" height="8" rx="4" fill="#F1ECE2"/>
+  <rect x="1034" y="235" width="108" height="8" rx="4" fill="#0F4C5C"/>
+  <text x="1034" y="263" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#27272A">Adult · 18+ OPC</text>
+  <text x="1150" y="263" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#1E6B73">928</text>
+  <rect x="1034" y="268" width="116" height="8" rx="4" fill="#F1ECE2"/>
+  <rect x="1034" y="268" width="101" height="8" rx="4" fill="#1E6B73"/>
+  <line x1="1034" y1="300" x2="1150" y2="300" stroke="#ECE6DA" stroke-width="1"/>
+  <text x="1034" y="322" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11.5" font-weight="800" fill="#18181B">Dual-Green Licenses</text>
+  <circle cx="1039" cy="338" r="3.5" fill="#15803D"/>
+  <text x="1049" y="342" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#27272A">CC-BY-4.0</text>
+  <text x="1150" y="342" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">417</text>
+  <circle cx="1039" cy="359" r="3.5" fill="#15803D"/>
+  <text x="1049" y="363" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#27272A">MIT</text>
+  <text x="1150" y="363" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">331</text>
+  <circle cx="1039" cy="380" r="3.5" fill="#15803D"/>
+  <text x="1049" y="384" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#27272A">Apache-2.0</text>
+  <text x="1150" y="384" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">159</text>
+  <circle cx="1039" cy="401" r="3.5" fill="#15803D"/>
+  <text x="1049" y="405" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#27272A">Original</text>
+  <text x="1150" y="405" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">123</text>
+  <circle cx="1039" cy="422" r="3.5" fill="#15803D"/>
+  <text x="1049" y="426" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#27272A">CC-BY-3.0</text>
+  <text x="1150" y="426" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0F4C5C">30</text>
+  <line x1="1034" y1="451" x2="1150" y2="451" stroke="#ECE6DA" stroke-width="1"/>
+  <text x="1034" y="473" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#52525B">Cell Density Scale</text>
+  <rect x="1034" y="481" width="19" height="14" rx="3" fill="#F3EFE6"/>
+  <text x="1043" y="507" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="8.5" fill="#71717A">0</text>
+  <rect x="1058" y="481" width="19" height="14" rx="3" fill="#E3F0EE"/>
+  <text x="1067" y="507" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="8.5" fill="#71717A">1+</text>
+  <rect x="1082" y="481" width="19" height="14" rx="3" fill="#B9DCD8"/>
+  <text x="1091" y="507" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="8.5" fill="#71717A">11+</text>
+  <rect x="1106" y="481" width="19" height="14" rx="3" fill="#66ABA7"/>
+  <text x="1115" y="507" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="8.5" fill="#71717A">25+</text>
+  <rect x="1130" y="481" width="19" height="14" rx="3" fill="#0F4C5C"/>
+  <text x="1139" y="507" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="8.5" fill="#71717A">45+</text>
+  <text x="36" y="602" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif' font-size="11" fill="#71717A">Interactive Searchable Atlas: jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html · Source: github.com/jiangweiken22-cmd/arkhe-camp</text>
+  <text x="1164" y="602" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#0F4C5C">12 DEPTS × 7 PILLARS = 1,060 COURSES</text>
+</svg>

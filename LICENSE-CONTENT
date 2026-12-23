@@ -1,0 +1,64 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 ArkheCamp Contributors & OriginLab
+
+SCOPE OF THIS LICENSE (DUAL-GREEN ARCHITECTURE)
+===============================================
+
+ArkheCamp uses a dual-permissive, commercial-compatible open licensing model:
+
+1. Software Code (MIT License, see ./LICENSE):
+   All platform source code, browser labs, interactive simulations code,
+   evaluation harnesses, JSON schemas, CLI tools, and automation scripts are
+   licensed under the MIT License.
+
+2. Original Curriculum Content (CC BY 4.0, this file):
+   All original ArkheCamp curriculum prose, bilingual lesson notes, case
+   studies, ArkheConundrums dilemma scripts, ArkheSim scenario guides,
+   structured debate playbooks and scoring rubrics, study guides, and
+   diagrams are licensed under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0).
+
+   Third-party materials adapted from permissive upstream projects retain
+   their original licenses and attributions as documented in
+   ./THIRD_PARTY_NOTICES.md. External links marked as External-Link-Only
+   remain governed solely by their upstream copyright holders and are not
+   reproduced in this repository.
+
+HUMAN-READABLE SUMMARY
+======================
+
+You are free to:
+- Share: copy and redistribute the material in any medium or format for any
+  purpose, even commercially.
+- Adapt: remix, transform, and build upon the material for any purpose,
+  even commercially.
+
+Under the following terms:
+- Attribution: You must give appropriate credit to "ArkheCamp Contributors
+  & OriginLab", provide a link to this license, and indicate if changes
+  were made. You may do so in any reasonable manner, but not in any way
+  that suggests the licensor endorses you or your use.
+- No additional restrictions: You may not apply legal terms or
+  technological measures that legally restrict others from doing anything
+  the license permits.
+
+CANONICAL LEGAL CODE
+====================
+
+The full legally binding Creative Commons Attribution 4.0 International
+Public License text is published at:
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-readable license deed:
+
+  https://creativecommons.org/licenses/by/4.0/
+
+RECOMMENDED ATTRIBUTION FORMAT
+==============================
+
+  Adapted from ArkheCamp Curriculum (https://github.com/jiangweiken22-cmd/arkhe-camp)
+  by ArkheCamp Contributors & OriginLab, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changes: [describe edits].

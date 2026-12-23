@@ -1,0 +1,130 @@
+{
+  "id": "paper-03",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "论文拆解：《ReAct》（推理与外部工具行动交织的智能体范式）",
+  "title_en": "Paper Teardown: ReAct (Synergizing Reasoning and Acting in Language Models)",
+  "paper_citation": "Yao et al. (2022), ICLR 2023",
+  "paper_year": 2022,
+  "arxiv_url": "https://arxiv.org/abs/2210.03629",
+  "summary_zh": "剖析 Thought -> Action -> Observation 闭环如何用外部环境反馈大幅抑制纯思维链幻觉，同时诊断 ReAct 在生产环境中的死循环与延迟瓶颈。",
+  "summary_en": "Dissects how Thought -> Action -> Observation loops ground chain-of-thought reasoning against external facts, while diagnosing production infinite loops and latency traps.",
+  "core_hypothesis_zh": "将内部推理轨迹（Thought）与外部工具查询/操作（Action/Observation）交织执行，能同时解决纯思维链易编造事实与纯行动策略缺乏规划的两大短板。",
+  "core_hypothesis_en": "Interleaving verbal reasoning traces with external tool actions reduces factual hallucination in pure chain-of-thought while adding structured planning to pure action policies.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "读图 1 四种范式对照（Standard / CoT / Act-only / ReAct）与 HotpotQA、ALFWorld 核心结果表。",
+      "focus_en": "Inspect Figure 1 comparing Standard, CoT, Act-only, and ReAct traces plus HotpotQA and ALFWorld benchmarks.",
+      "checkpoint_zh": "从图 1 找出 1 个纯 CoT 编造虚假事实、而 ReAct 通过外部搜索当场纠偏的具体步骤。",
+      "checkpoint_en": "Pinpoint one concrete step in Figure 1 where pure CoT fabricates a fact that ReAct corrects via external observation."
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "细读动作空间设计（Search / Lookup / Finish）与错误归因分布表（幻觉率 vs 推理卡死率）。",
+      "focus_en": "Read the action-space schema (Search, Lookup, Finish) and the error breakdown table (hallucination vs reasoning loops).",
+      "checkpoint_zh": "解释为什么 ReAct 显著压低了事实幻觉，却引入了一类新的“重复检索卡死”错误？",
+      "checkpoint_en": "Explain why ReAct cuts factual hallucination sharply yet introduces repetitive search-loop failures."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "对比 2022 文本拼接 ReAct 与 2025–2026 结构化 Tool Calling、并行工具调用和最大步数熔断机制。",
+      "focus_en": "Contrast 2022 text-parsed ReAct with 2025–2026 JSON tool schemas, parallel calls, and step-budget circuit breakers.",
+      "checkpoint_zh": "给出 3 条把论文 ReAct 改造成生产级防失控循环的硬约束（步数上限、工具超时、状态汇总）。",
+      "checkpoint_en": "Specify 3 guardrails turning paper ReAct into a production loop (max steps, tool timeouts, state compaction)."
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p03-a1",
+      "question_zh": "论文中 ReAct + CoT-SC 混合策略超过单独 ReAct，这揭示了外部检索工具在哪些问题上反而会干扰模型？",
+      "question_en": "ReAct + CoT-SC beats ReAct alone in the paper. When does external search actually distract or degrade model reasoning?",
+      "what_to_check_zh": "检查噪声检索结果把模型带偏的失败案例分析。",
+      "what_to_check_en": "Inspect failure cases where noisy search snippets derail reasoning."
+    },
+    {
+      "id": "p03-a2",
+      "question_zh": "如果外部工具返回了恶意网页注入指令（Indirect Prompt Injection），原始 ReAct 循环有无任何防御边界？",
+      "question_en": "If a tool Observation returns hidden prompt-injection text from a webpage, does vanilla ReAct isolate it?",
+      "what_to_check_zh": "审计数据平面（Observation）与控制平面（System Prompt）混排导致的安全漏洞。",
+      "what_to_check_en": "Audit the control-plane vs data-plane security gap when Observations enter raw context."
+    },
+    {
+      "id": "p03-a3",
+      "question_zh": "多步串行 ReAct 每步都重传完整历史轨迹，7 步任务总输入 Token 如何按等差数列暴涨？",
+      "question_en": "How do total input tokens scale quadratically across a 7-step serial ReAct run when full history is resent each turn?",
+      "what_to_check_zh": "手算 7 步累计输入开销并评估上下文摘要压缩与前缀缓存的节流效果。",
+      "what_to_check_en": "Calculate cumulative 7-step token volume and estimate savings from compaction and prefix caching."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "参照 rasbt/mini-coding-agent 与 microsoft/ai-agents-for-beginners，用不到 200 行零框架 Python 写出带 JSON Schema 校验、5 步硬上限与错误回退的 ReAct 微环，并在本地 SQLite 上跑通 10 道查询评测。",
+    "single_gpu_repro_en": "Build a <200-line zero-framework Python ReAct loop following rasbt/mini-coding-agent with JSON schema validation, a 5-step hard cap, and fallback errors across 10 SQLite test queries.",
+    "opc_product_takeaway_zh": "上线商用 Agent 时必配三道锁：最大工具步数熔断、写操作人工确认闸门、工具返回内容防注入隔离，避免一次死循环烧掉整月 API 预算。",
+    "opc_product_takeaway_en": "Ship every OPC agent with three locks: a step-count circuit breaker, human gates on write tools, and prompt-injection isolation on tool outputs."
+  },
+  "green_companion_repos": [
+    {
+      "source": "rasbt/mini-coding-agent",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/mini-coding-agent",
+      "adaptation_note": "Clean minimal Python coding-agent loop illustrating tool dispatch and guardrails."
+    },
+    {
+      "source": "microsoft/ai-agents-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "adaptation_note": "MIT agent curriculum covering ReAct, context compaction, and agent security."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "summary": "2022 paper introducing interleaved reasoning traces and external tool actions.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "提出推理与行动交织范式的 2022 年奠基论文外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "论文拆解：《ReAct》（推理与外部工具行动交织的智能体范式）",
+  "summary": "剖析 Thought -> Action -> Observation 闭环如何用外部环境反馈大幅抑制纯思维链幻觉，同时诊断 ReAct 在生产环境中的死循环与延迟瓶颈。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "Yao et al. (2022), ICLR 2023",
+    "year": 2022,
+    "arxiv_url": "https://arxiv.org/abs/2210.03629"
+  },
+  "socratic_questions": [
+    "论文中 ReAct + CoT-SC 混合策略超过单独 ReAct，这揭示了外部检索工具在哪些问题上反而会干扰模型？",
+    "如果外部工具返回了恶意网页注入指令（Indirect Prompt Injection），原始 ReAct 循环有无任何防御边界？",
+    "多步串行 ReAct 每步都重传完整历史轨迹，7 步任务总输入 Token 如何按等差数列暴涨？"
+  ],
+  "socratic_questions_en": [
+    "ReAct + CoT-SC beats ReAct alone in the paper. When does external search actually distract or degrade model reasoning?",
+    "If a tool Observation returns hidden prompt-injection text from a webpage, does vanilla ReAct isolate it?",
+    "How do total input tokens scale quadratically across a 7-step serial ReAct run when full history is resent each turn?"
+  ]
+}

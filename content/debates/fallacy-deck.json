@@ -1,0 +1,296 @@
+{
+  "id": "debate-fallacy-yellow-card-deck",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "title_zh": "辩论场实时逻辑谬误黄牌套组（12 张 · 源自 Van Cleave CC BY）",
+  "title_en": "Real-Time Debate Logical Fallacy Yellow-Card Deck (12 Cards, Adapted from Van Cleave CC BY)",
+  "summary_zh": "基于 Matthew J. Van Cleave 开源教材《Introduction to Logic and Critical Thinking》（CC BY）改编的 12 张实战谬误黄牌，配 AI 与商业场景反例及现场纠偏话术。",
+  "summary_en": "Twelve live debate yellow cards adapted from Matthew J. Van Cleave's CC BY textbook Introduction to Logic and Critical Thinking, grounded in AI and venture examples.",
+  "open_source_ref": {
+    "source": "Matthew J. Van Cleave, Introduction to Logic and Critical Thinking (2016, UMN Open Textbook Library)",
+    "license": "CC-BY-4.0",
+    "usage_scope": "adapted_permissive",
+    "verified_at": "2026-12-23",
+    "url": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking",
+    "adaptation_note": "Informal fallacy taxonomy adapted under CC BY into bilingual AI and business debate yellow cards with original examples and courtroom rebuttal prompts."
+  },
+  "cards": [
+    {
+      "card_id": "YC-01",
+      "name_zh": "稻草人谬误（Straw Man）",
+      "name_en": "Straw Man Fallacy",
+      "definition_zh": "把对手真实、审慎的主张夸大或扭曲成一个荒谬脆弱的假靶子，然后轻松击倒假靶子冒充赢下交锋。",
+      "definition_en": "Distorting or exaggerating an opponent's real claim into a weak caricature and attacking the caricature instead.",
+      "ai_biz_example_zh": "对手主张“对高风险金融写操作加人工确认闸门”，反驳者却说“对方想彻底禁止一切 AI 自动化退回纸笔时代”。",
+      "ai_biz_example_en": "Opponent proposes human approval gates on financial writes; speaker replies 'they want to ban all AI automation and return to paper.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请先用 30 秒按对手原话完整钢人化复述其边界条件，再针对原主张反驳。",
+      "yellow_card_rebuttal_en": "Yellow Card: restate their actual scoped claim for 30 seconds (Steelman) before rebutting."
+    },
+    {
+      "card_id": "YC-02",
+      "name_zh": "虚假两难（False Dilemma）",
+      "name_en": "False Dichotomy / False Dilemma",
+      "definition_zh": "在明明存在多种中间路径或组合架构的情况下，强行把世界压缩成极端二选一。",
+      "definition_en": "Forcing an extreme either-or choice when viable middle-ground or hybrid options clearly exist.",
+      "ai_biz_example_zh": "“要么 100% 免费靠广告活，要么 100% 收费把没钱学生全赶走”，刻意忽略了免费本地核心加付费云算力分层。",
+      "ai_biz_example_en": "'Either stay 100% ad-funded or lock out low-income students completely,' ignoring free local tiers paired with paid compute tiers.",
+      "yellow_card_rebuttal_zh": "黄牌提示：请证明为何排除了分层混合或分阶段试点等第三路径。",
+      "yellow_card_rebuttal_en": "Yellow Card: prove why tiered, hybrid, or phased options are logically impossible here."
+    },
+    {
+      "card_id": "YC-03",
+      "name_zh": "滑坡谬误（Slippery Slope）",
+      "name_en": "Slippery Slope",
+      "definition_zh": "未证明中间每一步必然因果，就直接断言迈出一小步必将滑向灾难性终点。",
+      "definition_en": "Claiming a small initial step inevitably triggers an extreme catastrophe without proving each intermediate causal link.",
+      "ai_biz_example_zh": "“只要允许学生在作文草稿阶段查 AI 语法建议，三年后全体学生都将丧失基本读写能力。”",
+      "ai_biz_example_en": "'Allowing AI grammar hints on drafts guarantees every student loses basic literacy within three years.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请拆出中间每一步发生的概率与证据，说明为何护栏机制阻断不了滑坡。",
+      "yellow_card_rebuttal_en": "Yellow Card: supply causal evidence for each intermediate step and explain why guardrails fail to stop it."
+    },
+    {
+      "card_id": "YC-04",
+      "name_zh": "人身攻击（Ad Hominem）",
+      "name_en": "Ad Hominem",
+      "definition_zh": "不回应论点本身的对错与数据，转而质疑发言者的年龄、身份、动机或背景。",
+      "definition_en": "Attacking the speaker's age, background, or motives instead of addressing their argument and evidence.",
+      "ai_biz_example_zh": "“你们高中生没管过百人公司，所以算出来的单位经济模型肯定不靠谱。”",
+      "ai_biz_example_en": "'You are high-schoolers who never ran a big company, so your unit-economics math cannot be trusted.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请直接指出表格里哪一行公式或哪条数据源算错了，禁止以身份替代举证。",
+      "yellow_card_rebuttal_en": "Yellow Card: identify the exact wrong row or formula in the ledger; credentials never substitute for math."
+    },
+    {
+      "card_id": "YC-05",
+      "name_zh": "诉诸不当权威（Appeal to Unqualified Authority）",
+      "name_en": "Appeal to Unqualified Authority",
+      "definition_zh": "拿知名人物在非专业领域的随口观点，或拿大模型权威口吻的生成文字直接当成铁证。",
+      "definition_en": "Treating a famous figure's opinion outside their field, or an AI's confident reply, as decisive proof.",
+      "ai_biz_example_zh": "“某硅谷博主发帖说所有 SaaS 明年归零，而且 AI 也同意我的判断，所以我们不用做市场调研。”",
+      "ai_biz_example_en": "'A viral tech influencer said SaaS dies next year and the AI agreed, so we skip customer interviews.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请把名人金句或 AI 观点替换为可独立核验的一手数据或实测样本。",
+      "yellow_card_rebuttal_en": "Yellow Card: replace celebrity quotes or AI opinions with primary verifiable data."
+    },
+    {
+      "card_id": "YC-06",
+      "name_zh": "先后即因果（Post Hoc / False Cause）",
+      "name_en": "Post Hoc Ergo Propter Hoc (False Cause)",
+      "definition_zh": "仅因事件 B 发生在事件 A 之后，就武断宣称 A 导致了 B，忽略混杂变量或季节因素。",
+      "definition_en": "Assuming event A caused event B solely because B followed A, ignoring confounders or seasonality.",
+      "ai_biz_example_zh": "“我们周三换了新版按钮，周末销量翻倍，证明新按钮让转化率翻倍”（忽略周五正好赶上期中考试前夜）。",
+      "ai_biz_example_en": "'We changed the signup button Wednesday and sales doubled Saturday, proving the button worked' (ignoring midterm week starting Monday).",
+      "yellow_card_rebuttal_zh": "黄牌提示：有没有同期对照组或排除季节/活动混杂变量的数据？",
+      "yellow_card_rebuttal_en": "Yellow Card: show a control group or explain how you ruled out seasonal or event confounders."
+    },
+    {
+      "card_id": "YC-07",
+      "name_zh": "仓促概括（Hasty Generalization）",
+      "name_en": "Hasty Generalization",
+      "definition_zh": "仅凭极小样本（尤其是身边亲友或 2 个特例）就推导整个目标市场的普遍规律。",
+      "definition_en": "Drawing a sweeping market rule from a tiny or biased sample such as two friends.",
+      "ai_biz_example_zh": "“我问了 2 位同桌，他们都说愿意每月付 50 元，说明全国中学生都会买单。”",
+      "ai_biz_example_en": "'Two classmates said they would pay 50 RMB/month, proving national teen demand.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请交代样本量 N、陌生人比例以及未成交拒单者的反馈。",
+      "yellow_card_rebuttal_en": "Yellow Card: state sample size N, share of strangers, and feedback from non-buyers."
+    },
+    {
+      "card_id": "YC-08",
+      "name_zh": "幸存者偏差与樱桃采摘（Survivorship / Cherry-Picking）",
+      "name_en": "Survivorship & Cherry-Picking Bias",
+      "definition_zh": "只展示少数大获成功的案例或挑出最顺眼的 3 条好评，刻意隐藏沉默失败分母与差评分布。",
+      "definition_en": "Showcasing a handful of famous winners or flattering quotes while hiding the failed denominator.",
+      "ai_biz_example_zh": "“只看那 3 家靠烧钱补贴做大的独角兽，说明我们也该负毛利冲量”，却忽略了同期倒闭的 200 家薄壳公司。",
+      "ai_biz_example_en": "'Look at 3 subsidized unicorns, so negative-margin growth works,' ignoring 200 thin wrappers that went bankrupt.",
+      "yellow_card_rebuttal_zh": "黄牌提示：请补全完整分母：同类尝试里失败了多少家、失败的共性原因是什么？",
+      "yellow_card_rebuttal_en": "Yellow Card: supply the full denominator, including failed attempts under the same strategy."
+    },
+    {
+      "card_id": "YC-09",
+      "name_zh": "循环论证（Begging the Question）",
+      "name_en": "Begging the Question (Circular Reasoning)",
+      "definition_zh": "把有待证明的结论换个同义词塞进前提里，绕一圈原地踏步。",
+      "definition_en": "Smuggling the unproven conclusion into the premise in slightly different wording.",
+      "ai_biz_example_zh": "“开源权重必然更安全，因为公开透明本质上就消除了安全隐患。”",
+      "ai_biz_example_en": "'Open weights are necessarily safer because public transparency inherently eliminates safety risk.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：请提供独立于结论之外的机制证据或实证对照数据。",
+      "yellow_card_rebuttal_en": "Yellow Card: provide an independent causal mechanism or empirical comparison outside your premise."
+    },
+    {
+      "card_id": "YC-10",
+      "name_zh": "偷换概念（Equivocation）",
+      "name_en": "Equivocation",
+      "definition_zh": "在同一段推理中悄悄改变关键术语的含义，借字面相同蒙混过关。",
+      "definition_en": "Shifting the meaning of a key term mid-argument to smuggle an unwarranted conclusion.",
+      "ai_biz_example_zh": "前半句把“开源”定义为 MIT 商用许可，后半句却拿只允许非商用研究的权重当成“开源同样可直接商用打包”的证据。",
+      "ai_biz_example_en": "Using 'open' to mean commercial MIT software in sentence 1, then citing a non-commercial weight license as proof of commercial safety in sentence 2.",
+      "yellow_card_rebuttal_zh": "黄牌提示：请锁定该术语在本回合中的单一操作定义，不可前后双标。",
+      "yellow_card_rebuttal_en": "Yellow Card: lock one operational definition for that term across your entire argument."
+    },
+    {
+      "card_id": "YC-11",
+      "name_zh": "转移焦点（Red Herring）",
+      "name_en": "Red Herring",
+      "definition_zh": "在核心问题处于下风时，突然抛出一件引人情绪波动但与当前命题无关的话题带偏节奏。",
+      "definition_en": "Introducing an emotionally charged yet irrelevant side issue to divert attention from a losing clash.",
+      "ai_biz_example_zh": "被追问“为何毛利只有 19%”时，发言者大谈“我们团队通宵熬夜多么热爱教育行业”。",
+      "ai_biz_example_en": "When pressed on a 19% gross margin, the founder pivots to a speech about late-night passion for education.",
+      "yellow_card_rebuttal_zh": "黄牌提示：请先直接回答刚才的具体数字或机制问题，再展开补充背景。",
+      "yellow_card_rebuttal_en": "Yellow Card: answer the specific numeric or causal question on the floor first."
+    },
+    {
+      "card_id": "YC-12",
+      "name_zh": "沉没成本谬误（Sunk Cost Fallacy）",
+      "name_en": "Sunk Cost Fallacy",
+      "definition_zh": "因为过去已经投入了大量时间、代码或金钱，就拒绝在未来预期收益已为负时及时止损转向。",
+      "definition_en": "Continuing a losing project because of irrecoverable past time or spend rather than forward expected value.",
+      "ai_biz_example_zh": "“我们已经花 3 个月写了 2 万行定制爬虫代码，即使现在没人愿付费，也绝不能砍掉重做。”",
+      "ai_biz_example_en": "'We spent 3 months writing 20,000 lines of crawler code, so we cannot pivot even with zero paying demand.'",
+      "yellow_card_rebuttal_zh": "黄牌提示：过去的时间已经不可收回，请纯粹按“未来 90 天增量投入 vs 增量回报”重新论证。",
+      "yellow_card_rebuttal_en": "Yellow Card: past effort is gone; justify continuing strictly on next-90-day marginal cost versus expected return."
+    }
+  ],
+  "locale": "bilingual",
+  "title": "辩论场实时逻辑谬误黄牌套组（12 张 · 源自 Van Cleave CC BY）",
+  "debate_subtype": "fallacy_deck",
+  "debate_format": "fallacy_deck",
+  "summary": "基于 Matthew J. Van Cleave 开源教材《Introduction to Logic and Critical Thinking》（CC BY）改编的 12 张实战谬误黄牌，配 AI 与商业场景反例及现场纠偏话术。",
+  "fallacy_cards": [
+    {
+      "id": "YC-01",
+      "name": "稻草人谬误（Straw Man）",
+      "name_en": "Straw Man Fallacy",
+      "definition": "把对手真实、审慎的主张夸大或扭曲成一个荒谬脆弱的假靶子，然后轻松击倒假靶子冒充赢下交锋。",
+      "definition_en": "Distorting or exaggerating an opponent's real claim into a weak caricature and attacking the caricature instead.",
+      "example": "对手主张“对高风险金融写操作加人工确认闸门”，反驳者却说“对方想彻底禁止一切 AI 自动化退回纸笔时代”。",
+      "example_en": "Opponent proposes human approval gates on financial writes; speaker replies 'they want to ban all AI automation and return to paper.'",
+      "counter_move": "黄牌提示：请先用 30 秒按对手原话完整钢人化复述其边界条件，再针对原主张反驳。",
+      "counter_move_en": "Yellow Card: restate their actual scoped claim for 30 seconds (Steelman) before rebutting."
+    },
+    {
+      "id": "YC-02",
+      "name": "虚假两难（False Dilemma）",
+      "name_en": "False Dichotomy / False Dilemma",
+      "definition": "在明明存在多种中间路径或组合架构的情况下，强行把世界压缩成极端二选一。",
+      "definition_en": "Forcing an extreme either-or choice when viable middle-ground or hybrid options clearly exist.",
+      "example": "“要么 100% 免费靠广告活，要么 100% 收费把没钱学生全赶走”，刻意忽略了免费本地核心加付费云算力分层。",
+      "example_en": "'Either stay 100% ad-funded or lock out low-income students completely,' ignoring free local tiers paired with paid compute tiers.",
+      "counter_move": "黄牌提示：请证明为何排除了分层混合或分阶段试点等第三路径。",
+      "counter_move_en": "Yellow Card: prove why tiered, hybrid, or phased options are logically impossible here."
+    },
+    {
+      "id": "YC-03",
+      "name": "滑坡谬误（Slippery Slope）",
+      "name_en": "Slippery Slope",
+      "definition": "未证明中间每一步必然因果，就直接断言迈出一小步必将滑向灾难性终点。",
+      "definition_en": "Claiming a small initial step inevitably triggers an extreme catastrophe without proving each intermediate causal link.",
+      "example": "“只要允许学生在作文草稿阶段查 AI 语法建议，三年后全体学生都将丧失基本读写能力。”",
+      "example_en": "'Allowing AI grammar hints on drafts guarantees every student loses basic literacy within three years.'",
+      "counter_move": "黄牌提示：请拆出中间每一步发生的概率与证据，说明为何护栏机制阻断不了滑坡。",
+      "counter_move_en": "Yellow Card: supply causal evidence for each intermediate step and explain why guardrails fail to stop it."
+    },
+    {
+      "id": "YC-04",
+      "name": "人身攻击（Ad Hominem）",
+      "name_en": "Ad Hominem",
+      "definition": "不回应论点本身的对错与数据，转而质疑发言者的年龄、身份、动机或背景。",
+      "definition_en": "Attacking the speaker's age, background, or motives instead of addressing their argument and evidence.",
+      "example": "“你们高中生没管过百人公司，所以算出来的单位经济模型肯定不靠谱。”",
+      "example_en": "'You are high-schoolers who never ran a big company, so your unit-economics math cannot be trusted.'",
+      "counter_move": "黄牌提示：请直接指出表格里哪一行公式或哪条数据源算错了，禁止以身份替代举证。",
+      "counter_move_en": "Yellow Card: identify the exact wrong row or formula in the ledger; credentials never substitute for math."
+    },
+    {
+      "id": "YC-05",
+      "name": "诉诸不当权威（Appeal to Unqualified Authority）",
+      "name_en": "Appeal to Unqualified Authority",
+      "definition": "拿知名人物在非专业领域的随口观点，或拿大模型权威口吻的生成文字直接当成铁证。",
+      "definition_en": "Treating a famous figure's opinion outside their field, or an AI's confident reply, as decisive proof.",
+      "example": "“某硅谷博主发帖说所有 SaaS 明年归零，而且 AI 也同意我的判断，所以我们不用做市场调研。”",
+      "example_en": "'A viral tech influencer said SaaS dies next year and the AI agreed, so we skip customer interviews.'",
+      "counter_move": "黄牌提示：请把名人金句或 AI 观点替换为可独立核验的一手数据或实测样本。",
+      "counter_move_en": "Yellow Card: replace celebrity quotes or AI opinions with primary verifiable data."
+    },
+    {
+      "id": "YC-06",
+      "name": "先后即因果（Post Hoc / False Cause）",
+      "name_en": "Post Hoc Ergo Propter Hoc (False Cause)",
+      "definition": "仅因事件 B 发生在事件 A 之后，就武断宣称 A 导致了 B，忽略混杂变量或季节因素。",
+      "definition_en": "Assuming event A caused event B solely because B followed A, ignoring confounders or seasonality.",
+      "example": "“我们周三换了新版按钮，周末销量翻倍，证明新按钮让转化率翻倍”（忽略周五正好赶上期中考试前夜）。",
+      "example_en": "'We changed the signup button Wednesday and sales doubled Saturday, proving the button worked' (ignoring midterm week starting Monday).",
+      "counter_move": "黄牌提示：有没有同期对照组或排除季节/活动混杂变量的数据？",
+      "counter_move_en": "Yellow Card: show a control group or explain how you ruled out seasonal or event confounders."
+    },
+    {
+      "id": "YC-07",
+      "name": "仓促概括（Hasty Generalization）",
+      "name_en": "Hasty Generalization",
+      "definition": "仅凭极小样本（尤其是身边亲友或 2 个特例）就推导整个目标市场的普遍规律。",
+      "definition_en": "Drawing a sweeping market rule from a tiny or biased sample such as two friends.",
+      "example": "“我问了 2 位同桌，他们都说愿意每月付 50 元，说明全国中学生都会买单。”",
+      "example_en": "'Two classmates said they would pay 50 RMB/month, proving national teen demand.'",
+      "counter_move": "黄牌提示：请交代样本量 N、陌生人比例以及未成交拒单者的反馈。",
+      "counter_move_en": "Yellow Card: state sample size N, share of strangers, and feedback from non-buyers."
+    },
+    {
+      "id": "YC-08",
+      "name": "幸存者偏差与樱桃采摘（Survivorship / Cherry-Picking）",
+      "name_en": "Survivorship & Cherry-Picking Bias",
+      "definition": "只展示少数大获成功的案例或挑出最顺眼的 3 条好评，刻意隐藏沉默失败分母与差评分布。",
+      "definition_en": "Showcasing a handful of famous winners or flattering quotes while hiding the failed denominator.",
+      "example": "“只看那 3 家靠烧钱补贴做大的独角兽，说明我们也该负毛利冲量”，却忽略了同期倒闭的 200 家薄壳公司。",
+      "example_en": "'Look at 3 subsidized unicorns, so negative-margin growth works,' ignoring 200 thin wrappers that went bankrupt.",
+      "counter_move": "黄牌提示：请补全完整分母：同类尝试里失败了多少家、失败的共性原因是什么？",
+      "counter_move_en": "Yellow Card: supply the full denominator, including failed attempts under the same strategy."
+    },
+    {
+      "id": "YC-09",
+      "name": "循环论证（Begging the Question）",
+      "name_en": "Begging the Question (Circular Reasoning)",
+      "definition": "把有待证明的结论换个同义词塞进前提里，绕一圈原地踏步。",
+      "definition_en": "Smuggling the unproven conclusion into the premise in slightly different wording.",
+      "example": "“开源权重必然更安全，因为公开透明本质上就消除了安全隐患。”",
+      "example_en": "'Open weights are necessarily safer because public transparency inherently eliminates safety risk.'",
+      "counter_move": "黄牌提示：请提供独立于结论之外的机制证据或实证对照数据。",
+      "counter_move_en": "Yellow Card: provide an independent causal mechanism or empirical comparison outside your premise."
+    },
+    {
+      "id": "YC-10",
+      "name": "偷换概念（Equivocation）",
+      "name_en": "Equivocation",
+      "definition": "在同一段推理中悄悄改变关键术语的含义，借字面相同蒙混过关。",
+      "definition_en": "Shifting the meaning of a key term mid-argument to smuggle an unwarranted conclusion.",
+      "example": "前半句把“开源”定义为 MIT 商用许可，后半句却拿只允许非商用研究的权重当成“开源同样可直接商用打包”的证据。",
+      "example_en": "Using 'open' to mean commercial MIT software in sentence 1, then citing a non-commercial weight license as proof of commercial safety in sentence 2.",
+      "counter_move": "黄牌提示：请锁定该术语在本回合中的单一操作定义，不可前后双标。",
+      "counter_move_en": "Yellow Card: lock one operational definition for that term across your entire argument."
+    },
+    {
+      "id": "YC-11",
+      "name": "转移焦点（Red Herring）",
+      "name_en": "Red Herring",
+      "definition": "在核心问题处于下风时，突然抛出一件引人情绪波动但与当前命题无关的话题带偏节奏。",
+      "definition_en": "Introducing an emotionally charged yet irrelevant side issue to divert attention from a losing clash.",
+      "example": "被追问“为何毛利只有 19%”时，发言者大谈“我们团队通宵熬夜多么热爱教育行业”。",
+      "example_en": "When pressed on a 19% gross margin, the founder pivots to a speech about late-night passion for education.",
+      "counter_move": "黄牌提示：请先直接回答刚才的具体数字或机制问题，再展开补充背景。",
+      "counter_move_en": "Yellow Card: answer the specific numeric or causal question on the floor first."
+    },
+    {
+      "id": "YC-12",
+      "name": "沉没成本谬误（Sunk Cost Fallacy）",
+      "name_en": "Sunk Cost Fallacy",
+      "definition": "因为过去已经投入了大量时间、代码或金钱，就拒绝在未来预期收益已为负时及时止损转向。",
+      "definition_en": "Continuing a losing project because of irrecoverable past time or spend rather than forward expected value.",
+      "example": "“我们已经花 3 个月写了 2 万行定制爬虫代码，即使现在没人愿付费，也绝不能砍掉重做。”",
+      "example_en": "'We spent 3 months writing 20,000 lines of crawler code, so we cannot pivot even with zero paying demand.'",
+      "counter_move": "黄牌提示：过去的时间已经不可收回，请纯粹按“未来 90 天增量投入 vs 增量回报”重新论证。",
+      "counter_move_en": "Yellow Card: past effort is gone; justify continuing strictly on next-90-day marginal cost versus expected return."
+    }
+  ]
+}

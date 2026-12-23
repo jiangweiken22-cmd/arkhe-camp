@@ -126,10 +126,20 @@ def main():
         expected = {c["name"] for c in collections}
         missing = expected - col_names
         assert not missing, f"Missing collections: {missing}"
-        assert len(expected) == 21, f"Expected 21 collections, got {len(expected)}"
+        assert len(expected) == 28, f"Expected 28 collections, got {len(expected)}"
         assert "panel_runs" in col_names, "Missing C.5 panel_runs collection"
         for d12_col in ("learning_progress", "cohorts", "admissions", "portfolio_shares"):
             assert d12_col in col_names, f"Missing D12 collection: {d12_col}"
+        for route_b_col in ("learner_memory", "classroom_sessions"):
+            assert route_b_col in col_names, f"Missing Route B collection: {route_b_col}"
+        for wave4_col in (
+            "uploaded_courses",
+            "course_assignments",
+            "course_enrollments",
+            "community_squads",
+            "community_posts",
+        ):
+            assert wave4_col in col_names, f"Missing Wave 4 collection: {wave4_col}"
         assert "focus_groups" not in col_names and "twin_groups" not in col_names, "旧占位集合不应存在"
         print(f"COLLECTIONS_OK ({len(expected)}): {', '.join(sorted(expected))}")
 
@@ -930,7 +940,238 @@ def main():
         assert s_ex == 200 and ev_ex.get("receipt_exempt") is True and ev_ex.get("retention_week") == 4, (
             f"evidence mentor exempt/retention PATCH failed: {s_ex} {ev_ex}"
         )
-        print("RULE_OK [12/12]: D12 角色扩展、builds 持久化、learning_progress/cohorts/admissions/portfolio_shares 及 evidence 豁免对账全部验证通过")
+        print("RULE_OK [12/13]: D12 角色扩展、builds 持久化、learning_progress/cohorts/admissions/portfolio_shares 及 evidence 豁免对账全部验证通过")
+
+        # 5.13 Route B：learner_memory 与 classroom_sessions 读写、唯一索引与跨用户隔离验证
+        s_lm, lm_rec = req(
+            base,
+            "POST",
+            "/api/collections/learner_memory/records",
+            {
+                "user_id": adult_id,
+                "track_id": "adult",
+                "mastery_json": {"U1": 0.85, "B4": 0.72},
+                "misconceptions_json": [{"topic": "unit_economics", "note": "forgot compute COGS"}],
+                "journal_json": [{"at": "2026-12-23T12:00:00Z", "summary": "Completed token margin lab"}],
+                "preferences_json": {"locale": "en-US", "pacing": "deep"},
+                "updated_at": "2026-12-23T12:00:00Z",
+            },
+            token=tok_adult,
+        )
+        assert s_lm == 200, f"learner_memory create failed: {s_lm} {lm_rec}"
+        s_lm_iso, _ = req(base, "GET", f"/api/collections/learner_memory/records/{lm_rec['id']}", token=tok_a)
+        assert s_lm_iso in (403, 404), f"Kid A must not read adult learner_memory: HTTP {s_lm_iso}"
+        s_lm_mentor, _ = req(base, "GET", f"/api/collections/learner_memory/records/{lm_rec['id']}", token=tok_m1)
+        assert s_lm_mentor == 200, f"Mentor should view learner_memory: HTTP {s_lm_mentor}"
+
+        s_cs, cs_rec = req(
+            base,
+            "POST",
+            "/api/collections/classroom_sessions/records",
+            {
+                "session_id": "cls_route_b_001",
+                "user_id": adult_id,
+                "topic": "Token Margin Dilemma",
+                "pillar_type": "case_seminar",
+                "deck_json": {"slides": [{"id": "s1", "title": "Intro"}]},
+                "transcript_json": [{"speaker": "host", "text": "Commit to one option."}],
+                "stance_history_json": [{"round": 1, "option": "B"}],
+                "voice_enabled": False,
+                "updated_at": "2026-12-23T12:05:00Z",
+            },
+            token=tok_adult,
+        )
+        assert s_cs == 200 and cs_rec.get("voice_enabled") is False, f"classroom_sessions create failed: {s_cs} {cs_rec}"
+        s_cs_iso, _ = req(base, "GET", f"/api/collections/classroom_sessions/records/{cs_rec['id']}", token=tok_a)
+        assert s_cs_iso in (403, 404), f"Kid A must not read adult classroom_sessions: HTTP {s_cs_iso}"
+        s_cs_upd, cs_upd = req(
+            base,
+            "PATCH",
+            f"/api/collections/classroom_sessions/records/{cs_rec['id']}",
+            {"voice_enabled": True, "updated_at": "2026-12-23T12:10:00Z"},
+            token=tok_adult,
+        )
+        assert s_cs_upd == 200 and cs_upd.get("voice_enabled") is True, f"classroom_sessions owner update failed: {s_cs_upd} {cs_upd}"
+        print("RULE_OK [13/14]: Route B learner_memory & classroom_sessions 读写隔离与导师视图全部验证通过")
+
+        # 5.14 Wave 4：uploaded_courses / course_assignments / course_enrollments / community_squads / community_posts 读写与 RBAC 验证
+        s_uc_forbid, _ = req(
+            base,
+            "POST",
+            "/api/collections/uploaded_courses/records",
+            {
+                "course_code": "USR-LAB-01-BAD",
+                "author_id": adult_id,
+                "title_zh": "越权直接发布测试",
+                "pillar_type": "lab_practicum",
+                "department_id": "DEPT-01",
+                "license": "MIT",
+                "dco_signed": True,
+                "status": "published",
+            },
+            token=tok_adult,
+        )
+        assert s_uc_forbid in (400, 403, 404), f"learner MUST NOT self-publish uploaded_courses: HTTP {s_uc_forbid}"
+
+        s_uc, uc_rec = req(
+            base,
+            "POST",
+            "/api/collections/uploaded_courses/records",
+            {
+                "course_code": "USR-LAB-01-001",
+                "author_id": adult_id,
+                "author_name": "Founder Lin",
+                "author_role": "adult",
+                "title_zh": "手写反向传播梯度检查实验",
+                "title_en": "Numerical Gradient Checking Lab",
+                "pillar_type": "lab_practicum",
+                "department_id": "DEPT-01",
+                "license": "MIT",
+                "dco_signed": True,
+                "readiness_score": 92,
+                "status": "submitted",
+            },
+            token=tok_adult,
+        )
+        assert s_uc == 200, f"uploaded_courses submit failed: {s_uc} {uc_rec}"
+        s_uc_iso, _ = req(base, "GET", f"/api/collections/uploaded_courses/records/{uc_rec['id']}", token=tok_a)
+        assert s_uc_iso in (403, 404), f"Kid A must not read unpublished uploaded_course: HTTP {s_uc_iso}"
+        s_uc_pub, uc_pub = req(
+            base,
+            "PATCH",
+            f"/api/collections/uploaded_courses/records/{uc_rec['id']}",
+            {"status": "published", "reviewer_id": m1, "review_note": "Approved"},
+            token=tok_m1,
+        )
+        assert s_uc_pub == 200 and uc_pub.get("status") == "published", f"mentor publish uploaded_course failed: {s_uc_pub} {uc_pub}"
+        s_uc_seen, _ = req(base, "GET", f"/api/collections/uploaded_courses/records/{uc_rec['id']}", token=tok_a)
+        assert s_uc_seen == 200, f"Kid A should view published uploaded_course: HTTP {s_uc_seen}"
+
+        # course_assignments: 学生禁止自建指派，导师指派后学生可更新本人进度，他人隔离
+        s_asg_forbid, _ = req(
+            base,
+            "POST",
+            "/api/collections/course_assignments/records",
+            {
+                "assignment_id": "asg_bad_01",
+                "mentor_id": adult_id,
+                "student_id": kid_a,
+                "course_id": "REQ-01-001",
+                "status": "assigned",
+            },
+            token=tok_adult,
+        )
+        assert s_asg_forbid in (400, 403, 404), f"learner MUST NOT create course_assignments: HTTP {s_asg_forbid}"
+        s_asg, asg_rec = req(
+            base,
+            "POST",
+            "/api/collections/course_assignments/records",
+            {
+                "assignment_id": "asg_ok_01",
+                "mentor_id": m1,
+                "student_id": adult_id,
+                "course_id": "LAB-01-001",
+                "pillar_type": "lab_practicum",
+                "status": "assigned",
+                "progress_pct": 0,
+            },
+            token=tok_m1,
+        )
+        assert s_asg == 200, f"mentor create course_assignment failed: {s_asg} {asg_rec}"
+        s_asg_iso, _ = req(base, "GET", f"/api/collections/course_assignments/records/{asg_rec['id']}", token=tok_a)
+        assert s_asg_iso in (403, 404), f"Kid A must not read adult assignment: HTTP {s_asg_iso}"
+        s_asg_upd, asg_upd = req(
+            base,
+            "PATCH",
+            f"/api/collections/course_assignments/records/{asg_rec['id']}",
+            {"status": "in_progress", "progress_pct": 60, "student_note": "Completed lab step 2"},
+            token=tok_adult,
+        )
+        assert s_asg_upd == 200 and asg_upd.get("progress_pct") == 60, f"student update own assignment failed: {s_asg_upd} {asg_upd}"
+
+        # course_enrollments: 学生自主选课、跨用户隔离、本人可退选
+        s_enr, enr_rec = req(
+            base,
+            "POST",
+            "/api/collections/course_enrollments/records",
+            {
+                "enrollment_id": "enr_ok_01",
+                "user_id": adult_id,
+                "course_id": "KNW-02-001",
+                "pillar_type": "knowledge_frontier",
+                "status": "enrolled",
+                "progress_pct": 0,
+            },
+            token=tok_adult,
+        )
+        assert s_enr == 200, f"student self-enroll failed: {s_enr} {enr_rec}"
+        s_enr_iso, _ = req(base, "GET", f"/api/collections/course_enrollments/records/{enr_rec['id']}", token=tok_a)
+        assert s_enr_iso in (403, 404), f"Kid A must not read adult enrollment: HTTP {s_enr_iso}"
+        s_enr_del, _ = req(base, "DELETE", f"/api/collections/course_enrollments/records/{enr_rec['id']}", token=tok_adult)
+        assert s_enr_del == 204, f"student drop enrollment failed: HTTP {s_enr_del}"
+
+        # community_squads & community_posts: 建营可读、学生不得自标 mentor_verified、导师可核验
+        s_sq, sq_rec = req(
+            base,
+            "POST",
+            "/api/collections/community_squads/records",
+            {
+                "squad_id": "sq_pb_01",
+                "title_zh": "Transformer 推导 7 天营",
+                "title_en": "7-Day Transformer Derivation Squad",
+                "pillar_type": "knowledge_frontier",
+                "department_id": "DEPT-02",
+                "duration_days": 7,
+                "creator_id": adult_id,
+                "status": "active",
+            },
+            token=tok_adult,
+        )
+        assert s_sq == 200, f"community_squad create failed: {s_sq} {sq_rec}"
+        s_sq_view, _ = req(base, "GET", f"/api/collections/community_squads/records/{sq_rec['id']}", token=tok_a)
+        assert s_sq_view == 200, f"authenticated learner should view squad: HTTP {s_sq_view}"
+
+        s_cp_bad, _ = req(
+            base,
+            "POST",
+            "/api/collections/community_posts/records",
+            {
+                "post_id": "cp_bad_01",
+                "post_type": "qa_help",
+                "author_id": adult_id,
+                "title_zh": "自标核验测试",
+                "body_md": "test",
+                "mentor_verified": True,
+            },
+            token=tok_adult,
+        )
+        assert s_cp_bad in (400, 403, 404), f"learner MUST NOT self-set mentor_verified: HTTP {s_cp_bad}"
+        s_cp, cp_rec = req(
+            base,
+            "POST",
+            "/api/collections/community_posts/records",
+            {
+                "post_id": "cp_ok_01",
+                "post_type": "extra_chapter_pr",
+                "author_id": adult_id,
+                "pillar_type": "lab_practicum",
+                "title_zh": "GQA 显存实验补充章节",
+                "body_md": "Derived KV cache footprint with reproducible Python script.",
+                "license": "CC-BY-4.0",
+                "dco_signed": True,
+            },
+            token=tok_adult,
+        )
+        assert s_cp == 200, f"community_posts create failed: {s_cp} {cp_rec}"
+        s_cp_ver, cp_ver = req(
+            base,
+            "PATCH",
+            f"/api/collections/community_posts/records/{cp_rec['id']}",
+            {"mentor_verified": True},
+            token=tok_m1,
+        )
+        assert s_cp_ver == 200 and cp_ver.get("mentor_verified") is True, f"mentor verify post failed: {s_cp_ver} {cp_ver}"
+        print("RULE_OK [14/14]: Wave 4 uploaded_courses/course_assignments/course_enrollments/community_squads/community_posts 权限与隔离验证通过")
 
         print("ALL POCKETBASE IMPORT & RUNTIME RULE CHECKS PASSED")
     finally:

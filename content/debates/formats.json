@@ -1,0 +1,330 @@
+{
+  "id": "debate-formats-catalog",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "title_zh": "ArkheCamp 五大结构化辩论赛制规范",
+  "title_en": "ArkheCamp Five Structured Debate Format Specifications",
+  "summary_zh": "覆盖 9–18 岁与 18+ 成人五种分龄分场景结构化辩论赛制，强制嵌入 30 秒钢人化反转规则与逻辑谬误黄牌机制。",
+  "summary_en": "Five age-graded debate formats spanning ages 9 to 18+ adults, embedding a mandatory 30-second Steelman Flip rule and real-time fallacy yellow cards.",
+  "universal_house_rules": {
+    "steelman_flip_zh": "强制钢人化反转：任何辩手在反驳对手前，必须先用 30 秒把对手最强的核心论点完整复述一遍并获对手点头确认，严禁歪曲对手观点再攻击。高阶赛可设中场互换正反方回合。",
+    "steelman_flip_en": "Mandatory 30-Second Steelman Flip: before rebutting, every speaker must accurately restate the opponent's strongest point for 30 seconds and earn a nod of confirmation. Advanced rounds may add a mid-round side swap.",
+    "fallacy_yellow_card_zh": "逻辑谬误黄牌：裁判或观察员可在发言中举起对应谬误编号卡（源自 Van Cleave CC BY 逻辑体系），被举牌者须在 20 秒内用可核验事实或因果机制补正，否则扣证据严谨度分。",
+    "fallacy_yellow_card_en": "Fallacy Yellow Card: judges or peer observers may raise a numbered fallacy card (adapted from Van Cleave's CC BY logic guide); the speaker gets 20 seconds to repair the claim with verifiable evidence."
+  },
+  "formats": [
+    {
+      "format_id": "karl_popper",
+      "name_zh": "卡尔·波普尔制（Karl Popper 3v3）",
+      "name_en": "Karl Popper Debate (3v3)",
+      "age_tracks": [
+        "track_a",
+        "track_b"
+      ],
+      "team_structure_zh": "正方 3 人 vs 反方 3 人（一辩立论、二辩质询与扩展、三辩总结反驳）",
+      "team_structure_en": "Affirmative (3) vs Negative (3): constructive, cross-examination & extension, rebuttal summary",
+      "total_minutes": 40,
+      "core_skill_zh": "团队分工举证、冷静回应直接质询、紧扣核心争议不跑题。",
+      "core_skill_en": "Team evidence coordination, calm cross-examination answers, and disciplined clash.",
+      "stages": [
+        {
+          "stage": 1,
+          "role": "A1 Constructive",
+          "minutes": 4,
+          "desc_zh": "正方一辩界定概念并提出 2–3 条核心论点与事实证据",
+          "desc_en": "A1 defines terms and lays out 2 to 3 core contentions with evidence"
+        },
+        {
+          "stage": 2,
+          "role": "N3 Cross-Exam A1",
+          "minutes": 2,
+          "desc_zh": "反方三辩向正方一辩连续发问（仅提问不长篇演讲）",
+          "desc_en": "N3 questions A1 directly (crisp questions only, no speeches)"
+        },
+        {
+          "stage": 3,
+          "role": "N1 Constructive",
+          "minutes": 4,
+          "desc_zh": "反方一辩先做 30 秒钢人化复述，再立反方主线",
+          "desc_en": "N1 delivers a 30s Steelman of A1 before presenting negative case"
+        },
+        {
+          "stage": 4,
+          "role": "A3 Cross-Exam N1",
+          "minutes": 2,
+          "desc_zh": "正方三辩质询反方一辩证据来源与隐含前提",
+          "desc_en": "A3 probes N1's sources and hidden assumptions"
+        },
+        {
+          "stage": 5,
+          "role": "A2 & N2 Rebuttal + Cross-Exam",
+          "minutes": 12,
+          "desc_zh": "双方二辩围绕关键交锋点展开反驳与交叉质询",
+          "desc_en": "A2 and N2 clash on core contentions plus two 2-minute cross-exams"
+        },
+        {
+          "stage": 6,
+          "role": "N3 & A3 Closing Summary",
+          "minutes": 6,
+          "desc_zh": "双方三辩汇总全场胜负权衡（禁抛全新证据）",
+          "desc_en": "N3 and A3 weigh key voters cleanly with zero new evidence"
+        },
+        {
+          "stage": 7,
+          "role": "Judge Debrief & Fallacy Review",
+          "minutes": 10,
+          "desc_zh": "导师与同伴按通用逻辑量表打分并复盘谬误黄牌",
+          "desc_en": "Mentor and peer scoring using the Universal Logic Rubric plus fallacy debrief"
+        }
+      ],
+      "rubric_id": "rubric-debate-logic"
+    },
+    {
+      "format_id": "lincoln_douglas",
+      "name_zh": "林肯-道格拉斯制（Lincoln-Douglas 1v1 价值对抗）",
+      "name_en": "Lincoln-Douglas Debate (1v1 Value Clash)",
+      "age_tracks": [
+        "track_b",
+        "track_c"
+      ],
+      "team_structure_zh": "正方 1 人 vs 反方 1 人（或 1 名学生对战 AI 魔鬼代言人陪练）",
+      "team_structure_en": "Affirmative (1) vs Negative (1), or solo learner vs AI Devil's Advocate sparring partner",
+      "total_minutes": 30,
+      "core_skill_zh": "拆解竞争性核心价值（如创新速度 vs 安全公平）并建立可比较的衡量标准（Criterion）。",
+      "core_skill_en": "Weighing competing values (speed vs safety, privacy vs utility) through an explicit decision criterion.",
+      "stages": [
+        {
+          "stage": 1,
+          "role": "Aff Constructive",
+          "minutes": 4,
+          "desc_zh": "正方声明核心价值（Value）与衡量标准（Criterion）并举证",
+          "desc_en": "Affirmative establishes Value, Criterion, and primary evidence"
+        },
+        {
+          "stage": 2,
+          "role": "Neg Cross-Exam",
+          "minutes": 2,
+          "desc_zh": "反方盘问正方价值排序的边界反例",
+          "desc_en": "Negative probes edge cases in Affirmative's value hierarchy"
+        },
+        {
+          "stage": 3,
+          "role": "Neg Constructive + Rebuttal",
+          "minutes": 5,
+          "desc_zh": "反方先做 30 秒钢人化复述，再立反方价值标准并直击正方",
+          "desc_en": "Negative gives 30s Steelman, sets counter-criterion, and rebuts"
+        },
+        {
+          "stage": 4,
+          "role": "Aff Cross-Exam",
+          "minutes": 2,
+          "desc_zh": "正方检验反方标准在现实案例中的隐性代价",
+          "desc_en": "Affirmative tests real-world costs of Negative's criterion"
+        },
+        {
+          "stage": 5,
+          "role": "Aff Rebuttal -> Neg Final -> Aff Final",
+          "minutes": 9,
+          "desc_zh": "三轮紧凑交锋与最终价值权衡总结",
+          "desc_en": "Focused clash rounds culminating in crisp voter weighing"
+        },
+        {
+          "stage": 6,
+          "role": "Criterion Calibration",
+          "minutes": 8,
+          "desc_zh": "裁判讲评哪一方证明了“即便对手部分成立，我的衡量标准仍更重”",
+          "desc_en": "Coach evaluates comparative weighing even when conceding minor points"
+        }
+      ],
+      "rubric_id": "rubric-debate-logic"
+    },
+    {
+      "format_id": "british_parliamentary",
+      "name_zh": "英国议会制（British Parliamentary 4x2 即兴扩展）",
+      "name_en": "British Parliamentary Debate (4 Teams of 2)",
+      "age_tracks": [
+        "track_c",
+        "adult"
+      ],
+      "team_structure_zh": "上院正反（OG/OO）+ 下院正反（CG/CO）共 4 队 8 人，15 分钟无网即兴备赛",
+      "team_structure_en": "Opening Gov/Opp (OG/OO) + Closing Gov/Opp (CG/CO), 4 pairs, 15-min impromptu prep",
+      "total_minutes": 60,
+      "core_skill_zh": "高压限时第一性原理拆题、下院增量拓展（严禁复读上院）、临场回应质询打断（POI）。",
+      "core_skill_en": "High-pressure first-principles framing, unique closing-half extensions, and agile Point-of-Information (POI) handling.",
+      "stages": [
+        {
+          "stage": 1,
+          "role": "Impromptu Prep",
+          "minutes": 15,
+          "desc_zh": "公布辩题后 15 分钟各队纯独立第一性原理备赛",
+          "desc_en": "15-minute independent first-principles prep upon motion release"
+        },
+        {
+          "stage": 2,
+          "role": "Opening Half (PM, LO, DPM, DLO)",
+          "minutes": 16,
+          "desc_zh": "上院四位辩手各 4 分钟立论与反驳，第 1–3 分钟开放 15 秒 POI 打断",
+          "desc_en": "4 speakers x 4 min establishing core clash; 15s POIs allowed during middle 2 minutes"
+        },
+        {
+          "stage": 3,
+          "role": "Closing Half (MG, MO, GW, OW)",
+          "minutes": 16,
+          "desc_zh": "下院必须提供全新机制、利益相关者或定量维度拓展， Whip 汇总全场对比",
+          "desc_en": "Closing pairs bring fresh mechanisms or stakeholders; Whips weigh entire chamber"
+        },
+        {
+          "stage": 4,
+          "role": "1st-to-4th Relative Ranking Debrief",
+          "minutes": 13,
+          "desc_zh": "裁判给出 1–4 名相对排名并说明每一对胜负拐点",
+          "desc_en": "Judges deliver 1st-to-4th comparative ranking with decisive clash explanations"
+        }
+      ],
+      "rubric_id": "rubric-debate-logic"
+    },
+    {
+      "format_id": "oxford_style",
+      "name_zh": "牛津制（Oxford-Style 2v2 观众票移赛）",
+      "name_en": "Oxford-Style Debate (2v2 Audience Swing)",
+      "age_tracks": [
+        "track_a",
+        "track_b",
+        "track_c",
+        "adult"
+      ],
+      "team_structure_zh": "正方 2 人 vs 反方 2 人 + 全场观众（赛前匿名盲投、赛后二次匿名盲投）",
+      "team_structure_en": "Proposition (2) vs Opposition (2) plus live audience voting blindly before and after",
+      "total_minutes": 50,
+      "core_skill_zh": "面向真实公众与摇摆者的说服力，以“拉动观众立场净位移幅度”定胜负。",
+      "core_skill_en": "Persuading undecided audiences with clear evidence and narrative; winner determined by net vote swing.",
+      "stages": [
+        {
+          "stage": 1,
+          "role": "Pre-Debate Blind Vote",
+          "minutes": 3,
+          "desc_zh": "观众匿名盲投赞成、反对或中立，锁定基线比例",
+          "desc_en": "Audience casts blind baseline ballot (For / Against / Undecided)"
+        },
+        {
+          "stage": 2,
+          "role": "Opening Statements",
+          "minutes": 16,
+          "desc_zh": "正反双方 4 位辩手各 4 分钟陈述核心证据与现实案例",
+          "desc_en": "4 speakers x 4 min presenting concrete evidence and cases"
+        },
+        {
+          "stage": 3,
+          "role": "Floor Cross-Examination",
+          "minutes": 15,
+          "desc_zh": "主持人组织观众与导师向双方提出尖锐追问",
+          "desc_en": "Moderated live Q&A from audience and mentors"
+        },
+        {
+          "stage": 4,
+          "role": "Closing Appeals & Post-Vote",
+          "minutes": 16,
+          "desc_zh": "双方 3 分钟结辩、二次匿名盲投并公布净票移复盘",
+          "desc_en": "3-min closers, second blind ballot, and swing breakdown debrief"
+        }
+      ],
+      "rubric_id": "rubric-debate-logic"
+    },
+    {
+      "format_id": "red_team_ic",
+      "name_zh": "红蓝军投资委员会对抗（Red-Team IC Debate）",
+      "name_en": "Red-Team Investment Committee (IC) Adversarial Debate",
+      "age_tracks": [
+        "track_c",
+        "adult"
+      ],
+      "team_structure_zh": "项目主推方（多头 Bull）vs 指定红军（死因预演怀疑论者）vs 独立 IC 陪审团（3–5 人）",
+      "team_structure_en": "Deal Champion (Bull) vs Designated Red Team (Pre-Mortem Skeptic) vs Neutral IC Jury (3 to 5 seats)",
+      "total_minutes": 45,
+      "core_skill_zh": "投前戳破虚荣指标、核算底层单位经济与 AI 算力毛利，练习坦诚接受证伪并当场设计 48 小时低成本验证实验。",
+      "core_skill_en": "Exposing vanity metrics, auditing unit economics and token COGS, and responding to falsification with 48-hour verification tests.",
+      "stages": [
+        {
+          "stage": 1,
+          "role": "Raw Evidence Dossier Drop",
+          "minutes": 5,
+          "desc_zh": "主推方提交 1 页裸证据单（陌生访谈原话、单位经济、Token COGS、12 月保守现金流谷底）",
+          "desc_en": "Champion submits 1-page raw dossier (stranger quotes, unit margin, token COGS, conservative cash trough)"
+        },
+        {
+          "stage": 2,
+          "role": "Bull Pitch (No Hype)",
+          "minutes": 6,
+          "desc_zh": "多头陈述核心痛点、真实成交/留存证据与清晰护城河",
+          "desc_en": "Bull presents verified pain, traction, and structural moat without hype"
+        },
+        {
+          "stage": 3,
+          "role": "Red-Team Pre-Mortem Attack",
+          "minutes": 8,
+          "desc_zh": "红军假设 18 个月后项目已彻底失败，聚焦 3 条致命死因（大厂吞噬、负毛利、合规红线或假需求）",
+          "desc_en": "Red Team assumes failure at Month 18 and attacks top 3 existential killers"
+        },
+        {
+          "stage": 4,
+          "role": "Steelman Defense & 48h Test",
+          "minutes": 10,
+          "desc_zh": "主推方先 30 秒钢人化确认红军最强一击，随后给出数据回应或 48 小时证伪实验设计",
+          "desc_en": "Bull steelmans Red Team's sharpest blow, then responds with data or a concrete 48-hour falsification test"
+        },
+        {
+          "stage": 5,
+          "role": "IC Blind Vote & Verdict",
+          "minutes": 16,
+          "desc_zh": "IC 陪审团独立盲投并给出三选一正式决议：放行 / 带条件里程碑 / 触发硬否决止损",
+          "desc_en": "IC casts blind ballots and issues formal verdict: Approve, Conditional Milestone, or Hard-Veto Stop"
+        }
+      ],
+      "rubric_id": "rubric-debate-redteam-ic"
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Playbook",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original MIT-licensed ruleset and session pacing built from public debate methodologies."
+  },
+  "external_further_reading": [
+    {
+      "source": "World Universities Debating Championship (WUDC) Manual",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.worlddebating.org/",
+      "summary": "Association reference for formal BP rules; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "英国议会制国际赛事协会参考主页，仅作外部查阅。"
+    },
+    {
+      "source": "National Speech & Debate Association (NSDA) Reference",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.speechanddebate.org/",
+      "summary": "Association reference for scholastic LD debate conventions; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "中学林肯-道格拉斯赛制协会参考主页，仅作外部查阅。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "ArkheCamp 五大结构化辩论赛制规范",
+  "debate_subtype": "formats",
+  "debate_format": "karl_popper",
+  "summary": "覆盖 9–18 岁与 18+ 成人五种分龄分场景结构化辩论赛制，强制嵌入 30 秒钢人化反转规则与逻辑谬误黄牌机制。",
+  "steelman_rule": {
+    "steelman_flip_zh": "强制钢人化反转：任何辩手在反驳对手前，必须先用 30 秒把对手最强的核心论点完整复述一遍并获对手点头确认，严禁歪曲对手观点再攻击。高阶赛可设中场互换正反方回合。",
+    "steelman_flip_en": "Mandatory 30-Second Steelman Flip: before rebutting, every speaker must accurately restate the opponent's strongest point for 30 seconds and earn a nod of confirmation. Advanced rounds may add a mid-round side swap.",
+    "fallacy_yellow_card_zh": "逻辑谬误黄牌：裁判或观察员可在发言中举起对应谬误编号卡（源自 Van Cleave CC BY 逻辑体系），被举牌者须在 20 秒内用可核验事实或因果机制补正，否则扣证据严谨度分。",
+    "fallacy_yellow_card_en": "Fallacy Yellow Card: judges or peer observers may raise a numbered fallacy card (adapted from Van Cleave's CC BY logic guide); the speaker gets 20 seconds to repair the claim with verifiable evidence."
+  }
+}

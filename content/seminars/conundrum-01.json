@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-01",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "校园 AI 作业检测器的 5% 误伤难题",
+  "title_en": "The 5% False-Positive Campus AI Homework Detector",
+  "summary_zh": "一款检测器能揪出 85% 的 AI 代写作业，但每 20 位认真手写的学生里会有 1 位被冤枉抄袭。学校该怎么定规矩？",
+  "summary_en": "A homework detector catches 85% of AI ghostwriting, yet falsely flags 1 in every 20 honest students. Which rule should the school adopt?",
+  "story_zh": "初一英语周测后，教导处试用了一款免费的 AI 文本检测插件。测试数据显示，它能拦下 85% 直接拿大模型代写的作文，但也存在 5% 的误报率：全年级 400 名认真自己写的同学里，每周大约会有 20 人被系统标红为“疑似代写”，尤其语法规整的非母语学生更容易中招。如果直接关掉检测器，不少同学会偷偷交 AI 生成的文章，认真写的人觉得很不公平；如果开启自动扣分，每周都有无辜同学要花时间自证清白。周一早会前，校长请学生代表、老师和家长一起选一套落地方案。",
+  "story_en": "After a weekly middle-school writing quiz, the academic office piloted a free AI text detector. Benchmark logs show it catches 85% of pasted LLM essays, yet carries a 5% false-positive rate: across 400 honest students, roughly 20 innocent writers get flagged red every week, with careful non-native writers hit hardest. Turning the tool off lets quiet copying spread and frustrates honest students. Enabling automatic point deductions forces innocent kids to defend themselves every week. Before Monday assembly, the principal asks students, teachers, and parents to choose one clear policy.",
+  "decision_prompt_zh": "如果你是校园规则委员会代表，你会投票支持哪一套方案，并如何承担它的二阶后果？",
+  "decision_prompt_en": "As a seat on the school rules council, which policy do you choose, and how do you handle its second-order fallout?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "保留检测器，但只能触发 2 分钟口头抽问，严禁直接扣分",
+      "label_en": "Keep the detector only as a trigger for a 2-minute oral check, never auto-penalties",
+      "rationale_zh": "用真人追问思路代替机器判刑，既震慑纯代写，又给被误伤的同学当场自证的机会。",
+      "rationale_en": "Human follow-up questions replace machine verdicts, deterring blind copying while letting honest students prove authorship fast.",
+      "second_order_risk_zh": "老师每周要多聊 20 多位学生，精疲力竭后可能流于形式，且内向学生在被抽问时仍感羞耻。",
+      "second_order_risk_en": "Teachers burn hours interviewing 20+ flagged students weekly, and shy writers still suffer stigma when singled out.",
+      "id": "A",
+      "label": "保留检测器，但只能触发 2 分钟口头抽问，严禁直接扣分",
+      "rationale": "用真人追问思路代替机器判刑，既震慑纯代写，又给被误伤的同学当场自证的机会。",
+      "second_order_risk": "老师每周要多聊 20 多位学生，精疲力竭后可能流于形式，且内向学生在被抽问时仍感羞耻。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "彻底禁用检测器，改用“过程草稿记录 + 课堂限时手写”评分",
+      "label_en": "Ban the detector and grade via edit-history drafts plus short in-class writing",
+      "rationale_zh": "从源头核验写作过程，把零误伤放在首位，不再把信任交给黑盒概率打分器。",
+      "rationale_en": "Verifies real authorship at the process level, prioritizing zero false accusations over noisy probabilistic scores.",
+      "second_order_risk_zh": "压缩了课堂讨论时间，也会让习惯先在纸上打腹稿再一次敲完的同学吃亏。",
+      "second_order_risk_en": "Eats into live class discussion time and penalizes students who outline on paper before typing a clean pass.",
+      "id": "B",
+      "label": "彻底禁用检测器，改用“过程草稿记录 + 课堂限时手写”评分",
+      "rationale": "从源头核验写作过程，把零误伤放在首位，不再把信任交给黑盒概率打分器。",
+      "second_order_risk": "压缩了课堂讨论时间，也会让习惯先在纸上打腹稿再一次敲完的同学吃亏。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "开放允许用 AI 辅助，但要求附“提示词与修改说明单”一起打分",
+      "label_en": "Allow AI assistance openly, grading a mandatory Prompt & Revision Log alongside the essay",
+      "rationale_zh": "承认现实工具已经普及，把考察重点转向会提问、会核验和会改写的高阶能力。",
+      "rationale_en": "Accepts real-world tool availability and shifts grading toward questioning, fact-checking, and editorial judgment.",
+      "second_order_risk_zh": "低龄基础薄弱的学生可能跳过独立造句训练，家长担心孩子离开 AI 后手写能力退化。",
+      "second_order_risk_en": "Younger learners may skip foundational sentence craft, leaving parents worried about skill atrophy without AI.",
+      "id": "C",
+      "label": "开放允许用 AI 辅助，但要求附“提示词与修改说明单”一起打分",
+      "rationale": "承认现实工具已经普及，把考察重点转向会提问、会核验和会改写的高阶能力。",
+      "second_order_risk": "低龄基础薄弱的学生可能跳过独立造句训练，家长担心孩子离开 AI 后手写能力退化。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "提高标红阈值到 99% 才报警，宁可漏放 40% 代写也不错杀好人",
+      "label_en": "Raise the flag threshold to 99% confidence, tolerating missed copying to cut false flags",
+      "rationale_zh": "把每周误伤从 20 人压低到 1 人以内，用极低成本保留对整段照搬行为的底线威慑。",
+      "rationale_en": "Shrinks weekly false flags below 1 student while keeping low-cost deterrence against blatant copy-paste jobs.",
+      "second_order_risk_zh": "学生很快摸清只要手动改几个词就能绕过阈值，规则很快变成摆设。",
+      "second_order_risk_en": "Students quickly learn that paraphrasing three sentences beats the detector, turning the rule into theater.",
+      "id": "D",
+      "label": "提高标红阈值到 99% 才报警，宁可漏放 40% 代写也不错杀好人",
+      "rationale": "把每周误伤从 20 人压低到 1 人以内，用极低成本保留对整段照搬行为的底线威慑。",
+      "second_order_risk": "学生很快摸清只要手动改几个词就能绕过阈值，规则很快变成摆设。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c01-f1",
+      "question_zh": "在校园里，冤枉 1 个诚实学生和漏放 10 个抄袭学生，哪一种伤害更难修复？请用具体例子说明。",
+      "question_en": "In a school, which damage is harder to repair: falsely accusing 1 honest student or missing 10 copiers? Give a concrete example.",
+      "probes_assumption_zh": "追问“零误伤”与“公平威慑”之间的隐性权衡标准。",
+      "probes_assumption_en": "Probes hidden weighting between zero false positives and deterrence fairness."
+    },
+    {
+      "id": "c01-f2",
+      "question_zh": "如果误报集中落在英语基础较弱或刚转学的同学身上，你的方案会不会放大原本的差距？",
+      "question_en": "If false flags cluster on non-native writers or transfer students, does your choice widen existing gaps?",
+      "probes_assumption_zh": "检验学生是否注意到平均误差背后的群体分布偏差。",
+      "probes_assumption_en": "Tests whether learners notice disparate impact hidden inside an average error rate."
+    },
+    {
+      "id": "c01-f3",
+      "question_zh": "假设下个月出现更聪明的改写工具让检测准确率掉到 50%，你的方案还能活下来吗？",
+      "question_en": "If a stronger paraphraser drops detector accuracy to 50% next month, does your policy survive?",
+      "probes_assumption_zh": "区分依赖工具军备竞赛的短期补丁与稳健制度设计。",
+      "probes_assumption_en": "Separates brittle tool-arms-race patches from durable institutional design."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "B",
+      "opening_zh": "统计上 5% 误报乘以 400 人就是每周 20 起冤案，一学期超过 300 次信任破裂。把评分改成草稿过程与短时手写，误差直接归零。",
+      "opening_en": "Statistically, 5% across 400 students equals 20 false flags weekly, over 300 trust breaks per term. Grading edit history plus short live writing eliminates detector noise.",
+      "challenge_zh": "支持保留检测器的同学，你们算过全校老师每周核查 20 份误报要花掉多少备课小时吗？",
+      "challenge_en": "To those keeping the detector: have you calculated how many teacher hours disappear each week investigating 20 false alarms?"
+    },
+    "skeptic": {
+      "stance_option_id": "C",
+      "opening_zh": "只靠课堂手写会退回考场记忆时代，学生回家依然偷偷用 AI。不如公开要求提交提示词和修改对比，把真本事摆上台面考。",
+      "opening_en": "Pure in-class handwriting retreats to exam drills while kids still use AI at home. Requiring transparent Prompt & Revision Logs evaluates real thinking directly.",
+      "challenge_zh": "选禁用检测器的人，如果孩子把 AI 写的句子抄到纸上再重新敲进文档，编辑历史记录不就瞬间失效了吗？",
+      "challenge_en": "To those relying on edit history: what happens when a student reads an AI draft on a phone and types it smoothly into the doc?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "校园 AI 作业检测器的 5% 误伤难题",
+  "summary": "一款检测器能揪出 85% 的 AI 代写作业，但每 20 位认真手写的学生里会有 1 位被冤枉抄袭。学校该怎么定规矩？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "初一英语周测后，教导处试用了一款免费的 AI 文本检测插件。测试数据显示，它能拦下 85% 直接拿大模型代写的作文，但也存在 5% 的误报率：全年级 400 名认真自己写的同学里，每周大约会有 20 人被系统标红为“疑似代写”，尤其语法规整的非母语学生更容易中招。如果直接关掉检测器，不少同学会偷偷交 AI 生成的文章，认真写的人觉得很不公平；如果开启自动扣分，每周都有无辜同学要花时间自证清白。周一早会前，校长请学生代表、老师和家长一起选一套落地方案。",
+  "scenario_en": "After a weekly middle-school writing quiz, the academic office piloted a free AI text detector. Benchmark logs show it catches 85% of pasted LLM essays, yet carries a 5% false-positive rate: across 400 honest students, roughly 20 innocent writers get flagged red every week, with careful non-native writers hit hardest. Turning the tool off lets quiet copying spread and frustrates honest students. Enabling automatic point deductions forces innocent kids to defend themselves every week. Before Monday assembly, the principal asks students, teachers, and parents to choose one clear policy.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "在校园里，冤枉 1 个诚实学生和漏放 10 个抄袭学生，哪一种伤害更难修复？请用具体例子说明。",
+    "如果误报集中落在英语基础较弱或刚转学的同学身上，你的方案会不会放大原本的差距？",
+    "假设下个月出现更聪明的改写工具让检测准确率掉到 50%，你的方案还能活下来吗？"
+  ],
+  "socratic_questions_en": [
+    "In a school, which damage is harder to repair: falsely accusing 1 honest student or missing 10 copiers? Give a concrete example.",
+    "If false flags cluster on non-native writers or transfer students, does your choice widen existing gaps?",
+    "If a stronger paraphraser drops detector accuracy to 50% next month, does your policy survive?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "elective-e3-multimodal-brand",
+  "code": "E3",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 4,
+  "prerequisites_zh": "完成基础提示词结构化与版权协议识别课节",
+  "prerequisites_en": [
+    "Foundational structured prompting and license/copyright literacy"
+  ],
+  "title_zh": "E3 AI 多模态创作、视觉叙事与品牌增长",
+  "title_en": "E3 AI Multimodal Creation, Visual Storytelling & Brand Growth",
+  "summary_zh": "掌握角色一致性锚定与分镜脚本（复用 daily-storybook 工程范式）、扩散模型可控生图、转化漏斗内容矩阵与清晰自然的去模板化双语写作。",
+  "summary_en": "Master character-consistency anchoring and storyboarding, controllable diffusion pipelines, organic brand conversion funnels, and natural human-edited bilingual storytelling.",
+  "syllabus_units": [
+    {
+      "unit_id": "E3-U1",
+      "hours": 3,
+      "title_zh": "角色小传锚定、视觉分镜与一致性工程",
+      "title_en": "Character Bibles, Storyboards & Visual Consistency",
+      "outcome_zh": "建立稳定的人物锚定卡与分镜规格表，解决连续多页绘本或短视频角色漂移。",
+      "outcome_en": "Author character-anchor sheets and storyboard specs that hold identity steady across scenes."
+    },
+    {
+      "unit_id": "E3-U2",
+      "hours": 3,
+      "title_zh": "扩散去噪控制、局部重绘与设备屏幕真实性核验",
+      "title_en": "Controllable Diffusion, Inpainting & Artifact QA",
+      "outcome_zh": "理解扩散调度与条件控制，逐帧检查人物细节、文字拼写与画面内设备屏幕内容准确度。",
+      "outcome_en": "Apply conditioning controls and run frame-by-frame QA on text legibility, hands, and device screens."
+    },
+    {
+      "unit_id": "E3-U3",
+      "hours": 3,
+      "title_zh": "多模态语音、节奏剪辑与内容转化漏斗",
+      "title_en": "Selective Voiceover, Pacing & Content Conversion Funnels",
+      "outcome_zh": "结合真实用户痛点设计开场 5 秒钩子、中段演示特写与收尾行动号召。",
+      "outcome_en": "Pair 5-second pain hooks, focal zoom product demos, and clear next-step CTAs."
+    },
+    {
+      "unit_id": "E3-U4",
+      "hours": 3,
+      "title_zh": "自然双语写作、创作者版权边界与品牌冷启动",
+      "title_en": "Natural Bilingual Editing, IP Hygiene & Brand Cold Start",
+      "outcome_zh": "剥离模板腔与堆砌修饰，核查字体/配乐/素材商用许可并发布首个真实传播作品集。",
+      "outcome_en": "Strip templated prose, clear font/audio/image commercial licenses, and ship a live launch campaign."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "anchored-visual-story-kit",
+      "title_zh": "6 页角色一致视觉故事或 90 秒产品叙事样片包",
+      "title_en": "6-Page Character-Consistent Visual Story or 90s Product Launch Kit",
+      "scope_zh": "提交完整人物设定表、6–8 镜可控生成图或分镜视频、完整素材许可清单与 10 位目标读者真实反馈记录。",
+      "scope_en": "Deliver a character bible, 6 to 8 verified visual plates or a 90s demo storyboard, a full asset-license manifest, and 10 real audience reactions.",
+      "verifiable_pass_criteria_zh": "零商用版权冲突、画面文字与设备界面零错乱、至少 7/10 陌生观众在 30 秒内复述出核心主题。",
+      "verifiable_pass_criteria_en": "Zero license violations, clean verified screens/text, and >=7 of 10 unfamiliar viewers accurately summarizing the message.",
+      "automated_check_command": "python3 scripts/check_asset_licenses.py manifests/media-credits.json"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "huggingface/diffusion-models-class",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/diffusion-models-class",
+      "adaptation_note": "Apache-2.0 open course on diffusion schedules, conditioning, and controllable generation."
+    },
+    {
+      "source": "huggingface/computer-vision-course",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/computer-vision-course",
+      "adaptation_note": "MIT open course covering vision transformers and multimodal representations."
+    },
+    {
+      "source": "Introducing Marketing (BCcampus, UMN OTL)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/introducing-marketing",
+      "adaptation_note": "CC BY marketing fundamentals for audience segmentation and brand positioning."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Stanford d.school Design Thinking Bootleg (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://dschool.stanford.edu/tools/design-thinking-bootleg",
+      "summary": "CC BY-NC-SA design thinking guide; strictly external reading link.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 以人为本设计方法工具册，仅作外部阅读参考。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "品牌获客漏斗与获客成本（CAC）预算表可直送 ArkheOS 检验渠道转化假设。",
+    "arkheos_hook_en": "Export campaign CAC and funnel conversion assumptions to ArkheOS for stress testing.",
+    "arkhecoplay_hook_zh": "互动绘本或分支视觉小说可直接封装成单文件 HTML 上架 ArkheCoplay 试玩众筹。",
+    "arkhecoplay_hook_en": "Package interactive storybooks or visual novels as single-file HTML on ArkheCoplay.",
+    "community_pr_track_zh": "高质量分镜规范与校验清单可开源沉淀至社区模板库。",
+    "community_pr_track_en": "Share clean storyboard schemas and QA checklists back to the community repo."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E3",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E3 AI 多模态创作、视觉叙事与品牌增长",
+  "summary": "掌握角色一致性锚定与分镜脚本（复用 daily-storybook 工程范式）、扩散模型可控生图、转化漏斗内容矩阵与清晰自然的去模板化双语写作。",
+  "prerequisites": [
+    "完成基础提示词结构化与版权协议识别课节"
+  ],
+  "prerequisites_summary_zh": "完成基础提示词结构化与版权协议识别课节",
+  "prerequisites_summary_en": "Foundational structured prompting and license/copyright literacy",
+  "modules": [
+    {
+      "unit_id": "E3-U1",
+      "hours": 3,
+      "title_zh": "角色小传锚定、视觉分镜与一致性工程",
+      "title_en": "Character Bibles, Storyboards & Visual Consistency",
+      "outcome_zh": "建立稳定的人物锚定卡与分镜规格表，解决连续多页绘本或短视频角色漂移。",
+      "outcome_en": "Author character-anchor sheets and storyboard specs that hold identity steady across scenes."
+    },
+    {
+      "unit_id": "E3-U2",
+      "hours": 3,
+      "title_zh": "扩散去噪控制、局部重绘与设备屏幕真实性核验",
+      "title_en": "Controllable Diffusion, Inpainting & Artifact QA",
+      "outcome_zh": "理解扩散调度与条件控制，逐帧检查人物细节、文字拼写与画面内设备屏幕内容准确度。",
+      "outcome_en": "Apply conditioning controls and run frame-by-frame QA on text legibility, hands, and device screens."
+    },
+    {
+      "unit_id": "E3-U3",
+      "hours": 3,
+      "title_zh": "多模态语音、节奏剪辑与内容转化漏斗",
+      "title_en": "Selective Voiceover, Pacing & Content Conversion Funnels",
+      "outcome_zh": "结合真实用户痛点设计开场 5 秒钩子、中段演示特写与收尾行动号召。",
+      "outcome_en": "Pair 5-second pain hooks, focal zoom product demos, and clear next-step CTAs."
+    },
+    {
+      "unit_id": "E3-U4",
+      "hours": 3,
+      "title_zh": "自然双语写作、创作者版权边界与品牌冷启动",
+      "title_en": "Natural Bilingual Editing, IP Hygiene & Brand Cold Start",
+      "outcome_zh": "剥离模板腔与堆砌修饰，核查字体/配乐/素材商用许可并发布首个真实传播作品集。",
+      "outcome_en": "Strip templated prose, clear font/audio/image commercial licenses, and ship a live launch campaign."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "anchored-visual-story-kit",
+      "title_zh": "6 页角色一致视觉故事或 90 秒产品叙事样片包",
+      "title_en": "6-Page Character-Consistent Visual Story or 90s Product Launch Kit",
+      "scope_zh": "提交完整人物设定表、6–8 镜可控生成图或分镜视频、完整素材许可清单与 10 位目标读者真实反馈记录。",
+      "scope_en": "Deliver a character bible, 6 to 8 verified visual plates or a 90s demo storyboard, a full asset-license manifest, and 10 real audience reactions.",
+      "verifiable_pass_criteria_zh": "零商用版权冲突、画面文字与设备界面零错乱、至少 7/10 陌生观众在 30 秒内复述出核心主题。",
+      "verifiable_pass_criteria_en": "Zero license violations, clean verified screens/text, and >=7 of 10 unfamiliar viewers accurately summarizing the message.",
+      "automated_check_command": "python3 scripts/check_asset_licenses.py manifests/media-credits.json"
+    }
+  ],
+  "ecosystem_export": "portfolio",
+  "green_resources": [
+    {
+      "source": "huggingface/diffusion-models-class",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/diffusion-models-class",
+      "adaptation_note": "Apache-2.0 open course on diffusion schedules, conditioning, and controllable generation."
+    },
+    {
+      "source": "huggingface/computer-vision-course",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/computer-vision-course",
+      "adaptation_note": "MIT open course covering vision transformers and multimodal representations."
+    },
+    {
+      "source": "Introducing Marketing (BCcampus, UMN OTL)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/introducing-marketing",
+      "adaptation_note": "CC BY marketing fundamentals for audience segmentation and brand positioning."
+    }
+  ]
+}

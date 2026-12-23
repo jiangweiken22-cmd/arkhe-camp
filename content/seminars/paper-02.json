@@ -1,0 +1,122 @@
+{
+  "id": "paper-02",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "论文拆解：《Chinchilla Scaling Laws》（算力最优缩放与推理经济分水岭）",
+  "title_en": "Paper Teardown: Chinchilla Scaling Laws (Compute-Optimal Training & Over-Training Economics)",
+  "paper_citation": "Hoffmann et al. (2022), DeepMind",
+  "paper_year": 2022,
+  "arxiv_url": "https://arxiv.org/abs/2203.15556",
+  "summary_zh": "拆解为什么参数量与训练数据量应等比例扩大（约 20 Token/参数），以及 2025–2026 推理密集时代为何故意“超额训练小模型”（100–200+ Token/参数）。",
+  "summary_en": "Dissects why compute-optimal pretraining scales parameters and tokens equally (~20 tokens/param), and why 2025–2026 inference-heavy deployment intentionally over-trains small models.",
+  "core_hypothesis_zh": "固定预训练计算预算下，此前大模型普遍严重训练不足；将模型参数与高质量训练词元按近 1:1 比例同步扩张（约每参数 20 个 Token）可在同等算力下大幅降低验证损失。",
+  "core_hypothesis_en": "Under a fixed pretraining FLOP budget, earlier LLMs were dramatically under-trained; scaling parameters and tokens roughly equally (~20 tokens/parameter) yields markedly lower loss for identical compute.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "阅读摘要、图 1 幂律包络线以及 70B Chinchilla 击败 280B Gopher 的核心对比表。",
+      "focus_en": "Skim abstract, Figure 1 isoFLOP envelope, and the 70B Chinchilla vs 280B Gopher comparison.",
+      "checkpoint_zh": "解释为什么 70B 参数模型能用同样训练 FLOPs 在下游评测上打赢 4 倍大的 280B 模型？",
+      "checkpoint_en": "Explain why a 70B model outperforms a 4x larger 280B model trained with the exact same compute budget."
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "细读三种拟合方法（固定模型调步数、IsoFLOP 曲线、参数化损失公式 L(N,D)=E + A/N^a + B/D^b）。",
+      "focus_en": "Study the three estimation methods (fixed-model sweeps, IsoFLOP curves, and parametric loss L(N,D) = E + A/N^a + B/D^b).",
+      "checkpoint_zh": "推演公式里不可约熵下界 E、参数瓶颈项与数据瓶颈项，说明固定 FLOPs = 6ND 时的最优分配逻辑。",
+      "checkpoint_en": "Unpack irreducible entropy E alongside N and D terms under the C ≈ 6ND approximation."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "把“训练算力最优”拓展为“训练 + 数十亿次推理总成本最优”，分析 Llama 3 / Qwen 3 等现代小模型超训范式。",
+      "focus_en": "Extend training-compute optimality to total lifecycle (training + billions of inference calls) economics seen in modern 3B–8B SLMs.",
+      "checkpoint_zh": "列出 Chinchilla 忽略的两大现实因素：推理部署总成本与高质量网页语料的枯竭上限。",
+      "checkpoint_en": "Identify two real-world variables omitted by Chinchilla: total inference serving cost and finite high-quality web data."
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p02-a1",
+      "question_zh": "Chinchilla 假定每个训练 Token 都是独立新样本；当数据重复训练 4 轮（multi-epoch）或混入合成数据时，缩放指数会发生什么漂移？",
+      "question_en": "Chinchilla assumes unique tokens per step. How do scaling exponents shift under multi-epoch repetition or synthetic data?",
+      "what_to_check_zh": "核查数据质量衰减与重复 epoch 的边际收益递减规律。",
+      "what_to_check_en": "Check diminishing returns of repeated epochs and synthetic data diversity limits."
+    },
+    {
+      "id": "p02-a2",
+      "question_zh": "如果你的垂直小模型训完后要被 5 万名用户每天调用 20 次，你会按 20 Token/参数训一个 14B，还是按 150 Token/参数超训一个 3B？",
+      "question_en": "If your domain model will serve 50k users at 20 calls/day, do you train a 14B at 20 tok/param or over-train a 3B at 150 tok/param?",
+      "what_to_check_zh": "核算训练一次性算力与 12 个月推理 GPU 成本的盈亏平衡点。",
+      "what_to_check_en": "Compute the breakeven between one-time training FLOPs and 12 months of serving GPU spend."
+    },
+    {
+      "id": "p02-a3",
+      "question_zh": "小规模实验拟合出的 IsoFLOP 曲线，在跨 3 个数量级外推到超大模型时最容易在哪些超参（如学习率调度、批大小）上失真？",
+      "question_en": "When extrapolating small-scale IsoFLOP curves across 3 orders of magnitude, which hyperparameters (LR schedule, batch size) distort predictions most?",
+      "what_to_check_zh": "检查余弦衰减周期与模型规模耦合导致的拟合偏差。",
+      "what_to_check_en": "Inspect coupling between cosine decay horizon and compute-budget scaling."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "参照 stanford-cs336/assignment3-scaling，在 5 个微小预算点（1M–20M 参数）上跑完迷你 IsoFLOP 曲线，亲手拟合出最优参数-数据配比并在图表里核验预测误差。",
+    "single_gpu_repro_en": "Following stanford-cs336/assignment3-scaling, sweep 5 tiny compute budgets (1M–20M params) to plot mini IsoFLOP parabolas and fit your own scaling law curve.",
+    "opc_product_takeaway_zh": "理解“超训小模型在推理端更省钱更快”的规律，帮你在产品架构里果断把高频任务下沉到 1.5B–8B 精调/开源模型，守住 55%+ 毛利率。",
+    "opc_product_takeaway_en": "Recognizing why over-trained 1.5B–8B models dominate inference economics helps you route high-volume OPC tasks off expensive frontier APIs to defend 55%+ margin."
+  },
+  "green_companion_repos": [
+    {
+      "source": "stanford-cs336/assignment3-scaling",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment3-scaling",
+      "adaptation_note": "MIT-licensed scaling-law empirical fitting assignment."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "Training Compute-Optimal Large Language Models (arXiv:2203.15556)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "summary": "2022 paper establishing compute-optimal parameter-to-token scaling laws.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "2022 年确立参数与词元算力最优缩放配比的经典论文外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "论文拆解：《Chinchilla Scaling Laws》（算力最优缩放与推理经济分水岭）",
+  "summary": "拆解为什么参数量与训练数据量应等比例扩大（约 20 Token/参数），以及 2025–2026 推理密集时代为何故意“超额训练小模型”（100–200+ Token/参数）。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "Hoffmann et al. (2022), DeepMind",
+    "year": 2022,
+    "arxiv_url": "https://arxiv.org/abs/2203.15556"
+  },
+  "socratic_questions": [
+    "Chinchilla 假定每个训练 Token 都是独立新样本；当数据重复训练 4 轮（multi-epoch）或混入合成数据时，缩放指数会发生什么漂移？",
+    "如果你的垂直小模型训完后要被 5 万名用户每天调用 20 次，你会按 20 Token/参数训一个 14B，还是按 150 Token/参数超训一个 3B？",
+    "小规模实验拟合出的 IsoFLOP 曲线，在跨 3 个数量级外推到超大模型时最容易在哪些超参（如学习率调度、批大小）上失真？"
+  ],
+  "socratic_questions_en": [
+    "Chinchilla assumes unique tokens per step. How do scaling exponents shift under multi-epoch repetition or synthetic data?",
+    "If your domain model will serve 50k users at 20 calls/day, do you train a 14B at 20 tok/param or over-train a 3B at 150 tok/param?",
+    "When extrapolating small-scale IsoFLOP curves across 3 orders of magnitude, which hyperparameters (LR schedule, batch size) distort predictions most?"
+  ]
+}

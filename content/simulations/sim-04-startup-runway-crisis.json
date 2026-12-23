@@ -1,0 +1,414 @@
+{
+  "id": "sim-04-startup-runway-crisis",
+  "type": "simulation",
+  "pillar_type": "cross_disciplinary",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "player_count": "2-4",
+  "duration_minutes": 45,
+  "title_zh": "ArkheSim 04：创业跑道断链危机（研发、增长、算力与止损权衡）",
+  "title_en": "ArkheSim 04: Startup Runway Crisis (R&D, Growth, Token Margin & Stop-Loss Game)",
+  "summary_zh": "2–4 支 AI 创业团队手握 12 个月有限跑道资金，在外部模型涨价/降价冲击、客户流失与大客诱惑并存的 8 个季度里，做研发、营销、降本与止损决策，活到盈利者胜。",
+  "summary_en": "2 to 4 AI startup teams manage 12 months of runway across 8 quarters facing noisy demand shocks, API cost swings, churn, and stop-loss choices; highest sustainable profit wins.",
+  "briefing_zh": "每支团队开局拥有 120 万虚拟创业现金、15 位月付种子客户（ARPU 1,000，当前 API 变动成本占 45%）与每月 14 万固定人力开销。每轮代表 1 个季度（3 个月），你必须把有限资源分配在 4 个动作：核心产品研发（提留存）、市场增长投放（拉新客）、AI 路由与 Eval 工程（降变动成本）、或主动收缩止损。连续 2 季度现金为负即破产退场。第 1 局故意隐藏 2 条市场突变与负毛利放大规则。",
+  "briefing_en": "Each team begins with 1,200k virtual cash, 15 paying clients (1k/month ARPU, 45% variable API COGS), and 140k/month fixed burn. Across 8 quarterly turns, allocate capital across Product R&D (lifts retention), Growth Spend (adds users), Eval & Routing Infra (cuts token COGS), or Controlled Contraction. Two consecutive negative-cash quarters mean bankruptcy. Two macro-shock and negative-margin dynamics stay hidden in Game 1.",
+  "parameters": [
+    {
+      "key": "starting_cash_k",
+      "label_zh": "初始现金（千元）",
+      "label_en": "Starting Cash (k)",
+      "default_value": 1200,
+      "min": 600,
+      "max": 2400,
+      "unit": "k",
+      "description_zh": "开局银行可用现金总额。",
+      "description_en": "Opening bank cash reserve in thousands."
+    },
+    {
+      "key": "monthly_fixed_burn_k",
+      "label_zh": "基础月固定开销（千元）",
+      "label_en": "Base Monthly Fixed Burn (k)",
+      "default_value": 140,
+      "min": 80,
+      "max": 250,
+      "unit": "k/mo",
+      "description_zh": "团队薪酬与基础房租云开销。",
+      "description_en": "Monthly payroll and baseline overhead."
+    },
+    {
+      "key": "initial_token_cogs_pct",
+      "label_zh": "初始 AI 算力成本占比 (%)",
+      "label_en": "Initial AI Token COGS (%)",
+      "default_value": 45,
+      "min": 20,
+      "max": 75,
+      "unit": "%",
+      "description_zh": "未做路由与缓存前 API 费用占营收百分比。",
+      "description_en": "Starting inference token COGS as a percentage of revenue."
+    },
+    {
+      "key": "initial_quarterly_churn_pct",
+      "label_zh": "初始季度客户流失率 (%)",
+      "label_en": "Initial Quarterly Churn (%)",
+      "default_value": 18,
+      "min": 5,
+      "max": 35,
+      "unit": "%",
+      "description_zh": "产品未达 PMF 前每季度流失老客比例。",
+      "description_en": "Fraction of customers churning each quarter prior to PMF improvements."
+    },
+    {
+      "key": "total_quarters",
+      "label_zh": "模拟总季度数",
+      "label_en": "Simulated Quarters",
+      "default_value": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "quarters",
+      "description_zh": "两年共 8 季度的完整创业周期。",
+      "description_en": "Full 2-year horizon spanning 8 quarterly turns."
+    }
+  ],
+  "rounds": [
+    {
+      "phase": "game_1_blind_play",
+      "title_zh": "第 1 局：信息留白限时博弈（隐藏 2 条系统规则）",
+      "title_en": "Game 1: Timed Play With 2 Hidden Rules",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "budget_rd_k",
+          "label_zh": "本季产品与留存研发投入（千元）",
+          "label_en": "Quarterly Product/Retention R&D (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            300
+          ],
+          "cost_formula": "lowers quarterly churn when >= 80k"
+        },
+        {
+          "action_id": "budget_growth_k",
+          "label_zh": "本季获客营销投放（千元）",
+          "label_en": "Quarterly Growth Spend (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            400
+          ],
+          "cost_formula": "adds new clients = floor(budget_growth_k / effective_cac_k)"
+        },
+        {
+          "action_id": "budget_eval_routing_k",
+          "label_zh": "本季 Eval 与模型路由降本投入（千元）",
+          "label_en": "Quarterly Eval & Routing Engineering (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            200
+          ],
+          "cost_formula": "reduces token_cogs_pct toward 20% floor"
+        },
+        {
+          "action_id": "trigger_stoploss_trim",
+          "label_zh": "触发止损瘦身（固定月烧钱降 30%，本季零扩张）",
+          "label_en": "Trigger Stop-Loss Trim (cuts fixed burn 30%, pauses expansion)",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "monthly_fixed_burn_k *= 0.70"
+        }
+      ]
+    },
+    {
+      "phase": "socratic_debrief_and_reveal",
+      "title_zh": "苏格拉底复盘与隐藏规则揭晓",
+      "title_en": "Socratic Debrief & Hidden-Rule Reveal",
+      "round_seconds": 900,
+      "actions": []
+    },
+    {
+      "phase": "game_2_strategy_replay",
+      "title_zh": "第 2 局：全规则公开策略重赛",
+      "title_en": "Game 2: Full-Rule Strategy Replay",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "budget_rd_k",
+          "label_zh": "本季产品与留存研发投入（千元）",
+          "label_en": "Quarterly Product/Retention R&D (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            300
+          ],
+          "cost_formula": "lowers quarterly churn when >= 80k"
+        },
+        {
+          "action_id": "budget_growth_k",
+          "label_zh": "本季获客营销投放（千元）",
+          "label_en": "Quarterly Growth Spend (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            400
+          ],
+          "cost_formula": "adds new clients = floor(budget_growth_k / effective_cac_k)"
+        },
+        {
+          "action_id": "budget_eval_routing_k",
+          "label_zh": "本季 Eval 与模型路由降本投入（千元）",
+          "label_en": "Quarterly Eval & Routing Engineering (k)",
+          "input_type": "integer",
+          "range": [
+            0,
+            200
+          ],
+          "cost_formula": "reduces token_cogs_pct toward 20% floor"
+        },
+        {
+          "action_id": "trigger_stoploss_trim",
+          "label_zh": "触发止损瘦身（固定月烧钱降 30%，本季零扩张）",
+          "label_en": "Trigger Stop-Loss Trim (cuts fixed burn 30%, pauses expansion)",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "monthly_fixed_burn_k *= 0.70"
+        }
+      ]
+    }
+  ],
+  "outcome_formulas": {
+    "effective_cac_k": "effective_cac_k = 4.5 * (1 + budget_growth_k / 250)",
+    "quarterly_revenue_k": "rev_q = active_clients * 3.0 * (1 - shock_discount)",
+    "quarterly_gross_profit_k": "gp_q = rev_q * (1 - token_cogs_pct / 100)",
+    "quarterly_cash_delta_k": "delta_cash_q = gp_q - (3 * monthly_fixed_burn_k) - budget_rd_k - budget_growth_k - budget_eval_routing_k",
+    "ending_clients": "clients_next = floor(active_clients * (1 - churn_pct / 100)) + floor(budget_growth_k / effective_cac_k)",
+    "final_score": "score = cash_q8 + 12 * max(0, gp_q8 - 3 * monthly_fixed_burn_k) if survived else -9999"
+  },
+  "hidden_rules": [
+    "隐藏规则 1：第 4 季度原生大模型免费冲击 + 推理链膨胀 (at Q4: if cumulative_rd_k < 240 then churn_pct += 14; if cumulative_eval_routing_k < 120 then token_cogs_pct += 22)",
+    "隐藏规则 2：渠道边际 CAC 递减墙与 6 个月跑道预警线 (CAC rises quadratically above 200k/quarter growth spend; when runway < 6 months enterprise renewal rate drops 20%)"
+  ],
+  "socratic_debrief_questions": [
+    {
+      "zh": "第 1 局里，哪支团队在第 3 季度营收最高，却在第 5 季度率先现金归零？是哪两条财务公式反噬了他们？",
+      "en": "Which team led revenue in Quarter 3 yet ran out of cash first in Quarter 5? Which two formulas turned growth into burn?"
+    },
+    {
+      "zh": "为什么在客户季度流失率还高达 18% 时就猛砸营销费，在数学上等价于往漏桶里注水？",
+      "en": "Why does heavy marketing spend at 18% quarterly churn mathematically equal pouring water into a leaky bucket?"
+    },
+    {
+      "zh": "面对第 4 季度外部模型冲击，研发深工作流（控流失）与投入 Eval 路由（控毛利）谁先谁后？",
+      "en": "Preparing for Quarter 4's native shock, how do you sequence workflow R&D (retention) and eval routing (margin)?"
+    },
+    {
+      "zh": "如果把你在第 1 局踩过的坑写成 3 条进驻 ArkheOS 的硬止损规则，具体数值红线你会怎么设？",
+      "en": "Translating your Game 1 mistakes into 3 ArkheOS hard stop-loss rules, what exact numeric thresholds do you set?"
+    }
+  ],
+  "replay_challenge_zh": "第 2 局重赛任务：前 3 季先把季度流失压到 8% 以下、Token COGS 压到 25% 以下，严守现金跑道始终高于 6 个月，第 6 季起再稳步放量实现单季盈利打平。",
+  "replay_challenge_en": "Game 2 Replay Challenge: push quarterly churn below 8% and token COGS below 25% in Q1–Q3, keep runway above 6 months at all times, then scale cleanly to quarterly profitability by Q6.",
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheSim Complex-Systems Lab",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original MIT-licensed complex-systems micro-simulation parameters, formulas, and debrief questions."
+  },
+  "external_further_reading": [
+    {
+      "source": "Synthesis Complex-Systems Pedagogy Reference",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.synthesis.com/tutor",
+      "summary": "Proprietary simulation loop reference; all ArkheSim rules, math, and debriefs are 100% original MIT.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有模拟教学法参考，仅借鉴未知规则、限时博弈、苏格拉底复盘与重赛闭环，全部机制为 MIT 原创。"
+    },
+    {
+      "source": "CORE Econ: The Economy 2.0 (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://books.core-econ.org/the-economy/index.html",
+      "summary": "CC BY-NC-ND modern economics text on strategic games and equilibrium; external reading only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-ND 现代经济学线上读本，涵盖博弈互动与市场均衡，严禁复制仅作外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "ArkheSim 04：创业跑道断链危机（研发、增长、算力与止损权衡）",
+  "summary": "2–4 支 AI 创业团队手握 12 个月有限跑道资金，在外部模型涨价/降价冲击、客户流失与大客诱惑并存的 8 个季度里，做研发、营销、降本与止损决策，活到盈利者胜。",
+  "practice_only": true,
+  "min_players": 2,
+  "max_players": 4,
+  "hidden_rule_specs": [
+    {
+      "rule_id": "HR-04A",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 1：第 4 季度原生大模型免费冲击 + 推理链膨胀",
+      "title_en": "Hidden Rule 1: Quarter-4 Native Model Shock & CoT Token Inflation",
+      "mechanic_formula": "at Q4: if cumulative_rd_k < 240 then churn_pct += 14; if cumulative_eval_routing_k < 120 then token_cogs_pct += 22",
+      "real_world_lesson_zh": "第 4 季度行业巨头发布原生免费功能且新推理模型拉长思考链。前期只顾买量冲规模、没投入产品深工作流和路由降本的团队，会在第 4 季度同时遭遇流失暴涨和 Token 毛利倒挂。",
+      "real_world_lesson_en": "In Quarter 4, a frontier native update plus longer reasoning chains hits. Teams that bought growth without investing in workflow R&D and routing suffer simultaneous churn spikes and margin collapse."
+    },
+    {
+      "rule_id": "HR-04B",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 2：渠道边际 CAC 递减墙与 6 个月跑道预警线",
+      "title_en": "Hidden Rule 2: Nonlinear CAC Saturation Wall & 6-Month Runway Cliff",
+      "mechanic_formula": "CAC rises quadratically above 200k/quarter growth spend; when runway < 6 months enterprise renewal rate drops 20%",
+      "real_world_lesson_zh": "单季盲目猛砸营销费会让单客 CAC 翻倍（越砸越亏），且一旦账上现金跑道跌破 6 个月，大客户担心你倒闭而暂缓续约，形成加速失血螺旋。早于第 5 季触发止损瘦身反而能绝地翻盘。",
+      "real_world_lesson_en": "Overspending on growth past 200k/quarter spikes CAC non-linearly, and dropping below 6 months of runway scares B2B clients out of renewing. Proactive stop-loss trimming preserves survival."
+    }
+  ],
+  "hidden_rules_en": [
+    "Hidden Rule 1: Quarter-4 Native Model Shock & CoT Token Inflation (at Q4: if cumulative_rd_k < 240 then churn_pct += 14; if cumulative_eval_routing_k < 120 then token_cogs_pct += 22)",
+    "Hidden Rule 2: Nonlinear CAC Saturation Wall & 6-Month Runway Cliff (CAC rises quadratically above 200k/quarter growth spend; when runway < 6 months enterprise renewal rate drops 20%)"
+  ],
+  "visible_rules": [
+    "初始现金（千元）: default=1200 k (600..2400)",
+    "基础月固定开销（千元）: default=140 k/mo (80..250)",
+    "初始 AI 算力成本占比 (%): default=45 % (20..75)",
+    "初始季度客户流失率 (%): default=18 % (5..35)",
+    "模拟总季度数: default=8 quarters (6..12)"
+  ],
+  "visible_rules_en": [
+    "Starting Cash (k): default=1200 k (600..2400)",
+    "Base Monthly Fixed Burn (k): default=140 k/mo (80..250)",
+    "Initial AI Token COGS (%): default=45 % (20..75)",
+    "Initial Quarterly Churn (%): default=18 % (5..35)",
+    "Simulated Quarters: default=8 quarters (6..12)"
+  ],
+  "round_config": {
+    "round_seconds": 90,
+    "actions": [
+      {
+        "action_id": "budget_rd_k",
+        "label_zh": "本季产品与留存研发投入（千元）",
+        "label_en": "Quarterly Product/Retention R&D (k)",
+        "input_type": "integer",
+        "range": [
+          0,
+          300
+        ],
+        "cost_formula": "lowers quarterly churn when >= 80k"
+      },
+      {
+        "action_id": "budget_growth_k",
+        "label_zh": "本季获客营销投放（千元）",
+        "label_en": "Quarterly Growth Spend (k)",
+        "input_type": "integer",
+        "range": [
+          0,
+          400
+        ],
+        "cost_formula": "adds new clients = floor(budget_growth_k / effective_cac_k)"
+      },
+      {
+        "action_id": "budget_eval_routing_k",
+        "label_zh": "本季 Eval 与模型路由降本投入（千元）",
+        "label_en": "Quarterly Eval & Routing Engineering (k)",
+        "input_type": "integer",
+        "range": [
+          0,
+          200
+        ],
+        "cost_formula": "reduces token_cogs_pct toward 20% floor"
+      },
+      {
+        "action_id": "trigger_stoploss_trim",
+        "label_zh": "触发止损瘦身（固定月烧钱降 30%，本季零扩张）",
+        "label_en": "Trigger Stop-Loss Trim (cuts fixed burn 30%, pauses expansion)",
+        "input_type": "boolean",
+        "range": [
+          0,
+          1
+        ],
+        "cost_formula": "monthly_fixed_burn_k *= 0.70"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "key": "starting_cash_k",
+      "label_zh": "初始现金（千元）",
+      "label_en": "Starting Cash (k)",
+      "default_value": 1200,
+      "min": 600,
+      "max": 2400,
+      "unit": "k",
+      "description_zh": "开局银行可用现金总额。",
+      "description_en": "Opening bank cash reserve in thousands."
+    },
+    {
+      "key": "monthly_fixed_burn_k",
+      "label_zh": "基础月固定开销（千元）",
+      "label_en": "Base Monthly Fixed Burn (k)",
+      "default_value": 140,
+      "min": 80,
+      "max": 250,
+      "unit": "k/mo",
+      "description_zh": "团队薪酬与基础房租云开销。",
+      "description_en": "Monthly payroll and baseline overhead."
+    },
+    {
+      "key": "initial_token_cogs_pct",
+      "label_zh": "初始 AI 算力成本占比 (%)",
+      "label_en": "Initial AI Token COGS (%)",
+      "default_value": 45,
+      "min": 20,
+      "max": 75,
+      "unit": "%",
+      "description_zh": "未做路由与缓存前 API 费用占营收百分比。",
+      "description_en": "Starting inference token COGS as a percentage of revenue."
+    },
+    {
+      "key": "initial_quarterly_churn_pct",
+      "label_zh": "初始季度客户流失率 (%)",
+      "label_en": "Initial Quarterly Churn (%)",
+      "default_value": 18,
+      "min": 5,
+      "max": 35,
+      "unit": "%",
+      "description_zh": "产品未达 PMF 前每季度流失老客比例。",
+      "description_en": "Fraction of customers churning each quarter prior to PMF improvements."
+    },
+    {
+      "key": "total_quarters",
+      "label_zh": "模拟总季度数",
+      "label_en": "Simulated Quarters",
+      "default_value": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "quarters",
+      "description_zh": "两年共 8 季度的完整创业周期。",
+      "description_en": "Full 2-year horizon spanning 8 quarterly turns."
+    }
+  ],
+  "debrief_questions": [
+    "第 1 局里，哪支团队在第 3 季度营收最高，却在第 5 季度率先现金归零？是哪两条财务公式反噬了他们？",
+    "为什么在客户季度流失率还高达 18% 时就猛砸营销费，在数学上等价于往漏桶里注水？",
+    "面对第 4 季度外部模型冲击，研发深工作流（控流失）与投入 Eval 路由（控毛利）谁先谁后？",
+    "如果把你在第 1 局踩过的坑写成 3 条进驻 ArkheOS 的硬止损规则，具体数值红线你会怎么设？"
+  ],
+  "debrief_questions_en": [
+    "Which team led revenue in Quarter 3 yet ran out of cash first in Quarter 5? Which two formulas turned growth into burn?",
+    "Why does heavy marketing spend at 18% quarterly churn mathematically equal pouring water into a leaky bucket?",
+    "Preparing for Quarter 4's native shock, how do you sequence workflow R&D (retention) and eval routing (margin)?",
+    "Translating your Game 1 mistakes into 3 ArkheOS hard stop-loss rules, what exact numeric thresholds do you set?"
+  ]
+}

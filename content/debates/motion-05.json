@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-05",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "recommended_formats": [
+    "british_parliamentary",
+    "lincoln_douglas"
+  ],
+  "title_zh": "开源大模型权重总体上让世界更安全还是更危险？",
+  "title_en": "Do Open-Weights Frontier Models Make the World Safer or More Dangerous Overall?",
+  "motion_zh": "本方主张：在配套透明评测与关键高危领域红队门禁的前提下，持续开放大模型权重总体上让技术生态与社会更安全。",
+  "motion_en": "This House believes open-weights language models, paired with transparent safety evals and bio/cyber red-team gates, make society safer overall than closed monopolies.",
+  "context_zh": "2025–2026 开源权重（如 DeepSeek、Qwen、Llama 生态）能力直逼闭源旗舰，引发全球关于安全审视权、去中心化防御与不可逆滥用风险的核心博弈。",
+  "context_en": "As open weights approach closed frontier capability, global debate intensifies over public auditability and decentralized defense versus irreversible dual-use misuse.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "开放权重允许数万名独立安全研究者、高校和监管机构检查机械可解释性、审计偏见与复现漏洞，消除“少数私企黑盒自查”的单点失灵。",
+      "en": "Open weights let thousands of independent researchers audit mechanistic behavior, bias, and vulnerabilities instead of trusting a few closed vendors to grade themselves."
+    },
+    {
+      "zh": "网络安全、医院与中小企业需要本地离线部署高能力模型做代码修补与防欺诈，闭源垄断会让中小防守方裸奔。",
+      "en": "Hospitals, schools, and indie maintainers need local private models for defensive patching; closed monopolies leave smaller defenders exposed."
+    },
+    {
+      "zh": "密码学与 Linux 内核 30 年历史表明，经得起全球公开审视的系统比藏匿式安全（Security through Obscurity）更坚固。",
+      "en": "Decades of open cryptography and Linux kernel history show public scrutiny outlasts security through obscurity."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "权重一旦公开发布就永远无法撤回或热修补，恶意行为者只需几百美元微调即可剥离安全护栏，边际防御跟不上低成本规模化滥用。",
+      "en": "Once published, weights can never be patched or recalled; low-cost fine-tuning strips refusal layers permanently for mass misuse."
+    },
+    {
+      "zh": "闭源 API 可在服务器端实时检测异常批量调用、阻断攻击链并随新威胁更新策略，这是离线本地权重根本做不到的。",
+      "en": "Hosted APIs support real-time abuse monitoring, rate limits, and rapid server-side patching impossible for downloaded weights."
+    },
+    {
+      "zh": "当模型能力越过自主网络漏洞利用或生物设计门槛时，传统软件开源类比将因高危非对称破坏力而失效。",
+      "en": "Once capability crosses autonomous cyber-exploit or bio-design thresholds, classic software analogies fail under asymmetric catastrophic risk."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，给出“不可撤回性 + 廉价去对齐微调”或“去中心化独立安全审计”最尖锐的一条论证。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either irreversible fine-tune unalignment or independent public security auditing.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果某开源权重被证实能把零日漏洞编写门槛降低 10 倍，开源支持者具体准备如何阻止已下载的权重被滥用？",
+      "question_en": "If a released checkpoint cuts zero-day exploit authoring by 10x, what concrete mechanism stops downloaded copies from abuse?",
+      "weak_answer_trap_zh": "循环论证“开源本来就更安全”或仅靠协议纸面声明禁止恶用。",
+      "weak_answer_trap_en": "Relying on circular slogans or non-binding acceptable-use text inside a LICENSE file."
+    },
+    {
+      "question_zh": "在全闭源世界里，如果全球仅剩 2 家巨头掌控顶级智能且拒绝接受独立第三方白盒审计，公众如何核查模型有没有隐性偏见或审查？",
+      "question_en": "In a fully closed world run by two labs blocking white-box audits, how can society verify hidden bias or systemic failure?",
+      "weak_answer_trap_zh": "无条件信任巨头自我监管声明。",
+      "weak_answer_trap_en": "Assuming private corporate self-regulation guarantees public accountability."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-09",
+    "YC-03",
+    "YC-10"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "开源大模型权重总体上让世界更安全还是更危险？",
+  "debate_subtype": "motion",
+  "debate_format": "british_parliamentary",
+  "summary": "2025–2026 开源权重（如 DeepSeek、Qwen、Llama 生态）能力直逼闭源旗舰，引发全球关于安全审视权、去中心化防御与不可逆滥用风险的核心博弈。",
+  "summary_zh": "2025–2026 开源权重（如 DeepSeek、Qwen、Llama 生态）能力直逼闭源旗舰，引发全球关于安全审视权、去中心化防御与不可逆滥用风险的核心博弈。",
+  "summary_en": "As open weights approach closed frontier capability, global debate intensifies over public auditability and decentralized defense versus irreversible dual-use misuse.",
+  "motion": "本方主张：在配套透明评测与关键高危领域红队门禁的前提下，持续开放大模型权重总体上让技术生态与社会更安全。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，给出“不可撤回性 + 廉价去对齐微调”或“去中心化独立安全审计”最尖锐的一条论证。",
+    "prompt_en": "Spend 30 seconds steelmanning either irreversible fine-tune unalignment or independent public security auditing."
+  }
+}

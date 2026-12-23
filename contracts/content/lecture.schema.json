@@ -50,6 +50,7 @@
     "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
     "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
     "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "pillar_type": { "$ref": "common.schema.json#/$defs/pillar_type" },
     "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
     "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
     "body_en": { "$ref": "common.schema.json#/$defs/body_en" },

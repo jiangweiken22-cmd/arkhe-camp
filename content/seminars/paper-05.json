@@ -1,0 +1,138 @@
+{
+  "id": "paper-05",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "论文拆解：《DeepSeek-R1 / GRPO》（可验证奖励强化学习 RLVR 与推理涌现）",
+  "title_en": "Paper Teardown: DeepSeek-R1 & GRPO (RLVR and Emergent Test-Time Reasoning)",
+  "paper_citation": "DeepSeek-AI (2025), arXiv:2501.12948",
+  "paper_year": 2025,
+  "arxiv_url": "https://arxiv.org/abs/2501.12948",
+  "summary_zh": "深度拆解 2025–2026 最具变革性的后训练范式：为什么扔掉神经网络 Critic 改用组内相对优势（GRPO）加确定性规则验证器（RLVR），能让模型自主涌现反思与验算能力，以及为何蒸馏到 1.5B–7B 依然惊人有效。",
+  "summary_en": "Unpacks the defining 2025–2026 post-training shift: dropping neural critics for Group Relative Policy Optimization (GRPO) with deterministic verifiers (RLVR), emergent self-checking, and distilling reasoning into 1.5B–7B models.",
+  "core_hypothesis_zh": "无需依赖昂贵的人类过程步骤标注或易被钻空子的神经网络奖励模型，只需在可确定验证的数学、代码与格式规则上运行组内相对策略优化（GRPO），语言模型即可自发学会延长思考、回溯纠错并泛化出强推理链。",
+  "core_hypothesis_en": "Pure reinforcement learning with deterministic outcome verifiers and critic-free Group Relative Policy Optimization (GRPO) spontaneously induces long chain-of-thought reflection and self-correction without human step labels or neural reward models.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "读 R1-Zero 纯 RL 涌现曲线（回复长度与 AIME 准确率同步爬升）以及 R1 冷启动多阶段训练与蒸馏表。",
+      "focus_en": "Inspect the R1-Zero pure-RL emergence plot (length vs AIME accuracy) and the multi-stage R1 + distillation tables.",
+      "checkpoint_zh": "对比 R1-Zero 与 R1：纯 RL 虽然激发出强推理，却带来了哪两个可读性故障，导致团队必须补入少量冷启动 SFT？",
+      "checkpoint_en": "Compare R1-Zero and R1: which two usability flaws in pure RL forced adding a small cold-start SFT stage?"
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "手算 GRPO 组内相对优势公式 A_i = (r_i - mean(r)) / std(r) 与策略比率裁剪、KL 惩罚项。",
+      "focus_en": "Work through GRPO's group-relative advantage A_i = (r_i - mean(r)) / std(r), clipped policy ratio, and KL regularization.",
+      "checkpoint_zh": "假设同一道数学题采样 G=8 条回答，其中 2 条答对（r=1）6 条答错（r=0），请手算出答对组与答错组的标准化优势值 A_i。",
+      "checkpoint_en": "For G=8 rollouts with 2 correct (r=1) and 6 wrong (r=0), compute exact normalized advantages A_i for both groups."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "审计表中的关键反直觉发现：为什么对 7B 小模型直接从头跑 RL，远不如拿大模型推理轨迹蒸馏（SFT）给 7B 效果好？并追踪 2025–2026 DAPO/GSPO 对 GRPO 长度偏差的修补。",
+      "focus_en": "Audit why distilling strong reasoning traces into a 7B model beats running pure RL directly on 7B, and examine 2025–2026 DAPO/GSPO fixes to GRPO length bias.",
+      "checkpoint_zh": "解释全对或全错采样组（std(r)=0）为何导致梯度归零，以及如何通过动态采样过滤修复。",
+      "checkpoint_en": "Explain why all-correct or all-wrong rollout groups (std=0) produce zero gradient and how dynamic filtering fixes it."
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p05-a1",
+      "question_zh": "论文明确报告他们尝试过过程奖励模型（PRM）和蒙特卡洛树搜索（MCTS）但未采用，最核心的两个工程失灵原因是什么？",
+      "question_en": "The paper notes testing Process Reward Models (PRMs) and MCTS before rejecting them. What were the two core failure modes?",
+      "what_to_check_zh": "核查过程步骤难以界定边界以及神经 PRM 在长步 RL 中容易遭 Reward Hacking 的分析。",
+      "what_to_check_en": "Review step-granularity ambiguity and neural PRM reward hacking under prolonged RL."
+    },
+    {
+      "id": "p05-a2",
+      "question_zh": "当任务跳出数学和单元测试，来到商业战略、法律合同或创意写作等没有确定性规则验证器的领域时，RLVR 如何迁移或遇到什么天花板？",
+      "question_en": "Outside math and unit-tested code, where does RLVR hit a wall in strategy, legal drafting, or creative domains lacking deterministic verifiers?",
+      "what_to_check_zh": "分析可执行验证器（代码沙盒、财务勾稽表、JSON 契约）与不可验证开放判断的清晰边界。",
+      "what_to_check_en": "Separate domains amenable to programmatic checks (sandboxes, accounting identities) from open subjective judgment."
+    },
+    {
+      "id": "p05-a3",
+      "question_zh": "“思考越长越准”在推理商业账本里有什么致命反面？当模型在简单加法题上花 800 个思考 Token 时，产品体验和 Token 毛利会发生什么？",
+      "question_en": "What is the commercial downside of 'longer thinking = higher accuracy' when a model burns 800 thinking tokens on simple arithmetic?",
+      "what_to_check_zh": "结合过度思考（Overthinking）延迟与思考预算（Thinking Budget）控制策略分析。",
+      "what_to_check_en": "Evaluate overthinking latency and explicit thinking-budget caps."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "参照 rasbt/reasoning-from-scratch 第 6–7 章与 datawhalechina/agentic-rl-lab，在单张消费级 GPU 上对 0.5B–1.5B 模型写通确定性算术/Countdown 验证器 + 迷你 GRPO 训练环，亲手画出奖励爬升曲线。",
+    "single_gpu_repro_en": "Follow rasbt/reasoning-from-scratch Ch 6–7 and datawhalechina/agentic-rl-lab on one consumer GPU to code a deterministic Countdown/math verifier plus minimal GRPO loop on a 0.5B–1.5B model.",
+    "opc_product_takeaway_zh": "把业务里的确定性核对规则（财报配平、单证合规、代码单测、SQL 执行结果）写成可自动判分的验证器，你就能用开源蒸馏推理小模型加测试时验证（Best-of-N）在低成本下逼近旗舰准确率。",
+    "opc_product_takeaway_en": "Turn business invariants (ledger balance, schema compliance, SQL execution, unit tests) into programmatic verifiers so small distilled models plus verifier-guided Best-of-N rival flagship accuracy at a fraction of API cost."
+  },
+  "green_companion_repos": [
+    {
+      "source": "rasbt/reasoning-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/reasoning-from-scratch",
+      "adaptation_note": "Apache-2.0 from-scratch implementation of deterministic verifiers, inference scaling, GRPO, and distillation."
+    },
+    {
+      "source": "huggingface/open-r1",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/open-r1",
+      "adaptation_note": "Apache-2.0 open reproduction pipeline for DeepSeek-R1 GRPO and synthetic reasoning data."
+    },
+    {
+      "source": "datawhalechina/agentic-rl-lab",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/agentic-rl-lab",
+      "adaptation_note": "Verified Apache-2.0 reproducible experiments for GRPO, DAPO, GSPO, and tool-use RL."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL (arXiv:2501.12948)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "summary": "2025 paper demonstrating GRPO RLVR emergence and distillation into small models.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "展示 GRPO 可验证强化学习涌现与小模型推理蒸馏的 2025 原论文外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "论文拆解：《DeepSeek-R1 / GRPO》（可验证奖励强化学习 RLVR 与推理涌现）",
+  "summary": "深度拆解 2025–2026 最具变革性的后训练范式：为什么扔掉神经网络 Critic 改用组内相对优势（GRPO）加确定性规则验证器（RLVR），能让模型自主涌现反思与验算能力，以及为何蒸馏到 1.5B–7B 依然惊人有效。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "DeepSeek-AI (2025), arXiv:2501.12948",
+    "year": 2025,
+    "arxiv_url": "https://arxiv.org/abs/2501.12948"
+  },
+  "socratic_questions": [
+    "论文明确报告他们尝试过过程奖励模型（PRM）和蒙特卡洛树搜索（MCTS）但未采用，最核心的两个工程失灵原因是什么？",
+    "当任务跳出数学和单元测试，来到商业战略、法律合同或创意写作等没有确定性规则验证器的领域时，RLVR 如何迁移或遇到什么天花板？",
+    "“思考越长越准”在推理商业账本里有什么致命反面？当模型在简单加法题上花 800 个思考 Token 时，产品体验和 Token 毛利会发生什么？"
+  ],
+  "socratic_questions_en": [
+    "The paper notes testing Process Reward Models (PRMs) and MCTS before rejecting them. What were the two core failure modes?",
+    "Outside math and unit-tested code, where does RLVR hit a wall in strategy, legal drafting, or creative domains lacking deterministic verifiers?",
+    "What is the commercial downside of 'longer thinking = higher accuracy' when a model burns 800 thinking tokens on simple arithmetic?"
+  ]
+}

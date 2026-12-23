@@ -1,0 +1,227 @@
+{
+  "id": "knowledge-k1-math-engineering",
+  "code": "K1",
+  "tier_order": 1,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 3,
+  "prerequisites_zh": "高中代数与基础 Python 语法",
+  "prerequisites_en": [
+    "High-school algebra and basic Python syntax"
+  ],
+  "title_zh": "K1 知识课第一阶：数学几何直觉、向量化与实证工程基座",
+  "title_en": "K1 Deep Knowledge Tier 1: Math Intuition, Vectorized Python & Empirical Hygiene",
+  "summary_zh": "为硬核技术与学术路线打牢底座：线性代数几何直觉（einsum/SVD）、多变量梯度、信息论交叉熵与 KL 散度、数值稳定 NumPy 与可复现实验工程。",
+  "summary_en": "Builds the rigorous foundation for technical learners: matrix geometry (einsum/SVD), Jacobians, cross-entropy and KL divergence, stable NumPy, and reproducible experiment kits.",
+  "syllabus_units": [
+    {
+      "unit_id": "K1-U1",
+      "hours": 4,
+      "title_zh": "线性代数几何直觉：投影、einsum 与低秩 SVD",
+      "title_en": "Geometric Linear Algebra: Projections, einsum & Low-Rank SVD",
+      "outcome_zh": "用矩阵乘法与 SVD 亲手压缩图像并理解 LoRA 低秩更新直觉。",
+      "outcome_en": "Implement image SVD compression and connect low-rank matrices directly to LoRA intuition."
+    },
+    {
+      "unit_id": "K1-U2",
+      "hours": 4,
+      "title_zh": "多变量微积分、雅可比与数值梯度核验",
+      "title_en": "Multivariable Gradients, Jacobians & Finite-Difference Checks",
+      "outcome_zh": "手写有限差分梯度校验器，学会验证任意解析梯度推导误差 <1e-6。",
+      "outcome_en": "Write a finite-difference checker verifying analytic gradients within 1e-6 tolerance."
+    },
+    {
+      "unit_id": "K1-U3",
+      "hours": 4,
+      "title_zh": "概率论、数值稳定 Log-Sum-Exp、交叉熵与 KL 散度",
+      "title_en": "Probability, Stable Log-Sum-Exp, Cross-Entropy & KL Divergence",
+      "outcome_zh": "手写防溢出的 Softmax 与交叉熵，直观理解语言模型困惑度（Perplexity）与 KL 惩罚。",
+      "outcome_en": "Implement overflow-safe Softmax and cross-entropy linking perplexity to RL KL penalties."
+    },
+    {
+      "unit_id": "K1-U4",
+      "hours": 4,
+      "title_zh": "PyTorch 步长广播、Git 协作与确定性实验追踪",
+      "title_en": "PyTorch Strides, Broadcasting & Reproducible Experiment Runs",
+      "outcome_zh": "掌握零拷贝视图与广播规则，搭建带随机种子锁定和指标日志的实验脚手架。",
+      "outcome_en": "Master tensor strides/broadcasting and build a deterministic seeded experiment runner."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "numpy-tensor-ops",
+      "title_zh": "纯 NumPy 数值稳定张量核心算子库",
+      "title_en": "Pure-NumPy Numerically Stable Tensor Ops",
+      "scope_zh": "用纯 NumPy 实现批量矩阵乘、数值稳定 Softmax（log-sum-exp）、交叉熵损失与余弦检索，逐项对齐 PyTorch 输出。",
+      "scope_en": "Implement batched matmul, stable log-sum-exp Softmax, cross-entropy, and cosine retrieval in pure NumPy verified against PyTorch.",
+      "verifiable_pass_criteria_zh": "所有单元测试通过且与 torch.nn.functional 绝对误差 <1e-6，极端大值输入无 NaN/Inf。",
+      "verifiable_pass_criteria_en": "All pytest checks pass within 1e-6 of torch.nn.functional with zero NaN/Inf on large logits.",
+      "automated_check_command": "pytest tests/test_numpy_tensor_ops.py"
+    },
+    {
+      "repo_template_name": "repro-lab-kit",
+      "title_zh": "确定性实验日志与配置脚手架",
+      "title_en": "Deterministic Seed & Config Experiment Kit",
+      "scope_zh": "实现支持 YAML 配置、Git commit 哈希记录、固定随机种子与 JSONL 指标绘图的轻量化 CLI 实验器。",
+      "scope_en": "Build a clean CLI experiment runner logging config YAML, git SHA, fixed seeds, and JSONL metrics.",
+      "verifiable_pass_criteria_zh": "相同配置连续运行两次产出的最终指标完全逐位一致。",
+      "verifiable_pass_criteria_en": "Two consecutive runs with the same seed produce bitwise-identical final loss curves.",
+      "automated_check_command": "pytest tests/test_reproducibility.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "microsoft/Data-Science-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/Data-Science-For-Beginners",
+      "adaptation_note": "MIT statistics and empirical data lifecycle fundamentals."
+    },
+    {
+      "source": "datawhalechina/hugging-infra (Part 00-01)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/hugging-infra",
+      "adaptation_note": "Verified Dual-GREEN (CC BY 4.0 prose + Apache-2.0 code) prerequisites and PyTorch tensor internals."
+    },
+    {
+      "source": "mlabonne/llm-course (Part 1)",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/mlabonne/llm-course",
+      "adaptation_note": "Apache-2.0 math and Python fundamentals roadmap."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Datawhale Math for AI & Pumpkin Book (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/pumpkin-book",
+      "summary": "CC BY-NC-SA ML math derivation companion; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 开源机器学习数学公式推导笔记，仅作非商用外链阅读。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "为后续商业量化分析与置信区间评估提供严谨数学算力底座。",
+    "arkheos_hook_en": "Supplies statistical rigor for quantitative business modeling in ArkheOS.",
+    "arkhecoplay_hook_zh": "可将矩阵变换或梯度下降可视化做成一个交互教学微应用上架 Coplay。",
+    "arkhecoplay_hook_en": "Turn geometric linear-algebra demos into interactive Coplay sandboxes.",
+    "community_pr_track_zh": "通过单元测试的 NumPy 算子教学扩展可按 MIT 提交至 community/tiny-labs/。",
+    "community_pr_track_en": "Tested NumPy teaching exercises merge cleanly into community/tiny-labs/ under MIT."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K1",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K1 知识课第一阶：数学几何直觉、向量化与实证工程基座",
+  "summary": "为硬核技术与学术路线打牢底座：线性代数几何直觉（einsum/SVD）、多变量梯度、信息论交叉熵与 KL 散度、数值稳定 NumPy 与可复现实验工程。",
+  "tier": 1,
+  "prerequisites": [
+    "高中代数与基础 Python 语法"
+  ],
+  "prerequisites_summary_zh": "高中代数与基础 Python 语法",
+  "prerequisites_summary_en": "High-school algebra and basic Python syntax",
+  "modules": [
+    {
+      "unit_id": "K1-U1",
+      "hours": 4,
+      "title_zh": "线性代数几何直觉：投影、einsum 与低秩 SVD",
+      "title_en": "Geometric Linear Algebra: Projections, einsum & Low-Rank SVD",
+      "outcome_zh": "用矩阵乘法与 SVD 亲手压缩图像并理解 LoRA 低秩更新直觉。",
+      "outcome_en": "Implement image SVD compression and connect low-rank matrices directly to LoRA intuition."
+    },
+    {
+      "unit_id": "K1-U2",
+      "hours": 4,
+      "title_zh": "多变量微积分、雅可比与数值梯度核验",
+      "title_en": "Multivariable Gradients, Jacobians & Finite-Difference Checks",
+      "outcome_zh": "手写有限差分梯度校验器，学会验证任意解析梯度推导误差 <1e-6。",
+      "outcome_en": "Write a finite-difference checker verifying analytic gradients within 1e-6 tolerance."
+    },
+    {
+      "unit_id": "K1-U3",
+      "hours": 4,
+      "title_zh": "概率论、数值稳定 Log-Sum-Exp、交叉熵与 KL 散度",
+      "title_en": "Probability, Stable Log-Sum-Exp, Cross-Entropy & KL Divergence",
+      "outcome_zh": "手写防溢出的 Softmax 与交叉熵，直观理解语言模型困惑度（Perplexity）与 KL 惩罚。",
+      "outcome_en": "Implement overflow-safe Softmax and cross-entropy linking perplexity to RL KL penalties."
+    },
+    {
+      "unit_id": "K1-U4",
+      "hours": 4,
+      "title_zh": "PyTorch 步长广播、Git 协作与确定性实验追踪",
+      "title_en": "PyTorch Strides, Broadcasting & Reproducible Experiment Runs",
+      "outcome_zh": "掌握零拷贝视图与广播规则，搭建带随机种子锁定和指标日志的实验脚手架。",
+      "outcome_en": "Master tensor strides/broadcasting and build a deterministic seeded experiment runner."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "numpy-tensor-ops",
+      "title_zh": "纯 NumPy 数值稳定张量核心算子库",
+      "title_en": "Pure-NumPy Numerically Stable Tensor Ops",
+      "scope_zh": "用纯 NumPy 实现批量矩阵乘、数值稳定 Softmax（log-sum-exp）、交叉熵损失与余弦检索，逐项对齐 PyTorch 输出。",
+      "scope_en": "Implement batched matmul, stable log-sum-exp Softmax, cross-entropy, and cosine retrieval in pure NumPy verified against PyTorch.",
+      "verifiable_pass_criteria_zh": "所有单元测试通过且与 torch.nn.functional 绝对误差 <1e-6，极端大值输入无 NaN/Inf。",
+      "verifiable_pass_criteria_en": "All pytest checks pass within 1e-6 of torch.nn.functional with zero NaN/Inf on large logits.",
+      "automated_check_command": "pytest tests/test_numpy_tensor_ops.py"
+    },
+    {
+      "repo_template_name": "repro-lab-kit",
+      "title_zh": "确定性实验日志与配置脚手架",
+      "title_en": "Deterministic Seed & Config Experiment Kit",
+      "scope_zh": "实现支持 YAML 配置、Git commit 哈希记录、固定随机种子与 JSONL 指标绘图的轻量化 CLI 实验器。",
+      "scope_en": "Build a clean CLI experiment runner logging config YAML, git SHA, fixed seeds, and JSONL metrics.",
+      "verifiable_pass_criteria_zh": "相同配置连续运行两次产出的最终指标完全逐位一致。",
+      "verifiable_pass_criteria_en": "Two consecutive runs with the same seed produce bitwise-identical final loss curves.",
+      "automated_check_command": "pytest tests/test_reproducibility.py"
+    }
+  ],
+  "ecosystem_export": "community",
+  "green_resources": [
+    {
+      "source": "microsoft/Data-Science-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/Data-Science-For-Beginners",
+      "adaptation_note": "MIT statistics and empirical data lifecycle fundamentals."
+    },
+    {
+      "source": "datawhalechina/hugging-infra (Part 00-01)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/hugging-infra",
+      "adaptation_note": "Verified Dual-GREEN (CC BY 4.0 prose + Apache-2.0 code) prerequisites and PyTorch tensor internals."
+    },
+    {
+      "source": "mlabonne/llm-course (Part 1)",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/mlabonne/llm-course",
+      "adaptation_note": "Apache-2.0 math and Python fundamentals roadmap."
+    }
+  ]
+}

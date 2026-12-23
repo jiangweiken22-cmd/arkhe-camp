@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/simulation.schema.json",
+  "title": "ComplexSystemsSimulation",
+  "description": "拓展课复杂系统微模拟 Schema（content/simulations/*.json）：覆盖原创 ArkheSim 博弈与系统动力学沙盘（算力拍卖、供应链牛鞭、双边平台冷启动、跑道断链危机），遵循「规则留白 -> 限时博弈 -> 苏格拉底复盘 -> 策略重赛」闭环。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "title",
+    "summary",
+    "pillar_type"
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["tts_text"] },
+      { "required": ["try_it"] }
+    ]
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(sim|arkhesim)-[a-z0-9-]+$"
+    },
+    "type": { "const": "simulation" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "type": "string", "enum": ["zh-CN", "en-US", "bilingual"] },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pillar_type": { "const": "cross_disciplinary" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 360 },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/station" }
+    },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "min_players": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "max_players": { "type": "integer", "minimum": 1, "maximum": 32 },
+    "systems_concepts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "systems_concepts_en": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "visible_rules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "hidden_rules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rounds": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "variables": {
+      "oneOf": [
+        { "type": "array" },
+        { "type": "object" }
+      ]
+    },
+    "debrief_questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "debrief_questions_en": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "practice_only": { "type": "boolean" },
+    "related_cards": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/card_id" }
+    },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" },
+    "external_further_reading": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/open_source_ref" }
+    }
+  }
+}

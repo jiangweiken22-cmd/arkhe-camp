@@ -1,0 +1,320 @@
+{
+  "id": "debate-rubric-debate-redteam-ic",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "title_zh": "创投红蓝军投资委员会（IC）评分量表（MIT 原创）",
+  "title_en": "Venture Red-Team Investment Committee (IC) Scoring Rubric (MIT Original)",
+  "summary_zh": "专用于高阶创业路演前红蓝军对抗与 ArkheOS 投前盲审的 4 维 1–5 分量表，考核可证伪单位经济、结构性死因深度、转向实验设计与裁决清晰度。",
+  "summary_en": "Four-dimension 1 to 5 adversarial venture rubric auditing falsifiable unit economics, existential risk depth, 48-hour pivot tests, and decisive IC verdicts.",
+  "scale_min": 1,
+  "scale_max": 5,
+  "pass_total_score": 13,
+  "max_total_score": 20,
+  "hard_veto_triggers": [
+    {
+      "id": "veto-01",
+      "title_zh": "以模拟或熟人吹捧冒充陌生人实证",
+      "title_en": "Passing synthetic chats or friend praise as stranger market evidence"
+    },
+    {
+      "id": "veto-02",
+      "title_zh": "单位贡献毛利为负且无路线图修复",
+      "title_en": "Negative unit contribution margin after token COGS with no verified fix"
+    },
+    {
+      "id": "veto-03",
+      "title_zh": "存在未解决的隐私、版权或非商用协议污染红线",
+      "title_en": "Unresolved privacy, PII, or non-commercial license contamination blocker"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "assumption_falsifiability",
+      "name_zh": "1. 假设可证伪性与底账真实度",
+      "name_en": "1. Assumption Falsifiability & Bottom-Up Math",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "全篇宏大市场规模（TAM）口号，缺单位成本、CAC 或真实客户原话。",
+          "en": "Top-down TAM fluff with missing unit costs, CAC, or stranger quotes."
+        },
+        {
+          "score": 2,
+          "zh": "给出部分价格与成本估算，但漏算 API 算力、退单损耗或获客工时。",
+          "en": "Partial unit math omitting API tokens, refunds, or acquisition effort."
+        },
+        {
+          "score": 3,
+          "zh": "自下而上算清客单、变动成本、毛利与保守现金谷底，数据来源可查。",
+          "en": "Clean bottom-up pricing, variable COGS, margin, and conservative trough."
+        },
+        {
+          "score": 4,
+          "zh": "把每个关键商业假设都写明“何时算证伪”的数值门槛，并附真实陌生访谈或收款回执。",
+          "en": "Pairs every core assumption with a falsification threshold and real stranger receipts."
+        },
+        {
+          "score": 5,
+          "zh": "完整暴露最脆弱假设及敏感度压测（CAC +50%、留存折半），账目经得起现场复算。",
+          "en": "Exposes most fragile assumptions under +50% CAC / -50% retention stress tests that verify live."
+        }
+      ]
+    },
+    {
+      "id": "structural_risk_depth",
+      "name_zh": "2. 红军结构性死因深度",
+      "name_en": "2. Structural Risk & Pre-Mortem Depth",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "只挑字号、排版或无关痛痒的细枝末节，未触及生死问题。",
+          "en": "Nitpicks slide wording while missing existential business risks."
+        },
+        {
+          "score": 2,
+          "zh": "提出常见泛化担忧（“竞争很激烈”），缺少具体替代品与数值论证。",
+          "en": "Raises generic concerns ('high competition') without concrete rival math."
+        },
+        {
+          "score": 3,
+          "zh": "直指至少 2 条真实结构风险（原生模型吞噬、毛利倒挂、渠道获客或合规红线）。",
+          "en": "Targets 2+ structural killers (native absorption, margin bleed, CAC, compliance)."
+        },
+        {
+          "score": 4,
+          "zh": "精准算出具体哪个月会断流或哪类重度用户会把毛利打穿，给出清晰死因链。",
+          "en": "Pinpoints the exact month cash runs out or cohort math breaks down."
+        },
+        {
+          "score": 5,
+          "zh": "揭露出连创始人都未察觉的隐性二阶风险或法律/平台锁死陷阱，直击要害。",
+          "en": "Uncovers non-obvious second-order platform lock-in or regulatory cliff risks."
+        }
+      ]
+    },
+    {
+      "id": "defense_pivot_composability",
+      "name_zh": "3. 防守诚实度与 48 小时验证设计",
+      "name_en": "3. Honest Defense & 48-Hour Verification Experiment",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "强词夺理否认明显硬伤，拒绝对任何风险做预案。",
+          "en": "Defensiveness and denial in front of clear mathematical defects."
+        },
+        {
+          "score": 2,
+          "zh": "口头承认“后面会优化”，但拿不出具体行动或时间表。",
+          "en": "Vaguely promises to fix risks later with zero concrete experiment."
+        },
+        {
+          "score": 3,
+          "zh": "先钢人化确认红军最强质疑，对有证据项给出数据回应，对盲区给出整改动作。",
+          "en": "Steelmans toughest objection, cites proof where valid, and proposes fixes for gaps."
+        },
+        {
+          "score": 4,
+          "zh": "当场提出 48 小时、近零成本的可执行证伪实验及明确过关标准。",
+          "en": "Designs an immediate 48-hour low-cost falsification test with pass/fail numbers."
+        },
+        {
+          "score": 5,
+          "zh": "主动把红军最致命质疑吸收成产品护城河或止损触发线，展现顶级创始人迭代素质。",
+          "en": "Turns the sharpest critique directly into a moat upgrade or hard stop-loss rule."
+        }
+      ]
+    },
+    {
+      "id": "ic_verdict_clarity",
+      "name_zh": "4. IC 陪审团裁决与里程碑清晰度",
+      "name_en": "4. IC Verdict & Milestone Crispness",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "和稀泥给模糊鼓励，没有明确结论。",
+          "en": "Polite cheerleading with no actionable decision."
+        },
+        {
+          "score": 2,
+          "zh": "给出通过或驳回结果，但未说明触发条件或复审指标。",
+          "en": "Binary yes/no verdict lacking measurable follow-up gates."
+        },
+        {
+          "score": 3,
+          "zh": "明确裁决（放行 / 带条件里程碑 / 止损终止）并列出 2 条核验依据。",
+          "en": "Explicit Approve / Conditional / Stop verdict backed by 2 clear reasons."
+        },
+        {
+          "score": 4,
+          "zh": "为“带条件里程碑”写明 30 天可验证数值门禁（如实收单量、毛利率、Eval 通过率）。",
+          "en": "Sets concrete 30-day numeric gates (paid orders, gross margin, eval pass rate)."
+        },
+        {
+          "score": 5,
+          "zh": "形成可直接对接 ArkheOS 盲审与止损账本的可执行决议备忘录。",
+          "en": "Produces an executive decision memo directly transferable to ArkheOS stop-loss tracking."
+        }
+      ]
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Venture Red-Team IC Rubric",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original MIT-licensed Investment Committee adversarial evaluation rubric."
+  },
+  "locale": "bilingual",
+  "title": "创投红蓝军投资委员会（IC）评分量表（MIT 原创）",
+  "debate_subtype": "rubric",
+  "debate_format": "rubric_kit",
+  "summary": "专用于高阶创业路演前红蓝军对抗与 ArkheOS 投前盲审的 4 维 1–5 分量表，考核可证伪单位经济、结构性死因深度、转向实验设计与裁决清晰度。",
+  "rubric": {
+    "scale_min": 1,
+    "scale_max": 5,
+    "dimensions": [
+      {
+        "id": "assumption_falsifiability",
+        "name_zh": "1. 假设可证伪性与底账真实度",
+        "name_en": "1. Assumption Falsifiability & Bottom-Up Math",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "全篇宏大市场规模（TAM）口号，缺单位成本、CAC 或真实客户原话。",
+            "en": "Top-down TAM fluff with missing unit costs, CAC, or stranger quotes."
+          },
+          {
+            "score": 2,
+            "zh": "给出部分价格与成本估算，但漏算 API 算力、退单损耗或获客工时。",
+            "en": "Partial unit math omitting API tokens, refunds, or acquisition effort."
+          },
+          {
+            "score": 3,
+            "zh": "自下而上算清客单、变动成本、毛利与保守现金谷底，数据来源可查。",
+            "en": "Clean bottom-up pricing, variable COGS, margin, and conservative trough."
+          },
+          {
+            "score": 4,
+            "zh": "把每个关键商业假设都写明“何时算证伪”的数值门槛，并附真实陌生访谈或收款回执。",
+            "en": "Pairs every core assumption with a falsification threshold and real stranger receipts."
+          },
+          {
+            "score": 5,
+            "zh": "完整暴露最脆弱假设及敏感度压测（CAC +50%、留存折半），账目经得起现场复算。",
+            "en": "Exposes most fragile assumptions under +50% CAC / -50% retention stress tests that verify live."
+          }
+        ]
+      },
+      {
+        "id": "structural_risk_depth",
+        "name_zh": "2. 红军结构性死因深度",
+        "name_en": "2. Structural Risk & Pre-Mortem Depth",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "只挑字号、排版或无关痛痒的细枝末节，未触及生死问题。",
+            "en": "Nitpicks slide wording while missing existential business risks."
+          },
+          {
+            "score": 2,
+            "zh": "提出常见泛化担忧（“竞争很激烈”），缺少具体替代品与数值论证。",
+            "en": "Raises generic concerns ('high competition') without concrete rival math."
+          },
+          {
+            "score": 3,
+            "zh": "直指至少 2 条真实结构风险（原生模型吞噬、毛利倒挂、渠道获客或合规红线）。",
+            "en": "Targets 2+ structural killers (native absorption, margin bleed, CAC, compliance)."
+          },
+          {
+            "score": 4,
+            "zh": "精准算出具体哪个月会断流或哪类重度用户会把毛利打穿，给出清晰死因链。",
+            "en": "Pinpoints the exact month cash runs out or cohort math breaks down."
+          },
+          {
+            "score": 5,
+            "zh": "揭露出连创始人都未察觉的隐性二阶风险或法律/平台锁死陷阱，直击要害。",
+            "en": "Uncovers non-obvious second-order platform lock-in or regulatory cliff risks."
+          }
+        ]
+      },
+      {
+        "id": "defense_pivot_composability",
+        "name_zh": "3. 防守诚实度与 48 小时验证设计",
+        "name_en": "3. Honest Defense & 48-Hour Verification Experiment",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "强词夺理否认明显硬伤，拒绝对任何风险做预案。",
+            "en": "Defensiveness and denial in front of clear mathematical defects."
+          },
+          {
+            "score": 2,
+            "zh": "口头承认“后面会优化”，但拿不出具体行动或时间表。",
+            "en": "Vaguely promises to fix risks later with zero concrete experiment."
+          },
+          {
+            "score": 3,
+            "zh": "先钢人化确认红军最强质疑，对有证据项给出数据回应，对盲区给出整改动作。",
+            "en": "Steelmans toughest objection, cites proof where valid, and proposes fixes for gaps."
+          },
+          {
+            "score": 4,
+            "zh": "当场提出 48 小时、近零成本的可执行证伪实验及明确过关标准。",
+            "en": "Designs an immediate 48-hour low-cost falsification test with pass/fail numbers."
+          },
+          {
+            "score": 5,
+            "zh": "主动把红军最致命质疑吸收成产品护城河或止损触发线，展现顶级创始人迭代素质。",
+            "en": "Turns the sharpest critique directly into a moat upgrade or hard stop-loss rule."
+          }
+        ]
+      },
+      {
+        "id": "ic_verdict_clarity",
+        "name_zh": "4. IC 陪审团裁决与里程碑清晰度",
+        "name_en": "4. IC Verdict & Milestone Crispness",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "和稀泥给模糊鼓励，没有明确结论。",
+            "en": "Polite cheerleading with no actionable decision."
+          },
+          {
+            "score": 2,
+            "zh": "给出通过或驳回结果，但未说明触发条件或复审指标。",
+            "en": "Binary yes/no verdict lacking measurable follow-up gates."
+          },
+          {
+            "score": 3,
+            "zh": "明确裁决（放行 / 带条件里程碑 / 止损终止）并列出 2 条核验依据。",
+            "en": "Explicit Approve / Conditional / Stop verdict backed by 2 clear reasons."
+          },
+          {
+            "score": 4,
+            "zh": "为“带条件里程碑”写明 30 天可验证数值门禁（如实收单量、毛利率、Eval 通过率）。",
+            "en": "Sets concrete 30-day numeric gates (paid orders, gross margin, eval pass rate)."
+          },
+          {
+            "score": 5,
+            "zh": "形成可直接对接 ArkheOS 盲审与止损账本的可执行决议备忘录。",
+            "en": "Produces an executive decision memo directly transferable to ArkheOS stop-loss tracking."
+          }
+        ]
+      }
+    ]
+  }
+}

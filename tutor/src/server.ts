@@ -6,7 +6,17 @@ import type {
   TutorErrorCode,
   TutorErrorResponse,
 } from "../../contracts/tutor-api.js";
+import {
+  AssignmentsEnrollmentsService,
+  handleAssignmentsEnrollmentsRoute,
+} from "./assignments-enrollments.js";
+import {
+  CatalogStudioService,
+  handleCatalogStudioRoute,
+  resolveWave4User,
+} from "./catalog-studio.js";
 import { CollabError, CollabHub, normalizeCollabRole } from "./collabHub.js";
+import { CommunityHubService, handleCommunityHubRoute } from "./community-hub.js";
 import type { RuntimeConfig } from "./config.js";
 import {
   calibratePanel,
@@ -14,15 +24,63 @@ import {
   validateCalibrateRequest,
   validateSimulateRequest,
 } from "./consumer-panel.js";
+import { DeepTutorEngine, handleDeepTutorRoute } from "./deeptutor-engine.js";
 import { TutorEngine, TutorHttpError } from "./engine.js";
 import { LlmGatewayError } from "./llm.js";
-import type { PbProject } from "./pb.js";
+import { handleClassroomRoute } from "./openmaic-classroom.js";
+import type { PbProject, PbUser } from "./pb.js";
 import { buildRsiTelemetryAsync, harvestRsiSignalsAsync } from "./rsi.js";
 
 export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http.Server {
   const collabStorageDir = process.env.COLLAB_STORAGE_DIR
     ? path.resolve(process.env.COLLAB_STORAGE_DIR)
     : path.join(cfg.repoRoot, "tutor", "data", "collab-boards");
+  const deepTutorStorageDir = process.env.DEEPTUTOR_MEMORY_DIR
+    ? path.resolve(process.env.DEEPTUTOR_MEMORY_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "learner-memory");
+  const classroomStorageDir = process.env.CLASSROOM_STORAGE_DIR
+    ? path.resolve(process.env.CLASSROOM_STORAGE_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "classroom-sessions");
+  const catalogContentDir = process.env.CATALOG_CONTENT_DIR
+    ? path.resolve(process.env.CATALOG_CONTENT_DIR)
+    : path.join(cfg.contentDir, "catalog");
+  const studioStorageDir = process.env.STUDIO_STORAGE_DIR
+    ? path.resolve(process.env.STUDIO_STORAGE_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "studio");
+  const studioUploadDir = process.env.STUDIO_UPLOAD_DIR
+    ? path.resolve(process.env.STUDIO_UPLOAD_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "uploads", "videos");
+  const curriculumStorageDir = process.env.CURRICULUM_STORAGE_DIR
+    ? path.resolve(process.env.CURRICULUM_STORAGE_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "curriculum");
+  const communityStorageDir = process.env.COMMUNITY_STORAGE_DIR
+    ? path.resolve(process.env.COMMUNITY_STORAGE_DIR)
+    : path.join(cfg.repoRoot, "tutor", "data", "community");
+
+  const catalogStudioService = new CatalogStudioService({
+    catalogDir: catalogContentDir,
+    storageDir: studioStorageDir,
+    uploadDir: studioUploadDir,
+    pb: engine.pb,
+  });
+  const assignmentsService = new AssignmentsEnrollmentsService({
+    storageDir: curriculumStorageDir,
+    catalogService: catalogStudioService,
+    pb: engine.pb,
+  });
+  const communityHubService = new CommunityHubService({
+    storageDir: communityStorageDir,
+    catalogService: catalogStudioService,
+    pb: engine.pb,
+  });
+  const deepTutorEngine = new DeepTutorEngine({
+    pb: engine.pb,
+    llm: engine.llm,
+    cfg,
+    storageDir: deepTutorStorageDir,
+    corpusPath: cfg.corpusPath,
+    contentDir: cfg.contentDir,
+  });
   const collabHub = new CollabHub({
     storageDir: collabStorageDir,
     publicBaseUrl: cfg.publicBaseUrl,
@@ -252,6 +310,137 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         return;
       }
 
+      // Route B：DeepTutor 双循环自适应导师引擎（兼容 /deeptutor/*、/api/tutor/deeptutor/*、/v1/tutor/deeptutor/*）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/deeptutor(?:\/.*)?$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        let authUser: PbUser | null = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body =
+          req.method === "POST" || req.method === "PATCH" || req.method === "PUT"
+            ? await readJsonBody(req)
+            : {};
+        const handled = await handleDeepTutorRoute(req, res, pathname, body, {
+          engine: deepTutorEngine,
+          pb: authUser ? engine.pb : null,
+          user: authUser,
+          cfg,
+          llm: engine.llm,
+          url,
+        });
+        if (handled) return;
+        throw new TutorHttpError(404, "NOT_FOUND", `未知 DeepTutor 接口: ${req.method} ${pathname}`);
+      }
+
+      // Route B：OpenMAIC 多智能体沉浸式互动课堂（兼容 /classroom/*、/api/tutor/classroom/*、/v1/tutor/classroom/*）
+      // 含显式自愿按需课堂语音 POST .../classroom/voice（严禁用于知识卡，绝不匹配 /tts|speak|read-aloud/i）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/classroom(?:\/.*)?$/.test(pathname)) {
+        const maybeToken = extractBearerToken(req);
+        let authUser: PbUser | null = null;
+        if (maybeToken) {
+          authUser = await engine.pb.verifyUserToken(maybeToken);
+          if (!authUser) {
+            throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+          }
+        }
+        const body =
+          req.method === "POST" || req.method === "PATCH" || req.method === "PUT"
+            ? await readJsonBody(req)
+            : {};
+        const classroomUser = authUser ?? resolveDemoClassroomUser(req, url, body);
+        const handled = await handleClassroomRoute(req, res, pathname, body, {
+          user: classroomUser,
+          cfg,
+          pb: authUser ? engine.pb : null,
+          llm: engine.llm,
+          storageDir: classroomStorageDir,
+          url,
+        });
+        if (handled) return;
+        throw new TutorHttpError(404, "NOT_FOUND", `未知互动课堂接口: ${req.method} ${pathname}`);
+      }
+
+      // Wave 4：千课检索 + 课程/视频上传与合规改造向导（兼容 /api/tutor/* 与 /v1/tutor/*）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/(?:catalog|studio)(?:\/.*)?$/.test(pathname)) {
+        const resolveActor = async (body: Record<string, unknown>): Promise<PbUser> => {
+          const maybeToken = extractBearerToken(req);
+          let authUser: PbUser | null = null;
+          if (maybeToken) {
+            authUser = await engine.pb.verifyUserToken(maybeToken);
+            if (!authUser) {
+              throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+            }
+          }
+          return resolveWave4User(req, url, body, authUser);
+        };
+        const handled = await handleCatalogStudioRoute(
+          req,
+          res,
+          pathname,
+          url,
+          catalogStudioService,
+          resolveActor,
+        );
+        if (handled) return;
+        throw new TutorHttpError(404, "NOT_FOUND", `未知千课/工坊接口: ${req.method} ${pathname}`);
+      }
+
+      // Wave 4：导师指派 + 学生自主选课 + 我的课表合并视图（兼容 /api/tutor/* 与 /v1/tutor/*）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/(?:assignments|enrollments|my-curriculum)(?:\/.*)?$/.test(pathname)) {
+        const resolveActor = async (body: Record<string, unknown>): Promise<PbUser> => {
+          const maybeToken = extractBearerToken(req);
+          let authUser: PbUser | null = null;
+          if (maybeToken) {
+            authUser = await engine.pb.verifyUserToken(maybeToken);
+            if (!authUser) {
+              throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+            }
+          }
+          return resolveWave4User(req, url, body, authUser);
+        };
+        const handled = await handleAssignmentsEnrollmentsRoute(
+          req,
+          res,
+          pathname,
+          url,
+          assignmentsService,
+          () => readJsonBody(req),
+          resolveActor,
+        );
+        if (handled) return;
+        throw new TutorHttpError(404, "NOT_FOUND", `未知选课/指派接口: ${req.method} ${pathname}`);
+      }
+
+      // Wave 4：Datawhale 式开源学习社区（组队学习营 + 公开打卡 + 共创提案 + 4行复现问答 + 排行榜）
+      if (/^(?:\/(?:api|v1)\/tutor)?\/community(?:\/.*)?$/.test(pathname)) {
+        const resolveActor = async (body: Record<string, unknown>): Promise<PbUser> => {
+          const maybeToken = extractBearerToken(req);
+          let authUser: PbUser | null = null;
+          if (maybeToken) {
+            authUser = await engine.pb.verifyUserToken(maybeToken);
+            if (!authUser) {
+              throw new TutorHttpError(401, "UNAUTHORIZED", "PocketBase 令牌无效或已过期");
+            }
+          }
+          return resolveWave4User(req, url, body, authUser);
+        };
+        const handled = await handleCommunityHubRoute(
+          req,
+          res,
+          pathname,
+          url,
+          communityHubService,
+          () => readJsonBody(req),
+          resolveActor,
+        );
+        if (handled) return;
+        throw new TutorHttpError(404, "NOT_FOUND", `未知社区接口: ${req.method} ${pathname}`);
+      }
+
       // 其余接口必须携带 PocketBase Bearer Token
       const token = extractBearerToken(req);
       if (!token) {
@@ -466,10 +655,18 @@ export function createTutorServer(cfg: RuntimeConfig, engine: TutorEngine): http
         return;
       }
 
-      // 16. D12：ArkheCamp ↔ ArkheOS 盲审交接接口（POST (/api/tutor|/v1/tutor)?/bridge/arkheos/handoff）
+      // 16. D12/D14：ArkheCamp ↔ ArkheOS 盲审交接接口（POST (/api/tutor|/v1/tutor)?/bridge/arkheos/handoff）
       if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/bridge\/arkheos\/handoff$/.test(pathname)) {
         const body = await readJsonBody(req);
         const out = await engine.d6.handleArkheOsHandoff(user, body as never);
+        sendJson(res, 200, out);
+        return;
+      }
+
+      // 16b. D14：ArkheCamp -> ArkheCoplay 独立单页打包导出与直发（POST (/api/tutor|/v1/tutor)?/bridge/coplay/export）
+      if (req.method === "POST" && /^(?:\/(?:api|v1)\/tutor)?\/bridge\/coplay\/export$/.test(pathname)) {
+        const body = await readJsonBody(req);
+        const out = await engine.d6.handleCoplayExport(user, body as never);
         sendJson(res, 200, out);
         return;
       }
@@ -526,12 +723,52 @@ function setCorsHeaders(req: IncomingMessage, res: ServerResponse, configuredOri
   }
   res.setHeader("Access-Control-Allow-Origin", allowOrigin);
   res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "Content-Type, Authorization, Accept, X-Arkhe-Locale, X-Arkhe-Audience, X-ArkheOS-Token",
+    "Content-Type, Authorization, Accept, Range, X-Arkhe-Locale, X-Arkhe-Audience, X-ArkheOS-Token, X-Demo-Role, X-Demo-User-Id, X-Filename",
   );
-  res.setHeader("Access-Control-Expose-Headers", "Content-Type");
+  res.setHeader(
+    "Access-Control-Expose-Headers",
+    "Content-Type, Content-Disposition, Content-Range, Accept-Ranges, Content-Length",
+  );
+}
+
+function resolveDemoClassroomUser(
+  req: IncomingMessage,
+  url: URL,
+  body: Record<string, unknown>,
+): PbUser {
+  const rawRequested =
+    (typeof body.user_id === "string"
+      ? body.user_id
+      : typeof body.userId === "string"
+        ? body.userId
+        : "") ||
+    url.searchParams.get("user_id") ||
+    url.searchParams.get("userId") ||
+    "";
+  const cleaned = rawRequested.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+  const safeId = cleaned && /^(?:demo|guest)[_-]/i.test(cleaned) ? cleaned : "demo_guest";
+  const headerLocale = String(req.headers["x-arkhe-locale"] || "").trim();
+  const headerAudience = String(req.headers["x-arkhe-audience"] || "").trim();
+  const track =
+    headerAudience === "track_a" ||
+    headerAudience === "track_b" ||
+    headerAudience === "track_c" ||
+    headerAudience === "adult" ||
+    headerAudience === "junior" ||
+    headerAudience === "senior"
+      ? headerAudience
+      : "adult";
+  return {
+    id: safeId,
+    email: `${safeId}@demo.local`,
+    name: safeId === "demo_guest" ? "Demo Learner" : safeId,
+    role: "adult",
+    track,
+    locale: headerLocale === "en-US" ? "en-US" : "zh-CN",
+  };
 }
 
 function extractBearerToken(req: IncomingMessage): string {

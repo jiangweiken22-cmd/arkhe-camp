@@ -1,0 +1,93 @@
+{
+  "id": "debate-motion-10",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "adult"
+  ],
+  "recommended_formats": [
+    "british_parliamentary",
+    "red_team_ic"
+  ],
+  "title_zh": "垂直 AI 产品胜负手：自建 Eval 与多模型路由护城河 vs 抢占垂直渠道分发？",
+  "title_en": "Vertical AI Winner's Edge: Private Eval & Routing Moat vs Vertical Distribution Lock-In?",
+  "motion_zh": "本方主张：在垂直 AI 产品创业头 12 个月里，抢占可复用的垂直渠道分发与客户信任入口，比过早打造复杂的多模型路由与自研微调护城河更决定生死。",
+  "motion_en": "This House believes securing repeatable vertical distribution and buyer trust determines survival far more in the first 12 months than engineering complex multi-model routing or custom fine-tuning.",
+  "context_zh": "直击技术型创始人最常踩的坑：沉迷打磨工程优雅却无人问津，与重渠道轻质量导致留存崩盘的双向拉锯。",
+  "context_en": "Confronts the classic technical-founder trade-off: over-engineering infra nobody discovers vs winning distribution with a leaky, low-margin product.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "没有真实流量与付费客户，再精巧的 Eval 和路由也没有真实生产报错轨迹可喂，纯属闭门造车。",
+      "en": "Without paying users, routing infra has zero real failure traces to optimize and becomes premature engineering."
+    },
+    {
+      "zh": "头 12 个月内基础模型接口迭代极快，花 3 个月手写复杂路由框架常在下季度新模型发布时瞬间贬值；而垂直社群口碑与渠道关系只会复利沉淀。",
+      "en": "Model pricing and routing shift every quarter, depreciating early custom infra, while trusted vertical channels compound durably."
+    },
+    {
+      "zh": "先用标准闭源 API 快速交付拿到前 30 位付费客，再拿实收现金和真实工单日志反推最值得优化的瓶颈步骤，才是真精益。",
+      "en": "Shipping on a reliable API to win the first 30 paying buyers generates real logs and cash to guide targeted optimization later."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "AI 产品与传统软件不同：如果没有基线 Eval 门禁和毛利控本，你靠渠道拉来的每一批客户都在经历随机幻觉翻车，拉新越快口碑死得越快、毛利亏得越惨。",
+      "en": "Unlike static SaaS, an un-evaluated AI tool leaks cash and hallucinates randomly; rapid distribution accelerates negative reviews and margin bleed."
+    },
+    {
+      "zh": "在法律、财务、教育、外贸单证等高容错敏感场景，渠道转化本身就靠“准确率可证明、零致命误报”来撬动，质量 Eval 就是最强的分发本身。",
+      "en": "In finance, legal, EdTech, and trade compliance, demonstrable accuracy via evals IS what unlocks referral distribution."
+    },
+    {
+      "zh": "搭建 20–50 题核心黄金 Eval 集和基础前缀缓存只需 3 天，绝非耗费半年的重工程。",
+      "en": "A 20 to 50 case golden eval harness plus prefix caching takes 3 days, avoiding heavy upfront overbuilding."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“无客户日志的过早优化陷阱”或“无 Eval 门禁时渠道放大事故与负毛利”的最强逻辑。",
+  "steelman_flip_prompt_en": "Take 30 seconds to steelman either premature optimization without real logs or distribution amplifying hallucinations and negative margins.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果一家工具靠渠道 1 个月拉来 500 位付费客，却因为没做模型路由和缓存导致综合毛利只有 12%、次月流失 40%，渠道先发优势还剩多少？",
+      "question_en": "If strong distribution lands 500 paid users in Month 1 at 12% gross margin and 40% churn due to hallucinations, how much distribution edge remains in Month 3?",
+      "weak_answer_trap_zh": "忽略留存漏斗与 AI 变动成本对增长的反噬。",
+      "weak_answer_trap_en": "Ignoring how leaky retention and negative unit margin destroy acquired audiences."
+    },
+    {
+      "question_zh": "反方说 3 天就能搭好 Eval，但如果没有前 20 位真实付费客户的脏数据，你的 50 题 Eval 测试用例从哪里来？",
+      "question_en": "If a golden eval takes only 3 days, where do realistic messy test inputs come from before your first 20 paying users exist?",
+      "weak_answer_trap_zh": "用合成理想样例代替真实世界脏输入。",
+      "weak_answer_trap_en": "Substituting clean imagined prompts for messy real customer edge cases."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-02",
+    "YC-06",
+    "YC-12"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "垂直 AI 产品胜负手：自建 Eval 与多模型路由护城河 vs 抢占垂直渠道分发？",
+  "debate_subtype": "motion",
+  "debate_format": "british_parliamentary",
+  "summary": "直击技术型创始人最常踩的坑：沉迷打磨工程优雅却无人问津，与重渠道轻质量导致留存崩盘的双向拉锯。",
+  "summary_zh": "直击技术型创始人最常踩的坑：沉迷打磨工程优雅却无人问津，与重渠道轻质量导致留存崩盘的双向拉锯。",
+  "summary_en": "Confronts the classic technical-founder trade-off: over-engineering infra nobody discovers vs winning distribution with a leaky, low-margin product.",
+  "motion": "本方主张：在垂直 AI 产品创业头 12 个月里，抢占可复用的垂直渠道分发与客户信任入口，比过早打造复杂的多模型路由与自研微调护城河更决定生死。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“无客户日志的过早优化陷阱”或“无 Eval 门禁时渠道放大事故与负毛利”的最强逻辑。",
+    "prompt_en": "Take 30 seconds to steelman either premature optimization without real logs or distribution amplifying hallucinations and negative margins."
+  }
+}

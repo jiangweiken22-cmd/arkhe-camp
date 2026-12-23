@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-03",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "三人一 AI 共创海报获奖：1000 元奖金与署名怎么分？",
+  "title_en": "Three Kids and One AI Win a Poster Prize: How to Split 1,000 RMB and Credit?",
+  "summary_zh": "小队 3 人配合生图模型拿下社区环保海报一等奖，但每人付出方式截然不同。奖金和第一作者署名该怎么定？",
+  "summary_en": "A 3-student team plus an image model wins a 1,000 RMB community poster prize with vastly different roles. How should money and lead credit be split?",
+  "story_zh": "社区环保海报大赛公布结果，你们三人小队拿下一等奖和 1,000 元奖金。复盘整个周末：小陆花 4 小时顶着太阳去河边采访了 8 位环卫阿姨，带回让评委落泪的真实金句；小陈花 30 分钟把金句写进精细提示词，用付费账号（月费 140 元自掏腰包）反复生成并筛选出惊艳主视觉，还自己用软件排完文字；小周只参加过周六早上的 20 分钟头脑风暴，提出了“把塑料瓶画成漂流瓶”的绝妙主意，之后因为生病没再参与。赛方还要求在展板写清“是否使用 AI 及贡献说明”。",
+  "story_en": "Your 3-student team just won first place and 1,000 RMB in a neighborhood eco-poster contest. Looking back at the weekend: Lu spent 4 hours in the heat interviewing 8 sanitation workers and brought back the real quote that moved the judges; Chen spent 30 minutes crafting prompts on a personal 140 RMB paid AI subscription, curating the winning artwork and setting final typography; Zhou joined only Saturday's 20-minute brainstorm, pitching the breakthrough visual hook of turning trash bottles into message-in-a-bottle rafts before falling sick. Organizers also require a clear credit note disclosing AI usage.",
+  "decision_prompt_zh": "请先扣除费用还是先算贡献？在发奖前的团队碰头会上，你会主张哪套分配与署名方案？",
+  "decision_prompt_en": "Should expenses come off the top first, and how should credit be weighted? Choose your team split before prize pickup.",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "先报销小陈 140 元工具费，余下 860 元三人完全平分，三人并列署名并标注 AI 辅助",
+      "label_en": "Reimburse Chen's 140 RMB subscription first, split 860 RMB equally 3 ways, list equal credit plus AI note",
+      "rationale_zh": "先兜底真金白银成本，再保护小队友谊与早期创意价值，不因突发感冒惩罚队友。",
+      "rationale_en": "Covers out-of-pocket costs first, honors the founding spark despite illness, and keeps team trust intact.",
+      "second_order_risk_zh": "干了 4 小时外勤的小陆可能心里失衡，下次没人愿意接最脏最累的调研活。",
+      "second_order_risk_en": "Lu, who worked 4 hours outdoors, may feel undervalued and refuse heavy fieldwork next project.",
+      "id": "A",
+      "label": "先报销小陈 140 元工具费，余下 860 元三人完全平分，三人并列署名并标注 AI 辅助",
+      "rationale": "先兜底真金白银成本，再保护小队友谊与早期创意价值，不因突发感冒惩罚队友。",
+      "second_order_risk": "干了 4 小时外勤的小陆可能心里失衡，下次没人愿意接最脏最累的调研活。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "先扣 140 元，剩余按“调研 45% / 视觉与排版 40% / 核心创意 15%”分账并透明写清分工",
+      "label_en": "Deduct 140 RMB, then split 45% field research / 40% AI art & layout / 15% core concept with role credits",
+      "rationale_zh": "按可核验的实际交付权重分账，同时肯定小周创意贡献，符合真实商业团队规则。",
+      "rationale_en": "Weights verifiable deliverables transparently while still rewarding Zhou's core concept like a real studio.",
+      "second_order_risk_zh": "事后定比例最容易扯皮：谁能客观证明创意只值 15% 而不是 40%？",
+      "second_order_risk_en": "Retroactive percentages invite friction since nobody can prove an idea was worth 15% instead of 40%.",
+      "id": "B",
+      "label": "先扣 140 元，剩余按“调研 45% / 视觉与排版 40% / 核心创意 15%”分账并透明写清分工",
+      "rationale": "按可核验的实际交付权重分账，同时肯定小周创意贡献，符合真实商业团队规则。",
+      "second_order_risk": "事后定比例最容易扯皮：谁能客观证明创意只值 15% 而不是 40%？"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "按纯工时比例分配奖金（小陆 80%、小陈 12%、小周 8%），不再单独报销月费",
+      "label_en": "Split strictly by logged hours (Lu 80%, Chen 12%, Zhou 8%) with no separate subscription payout",
+      "rationale_zh": "小时数最容易客观统计，杜绝主观吵架，奖励脚踏实地流汗的人。",
+      "rationale_en": "Clocked hours are easy to verify objectively and reward visible hands-on sweat without guesswork.",
+      "second_order_risk_zh": "惩罚了高效率技能和工具杠杆：用 30 分钟做出好效果的人反而倒贴 140 元工具费。",
+      "second_order_risk_en": "Penalizes skill and tool leverage: Chen delivers winning art in 30 minutes yet ends up losing money.",
+      "id": "C",
+      "label": "按纯工时比例分配奖金（小陆 80%、小陈 12%、小周 8%），不再单独报销月费",
+      "rationale": "小时数最容易客观统计，杜绝主观吵架，奖励脚踏实地流汗的人。",
+      "second_order_risk": "惩罚了高效率技能和工具杠杆：用 30 分钟做出好效果的人反而倒贴 140 元工具费。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "先报销小陈 140 元，留 300 元作团队公共下期基金，余下 560 元按三人匿名互评打分分配",
+      "label_en": "Reimburse 140 RMB, bank 300 RMB as next-project seed fund, split 560 RMB via anonymous peer weights",
+      "rationale_zh": "既保留持续合作资本，又用同伴互评机制代替队长拍脑袋。",
+      "rationale_en": "Seeds future projects while replacing top-down guesses with structured peer contribution scoring.",
+      "second_order_risk_zh": "如果小队下期散伙，300 元公共基金反而制造新的分账扯皮；三人互评也容易出现私下抱团。",
+      "second_order_risk_en": "If the team disbands, the 300 RMB fund creates a second dispute, and 3-person voting risks side alliances.",
+      "id": "D",
+      "label": "先报销小陈 140 元，留 300 元作团队公共下期基金，余下 560 元按三人匿名互评打分分配",
+      "rationale": "既保留持续合作资本，又用同伴互评机制代替队长拍脑袋。",
+      "second_order_risk": "如果小队下期散伙，300 元公共基金反而制造新的分账扯皮；三人互评也容易出现私下抱团。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c03-f1",
+      "question_zh": "如果赛前没有白纸黑字写分账协议，事后分钱最大的雷区是什么？",
+      "question_en": "When a team skips a written split rule before starting, what becomes the biggest landmine after winning?",
+      "probes_assumption_zh": "引导理解“事前立契约”远胜“事后评功劳”。",
+      "probes_assumption_en": "Guides learners toward pre-project agreements over retroactive bargaining."
+    },
+    {
+      "id": "c03-f2",
+      "question_zh": "小陈的 AI 订阅月费 140 元他自己平时也在用，全额由奖金报销还是只按本次使用比例报销更合理？",
+      "question_en": "Chen also uses that 140 RMB AI subscription for personal projects. Should the prize cover 100% or only a pro-rated share?",
+      "probes_assumption_zh": "建立固定分摊成本与项目专属成本的会计直觉。",
+      "probes_assumption_en": "Builds intuition for shared fixed overhead versus direct project expenses."
+    },
+    {
+      "id": "c03-f3",
+      "question_zh": "展板上标注“AI 辅助生图”时，人类作者真正拥有著作权和荣誉的部分具体是什么？",
+      "question_en": "When disclosing AI image generation on the exhibit plaque, what specific creative work belongs to the human authors?",
+      "probes_assumption_zh": "澄清真实调研、创意构思、提示迭代与排版编排的原创贡献边界。",
+      "probes_assumption_en": "Clarifies authorship boundaries across fieldwork, concepting, iterative curation, and layout."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "B",
+      "opening_zh": "先把直接工具成本核算清楚，再把调研、视觉执行和初始创意拆成三块清晰权重并公开分工，这样每个贡献都能被看见，也不会惩罚效率高的人。",
+      "opening_en": "Reimbursing direct expense first and assigning explicit weights to research, execution, and concept honors both sweat and leverage transparently.",
+      "challenge_zh": "主张完全平分的人，如果下次有人只聊 5 分钟就消失，平分规矩是不是变相鼓励搭便车？",
+      "challenge_en": "To equal-split supporters: if a teammate next time drops in for 5 minutes and vanishes, doesn't equal splitting reward free-riding?"
+    },
+    "skeptic": {
+      "stance_option_id": "A",
+      "opening_zh": "小周是因为生病才缺席，而且没他的漂流瓶创意海报根本拿不了一等奖。在没签事前协议时硬按事后比例切账，省下 200 元却可能毁掉一段长期搭档关系。",
+      "opening_en": "Zhou missed Sunday due to illness after supplying the winning visual hook. Imposing retroactive ratios without a prior agreement risks breaking a good team over 200 RMB.",
+      "challenge_zh": "选按比例分账的同学，你凭什么断定小陆 4 小时采访就比小周 20 分钟核心创意值三倍？如果两人僵持不下谁来裁决？",
+      "challenge_en": "To weighted-split voters: by what objective yardstick is 4 hours of interviews worth 3x the breakthrough hook? Who breaks a deadlock?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "三人一 AI 共创海报获奖：1000 元奖金与署名怎么分？",
+  "summary": "小队 3 人配合生图模型拿下社区环保海报一等奖，但每人付出方式截然不同。奖金和第一作者署名该怎么定？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "社区环保海报大赛公布结果，你们三人小队拿下一等奖和 1,000 元奖金。复盘整个周末：小陆花 4 小时顶着太阳去河边采访了 8 位环卫阿姨，带回让评委落泪的真实金句；小陈花 30 分钟把金句写进精细提示词，用付费账号（月费 140 元自掏腰包）反复生成并筛选出惊艳主视觉，还自己用软件排完文字；小周只参加过周六早上的 20 分钟头脑风暴，提出了“把塑料瓶画成漂流瓶”的绝妙主意，之后因为生病没再参与。赛方还要求在展板写清“是否使用 AI 及贡献说明”。",
+  "scenario_en": "Your 3-student team just won first place and 1,000 RMB in a neighborhood eco-poster contest. Looking back at the weekend: Lu spent 4 hours in the heat interviewing 8 sanitation workers and brought back the real quote that moved the judges; Chen spent 30 minutes crafting prompts on a personal 140 RMB paid AI subscription, curating the winning artwork and setting final typography; Zhou joined only Saturday's 20-minute brainstorm, pitching the breakthrough visual hook of turning trash bottles into message-in-a-bottle rafts before falling sick. Organizers also require a clear credit note disclosing AI usage.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "如果赛前没有白纸黑字写分账协议，事后分钱最大的雷区是什么？",
+    "小陈的 AI 订阅月费 140 元他自己平时也在用，全额由奖金报销还是只按本次使用比例报销更合理？",
+    "展板上标注“AI 辅助生图”时，人类作者真正拥有著作权和荣誉的部分具体是什么？"
+  ],
+  "socratic_questions_en": [
+    "When a team skips a written split rule before starting, what becomes the biggest landmine after winning?",
+    "Chen also uses that 140 RMB AI subscription for personal projects. Should the prize cover 100% or only a pro-rated share?",
+    "When disclosing AI image generation on the exhibit plaque, what specific creative work belongs to the human authors?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

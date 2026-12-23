@@ -1,0 +1,223 @@
+{
+  "id": "conundrum-12",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "AI 教育产品出海：全球统一最严隐私合规，还是按地区拆分成两套版本？",
+  "title_en": "Cross-Border AI EdTech Launch: One Strictest Global Compliance Baseline or Regional Forks?",
+  "summary_zh": "你的 AI 商业学习工作台同时在北美、欧盟和亚洲招收学员，三地对未成年人同意、数据驻留与 AI 透明度要求不同。小团队该如何架构？",
+  "summary_en": "Your AI learning workbench enrolls learners across North America, the EU, and Asia with conflicting minor-consent, residency, and AI disclosure rules. How should a small team architect?",
+  "story_zh": "你们这支 4 人团队的 AI 学习与创业工作台在国内验证成功后，收到了来自美国、德国和新加坡家长与高校的付费咨询。但出海合规审计列出三套差异显著的规则：欧盟强调高透明 AI 披露、严格的数据可导出与删除权，以及严控未成年人画像；美国对 13 岁以下执行 COPPA 监护人可验证同意；亚洲目标市场则要求本地化支付与特定数据驻留托管。团队研发人手只有 2 位全栈工程师，如果同时维护三套完全不同的后端与功能开关，迭代速度会直接腰斩；如果全站按最严标准“一刀切”砍掉部分个性化记忆和社交互动，北美增长团队又担心体验显得拘谨、转化率掉 30%。",
+  "story_en": "After domestic validation, your 4-person AI learning workbench draws paid demand from parents and colleges in the US, Germany, and Singapore. Your compliance audit flags three distinct regimes: EU rules demand transparent AI disclosure, strict export/deletion rights, and tight limits on minor profiling; US COPPA mandates verifiable parental consent under age 13; Asian partners expect local payment rails and regional data residency. With only 2 full-stack engineers, maintaining three diverged forks cuts shipping velocity in half. Yet enforcing the strictest global baseline everywhere trims personalized memory and social feeds that your US growth partner expects for conversion.",
+  "decision_prompt_zh": "距离首批海外营开班还有 45 天，作为联合创始人，你会拍板哪套跨境产品与合规架构？",
+  "decision_prompt_en": "With 45 days before the first overseas cohort opens, which cross-border architecture do you lock in?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "核心隐私与数据最小化按全球最严单基线统一（零画像、一键删档、显式 AI 标注），仅在支付与托管层做薄配置切换",
+      "label_en": "Unify core privacy on the strictest global baseline (zero profiling, one-click delete, explicit AI labels), keeping only thin regional config for payments and hosting",
+      "rationale_zh": "2 名工程师只维护 1 套干净代码库，把最高隐私透明直接变成跨国学校与家长的信任招牌。",
+      "rationale_en": "Two engineers maintain one clean codebase and turn radical privacy transparency into a selling point for global schools and parents.",
+      "second_order_risk_zh": "缺少跨周记忆画像和社交排行榜后，部分面向 C 端散客的自驱留存可能低于激进竞品。",
+      "second_order_risk_en": "Dropping cross-week profiling and social leaderboards may trail aggressive consumer rivals on short-term engagement.",
+      "id": "A",
+      "label": "核心隐私与数据最小化按全球最严单基线统一（零画像、一键删档、显式 AI 标注），仅在支付与托管层做薄配置切换",
+      "rationale": "2 名工程师只维护 1 套干净代码库，把最高隐私透明直接变成跨国学校与家长的信任招牌。",
+      "second_order_risk": "缺少跨周记忆画像和社交排行榜后，部分面向 C 端散客的自驱留存可能低于激进竞品。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "收缩聚焦：未来 6 个月只做 1 个单一海外法域（如先打通美国或新加坡成人+16+ 市场），暂缓全面三地齐发",
+      "label_en": "Narrow beachhead: launch in 1 single overseas jurisdiction first (e.g., 16+ and adult learners in Singapore or the US) and defer multi-region rollout 6 months",
+      "rationale_zh": "4 人团队最怕三线作战，吃透 1 个市场的付费习惯、法务与渠道后再复制，胜率成倍提升。",
+      "rationale_en": "Protects a 4-person team from three-front dilution; mastering one jurisdiction's rails, law, and channel lifts odds sharply.",
+      "second_order_risk_zh": "推掉另外两个地区已经找上门来的种子意向订单，短期现金入账变慢。",
+      "second_order_risk_en": "Turns away warm inbound seed buyers from two regions, slowing near-term cash collection.",
+      "id": "B",
+      "label": "收缩聚焦：未来 6 个月只做 1 个单一海外法域（如先打通美国或新加坡成人+16+ 市场），暂缓全面三地齐发",
+      "rationale": "4 人团队最怕三线作战，吃透 1 个市场的付费习惯、法务与渠道后再复制，胜率成倍提升。",
+      "second_order_risk": "推掉另外两个地区已经找上门来的种子意向订单，短期现金入账变慢。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "用 Merchant of Record（MoR）外包全球税务收款，后端按租户所在区域部署多活存储与功能开关",
+      "label_en": "Delegate global VAT/tax checkout to a Merchant of Record (MoR) while running regional data-residency buckets and compliance feature flags",
+      "rationale_zh": "把最繁琐的多国税务交给专业 MoR 换时间，同时用标准配置旗标兼顾不同市场体验。",
+      "rationale_en": "Offloads multi-country tax headaches to an MoR while preserving regional feature flexibility via clean flags.",
+      "second_order_risk_zh": "MoR 抽佣（约 5%+）吃掉一部分毛利，且配置旗标一多极易出现“某地区误开违规功能”的回归事故。",
+      "second_order_risk_en": "MoR fees (~5%+) trim unit margin, and sprawling feature flags risk accidental compliance regressions across regions.",
+      "id": "C",
+      "label": "用 Merchant of Record（MoR）外包全球税务收款，后端按租户所在区域部署多活存储与功能开关",
+      "rationale": "把最繁琐的多国税务交给专业 MoR 换时间，同时用标准配置旗标兼顾不同市场体验。",
+      "second_order_risk": "MoR 抽佣（约 5%+）吃掉一部分毛利，且配置旗标一多极易出现“某地区误开违规功能”的回归事故。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "先在海外只开放“免注册离线体验 + 18+ 成人与导师采购账号”，彻底避开跨境低龄未成年人账号直连风险",
+      "label_en": "Limit overseas accounts initially to 18+ adult buyers and school/mentor seats (zero direct minor PII accounts), pairing with local offline sandboxes",
+      "rationale_zh": "从架构根源规避最严厉的跨国低龄隐私合规雷区，10 天内就能合法收款开班。",
+      "rationale_en": "Eliminates high-stakes cross-border child-PII liability at the architecture layer, enabling compliant launch within 10 days.",
+      "second_order_risk_zh": "学生端缺少云端跨设备存档和长期作品集账号，影响海外青少年 C 端复购。",
+      "second_order_risk_en": "Students lose cloud cross-device portfolios, weakening direct-to-family youth renewals.",
+      "id": "D",
+      "label": "先在海外只开放“免注册离线体验 + 18+ 成人与导师采购账号”，彻底避开跨境低龄未成年人账号直连风险",
+      "rationale": "从架构根源规避最严厉的跨国低龄隐私合规雷区，10 天内就能合法收款开班。",
+      "second_order_risk": "学生端缺少云端跨设备存档和长期作品集账号，影响海外青少年 C 端复购。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c12-f1",
+      "question_zh": "对一支只有 2 位工程师的出海小队来说，哪种复杂性最容易压垮产品：多国税务（可买 MoR 解决），还是多套分叉业务逻辑？",
+      "question_en": "For a 2-engineer export team, which complexity breaks velocity faster: multi-country tax (solvable via MoR) or forked product logic?",
+      "probes_assumption_zh": "训练区分“可外包合规基建”与“不可外包架构债”。",
+      "probes_assumption_en": "Distinguishes buyable compliance infrastructure from compounding codebase debt."
+    },
+    {
+      "id": "c12-f2",
+      "question_zh": "如果把隐私零画像做成显性卖点（“绝不用孩子对话训练模型、一键清空数据”），在欧美家长眼里它究竟是转化减分项还是加分项？",
+      "question_en": "If zero-profiling privacy is marketed openly ('never train on student chats, one-click delete'), does it hurt or boost conversion with overseas parents?",
+      "probes_assumption_zh": "检验“隐私严格必然损失转化”的未经验证预设。",
+      "probes_assumption_en": "Challenges the untested assumption that stricter privacy automatically lowers conversion."
+    },
+    {
+      "id": "c12-f3",
+      "question_zh": "在你的现金流模型里，加上 5% MoR 通道费、3% 跨境汇率波动缓冲和额外区域托管费后，海外定价需要比国内上浮多少才能保住 55% 毛利？",
+      "question_en": "Adding 5% MoR fees, 3% FX buffer, and regional hosting, how much higher must overseas pricing sit to defend a 55% gross margin?",
+      "probes_assumption_zh": "把合规与收款决策直接锚定到跨境多币种单位经济算账。",
+      "probes_assumption_en": "Anchors compliance architecture directly to multi-currency unit economics."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "2 名全栈工程师维护 3 套分支等于自杀。按最严隐私基线（零未成年人画像、明示 AI、一键删档）统一核心代码，再接 MoR 管税务，既保住研发速度，又能用高信任标准直接打动海外学校和家长。",
+      "opening_en": "Two engineers maintaining three forked backends destroys shipping speed. Unifying on the strictest privacy baseline plus MoR billing keeps one clean codebase while winning parent and school trust.",
+      "challenge_zh": "选 B 只做单一市场的人，如果你们押错第一个国家、6 个月后才发现另一地区付费意愿高 3 倍，怎么弥补错失的验证窗口？",
+      "challenge_en": "To Option B backers: what if your single chosen market converts slowly while an ignored region was ready to pay 3x more?"
+    },
+    "skeptic": {
+      "stance_option_id": "B",
+      "opening_zh": "合规不只是几行代码开关，还涉及本地客服时区、当地口碑渠道、货币发票和法律主体。4 人团队同时做美、德、新三个市场，每个市场都只能做到 30 分，最后全线平庸。",
+      "opening_en": "Compliance spans support hours, local distribution, invoicing, and legal entities, not just code flags. Splitting 4 people across US, Germany, and Singapore yields 30% quality everywhere.",
+      "challenge_zh": "选 A 三地同时开的同学，德国家长要德语合同与发票，美国家长要本地社区案例，你们 2 个非技术成员怎么在 45 天内同时打穿三国渠道？",
+      "challenge_en": "To Option A backers: with German invoicing and US community case studies due in 45 days, how do 2 non-engineers crack three markets at once?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "AI 教育产品出海：全球统一最严隐私合规，还是按地区拆分成两套版本？",
+  "summary": "你的 AI 商业学习工作台同时在北美、欧盟和亚洲招收学员，三地对未成年人同意、数据驻留与 AI 透明度要求不同。小团队该如何架构？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你们这支 4 人团队的 AI 学习与创业工作台在国内验证成功后，收到了来自美国、德国和新加坡家长与高校的付费咨询。但出海合规审计列出三套差异显著的规则：欧盟强调高透明 AI 披露、严格的数据可导出与删除权，以及严控未成年人画像；美国对 13 岁以下执行 COPPA 监护人可验证同意；亚洲目标市场则要求本地化支付与特定数据驻留托管。团队研发人手只有 2 位全栈工程师，如果同时维护三套完全不同的后端与功能开关，迭代速度会直接腰斩；如果全站按最严标准“一刀切”砍掉部分个性化记忆和社交互动，北美增长团队又担心体验显得拘谨、转化率掉 30%。",
+  "scenario_en": "After domestic validation, your 4-person AI learning workbench draws paid demand from parents and colleges in the US, Germany, and Singapore. Your compliance audit flags three distinct regimes: EU rules demand transparent AI disclosure, strict export/deletion rights, and tight limits on minor profiling; US COPPA mandates verifiable parental consent under age 13; Asian partners expect local payment rails and regional data residency. With only 2 full-stack engineers, maintaining three diverged forks cuts shipping velocity in half. Yet enforcing the strictest global baseline everywhere trims personalized memory and social feeds that your US growth partner expects for conversion.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "对一支只有 2 位工程师的出海小队来说，哪种复杂性最容易压垮产品：多国税务（可买 MoR 解决），还是多套分叉业务逻辑？",
+    "如果把隐私零画像做成显性卖点（“绝不用孩子对话训练模型、一键清空数据”），在欧美家长眼里它究竟是转化减分项还是加分项？",
+    "在你的现金流模型里，加上 5% MoR 通道费、3% 跨境汇率波动缓冲和额外区域托管费后，海外定价需要比国内上浮多少才能保住 55% 毛利？"
+  ],
+  "socratic_questions_en": [
+    "For a 2-engineer export team, which complexity breaks velocity faster: multi-country tax (solvable via MoR) or forked product logic?",
+    "If zero-profiling privacy is marketed openly ('never train on student chats, one-click delete'), does it hurt or boost conversion with overseas parents?",
+    "Adding 5% MoR fees, 3% FX buffer, and regional hosting, how much higher must overseas pricing sit to defend a 55% gross margin?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

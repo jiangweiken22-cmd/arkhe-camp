@@ -378,8 +378,9 @@ select {
 .topbar-nav {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-wrap: wrap;
+  max-width: 100%;
   padding: 4px;
   border-radius: var(--r-btn);
   background: var(--paper-2);
@@ -387,13 +388,13 @@ select {
 }
 
 .nav-pill {
-  min-height: 34px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 0 9px;
   border-radius: 7px;
   border: var(--bw-hair) solid transparent;
   background: transparent;
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: var(--fw-medium);
   cursor: pointer;
   white-space: nowrap;

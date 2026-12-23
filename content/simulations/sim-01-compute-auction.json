@@ -1,0 +1,382 @@
+{
+  "id": "sim-01-compute-auction",
+  "type": "simulation",
+  "pillar_type": "cross_disciplinary",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "player_count": "2-4",
+  "duration_minutes": 45,
+  "title_zh": "ArkheSim 01：算力集市拍卖（赢家诅咒与现金流动性博弈）",
+  "title_en": "ArkheSim 01: Compute Bazaar Auction (Winner's Curse & Liquidity Game)",
+  "summary_zh": "2–4 支 AI 工作室用有限启动现金竞拍 6 轮未知真实产出的 GPU 算力集群包，在信息不全与现金流约束下亲历“赢家诅咒”、估值校准与复式记账。",
+  "summary_en": "2 to 4 AI studios bid with limited cash across 6 rounds of GPU compute bundles whose exact demand value is noisy, experiencing the winner's curse, valuation calibration, and cashflow liquidity.",
+  "briefing_zh": "每支工作室手握 1,000 点初始现金，将在 6 轮密封竞价中争夺每轮 1 份 GPU 算力合同。每份合同包含一份公开的“市场需求估计区间”（例如 220 至 380 点营收），但真实结算营收只有中标并交付后才会揭晓。现金归零或负现金即爆仓淘汰。第 1 局故意隐藏 2 条系统底层规则，请通过观察每轮报价和余额变化自行推理规律，15 分钟后进入苏格拉底复盘并开启第 2 局策略重赛。",
+  "briefing_en": "Each studio starts with 1,000 cash credits across 6 sealed-bid rounds competing for 1 GPU compute contract per round. Each contract displays a noisy estimated revenue signal (for example, 220 to 380 credits), while true realized revenue appears only after delivery. Hitting zero cash triggers insolvency. Two system mechanics are intentionally undisclosed in Game 1 so teams reverse-engineer them from live outcomes, debrief, and replay Game 2.",
+  "parameters": [
+    {
+      "key": "starting_cash",
+      "label_zh": "初始现金",
+      "label_en": "Starting Cash",
+      "default_value": 1000,
+      "min": 500,
+      "max": 2000,
+      "unit": "credits",
+      "description_zh": "每支团队开局可用于竞价和抗波动的现金储备。",
+      "description_en": "Initial cash reserve available for bidding and absorbing losses."
+    },
+    {
+      "key": "total_rounds",
+      "label_zh": "单局轮数",
+      "label_en": "Rounds per Game",
+      "default_value": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "rounds",
+      "description_zh": "每局连续拍卖的算力合同批次数。",
+      "description_en": "Number of sequential compute contracts auctioned per match."
+    },
+    {
+      "key": "true_value_mean",
+      "label_zh": "合同真实均值",
+      "label_en": "Contract True Value Mean",
+      "default_value": 300,
+      "min": 150,
+      "max": 500,
+      "unit": "credits",
+      "description_zh": "真实营收的底层期望值（每轮从正态分布抽样）。",
+      "description_en": "Underlying mean of true realized revenue drawn each round."
+    },
+    {
+      "key": "signal_noise_sd",
+      "label_zh": "估价噪声标准差",
+      "label_en": "Private Signal Noise SD",
+      "default_value": 65,
+      "min": 20,
+      "max": 120,
+      "unit": "credits",
+      "description_zh": "发给各队的私密市场预测误差幅度，噪声越大赢家诅咒越强。",
+      "description_en": "Standard deviation of each team's noisy valuation estimate; higher noise amplifies winner's curse."
+    },
+    {
+      "key": "fixed_ops_burn",
+      "label_zh": "每轮固定底座开销",
+      "label_en": "Per-Round Fixed Ops Burn",
+      "default_value": 45,
+      "min": 10,
+      "max": 100,
+      "unit": "credits",
+      "description_zh": "无论是否中标，每轮必须扣除的基础机房与人员固定开支。",
+      "description_en": "Fixed studio overhead deducted every round regardless of winning."
+    }
+  ],
+  "rounds": [
+    {
+      "phase": "game_1_blind_play",
+      "title_zh": "第 1 局：信息留白限时博弈（隐藏 2 条系统规则）",
+      "title_en": "Game 1: Timed Play With 2 Hidden Rules",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "submit_bid",
+          "label_zh": "提交密封报价",
+          "label_en": "Submit Sealed Bid",
+          "input_type": "integer",
+          "range": [
+            0,
+            1000
+          ],
+          "cost_formula": "if winner: cash -= bid"
+        },
+        {
+          "action_id": "buy_signal_audit",
+          "label_zh": "花费 25 点购买第三方需求审计（噪声减半）",
+          "label_en": "Pay 25 credits for Demand Audit (halves signal noise)",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "cash -= 25"
+        },
+        {
+          "action_id": "pass_round",
+          "label_zh": "本轮弃拍保现金",
+          "label_en": "Pass Round to Preserve Cash",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "bid = 0"
+        }
+      ]
+    },
+    {
+      "phase": "socratic_debrief_and_reveal",
+      "title_zh": "苏格拉底复盘与隐藏规则揭晓",
+      "title_en": "Socratic Debrief & Hidden-Rule Reveal",
+      "round_seconds": 900,
+      "actions": []
+    },
+    {
+      "phase": "game_2_strategy_replay",
+      "title_zh": "第 2 局：全规则公开策略重赛",
+      "title_en": "Game 2: Full-Rule Strategy Replay",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "submit_bid",
+          "label_zh": "提交密封报价",
+          "label_en": "Submit Sealed Bid",
+          "input_type": "integer",
+          "range": [
+            0,
+            1000
+          ],
+          "cost_formula": "if winner: cash -= bid"
+        },
+        {
+          "action_id": "buy_signal_audit",
+          "label_zh": "花费 25 点购买第三方需求审计（噪声减半）",
+          "label_en": "Pay 25 credits for Demand Audit (halves signal noise)",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "cash -= 25"
+        },
+        {
+          "action_id": "pass_round",
+          "label_zh": "本轮弃拍保现金",
+          "label_en": "Pass Round to Preserve Cash",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "bid = 0"
+        }
+      ]
+    }
+  ],
+  "outcome_formulas": {
+    "private_signal": "signal_i = true_value + Normal(0, audit_i ? signal_noise_sd * 0.5 : signal_noise_sd)",
+    "winner_selection": "winner = argmax_i(bid_i) where bid_i <= cash_i (ties split contract 50/50)",
+    "round_cash_update": "cash_next_i = cash_i - fixed_ops_burn - (audit_i ? 25 : 0) - (is_winner_i ? bid_i : 0) + (is_winner_i ? realized_payout : 0)",
+    "realized_payout": "realized_payout = true_value * (1 - idle_penalty_rate) + bundle_synergy_bonus",
+    "final_score": "net_worth_i = cash_final_i + 150 * contracts_won_i (if cash_final_i > 0 else -999)"
+  },
+  "hidden_rules": [
+    "隐藏规则 1：第一价格密封拍卖的赢家诅咒放大器 (expected_max_signal(N=4) ≈ true_value + 1.03 * signal_noise_sd)",
+    "隐藏规则 2：流动性延迟与连胜集群协同红利 (payout_arrives_at = round + 1; if consecutive_wins >= 2 then bundle_synergy_bonus = +55)"
+  ],
+  "socratic_debrief_questions": [
+    {
+      "zh": "第 1 局中，哪一支队伍中标次数最多却反而现金最惨？请用“最高估价样本偏差”解释原因。",
+      "en": "Which team won the most contracts in Game 1 yet ended with the worst cash balance? Explain via highest-estimate bias."
+    },
+    {
+      "zh": "在揭晓 1 轮回款延迟规则后，你愿意把单轮最高出价锁在手头现金的百分之多少以内？",
+      "en": "Now that you know cash settles 1 round later, what maximum share of cash-on-hand will you risk in a single bid?"
+    },
+    {
+      "zh": "花 25 点买需求审计让误差减半，从期望收益看，这 25 点什么时候值、什么时候反而不值？",
+      "en": "When is paying 25 credits to halve signal noise positive EV, and when is it wasted?"
+    },
+    {
+      "zh": "把这局映射回现实 AI 算力采购或招投标：为什么大公司常在盲目抢标后才发现毛利倒挂？",
+      "en": "Mapping this to real GPU reservations or RFP bidding: why do aggressive winners often realize negative margin right after winning?"
+    }
+  ],
+  "replay_challenge_zh": "第 2 局重赛任务：公开全部规则后重跑 6 轮，目标做到零破产、正净利润，并在白板写下你们小队的“竞价折价系数 + 现金安全垫比例”公式。",
+  "replay_challenge_en": "Game 2 Replay Challenge: rerun 6 rounds with all rules visible, targeting zero insolvencies, positive net profit, and a written Bid-Shading plus Cash-Buffer formula.",
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheSim Complex-Systems Lab",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original MIT-licensed complex-systems micro-simulation parameters, formulas, and debrief questions."
+  },
+  "external_further_reading": [
+    {
+      "source": "Synthesis Complex-Systems Pedagogy Reference",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.synthesis.com/tutor",
+      "summary": "Proprietary simulation loop reference; all ArkheSim rules, math, and debriefs are 100% original MIT.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有模拟教学法参考，仅借鉴未知规则、限时博弈、苏格拉底复盘与重赛闭环，全部机制为 MIT 原创。"
+    },
+    {
+      "source": "CORE Econ: The Economy 2.0 (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://books.core-econ.org/the-economy/index.html",
+      "summary": "CC BY-NC-ND modern economics text on strategic games and equilibrium; external reading only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-ND 现代经济学线上读本，涵盖博弈互动与市场均衡，严禁复制仅作外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "ArkheSim 01：算力集市拍卖（赢家诅咒与现金流动性博弈）",
+  "summary": "2–4 支 AI 工作室用有限启动现金竞拍 6 轮未知真实产出的 GPU 算力集群包，在信息不全与现金流约束下亲历“赢家诅咒”、估值校准与复式记账。",
+  "practice_only": true,
+  "min_players": 2,
+  "max_players": 4,
+  "hidden_rule_specs": [
+    {
+      "rule_id": "HR-01A",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 1：第一价格密封拍卖的赢家诅咒放大器",
+      "title_en": "Hidden Rule 1: Winner's Curse Under Private Signal Noise",
+      "mechanic_formula": "expected_max_signal(N=4) ≈ true_value + 1.03 * signal_noise_sd",
+      "real_world_lesson_zh": "在 4 队各自拿到含噪声预测时，出价最高并中标的队伍往往正好拿到最乐观的高估样本，直接按预测均值出价必然系统性亏钱，必须主动打“竞标人数折价（Bid Shading）”。",
+      "real_world_lesson_en": "When 4 bidders receive noisy estimates, the highest bidder almost always drew the most optimistic error; bidding at face estimate loses systematically unless you apply bid shading."
+    },
+    {
+      "rule_id": "HR-01B",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 2：流动性延迟与连胜集群协同红利",
+      "title_en": "Hidden Rule 2: 1-Round Settlement Lag & Consecutive Synergy Bonus",
+      "mechanic_formula": "payout_arrives_at = round + 1; if consecutive_wins >= 2 then bundle_synergy_bonus = +55",
+      "real_world_lesson_zh": "中标营收要延后 1 轮才回款到账（应收账款周期），盲目一把梭哈赢下第 1 轮却掏空现金，会在第 2 轮因固定开销扣款直接断流，错失连胜 2 轮 +55 的规模协同红利。",
+      "real_world_lesson_en": "Contract cash settles 1 round later (receivables lag). Spending all cash to win Round 1 causes liquidity failure before Round 2 even pays out, forfeiting the +55 consecutive-cluster synergy."
+    }
+  ],
+  "hidden_rules_en": [
+    "Hidden Rule 1: Winner's Curse Under Private Signal Noise (expected_max_signal(N=4) ≈ true_value + 1.03 * signal_noise_sd)",
+    "Hidden Rule 2: 1-Round Settlement Lag & Consecutive Synergy Bonus (payout_arrives_at = round + 1; if consecutive_wins >= 2 then bundle_synergy_bonus = +55)"
+  ],
+  "visible_rules": [
+    "初始现金: default=1000 credits (500..2000)",
+    "单局轮数: default=6 rounds (4..10)",
+    "合同真实均值: default=300 credits (150..500)",
+    "估价噪声标准差: default=65 credits (20..120)",
+    "每轮固定底座开销: default=45 credits (10..100)"
+  ],
+  "visible_rules_en": [
+    "Starting Cash: default=1000 credits (500..2000)",
+    "Rounds per Game: default=6 rounds (4..10)",
+    "Contract True Value Mean: default=300 credits (150..500)",
+    "Private Signal Noise SD: default=65 credits (20..120)",
+    "Per-Round Fixed Ops Burn: default=45 credits (10..100)"
+  ],
+  "round_config": {
+    "round_seconds": 90,
+    "actions": [
+      {
+        "action_id": "submit_bid",
+        "label_zh": "提交密封报价",
+        "label_en": "Submit Sealed Bid",
+        "input_type": "integer",
+        "range": [
+          0,
+          1000
+        ],
+        "cost_formula": "if winner: cash -= bid"
+      },
+      {
+        "action_id": "buy_signal_audit",
+        "label_zh": "花费 25 点购买第三方需求审计（噪声减半）",
+        "label_en": "Pay 25 credits for Demand Audit (halves signal noise)",
+        "input_type": "boolean",
+        "range": [
+          0,
+          1
+        ],
+        "cost_formula": "cash -= 25"
+      },
+      {
+        "action_id": "pass_round",
+        "label_zh": "本轮弃拍保现金",
+        "label_en": "Pass Round to Preserve Cash",
+        "input_type": "boolean",
+        "range": [
+          0,
+          1
+        ],
+        "cost_formula": "bid = 0"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "key": "starting_cash",
+      "label_zh": "初始现金",
+      "label_en": "Starting Cash",
+      "default_value": 1000,
+      "min": 500,
+      "max": 2000,
+      "unit": "credits",
+      "description_zh": "每支团队开局可用于竞价和抗波动的现金储备。",
+      "description_en": "Initial cash reserve available for bidding and absorbing losses."
+    },
+    {
+      "key": "total_rounds",
+      "label_zh": "单局轮数",
+      "label_en": "Rounds per Game",
+      "default_value": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "rounds",
+      "description_zh": "每局连续拍卖的算力合同批次数。",
+      "description_en": "Number of sequential compute contracts auctioned per match."
+    },
+    {
+      "key": "true_value_mean",
+      "label_zh": "合同真实均值",
+      "label_en": "Contract True Value Mean",
+      "default_value": 300,
+      "min": 150,
+      "max": 500,
+      "unit": "credits",
+      "description_zh": "真实营收的底层期望值（每轮从正态分布抽样）。",
+      "description_en": "Underlying mean of true realized revenue drawn each round."
+    },
+    {
+      "key": "signal_noise_sd",
+      "label_zh": "估价噪声标准差",
+      "label_en": "Private Signal Noise SD",
+      "default_value": 65,
+      "min": 20,
+      "max": 120,
+      "unit": "credits",
+      "description_zh": "发给各队的私密市场预测误差幅度，噪声越大赢家诅咒越强。",
+      "description_en": "Standard deviation of each team's noisy valuation estimate; higher noise amplifies winner's curse."
+    },
+    {
+      "key": "fixed_ops_burn",
+      "label_zh": "每轮固定底座开销",
+      "label_en": "Per-Round Fixed Ops Burn",
+      "default_value": 45,
+      "min": 10,
+      "max": 100,
+      "unit": "credits",
+      "description_zh": "无论是否中标，每轮必须扣除的基础机房与人员固定开支。",
+      "description_en": "Fixed studio overhead deducted every round regardless of winning."
+    }
+  ],
+  "debrief_questions": [
+    "第 1 局中，哪一支队伍中标次数最多却反而现金最惨？请用“最高估价样本偏差”解释原因。",
+    "在揭晓 1 轮回款延迟规则后，你愿意把单轮最高出价锁在手头现金的百分之多少以内？",
+    "花 25 点买需求审计让误差减半，从期望收益看，这 25 点什么时候值、什么时候反而不值？",
+    "把这局映射回现实 AI 算力采购或招投标：为什么大公司常在盲目抢标后才发现毛利倒挂？"
+  ],
+  "debrief_questions_en": [
+    "Which team won the most contracts in Game 1 yet ended with the worst cash balance? Explain via highest-estimate bias.",
+    "Now that you know cash settles 1 round later, what maximum share of cash-on-hand will you risk in a single bid?",
+    "When is paying 25 credits to halve signal noise positive EV, and when is it wasted?",
+    "Mapping this to real GPU reservations or RFP bidding: why do aggressive winners often realize negative margin right after winning?"
+  ]
+}

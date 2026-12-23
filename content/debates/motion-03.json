@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-03",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "recommended_formats": [
+    "karl_popper",
+    "oxford_style"
+  ],
+  "title_zh": "学生学习工具：免费带广告 vs 月付 10 元无广告",
+  "title_en": "Student Learning Apps: Free With Ads vs 10 RMB/Month Ad-Free",
+  "motion_zh": "本方主张：面向青少年的学习与效率软件，采用低价透明订阅（无广告、不采集画像）比“免费看广告”更符合学生长期利益。",
+  "motion_en": "This House believes low-cost transparent ad-free subscriptions serve student learners better long term than free ad-supported learning apps.",
+  "context_zh": "引导学生拆解免费软件背后的注意力商业模式、数据隐私代价与家庭支付门槛之间的真实取舍。",
+  "context_en": "Guides learners to dissect attention-monetization incentives, privacy costs, and affordability barriers.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "广告商业模式的核心 KPI 是停留时长与点击率，天然与“帮学生高效学完快点休息”的目标背道而驰。",
+      "en": "Ad models optimize for screen time and clicks, structurally clashing with helping students finish efficiently and rest."
+    },
+    {
+      "zh": "10 元/月相当于两瓶饮料，却能换来零弹窗打断、零隐蔽学习弱点数据兜售。",
+      "en": "10 RMB/month buys uninterrupted focus and zero brokerage of student academic weakness data."
+    },
+    {
+      "zh": "付费模式可搭配“买四赠一奖学金池”或学校团购，消除低预算家庭的门槛。",
+      "en": "Paid tiers paired with scholarship seats or school licenses preserve access for tight family budgets."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "全球大量偏远地区与低收入家庭学生没有电子支付权限，强制付费墙会把最需要优质工具的孩子直接挡在外面。",
+      "en": "Many students lack digital payment access or spare budgets; paywalls lock out learners who need free tools most."
+    },
+    {
+      "zh": "在严格合规隔离下（零未成年人追踪、仅放静态语境相关赞助位），免费软件可以让 10 倍以上的学生平等获得 AI 学习工具。",
+      "en": "With strict non-tracking contextual sponsorships, free apps reach 10x more learners equitably."
+    },
+    {
+      "zh": "历史上正是免费开放的网络百科与开源工具大幅拉平了全球教育资源差距。",
+      "en": "Free open web resources historically did the most to narrow global educational gaps."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“激励错配伤害专注力”或“付费墙扩大教育不平等”的最强现实证据。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either attention-model incentive clash or paywall exclusion.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果一款免费学习软件承诺“不追踪学生隐私”，只放普通静态广告，它的千次展示收入（CPM）够付每天的大模型 API 算力账单吗？",
+      "question_en": "If a free study app bans tracking and shows only static ads, does non-targeted CPM actually cover daily LLM API costs?",
+      "weak_answer_trap_zh": "完全没算过广告单价与 Token 成本的数量级差距。",
+      "weak_answer_trap_en": "Ignoring the order-of-magnitude gap between static display CPM and inference token COGS."
+    },
+    {
+      "question_zh": "对没有银行卡或父母拒绝线上绑卡的 11 岁孩子，月付 10 元订阅如何不把他们排除在外？",
+      "question_en": "For an 11-year-old whose family avoids online subscriptions, how does a 10 RMB paywall avoid excluding them?",
+      "weak_answer_trap_zh": "轻描淡写“10 元很便宜大家都有”，忽视真实支付门槛。",
+      "weak_answer_trap_en": "Dismissing payment friction with '10 RMB is cheap for everyone.'"
+    }
+  ],
+  "likely_fallacies": [
+    "YC-02",
+    "YC-07",
+    "YC-08"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "学生学习工具：免费带广告 vs 月付 10 元无广告",
+  "debate_subtype": "motion",
+  "debate_format": "karl_popper",
+  "summary": "引导学生拆解免费软件背后的注意力商业模式、数据隐私代价与家庭支付门槛之间的真实取舍。",
+  "summary_zh": "引导学生拆解免费软件背后的注意力商业模式、数据隐私代价与家庭支付门槛之间的真实取舍。",
+  "summary_en": "Guides learners to dissect attention-monetization incentives, privacy costs, and affordability barriers.",
+  "motion": "本方主张：面向青少年的学习与效率软件，采用低价透明订阅（无广告、不采集画像）比“免费看广告”更符合学生长期利益。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“激励错配伤害专注力”或“付费墙扩大教育不平等”的最强现实证据。",
+    "prompt_en": "Spend 30 seconds steelmanning either attention-model incentive clash or paywall exclusion."
+  }
+}

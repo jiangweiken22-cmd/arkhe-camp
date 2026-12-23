@@ -1,0 +1,304 @@
+{
+  "id": "debate-rubric-debate-logic",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "title_zh": "通用论证与逻辑评分量表（MIT 原创）",
+  "title_en": "Universal Argumentation & Logic Scoring Rubric (MIT Original)",
+  "summary_zh": "适用于波普尔、林肯-道格拉斯、英国议会制与牛津制的 4 维 1–5 分评分量表，重点考核第一性原理清晰度、一手证据、钢人化交锋与知错修正。",
+  "summary_en": "Four-dimension 1 to 5 scoring rubric for Karl Popper, LD, BP, and Oxford rounds measuring clarity, primary evidence, steelman clash, and intellectual agility.",
+  "scale_min": 1,
+  "scale_max": 5,
+  "pass_total_score": 12,
+  "max_total_score": 20,
+  "dimensions": [
+    {
+      "id": "clarity_first_principles",
+      "name_zh": "1. 论点与第一性原理清晰度",
+      "name_en": "1. Claim & First-Principles Clarity",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "立场模糊、概念漂移，通篇情绪口号且缺少定义边界。",
+          "en": "Vague thesis, shifting definitions, and slogan-heavy assertions."
+        },
+        {
+          "score": 2,
+          "zh": "有基本立场，但核心因果链条跳步明显。",
+          "en": "Clear stance yet noticeable logical leaps in the causal chain."
+        },
+        {
+          "score": 3,
+          "zh": "论点边界清晰、因果完整，听众一次即可听懂核心主张。",
+          "en": "Clear boundaries and intact causal steps easily followed on first listen."
+        },
+        {
+          "score": 4,
+          "zh": "能把复杂争议拆回 2–3 条底层机制（激励、成本、约束），表达干练。",
+          "en": "Breaks complex issues cleanly into 2 to 3 underlying mechanisms (incentives, costs, constraints)."
+        },
+        {
+          "score": 5,
+          "zh": "定义无懈可击，主动界定适用前提与边界条件，零空洞修饰。",
+          "en": "Crisp definitions with explicit scope conditions and zero filler."
+        }
+      ]
+    },
+    {
+      "id": "evidence_causal_rigor",
+      "name_zh": "2. 证据与因果严谨度",
+      "name_en": "2. Evidence & Causal Rigor",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "全靠拍脑袋断言或出现 2 次以上未修正的严重逻辑谬误。",
+          "en": "Unsupported claims or 2+ unrepaired major logical fallacies."
+        },
+        {
+          "score": 2,
+          "zh": "仅引用零散个案或二手传闻，未核查基线样本。",
+          "en": "Relies on cherry-picked anecdotes without baseline checks."
+        },
+        {
+          "score": 3,
+          "zh": "提供可核验数据或真实实例，无明显因果倒置或偷换概念。",
+          "en": "Cites verifiable data or concrete cases free of major causal fallacies."
+        },
+        {
+          "score": 4,
+          "zh": "能区分相关性与因果性，量化收益与隐性二阶代价，回应黄牌迅速准确。",
+          "en": "Separates correlation from causation, quantifies second-order costs, and resolves yellow cards cleanly."
+        },
+        {
+          "score": 5,
+          "zh": "多源一手证据交叉印证，主动交代反例与不确定区间，逻辑零硬伤。",
+          "en": "Triangulates primary evidence, states uncertainty bounds openly, and holds zero logical flaws."
+        }
+      ]
+    },
+    {
+      "id": "steelman_clash_weighing",
+      "name_zh": "3. 直接交锋与钢人化权衡",
+      "name_en": "3. Direct Clash & Steelman Weighing",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "自说自话回避对手核心论点，或刻意曲解对手立场竖稻草人。",
+          "en": "Talks past opponent or attacks a distorted straw man."
+        },
+        {
+          "score": 2,
+          "zh": "尝试回应对手，但只挑对手最弱的边角细节反击。",
+          "en": "Responds selectively to trivial side remarks while dodging core clash."
+        },
+        {
+          "score": 3,
+          "zh": "完成 30 秒钢人化复述并获对手确认，直接回应主线分歧。",
+          "en": "Delivers confirmed 30s Steelman and engages main points directly."
+        },
+        {
+          "score": 4,
+          "zh": "在钢人化后明确比较双方影响幅度、概率与可逆性，说明己方权重为何更高。",
+          "en": "Compares magnitude, probability, and reversibility explicitly after steelmanning."
+        },
+        {
+          "score": 5,
+          "zh": "即使放行对手最强假设仍能证明己方衡量标准胜出，掌控全场胜负手。",
+          "en": "Demonstrates why their criterion wins even on opponent's strongest ground."
+        }
+      ]
+    },
+    {
+      "id": "agility_intellectual_honesty",
+      "name_zh": "4. 临场修正与质询礼仪",
+      "name_en": "4. Intellectual Agility & Cross-Exam Composure",
+      "weight": 0.25,
+      "anchors": [
+        {
+          "score": 1,
+          "zh": "遭质询时打断、回避或情绪失控，明显错误死不承认。",
+          "en": "Interrupts, evades direct questions, or clings to disproven errors."
+        },
+        {
+          "score": 2,
+          "zh": "能保持基本礼貌，但面对突发质询回答含糊拖延。",
+          "en": "Polite yet stalls or gives evasive answers under cross-exam."
+        },
+        {
+          "score": 3,
+          "zh": "冷静简洁回应质询与 POI，时间节奏控制得当。",
+          "en": "Answers cross-exam and POIs calmly with disciplined pacing."
+        },
+        {
+          "score": 4,
+          "zh": "面对有力反驳能大方让步局部小错，并顺势把讨论拉回核心主线。",
+          "en": "Concedes minor points honestly while anchoring back to core thesis."
+        },
+        {
+          "score": 5,
+          "zh": "展现高阶求真素养：提问精准一针见血，回应有理有据且能推动全场认知深化。",
+          "en": "Sharp, fair questioning and composed answers that elevate the whole room's understanding."
+        }
+      ]
+    }
+  ],
+  "open_source_ref": {
+    "source": "Matthew J. Van Cleave - Introduction to Logic and Critical Thinking (UMN OTL) + ArkheCamp Original",
+    "license": "CC-BY-4.0",
+    "usage_scope": "adapted_permissive",
+    "verified_at": "2026-12-23",
+    "url": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking",
+    "adaptation_note": "Original MIT scoring rubric incorporating informal-fallacy and argument-structure rigor inspired by Van Cleave's CC BY textbook."
+  },
+  "locale": "bilingual",
+  "title": "通用论证与逻辑评分量表（MIT 原创）",
+  "debate_subtype": "rubric",
+  "debate_format": "rubric_kit",
+  "summary": "适用于波普尔、林肯-道格拉斯、英国议会制与牛津制的 4 维 1–5 分评分量表，重点考核第一性原理清晰度、一手证据、钢人化交锋与知错修正。",
+  "rubric": {
+    "scale_min": 1,
+    "scale_max": 5,
+    "dimensions": [
+      {
+        "id": "clarity_first_principles",
+        "name_zh": "1. 论点与第一性原理清晰度",
+        "name_en": "1. Claim & First-Principles Clarity",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "立场模糊、概念漂移，通篇情绪口号且缺少定义边界。",
+            "en": "Vague thesis, shifting definitions, and slogan-heavy assertions."
+          },
+          {
+            "score": 2,
+            "zh": "有基本立场，但核心因果链条跳步明显。",
+            "en": "Clear stance yet noticeable logical leaps in the causal chain."
+          },
+          {
+            "score": 3,
+            "zh": "论点边界清晰、因果完整，听众一次即可听懂核心主张。",
+            "en": "Clear boundaries and intact causal steps easily followed on first listen."
+          },
+          {
+            "score": 4,
+            "zh": "能把复杂争议拆回 2–3 条底层机制（激励、成本、约束），表达干练。",
+            "en": "Breaks complex issues cleanly into 2 to 3 underlying mechanisms (incentives, costs, constraints)."
+          },
+          {
+            "score": 5,
+            "zh": "定义无懈可击，主动界定适用前提与边界条件，零空洞修饰。",
+            "en": "Crisp definitions with explicit scope conditions and zero filler."
+          }
+        ]
+      },
+      {
+        "id": "evidence_causal_rigor",
+        "name_zh": "2. 证据与因果严谨度",
+        "name_en": "2. Evidence & Causal Rigor",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "全靠拍脑袋断言或出现 2 次以上未修正的严重逻辑谬误。",
+            "en": "Unsupported claims or 2+ unrepaired major logical fallacies."
+          },
+          {
+            "score": 2,
+            "zh": "仅引用零散个案或二手传闻，未核查基线样本。",
+            "en": "Relies on cherry-picked anecdotes without baseline checks."
+          },
+          {
+            "score": 3,
+            "zh": "提供可核验数据或真实实例，无明显因果倒置或偷换概念。",
+            "en": "Cites verifiable data or concrete cases free of major causal fallacies."
+          },
+          {
+            "score": 4,
+            "zh": "能区分相关性与因果性，量化收益与隐性二阶代价，回应黄牌迅速准确。",
+            "en": "Separates correlation from causation, quantifies second-order costs, and resolves yellow cards cleanly."
+          },
+          {
+            "score": 5,
+            "zh": "多源一手证据交叉印证，主动交代反例与不确定区间，逻辑零硬伤。",
+            "en": "Triangulates primary evidence, states uncertainty bounds openly, and holds zero logical flaws."
+          }
+        ]
+      },
+      {
+        "id": "steelman_clash_weighing",
+        "name_zh": "3. 直接交锋与钢人化权衡",
+        "name_en": "3. Direct Clash & Steelman Weighing",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "自说自话回避对手核心论点，或刻意曲解对手立场竖稻草人。",
+            "en": "Talks past opponent or attacks a distorted straw man."
+          },
+          {
+            "score": 2,
+            "zh": "尝试回应对手，但只挑对手最弱的边角细节反击。",
+            "en": "Responds selectively to trivial side remarks while dodging core clash."
+          },
+          {
+            "score": 3,
+            "zh": "完成 30 秒钢人化复述并获对手确认，直接回应主线分歧。",
+            "en": "Delivers confirmed 30s Steelman and engages main points directly."
+          },
+          {
+            "score": 4,
+            "zh": "在钢人化后明确比较双方影响幅度、概率与可逆性，说明己方权重为何更高。",
+            "en": "Compares magnitude, probability, and reversibility explicitly after steelmanning."
+          },
+          {
+            "score": 5,
+            "zh": "即使放行对手最强假设仍能证明己方衡量标准胜出，掌控全场胜负手。",
+            "en": "Demonstrates why their criterion wins even on opponent's strongest ground."
+          }
+        ]
+      },
+      {
+        "id": "agility_intellectual_honesty",
+        "name_zh": "4. 临场修正与质询礼仪",
+        "name_en": "4. Intellectual Agility & Cross-Exam Composure",
+        "weight": 0.25,
+        "anchors": [
+          {
+            "score": 1,
+            "zh": "遭质询时打断、回避或情绪失控，明显错误死不承认。",
+            "en": "Interrupts, evades direct questions, or clings to disproven errors."
+          },
+          {
+            "score": 2,
+            "zh": "能保持基本礼貌，但面对突发质询回答含糊拖延。",
+            "en": "Polite yet stalls or gives evasive answers under cross-exam."
+          },
+          {
+            "score": 3,
+            "zh": "冷静简洁回应质询与 POI，时间节奏控制得当。",
+            "en": "Answers cross-exam and POIs calmly with disciplined pacing."
+          },
+          {
+            "score": 4,
+            "zh": "面对有力反驳能大方让步局部小错，并顺势把讨论拉回核心主线。",
+            "en": "Concedes minor points honestly while anchoring back to core thesis."
+          },
+          {
+            "score": 5,
+            "zh": "展现高阶求真素养：提问精准一针见血，回应有理有据且能推动全场认知深化。",
+            "en": "Sharp, fair questioning and composed answers that elevate the whole room's understanding."
+          }
+        ]
+      }
+    ]
+  }
+}

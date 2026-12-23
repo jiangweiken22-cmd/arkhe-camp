@@ -1,0 +1,252 @@
+{
+  "id": "knowledge-k2-ml-autograd",
+  "code": "K2",
+  "tier_order": 2,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 4,
+  "prerequisites_zh": "完成 K1（线性代数、链式法则与 NumPy 向量化）",
+  "prerequisites_en": [
+    "Completed K1 (linear algebra, chain rule, vectorized NumPy)"
+  ],
+  "title_zh": "K2 知识课第二阶：经典机器学习与从零手搓自动微分（Autograd）",
+  "title_en": "K2 Deep Knowledge Tier 2: Classical ML & Reverse-Mode Autograd from Scratch",
+  "summary_zh": "打破神经网络黑盒：手写标量与张量反向传播引擎、经典回归/树模型防泄露评测、初始化与归一化诊断，以及字符级语言模型（Bigram -> MLP -> WaveNet）。",
+  "summary_en": "Crack open the neural black box: implement reverse-mode autograd, leakage-free classical ML baselines, activation/gradient diagnostics, and character-level LMs.",
+  "syllabus_units": [
+    {
+      "unit_id": "K2-U1",
+      "hours": 5,
+      "title_zh": "偏差-方差权衡、正则化与纯 NumPy 经典模型",
+      "title_en": "Bias-Variance, Regularization & Pure-NumPy Classical ML",
+      "outcome_zh": "不调高阶黑盒直接手写逻辑回归与决策树，并做严格分层交叉验证防泄露。",
+      "outcome_en": "Code Logistic Regression and Decision Trees in NumPy with leak-free cross-validation."
+    },
+    {
+      "unit_id": "K2-U2",
+      "hours": 5,
+      "title_zh": "反向模式自动微分（Autograd）与计算图拓扑排序",
+      "title_en": "Reverse-Mode Autograd & Topological Backprop",
+      "outcome_zh": "参照 micrograd/tinytorch 从零构建计算图引擎并训练非线性二分类 MLP。",
+      "outcome_en": "Build a micrograd-style autograd engine with topological backprop and train a 2-layer MLP."
+    },
+    {
+      "unit_id": "K2-U3",
+      "hours": 5,
+      "title_zh": "初始化、LayerNorm/RMSNorm、AdamW 与梯度直方图诊脉",
+      "title_en": "Kaiming Init, RMSNorm, AdamW & Gradient Diagnostics",
+      "outcome_zh": "复现激活饱和与梯度爆炸故障，学会通过逐层梯度/更新比直方图精准调参。",
+      "outcome_en": "Diagnose dead neurons and exploding gradients via per-layer activation and update histograms."
+    },
+    {
+      "unit_id": "K2-U4",
+      "hours": 5,
+      "title_zh": "字符级自回归语言模型进阶（Bigram -> MLP -> WaveNet）",
+      "title_en": "Character-Level Language Models (Bigram to WaveNet)",
+      "outcome_zh": "逐代追踪验证集负对数似然（NLL）下降，建立深度网络迭代实验方法论。",
+      "outcome_en": "Track validation NLL across architectures to internalize empirical deep-learning iteration."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "mini-autograd",
+      "title_zh": "手搓反向模式 Autograd 与 2 层 MLP 引擎",
+      "title_en": "From-Scratch Autograd Engine & 2-Layer MLP",
+      "scope_zh": "手写标量/小张量 Value 计算节点、拓扑排序 backward、tanh/ReLU/cross-entropy 与 SGD/AdamW 优化器。",
+      "scope_en": "Implement scalar/tensor computational graph nodes, topological backward, activations, and AdamW from scratch.",
+      "verifiable_pass_criteria_zh": "与 PyTorch autograd 数值梯度比对最大误差 <1e-6，双月形非线性数据集测试准确率 >=95%。",
+      "verifiable_pass_criteria_en": "Gradients match PyTorch autograd within 1e-6 and 2-layer MLP hits >=95% accuracy on two-moons.",
+      "automated_check_command": "pytest tests/test_mini_autograd.py"
+    },
+    {
+      "repo_template_name": "ml-bench-from-scratch",
+      "title_zh": "纯 NumPy 经典 ML 与字符级语言模型基准",
+      "title_en": "NumPy Classical ML & Character LM Benchmark",
+      "scope_zh": "手写逻辑回归、基尼不纯度决策树及 Bigram/MLP 字符级语言模型，并输出梯度分布诊断报告。",
+      "scope_en": "Implement Logistic Regression, Gini Decision Tree, and Bigram/MLP char-LM with gradient diagnostics.",
+      "verifiable_pass_criteria_zh": "决策树与逻辑回归准确率对齐 scikit-learn（误差 <=1.5%），MLP 字符模型验证 NLL 显著低于 Bigram。",
+      "verifiable_pass_criteria_en": "Matches scikit-learn within 1.5% accuracy and MLP char-LM beats Bigram validation NLL cleanly.",
+      "automated_check_command": "pytest tests/test_ml_and_charlm.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "karpathy/micrograd & karpathy/makemore & karpathy/nn-zero-to-hero",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/karpathy/micrograd",
+      "adaptation_note": "MIT gold-standard first-principles autograd and character-LM progression."
+    },
+    {
+      "source": "harvard-edge/cs249r_book/tree/main/tinytorch",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/harvard-edge/cs249r_book/tree/main/tinytorch",
+      "adaptation_note": "Strictly the MIT-licensed tinytorch sub-component only (textbook books/ excluded)."
+    },
+    {
+      "source": "datawhalechina/machine-learning-toy-code",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/machine-learning-toy-code",
+      "adaptation_note": "Verified MIT pure-NumPy classical ML implementations."
+    },
+    {
+      "source": "microsoft/ML-For-Beginners & rasbt/machine-learning-book",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/ML-For-Beginners",
+      "adaptation_note": "MIT classical machine learning exercises and PyTorch reference code."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Datawhale LeeDL Tutorial & Thorough PyTorch (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/leedl-tutorial",
+      "summary": "CC BY-NC-SA deep-learning study notes; strictly external reference.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 中文深度学习课程笔记，仅作外部阅读链接。"
+    },
+    {
+      "source": "fastai/fastbook (GPL-3.0 / O'Reilly, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/fastai/fastbook",
+      "summary": "GPL-3.0 notebooks and O'Reilly prose; strictly external link.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "代码为 GPL-3.0 且正文归 O'Reilly 版权所有，严禁复制仅作外链。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "能用经典可解释模型做客户流失与需求预测基线，为商业计划书提供诚实数据底座。",
+    "arkheos_hook_en": "Use leakage-free tabular baselines to ground churn and demand models inside ArkheOS.",
+    "arkhecoplay_hook_zh": "把反向传播计算图可视化做成浏览器交互实验器发至 ArkheCoplay。",
+    "arkhecoplay_hook_en": "Ship interactive autograd graph visualizers directly to ArkheCoplay.",
+    "community_pr_track_zh": "学生原创 Autograd 扩展算子与单测可提交至 community/tiny-labs/。",
+    "community_pr_track_en": "Contribute new autograd ops and gradient tests to community/tiny-labs/."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K2",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K2 知识课第二阶：经典机器学习与从零手搓自动微分（Autograd）",
+  "summary": "打破神经网络黑盒：手写标量与张量反向传播引擎、经典回归/树模型防泄露评测、初始化与归一化诊断，以及字符级语言模型（Bigram -> MLP -> WaveNet）。",
+  "tier": 2,
+  "prerequisites": [
+    "完成 K1（线性代数、链式法则与 NumPy 向量化）"
+  ],
+  "prerequisites_summary_zh": "完成 K1（线性代数、链式法则与 NumPy 向量化）",
+  "prerequisites_summary_en": "Completed K1 (linear algebra, chain rule, vectorized NumPy)",
+  "modules": [
+    {
+      "unit_id": "K2-U1",
+      "hours": 5,
+      "title_zh": "偏差-方差权衡、正则化与纯 NumPy 经典模型",
+      "title_en": "Bias-Variance, Regularization & Pure-NumPy Classical ML",
+      "outcome_zh": "不调高阶黑盒直接手写逻辑回归与决策树，并做严格分层交叉验证防泄露。",
+      "outcome_en": "Code Logistic Regression and Decision Trees in NumPy with leak-free cross-validation."
+    },
+    {
+      "unit_id": "K2-U2",
+      "hours": 5,
+      "title_zh": "反向模式自动微分（Autograd）与计算图拓扑排序",
+      "title_en": "Reverse-Mode Autograd & Topological Backprop",
+      "outcome_zh": "参照 micrograd/tinytorch 从零构建计算图引擎并训练非线性二分类 MLP。",
+      "outcome_en": "Build a micrograd-style autograd engine with topological backprop and train a 2-layer MLP."
+    },
+    {
+      "unit_id": "K2-U3",
+      "hours": 5,
+      "title_zh": "初始化、LayerNorm/RMSNorm、AdamW 与梯度直方图诊脉",
+      "title_en": "Kaiming Init, RMSNorm, AdamW & Gradient Diagnostics",
+      "outcome_zh": "复现激活饱和与梯度爆炸故障，学会通过逐层梯度/更新比直方图精准调参。",
+      "outcome_en": "Diagnose dead neurons and exploding gradients via per-layer activation and update histograms."
+    },
+    {
+      "unit_id": "K2-U4",
+      "hours": 5,
+      "title_zh": "字符级自回归语言模型进阶（Bigram -> MLP -> WaveNet）",
+      "title_en": "Character-Level Language Models (Bigram to WaveNet)",
+      "outcome_zh": "逐代追踪验证集负对数似然（NLL）下降，建立深度网络迭代实验方法论。",
+      "outcome_en": "Track validation NLL across architectures to internalize empirical deep-learning iteration."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "mini-autograd",
+      "title_zh": "手搓反向模式 Autograd 与 2 层 MLP 引擎",
+      "title_en": "From-Scratch Autograd Engine & 2-Layer MLP",
+      "scope_zh": "手写标量/小张量 Value 计算节点、拓扑排序 backward、tanh/ReLU/cross-entropy 与 SGD/AdamW 优化器。",
+      "scope_en": "Implement scalar/tensor computational graph nodes, topological backward, activations, and AdamW from scratch.",
+      "verifiable_pass_criteria_zh": "与 PyTorch autograd 数值梯度比对最大误差 <1e-6，双月形非线性数据集测试准确率 >=95%。",
+      "verifiable_pass_criteria_en": "Gradients match PyTorch autograd within 1e-6 and 2-layer MLP hits >=95% accuracy on two-moons.",
+      "automated_check_command": "pytest tests/test_mini_autograd.py"
+    },
+    {
+      "repo_template_name": "ml-bench-from-scratch",
+      "title_zh": "纯 NumPy 经典 ML 与字符级语言模型基准",
+      "title_en": "NumPy Classical ML & Character LM Benchmark",
+      "scope_zh": "手写逻辑回归、基尼不纯度决策树及 Bigram/MLP 字符级语言模型，并输出梯度分布诊断报告。",
+      "scope_en": "Implement Logistic Regression, Gini Decision Tree, and Bigram/MLP char-LM with gradient diagnostics.",
+      "verifiable_pass_criteria_zh": "决策树与逻辑回归准确率对齐 scikit-learn（误差 <=1.5%），MLP 字符模型验证 NLL 显著低于 Bigram。",
+      "verifiable_pass_criteria_en": "Matches scikit-learn within 1.5% accuracy and MLP char-LM beats Bigram validation NLL cleanly.",
+      "automated_check_command": "pytest tests/test_ml_and_charlm.py"
+    }
+  ],
+  "ecosystem_export": "community",
+  "green_resources": [
+    {
+      "source": "karpathy/micrograd & karpathy/makemore & karpathy/nn-zero-to-hero",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/karpathy/micrograd",
+      "adaptation_note": "MIT gold-standard first-principles autograd and character-LM progression."
+    },
+    {
+      "source": "harvard-edge/cs249r_book/tree/main/tinytorch",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/harvard-edge/cs249r_book/tree/main/tinytorch",
+      "adaptation_note": "Strictly the MIT-licensed tinytorch sub-component only (textbook books/ excluded)."
+    },
+    {
+      "source": "datawhalechina/machine-learning-toy-code",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/machine-learning-toy-code",
+      "adaptation_note": "Verified MIT pure-NumPy classical ML implementations."
+    },
+    {
+      "source": "microsoft/ML-For-Beginners & rasbt/machine-learning-book",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/ML-For-Beginners",
+      "adaptation_note": "MIT classical machine learning exercises and PyTorch reference code."
+    }
+  ]
+}

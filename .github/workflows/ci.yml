@@ -46,10 +46,11 @@ jobs:
           python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
           python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 
-      - name: Verify cross-references, PocketBase 21-collection rules & secret hygiene
+      - name: Verify cross-references, PocketBase 23-collection rules, license gate & secret hygiene
         run: |
           python3 contracts/tools/verify_cross_refs.py
           PB_BIN="$HOME/.cache/yw-pb/0.40.6/pocketbase" python3 contracts/tools/verify_pb_schema.py
+          python3 contracts/tools/check_licenses.py
           python3 contracts/tools/scan_secrets.py
 
       - name: Tutor service typecheck, build, golden regression, CollabHub tests & draft synthesis check

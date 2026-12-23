@@ -1,0 +1,189 @@
+{
+  "id": "elective-e4-crossborder-consulting",
+  "code": "E4",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 5,
+  "prerequisites_zh": "完成三情景现金流、单位经济与 BATNA 商业谈判基础",
+  "prerequisites_en": [
+    "Completed 3-scenario cashflow, unit economics, and BATNA negotiation basics"
+  ],
+  "title_zh": "E4 跨境商业、独立站出海与商业咨询实战",
+  "title_en": "E4 Cross-Border Commerce, Global Launch & Business Advisory",
+  "summary_zh": "面向出海独立站与跨境商业顾问：海外细分市场验证、5 币种定价与汇率缓冲、MoR 税务结算、SEO/GEO 获客（llms.txt 与结构化数据）及可收费企业诊断包。",
+  "summary_en": "Built for cross-border operators and advisors: overseas beachhead validation, multi-currency FX pricing, MoR tax rails, SEO/GEO acquisition, and paid advisory playbooks.",
+  "syllabus_units": [
+    {
+      "unit_id": "E4-U1",
+      "hours": 4,
+      "title_zh": "海外海滩头市场筛选与跨文化需求访谈",
+      "title_en": "Overseas Beachhead Selection & Cross-Cultural Discovery",
+      "outcome_zh": "用公开海关、社区与搜索信号锁定 1 个海外高付费细分场景并跑完 10 场英文/目标语访谈。",
+      "outcome_en": "Pinpoint 1 high-WTP overseas niche using public market signals and 10 target-language interviews."
+    },
+    {
+      "unit_id": "E4-U2",
+      "hours": 4,
+      "title_zh": "多币种定价、购买力平价（PPP）与 MoR 税务合规",
+      "title_en": "Multi-Currency Pricing, PPP & MoR Tax Architecture",
+      "outcome_zh": "核算直连主体与 MoR 的 30 万美元 ARR 盈亏平衡点，建立 5 币种含 5% 汇率缓冲的定价表。",
+      "outcome_en": "Compute direct-entity vs MoR breakeven and build a 5-currency pricing sheet with 5% FX buffers."
+    },
+    {
+      "unit_id": "E4-U3",
+      "hours": 4,
+      "title_zh": "SEO / GEO 精准获客与海外高信任技术内容资产",
+      "title_en": "SEO / GEO Organic Acquisition & High-Trust Docs",
+      "outcome_zh": "部署结构化文档、llms.txt、可核验对比页与开源案例，实现低 CAC 跨境线索流入。",
+      "outcome_en": "Ship structured docs, llms.txt, verifiable comparison pages, and OSS demos for low-CAC inbound leads."
+    },
+    {
+      "unit_id": "E4-U4",
+      "hours": 4,
+      "title_zh": "可收费跨境商业诊断包与顾问 BATNA 报价谈判",
+      "title_en": "Paid Diagnostic Offers & Advisory BATNA Negotiation",
+      "outcome_zh": "将咨询方法封装成 2 周固定范围付费诊断包，完成真实客户报价模拟与 Give-Get 条款书。",
+      "outcome_en": "Package consulting expertise into a fixed-scope 2-week paid diagnostic with Give-Get contract terms."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "crossborder-launch-dossier",
+      "title_zh": "5 币种跨境上线定价器与 10 页可收费商业诊断模板",
+      "title_en": "5-Currency Launch Pricer & Paid Advisory Diagnostic Pack",
+      "scope_zh": "构建含 VAT/JCT/MoR 费率与 -8% FX 压测的定价计算脚本，并输出 1 份面向真实出海企业的双语商业诊断样本。",
+      "scope_en": "Build a multi-currency margin simulator modeling VAT, MoR fees, and -8% FX shocks plus a bilingual client diagnostic sample.",
+      "verifiable_pass_criteria_zh": "通过全部 5 币种压测毛利 >=50% 单元测试，并获至少 1 位真人商业导师红蓝军评审通过。",
+      "verifiable_pass_criteria_en": "Passes automated >=50% stressed-margin checks across 5 currencies and clears a human mentor Red-Team IC review.",
+      "automated_check_command": "python3 scripts/verify_fx_margin.py data/pricing-5ccy.json"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "Electronic Commerce: The Strategic Perspective (BCcampus, UMN OTL)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/electronic-commerce-the-strategic-perspective",
+      "adaptation_note": "CC BY digital commerce strategy and distribution channel economics."
+    },
+    {
+      "source": "Principles of Financial Management (Aurora University, UMN OTL, 2026)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/principles-of-financial-management",
+      "adaptation_note": "Verified 2026 CC BY corporate finance textbook covering FX risk and working capital."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "MIT Sloan OCW 15.902 Strategic Management (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://ocw.mit.edu/courses/15-902-strategic-management-i-fall-2006/",
+      "summary": "CC BY-NC-SA MBA strategy course; external non-commercial reading link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "MIT Sloan CC BY-NC-SA 战略管理课程外链，仅供非商用延伸阅读。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "本自选方向直连 ArkheOS 跨境贸易法务合规席与 5 币种 12 套现金流压力终审。",
+    "arkheos_hook_en": "Direct bridge to ArkheOS cross-border compliance seat and 5-currency 12-scenario cashflow audits.",
+    "arkhecoplay_hook_zh": "将出海小工具或双语互动评测表发布至 ArkheCoplay 验证海外自然点击与反馈。",
+    "arkhecoplay_hook_en": "Publish bilingual diagnostic calculators on ArkheCoplay to test organic overseas traction.",
+    "community_pr_track_zh": "各国 MoR 费率更新与公开跨境合规踩坑笔记可按 CC BY 4.0 提交社区维护。",
+    "community_pr_track_en": "Contribute verified public MoR/FX checklists under CC BY 4.0 to the community playbook."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E4",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E4 跨境商业、独立站出海与商业咨询实战",
+  "summary": "面向出海独立站与跨境商业顾问：海外细分市场验证、5 币种定价与汇率缓冲、MoR 税务结算、SEO/GEO 获客（llms.txt 与结构化数据）及可收费企业诊断包。",
+  "prerequisites": [
+    "完成三情景现金流、单位经济与 BATNA 商业谈判基础"
+  ],
+  "prerequisites_summary_zh": "完成三情景现金流、单位经济与 BATNA 商业谈判基础",
+  "prerequisites_summary_en": "Completed 3-scenario cashflow, unit economics, and BATNA negotiation basics",
+  "modules": [
+    {
+      "unit_id": "E4-U1",
+      "hours": 4,
+      "title_zh": "海外海滩头市场筛选与跨文化需求访谈",
+      "title_en": "Overseas Beachhead Selection & Cross-Cultural Discovery",
+      "outcome_zh": "用公开海关、社区与搜索信号锁定 1 个海外高付费细分场景并跑完 10 场英文/目标语访谈。",
+      "outcome_en": "Pinpoint 1 high-WTP overseas niche using public market signals and 10 target-language interviews."
+    },
+    {
+      "unit_id": "E4-U2",
+      "hours": 4,
+      "title_zh": "多币种定价、购买力平价（PPP）与 MoR 税务合规",
+      "title_en": "Multi-Currency Pricing, PPP & MoR Tax Architecture",
+      "outcome_zh": "核算直连主体与 MoR 的 30 万美元 ARR 盈亏平衡点，建立 5 币种含 5% 汇率缓冲的定价表。",
+      "outcome_en": "Compute direct-entity vs MoR breakeven and build a 5-currency pricing sheet with 5% FX buffers."
+    },
+    {
+      "unit_id": "E4-U3",
+      "hours": 4,
+      "title_zh": "SEO / GEO 精准获客与海外高信任技术内容资产",
+      "title_en": "SEO / GEO Organic Acquisition & High-Trust Docs",
+      "outcome_zh": "部署结构化文档、llms.txt、可核验对比页与开源案例，实现低 CAC 跨境线索流入。",
+      "outcome_en": "Ship structured docs, llms.txt, verifiable comparison pages, and OSS demos for low-CAC inbound leads."
+    },
+    {
+      "unit_id": "E4-U4",
+      "hours": 4,
+      "title_zh": "可收费跨境商业诊断包与顾问 BATNA 报价谈判",
+      "title_en": "Paid Diagnostic Offers & Advisory BATNA Negotiation",
+      "outcome_zh": "将咨询方法封装成 2 周固定范围付费诊断包，完成真实客户报价模拟与 Give-Get 条款书。",
+      "outcome_en": "Package consulting expertise into a fixed-scope 2-week paid diagnostic with Give-Get contract terms."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "crossborder-launch-dossier",
+      "title_zh": "5 币种跨境上线定价器与 10 页可收费商业诊断模板",
+      "title_en": "5-Currency Launch Pricer & Paid Advisory Diagnostic Pack",
+      "scope_zh": "构建含 VAT/JCT/MoR 费率与 -8% FX 压测的定价计算脚本，并输出 1 份面向真实出海企业的双语商业诊断样本。",
+      "scope_en": "Build a multi-currency margin simulator modeling VAT, MoR fees, and -8% FX shocks plus a bilingual client diagnostic sample.",
+      "verifiable_pass_criteria_zh": "通过全部 5 币种压测毛利 >=50% 单元测试，并获至少 1 位真人商业导师红蓝军评审通过。",
+      "verifiable_pass_criteria_en": "Passes automated >=50% stressed-margin checks across 5 currencies and clears a human mentor Red-Team IC review.",
+      "automated_check_command": "python3 scripts/verify_fx_margin.py data/pricing-5ccy.json"
+    }
+  ],
+  "ecosystem_export": "arkheos",
+  "green_resources": [
+    {
+      "source": "Electronic Commerce: The Strategic Perspective (BCcampus, UMN OTL)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/electronic-commerce-the-strategic-perspective",
+      "adaptation_note": "CC BY digital commerce strategy and distribution channel economics."
+    },
+    {
+      "source": "Principles of Financial Management (Aurora University, UMN OTL, 2026)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/principles-of-financial-management",
+      "adaptation_note": "Verified 2026 CC BY corporate finance textbook covering FX risk and working capital."
+    }
+  ]
+}

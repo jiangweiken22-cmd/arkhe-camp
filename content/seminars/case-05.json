@@ -1,0 +1,253 @@
+{
+  "id": "case-05",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "hbs_case",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 75,
+  "title_zh": "开源权重自托管 vs 闭源商业 API：AI 教育工作室的 12 个月算力与延迟战略抉择",
+  "title_en": "Open-Weights Self-Hosting vs Closed Frontier API: A 12-Month Compute & Latency Strategy Case",
+  "summary_zh": "一家 12,000 月活的 AI 编程辅导平台面临数据驻留客户诉求与 14,500 美元月 API 账单，拆解全量自托管、全 API 与混合架构的真实总拥有成本（TCO）。",
+  "summary_en": "An AI coding studio with 12,000 MAU faces enterprise data-residency asks and a 14,500 USD monthly API bill. Compare total cost of ownership across API, self-hosting, and hybrid.",
+  "protagonist": {
+    "name_zh": "顾承安",
+    "name_en": "Chengan Gu",
+    "role_zh": "架构师与 CTO",
+    "role_en": "Architect & CTO",
+    "company_zh": "代码引航（CodeCompass Lab）",
+    "company_en": "CodeCompass Lab",
+    "context_date": "2026-06"
+  },
+  "narrative_zh": "CodeCompass Lab 服务 12,000 名学生与 18 所合作高校（月营收 62,000 美元），每月消耗约 4.2 亿输入 Token 与 1.4 亿输出 Token，当前全走闭源商业 API，月账单 14,500 美元。团队只有 1 位后端工程师兼管基础设施。最近两件事把算力路线推上桌面：① 3 所欧洲和亚洲合作高校要求学生代码不得离开本地或欧盟专属集群，愿签 12 万美元年单；② 开源 32B/70B 编程与推理模型在你们的 200 题教学评测集上已经追平闭源旗舰 94% 的水平。有人提议租 2 台 8 卡云 GPU 用 vLLM/SGLang 全面替换闭源 API 省钱，但顾承安深知 GPU 峰谷波峰（晚 8 点至 11 点并发翻 6 倍）和半夜宕机值守的隐性代价。",
+  "narrative_en": "CodeCompass Lab serves 12,000 learners and 18 partner universities (62,000 USD MRR), burning 420M input and 140M output tokens monthly via closed commercial APIs for 14,500 USD/month with a single backend/infra engineer. Two triggers force a 12-month strategy call: three European and Asian universities offer 120,000 USD in annual contracts requiring strict regional cluster isolation, and open-weights 32B/70B coding models now hit 94% parity with closed frontier APIs on your 200-case teaching eval suite. Several engineers push to rent two 8-GPU cloud nodes running vLLM/SGLang to replace closed APIs completely, yet CTO Chengan Gu worries about 6x evening traffic spikes (8 to 11 PM) and 3 AM outage paging.",
+  "exhibits": [
+    {
+      "exhibit_id": "EX-1",
+      "title_zh": "三种算力方案 12 个月总拥有成本（TCO）与峰谷 SLA 测算",
+      "title_en": "12-Month Total Cost of Ownership (TCO) & Peak SLA Comparison",
+      "columns_zh": [
+        "算力架构",
+        "月硬件/API 费 (USD)",
+        "月隐性运维人力折算 (USD)",
+        "月综合 TCO (USD)",
+        "晚高峰 P95 首字延迟",
+        "满足高校数据驻留"
+      ],
+      "columns_en": [
+        "Architecture",
+        "Monthly Infra/API (USD)",
+        "Hidden Ops Labor (USD)",
+        "Total Monthly TCO (USD)",
+        "Peak P95 TTFT",
+        "Meets Uni Residency"
+      ],
+      "rows": [
+        [
+          "1. Pure Closed Commercial API",
+          "14,500",
+          "400",
+          "14,900",
+          "0.9s",
+          "No (loses 120k/yr deal)"
+        ],
+        [
+          "2. Full Self-Hosted 2x 8-GPU Nodes",
+          "11,200 (sized for 6x peak)",
+          "6,500 (need 0.8 SRE)",
+          "17,700",
+          "1.4s (risk OOM spike)",
+          "Yes"
+        ],
+        [
+          "3. Hybrid: 1x Managed Open-Weights (75% vol) + Serverless API Burst (25%)",
+          "7,900",
+          "1,800",
+          "9,700",
+          "0.8s",
+          "Yes (dedicated uni tenant)"
+        ]
+      ],
+      "takeaway_zh": "全量自托管因必须按 6 倍晚高峰买断机器加上专职运维人力，真实 TCO（17,700 美元）反而比纯 API 更贵；混合架构把 75% 平稳高频与高校专属流量走开源模型托管，25% 难题与晚高峰溢出走按量 API，月省 5,200 美元且拿下 12 万年单。",
+      "takeaway_en": "Full self-hosting sized for 6x evening peaks plus SRE labor costs 17,700 USD/mo, pricier than pure APIs. Hybrid hosting cuts TCO to 9,700 USD/mo while winning the 120k USD university contracts."
+    },
+    {
+      "exhibit_id": "EX-2",
+      "title_zh": "200 题编程辅导 Eval 集分难度准确率对比",
+      "title_en": "200-Case Coding Tutor Eval Accuracy by Problem Difficulty",
+      "columns_zh": [
+        "题型分层",
+        "占总请求比",
+        "开源 32B (FP8)",
+        "闭源旗舰 API"
+      ],
+      "columns_en": [
+        "Task Tier",
+        "Traffic Share",
+        "Open 32B (FP8)",
+        "Closed Frontier API"
+      ],
+      "rows": [
+        [
+          "Syntax Hints & Unit-Test Diagnostics",
+          "58%",
+          "96.5%",
+          "97.0%"
+        ],
+        [
+          "Socratic Stepwise Scaffolding",
+          "27%",
+          "93.2%",
+          "95.5%"
+        ],
+        [
+          "Complex Multi-File Architecture Critique",
+          "15%",
+          "81.0%",
+          "94.8%"
+        ]
+      ],
+      "takeaway_zh": "85% 的日常辅导请求开源 32B 已几乎持平旗舰，唯独 15% 跨文件架构深度审阅仍明显需要顶配闭源模型兜底。",
+      "takeaway_en": "Open 32B matches flagship quality across 85% of routine tutoring, leaving only 15% multi-file architectural reviews needing frontier escalation."
+    }
+  ],
+  "monday_morning_decision_zh": "站在顾承安的立场上，你会如何向 CEO 汇报这笔算力 TCO 账？如果批准方案 3（混合架构），请列出确保欧洲与亚洲高校数据绝不错误路由到公网 API 的 3 条硬隔离校验。",
+  "monday_morning_decision_en": "As Chengan Gu, how do you present this TCO analysis to the CEO? Under Hybrid Option 3, specify 3 hard isolation checks ensuring university tenant code never leaks onto public burst APIs.",
+  "board_synthesis_guide": {
+    "diagnosis_zh": [
+      "教育类流量存在显著晚间 6 倍峰谷比，纯按峰值租卡会造成白天 75% GPU 闲置浪费。",
+      "算力选型绝不能只看每百万 Token 纸面单价，必须计入运维值守人力、故障恢复与客户合规门槛。"
+    ],
+    "diagnosis_en": [
+      "Education traffic exhibits sharp 6x evening peaks, leaving peak-sized GPUs 75% idle all morning.",
+      "Never judge inference by headline token price alone; include SRE labor, failover SLA, and tenant compliance."
+    ],
+    "options_zh": [
+      "方案 1：留纯闭源 API（放弃 12 万美元高校合规大单）。",
+      "方案 2：全面自托管（月总成本反涨 2,800 美元且压垮唯一后端工程师）。",
+      "方案 3：租户隔离开源权重托管处理 75–85% 稳态与高校流量 + 按量 API 承接普通用户 15% 难题与晚高峰弹性溢出。"
+    ],
+    "options_en": [
+      "Option 1: Stay pure closed API (forfeits 120k USD/yr compliant university deals).",
+      "Option 2: Full self-hosting (raises true monthly TCO by 2,800 USD and overloads the lone infra engineer).",
+      "Option 3: Managed open-weights cluster for 75–85% steady + isolated university traffic, bursting general-user peak and hard 15% tasks to API."
+    ],
+    "quantitative_evidence_zh": [
+      "方案 3 年度直接节省 62,400 美元算力成本并新增 120,000 美元高校年营收，净财务改善达 182,400 美元/年。"
+    ],
+    "quantitative_evidence_en": [
+      "Option 3 saves 62,400 USD/yr in compute TCO and unlocks 120,000 USD/yr in new contracts, a 182,400 USD annual net swing."
+    ],
+    "fatal_risks_zh": [
+      "溢出路由器配置失误，把要求本地驻留的高校请求错误转到公网闭源 API 导致违约。",
+      "开源模型量化（INT4/FP8）未过 200 题 Eval 就上线导致隐蔽推理回退。"
+    ],
+    "fatal_risks_en": [
+      "Misconfigured overflow router forwarding a data-residency university tenant to a public API, breaching contract.",
+      "Shipping FP8/INT4 quantization without running the 200-case eval gate."
+    ]
+  },
+  "mentor_facilitation_notes": {
+    "cold_call_opening_zh": "纸面上租 GPU 跑开源模型每百万 Token 便宜一半，为什么 Exhibit 1 里全量自托管的月综合 TCO 反而比闭源 API 贵了 2,800 美元？",
+    "cold_call_opening_en": "On paper, GPU hosting looks half the price per million tokens. Why does Exhibit 1 show full self-hosting costing 2,800 USD more per month than pure API?",
+    "common_student_traps_zh": [
+      "只算 GPU 租金不算 6 倍峰值冗余与运维人力成本。",
+      "以为高校客户允许“忙时借道公网 API”，忽略了严格租户隔离规则。"
+    ],
+    "common_student_traps_en": [
+      "Counting raw GPU rental while omitting 6x peak provisioning and SRE labor.",
+      "Assuming data-residency clients allow silent fallback to external APIs during traffic spikes."
+    ],
+    "framework_takeaway_zh": "推理系统经济公式：总成本 = 稳态基载 GPU + 弹性峰值溢出 API + 运维人力 + 租户合规隔离边界。",
+    "framework_takeaway_en": "Inference Economics Formula: TCO = Baseload Open Compute + Peak/Frontier API Burst + Ops Labor + Hard Tenant Isolation."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Field Case Studio",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original AI inference TCO and hybrid open-weights strategy case."
+  },
+  "external_further_reading": [
+    {
+      "source": "vLLM Open Inference Engine (Apache-2.0)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/vllm-project/vllm",
+      "summary": "Apache-2.0 LLM serving engine supporting PagedAttention and continuous batching.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "Apache-2.0 高吞吐开源推理引擎，支持 PagedAttention 与连续批处理。"
+    },
+    {
+      "source": "Datawhale Hugging-Infra Systems Course (CC BY 4.0 / Apache-2.0)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/hugging-infra",
+      "summary": "Verified green-licensed infra course covering latency, Roofline math, and serving throughput.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "经核验的绿标 AI 基础设施课程，涵盖推理延迟、Roofline 与吞吐优化。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "开源权重自托管 vs 闭源商业 API：AI 教育工作室的 12 个月算力与延迟战略抉择",
+  "summary": "一家 12,000 月活的 AI 编程辅导平台面临数据驻留客户诉求与 14,500 美元月 API 账单，拆解全量自托管、全 API 与混合架构的真实总拥有成本（TCO）。",
+  "seminar_format": "hbs_case",
+  "scenario": "CodeCompass Lab 服务 12,000 名学生与 18 所合作高校（月营收 62,000 美元），每月消耗约 4.2 亿输入 Token 与 1.4 亿输出 Token，当前全走闭源商业 API，月账单 14,500 美元。团队只有 1 位后端工程师兼管基础设施。最近两件事把算力路线推上桌面：① 3 所欧洲和亚洲合作高校要求学生代码不得离开本地或欧盟专属集群，愿签 12 万美元年单；② 开源 32B/70B 编程与推理模型在你们的 200 题教学评测集上已经追平闭源旗舰 94% 的水平。有人提议租 2 台 8 卡云 GPU 用 vLLM/SGLang 全面替换闭源 API 省钱，但顾承安深知 GPU 峰谷波峰（晚 8 点至 11 点并发翻 6 倍）和半夜宕机值守的隐性代价。",
+  "scenario_en": "CodeCompass Lab serves 12,000 learners and 18 partner universities (62,000 USD MRR), burning 420M input and 140M output tokens monthly via closed commercial APIs for 14,500 USD/month with a single backend/infra engineer. Two triggers force a 12-month strategy call: three European and Asian universities offer 120,000 USD in annual contracts requiring strict regional cluster isolation, and open-weights 32B/70B coding models now hit 94% parity with closed frontier APIs on your 200-case teaching eval suite. Several engineers push to rent two 8-GPU cloud nodes running vLLM/SGLang to replace closed APIs completely, yet CTO Chengan Gu worries about 6x evening traffic spikes (8 to 11 PM) and 3 AM outage paging.",
+  "case_dossier": {
+    "protagonist": {
+      "name_zh": "顾承安",
+      "name_en": "Chengan Gu",
+      "role_zh": "架构师与 CTO",
+      "role_en": "Architect & CTO",
+      "company_zh": "代码引航（CodeCompass Lab）",
+      "company_en": "CodeCompass Lab",
+      "context_date": "2026-06"
+    },
+    "exhibits_count": 2,
+    "monday_morning_decision_zh": "站在顾承安的立场上，你会如何向 CEO 汇报这笔算力 TCO 账？如果批准方案 3（混合架构），请列出确保欧洲与亚洲高校数据绝不错误路由到公网 API 的 3 条硬隔离校验。",
+    "monday_morning_decision_en": "As Chengan Gu, how do you present this TCO analysis to the CEO? Under Hybrid Option 3, specify 3 hard isolation checks ensuring university tenant code never leaks onto public burst APIs."
+  },
+  "whiteboard_template": {
+    "diagnosis_zh": [
+      "教育类流量存在显著晚间 6 倍峰谷比，纯按峰值租卡会造成白天 75% GPU 闲置浪费。",
+      "算力选型绝不能只看每百万 Token 纸面单价，必须计入运维值守人力、故障恢复与客户合规门槛。"
+    ],
+    "diagnosis_en": [
+      "Education traffic exhibits sharp 6x evening peaks, leaving peak-sized GPUs 75% idle all morning.",
+      "Never judge inference by headline token price alone; include SRE labor, failover SLA, and tenant compliance."
+    ],
+    "options_zh": [
+      "方案 1：留纯闭源 API（放弃 12 万美元高校合规大单）。",
+      "方案 2：全面自托管（月总成本反涨 2,800 美元且压垮唯一后端工程师）。",
+      "方案 3：租户隔离开源权重托管处理 75–85% 稳态与高校流量 + 按量 API 承接普通用户 15% 难题与晚高峰弹性溢出。"
+    ],
+    "options_en": [
+      "Option 1: Stay pure closed API (forfeits 120k USD/yr compliant university deals).",
+      "Option 2: Full self-hosting (raises true monthly TCO by 2,800 USD and overloads the lone infra engineer).",
+      "Option 3: Managed open-weights cluster for 75–85% steady + isolated university traffic, bursting general-user peak and hard 15% tasks to API."
+    ],
+    "quantitative_evidence_zh": [
+      "方案 3 年度直接节省 62,400 美元算力成本并新增 120,000 美元高校年营收，净财务改善达 182,400 美元/年。"
+    ],
+    "quantitative_evidence_en": [
+      "Option 3 saves 62,400 USD/yr in compute TCO and unlocks 120,000 USD/yr in new contracts, a 182,400 USD annual net swing."
+    ],
+    "fatal_risks_zh": [
+      "溢出路由器配置失误，把要求本地驻留的高校请求错误转到公网闭源 API 导致违约。",
+      "开源模型量化（INT4/FP8）未过 200 题 Eval 就上线导致隐蔽推理回退。"
+    ],
+    "fatal_risks_en": [
+      "Misconfigured overflow router forwarding a data-residency university tenant to a public API, breaching contract.",
+      "Shipping FP8/INT4 quantization without running the 200-case eval gate."
+    ]
+  }
+}

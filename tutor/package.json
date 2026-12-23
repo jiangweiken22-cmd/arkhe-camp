@@ -9,10 +9,11 @@
     "build": "tsc",
     "start": "node dist/tutor/src/index.js",
     "dev": "npm run build && node dist/tutor/src/index.js",
-    "test": "npm run eval:golden && node --test dist/tutor/src/collabHub.test.js",
+    "test": "npm run eval:golden && node --test dist/tutor/src/collabHub.test.js && node dist/tutor/src/deeptutor.test.js && node dist/tutor/src/openmaic-classroom.test.js && node dist/tutor/src/catalog-community.test.js",
     "test:collab": "npm run build && node --test dist/tutor/src/collabHub.test.js",
     "eval:golden": "npm run build && node dist/tutor/src/eval-golden.js",
-    "rsi:iterate": "npm run build && node dist/tutor/src/rsi-cli.js"
+    "rsi:iterate": "npm run build && node dist/tutor/src/rsi-cli.js",
+    "check:licenses": "python3 ../contracts/tools/check_licenses.py"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

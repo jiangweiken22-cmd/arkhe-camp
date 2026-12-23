@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-09",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "重度用户越活跃你亏得越多：AI 产品的 Token 毛利失血危机",
+  "title_en": "The More Power Users Love It, The More Cash You Bleed: AI Token Margin Crisis",
+  "summary_zh": "你的 AI 调研助手月费 99 元口碑爆棚，但前 12% 重度用户每人每月烧掉 260 元推理 Token，拉低整体毛利到 19%。立刻限流涨价还是继续硬扛？",
+  "summary_en": "Your 99 RMB/month AI research app has glowing reviews, yet the top 12% power users burn 260 RMB each in reasoning tokens, dragging gross margin to 19%.",
+  "story_zh": "你的垂直 AI 财报与论文分析工具定价 99 元/月无限次使用，口碑极佳，订阅数 6 周从 80 人涨到 420 人。但财务复盘让你倒吸一口凉气：最新推理模型的隐藏思维链（CoT）加上多轮长上下文重发，导致前 12%（约 50 位）最忠实的重度用户每人每月消耗高达 260 元 API 费用！虽然另外 88% 轻度用户毛利高达 72%，但整体综合毛利率已被拖垮到 19%，扣除支付通道和算力波动后几乎每拉一位重度大 V 就在净亏钱。而正是这 50 位重度用户天天在社区帮你免费口碑裂变。",
+  "story_en": "Your vertical AI research tool charges 99 RMB/month for unlimited runs, surging from 80 to 420 subscribers in 6 weeks. Your margin audit triggers alarm: long multi-turn context resends plus hidden reasoning tokens cause the top 12% (~50 loyal power users) to burn 260 RMB/month each in API fees! Even though the other 88% generate 72% gross margin, blended gross margin just sank to 19%. Worse, those exact 50 power users write the public reviews driving almost all your organic referrals.",
+  "decision_prompt_zh": "下个月账单将突破 3.5 万元，你会执行哪套止血方案？",
+  "decision_prompt_en": "Next month's API invoice crosses 35,000 RMB. Which margin-recovery move do you ship this week?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "不急着得罪老客，先用 10 天紧急上“大小模型分层路由 + Prompt 缓存 + 上下文压缩”，保住 99 元价格但砍掉 65% Token 耗费",
+      "label_en": "Hold the 99 RMB price for 10 days while shipping tiered small/frontier model routing, prefix caching, and context compaction to cut spend 65%",
+      "rationale_zh": "先动工程手术不动用户钱包，用自动化 Eval 守住核心质量，把毛利拉回 55% 以上同时零口碑震荡。",
+      "rationale_en": "Fixes variable COGS via engineering before touching prices, using automated evals to keep quality steady and lift margin past 55%.",
+      "second_order_risk_zh": "如果小模型路由导致 10% 复杂分析变水，重度专家第一时间就能察觉降智并在社区差评。",
+      "second_order_risk_en": "If routed smaller models degrade accuracy on subtle cases by even 10%, expert users spot the drop immediately and post criticism.",
+      "id": "A",
+      "label": "不急着得罪老客，先用 10 天紧急上“大小模型分层路由 + Prompt 缓存 + 上下文压缩”，保住 99 元价格但砍掉 65% Token 耗费",
+      "rationale": "先动工程手术不动用户钱包，用自动化 Eval 守住核心质量，把毛利拉回 55% 以上同时零口碑震荡。",
+      "second_order_risk": "如果小模型路由导致 10% 复杂分析变水，重度专家第一时间就能察觉降智并在社区差评。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "立刻改透明积分制：99 元含 300 次标准分析或 40 次深度推理，超额按量加购并支持自带 API Key（BYOK）",
+      "label_en": "Move immediately to transparent credits: 99 RMB covers 300 standard or 40 deep reasoning runs, plus top-up packs or BYOK",
+      "rationale_zh": "让重度算力消耗直接与收入挂钩，彻底消除负毛利黑洞，同时给极客用户 BYOK 退路。",
+      "rationale_en": "Ties heavy compute directly to revenue, closes negative-margin holes permanently, and gives power users a fair BYOK option.",
+      "second_order_risk_zh": "刚宣传完“99 元无限用”就改积分限额，极易触发老用户“背刺”吐槽，口碑增长骤停。",
+      "second_order_risk_en": "Revoking an 'unlimited' promise risks vocal backlash from the exact evangelists driving new signups.",
+      "id": "B",
+      "label": "立刻改透明积分制：99 元含 300 次标准分析或 40 次深度推理，超额按量加购并支持自带 API Key（BYOK）",
+      "rationale": "让重度算力消耗直接与收入挂钩，彻底消除负毛利黑洞，同时给极客用户 BYOK 退路。",
+      "second_order_risk": "刚宣传完“99 元无限用”就改积分限额，极易触发老用户“背刺”吐槽，口碑增长骤停。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "老客锁定 6 个月“创始会员优待价”（但后台静默设合理防滥用速率上限），新客直接执行 99 基础 / 299 专业双档",
+      "label_en": "Grandfather existing users for 6 months with fair-use rate pacing, launching 99 Basic / 299 Pro tiers for all new signups",
+      "rationale_zh": "用可控的 6 个月亏损换老客铁杆忠诚，同时把新增长全部导入健康定价轨道。",
+      "rationale_en": "Caps legacy loss over a bounded 6-month gratitude window while placing every new subscriber on healthy unit economics.",
+      "second_order_risk_zh": "“静默速率上限”一旦被扒出容易损及透明形象，且老重度用户若继续加倍用量，6 个月仍可能亏掉 6 万元。",
+      "second_order_risk_en": "Undisclosed throttling damages trust if discovered, and growing legacy usage can still burn 60k RMB over 6 months.",
+      "id": "C",
+      "label": "老客锁定 6 个月“创始会员优待价”（但后台静默设合理防滥用速率上限），新客直接执行 99 基础 / 299 专业双档",
+      "rationale": "用可控的 6 个月亏损换老客铁杆忠诚，同时把新增长全部导入健康定价轨道。",
+      "second_order_risk": "“静默速率上限”一旦被扒出容易损及透明形象，且老重度用户若继续加倍用量，6 个月仍可能亏掉 6 万元。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "赌 6 个月内模型 API 单价再降 70%，维持无限用全力拉新抢占垂直品类第一",
+      "label_en": "Bet on 70% API price drops within 6 months, keeping unlimited pricing to capture category leadership fast",
+      "rationale_zh": "历史数据显示每代推理单价都在急剧下行，趁竞争对手缩手时拿最大用户盘子。",
+      "rationale_en": "Inference token prices have dropped steeply every year; holding unlimited access captures market share while rivals retreat.",
+      "second_order_risk_zh": "杰文斯悖论在 AI 里屡试不爽：单价降了但模型越思考越长，单次调用 Token 暴涨 3 倍，现金流先断在降价之前。",
+      "second_order_risk_en": "Jevons paradox hits hard: cheaper tokens prompt longer agent loops, tripling token volume and draining cash before margins recover.",
+      "id": "D",
+      "label": "赌 6 个月内模型 API 单价再降 70%，维持无限用全力拉新抢占垂直品类第一",
+      "rationale": "历史数据显示每代推理单价都在急剧下行，趁竞争对手缩手时拿最大用户盘子。",
+      "second_order_risk": "杰文斯悖论在 AI 里屡试不爽：单价降了但模型越思考越长，单次调用 Token 暴涨 3 倍，现金流先断在降价之前。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c09-f1",
+      "question_zh": "传统 SaaS 的毛利高达 80%，为什么 AI 产品套用传统“无限用包月”几乎必踩毛利陷阱？",
+      "question_en": "Classic SaaS hits 80% gross margin, so why does flat 'unlimited monthly' pricing routinely break AI products?",
+      "probes_assumption_zh": "揭示推理 Token 属于强线性变动成本（COGS）的财务本质。",
+      "probes_assumption_en": "Clarifies that inference tokens behave as linear variable COGS rather than near-zero SaaS hosting."
+    },
+    {
+      "id": "c09-f2",
+      "question_zh": "如果选 A 做大小模型路由，在没有 50 题黄金 Eval 集之前就强行切换模型，会发生什么？",
+      "question_en": "If you choose Option A model routing without a 50-case golden eval suite first, what breaks in production?",
+      "probes_assumption_zh": "阐明“Eval 既是质量门禁也是财务毛利引擎”的现代 AI 工程铁律。",
+      "probes_assumption_en": "Shows why eval suites act as both quality guardrails and gross-margin engines."
+    },
+    {
+      "id": "c09-f3",
+      "question_zh": "如何把选 A（路由与缓存降本）和选 B/C（透明积分与老客缓冲）排成先后两步，同时保护毛利与口碑？",
+      "question_en": "How could you sequence Option A (routing + caching) and Option B/C (transparent tiers + legacy grace) to protect both margin and trust?",
+      "probes_assumption_zh": "引导设计工程优化与商业定价协同的组合拳。",
+      "probes_assumption_en": "Guides sequencing engineering optimization alongside transparent pricing transitions."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "实测数据表明，多轮调研里 70% 的步骤只是抽取、分类和格式整理，根本不需要顶配推理模型。上前缀缓存、滚动压缩和路由后，配合 30 题 Eval 验收，单客成本能直降 60% 以上，毛利回到 55%+。",
+      "opening_en": "Production traces show 70% of agent steps are extraction, routing, and formatting that never need a frontier reasoning model. Prefix caching, compaction, and eval-gated routing cut token COGS by 60%+.",
+      "challenge_zh": "选 D 赌 API 降价的人，去年模型单价降了，但大家从单轮对话切到多步思考 Agent 后账单反而涨了 3 倍，你凭什么赌明年账单会自己变小？",
+      "challenge_en": "To Option D backers: token rates fell last year yet agentic multi-turn loops tripled average bill per user. Why bet next year reverses Jevons paradox?"
+    },
+    "skeptic": {
+      "stance_option_id": "B",
+      "opening_zh": "只要挂着“无限用”招牌，就永远有人写脚本跑批把你薅穿。趁用户才 420 人，坦诚公开算力成本账本，改透明额度加自带 Key，真正靠你省大钱的专业用户照样留得下。",
+      "opening_en": "Any 'unlimited' sign invites automated scraping and runaway usage. At 420 users, sharing transparent compute math and switching to clear credit tiers plus BYOK retains real value-seekers.",
+      "challenge_zh": "选 A 只靠技术省钱的同学，即使成本砍掉 65%，一个重度用户全天挂脚本跑 500 轮依然能把你单人毛利打成负数，定价结构漏洞根本没堵上。",
+      "challenge_en": "To Option A voters: even after a 65% cost drop, one power user running automated loops all day still drives negative unit margin unless pricing caps unlimited abuse."
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "重度用户越活跃你亏得越多：AI 产品的 Token 毛利失血危机",
+  "summary": "你的 AI 调研助手月费 99 元口碑爆棚，但前 12% 重度用户每人每月烧掉 260 元推理 Token，拉低整体毛利到 19%。立刻限流涨价还是继续硬扛？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你的垂直 AI 财报与论文分析工具定价 99 元/月无限次使用，口碑极佳，订阅数 6 周从 80 人涨到 420 人。但财务复盘让你倒吸一口凉气：最新推理模型的隐藏思维链（CoT）加上多轮长上下文重发，导致前 12%（约 50 位）最忠实的重度用户每人每月消耗高达 260 元 API 费用！虽然另外 88% 轻度用户毛利高达 72%，但整体综合毛利率已被拖垮到 19%，扣除支付通道和算力波动后几乎每拉一位重度大 V 就在净亏钱。而正是这 50 位重度用户天天在社区帮你免费口碑裂变。",
+  "scenario_en": "Your vertical AI research tool charges 99 RMB/month for unlimited runs, surging from 80 to 420 subscribers in 6 weeks. Your margin audit triggers alarm: long multi-turn context resends plus hidden reasoning tokens cause the top 12% (~50 loyal power users) to burn 260 RMB/month each in API fees! Even though the other 88% generate 72% gross margin, blended gross margin just sank to 19%. Worse, those exact 50 power users write the public reviews driving almost all your organic referrals.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "传统 SaaS 的毛利高达 80%，为什么 AI 产品套用传统“无限用包月”几乎必踩毛利陷阱？",
+    "如果选 A 做大小模型路由，在没有 50 题黄金 Eval 集之前就强行切换模型，会发生什么？",
+    "如何把选 A（路由与缓存降本）和选 B/C（透明积分与老客缓冲）排成先后两步，同时保护毛利与口碑？"
+  ],
+  "socratic_questions_en": [
+    "Classic SaaS hits 80% gross margin, so why does flat 'unlimited monthly' pricing routinely break AI products?",
+    "If you choose Option A model routing without a 50-case golden eval suite first, what breaks in production?",
+    "How could you sequence Option A (routing + caching) and Option B/C (transparent tiers + legacy grace) to protect both margin and trust?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

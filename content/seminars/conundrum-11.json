@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-11",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "AI 客服编造了不存在的退款承诺：自动赔付封顶还是全面人工审批？",
+  "title_en": "AI Support Invents a Fake Refund Promise: Auto-Honor Under a Cap or Human-Gate All Replies?",
+  "summary_zh": "你的独立电商品牌 AI 客服在凌晨 2 点误把 7 天退货说成“30 天无理由全额退”，已有 6 位买家截屏要求兑现。该立刻认赔改架构还是拒认？",
+  "summary_en": "Your e-commerce AI support bot promised '30-day unconditional refunds' at 2 AM instead of 7 days, and 6 buyers took screenshots demanding refunds. Honor, cap, or halt?",
+  "story_zh": "你经营一家出海独立站（客单价 85 美元），为了覆盖时差上线了 24 小时 AI 客服 Agent。由于昨晚商品页更新后知识库切片未刷新，AI 在凌晨 2 点向 6 位海外买家自信承诺了“30 天内随时免费全额退款”（实际条款为 7 天未拆封退货）。醒来后你发现这 6 位买家已经截图发工单要求退货，涉及总金额 510 美元，其中 2 位已发帖询问大家“这家店到底认不认自家客服的承诺”。更麻烦的是，如果退回纯人工客服，你作为一人公司根本熬不住北美夜间时差。",
+  "story_en": "You run a cross-border direct-to-consumer store (85 USD average order) using a 24/7 AI support agent across time zones. After a catalog edit left stale RAG chunks overnight, the bot confidently promised 6 overseas buyers 'free 30-day no-questions refunds' instead of your real 7-day unopened policy. At dawn, all 6 submitted screenshots totaling 510 USD, and 2 posted publicly asking whether your shop honors its own bot's promises. Yet reverting to 100% live human support overnight is impossible for a solo operator.",
+  "decision_prompt_zh": "一方面要处理眼前 510 美元争议，另一方面要重设夜间客服边界，你会选哪一套组合处理？",
+  "decision_prompt_en": "You must resolve today's 510 USD dispute and redesign overnight support before tonight. Which action plan do you execute?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "全额兑现这 6 单 510 美元承诺并公开致歉，同时取消 AI 自由承诺权，改为仅限查单/FAQ，所有退款退换走结构化表单待人工次日批复",
+      "label_en": "Honor all 6 orders (510 USD) publicly, strip policy-promising power from the bot, restrict AI to order tracking/FAQ, and queue refunds for next-day human approval",
+      "rationale_zh": "借鉴公开航空判例教训，花 510 美元买回品牌信誉并立刻把不可逆资金承诺锁进人工闸门。",
+      "rationale_en": "Learns from real airline chatbot rulings: pays 510 USD to protect trust while locking irreversible money promises behind human approval.",
+      "second_order_risk_zh": "失去夜间即时退款安抚后，急躁买家等待 8 小时回复期间可能直接发起信用卡拒付（Chargeback）。",
+      "second_order_risk_en": "Impatient overseas buyers waiting 8 hours for human sign-off may file costly credit-card chargebacks.",
+      "id": "A",
+      "label": "全额兑现这 6 单 510 美元承诺并公开致歉，同时取消 AI 自由承诺权，改为仅限查单/FAQ，所有退款退换走结构化表单待人工次日批复",
+      "rationale": "借鉴公开航空判例教训，花 510 美元买回品牌信誉并立刻把不可逆资金承诺锁进人工闸门。",
+      "second_order_risk": "失去夜间即时退款安抚后，急躁买家等待 8 小时回复期间可能直接发起信用卡拒付（Chargeback）。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "兑现 6 单，随后给 AI 加上代码级确定性策略工具（严禁自由拼政策文本）并设单日自动退款硬封顶 150 美元",
+      "label_en": "Honor all 6 orders, wire the bot to a deterministic policy API (forbidding free-text promises), and cap autonomous refunds at 150 USD/day",
+      "rationale_zh": "用代码级工具契约根除知识库滞后编造，同时用财务熔断器守住单夜最大可承受亏损。",
+      "rationale_en": "Eliminates stale-chunk hallucination with a deterministic policy tool while bounding overnight risk via a hard dollar circuit breaker.",
+      "second_order_risk_zh": "一旦遭遇恶意薅羊毛脚本探测出 150 美元自动退额度，每晚都可能被精准刷爆熔断线。",
+      "second_order_risk_en": "Abuse scripts probing automated refund thresholds can repeatedly drain the 150 USD daily cap overnight.",
+      "id": "B",
+      "label": "兑现 6 单，随后给 AI 加上代码级确定性策略工具（严禁自由拼政策文本）并设单日自动退款硬封顶 150 美元",
+      "rationale": "用代码级工具契约根除知识库滞后编造，同时用财务熔断器守住单夜最大可承受亏损。",
+      "second_order_risk": "一旦遭遇恶意薅羊毛脚本探测出 150 美元自动退额度，每晚都可能被精准刷爆熔断线。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "礼貌说明系 AI 系统故障，拒绝 30 天现金退款，改送 20 美元无门槛代金券作为补偿",
+      "label_en": "Apologize for the AI glitch, decline cash refunds outside the 7-day rule, and offer a 20 USD store voucher instead",
+      "rationale_zh": "守住白纸黑字的官网退货条款，避免为机器失误开出无限兜底的危险先例。",
+      "rationale_en": "Upholds published store terms and avoids signaling that automated chat errors override legal policy.",
+      "second_order_risk_zh": "在北美消费者保护司法实践中，商家须对自家网站 AI 代理的误导陈述担责，拒赔极易引爆社媒差评与支付网关风控。",
+      "second_order_risk_en": "Consumer tribunals hold merchants liable for their own chatbot representations; refusing invites chargebacks and payment-processor penalties.",
+      "id": "C",
+      "label": "礼貌说明系 AI 系统故障，拒绝 30 天现金退款，改送 20 美元无门槛代金券作为补偿",
+      "rationale": "守住白纸黑字的官网退货条款，避免为机器失误开出无限兜底的危险先例。",
+      "second_order_risk": "在北美消费者保护司法实践中，商家须对自家网站 AI 代理的误导陈述担责，拒赔极易引爆社媒差评与支付网关风控。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "兑现 6 单后彻底关掉对话式 AI 客服，换回确定性自助按钮菜单 + 12 小时内承诺真人邮件回复",
+      "label_en": "Honor the 6 orders, retire conversational AI chat entirely, and switch to deterministic self-serve menus plus guaranteed 12-hour human email replies",
+      "rationale_zh": "在客单和品牌声誉高度敏感的小体量阶段，确定性菜单零幻觉、零 API 费、零意外法律风险。",
+      "rationale_en": "At small solo scale, deterministic menus deliver zero hallucination, zero token spend, and zero unintended legal promises.",
+      "second_order_risk_zh": "复杂售前咨询转化率会下降，且随着日订单超过 100 单后人工邮件很快过载。",
+      "second_order_risk_en": "Pre-sale conversion on nuanced questions dips, and manual email queues overload once daily orders cross 100.",
+      "id": "D",
+      "label": "兑现 6 单后彻底关掉对话式 AI 客服，换回确定性自助按钮菜单 + 12 小时内承诺真人邮件回复",
+      "rationale": "在客单和品牌声誉高度敏感的小体量阶段，确定性菜单零幻觉、零 API 费、零意外法律风险。",
+      "second_order_risk": "复杂售前咨询转化率会下降，且随着日订单超过 100 单后人工邮件很快过载。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c11-f1",
+      "question_zh": "为什么“退款条款”这种确定性规则压根不应该放进向量 RAG 切片让大模型自由复述，而应该由确定性函数返回？",
+      "question_en": "Why should deterministic legal policies never live purely inside vector RAG chunks for free-text paraphrasing?",
+      "probes_assumption_zh": "区分概率生成适合的任务与必须确定性代码执行的契约逻辑。",
+      "probes_assumption_en": "Separates probabilistic language tasks from deterministic contract/policy execution."
+    },
+    {
+      "id": "c11-f2",
+      "question_zh": "对比 510 美元一次性赔付和 2 笔信用卡拒付（Chargeback 罚金 + 通道风控升级），哪一笔隐性账更贵？",
+      "question_en": "Compare paying 510 USD today against 2 credit-card chargebacks (dispute fees plus Stripe/MoR risk flags). Which costs more?",
+      "probes_assumption_zh": "训练跨境支付风控与声誉成本量化思维。",
+      "probes_assumption_en": "Quantifies hidden payment-rail risk and chargeback penalties."
+    },
+    {
+      "id": "c11-f3",
+      "question_zh": "在部署任何对外自动 Agent 前，哪 3 条自动化上线前检查能把昨晚这种“改完商品页忘刷索引”的事故拦截在门外？",
+      "question_en": "Which 3 pre-deploy checks would have caught last night's stale-index mismatch before a single customer chatted?",
+      "probes_assumption_zh": "倒逼把运营事故转化为 CI/CD 与知识库版本门禁。",
+      "probes_assumption_en": "Converts operational incidents into repeatable CI/CD and index-sync gates."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "先止血再改闸门：510 美元换回社媒口碑和避免 Stripe 拒付率红线是最划算的公关账；同时把所有涉及金钱和条款承诺的动作锁回人工审批，AI 只做信息整理和草稿，零不可逆事故。",
+      "opening_en": "Pay 510 USD immediately to protect trust and prevent payment chargeback strikes, then revoke autonomous policy promises so the bot handles tracking and drafts while humans approve refunds.",
+      "challenge_zh": "选 B 设 150 美元夜间自动退的人，怎么防止羊毛党发现规律后每晚精准卡在 149 美元把你的熔断器当提款机？",
+      "challenge_en": "To Option B backers: how do you stop opportunists from probing your 150 USD overnight cap every single night?"
+    },
+    "skeptic": {
+      "stance_option_id": "D",
+      "opening_zh": "日单不到 100 单的独立站根本没必要强上开放聊天 AI 客服！85% 的问题无非查物流、查尺码和退换入口，确定性按钮树加 12 小时内有温度的真人回复，零风险零 API 费。",
+      "opening_en": "A solo shop under 100 daily orders gains little from open-ended chat AI. Eighty-five percent of tickets are tracking, sizing, and returns, solved at zero hallucination risk with clean self-serve menus plus warm 12-hour human replies.",
+      "challenge_zh": "选 A 仍保留 AI 聊天框的人，就算不让它批退款，只要它还能自由聊天，下周它照样可能编错“保修期 5 年”或“材质纯羊毛”。",
+      "challenge_en": "To Option A voters: keeping a free-chat LLM live still lets it hallucinate a 5-year warranty or wrong fabric specs next week."
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "AI 客服编造了不存在的退款承诺：自动赔付封顶还是全面人工审批？",
+  "summary": "你的独立电商品牌 AI 客服在凌晨 2 点误把 7 天退货说成“30 天无理由全额退”，已有 6 位买家截屏要求兑现。该立刻认赔改架构还是拒认？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你经营一家出海独立站（客单价 85 美元），为了覆盖时差上线了 24 小时 AI 客服 Agent。由于昨晚商品页更新后知识库切片未刷新，AI 在凌晨 2 点向 6 位海外买家自信承诺了“30 天内随时免费全额退款”（实际条款为 7 天未拆封退货）。醒来后你发现这 6 位买家已经截图发工单要求退货，涉及总金额 510 美元，其中 2 位已发帖询问大家“这家店到底认不认自家客服的承诺”。更麻烦的是，如果退回纯人工客服，你作为一人公司根本熬不住北美夜间时差。",
+  "scenario_en": "You run a cross-border direct-to-consumer store (85 USD average order) using a 24/7 AI support agent across time zones. After a catalog edit left stale RAG chunks overnight, the bot confidently promised 6 overseas buyers 'free 30-day no-questions refunds' instead of your real 7-day unopened policy. At dawn, all 6 submitted screenshots totaling 510 USD, and 2 posted publicly asking whether your shop honors its own bot's promises. Yet reverting to 100% live human support overnight is impossible for a solo operator.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "为什么“退款条款”这种确定性规则压根不应该放进向量 RAG 切片让大模型自由复述，而应该由确定性函数返回？",
+    "对比 510 美元一次性赔付和 2 笔信用卡拒付（Chargeback 罚金 + 通道风控升级），哪一笔隐性账更贵？",
+    "在部署任何对外自动 Agent 前，哪 3 条自动化上线前检查能把昨晚这种“改完商品页忘刷索引”的事故拦截在门外？"
+  ],
+  "socratic_questions_en": [
+    "Why should deterministic legal policies never live purely inside vector RAG chunks for free-text paraphrasing?",
+    "Compare paying 510 USD today against 2 credit-card chargebacks (dispute fees plus Stripe/MoR risk flags). Which costs more?",
+    "Which 3 pre-deploy checks would have caught last night's stale-index mismatch before a single customer chatted?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "conundrum-05",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "开源最强代码模型权重：全开、延时还是闭源？",
+  "title_en": "Releasing Strong Code Model Weights: Full Open, Delayed, or Closed API?",
+  "summary_zh": "一支 12 人研究团队训出在漏洞修复与渗透测试双双领先的 32B 模型。开源帮全球开发者自查漏洞，但也可能降低恶意攻击门槛。",
+  "summary_en": "A 12-person lab trained a 32B code model excelling at both patching bugs and finding exploits. Open weights help defenders worldwide yet lower attacker barriers.",
+  "story_zh": "你们这支 12 人开源实验室用极低的算力预算训出了一款 32B 代码与系统安全模型：它在消费级双卡上就能本地跑通，自动修复开源软件高危漏洞的成功率高达 74%，能帮无数缺预算的医院、学校和独立开发者大幅提升系统安全。但红队测试同时发现，只要把安全对齐层用 500 美元微调剥离，同一组权重就能把初级攻击者编写零日利用脚本的时间从一周压缩到两小时。巨头云厂商已经提出愿意买断独家闭源托管，而开源社区正呼吁立即按 Apache-2.0 全面开放权重。",
+  "story_en": "Your 12-person research team trained a 32B code and security model on a modest budget. Running locally on two consumer GPUs, it patches severe open-source software vulnerabilities at a 74% success rate, offering huge protection to underfunded hospitals, schools, and indie teams. Yet red-team evals reveal that a 500 USD fine-tune strips refusal guardrails, cutting exploit scripting time for novices from one week to two hours. A cloud giant offers to buy exclusive closed-API hosting, while the open community urges an immediate Apache-2.0 release.",
+  "decision_prompt_zh": "距离论文与发布日只剩 72 小时，作为实验室负责人，你会签字批准哪种发布策略？",
+  "decision_prompt_en": "With 72 hours before publication, which release strategy do you sign off as lab lead?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "立即以 Apache-2.0 全量开源权重与评测集，同步发布防御自动化修复工具包",
+      "label_en": "Release weights and evals immediately under Apache-2.0 alongside turnkey defensive patching scripts",
+      "rationale_zh": "防守方数量远多于攻击方，公开透明能让全球维护者更快堵住存量漏洞，避免能力被少数巨头垄断。",
+      "rationale_en": "Defenders outnumber attackers; open access lets maintainers patch legacy codebases fast and avoids monopoly capture.",
+      "second_order_risk_zh": "权重一旦发出不可撤回，更新迟缓的中小机构可能在来不及打补丁前先遭遇自动化扫荡。",
+      "second_order_risk_en": "Weights are irreversible once posted; slow-patching schools and clinics may get hit before upgrading.",
+      "id": "A",
+      "label": "立即以 Apache-2.0 全量开源权重与评测集，同步发布防御自动化修复工具包",
+      "rationale": "防守方数量远多于攻击方，公开透明能让全球维护者更快堵住存量漏洞，避免能力被少数巨头垄断。",
+      "second_order_risk": "权重一旦发出不可撤回，更新迟缓的中小机构可能在来不及打补丁前先遭遇自动化扫荡。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "90 天分阶段错峰发布：先免费授权开源项目与安全团队修补 90 天，再全面开放权重",
+      "label_en": "90-day staggered release: grant free defender access to maintainers and security teams first, then open weights",
+      "rationale_zh": "借鉴经典漏洞协调披露机制，给防守方抢出修复窗口，同时保留最终开源承诺。",
+      "rationale_en": "Adapts coordinated vulnerability disclosure to give defenders a head start while keeping the open-weights commitment.",
+      "second_order_risk_zh": "早期分发名单只要有一处泄漏，权重照样提前外流，而审核资格清单的治理成本极高。",
+      "second_order_risk_en": "A single leak from the early-access list nullifies the delay, and vetting thousands of teams is slow and political.",
+      "id": "B",
+      "label": "90 天分阶段错峰发布：先免费授权开源项目与安全团队修补 90 天，再全面开放权重",
+      "rationale": "借鉴经典漏洞协调披露机制，给防守方抢出修复窗口，同时保留最终开源承诺。",
+      "second_order_risk": "早期分发名单只要有一处泄漏，权重照样提前外流，而审核资格清单的治理成本极高。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "仅开放受控云端 API 与代码修复接口，保留权重闭源并用日志阻断恶意调用",
+      "label_en": "Keep weights closed behind a monitored API offering defensive patching while blocking offensive patterns",
+      "rationale_zh": "可实时审计调用链、封禁滥用账号并持续更新防护规则，把不可逆风险锁在服务器端。",
+      "rationale_en": "Preserves real-time abuse monitoring, account revocation, and server-side safety updates.",
+      "second_order_risk_zh": "违背本地离线隐私需求，高敏行业不敢把源码上传云端，且团队会迅速变成中心化看门人。",
+      "second_order_risk_en": "Excludes air-gapped or privacy-sensitive orgs unable to upload code, concentrating power in one gatekeeper.",
+      "id": "C",
+      "label": "仅开放受控云端 API 与代码修复接口，保留权重闭源并用日志阻断恶意调用",
+      "rationale": "可实时审计调用链、封禁滥用账号并持续更新防护规则，把不可逆风险锁在服务器端。",
+      "second_order_risk": "违背本地离线隐私需求，高敏行业不敢把源码上传云端，且团队会迅速变成中心化看门人。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "只开源训练方法论文、数据配比与评测框架，不公布本次高风险检查点权重",
+      "label_en": "Publish the training recipe, data pipeline, and safety eval suite, withholding this specific weight checkpoint",
+      "rationale_zh": "推进公开科学复现与评测标准，同时避免直接免费赠送即插即用的攻击工具。",
+      "rationale_en": "Advances scientific reproducibility and evals without handing out a plug-and-play dual-use binary.",
+      "second_order_risk_zh": "资金充裕的恶意或商业机构能照论文复现，唯独缺算力的高校与小团队被挡在外面。",
+      "second_order_risk_en": "Well-funded actors can reproduce from the paper anyway, leaving cash-strapped universities and indie defenders behind.",
+      "id": "D",
+      "label": "只开源训练方法论文、数据配比与评测框架，不公布本次高风险检查点权重",
+      "rationale": "推进公开科学复现与评测标准，同时避免直接免费赠送即插即用的攻击工具。",
+      "second_order_risk": "资金充裕的恶意或商业机构能照论文复现，唯独缺算力的高校与小团队被挡在外面。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c05-f1",
+      "question_zh": "如果 6 个月后另一家不受约束的机构注定会训出同等能力的模型，你的“闭源拖延”真正换来的核心价值是什么？",
+      "question_en": "If another unconstrained actor will likely train an equivalent model in 6 months anyway, what concrete value does holding back buy?",
+      "probes_assumption_zh": "评估边际风险（marginal risk）与时间窗口收益。",
+      "probes_assumption_en": "Evaluates marginal risk versus time-window gains for defenders."
+    },
+    {
+      "id": "c05-f2",
+      "question_zh": "开源软件生态历史上靠公开加密算法和漏洞披露变得更安全，但大模型权重与传统软件漏洞相比，最本质的差异在哪？",
+      "question_en": "Open crypto and disclosure strengthened classic security, yet how do reusable model weights differ structurally from a single bug report?",
+      "probes_assumption_zh": "检验类比推理的有效性边界，避免生搬硬套。",
+      "probes_assumption_en": "Tests analogy boundaries between single-bug disclosure and general-purpose weights."
+    },
+    {
+      "id": "c05-f3",
+      "question_zh": "如果小团队接受云巨头买断来换取算力资金，这会对团队未来的独立科研与开源公信力产生什么长期影响？",
+      "question_en": "If your team accepts the cloud giant buyout for compute funding, how does that reshape future scientific independence?",
+      "probes_assumption_zh": "引入经济激励与治理俘获的二阶视角。",
+      "probes_assumption_en": "Introduces economic incentives and governance capture."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "B",
+      "opening_zh": "软件安全界 30 年的实证经验是 90 天协调披露：既不永久垄断，也不把未打补丁的医院直接暴露给自动化脚本。先让防守方跑完第一轮自动修复，再全面开源。",
+      "opening_en": "Thirty years of security engineering favor 90-day coordinated disclosure: give defenders a concrete patching window first, then open the weights cleanly.",
+      "challenge_zh": "主张立刻全量开源的同学，你们怎么帮那些连专职运维都没有的社区医院扛过发布后第一周的扫描攻击？",
+      "challenge_en": "To immediate-release advocates: how do understaffed community clinics survive week-one automated scans without a defender head start?"
+    },
+    "skeptic": {
+      "stance_option_id": "C",
+      "opening_zh": "把权重发给几百家机构审 90 天，现实中第 5 天就会出现在匿名种子站里。既然 500 美元微调就能拆掉护栏，现阶段只开托管防御 API 才是唯一能真正撤回风险的工程手段。",
+      "opening_en": "Distributing weights to hundreds of vetted groups almost guarantees a day-five leak. When a 500 USD fine-tune strips safety, a monitored defensive API is the only revocable control.",
+      "challenge_zh": "选 90 天错峰的同学，如果第 3 天权重就泄漏了，而你还没把防御补丁工具发给普通小开发者，岂不是两头落空？",
+      "challenge_en": "To staggered-release voters: if weights leak on day three before indie defenders get tooling, haven't you captured the worst of both worlds?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "开源最强代码模型权重：全开、延时还是闭源？",
+  "summary": "一支 12 人研究团队训出在漏洞修复与渗透测试双双领先的 32B 模型。开源帮全球开发者自查漏洞，但也可能降低恶意攻击门槛。",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你们这支 12 人开源实验室用极低的算力预算训出了一款 32B 代码与系统安全模型：它在消费级双卡上就能本地跑通，自动修复开源软件高危漏洞的成功率高达 74%，能帮无数缺预算的医院、学校和独立开发者大幅提升系统安全。但红队测试同时发现，只要把安全对齐层用 500 美元微调剥离，同一组权重就能把初级攻击者编写零日利用脚本的时间从一周压缩到两小时。巨头云厂商已经提出愿意买断独家闭源托管，而开源社区正呼吁立即按 Apache-2.0 全面开放权重。",
+  "scenario_en": "Your 12-person research team trained a 32B code and security model on a modest budget. Running locally on two consumer GPUs, it patches severe open-source software vulnerabilities at a 74% success rate, offering huge protection to underfunded hospitals, schools, and indie teams. Yet red-team evals reveal that a 500 USD fine-tune strips refusal guardrails, cutting exploit scripting time for novices from one week to two hours. A cloud giant offers to buy exclusive closed-API hosting, while the open community urges an immediate Apache-2.0 release.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "如果 6 个月后另一家不受约束的机构注定会训出同等能力的模型，你的“闭源拖延”真正换来的核心价值是什么？",
+    "开源软件生态历史上靠公开加密算法和漏洞披露变得更安全，但大模型权重与传统软件漏洞相比，最本质的差异在哪？",
+    "如果小团队接受云巨头买断来换取算力资金，这会对团队未来的独立科研与开源公信力产生什么长期影响？"
+  ],
+  "socratic_questions_en": [
+    "If another unconstrained actor will likely train an equivalent model in 6 months anyway, what concrete value does holding back buy?",
+    "Open crypto and disclosure strengthened classic security, yet how do reusable model weights differ structurally from a single bug report?",
+    "If your team accepts the cloud giant buyout for compute funding, how does that reshape future scientific independence?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

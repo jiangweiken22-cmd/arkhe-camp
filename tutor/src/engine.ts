@@ -13,6 +13,9 @@ import {
   stripForbiddenEvidence,
   validateRoleplayMeta,
   type AudienceMode,
+  type ClassroomVoiceMode,
+  type ClassroomVoiceRequest,
+  type ClassroomVoiceResponse,
   type ExplainClientMeta,
   type ExplainRequest,
   type ExplainSseEvent,
@@ -250,6 +253,17 @@ export class TutorEngine {
     return this.trackConfigs[track] || this.trackConfigs.junior;
   }
 
+  resolveClassroomVoiceMode(): ClassroomVoiceMode {
+    const raw = String(process.env.CLASSROOM_VOICE_MODE || "").trim().toLowerCase();
+    if (raw === "off") return "off";
+    if (raw === "opt_in_server") return "opt_in_server";
+    if (raw === "browser_speech") return "browser_speech";
+    if (String(process.env.CLASSROOM_VOICE_ENDPOINT || "").trim()) {
+      return "opt_in_server";
+    }
+    return "browser_speech";
+  }
+
   async getHealth(): Promise<HealthResponse> {
     const [pbOk, llmStatus] = await Promise.all([
       this.pb.isHealthy(),
@@ -257,7 +271,7 @@ export class TutorEngine {
     ]);
     return {
       status: pbOk && llmStatus === "up" ? "ok" : "degraded",
-      version: "0.1.0",
+      version: "0.2.0",
       pocketbase: pbOk ? "up" : "down",
       litellm: llmStatus,
       capabilities: {
@@ -265,11 +279,137 @@ export class TutorEngine {
         vision: true,
         asr: true,
         tts: false,
+        classroom_voice: this.resolveClassroomVoiceMode(),
+        deeptutor_dual_loop: true,
+        openmaic_classroom: true,
         explain_code: true,
         sketch_to_layout: true,
         learning_progress: true,
       },
       prompts_loaded: this.prompts.loadedSummary(),
+    };
+  }
+
+  async handleClassroomVoice(
+    user: PbUser,
+    req: ClassroomVoiceRequest & { card_id?: string },
+  ): Promise<ClassroomVoiceResponse> {
+    if (!req || typeof req !== "object") {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "请求体必须为 JSON 对象");
+    }
+    if (req.card_id) {
+      throw new TutorHttpError(
+        400,
+        "VALIDATION_ERROR",
+        "知识卡严禁使用语音朗读；互动课堂语音仅限显式自愿开启的课堂场景",
+      );
+    }
+    if (req.opt_in !== true) {
+      throw new TutorHttpError(
+        400,
+        "VALIDATION_ERROR",
+        "互动课堂语音必须由学习者显式自愿开启（opt_in 必须为 true）",
+      );
+    }
+    const sessionId = String(req.session_id || "").trim();
+    const text = String(req.text || "").trim();
+    const speakerRole = String(req.speaker_role || "host").trim().slice(0, 40) || "host";
+    if (!sessionId) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "缺少 session_id");
+    }
+    if (!text || text.length > 1200) {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "课堂语音文本不能为空且不得超过 1200 字");
+    }
+
+    const locale = this.resolveLocale(user, req.locale);
+    const mode = this.resolveClassroomVoiceMode();
+    const speechPlan = {
+      text,
+      lang: locale,
+      rate: speakerRole === "challenger" ? 1.05 : 1.0,
+      pitch: 1.0,
+      ...(typeof req.voice_id === "string" && req.voice_id.trim()
+        ? { voice_id: req.voice_id.trim().slice(0, 64) }
+        : {}),
+    };
+
+    if (mode === "off") {
+      return {
+        ok: false,
+        mode: "off",
+        opt_in_verified: true,
+        card_tts_disabled: true,
+        session_id: sessionId,
+        speaker_role: speakerRole,
+        locale,
+        fallback_reason:
+          locale === "en-US"
+            ? "Classroom voice is disabled by server configuration (CLASSROOM_VOICE_MODE=off)."
+            : "服务端配置已关闭互动课堂语音（CLASSROOM_VOICE_MODE=off）。",
+      };
+    }
+
+    const serverEndpoint = String(process.env.CLASSROOM_VOICE_ENDPOINT || "").trim();
+    if (mode === "opt_in_server" && serverEndpoint) {
+      try {
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        const voiceApiKey = String(process.env.CLASSROOM_VOICE_API_KEY || "").trim();
+        if (voiceApiKey) headers.Authorization = `Bearer ${voiceApiKey}`;
+        const resp = await fetch(serverEndpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            session_id: sessionId,
+            speaker_role: speakerRole,
+            text,
+            locale,
+            voice_id: speechPlan.voice_id,
+          }),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (resp.ok) {
+          const buf = Buffer.from(await resp.arrayBuffer());
+          return {
+            ok: true,
+            mode: "opt_in_server",
+            opt_in_verified: true,
+            card_tts_disabled: true,
+            session_id: sessionId,
+            speaker_role: speakerRole,
+            locale,
+            speech_plan: speechPlan,
+            audio_base64: buf.toString("base64"),
+            mime_type: String(resp.headers.get("content-type") || "audio/mpeg"),
+          };
+        }
+      } catch {
+        // 服务端合成不可用时平滑退回浏览器本地朗读计划
+      }
+      return {
+        ok: true,
+        mode: "browser_speech",
+        opt_in_verified: true,
+        card_tts_disabled: true,
+        session_id: sessionId,
+        speaker_role: speakerRole,
+        locale,
+        speech_plan: speechPlan,
+        fallback_reason:
+          locale === "en-US"
+            ? "Server classroom voice endpoint unavailable; fell back to opt-in browser speech synthesis."
+            : "服务端课堂语音接口暂不可用，已自动退回浏览器本地自愿语音合成。",
+      };
+    }
+
+    return {
+      ok: true,
+      mode: "browser_speech",
+      opt_in_verified: true,
+      card_tts_disabled: true,
+      session_id: sessionId,
+      speaker_role: speakerRole,
+      locale,
+      speech_plan: speechPlan,
     };
   }
 

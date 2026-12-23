@@ -22,6 +22,8 @@ import {
   type BuildGenerateRequest,
   type BuildGenerateResponse,
   type BuildToolCardSpec,
+  type CoplayExportRequest,
+  type CoplayExportResponse,
   type CreatePortfolioShareRequest,
   type CreatePredictionRequest,
   type CreateReceiptRequest,
@@ -2038,8 +2040,120 @@ export class D6ModuleService {
       req.audience_mode || (user.role === "adult" ? "adult" : user.track),
       this.resolveTrack(user),
     );
+    const station = req.station || 5;
+    const currency = String(req.currency || (locale === "en-US" ? "USD" : "CNY"))
+      .trim()
+      .toUpperCase();
+    const verifiedEvidenceCount = Number(req.verified_evidence_count ?? 0);
+    const scenarios = Array.isArray(req.cashflow_scenarios) ? req.cashflow_scenarios : [];
+    const assumptions = Array.isArray(req.key_assumptions)
+      ? req.key_assumptions
+          .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+          .map((x) => x.trim().slice(0, 300))
+          .slice(0, 6)
+      : [];
+
+    const rawSummary = String(req.summary || "").trim();
+    const summaryText =
+      rawSummary ||
+      (locale === "en-US"
+        ? `ArkheCamp Station ${station} venture "${projectTitle}" (${currency}, ${verifiedEvidenceCount} verified evidence items).`
+        : `ArkheCamp 第 ${station} 站商业验证项目「${projectTitle}」（币种 ${currency}，已核验证据 ${verifiedEvidenceCount} 条）。`);
+
+    const edition: "spark" | "executive" =
+      req.edition === "executive" || req.edition === "spark"
+        ? req.edition
+        : audienceMode === "adult"
+          ? "executive"
+          : "spark";
+
+    const toNetSeries = (label: "conservative" | "base" | "optimistic"): number[] | undefined => {
+      const sc = scenarios.find((s) => s && s.label === label);
+      if (!sc) return undefined;
+      const rev = Array.isArray(sc.monthly_revenue) ? sc.monthly_revenue : [];
+      const cost = Array.isArray(sc.monthly_cost) ? sc.monthly_cost : [];
+      const len = Math.max(rev.length, cost.length);
+      if (len === 0) return undefined;
+      const out: number[] = [];
+      for (let i = 0; i < len; i += 1) {
+        const r = Number(rev[i] ?? 0);
+        const c = Number(cost[i] ?? 0);
+        out.push(Math.round((Number.isFinite(r) ? r : 0) - (Number.isFinite(c) ? c : 0)));
+      }
+      return out;
+    };
+
+    const baseScenario = scenarios.find((s) => s && s.label === "base") || scenarios[0];
+    const avg = (arr?: number[]): number | null => {
+      if (!Array.isArray(arr) || arr.length === 0) return null;
+      const nums = arr.filter((n) => typeof n === "number" && Number.isFinite(n));
+      if (nums.length === 0) return null;
+      return Math.round(nums.reduce((a, b) => a + b, 0) / nums.length);
+    };
+    const inferredInitialInvest =
+      typeof req.initial_invest === "number" && Number.isFinite(req.initial_invest)
+        ? Math.max(0, Math.round(req.initial_invest))
+        : baseScenario && typeof baseScenario.min_cash_balance === "number" && baseScenario.min_cash_balance < 0
+          ? Math.round(Math.abs(baseScenario.min_cash_balance))
+          : 0;
+    const stopLossAmount =
+      req.stop_loss_line && typeof req.stop_loss_line.max_cash_loss === "number" && Number.isFinite(req.stop_loss_line.max_cash_loss)
+        ? Math.max(0, Math.round(req.stop_loss_line.max_cash_loss))
+        : 0;
+
     const handoffId = `hof_${crypto.randomBytes(6).toString("hex")}`;
     const callbackPath = "/api/tutor/bridge/arkheos/callback";
+    const callbackUrl = this.buildPublicUrl(callbackPath) || null;
+    const sourceStage = String(req.source_stage || `stage_${station}`).trim();
+    const holdBaseline: Record<string, unknown> =
+      req.hold_baseline && typeof req.hold_baseline.summary === "string" && req.hold_baseline.summary.trim()
+        ? {
+            summary: req.hold_baseline.summary.trim().slice(0, 200),
+            monthlyCashCny:
+              typeof req.hold_baseline.monthly_cash_cny === "number" &&
+              Number.isFinite(req.hold_baseline.monthly_cash_cny)
+                ? Math.round(req.hold_baseline.monthly_cash_cny)
+                : 0,
+            ...(typeof req.hold_baseline.opportunity_cost_note === "string" &&
+            req.hold_baseline.opportunity_cost_note.trim()
+              ? { opportunityCostNote: req.hold_baseline.opportunity_cost_note.trim().slice(0, 160) }
+              : {}),
+          }
+        : {
+            summary:
+              locale === "en-US"
+                ? "Keep iterating in ArkheCamp without committing extra capital."
+                : "暂不投入额外资金，继续在 ArkheCamp 用低成本实证迭代。",
+            monthlyCashCny: 0,
+          };
+
+    const cashflowPayload: Record<string, unknown> = {
+      currency,
+      initialInvest: inferredInitialInvest,
+      monthlyRevenue: avg(baseScenario?.monthly_revenue),
+      monthlyCost: avg(baseScenario?.monthly_cost),
+      stopLossAmount,
+      ...(toNetSeries("optimistic") ? { optimistic: toNetSeries("optimistic") } : {}),
+      ...(toNetSeries("base") ? { base: toNetSeries("base") } : {}),
+      ...(toNetSeries("conservative") ? { pessimistic: toNetSeries("conservative") } : {}),
+    };
+
+    /** 严格对齐 ArkheOS POST /api/bridge/camp-import 的扁平载荷 */
+    const campImportPayload: Record<string, unknown> = {
+      projectName: projectTitle.slice(0, 160),
+      summary: summaryText.slice(0, 2000),
+      edition,
+      locale,
+      owner: (user.name || user.email || user.id).slice(0, 60),
+      holdBaseline,
+      cashflow: cashflowPayload,
+      assumptions,
+      sourceStage,
+      callbackUrl,
+      handoffId,
+      projectId: projectId || null,
+    };
+
     const exportPackage: Record<string, unknown> = {
       schema_version: "arkheos-handoff@1.0",
       handoff_id: handoffId,
@@ -2048,26 +2162,27 @@ export class D6ModuleService {
       project: {
         id: projectId || null,
         title: projectTitle,
-        station: req.station || 5,
+        station,
         owner_id: user.id,
         owner_name: user.name,
         audience_mode: audienceMode,
         locale,
-        currency: req.currency || "CNY",
-        summary: String(req.summary || "").trim(),
+        currency,
+        summary: summaryText,
       },
       financials: {
-        cashflow_scenarios: Array.isArray(req.cashflow_scenarios) ? req.cashflow_scenarios : [],
+        cashflow_scenarios: scenarios,
         stop_loss_line: req.stop_loss_line || null,
       },
       validation: {
-        key_assumptions: Array.isArray(req.key_assumptions) ? req.key_assumptions : [],
-        verified_evidence_count: Number(req.verified_evidence_count ?? 0),
+        key_assumptions: assumptions,
+        verified_evidence_count: verifiedEvidenceCount,
       },
       callback: {
         path: callbackPath,
-        url: this.buildPublicUrl(callbackPath) || null,
+        url: callbackUrl,
       },
+      camp_import_payload: campImportPayload,
     };
 
     const targetBase = String(req.target_url || this.cfg.arkheOsBaseUrl || "")
@@ -2085,21 +2200,23 @@ export class D6ModuleService {
           : locale === "en-US"
             ? "ARKHEOS_BASE_URL is not configured; generated a standard importable handoff JSON package."
             : "未配置 ARKHEOS_BASE_URL，已生成标准可导入的 ArkheOS 盲审交接数据包。",
+        camp_import_payload: campImportPayload,
         export_package: exportPackage,
       };
     }
 
-    const endpoint = `${targetBase}/api/handoff/arkhecamp`;
+    const endpoint = `${targetBase}/api/bridge/camp-import`;
     try {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (targetToken) {
         headers.Authorization = `Bearer ${targetToken}`;
         headers["X-ArkheOS-Token"] = targetToken;
+        headers["x-arkhe-token"] = targetToken;
       }
       const resp = await fetch(endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify(exportPackage),
+        body: JSON.stringify(campImportPayload),
         signal: AbortSignal.timeout(10_000),
       });
       const rawText = await resp.text();
@@ -2117,6 +2234,7 @@ export class D6ModuleService {
           dispatched_to: endpoint,
           remote_status: resp.status,
           fallback_reason: `远端 ArkheOS 返回 HTTP ${resp.status}，已同步附带标准可导入数据包。`,
+          camp_import_payload: campImportPayload,
           export_package: exportPackage,
         };
       }
@@ -2127,6 +2245,7 @@ export class D6ModuleService {
         dispatched_to: endpoint,
         remote_status: resp.status,
         remote_response: remoteResp,
+        camp_import_payload: campImportPayload,
         export_package: exportPackage,
       };
     } catch (err) {
@@ -2137,7 +2256,244 @@ export class D6ModuleService {
         mode: "export_package",
         dispatched_to: endpoint,
         fallback_reason: `连接 ArkheOS 失败（${msg}），已生成标准可导入 JSON 数据包。`,
+        camp_import_payload: campImportPayload,
         export_package: exportPackage,
+      };
+    }
+  }
+
+  // ==================== D14：ArkheCamp -> ArkheCoplay 独立单页打包导出与直发 ====================
+
+  async handleCoplayExport(
+    user: PbUser,
+    req: CoplayExportRequest,
+  ): Promise<CoplayExportResponse> {
+    if (!req || typeof req !== "object") {
+      throw new TutorHttpError(400, "VALIDATION_ERROR", "请求体必须为 JSON 对象");
+    }
+
+    const locale = normalizeLocale(req.locale || user.locale);
+    const audienceMode = normalizeAudienceMode(
+      req.audience_mode || (user.role === "adult" ? "adult" : user.track),
+      this.resolveTrack(user),
+    );
+
+    let projectId = String(req.project_id || "").trim();
+    let projectTitle = String(req.title || "").trim();
+    if (projectId) {
+      const project = await this.pb.getRecord<PbProject>("projects", projectId);
+      if (!project) throw new TutorHttpError(404, "NOT_FOUND", "项目不存在");
+      this.assertOwnership(user, project.owner, "项目");
+      if (!projectTitle) projectTitle = project.title;
+    }
+
+    const buildId = String(req.build_id || "").trim();
+    let rawHtml = typeof req.html === "string" ? req.html : "";
+    let version = String(req.version || "1.0.0").trim().slice(0, 30) || "1.0.0";
+
+    if (buildId) {
+      const build = await this.pb.getRecord<PbBuild>("builds", buildId);
+      if (!build) throw new TutorHttpError(404, "NOT_FOUND", "造物版本不存在");
+      this.assertOwnership(user, build.owner, "造物作品");
+      if (projectId && build.project && build.project !== projectId) {
+        throw new TutorHttpError(400, "VALIDATION_ERROR", "build_id 与 project_id 不匹配");
+      }
+      if (!projectId && build.project) projectId = build.project;
+      if (!rawHtml && build.html) rawHtml = build.html;
+      if (!req.version && build.version) version = `0.${build.version}.0`;
+    }
+
+    if (!rawHtml.trim()) {
+      throw new TutorHttpError(
+        400,
+        "VALIDATION_ERROR",
+        locale === "en-US"
+          ? "Missing build HTML (provide build_id or html)."
+          : "缺少待导出的造物单页 HTML（请传入 build_id 或 html）。",
+      );
+    }
+
+    // 导出前强制再次通过造物台静态安全校验（零外链、零 fetch/cookie、内联 CSP）
+    const check = validateBuildHtml(rawHtml);
+    if (!check.safe) {
+      throw new TutorHttpError(
+        400,
+        "UNSAFE_BUILD_OUTPUT",
+        locale === "en-US"
+          ? `HTML failed ArkheCoplay sandbox security check: ${check.violations.join("; ")}`
+          : `HTML 未通过 ArkheCoplay 沙盒安全校验：${check.violations.join("；")}`,
+        { violations: check.violations },
+      );
+    }
+
+    const exportId = `cpk_${crypto.randomBytes(6).toString("hex")}`;
+    const title = projectTitle || (locale === "en-US" ? "ArkheCamp Prototype" : "ArkheCamp 造物原型");
+    const slug =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "arkhecamp-prototype";
+    const safeVersion = version.replace(/[^a-zA-Z0-9._-]/g, "");
+    const fileName = `${slug}-v${safeVersion || "1.0.0"}.html`;
+    const changelog = String(
+      req.changelog ||
+        (locale === "en-US"
+          ? `Exported verified standalone HTML bundle from ArkheCamp (${exportId}).`
+          : `从 ArkheCamp 造物台导出的已验证离线单页包（${exportId}）。`),
+    ).slice(0, 1000);
+    const summary = String(req.summary || "").trim().slice(0, 500);
+
+    const manifest: Record<string, unknown> = {
+      schema_version: "coplay-package@1.0",
+      export_id: exportId,
+      exported_at: new Date().toISOString(),
+      source: "arkhecamp",
+      entry_file: "index.html",
+      file_name: fileName,
+      version: safeVersion || "1.0.0",
+      changelog,
+      project_id: projectId || null,
+      build_id: buildId || null,
+      game_id: typeof req.game_id === "number" && Number.isFinite(req.game_id) ? req.game_id : null,
+      title,
+      summary,
+      owner_id: user.id,
+      owner_name: user.name,
+      audience_mode: audienceMode,
+      locale,
+      sandbox_verified: true,
+      csp_enforced: true,
+      byte_length: Buffer.byteLength(check.sanitized_html, "utf-8"),
+      license: "MIT",
+    };
+
+    const targetBase = String(req.target_url || process.env.ARKHECOPLAY_BASE_URL || "")
+      .trim()
+      .replace(/\/+$/, "");
+    const targetToken = String(req.target_token || process.env.ARKHECOPLAY_API_TOKEN || "").trim();
+    const uploadEndpoint = targetBase ? `${targetBase}/api/uploads` : "/api/uploads";
+
+    const publishGuide =
+      locale === "en-US"
+        ? {
+            endpoint: uploadEndpoint,
+            steps: [
+              `Save the standalone HTML bundle as "${fileName}" (or index.html).`,
+              "Open ArkheCoplay Creator Studio -> Game Editor and select Upload Package.",
+              "Upload the standalone HTML file (kind=package) and run the 30-second sandbox trial check.",
+              "Publish for community playtesting, bug bounties, and transparent collaborator splits.",
+            ],
+            requirements: [
+              "Single self-contained HTML entry with inline CSP meta header.",
+              "Zero external scripts, stylesheets, fetch/XHR, or cookies.",
+              "Compatible with ArkheCoplay POST /api/uploads (multipart kind='package').",
+            ],
+          }
+        : {
+            endpoint: uploadEndpoint,
+            steps: [
+              `将导出的独立离线 HTML 保存为「${fileName}」（或 index.html）。`,
+              "打开 ArkheCoplay 创作者工作室 -> 作品编辑页，选择「上传独立包」。",
+              "上传该单页 HTML 文件（kind=package），并运行 30 秒沙盒试玩自检。",
+              "确认无报错后即可发布，开启社区试玩、60 秒捉虫赏金与透明分润。",
+            ],
+            requirements: [
+              "单文件离线 HTML 入口并已内嵌严格 CSP 安全头。",
+              "零外链脚本/样式、零 fetch/XHR 网络请求、零 Cookie 读写。",
+              "原生兼容 ArkheCoplay POST /api/uploads（multipart kind='package'）。",
+            ],
+          };
+
+    if (req.mode === "export_only" || !targetBase) {
+      return {
+        ok: true,
+        export_id: exportId,
+        mode: "offline_bundle",
+        fallback_reason: targetBase
+          ? undefined
+          : locale === "en-US"
+            ? "ARKHECOPLAY_BASE_URL is not configured; generated a verified standalone HTML bundle and publish guide."
+            : "未配置 ARKHECOPLAY_BASE_URL，已生成通过安全校验的离线单页 HTML 包与 Coplay 发布指南。",
+        file_name: fileName,
+        manifest,
+        standalone_html: check.sanitized_html,
+        publish_guide: publishGuide,
+      };
+    }
+
+    try {
+      const form = new FormData();
+      form.append(
+        "file",
+        new Blob([check.sanitized_html], { type: "text/html; charset=utf-8" }),
+        "index.html",
+      );
+      form.append("kind", "package");
+      if (typeof req.game_id === "number" && Number.isFinite(req.game_id) && req.game_id > 0) {
+        form.append("gameId", String(Math.floor(req.game_id)));
+      }
+      form.append("version", safeVersion || "1.0.0");
+      form.append("changelog", changelog);
+
+      const headers: Record<string, string> = {};
+      if (targetToken) {
+        headers.Authorization = `Bearer ${targetToken}`;
+      }
+
+      const resp = await fetch(uploadEndpoint, {
+        method: "POST",
+        headers,
+        body: form,
+        signal: AbortSignal.timeout(15_000),
+      });
+      const rawText = await resp.text();
+      let remoteResp: unknown = rawText;
+      try {
+        remoteResp = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        // keep text
+      }
+
+      if (!resp.ok) {
+        return {
+          ok: true,
+          export_id: exportId,
+          mode: "offline_bundle",
+          dispatched_to: uploadEndpoint,
+          remote_status: resp.status,
+          fallback_reason: `远端 ArkheCoplay 返回 HTTP ${resp.status}，已附带通过安全校验的离线单页 HTML 包。`,
+          file_name: fileName,
+          manifest,
+          standalone_html: check.sanitized_html,
+          publish_guide: publishGuide,
+        };
+      }
+
+      return {
+        ok: true,
+        export_id: exportId,
+        mode: "dispatched",
+        dispatched_to: uploadEndpoint,
+        remote_status: resp.status,
+        remote_response: remoteResp,
+        file_name: fileName,
+        manifest,
+        standalone_html: check.sanitized_html,
+        publish_guide: publishGuide,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return {
+        ok: true,
+        export_id: exportId,
+        mode: "offline_bundle",
+        dispatched_to: uploadEndpoint,
+        fallback_reason: `连接 ArkheCoplay 失败（${msg}），已生成通过安全校验的离线单页 HTML 包。`,
+        file_name: fileName,
+        manifest,
+        standalone_html: check.sanitized_html,
+        publish_guide: publishGuide,
       };
     }
   }

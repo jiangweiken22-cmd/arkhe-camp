@@ -1,0 +1,325 @@
+{
+  "id": "sim-02-supply-chain-bullwhip",
+  "type": "simulation",
+  "pillar_type": "cross_disciplinary",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "player_count": "3-4",
+  "duration_minutes": 45,
+  "title_zh": "ArkheSim 02：供应链牛鞭实验室（信息延迟与库存崩盘）",
+  "title_en": "ArkheSim 02: Supply-Chain Bullwhip Lab (Information Lag & Inventory Oscillation)",
+  "summary_zh": "3–4 名玩家分别扮演校园终端零售店、区域分销商、包装工坊与上游算力/原料厂，在禁止私下沟通下单的 10 周里，亲眼见证终端微弱波动如何被逐级放大成 8 倍库存雪崩。",
+  "summary_en": "3 to 4 players run Retailer, Distributor, Assembler, and Upstream Supplier across 10 weeks with no direct side-chat, watching a tiny consumer ripple amplify into an 8x inventory crash.",
+  "briefing_zh": "你们共同运营一条 4 级硬件/周边供应链，起始全线平稳（每周终端销量 20 件，每级库存 24 件）。每回合各环节只能看到下一级发来的订单数字，随后决定自己向上游订多少货。压货每件每周扣 2 点仓储费，缺货违约每件每周扣 6 点罚金。全链累计总成本最低的团队获胜。第 1 局故意隐藏 2 条物理延迟与需求突变规则。",
+  "briefing_en": "Your crew operates a 4-tier hardware/merch supply chain starting in steady state (20 units/week retail demand, 24 units stock per tier). Each week you see only your immediate downstream order and submit your upstream order. Holding inventory costs 2 credits/unit/week; backorder stockouts cost 6 credits/unit/week. Lowest total chain cost wins. Game 1 withholds 2 delay and demand-regime rules.",
+  "parameters": [
+    {
+      "key": "initial_inventory",
+      "label_zh": "每级初始库存",
+      "label_en": "Initial Inventory per Tier",
+      "default_value": 24,
+      "min": 10,
+      "max": 60,
+      "unit": "units",
+      "description_zh": "第 1 周开局每个环节仓库里的现货数量。",
+      "description_en": "Starting units on hand at each supply-chain tier in Week 1."
+    },
+    {
+      "key": "holding_cost_per_unit",
+      "label_zh": "单位每周库存费",
+      "label_en": "Holding Cost / Unit / Week",
+      "default_value": 2,
+      "min": 1,
+      "max": 5,
+      "unit": "credits",
+      "description_zh": "未卖出滞留仓库的资金占用与贬值成本。",
+      "description_en": "Weekly storage and working-capital cost per unsold unit."
+    },
+    {
+      "key": "backlog_penalty_per_unit",
+      "label_zh": "单位每周缺货罚金",
+      "label_en": "Stockout Penalty / Unit / Week",
+      "default_value": 6,
+      "min": 3,
+      "max": 12,
+      "unit": "credits",
+      "description_zh": "欠货违约导致的赔付与客户流失损失。",
+      "description_en": "Weekly penalty per unfulfilled backorder unit."
+    },
+    {
+      "key": "total_weeks",
+      "label_zh": "模拟总周数",
+      "label_en": "Total Simulated Weeks",
+      "default_value": 10,
+      "min": 8,
+      "max": 16,
+      "unit": "weeks",
+      "description_zh": "每局连续运营周数。",
+      "description_en": "Number of operating weeks per round."
+    }
+  ],
+  "rounds": [
+    {
+      "phase": "game_1_blind_play",
+      "title_zh": "第 1 局：信息留白限时博弈（隐藏 2 条系统规则）",
+      "title_en": "Game 1: Timed Play With 2 Hidden Rules",
+      "round_seconds": 60,
+      "actions": [
+        {
+          "action_id": "place_upstream_order",
+          "label_zh": "向上游下达本周补货单",
+          "label_en": "Submit Weekly Replenishment Order",
+          "input_type": "integer",
+          "range": [
+            0,
+            200
+          ],
+          "cost_formula": "creates pipeline shipment arriving after lead_time"
+        },
+        {
+          "action_id": "toggle_pos_sharing",
+          "label_zh": "（仅第 2 局解锁）开启全链实时终端销量共享看板",
+          "label_en": "(Game 2 Unlock) Enable Real-Time POS Demand Sharing",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "flat_setup_cost = 40"
+        }
+      ]
+    },
+    {
+      "phase": "socratic_debrief_and_reveal",
+      "title_zh": "苏格拉底复盘与隐藏规则揭晓",
+      "title_en": "Socratic Debrief & Hidden-Rule Reveal",
+      "round_seconds": 900,
+      "actions": []
+    },
+    {
+      "phase": "game_2_strategy_replay",
+      "title_zh": "第 2 局：全规则公开策略重赛",
+      "title_en": "Game 2: Full-Rule Strategy Replay",
+      "round_seconds": 60,
+      "actions": [
+        {
+          "action_id": "place_upstream_order",
+          "label_zh": "向上游下达本周补货单",
+          "label_en": "Submit Weekly Replenishment Order",
+          "input_type": "integer",
+          "range": [
+            0,
+            200
+          ],
+          "cost_formula": "creates pipeline shipment arriving after lead_time"
+        },
+        {
+          "action_id": "toggle_pos_sharing",
+          "label_zh": "（仅第 2 局解锁）开启全链实时终端销量共享看板",
+          "label_en": "(Game 2 Unlock) Enable Real-Time POS Demand Sharing",
+          "input_type": "boolean",
+          "range": [
+            0,
+            1
+          ],
+          "cost_formula": "flat_setup_cost = 40"
+        }
+      ]
+    }
+  ],
+  "outcome_formulas": {
+    "available_stock": "available_t = inventory_{t-1} + incoming_shipment_t",
+    "shipped_qty": "shipped_t = min(available_t, incoming_order_t + backlog_{t-1})",
+    "ending_inventory": "inventory_t = max(0, available_t - (incoming_order_t + backlog_{t-1}))",
+    "ending_backlog": "backlog_t = max(0, (incoming_order_t + backlog_{t-1}) - available_t)",
+    "weekly_tier_cost": "cost_t = holding_cost_per_unit * inventory_t + backlog_penalty_per_unit * backlog_t",
+    "bullwhip_ratio": "bullwhip = Var(upstream_orders) / max(1, Var(retail_demand))"
+  },
+  "hidden_rules": [
+    "隐藏规则 1：2 周双向物流与信息滞后管道 (shipment_arrives_at = order_week + 2)",
+    "隐藏规则 2：第 3 周一次性台阶式需求跃迁（20 -> 32 后持平） (retail_demand(t) = 20 if t < 3 else 32)"
+  ],
+  "socratic_debrief_questions": [
+    {
+      "zh": "当你们看到终端真实销量曲线在第 3 周后是一条死平的 32 直线时，最让你震撼的是哪一级的订单曲线？",
+      "en": "Seeing that real consumer demand stayed completely flat at 32 after Week 3, which upstream tier's spike surprised you most?"
+    },
+    {
+      "zh": "为什么哪怕每个成员都很理性、都想避免 6 元缺货罚金，局部最优相加却害死整条供应链？",
+      "en": "Why did individually rational choices to avoid 6-credit stockout penalties wreck the entire chain collectively?"
+    },
+    {
+      "zh": "在计算本周补货量时，公式里漏减哪一个关键变量（在途管道库存）直接酿成了牛鞭效应？",
+      "en": "Which omitted variable in your mental replenishment formula (in-transit pipeline stock) directly drove the oscillation?"
+    },
+    {
+      "zh": "在 AI 算力芯片囤货或电商爆款备货中，信息透明（共享终端 POS）和缩短交付周期哪一个降波效果更强？",
+      "en": "In GPU cluster provisioning or e-commerce restocking, how do real-time demand sharing and shorter lead times work together?"
+    }
+  ],
+  "replay_challenge_zh": "第 2 局重赛任务：开启实时终端销量共享并强制计入“在途库存”，把牛鞭放大系数（Bullwhip Ratio）从第 1 局的高峰压低到 1.5 以内、总成本砍半。",
+  "replay_challenge_en": "Game 2 Replay Challenge: enable POS sharing and explicitly subtract pipeline inventory to compress the Bullwhip Ratio below 1.5 and cut chain cost in half.",
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheSim Complex-Systems Lab",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original MIT-licensed complex-systems micro-simulation parameters, formulas, and debrief questions."
+  },
+  "external_further_reading": [
+    {
+      "source": "Synthesis Complex-Systems Pedagogy Reference",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.synthesis.com/tutor",
+      "summary": "Proprietary simulation loop reference; all ArkheSim rules, math, and debriefs are 100% original MIT.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有模拟教学法参考，仅借鉴未知规则、限时博弈、苏格拉底复盘与重赛闭环，全部机制为 MIT 原创。"
+    },
+    {
+      "source": "CORE Econ: The Economy 2.0 (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://books.core-econ.org/the-economy/index.html",
+      "summary": "CC BY-NC-ND modern economics text on strategic games and equilibrium; external reading only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-ND 现代经济学线上读本，涵盖博弈互动与市场均衡，严禁复制仅作外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "ArkheSim 02：供应链牛鞭实验室（信息延迟与库存崩盘）",
+  "summary": "3–4 名玩家分别扮演校园终端零售店、区域分销商、包装工坊与上游算力/原料厂，在禁止私下沟通下单的 10 周里，亲眼见证终端微弱波动如何被逐级放大成 8 倍库存雪崩。",
+  "practice_only": true,
+  "min_players": 3,
+  "max_players": 4,
+  "hidden_rule_specs": [
+    {
+      "rule_id": "HR-02A",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 1：2 周双向物流与信息滞后管道",
+      "title_en": "Hidden Rule 1: 2-Week Order & Shipping Pipeline Delay",
+      "mechanic_formula": "shipment_arrives_at = order_week + 2",
+      "real_world_lesson_zh": "玩家看到缺货就连续两周恐慌加倍下单，却忘了第 1 周下的货还在 2 周运输管道里，导致第 5–7 周海量库存同时砸进仓库引发牛鞭崩盘。",
+      "real_world_lesson_en": "Players panic-order double for two straight weeks while forgetting in-transit pipeline stock, causing massive excess inventory waves in Weeks 5 to 7."
+    },
+    {
+      "rule_id": "HR-02B",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 2：第 3 周一次性台阶式需求跃迁（20 -> 32 后持平）",
+      "title_en": "Hidden Rule 2: One-Time Week-3 Step Demand Shift (20 to 32 Flat)",
+      "mechanic_formula": "retail_demand(t) = 20 if t < 3 else 32",
+      "real_world_lesson_zh": "终端需求其实只在第 3 周从 20 跳到 32 就再也没涨过！后面上游看到的 90 件狂热假象，全是每级环节叠加上一层恐慌缓冲自己制造出来的系统幻觉。",
+      "real_world_lesson_en": "Consumer demand only stepped once from 20 to 32 and stayed flat! Every 90-unit upstream spike was purely self-inflicted panic amplification."
+    }
+  ],
+  "hidden_rules_en": [
+    "Hidden Rule 1: 2-Week Order & Shipping Pipeline Delay (shipment_arrives_at = order_week + 2)",
+    "Hidden Rule 2: One-Time Week-3 Step Demand Shift (20 to 32 Flat) (retail_demand(t) = 20 if t < 3 else 32)"
+  ],
+  "visible_rules": [
+    "每级初始库存: default=24 units (10..60)",
+    "单位每周库存费: default=2 credits (1..5)",
+    "单位每周缺货罚金: default=6 credits (3..12)",
+    "模拟总周数: default=10 weeks (8..16)"
+  ],
+  "visible_rules_en": [
+    "Initial Inventory per Tier: default=24 units (10..60)",
+    "Holding Cost / Unit / Week: default=2 credits (1..5)",
+    "Stockout Penalty / Unit / Week: default=6 credits (3..12)",
+    "Total Simulated Weeks: default=10 weeks (8..16)"
+  ],
+  "round_config": {
+    "round_seconds": 60,
+    "actions": [
+      {
+        "action_id": "place_upstream_order",
+        "label_zh": "向上游下达本周补货单",
+        "label_en": "Submit Weekly Replenishment Order",
+        "input_type": "integer",
+        "range": [
+          0,
+          200
+        ],
+        "cost_formula": "creates pipeline shipment arriving after lead_time"
+      },
+      {
+        "action_id": "toggle_pos_sharing",
+        "label_zh": "（仅第 2 局解锁）开启全链实时终端销量共享看板",
+        "label_en": "(Game 2 Unlock) Enable Real-Time POS Demand Sharing",
+        "input_type": "boolean",
+        "range": [
+          0,
+          1
+        ],
+        "cost_formula": "flat_setup_cost = 40"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "key": "initial_inventory",
+      "label_zh": "每级初始库存",
+      "label_en": "Initial Inventory per Tier",
+      "default_value": 24,
+      "min": 10,
+      "max": 60,
+      "unit": "units",
+      "description_zh": "第 1 周开局每个环节仓库里的现货数量。",
+      "description_en": "Starting units on hand at each supply-chain tier in Week 1."
+    },
+    {
+      "key": "holding_cost_per_unit",
+      "label_zh": "单位每周库存费",
+      "label_en": "Holding Cost / Unit / Week",
+      "default_value": 2,
+      "min": 1,
+      "max": 5,
+      "unit": "credits",
+      "description_zh": "未卖出滞留仓库的资金占用与贬值成本。",
+      "description_en": "Weekly storage and working-capital cost per unsold unit."
+    },
+    {
+      "key": "backlog_penalty_per_unit",
+      "label_zh": "单位每周缺货罚金",
+      "label_en": "Stockout Penalty / Unit / Week",
+      "default_value": 6,
+      "min": 3,
+      "max": 12,
+      "unit": "credits",
+      "description_zh": "欠货违约导致的赔付与客户流失损失。",
+      "description_en": "Weekly penalty per unfulfilled backorder unit."
+    },
+    {
+      "key": "total_weeks",
+      "label_zh": "模拟总周数",
+      "label_en": "Total Simulated Weeks",
+      "default_value": 10,
+      "min": 8,
+      "max": 16,
+      "unit": "weeks",
+      "description_zh": "每局连续运营周数。",
+      "description_en": "Number of operating weeks per round."
+    }
+  ],
+  "debrief_questions": [
+    "当你们看到终端真实销量曲线在第 3 周后是一条死平的 32 直线时，最让你震撼的是哪一级的订单曲线？",
+    "为什么哪怕每个成员都很理性、都想避免 6 元缺货罚金，局部最优相加却害死整条供应链？",
+    "在计算本周补货量时，公式里漏减哪一个关键变量（在途管道库存）直接酿成了牛鞭效应？",
+    "在 AI 算力芯片囤货或电商爆款备货中，信息透明（共享终端 POS）和缩短交付周期哪一个降波效果更强？"
+  ],
+  "debrief_questions_en": [
+    "Seeing that real consumer demand stayed completely flat at 32 after Week 3, which upstream tier's spike surprised you most?",
+    "Why did individually rational choices to avoid 6-credit stockout penalties wreck the entire chain collectively?",
+    "Which omitted variable in your mental replenishment formula (in-transit pipeline stock) directly drove the oscillation?",
+    "In GPU cluster provisioning or e-commerce restocking, how do real-time demand sharing and shorter lead times work together?"
+  ]
+}

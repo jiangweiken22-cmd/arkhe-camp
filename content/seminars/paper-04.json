@@ -1,0 +1,139 @@
+{
+  "id": "paper-04",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "论文拆解：《Constitutional AI 与 DPO》（无独立奖励模型的偏好对齐工程）",
+  "title_en": "Paper Teardown: Constitutional AI & Direct Preference Optimization (DPO)",
+  "paper_citation": "Bai et al. (2022) & Rafailov et al. (2023), NeurIPS 2023",
+  "paper_year": 2023,
+  "arxiv_url": "https://arxiv.org/abs/2305.18290",
+  "summary_zh": "并读两篇偏好对齐里程碑：理解规则宪法自修订（CAI）如何扩展人类反馈，以及 DPO 如何用闭式解析解替代不稳定且显存昂贵的 PPO 奖励模型训练。",
+  "summary_en": "Pairs two alignment milestones: how explicit rule constitutions scale oversight (CAI), and how DPO replaces fragile, memory-heavy PPO reward models with a closed-form loss.",
+  "core_hypothesis_zh": "利用 Bradley-Terry 偏好模型与最优 KL 约束策略之间的解析映射，可以直接把偏好对（chosen vs rejected）转化为简单稳定的二元交叉熵分类损失，免去单独训练奖励模型与在线 PPO 采样的工程复杂度。",
+  "core_hypothesis_en": "Mapping the KL-constrained RLHF objective analytically to a Bradley-Terry preference loss lets you optimize policies directly on (chosen, rejected) pairs without training a separate reward model or running PPO.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "对比传统 4 模型 RLHF-PPO 管线与 DPO 2 模型（策略 + 冻结参考模型）结构图，并读 CAI 两阶段（SL 宪法修订 + RLAIF）流程图。",
+      "focus_en": "Compare the 4-model RLHF-PPO loop against DPO's 2-model setup (policy + frozen reference) alongside CAI's critique-revise stages.",
+      "checkpoint_zh": "说清 DPO 省掉了哪两个占显存的大模块，以及为什么依然必须保留冻结的 Reference Model？",
+      "checkpoint_en": "Name the two memory-heavy modules DPO removes and explain why the frozen reference model still stays mandatory."
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "推导 DPO 损失函数中的隐式奖励项 beta * log(pi / pi_ref) 以及梯度加权系数。",
+      "focus_en": "Derive DPO's implicit reward beta * log(pi / pi_ref) and examine how the sigmoid gradient weight prioritizes misranked pairs.",
+      "checkpoint_zh": "解释超参 beta 调得过小或过大时，模型分别会出现“遗忘崩塌”还是“拒绝改变”的哪种极端表现？",
+      "checkpoint_en": "Explain what breaks when beta is set too low (drift/collapse) versus too high (frozen policy)."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "审视离线 DPO 的分布外偏移（Off-policy shift）、长度偏好偏差（Length bias）与后续 ORPO/SimPO/在线 RLVR 的演进。",
+      "focus_en": "Critique offline DPO's off-policy drift, verbosity bias, and why 2025–2026 reasoning shifted toward online verifiable RL.",
+      "checkpoint_zh": "为什么在客观对错可验证的数学/代码任务上，离线偏好对 DPO 往往打不过在线验证器 RLVR？",
+      "checkpoint_en": "Why does offline preference DPO trail online verifier RL on objective math and coding tasks?"
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p04-a1",
+      "question_zh": "DPO 梯度推导中，有时 chosen 和 rejected 的对数概率会同时下降（只要差值拉大），这在实战中会导致什么诡异生成故障？",
+      "question_en": "During DPO updates, both chosen and rejected log-probabilities can drop simultaneously as long as their margin widens. What failure mode does that cause?",
+      "what_to_check_zh": "检查概率质量泄露到低质量 OOD 词元导致的重复乱码现象。",
+      "what_to_check_en": "Inspect probability mass leaking into out-of-distribution tokens and degraded fluency."
+    },
+    {
+      "id": "p04-a2",
+      "question_zh": "在 Constitutional AI 中，如果宪法原则本身存在冲突（例如“极致有帮助”与“严守隐私不越界”），单模型自评会不会陷入讨好或过度拒答？",
+      "question_en": "In Constitutional AI, when two principles conflict (maximum helpfulness vs strict refusal), how do self-critiques drift toward sycophancy or over-refusal?",
+      "what_to_check_zh": "审查原则排序冲突与评估器偏向长度/礼貌措辞的隐性偏差。",
+      "what_to_check_en": "Audit conflicting rule priorities and judge bias toward verbose politeness."
+    },
+    {
+      "id": "p04-a3",
+      "question_zh": "标注 1,000 条高质量（chosen, rejected）业务偏好对时，如果 chosen 总是比 rejected 长 40%，训出的模型会学到什么伪规律？",
+      "question_en": "If chosen answers in a 1,000-pair dataset are consistently 40% longer than rejected ones, what spurious shortcut does DPO learn?",
+      "what_to_check_zh": "检查长度控制配对（Length-controlled pairs）与啰嗦幻觉风险。",
+      "what_to_check_en": "Check verbosity reward hacking and the need for length-matched preference pairs."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "跟随 huggingface/smol-course Unit 3，在单张 16GB GPU 或免费云卡上对 0.5B–1.5B 模型跑完 LoRA SFT + DPO（300 条长度均衡的垂类问答偏好对），用盲测胜率表验证风格与拒答边界提升。",
+    "single_gpu_repro_en": "Follow huggingface/smol-course Unit 3 on one 16GB GPU to run LoRA SFT + DPO on a 0.5B–1.5B model using 300 length-balanced pairs and measure blind win-rate gains.",
+    "opc_product_takeaway_zh": "对垂直业务风格、品牌口吻和拒答合规边界，只需收集 300–1,000 条“好回答 vs 差回答”对比样本跑 LoRA DPO，就能让轻量小模型稳定贴合业务规范。",
+    "opc_product_takeaway_en": "For vertical brand voice, formatting, and refusal boundaries, 300 to 1,000 clean (chosen, rejected) pairs with LoRA DPO align a small cheap model cleanly without PPO overhead."
+  },
+  "green_companion_repos": [
+    {
+      "source": "huggingface/smol-course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/smol-course",
+      "adaptation_note": "Apache-2.0 hands-on SFT, DPO, ORPO, and evaluation course for small language models."
+    },
+    {
+      "source": "rasbt/LLMs-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "adaptation_note": "Apache-2.0 code notebooks including from-scratch DPO preference alignment bonus."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "Direct Preference Optimization (arXiv:2305.18290)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "summary": "2023 paper deriving closed-form preference optimization without a separate reward model.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "推导无独立奖励模型直接偏好优化的 2023 年原论文外链。"
+    },
+    {
+      "source": "Constitutional AI: Harmlessness from AI Feedback (arXiv:2212.08073)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "summary": "2022 paper introducing explicit principle-guided self-critique and AI feedback.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "提出显式规则自修订与 AI 反馈对齐方法的 2022 年原论文外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "论文拆解：《Constitutional AI 与 DPO》（无独立奖励模型的偏好对齐工程）",
+  "summary": "并读两篇偏好对齐里程碑：理解规则宪法自修订（CAI）如何扩展人类反馈，以及 DPO 如何用闭式解析解替代不稳定且显存昂贵的 PPO 奖励模型训练。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "Bai et al. (2022) & Rafailov et al. (2023), NeurIPS 2023",
+    "year": 2023,
+    "arxiv_url": "https://arxiv.org/abs/2305.18290"
+  },
+  "socratic_questions": [
+    "DPO 梯度推导中，有时 chosen 和 rejected 的对数概率会同时下降（只要差值拉大），这在实战中会导致什么诡异生成故障？",
+    "在 Constitutional AI 中，如果宪法原则本身存在冲突（例如“极致有帮助”与“严守隐私不越界”），单模型自评会不会陷入讨好或过度拒答？",
+    "标注 1,000 条高质量（chosen, rejected）业务偏好对时，如果 chosen 总是比 rejected 长 40%，训出的模型会学到什么伪规律？"
+  ],
+  "socratic_questions_en": [
+    "During DPO updates, both chosen and rejected log-probabilities can drop simultaneously as long as their margin widens. What failure mode does that cause?",
+    "In Constitutional AI, when two principles conflict (maximum helpfulness vs strict refusal), how do self-critiques drift toward sycophancy or over-refusal?",
+    "If chosen answers in a 1,000-pair dataset are consistently 40% longer than rejected ones, what spurious shortcut does DPO learn?"
+  ]
+}

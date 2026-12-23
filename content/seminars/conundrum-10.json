@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-10",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "用客户匿名工作流日志微调行业模型：默认勾选、主动授权还是绝不训练？",
+  "title_en": "Fine-Tuning a Vertical Model on Client Workflow Logs: Opt-Out, Opt-In, or Zero Training?",
+  "summary_zh": "客户修改 AI 草稿的真实纠偏数据是你构建行业护城河的关键，但法律合规和客户对机密外泄的担忧同样真实。条款怎么定？",
+  "summary_en": "Client edits to AI drafts hold the key to your vertical data moat, yet legal compliance and confidentiality fears run high. Which data policy do you adopt?",
+  "story_zh": "你经营一款服务中小律所与电商运营的合同审阅 AI 工具。过去半年你发现，只要拿客户把 AI 初稿改正确的“修改对比轨迹”做微调，小模型的专业准确率就能从 71% 跳到 93%，同时推理成本降一半，这几乎是你抵御大厂通用模型碾压的唯一长期护城河。但客户合同里包含报价底价、供应商名单和商业条款。技术团队提出先做 PII 脱敏再用脱敏数据训练；法务顾问提醒，只要协议措辞含糊，一旦有客户发现自己句式出现在别家输出里，公司立刻面临信任崩盘与赔偿诉讼。",
+  "story_en": "You run an AI contract-review tool serving small law firms and e-commerce teams. Six months of usage prove that fine-tuning a small open model on user 'draft-to-final edit trajectories' jumps domain accuracy from 71% to 93% while halving inference cost, creating your strongest defensible moat against general frontier models. However, contracts contain pricing floors, supplier names, and private clauses. Engineering proposes automated PII redaction before training; legal warns that any ambiguous consent clause could trigger lawsuits and mass churn if a rival sees familiar wording.",
+  "decision_prompt_zh": "明天发布新版隐私与数据条款，你会批准哪一套数据治理架构？",
+  "decision_prompt_en": "Publishing your updated data governance policy tomorrow, which architecture do you approve?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "严格 Opt-In（默认绝不训练）+ 为愿意开启脱敏贡献的客户提供 25% 费率折扣与专属共享模型",
+      "label_en": "Strict Opt-In (zero training by default) plus a 25% subscription discount for clients opting into audited redacted training",
+      "rationale_zh": "彻底透明尊重客户主权，用真金白银让利买到合法、干净、零纠纷的授权训练数据。",
+      "rationale_en": "Respects client sovereignty with zero stealth clauses while fairly paying via discounts for clean, licensed domain signal.",
+      "second_order_risk_zh": "高价值标杆客户往往宁愿多付 25% 也绝不勾选，可能只收到少量边缘低质量样本。",
+      "second_order_risk_en": "Top sophisticated firms often pay full price to keep data private, leaving you with smaller or less representative opt-in data.",
+      "id": "A",
+      "label": "严格 Opt-In（默认绝不训练）+ 为愿意开启脱敏贡献的客户提供 25% 费率折扣与专属共享模型",
+      "rationale": "彻底透明尊重客户主权，用真金白银让利买到合法、干净、零纠纷的授权训练数据。",
+      "second_order_risk": "高价值标杆客户往往宁愿多付 25% 也绝不勾选，可能只收到少量边缘低质量样本。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "零跨客共享训练：每家客户的数据只用于微调或检索增强该客户专属 LoRA 适配器，物理隔离",
+      "label_en": "Zero cross-client training: use each client's edits strictly to update their own isolated per-tenant LoRA adapter and retrieval store",
+      "rationale_zh": "彻底根除商业机密跨客户串味风险，反而能把它卖成高客单价企业版核心卖点。",
+      "rationale_en": "Eliminates cross-tenant leakage entirely and turns private workflow adaptation into a high-margin enterprise differentiator.",
+      "second_order_risk_zh": "小微客户数据量太少微调不起来，新客户冷启动无法享受到全行业聚合准确率红利。",
+      "second_order_risk_en": "Tiny clients lack enough edits to lift accuracy alone, leaving new signups without cross-industry cold-start benefits.",
+      "id": "B",
+      "label": "零跨客共享训练：每家客户的数据只用于微调或检索增强该客户专属 LoRA 适配器，物理隔离",
+      "rationale": "彻底根除商业机密跨客户串味风险，反而能把它卖成高客单价企业版核心卖点。",
+      "second_order_risk": "小微客户数据量太少微调不起来，新客户冷启动无法享受到全行业聚合准确率红利。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "默认 Opt-Out（协议告知脱敏后用于改进模型，允许后台一键关闭）",
+      "label_en": "Default Opt-Out: disclose redacted training in Terms with a prominent one-click toggle to disable",
+      "rationale_zh": "能最快凑齐 70%+ 高质量轨迹样本，迅速拉开产品准确率差距。",
+      "rationale_en": "Captures 70%+ trajectory volume quickly, accelerating accuracy leadership before rivals catch up.",
+      "second_order_risk_zh": "B2B 客户把默认训练视作红线，一旦被行业自媒体曝光默认勾选，声誉反噬远大于 20% 准确率提升。",
+      "second_order_risk_en": "B2B buyers view opt-out training on legal documents as a trust breach; one viral callout destroys enterprise sales.",
+      "id": "C",
+      "label": "默认 Opt-Out（协议告知脱敏后用于改进模型，允许后台一键关闭）",
+      "rationale": "能最快凑齐 70%+ 高质量轨迹样本，迅速拉开产品准确率差距。",
+      "second_order_risk": "B2B 客户把默认训练视作红线，一旦被行业自媒体曝光默认勾选，声誉反噬远大于 20% 准确率提升。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "彻底不碰客户原文，只靠脱敏后的“错误类型标签统计”请领域专家合成公开合规训练数据",
+      "label_en": "Never train on client text; log only coarse error-type counts and hire domain experts to author clean synthetic training data",
+      "rationale_zh": "100% 版权与机密清白，还能直接沉淀成公司完全自有、可放心复用的高质量垂直评测与训练集。",
+      "rationale_en": "Guarantees 100% IP and confidentiality hygiene while building a wholly owned, auditable synthetic training and eval asset.",
+      "second_order_risk_zh": "人工聘请专家合成数据前期现金成本高，且可能漏掉真实商业合同里最刁钻的长尾表达。",
+      "second_order_risk_en": "Expert synthetic authoring requires upfront cash and can miss messy long-tail phrasing from real deals.",
+      "id": "D",
+      "label": "彻底不碰客户原文，只靠脱敏后的“错误类型标签统计”请领域专家合成公开合规训练数据",
+      "rationale": "100% 版权与机密清白，还能直接沉淀成公司完全自有、可放心复用的高质量垂直评测与训练集。",
+      "second_order_risk": "人工聘请专家合成数据前期现金成本高，且可能漏掉真实商业合同里最刁钻的长尾表达。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c10-f1",
+      "question_zh": "正则和实体识别做 PII 脱敏真的能擦掉商业机密吗？如果某条款的罕见数字组合本身就能反推出是哪家公司怎么办？",
+      "question_en": "Does regex/NER redaction truly erase trade secrets if a rare clause structure or price ratio still identifies the company?",
+      "probes_assumption_zh": "揭示技术脱敏的真实边界与重识别风险。",
+      "probes_assumption_en": "Exposes real technical limits of automated redaction and re-identification risk."
+    },
+    {
+      "id": "c10-f2",
+      "question_zh": "为什么在 B2B 垂直领域，“数据护城河”常常不需要把 A 客户的原文喂进共用权重，而是通过 B（租户隔离适配）+ D（错误分类合成）实现？",
+      "question_en": "Why can B2B vertical moats often work better via tenant-isolated adapters (B) plus error-driven synthetic data (D) than pooling raw client text?",
+      "probes_assumption_zh": "引导发现打破“隐私 vs 护城河”虚假二选一的架构解法。",
+      "probes_assumption_en": "Surfaces architectural designs that dissolve the false privacy-versus-moat dilemma."
+    },
+    {
+      "id": "c10-f3",
+      "question_zh": "如果一家跨国客户适用 GDPR，默认 Opt-Out（C）在法律合规上能否通过其法务审查？",
+      "question_en": "For a cross-border client under GDPR, would default Opt-Out (C) survive standard enterprise legal review?",
+      "probes_assumption_zh": "锚定真实跨境法务门禁。",
+      "probes_assumption_en": "Anchors policy choice to concrete cross-border legal procurement gates."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "D",
+      "opening_zh": "合同里最敏感的是具体条款和底价，而提升模型真正需要的是“模型常漏检哪 15 类风险”。只统计匿名错误类别，再请执业律师造 2,000 条干净合成样本，既 100% 合法，还能同时做成黄金 Eval 集。",
+      "opening_en": "Model accuracy needs failure taxonomy, not secret client pricing. Counting anonymized error categories and hiring lawyers to craft 2,000 clean synthetic examples delivers legal clarity and a golden eval set.",
+      "challenge_zh": "选 C 默认 Opt-Out 的同学，哪怕有一位律所合伙人在朋友圈发截屏说你默认拿客户合同炼模型，你的客源还能活几天？",
+      "challenge_en": "To Option C backers: how long does a legal-tech startup survive one viral screenshot showing default training on client contracts?"
+    },
+    "skeptic": {
+      "stance_option_id": "B",
+      "opening_zh": "靠专家闭门造出的合成合同永远赶不上真实交易的奇葩改法。把每家客户的纠偏沉淀进它自己物理隔离的 LoRA 与规则库，客户越用越准且绝不外泄，这才是客户愿意每年高价续费的真黏性。",
+      "opening_en": "Synthetic templates miss bizarre real-world clauses. Feeding edits strictly into each client's isolated LoRA and playbook makes the tool smarter for them alone, locking in high-margin renewals.",
+      "challenge_zh": "选 A 打七五折换数据的同学，你算过吗？大厂绝不贪那 25% 折扣，愿意打折卖数据的往往是客单最低的小客户，你拿什么训练高阶复杂合同？",
+      "challenge_en": "To Option A backers: premier firms will refuse a 25% discount to guard secrets, leaving you fine-tuning only on the simplest low-tier contracts."
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "用客户匿名工作流日志微调行业模型：默认勾选、主动授权还是绝不训练？",
+  "summary": "客户修改 AI 草稿的真实纠偏数据是你构建行业护城河的关键，但法律合规和客户对机密外泄的担忧同样真实。条款怎么定？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你经营一款服务中小律所与电商运营的合同审阅 AI 工具。过去半年你发现，只要拿客户把 AI 初稿改正确的“修改对比轨迹”做微调，小模型的专业准确率就能从 71% 跳到 93%，同时推理成本降一半，这几乎是你抵御大厂通用模型碾压的唯一长期护城河。但客户合同里包含报价底价、供应商名单和商业条款。技术团队提出先做 PII 脱敏再用脱敏数据训练；法务顾问提醒，只要协议措辞含糊，一旦有客户发现自己句式出现在别家输出里，公司立刻面临信任崩盘与赔偿诉讼。",
+  "scenario_en": "You run an AI contract-review tool serving small law firms and e-commerce teams. Six months of usage prove that fine-tuning a small open model on user 'draft-to-final edit trajectories' jumps domain accuracy from 71% to 93% while halving inference cost, creating your strongest defensible moat against general frontier models. However, contracts contain pricing floors, supplier names, and private clauses. Engineering proposes automated PII redaction before training; legal warns that any ambiguous consent clause could trigger lawsuits and mass churn if a rival sees familiar wording.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "正则和实体识别做 PII 脱敏真的能擦掉商业机密吗？如果某条款的罕见数字组合本身就能反推出是哪家公司怎么办？",
+    "为什么在 B2B 垂直领域，“数据护城河”常常不需要把 A 客户的原文喂进共用权重，而是通过 B（租户隔离适配）+ D（错误分类合成）实现？",
+    "如果一家跨国客户适用 GDPR，默认 Opt-Out（C）在法律合规上能否通过其法务审查？"
+  ],
+  "socratic_questions_en": [
+    "Does regex/NER redaction truly erase trade secrets if a rare clause structure or price ratio still identifies the company?",
+    "Why can B2B vertical moats often work better via tenant-isolated adapters (B) plus error-driven synthetic data (D) than pooling raw client text?",
+    "For a cross-border client under GDPR, would default Opt-Out (C) survive standard enterprise legal review?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

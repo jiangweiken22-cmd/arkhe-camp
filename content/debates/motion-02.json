@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-02",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "recommended_formats": [
+    "karl_popper",
+    "lincoln_douglas"
+  ],
+  "title_zh": "校园小项目分账：按投入小时数分，还是按带来付费客户数分？",
+  "title_en": "Campus Project Profit Split: By Hours Worked or Paying Customers Brought?",
+  "motion_zh": "本方主张：青少年团队在校园微创业分账时，应以“可核验的交付与实收结果”为主权重，优先于单纯按“投入小时数”平分。",
+  "motion_en": "This House believes youth micro-venture profit splits should weight verifiable deliverables and collected revenue more heavily than raw hours logged.",
+  "context_zh": "校园小队在集市摆摊或卖微应用时常因“做产品耗时久”与“跑销售收款多”发生分账冲突，检验激励相容设计。",
+  "context_en": "Student teams frequently clash when builders log heavy hours while outreach leads close actual sales, testing incentive alignment.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "纯按小时数分账会无意中惩罚效率高的同学、奖励磨洋工凑时长。",
+      "en": "Pure hourly splits accidentally penalize skilled, fast execution while rewarding padded hours."
+    },
+    {
+      "zh": "商业世界只为真实解决的问题与客户实付买单，按结果分账能尽早建立价值创造直觉。",
+      "en": "Real customers pay for solved pain rather than effort; outcome weighting teaches value creation early."
+    },
+    {
+      "zh": "把研发里程碑交付与客户实收同时设为结果权重，可避免只重销售忽视产品。",
+      "en": "Defining verifiable milestones for both shipped product quality and collected sales keeps both crafts respected."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "早期探索阶段 80% 的必要试错（如做废掉的原型、跑空趟的调研）无法直接对应单笔收款，只看签单会吓跑愿干脏活累活的队友。",
+      "en": "Early discovery relies on necessary dead-end prototypes and empty field trips; pure revenue splits discourage foundational groundwork."
+    },
+    {
+      "zh": "校园项目核心目标是学习与协作，纯结果导向极易诱发队内抢单、藏客户等内耗行为。",
+      "en": "Campus projects aim to teach collaboration; pure commission splits trigger turf wars over credit."
+    },
+    {
+      "zh": "若事前设定清晰的每周固定工时承诺与任务清单，按约定工时贡献分账更透明少争议。",
+      "en": "Paired with pre-agreed task checklists, commitment-based time splits feel transparent and fair to younger teams."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，解释“磨洋工风险”或“没人愿做基础试错风险”为何会直接毁掉一支学生小队。",
+  "steelman_flip_prompt_en": "Take 30 seconds to steelman how either hour-padding or under-rewarding invisible groundwork breaks a student team.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果小队里写代码的人做出了无 Bug 产品，销售的人带回 10 个陌生付费单，你怎么证明代码值几成、签单值几成？",
+      "question_en": "When one teammate builds a clean product and another closes 10 paying strangers, how do you quantify each share objectively?",
+      "weak_answer_trap_zh": "拍脑袋给出一组事后武断比例，缺乏事前契约机制。",
+      "weak_answer_trap_en": "Inventing arbitrary post-hoc percentages instead of pre-project written compacts."
+    },
+    {
+      "question_zh": "当项目前 3 周都在做访谈和改版、实收仍为 0 元时，按结果分账如何留住认真干活的队员？",
+      "question_en": "During the first 3 weeks when revenue is still zero, how does an outcome split retain committed builders?",
+      "weak_answer_trap_zh": "忽略里程碑验收与阶段交付的定义。",
+      "weak_answer_trap_en": "Equating 'outcomes' exclusively with cash while ignoring verifiable product milestones."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-02",
+    "YC-07",
+    "YC-10"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "校园小项目分账：按投入小时数分，还是按带来付费客户数分？",
+  "debate_subtype": "motion",
+  "debate_format": "karl_popper",
+  "summary": "校园小队在集市摆摊或卖微应用时常因“做产品耗时久”与“跑销售收款多”发生分账冲突，检验激励相容设计。",
+  "summary_zh": "校园小队在集市摆摊或卖微应用时常因“做产品耗时久”与“跑销售收款多”发生分账冲突，检验激励相容设计。",
+  "summary_en": "Student teams frequently clash when builders log heavy hours while outreach leads close actual sales, testing incentive alignment.",
+  "motion": "本方主张：青少年团队在校园微创业分账时，应以“可核验的交付与实收结果”为主权重，优先于单纯按“投入小时数”平分。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，解释“磨洋工风险”或“没人愿做基础试错风险”为何会直接毁掉一支学生小队。",
+    "prompt_en": "Take 30 seconds to steelman how either hour-padding or under-rewarding invisible groundwork breaks a student team."
+  }
+}

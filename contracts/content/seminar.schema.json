@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/seminar.schema.json",
+  "title": "CaseSeminar",
+  "description": "讨论课内容 Schema（content/seminars/*.json）：覆盖原创 ArkheConundrums 两难微研讨、HBS 商业与 AI 案例案卷、以及技术/论文深度拆解圆桌。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "locale",
+    "updated_at",
+    "authors",
+    "title",
+    "summary",
+    "pillar_type"
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["tts_text"] },
+      { "required": ["try_it"] }
+    ]
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(sem|seminar|conundrum|case|paper)-[a-z0-9-]+$"
+    },
+    "type": { "const": "seminar" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "locale": { "type": "string", "enum": ["zh-CN", "en-US", "bilingual"] },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso_date" },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pillar_type": { "const": "case_seminar" },
+    "seminar_format": {
+      "type": "string",
+      "enum": ["arkhe_conundrum", "hbs_case", "paper_roundtable", "conundrum", "case_study"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["arkhe_conundrum", "hbs_case", "paper_roundtable", "conundrum", "case_study"]
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 360 },
+    "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
+    "body_en": { "$ref": "common.schema.json#/$defs/body_en" },
+    "key_points_en": { "$ref": "common.schema.json#/$defs/key_points_en" },
+    "tracks": { "$ref": "common.schema.json#/$defs/tracks" },
+    "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/station" }
+    },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
+    "unit": { "$ref": "common.schema.json#/$defs/curriculum_unit" },
+    "event_ids": { "$ref": "common.schema.json#/$defs/event_ids" },
+    "week_ids": { "$ref": "common.schema.json#/$defs/week_ids" },
+    "scenario": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object" }
+      ]
+    },
+    "scenario_en": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "object" }
+      ]
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "label_en": { "type": "string", "minLength": 1 },
+              "rationale": { "type": "string" },
+              "rationale_en": { "type": "string" },
+              "second_order_risk": { "type": "string" },
+              "second_order_risk_en": { "type": "string" }
+            }
+          }
+        ]
+      }
+    },
+    "protocol": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          { "type": "object" }
+        ]
+      }
+    },
+    "socratic_questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "socratic_questions_en": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "mind_change_reward": { "type": "boolean" },
+    "case_dossier": { "type": "object" },
+    "paper_ref": { "type": "object" },
+    "whiteboard_template": { "type": "object" },
+    "related_cards": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/card_id" }
+    },
+    "open_source_ref": { "$ref": "common.schema.json#/$defs/open_source_ref" },
+    "external_further_reading": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/open_source_ref" }
+    }
+  }
+}

@@ -6,15 +6,15 @@
 
 <p align="center">
   <strong>Bilingual workbench for learning AI and foundational business skills through hands-on project work</strong><br />
-  Online coursework and browser labs paired with a PhD-led human mentor team · Built for the hybrid Arkhe Youth Incubator Camp and remote adult learners
+  1,060 official bilingual courses (7 pillars x 12 departments) · 9 zero-API browser AI labs · DeepTutor dual-loop · OpenMAIC 6-scene classroom · Open community · PhD-led human mentor desk
 </p>
 
 <p align="center">
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0284c7.svg" alt="Release v1.0.0" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html"><img src="https://img.shields.io/badge/Course%20Atlas-1%2C060%2B%20Courses%20Live-0284c7.svg" alt="Interactive 1,060+ Course Atlas" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/Video%20Player-Watch%20Online%20(EN%20%7C%20中文)-0f766e.svg" alt="Online Bilingual Video Player" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20CC--BY--4.0-0f5c66.svg" alt="License: MIT + CC-BY-4.0" /></a>
+  <img src="https://img.shields.io/badge/Browser%20AI%20Labs-9%20Zero--API%20Labs-3178c6.svg" alt="9 Zero-API Browser AI Labs" />
   <img src="https://img.shields.io/badge/Backend-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
   <img src="https://img.shields.io/badge/Auto%20TTS-Disabled%20(tts%3A%20false)-18181b.svg" alt="Auto TTS Disabled" />
   <img src="https://img.shields.io/badge/Bilingual-English%20%7C%20中文-0ea5e9.svg" alt="Bilingual EN / ZH" />
@@ -67,9 +67,9 @@ ArkheCamp (源点少年) is an open-source, bilingual (English and Chinese) work
 
 Project-based AI and entrepreneurship courses often break down in predictable ways: general chatbots write the plan on the student's behalf, simulated personas agree with unviable ideas, prompt tutorials skip why models hallucinate or miss costs, and stalled learners drop out before an instructor notices. ArkheCamp addresses these problems by pairing software constraints with background review from a PhD-led human mentor team.
 
-- **Online coursework paired with PhD-led human mentors**: Instructors monitor learner progress from the Mentor Desk, review conversation logs and prototypes, and send written guidance or join live rooms when a learner gets stuck.
-- **Hybrid Arkhe Youth Incubator Camp**: Built primarily for our online-offline Arkhe Youth Incubator Camp for ages 9–15 (`Track A: Ages 9–11` and `Track B: Ages 12–15`), linking in-person field observation and customer interviews with online AI labs, sandboxed prototyping, and mentor follow-up.
-- **Remote learning and advisory for adults (18+)**: Runs remotely for adult learners and independent founders (`Adult Builder Studio 18+`, open self-registration for birth years `1920–2025`), supporting remote AI teaching and practice, overseas AI education programs, One-Person Company (OPC) business coaching, and cross-border business advisory.
+- **Online coursework paired with PhD-led human mentors**: Instructors monitor learner progress from the Mentor Desk, review conversation logs and prototypes, assign required or lab courses per learner, and send written guidance or join live rooms when a learner gets stuck.
+- **Hybrid Arkhe Youth Incubator Camp**: Built primarily for our online-offline Arkhe Youth Incubator Camp for ages 9-18 (`Track A: Ages 9-11`, `Track B: Ages 12-15`, and `Track C: Ages 16-18`), linking in-person field observation and customer interviews with online AI labs, sandboxed prototyping, and mentor follow-up.
+- **Remote learning and advisory for adults (18+)**: Runs remotely for adult learners and independent founders (`Adult Builder Studio 18+`, open self-registration for birth years `1920-2025`), supporting remote AI teaching and practice, overseas AI education programs, One-Person Company (OPC) business coaching, and cross-border business advisory.
 
 ArkheCamp sits between ArkheOS and ArkheCoplay in the Arkhe project suite:
 
@@ -82,6 +82,43 @@ ArkheCamp sits between ArkheOS and ArkheCoplay in the Arkhe project suite:
         v
 [3] ArkheCoplay (源创)   --> Publishing and commercialization: develop -> publish -> monthly subscription trials -> shared traffic and referral revenue -> co-creation, crowdfunding, and co-payment -> IP building -> brand co-branding -> derivative iterations and new developers
 ```
+
+---
+
+## 1,060-Course Open Curriculum Atlas (7 Pillars x 12 Departments)
+
+ArkheCamp includes **1,060 official bilingual courses** organized across **7 curriculum pillars**, **12 academic departments**, and **4 tracks** (`track_a` ages 9-11, `track_b` ages 12-15, `track_c` ages 16-18, and `adult` 18+ OPC and remote adult learners). Browse the complete catalog online with zero backend at the [Interactive 1,060+ Course Atlas](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html), or inspect module code ranges and license provenance in [docs/CURRICULUM_MAP.md](./docs/CURRICULUM_MAP.md).
+
+![ArkheCamp 12 Departments x 7 Pillars 1,060-Course Matrix](./docs/media/curriculum-matrix.svg)
+
+| Pillar (`code`) | Courses | Core Focus | Primary Labs & Studios |
+| :--- | :---: | :--- | :--- |
+| **Core Required** (`REQ`) | 120 | Ten foundational courses in every department covering AI mechanics, lean validation, MBA accounting, and governance | Tokenizer, Attention, Build Bench, AI Margin, Agent Eval |
+| **Knowledge Frontier** (`KNW`) | 220 | Deep mathematical and engineering units on Transformers, post-training (SFT/DPO/GRPO), agent harnesses, MCP, and MLSys | Micrograd, RLVR, KV Roofline, Agent Eval |
+| **Lab Practicum** (`LAB`) | 180 | Hands-on experiments, 28 fault-debugging ranges, 4 ArkheSim market simulations, and from-scratch implementation drills | All 9 Browser Labs, ArkheSim, Build Bench |
+| **Electives** (`ELV`) | 180 | Self-selected tracks across single-file web apps, AI media workflows, OPC pricing, indie product growth, and science computing | Build Bench, AI Margin, ArkheSim |
+| **Cross-Disciplinary** (`EXT`) | 140 | Game theory, complex systems, cognitive science, history of computing, design narrative, and open-source law | ArkheSim, Seminar Studio |
+| **Case Seminar** (`SEM`) | 120 | Campus dilemmas, startup failure autopsies, and 35 foundational AI paper teardowns (AlexNet through DeepTutor and OpenMAIC) | Seminar Studio, Agent Eval, KV Roofline |
+| **Structured Debate** (`DEB`) | 100 | Fallacy yellow-card drills, Karl Popper, Lincoln-Douglas, British Parliamentary, Oxford 2v2, and Red-Team IC pitch debates | Debate Arena |
+| **Total** | **1,060** | **100% Dual-Green licensed (`MIT` software + `CC-BY-4.0` curriculum); non-commercial sources stay `External-Link-Only`** | **9 Browser Labs + 4 Studios** |
+
+---
+
+## Nine Zero-API Browser Labs, DeepTutor, OpenMAIC & Open Community
+
+- **9 Deterministic Browser AI Labs**: Four core labs (Tokenizer & Temperature, Self-Attention Spotlight, Embedding Galaxy & RAG Refusal, Reasoning & Diffusion) plus five engineering labs (Micrograd Scalar Autograd DAG, SFT/DPO/GRPO Post-Training & RLVR, KV-Cache & Roofline, AI Unit Margin & Routing, and 20-Case Agent Eval & MCP Sandbox). Every lab runs client-side with zero API keys.
+- **DeepTutor Dual-Loop Adaptive Tutoring**: Inspired by `HKUDS/DeepTutor` (`Apache-2.0`), combining an analysis loop (anti-ghostwriting guard, 6-mode intent detection, 26-concept prerequisite DAG, BM25/TF-IDF retrieval over 150 citations) with a specialized generation loop (deep solve, concept probes, adaptive quizzes, deep research, CSP-checked visualizers, and code debugging) backed by Bayesian Knowledge Tracing (BKT) memory.
+- **OpenMAIC 6-Scene Multi-Agent Classroom**: Inspired by `THU-MAIC/OpenMAIC` (`MIT`), coordinating a PhD teacher, empiricist peer, and skeptic peer across six structured classroom scenes (Slide Board, Multi-Agent Dialogue, Stance/Quiz, Sandbox Experiment, Interactive Arena, and Synthesis Board) with live learner interjections, steelman grading, and fallacy yellow cards.
+- **Course Upload Studio, Mentor Assignments & Student Enrollment**: Instructors and community contributors can upload up to 120 MB MP4/WebM course videos through an automated DCO and dual-green license readiness gate. Mentors assign required, knowledge, or lab courses per learner from Mentor Desk, while learners self-enroll in electives and track completion.
+- **Datawhale-Style Open Learning Community**: Includes Study Squads, daily public check-in notes, `Extra-Chapter` co-creation proposals with DCO and SPDX validation, and 4-line reproducible Q&A threads with mentor-verified answers.
+
+---
+
+## Visual Overview Cards
+
+| Flagship Workbench & Ecosystem | 1,060-Course Academic Atlas | 9 Browser AI Labs & 28 Ranges |
+| :---: | :---: | :---: |
+| ![ArkheCamp Flagship Preview](./docs/media/social-preview-main.png) | ![ArkheCamp Curriculum Atlas Preview](./docs/media/social-preview-curriculum.png) | ![ArkheCamp Browser Labs Preview](./docs/media/social-preview-labs.png) |
 
 ---
 
@@ -129,14 +166,20 @@ The workspace places AI coursework and prototyping side by side with a six-stati
 - Each lesson includes concept diagrams, a direct link to the matching lab, a 3-item action checklist, and a 3-question quiz (scoring at least `2/3` opens the next lesson).
 - **306 bilingual teaching assets (`content/`)**: `191` knowledge cards, `42` interactive lectures on disk (`40` open to learners by default; `2` held in `reviewed` status), `28` fault-debugging ranges on disk (`26` open to learners by default; `2` held in `reviewed` status), `12` station templates, `12` scoring rubrics, `12` Socratic hint ladders, and `9` practice personas.
 
-### 2. AI labs, sandboxed build bench, and fault ranges
+### 2. Nine browser AI labs, sandboxed build bench, ArkheSim, and fault ranges
 
-- **4 deterministic browser AI labs**:
+- **4 core browser AI algorithm labs**:
   1. **Tokenizer and Softmax Lab**: Enter text to inspect subword token splits and drag the temperature slider to see how probability sampling shifts from deterministic output to hallucination.
   2. **Self-Attention Spotlight Lab**: Select any word in a sentence to inspect the attention weights linking it to surrounding context.
   3. **Embedding and Open-Book Retrieval (RAG) Lab**: Adjust chunk size and overlap parameters, ask out-of-document questions, and observe how the refusal gate returns an unverified notice when evidence is missing.
   4. **Fast vs. Slow Reasoning and Diffusion Denoising Lab**: Compare single-pass responses against multi-step reasoning, and step frame by frame through image noise removal.
-- **20 AI domain cards and 5-stage build roadmap**: Reference cards covering `20` AI subfields across `5` categories, paired with a `5`-stage engineering roadmap.
+- **5 engineering and business browser AI labs**:
+  5. **Micrograd Scalar Autograd DAG Lab**: Trace forward values and backward gradient accumulation across computation graphs.
+  6. **SFT / DPO / GRPO Post-Training & RLVR Sandbox**: Compare preference tuning and verifiable-reward rollouts interactively.
+  7. **KV-Cache & Roofline Lab**: Inspect memory bandwidth vs. compute ceilings across context lengths and quantization levels.
+  8. **AI Unit Margin & Routing Lab**: Model per-call token budgets, tiered model routing, and gross margin sensitivity.
+  9. **20-Case Agent Eval & MCP Sandbox**: Test tool-call guardrails, permission scopes, and failure recovery across 20 deterministic scenarios.
+- **4 ArkheSim simulations, 20 AI domain cards, and 5-stage build roadmap**: Four multi-round complex-system simulations (Compute Bazaar Auction, Supply-Chain Bullwhip, Two-Sided Marketplace Liquidity, Startup Runway Crisis) alongside `20` AI subfield cards and a `5`-stage engineering roadmap.
 - **5-line spec Build Bench and Code X-Ray**:
   - Before generating a prototype, learners fill out a 5-line specification covering target user, trigger action, screen response, sample data, and safety boundaries.
   - Prototypes execute inside an offline isolated sandbox with no external scripts and no outbound network requests.
@@ -182,10 +225,10 @@ Adult learners, educators, and independent founders can also use ArkheCamp remot
 3. **One-Person Company (OPC) business coaching**: Pairs rapid AI prototyping with customer validation tools (skeptical interview drills, 72-hour QR receipts, locked forecasts, pricing curves, and falsification tasks).
 4. **Cross-border business advisory**: Structured bilingual evidence logs and six-station project dossiers that can feed into ArkheOS for pre-investment decision review.
 
-### 3. Open-source software and paid mentor services
+### 3. Open-source software, curriculum, and paid mentor services
 
 > **Licensing and service scope**
-> - **Software platform (free under the [MIT License](./LICENSE))**: The workbench codebase, 306 bilingual assets, 40 lessons, 4 AI labs, 28 fault-range definitions, shared whiteboard, WebRTC team rooms, and Mentor Desk are open source and free to self-host.
+> - **Software platform and curriculum (free under [MIT](./LICENSE) + [CC-BY-4.0](./LICENSE-CONTENT))**: The workbench codebase, 9 browser AI labs, DeepTutor dual-loop engine, OpenMAIC classroom, Upload Studio, Open Community Hub, and Mentor Desk are released under `MIT`; original bilingual curriculum units (`1,060` official courses and `306` workbench assets) are released under `CC-BY-4.0` with non-commercial references strictly isolated as `External-Link-Only` (see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
 > - **Human business and AI mentor team (paid service)**: Behind the platform is a PhD-led team of human business and AI mentors serving both our hybrid youth camp and remote adult users. Learners and founders can consult mentors, leave messages, request 1-on-1 calls, or book coaching meetings. Consultations, messaging, live calls, and meetings with the mentor team are separate paid services.
 
 ---
@@ -261,14 +304,15 @@ docker compose -f docker-compose.remote.yml up -d --build
 ### 4. Verification checks
 
 ```bash
-# 1. Validate 306 bilingual assets, 264 golden cases, cross-references, and PocketBase 21-collection rules
+# 1. Validate 1,060 catalog courses, 306 workbench assets, 264 golden cases, cross-references, PocketBase schema, and dual-green licenses
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 python3 contracts/tools/verify_cross_refs.py
 python3 contracts/tools/verify_pb_schema.py
+python3 contracts/tools/check_licenses.py
 
-# 2. Tutor typecheck, build, 264/264 golden regression tests, CollabHub unit tests, and draft audit CLI
-(cd tutor && npm run typecheck && npm run build && npm test && npm run rsi:iterate)
+# 2. Tutor typecheck, build, golden regression, DeepTutor/OpenMAIC/Community/CollabHub tests, license check, and draft audit CLI
+(cd tutor && npm run typecheck && npm run build && npm test && npm run check:licenses && npm run rsi:iterate)
 
 # 3. Frontend typecheck and production build
 (cd web && npm run typecheck && npm run build)
@@ -316,7 +360,7 @@ python3 contracts/tools/scan_secrets.py
 | Project | Scope | Users | License |
 | :--- | :--- | :--- | :--- |
 | [**ArkheOS · 源策**](https://github.com/jiangweiken22-cmd/arkhe-os) | Multi-advisor business stress testing, veto rules, shared whiteboard, voice/screen share, blind voting, and 12 multi-currency calculators | Founders, OPC solo builders, small teams, cross-border advisors | MIT |
-| [**ArkheCamp · 源点少年**](https://github.com/jiangweiken22-cmd/arkhe-camp) *(this repo)* | Hands-on AI and business learning workbench for building and testing project ideas, combining online coursework with a PhD-led human mentor team for youth camps and remote adults | Youth (`9–15`) in hybrid camps, `18+` remote adult learners, overseas AI courses, OPC founders | MIT |
+| [**ArkheCamp · 源点少年**](https://github.com/jiangweiken22-cmd/arkhe-camp) *(this repo)* | 1,060+ bilingual courses (7 pillars x 12 departments), 9 zero-API browser AI labs, DeepTutor dual-loop, OpenMAIC 6-scene classroom, Upload Studio, open community, and PhD-led human mentor desk | Youth (`9-18`) in hybrid camps, `18+` remote adult learners, overseas AI courses, OPC founders | MIT + CC-BY-4.0 |
 | [**ArkheCoplay · 源创**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | Indie game and micro-app publishing workflow: develop -> publish -> monthly subscription trials -> shared traffic and referral revenue -> co-creation, crowdfunding, and co-payment -> IP building -> brand co-branding -> derivative iterations and new developers | Indie game and micro-app developers, playtesters, co-creators, brand partners | MIT |
 
 ---
@@ -333,7 +377,7 @@ ArkheCamp enforces four rules in software and database permissions. First, the S
 
 ### What AI labs, lessons, and business validation tools are included in the repository?
 
-The repository ships 40 linear bilingual lessons across three tracks (12 for ages 9-11, 16 for ages 12-15, and 12 for 18+ adult builders) plus 306 structured English and Chinese teaching assets. Four deterministic browser labs let learners inspect tokenization and temperature sampling, self-attention weights, RAG chunking and refusal gates, and diffusion denoising. Learners also use 26 open AI fault-debugging ranges, a 5-line spec offline Build Bench with Code X-Ray, a 5-level skeptical customer simulator, 1-on-1 grounded user twins, locked pre-test forecasts, a 12-persona pricing sandbox, a Business Model Canvas, Excalidraw and Yjs whiteboards, and 2-4 person WebRTC rooms.
+The repository ships 1,060 official bilingual courses across 7 pillars (Core Required 120, Knowledge Frontier 220, Lab Practicum 180, Electives 180, Cross-Disciplinary 140, Case Seminar 120, Structured Debate 100) and 12 departments, alongside 40 core linear lessons and 306 structured workbench teaching assets. Nine deterministic zero-API browser labs cover tokenization, self-attention, RAG refusal gates, reasoning and diffusion, Micrograd autograd, SFT/DPO/GRPO post-training and RLVR, KV-Cache Roofline, AI Unit Margin routing, and 20-Case Agent Eval & MCP. Learners also use DeepTutor dual-loop tutoring, OpenMAIC 6-scene multi-agent classrooms, Upload Studio (120 MB MP4/WebM), Datawhale-style Study Squads, 28 fault-debugging ranges, 4 ArkheSim simulations, a 5-line spec offline Build Bench with Code X-Ray, 72-hour QR customer receipts, a 12-persona pricing sandbox, Excalidraw and Yjs whiteboards, and 2-4 person WebRTC rooms.
 
 ### How do I install and run ArkheCamp locally without paying for LLM API keys?
 
@@ -347,4 +391,4 @@ Yes. Adult learners, educators, and independent founders use ArkheCamp remotely 
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Software and browser labs are released under the [MIT License](./LICENSE). Original bilingual curriculum content is released under [CC-BY-4.0](./LICENSE-CONTENT), with third-party attributions and external-link-only boundaries documented in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

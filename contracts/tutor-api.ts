@@ -16,9 +16,20 @@
 export const TRACKS = ["junior", "senior"] as const;
 export type Track = (typeof TRACKS)[number];
 
-export const AUDIENCE_MODES = ["track_a", "track_b", "adult"] as const;
+export const AUDIENCE_MODES = ["track_a", "track_b", "track_c", "adult"] as const;
 export type AudienceMode = (typeof AUDIENCE_MODES)[number];
-export type TrackOrAudienceMode = Track | AudienceMode | "explorer" | "builder";
+export type TrackOrAudienceMode = Track | AudienceMode | "explorer" | "builder" | "founder";
+
+export const PILLAR_TYPES = [
+  "core_required",
+  "elective",
+  "knowledge_frontier",
+  "cross_disciplinary",
+  "case_seminar",
+  "structured_debate",
+  "lab_practicum",
+] as const;
+export type PillarType = (typeof PILLAR_TYPES)[number];
 
 export const SUPPORTED_LOCALES = ["zh-CN", "en-US"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
@@ -33,6 +44,7 @@ export function normalizeAudienceMode(
 ): AudienceMode {
   const raw = String(input || "").trim().toLowerCase();
   if (raw === "adult") return "adult";
+  if (raw === "track_c" || raw === "founder") return "track_c";
   if (raw === "track_b" || raw === "senior" || raw === "builder") return "track_b";
   if (raw === "track_a" || raw === "junior" || raw === "explorer") return "track_a";
   return fallbackTrack === "senior" ? "track_b" : "track_a";
@@ -40,7 +52,16 @@ export function normalizeAudienceMode(
 
 export function audienceModeToTrack(mode?: string | null): Track {
   const raw = String(mode || "").trim().toLowerCase();
-  if (raw === "senior" || raw === "track_b" || raw === "builder" || raw === "adult") return "senior";
+  if (
+    raw === "senior" ||
+    raw === "track_b" ||
+    raw === "builder" ||
+    raw === "track_c" ||
+    raw === "founder" ||
+    raw === "adult"
+  ) {
+    return "senior";
+  }
   return "junior";
 }
 
@@ -84,6 +105,16 @@ export const CONTENT_TYPES = [
   "range",
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
+
+/** 六大支柱新增扩展内容类型（独立导出，保持前端既有 ContentType switch 100% 向后兼容） */
+export const PILLAR_CONTENT_TYPES = [
+  "seminar",
+  "debate",
+  "simulation",
+  "elective",
+] as const;
+export type PillarContentType = (typeof PILLAR_CONTENT_TYPES)[number];
+export type AllContentType = ContentType | PillarContentType;
 
 export const CONTENT_STATUSES = ["draft", "reviewed", "published", "archived"] as const;
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
@@ -281,6 +312,8 @@ export interface TutorErrorResponse {
 
 // ==================== 健康检查 GET /health ====================
 
+export type ClassroomVoiceMode = "opt_in_server" | "browser_speech" | "off";
+
 export interface HealthResponse {
   status: "ok" | "degraded";
   version: string;
@@ -290,13 +323,73 @@ export interface HealthResponse {
     text: boolean;
     vision: boolean;
     asr: boolean;
-    /** 固定为 false：全产品不做语音朗读（Ken 2026-12-13） */
+    /** 固定为 false：知识卡层永不开启自动语音朗读（Ken 2026-12-13） */
     tts: false;
+    /** Route B：沉浸式互动课堂显式自愿开启的按需语音（仅限 /api/tutor/classroom/voice，严禁用于知识卡） */
+    classroom_voice: ClassroomVoiceMode;
+    deeptutor_dual_loop: boolean;
+    openmaic_classroom: boolean;
     explain_code: boolean;
     sketch_to_layout: boolean;
     learning_progress: boolean;
   };
   prompts_loaded: Record<string, string>;
+}
+
+// ==================== Route B：互动课堂自愿语音 & 终身记忆契约 ====================
+
+export interface LearnerMemoryRecord {
+  user_id: string;
+  track_id: string;
+  mastery_json: Record<string, unknown>;
+  misconceptions_json: Array<Record<string, unknown>>;
+  journal_json: Array<Record<string, unknown>>;
+  preferences_json: Record<string, unknown>;
+  updated_at: string;
+}
+
+export interface ClassroomSessionRecord {
+  session_id: string;
+  user_id: string;
+  topic: string;
+  pillar_type?: PillarType;
+  deck_json: Record<string, unknown>;
+  transcript_json: Array<Record<string, unknown>>;
+  stance_history_json: Array<Record<string, unknown>>;
+  voice_enabled: boolean;
+  updated_at: string;
+}
+
+export interface ClassroomVoiceRequest {
+  /** 必须显式为 true：用户主动点击开启互动课堂语音 */
+  opt_in: true;
+  session_id: string;
+  speaker_role: "host" | "challenger" | "mentor" | "classmate" | string;
+  text: string;
+  locale?: SupportedLocale;
+  voice_id?: string;
+  /** 严禁在知识卡场景触发课堂语音（传入将返回 400） */
+  card_id?: never;
+}
+
+export interface ClassroomVoiceResponse {
+  ok: boolean;
+  mode: ClassroomVoiceMode;
+  opt_in_verified: boolean;
+  card_tts_disabled: true;
+  session_id: string;
+  speaker_role: string;
+  locale: SupportedLocale;
+  speech_plan?: {
+    text: string;
+    lang: string;
+    rate: number;
+    pitch: number;
+    voice_id?: string;
+  };
+  audio_base64?: string;
+  mime_type?: string;
+  fallback_reason?: string;
 }
 
 // ==================== 讲解模式 POST /api/tutor/explain ====================
@@ -1055,10 +1148,18 @@ export interface ArkheOsHandoffRequest {
   project_id?: string;
   project_title?: string;
   station?: 5 | 6;
+  edition?: "spark" | "executive";
   audience_mode?: TrackOrAudienceMode;
   locale?: SupportedLocale;
   currency?: string;
   summary?: string;
+  initial_invest?: number;
+  source_stage?: string;
+  hold_baseline?: {
+    summary: string;
+    monthly_cash_cny?: number;
+    opportunity_cost_note?: string;
+  };
   cashflow_scenarios?: CashflowScenario[];
   stop_loss_line?: {
     max_cash_loss: number;
@@ -1080,7 +1181,46 @@ export interface ArkheOsHandoffResponse {
   remote_status?: number;
   remote_response?: unknown;
   fallback_reason?: string;
+  /** 对齐 ArkheOS POST /api/bridge/camp-import 的扁平载荷 */
+  camp_import_payload: Record<string, unknown>;
+  /** 离线可下载的 arkheos-handoff@1.0 完整数据包 */
   export_package: Record<string, unknown>;
+}
+
+// ==================== D14：ArkheCamp -> ArkheCoplay 独立包导出与直发桥接 ====================
+
+export interface CoplayExportRequest {
+  project_id?: string;
+  build_id?: string;
+  html?: string;
+  title?: string;
+  summary?: string;
+  version?: string;
+  changelog?: string;
+  game_id?: number;
+  locale?: SupportedLocale;
+  audience_mode?: TrackOrAudienceMode;
+  target_url?: string;
+  target_token?: string;
+  mode?: "dispatch" | "export_only";
+}
+
+export interface CoplayExportResponse {
+  ok: true;
+  export_id: string;
+  mode: "dispatched" | "offline_bundle";
+  dispatched_to?: string;
+  remote_status?: number;
+  remote_response?: unknown;
+  fallback_reason?: string;
+  file_name: string;
+  manifest: Record<string, unknown>;
+  standalone_html: string;
+  publish_guide: {
+    endpoint: string;
+    steps: string[];
+    requirements: string[];
+  };
 }
 
 export interface ArkheOsCallbackRequest {

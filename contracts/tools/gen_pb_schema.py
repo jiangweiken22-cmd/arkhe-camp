@@ -17,8 +17,27 @@ STAFF = f"({MENTOR} || {ADMIN})"
 COACH_OR_STAFF = f"({MENTOR} || {ADMIN} || {COACH} || {INDUSTRY_MENTOR})"
 LEARNER_ROLE = '(@request.auth.role = "kid" || @request.auth.role = "adult")'
 CURRENCIES = ["CNY", "USD", "SGD", "HKD", "EUR", "GBP"]
-AUDIENCE_MODES = ["track_a", "track_b", "adult"]
+AUDIENCE_MODES = ["track_a", "track_b", "track_c", "adult"]
 LOCALES = ["zh-CN", "en-US"]
+PILLAR_TYPES = [
+    "core_required",
+    "elective",
+    "knowledge_frontier",
+    "cross_disciplinary",
+    "case_seminar",
+    "structured_debate",
+    "lab_practicum",
+]
+ALLOWED_SPDX_LICENSES = [
+    "Original",
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "CC0-1.0",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+]
 
 
 def cid(name):
@@ -217,7 +236,7 @@ users = {
             protected=False,
         ),
         select("role", ["kid", "adult", "coach", "mentor", "industry_mentor", "parent", "admin"], required=True),
-        select("track", ["junior", "senior", "track_a", "track_b", "adult"]),
+        select("track", ["junior", "senior", "track_a", "track_b", "track_c", "adult"]),
         select("locale", LOCALES),
         text("cohort_id", max_=80),
         num("birth_year", min_=1920, max_=2025),
@@ -628,7 +647,11 @@ content_items = base(
     "content_items",
     [
         text("content_id", required=True, max_=80),
-        select("content_type", ["card", "rubric", "template", "hints", "role", "lecture", "range"], required=True),
+        select(
+            "content_type",
+            ["card", "rubric", "template", "hints", "role", "lecture", "range", "seminar", "debate", "simulation", "elective"],
+            required=True,
+        ),
         text("version", required=True, max_=32),
         select("status", ["draft", "reviewed", "published", "archived"], required=True),
         text("locale", required=True, max_=16),
@@ -860,6 +883,241 @@ portfolio_shares = base(
     ],
 )
 
+# ---------- 22. learner_memory（DeepTutor 终身多粒度学习者记忆：掌握度、误区、日志、偏好） ----------
+learner_memory = base(
+    "learner_memory",
+    [
+        text("user_id", required=True, max_=80),
+        text("track_id", required=True, max_=40),
+        jsonf("mastery_json", max_size=500_000),
+        jsonf("misconceptions_json", max_size=500_000),
+        jsonf("journal_json", max_size=500_000),
+        jsonf("preferences_json", max_size=200_000),
+        text("updated_at", max_=64),
+    ],
+    (
+        seen_by("user_id"),
+        seen_by("user_id"),
+        f'(@request.auth.id != "" && @request.body.user_id = @request.auth.id) || {STAFF}',
+        f'(user_id = @request.auth.id && {unchanged("user_id")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_user_track` ON `{t}` (`user_id`, `track_id`)",
+    ],
+)
+
+# ---------- 23. classroom_sessions（OpenMAIC Route B 互动课堂会话：讲义、对话、立场、按需语音开关） ----------
+classroom_sessions = base(
+    "classroom_sessions",
+    [
+        text("session_id", required=True, max_=80),
+        text("user_id", required=True, max_=80),
+        text("topic", required=True, max_=200),
+        select("pillar_type", PILLAR_TYPES),
+        jsonf("deck_json", max_size=1_000_000),
+        jsonf("transcript_json", max_size=1_000_000),
+        jsonf("stance_history_json", max_size=500_000),
+        boolf("voice_enabled"),
+        text("updated_at", max_=64),
+    ],
+    (
+        seen_by("user_id"),
+        seen_by("user_id"),
+        f'(@request.auth.id != "" && @request.body.user_id = @request.auth.id) || {STAFF}',
+        f'(user_id = @request.auth.id && {unchanged("user_id")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_session_id` ON `{t}` (`session_id`)",
+        "CREATE INDEX `idx_{t}_user` ON `{t}` (`user_id`)",
+    ],
+)
+
+# ---------- 24. uploaded_courses（Wave 4：师生课程/视频上传、合规改造蓝图与导师审核发布） ----------
+uploaded_courses = base(
+    "uploaded_courses",
+    [
+        text("course_code", required=True, max_=48),
+        text("author_id", required=True, max_=80),
+        text("author_name", max_=120),
+        select("author_role", ["kid", "adult", "coach", "mentor", "industry_mentor", "admin"]),
+        text("title_zh", required=True, max_=160),
+        text("title_en", max_=160),
+        text("summary_zh", max_=1000),
+        text("summary_en", max_=1000),
+        select("pillar_type", PILLAR_TYPES, required=True),
+        text("department_id", required=True, max_=20),
+        jsonf("age_tracks_json", max_size=10_000),
+        num("difficulty", min_=1, max_=5, only_int=True),
+        num("duration_minutes", min_=1, max_=360, only_int=True),
+        text("video_url", max_=500),
+        text("video_filename", max_=160),
+        select("license", ALLOWED_SPDX_LICENSES, required=True),
+        boolf("dco_signed"),
+        text("raw_outline", max_=50_000),
+        jsonf("blueprint_json", max_size=500_000),
+        jsonf("course_payload_json", max_size=500_000),
+        num("readiness_score", min_=0, max_=100, only_int=True),
+        select("status", ["draft", "submitted", "published", "rejected"], required=True),
+        text("reviewer_id", max_=80),
+        text("review_note", max_=2000),
+        text("reviewed_at", max_=64),
+        text("published_at", max_=64),
+    ],
+    (
+        f'status = "published" || author_id = @request.auth.id || {STAFF}',
+        f'status = "published" || author_id = @request.auth.id || {STAFF}',
+        f'(@request.auth.id != "" && @request.body.author_id = @request.auth.id && (@request.body.status = "draft" || @request.body.status = "submitted")) || {STAFF}',
+        (
+            f'(author_id = @request.auth.id && status != "published" && @request.body.status != "published"'
+            f' && {unchanged("author_id", "reviewer_id", "reviewed_at", "published_at")})'
+            f' || {STAFF}'
+        ),
+        f'(author_id = @request.auth.id && status = "draft") || {ADMIN}',
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_course_code` ON `{t}` (`course_code`)",
+        "CREATE INDEX `idx_{t}_status_pillar_dept` ON `{t}` (`status`, `pillar_type`, `department_id`)",
+        "CREATE INDEX `idx_{t}_author_status` ON `{t}` (`author_id`, `status`)",
+    ],
+)
+
+# ---------- 25. course_assignments（Wave 4：导师向学员批量指派必修/知识/拓展/实验课程） ----------
+course_assignments = base(
+    "course_assignments",
+    [
+        text("assignment_id", required=True, max_=80),
+        text("mentor_id", required=True, max_=80),
+        text("mentor_name", max_=120),
+        text("student_id", required=True, max_=80),
+        text("student_name", max_=120),
+        text("course_id", required=True, max_=80),
+        select("pillar_type", PILLAR_TYPES),
+        select("status", ["assigned", "in_progress", "completed"], required=True),
+        num("progress_pct", min_=0, max_=100, only_int=True),
+        text("due_date", max_=32),
+        text("mentor_note", max_=1000),
+        text("student_note", max_=1000),
+        text("assigned_at", max_=64),
+        text("completed_at", max_=64),
+    ],
+    (
+        f'student_id = @request.auth.id || mentor_id = @request.auth.id || {STAFF}',
+        f'student_id = @request.auth.id || mentor_id = @request.auth.id || {STAFF}',
+        STAFF,
+        (
+            f'(student_id = @request.auth.id'
+            f' && {unchanged("assignment_id", "mentor_id", "student_id", "course_id", "mentor_note", "due_date")})'
+            f' || {STAFF}'
+        ),
+        STAFF,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_assignment_id` ON `{t}` (`assignment_id`)",
+        "CREATE INDEX `idx_{t}_student_status` ON `{t}` (`student_id`, `status`)",
+        "CREATE INDEX `idx_{t}_mentor_student` ON `{t}` (`mentor_id`, `student_id`)",
+    ],
+)
+
+# ---------- 26. course_enrollments（Wave 4：学员自主选课与退选记录） ----------
+course_enrollments = base(
+    "course_enrollments",
+    [
+        text("enrollment_id", required=True, max_=80),
+        text("user_id", required=True, max_=80),
+        text("course_id", required=True, max_=80),
+        select("pillar_type", PILLAR_TYPES),
+        select("status", ["enrolled", "in_progress", "completed"], required=True),
+        num("progress_pct", min_=0, max_=100, only_int=True),
+        text("enrolled_at", max_=64),
+        text("updated_at", max_=64),
+    ],
+    (
+        seen_by("user_id"),
+        seen_by("user_id"),
+        f'(@request.auth.id != "" && @request.body.user_id = @request.auth.id) || {STAFF}',
+        f'(user_id = @request.auth.id && {unchanged("enrollment_id", "user_id", "course_id")}) || {STAFF}',
+        f'user_id = @request.auth.id || {STAFF}',
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_enrollment_id` ON `{t}` (`enrollment_id`)",
+        "CREATE UNIQUE INDEX `idx_{t}_user_course` ON `{t}` (`user_id`, `course_id`)",
+    ],
+)
+
+# ---------- 27. community_squads（Wave 4：Datawhale 式开源学习组队营与公开打卡） ----------
+community_squads = base(
+    "community_squads",
+    [
+        text("squad_id", required=True, max_=80),
+        text("title_zh", required=True, max_=160),
+        text("title_en", max_=160),
+        select("pillar_type", PILLAR_TYPES, required=True),
+        text("department_id", required=True, max_=20),
+        jsonf("target_course_ids_json", max_size=100_000),
+        num("duration_days", min_=1, max_=180, only_int=True),
+        text("goal_zh", max_=1000),
+        text("goal_en", max_=1000),
+        text("creator_id", required=True, max_=80),
+        text("creator_name", max_=120),
+        jsonf("members_json", max_size=500_000),
+        jsonf("checkins_json", max_size=1_000_000),
+        select("status", ["recruiting", "active", "completed", "archived"], required=True),
+        text("updated_at", max_=64),
+    ],
+    (
+        '@request.auth.id != ""',
+        '@request.auth.id != ""',
+        f'(@request.auth.id != "" && @request.body.creator_id = @request.auth.id) || {STAFF}',
+        f'(creator_id = @request.auth.id && {unchanged("squad_id", "creator_id")}) || {STAFF}',
+        ADMIN,
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_squad_id` ON `{t}` (`squad_id`)",
+        "CREATE INDEX `idx_{t}_pillar_dept_status` ON `{t}` (`pillar_type`, `department_id`, `status`)",
+    ],
+)
+
+# ---------- 28. community_posts（Wave 4：学习笔记、Extra-Chapter 开源共创提案与 4 行复现问答） ----------
+community_posts = base(
+    "community_posts",
+    [
+        text("post_id", required=True, max_=80),
+        select("post_type", ["checkin_note", "extra_chapter_pr", "qa_help"], required=True),
+        text("author_id", required=True, max_=80),
+        text("author_name", max_=120),
+        text("author_role", max_=32),
+        select("pillar_type", PILLAR_TYPES),
+        text("department_id", max_=20),
+        text("course_id", max_=80),
+        text("squad_id", max_=80),
+        text("title_zh", required=True, max_=200),
+        text("title_en", max_=200),
+        text("body_md", required=True, max_=20_000),
+        jsonf("tags_json", max_size=20_000),
+        text("license", max_=40),
+        boolf("dco_signed"),
+        jsonf("repro_lines_json", max_size=20_000),
+        jsonf("likes_json", max_size=200_000),
+        jsonf("comments_json", max_size=500_000),
+        boolf("mentor_verified"),
+        text("updated_at", max_=64),
+    ],
+    (
+        '@request.auth.id != ""',
+        '@request.auth.id != ""',
+        f'(@request.auth.id != "" && @request.body.author_id = @request.auth.id && @request.body.mentor_verified:isset = false) || {STAFF}',
+        f'(author_id = @request.auth.id && {unchanged("post_id", "author_id", "post_type", "mentor_verified")}) || {STAFF}',
+        f'author_id = @request.auth.id || {STAFF}',
+    ),
+    [
+        "CREATE UNIQUE INDEX `idx_{t}_post_id` ON `{t}` (`post_id`)",
+        "CREATE INDEX `idx_{t}_type_pillar` ON `{t}` (`post_type`, `pillar_type`)",
+        "CREATE INDEX `idx_{t}_author_type` ON `{t}` (`author_id`, `post_type`)",
+    ],
+)
+
 # 导入顺序必须先建被引用的集合（builds 自引用放在最后或单独列）
 COLLECTIONS = [
     users,
@@ -883,6 +1141,13 @@ COLLECTIONS = [
     cohorts,
     admissions,
     portfolio_shares,
+    learner_memory,
+    classroom_sessions,
+    uploaded_courses,
+    course_assignments,
+    course_enrollments,
+    community_squads,
+    community_posts,
 ]
 
 if __name__ == "__main__":

@@ -1,0 +1,93 @@
+{
+  "id": "debate-motion-09",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "adult"
+  ],
+  "recommended_formats": [
+    "oxford_style",
+    "british_parliamentary"
+  ],
+  "title_zh": "AI 时代一人公司（OPC）的终极天花板：高利润专家服务现金牛 vs 规模化 SaaS？",
+  "title_en": "OPC Endgame in the AI Era: High-Margin Productized Advisory vs Scalable Self-Serve SaaS?",
+  "motion_zh": "本方主张：对绝大多数 AI 时代的一人公司（OPC）而言，以自动化工具放大的“高客单产品化顾问/交付服务”比追逐低客单自助 SaaS 具有更高的风险调整净收益。",
+  "motion_en": "This House believes AI-leveraged productized services and expert advisory deliver higher risk-adjusted net income for most solo OPC founders than chasing low-ticket self-serve SaaS.",
+  "context_zh": "结合成人创业者与跨境商业顾问的真实选择：究竟是借 AI 把专家交付杠杆拉高 10 倍，还是硬卷 C 端/小 B 自助软件？",
+  "context_en": "Tests the core strategic fork for solo adult operators: 10x AI-amplified productized services vs crowded self-serve SaaS.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "产品化顾问客单 2,000–10,000 美元，首月拿下 3–5 单即可正现金流存活，零前期 6 个月空窗烧钱风险。",
+      "en": "Productized advisory at 2,000 to 10,000 USD reaches positive cashflow with 3 to 5 clients in Month 1, avoiding 6 months of unpaid build burn."
+    },
+    {
+      "zh": "保留 10% 人工终审与真人诊断把关，既用 AI 干掉 85% 重复脏活，又凭人类责任主体与信任壁垒直接避开薄壳软件价格战。",
+      "en": "Automating 85% prep while anchoring trust on 10% expert human sign-off dodges SaaS price wars completely."
+    },
+    {
+      "zh": "深度交付过程中直接沉淀出真实行业数据与 SOP，后续若想孵化标准化 SaaS 成功率高出数倍。",
+      "en": "Deep delivery uncovers authentic workflows and funds any later self-serve software without external risk."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "服务型现金牛高度绑定创始人本人健康与时间，一旦生病、休假或想退出转让，收入立刻归零且难以卖出高估值倍数。",
+      "en": "Expert services stay tethered to the founder's calendar; illness or vacation halts cash, and acquirers pay low multiples for founder-dependent books."
+    },
+    {
+      "zh": "自助 SaaS 跨过冷启动后享有真正的非对称复利：服务第 500 位客户的边际人工接近零，能够实现 24 小时全球自动收款。",
+      "en": "Once past cold start, self-serve SaaS delivers asymmetric compounding: marginal human time approaches zero across 500+ global buyers."
+    },
+    {
+      "zh": "如今 AI 编码代理把单人搭建和维护生产级 SaaS 的工程门槛压低了 5 倍，历史上“一人做不了 SaaS”的旧前提已经过时。",
+      "en": "Modern AI coding harnesses cut solo SaaS build and maintenance costs by 5x, invalidating legacy fears that solo founders cannot run software."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，给出“首月正现金流存活率”或“脱离个人时间绑定的可转让复利资产”最有力的一击。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either Month-1 cashflow survival or calendar-free compounding equity value.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "自助 SaaS 听起来复利迷人，但请说出：一位没有大 V 粉丝的普通人，第 1 个月从零拿到 100 位 29 美元自助付费客的真实获客成本（CAC）是多少？",
+      "question_en": "Without a big social audience, what is a solo founder's realistic Month-1 CAC to land 100 self-serve 29 USD subscribers?",
+      "weak_answer_trap_zh": "假设“产品好大家自然会免费病毒转发”。",
+      "weak_answer_trap_en": "Assuming 'build a great tool and viral organic growth happens automatically.'"
+    },
+    {
+      "question_zh": "如果产品化顾问做到月入 15 万但每天仍需亲自回复 15 位高客单客户，你和一份高薪无假期的自由职业外包区别在哪里？",
+      "question_en": "If productized advisory hits 150k RMB/month while demanding daily client calls with zero vacations, how does it differ from a gilded freelance job?",
+      "weak_answer_trap_zh": "忽略产品化范围边界、固定周交付节奏与异步交付设计。",
+      "weak_answer_trap_en": "Omitting fixed-scope asynchronous delivery limits and strict client caps."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-08",
+    "YC-02",
+    "YC-07"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "AI 时代一人公司（OPC）的终极天花板：高利润专家服务现金牛 vs 规模化 SaaS？",
+  "debate_subtype": "motion",
+  "debate_format": "oxford",
+  "summary": "结合成人创业者与跨境商业顾问的真实选择：究竟是借 AI 把专家交付杠杆拉高 10 倍，还是硬卷 C 端/小 B 自助软件？",
+  "summary_zh": "结合成人创业者与跨境商业顾问的真实选择：究竟是借 AI 把专家交付杠杆拉高 10 倍，还是硬卷 C 端/小 B 自助软件？",
+  "summary_en": "Tests the core strategic fork for solo adult operators: 10x AI-amplified productized services vs crowded self-serve SaaS.",
+  "motion": "本方主张：对绝大多数 AI 时代的一人公司（OPC）而言，以自动化工具放大的“高客单产品化顾问/交付服务”比追逐低客单自助 SaaS 具有更高的风险调整净收益。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，给出“首月正现金流存活率”或“脱离个人时间绑定的可转让复利资产”最有力的一击。",
+    "prompt_en": "Spend 30 seconds steelmanning either Month-1 cashflow survival or calendar-free compounding equity value."
+  }
+}

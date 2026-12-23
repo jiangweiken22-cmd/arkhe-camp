@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-08",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "recommended_formats": [
+    "lincoln_douglas",
+    "british_parliamentary"
+  ],
+  "title_zh": "AI 训练数据版权治理：应向原创作者强制授权倾斜，还是向合理使用倾斜？",
+  "title_en": "AI Training Copyright Policy: Mandatory Creator Opt-In Licensing vs Broad Fair Use?",
+  "motion_zh": "本方主张：商业闭源 AI 模型预训练与微调使用受版权保护作品，应默认采取“强制事前授权与透明收益分成”制度，而非宽泛套用合理使用免责。",
+  "motion_en": "This House believes commercial closed-model training on copyrighted works should require default opt-in licensing and transparent creator royalties rather than broad fair-use exemptions.",
+  "context_zh": "2026 年 OpenStax 将在售高校教材全面迁入 CC BY-NC-SA 4.0 并明确反对未经许可的商业大模型摄入，标志着开源教育与创作者版权进入深水区。",
+  "context_en": "OpenStax's April 2026 move to CC BY-NC-SA 4.0 with anti-commercial-LLM terms underscores the live clash between creator sustainability and open AI training.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "如果原创教科书、记者和画师的成果被免费吸干后做成替代品抢走流量，未来将无人投入成本生产高质量人类一手知识，最终连 AI 自身也会因合成退化枯竭。",
+      "en": "Scraping books, journalism, and art into direct substitutes without compensation starves new human knowledge creation and triggers model collapse."
+    },
+    {
+      "zh": "透明许可与署名机制（如 MIT / Apache-2.0 / CC BY 绿区与付费出版授权池）已在音乐与开源软件生态证明可长期运转。",
+      "en": "Structured licensing pools and clean attribution (like MIT, CC BY, and music royalties) prove sustainable creator markets can work at scale."
+    },
+    {
+      "zh": "强制授权能倒逼商业公司区分非商用公益学术研究与高利润商业模型变现。",
+      "en": "Default opt-in licensing enforces an honest boundary between non-commercial research and commercial model monetization."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "人类作家和工程师从小读遍图书馆千万本书吸收统计规律后独立创作，同样无需向每位读过的作者逐一付版税；只要模型不逐字复述侵权内容，学习抽象规律应受保护。",
+      "en": "Human writers learn patterns from libraries without paying per-author royalties; provided models do not regurgitate verbatim expression, learning abstract patterns mirrors fair study."
+    },
+    {
+      "zh": "强制事前逐一授权会制造天价交易成本，结果只有现金最雄厚的 3 家巨头买得起大出版商版权库，反而彻底扼杀高校与开源社区竞争。",
+      "en": "Mandatory upfront licensing creates massive transaction costs that only 3 cash-rich giants can afford, crushing universities and open-source builders."
+    },
+    {
+      "zh": "跨法域版权标准割裂时，过度收紧本国训练规则只会把研发与数据中心推向规则更宽松的海外竞争对手。",
+      "en": "Unilateral tight opt-in rules across fragmented jurisdictions risk pushing research investment toward looser regimes."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“原创激励枯竭引发知识崩塌”或“天价授权费造成三巨头垄断”的最强因果链。",
+  "steelman_flip_prompt_en": "Take 30 seconds to steelman either creator-ecosystem collapse or giant-only licensing monopolies.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果每训练一个模型都要跟全球 500 万位个人博主逐一签约，小微团队和公立大学具体如何操作而不被巨头垄断？",
+      "question_en": "If every training run requires contracts with 5 million independent authors, how can universities or small labs survive against giants?",
+      "weak_answer_trap_zh": "忽视集体著作权清算所（Collecting Society）或公共领域/CC BY 数据集的制度设计。",
+      "weak_answer_trap_en": "Failing to address collective licensing pools or public-domain / CC BY commons."
+    },
+    {
+      "question_zh": "反方类比“人类读书学规律”，但人类读完一本书无法在 1 秒内以零边际成本并发替代 100 万次原书查询，这个尺度差异是否打破了合理使用中的“市场替代检验”？",
+      "question_en": "Human readers cannot substitute for 1 million book queries per second at zero marginal cost. Doesn't scale break the market-substitution prong of fair use?",
+      "weak_answer_trap_zh": "忽视版权法中“是否直接侵蚀原作商业市场”这一核心判定要件。",
+      "weak_answer_trap_en": "Ignoring the fourth fair-use factor: direct market substitution of the original work."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-01",
+    "YC-03",
+    "YC-10"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "AI 训练数据版权治理：应向原创作者强制授权倾斜，还是向合理使用倾斜？",
+  "debate_subtype": "motion",
+  "debate_format": "lincoln_douglas",
+  "summary": "2026 年 OpenStax 将在售高校教材全面迁入 CC BY-NC-SA 4.0 并明确反对未经许可的商业大模型摄入，标志着开源教育与创作者版权进入深水区。",
+  "summary_zh": "2026 年 OpenStax 将在售高校教材全面迁入 CC BY-NC-SA 4.0 并明确反对未经许可的商业大模型摄入，标志着开源教育与创作者版权进入深水区。",
+  "summary_en": "OpenStax's April 2026 move to CC BY-NC-SA 4.0 with anti-commercial-LLM terms underscores the live clash between creator sustainability and open AI training.",
+  "motion": "本方主张：商业闭源 AI 模型预训练与微调使用受版权保护作品，应默认采取“强制事前授权与透明收益分成”制度，而非宽泛套用合理使用免责。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“原创激励枯竭引发知识崩塌”或“天价授权费造成三巨头垄断”的最强因果链。",
+    "prompt_en": "Take 30 seconds to steelman either creator-ecosystem collapse or giant-only licensing monopolies."
+  }
+}

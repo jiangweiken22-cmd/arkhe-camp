@@ -86,14 +86,32 @@
     },
     "age_track": {
       "type": "string",
-      "enum": ["track_a", "track_b", "adult"]
+      "enum": ["track_a", "track_b", "track_c", "adult"]
     },
     "age_tracks": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 4,
       "uniqueItems": true,
       "items": { "$ref": "#/$defs/age_track" }
+    },
+    "pillar_type": {
+      "type": "string",
+      "description": "七大课程支柱分类：必修、自选、知识、拓展、讨论、辩论、实验。",
+      "enum": [
+        "core_required",
+        "elective",
+        "knowledge_frontier",
+        "cross_disciplinary",
+        "case_seminar",
+        "structured_debate",
+        "lab_practicum"
+      ]
+    },
+    "usage_scope": {
+      "type": "string",
+      "description": "版权与开源使用边界：原创、绿标宽松改编、或严格仅外链。",
+      "enum": ["original", "adapted_permissive", "external_link_only"]
     },
     "status": {
       "type": "string",
@@ -184,6 +202,22 @@
       "type": "string",
       "pattern": "^range-ai-[a-z0-9-]+$"
     },
+    "seminar_id": {
+      "type": "string",
+      "pattern": "^sem-[a-z0-9-]+$"
+    },
+    "debate_id": {
+      "type": "string",
+      "pattern": "^deb-[a-z0-9-]+$"
+    },
+    "simulation_id": {
+      "type": "string",
+      "pattern": "^sim-[a-z0-9-]+$"
+    },
+    "elective_id": {
+      "type": "string",
+      "pattern": "^elec-[a-z0-9-]+$"
+    },
     "hints_id": {
       "type": "string",
       "pattern": "^hints-(s[1-6]|ai)-[a-z0-9-]+$"
@@ -225,13 +259,63 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["source", "license"],
-      "description": "合法开源教学灵感/参考出处（仅允许 MIT / Apache-2.0 / Original）",
+      "description": "合法开源教学灵感/参考出处（严格 SPDX 白名单；external_link_only 仅允许简短导语与 https 链接）",
       "properties": {
-        "source": { "type": "string", "minLength": 1, "maxLength": 160 },
-        "license": { "type": "string", "enum": ["MIT", "Apache-2.0", "Original"] },
+        "source": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "license": {
+          "type": "string",
+          "enum": [
+            "Original",
+            "MIT",
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "ISC",
+            "CC0-1.0",
+            "CC-BY-3.0",
+            "CC-BY-4.0",
+            "External-Link-Only"
+          ]
+        },
+        "usage_scope": { "$ref": "#/$defs/usage_scope" },
+        "verified_at": { "$ref": "#/$defs/iso_date" },
         "url": { "type": "string", "pattern": "^https://.*" },
-        "adaptation_note": { "type": "string", "minLength": 1, "maxLength": 240 }
-      }
+        "adaptation_note": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 320 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              { "properties": { "usage_scope": { "const": "external_link_only" } }, "required": ["usage_scope"] },
+              { "properties": { "license": { "const": "External-Link-Only" } }, "required": ["license"] }
+            ]
+          },
+          "then": {
+            "required": ["url"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "usage_scope": { "const": "adapted_permissive" } },
+            "required": ["usage_scope"]
+          },
+          "then": {
+            "properties": {
+              "license": {
+                "enum": [
+                  "MIT",
+                  "Apache-2.0",
+                  "BSD-3-Clause",
+                  "ISC",
+                  "CC0-1.0",
+                  "CC-BY-3.0",
+                  "CC-BY-4.0"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "hidden_fact": {
       "type": "object",

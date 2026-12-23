@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-02",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "暴雨天校门口小摊该不该实时涨价？",
+  "title_en": "Should a Rainy-Day School Pop-Up Stall Surge Its Prices?",
+  "summary_zh": "社团手工雨衣成本 8 元平时卖 12 元；突发暴雨时有人愿出 25 元急买，算法建议立刻涨价。怎么选才对？",
+  "summary_en": "A student club sells handmade ponchos costing 8 RMB at 12 RMB. A sudden storm hits and buyers offer 25 RMB; a pricing script advises surging immediately.",
+  "story_zh": "五年级和初一合办的义卖摊位备了 30 件可折叠雨衣，每件材料费 8 元，晴天定价 12 元，原计划慢慢卖完赚 120 元当班费。周五放学前突然下起大暴雨，校门口瞬间围上来 60 多位没带伞的同学和家长。你们用平板算了一下：按 12 元卖，3 分钟就会被前排几个买 5 件囤货的家庭抢光，后面真正淋湿的小同学一件也买不到；如果按算法建议临时涨到 22 元，既能拦住囤货的人，还能多赚 300 元班费，但已经有人皱眉说你们“趁雨打劫”。",
+  "story_en": "A student charity stall stocked 30 foldable ponchos at 8 RMB cost, priced at 12 RMB on sunny days to raise 120 RMB for class funds. Right before Friday dismissal, a downpour traps 60 umbrella-less students and parents at the gate. Your tablet calculation shows that at 12 RMB, the first few parents buying 5 each will wipe out inventory in 3 minutes, leaving soaked younger kids empty-handed. A dynamic-pricing script recommends surging to 22 RMB to curb hoarding and raise 300 RMB extra, yet onlookers already mutter about price gouging.",
+  "decision_prompt_zh": "面对排起长队的 60 位淋雨顾客，摊主小队在 60 秒内必须敲定哪套售卖规则？",
+  "decision_prompt_en": "With 60 soaked customers queueing outside, which sales rule should your stall crew lock in within 60 seconds?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "坚守 12 元原价，同时规定每人限购 1 件，按排队顺序先到先得",
+      "label_en": "Hold the 12 RMB price and cap purchases at 1 poncho per person, first-come first-served",
+      "rationale_zh": "守住诚信口碑又挡住囤货，大家觉得规矩公平透明，下次集市还会光顾。",
+      "rationale_en": "Protects reputation and blocks hoarding with a transparent fairness rule buyers remember next fair.",
+      "second_order_risk_zh": "住得近只需走 2 分钟的人和住得远要淋 20 分钟雨的人出价相同，急需的人排在后面依然买不到。",
+      "second_order_risk_en": "Someone walking 2 minutes home gets priority over a student facing a 20-minute walk if they arrive slightly earlier.",
+      "id": "A",
+      "label": "坚守 12 元原价，同时规定每人限购 1 件，按排队顺序先到先得",
+      "rationale": "守住诚信口碑又挡住囤货，大家觉得规矩公平透明，下次集市还会光顾。",
+      "second_order_risk": "住得近只需走 2 分钟的人和住得远要淋 20 分钟雨的人出价相同，急需的人排在后面依然买不到。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "按供需涨到 22 元，但宣布超额利润全额捐给校园公共借伞箱",
+      "label_en": "Surge to 22 RMB per demand, committing 100% of extra margin to a shared campus umbrella box",
+      "rationale_zh": "用价格筛选出最急需且愿付费的人，同时把溢价转成长期公共设施化解反感。",
+      "rationale_en": "Uses price to allocate scarce stock to urgent buyers while converting the surplus into a visible public good.",
+      "second_order_risk_zh": "手头零花钱不够 22 元的低年级同学会被直接挡在门外，善意承诺在暴雨中很难当场核验。",
+      "second_order_risk_en": "Kids carrying less than 22 RMB are priced out completely, and donation promises are hard to verify in a downpour.",
+      "id": "B",
+      "label": "按供需涨到 22 元，但宣布超额利润全额捐给校园公共借伞箱",
+      "rationale": "用价格筛选出最急需且愿付费的人，同时把溢价转成长期公共设施化解反感。",
+      "second_order_risk": "手头零花钱不够 22 元的低年级同学会被直接挡在门外，善意承诺在暴雨中很难当场核验。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "原价 12 元留出 10 件给低年级或最远路程同学，其余 20 件开放 20 元加急价",
+      "label_en": "Reserve 10 ponchos at 12 RMB for younger or far-commute kids, pricing the other 20 at 20 RMB",
+      "rationale_zh": "用双轨分层兼顾底线照顾与多筹班费，体现商业规则里的人情边界。",
+      "rationale_en": "A two-tier split balances baseline care for vulnerable buyers with higher fundraising from willing payers.",
+      "second_order_risk_zh": "现场核验谁住得远非常耗时，容易引发队伍争执和假报路程。",
+      "second_order_risk_en": "Verifying who lives farthest slows checkout to a crawl and invites queue arguments or exaggeration.",
+      "id": "C",
+      "label": "原价 12 元留出 10 件给低年级或最远路程同学，其余 20 件开放 20 元加急价",
+      "rationale": "用双轨分层兼顾底线照顾与多筹班费，体现商业规则里的人情边界。",
+      "second_order_risk": "现场核验谁住得远非常耗时，容易引发队伍争执和假报路程。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "改成押金 15 元出租，下周一洗净归还退 12 元（净收 3 元清洗维护费）",
+      "label_en": "Switch to a 15 RMB deposit rental: return clean Monday for a 12 RMB refund (3 RMB care fee)",
+      "rationale_zh": "把一次性买卖变循环借用，降低当下付款门槛，还能建立长期校园雨具服务。",
+      "rationale_en": "Turns one-off scarcity into reusable circulation, lowering real cost while seeding a lasting campus service.",
+      "second_order_risk_zh": "如果一半人忘记归还或弄破雨衣，小摊记账和催还成本会吃光原本的班费利润。",
+      "second_order_risk_en": "Unreturned or torn ponchos create tracking headaches that can erase the entire club budget.",
+      "id": "D",
+      "label": "改成押金 15 元出租，下周一洗净归还退 12 元（净收 3 元清洗维护费）",
+      "rationale": "把一次性买卖变循环借用，降低当下付款门槛，还能建立长期校园雨具服务。",
+      "second_order_risk": "如果一半人忘记归还或弄破雨衣，小摊记账和催还成本会吃光原本的班费利润。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c02-f1",
+      "question_zh": "价格上涨究竟是在“惩罚急需的人”，还是在发出“快多运货过来”的市场信号？这两者在校园 30 件固定库存下有什么不同？",
+      "question_en": "Does surging price punish urgent buyers or signal suppliers to bring more stock? How does fixed 30-unit inventory change that math?",
+      "probes_assumption_zh": "区分短期无弹性供给（固定库存）与长期弹性供给下的动态定价作用。",
+      "probes_assumption_en": "Distinguishes fixed short-run supply from elastic supply response in surge pricing."
+    },
+    {
+      "id": "c02-f2",
+      "question_zh": "如果你今天多赚了 300 元，却让 20 位家长在群里说你们小摊“太黑”，算上未来 3 次校园集市，这笔账是赚还是亏？",
+      "question_en": "If you earn 300 RMB extra today yet lose 20 repeat families over the next 3 fairs, is the net lifetime return positive or negative?",
+      "probes_assumption_zh": "引入单次交易利润与长期复购口碑（LTV）的对比。",
+      "probes_assumption_en": "Introduces single-transaction profit versus repeat trust and lifetime value."
+    },
+    {
+      "id": "c02-f3",
+      "question_zh": "如果是网约车暴雨加价吸引司机出门，和校门口固定 30 件雨衣涨价，哪一个更站得住脚？",
+      "question_en": "Compare ride-hailing surge pricing that brings more drivers onto wet roads against surging 30 fixed ponchos. Which has a stronger rationale?",
+      "probes_assumption_zh": "训练学生拆解价格机制是否真正增加了总供给。",
+      "probes_assumption_en": "Trains learners to test whether a price spike actually expands total supply."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "30 件雨衣在暴雨里无法立刻补货，涨价变不出第 31 件。守住 12 元加每人限购 1 件，零开发成本解决囤货，同时保住未来整学期的信任资产。",
+      "opening_en": "You cannot manufacture a 31st poncho during a storm, so surging adds zero supply. Holding 12 RMB with a 1-per-person cap stops hoarding and protects full-semester trust.",
+      "challenge_zh": "选 B 涨价的人，既然总数仍是 30 件，涨价只是把雨衣从零花钱少的同学手里换给零花钱多的家庭，这真的更有效率吗？",
+      "challenge_en": "To Option B backers: since supply stays fixed at 30, surging only reallocates ponchos by wallet size rather than need. Is that truly better?"
+    },
+    "skeptic": {
+      "stance_option_id": "B",
+      "opening_zh": "限购 1 件挡不住先排队的家长给刚走两步就到家的孩子买，反而让真正要走半小时的家庭空手淋雨。溢价全捐校园公用伞箱，今天筹钱明天就能买 40 把共享伞。",
+      "opening_en": "A 1-per-person cap still lets nearby walkers grab stock while 30-minute commuters soak. Donating the 10 RMB surge to a shared umbrella box buys 40 permanent umbrellas next week.",
+      "challenge_zh": "坚持原价的人，你们有没有算过：原价只赚 120 元，下次暴雨时校门口照样缺伞，问题根本没解决。",
+      "challenge_en": "To flat-price defenders: earning only 120 RMB leaves the school just as short of umbrellas during next Friday's storm."
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "暴雨天校门口小摊该不该实时涨价？",
+  "summary": "社团手工雨衣成本 8 元平时卖 12 元；突发暴雨时有人愿出 25 元急买，算法建议立刻涨价。怎么选才对？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "五年级和初一合办的义卖摊位备了 30 件可折叠雨衣，每件材料费 8 元，晴天定价 12 元，原计划慢慢卖完赚 120 元当班费。周五放学前突然下起大暴雨，校门口瞬间围上来 60 多位没带伞的同学和家长。你们用平板算了一下：按 12 元卖，3 分钟就会被前排几个买 5 件囤货的家庭抢光，后面真正淋湿的小同学一件也买不到；如果按算法建议临时涨到 22 元，既能拦住囤货的人，还能多赚 300 元班费，但已经有人皱眉说你们“趁雨打劫”。",
+  "scenario_en": "A student charity stall stocked 30 foldable ponchos at 8 RMB cost, priced at 12 RMB on sunny days to raise 120 RMB for class funds. Right before Friday dismissal, a downpour traps 60 umbrella-less students and parents at the gate. Your tablet calculation shows that at 12 RMB, the first few parents buying 5 each will wipe out inventory in 3 minutes, leaving soaked younger kids empty-handed. A dynamic-pricing script recommends surging to 22 RMB to curb hoarding and raise 300 RMB extra, yet onlookers already mutter about price gouging.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "价格上涨究竟是在“惩罚急需的人”，还是在发出“快多运货过来”的市场信号？这两者在校园 30 件固定库存下有什么不同？",
+    "如果你今天多赚了 300 元，却让 20 位家长在群里说你们小摊“太黑”，算上未来 3 次校园集市，这笔账是赚还是亏？",
+    "如果是网约车暴雨加价吸引司机出门，和校门口固定 30 件雨衣涨价，哪一个更站得住脚？"
+  ],
+  "socratic_questions_en": [
+    "Does surging price punish urgent buyers or signal suppliers to bring more stock? How does fixed 30-unit inventory change that math?",
+    "If you earn 300 RMB extra today yet lose 20 repeat families over the next 3 fairs, is the net lifetime return positive or negative?",
+    "Compare ride-hailing surge pricing that brings more drivers onto wet roads against surging 30 fixed ponchos. Which has a stronger rationale?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

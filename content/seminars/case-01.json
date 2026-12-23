@@ -1,0 +1,276 @@
+{
+  "id": "case-01",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "hbs_case",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 75,
+  "title_zh": "套壳墓地复盘：薄层 PDF 摘要工具如何被原生模型吞噬，而深工作流工具活了下来",
+  "title_en": "The Wrapper Graveyard: Why a Thin PDF Summarizer Collapsed While a Vertical Workflow Tool Survived",
+  "summary_zh": "对比两家 2023 年同期起步的文档 AI 小团队在 2024–2025 原生模型支持长文档上传后的截然命运，拆解 AI 时代的真实产品护城河。",
+  "summary_en": "Compares two document-AI startups launched in 2023 after foundation models shipped native long-PDF upload, dissecting real AI product moats.",
+  "protagonist": {
+    "name_zh": "周明远",
+    "name_en": "Mingyuan Zhou",
+    "role_zh": "创始人兼产品负责人",
+    "role_en": "Founder & Product Lead",
+    "company_zh": "快读文档（QuickBrief AI）",
+    "company_en": "QuickBrief AI",
+    "context_date": "2025-03"
+  },
+  "narrative_zh": "2023 年底，周明远用 3 周时间上线了 QuickBrief AI：用户上传任意 PDF 即可在 15 秒内生成结构化要点与问答。凭借先发口碑，产品在 4 个月内积累了 2,400 名月付 15 美元的个人用户（MRR 36,000 美元）。但 2024 年下半年，主流闭源大模型陆续内置了 128K 至 1M 超长上下文并原生支持拖入 PDF 免费解析。接下来 6 个月，QuickBrief 的新客转化率腰斩，月流失率从 6% 飙升至 18%，MRR 跌回 14,200 美元。与此同时，同期起步、原本规模小得多的同行 MedAudit Flow（专注医疗器械注册申报文件合规比对，客单 240 美元/月，绑定 420 条监管规则引擎、逐句原文坐标溯源与审批留痕导出）不仅零流失，年续费率反而达到 94%。周一清晨，周明远手头还剩 9 个月现金，必须决定如何转向。",
+  "narrative_en": "In late 2023, Mingyuan Zhou built QuickBrief AI in 3 weeks: upload any PDF and get structured bullets plus Q&A in 15 seconds. Early momentum brought 2,400 individual subscribers at 15 USD/month (36,000 USD MRR). In late 2024, major model providers shipped native 128K to 1M context windows with free drag-and-drop PDF parsing. Over the next 6 months, QuickBrief's signup conversion halved, monthly churn jumped from 6% to 18%, and MRR fell to 14,200 USD. Over the same span, a smaller peer named MedAudit Flow (built for medical-device regulatory dossier checks at 240 USD/month, integrating 420 deterministic rule checks, exact page-coordinate citations, and audit-ready Word exports) achieved 94% annual net retention. On Monday morning, with 9 months of runway left, Zhou must decide the next move.",
+  "exhibits": [
+    {
+      "exhibit_id": "EX-1",
+      "title_zh": "两款产品 2024 Q2 至 2025 Q1 核心指标对照",
+      "title_en": "Side-by-Side Operating Metrics (2024 Q2 vs 2025 Q1)",
+      "columns_zh": [
+        "指标",
+        "QuickBrief AI (2024 Q2)",
+        "QuickBrief AI (2025 Q1)",
+        "MedAudit Flow (2025 Q1)"
+      ],
+      "columns_en": [
+        "Metric",
+        "QuickBrief AI (2024 Q2)",
+        "QuickBrief AI (2025 Q1)",
+        "MedAudit Flow (2025 Q1)"
+      ],
+      "rows": [
+        [
+          "ARPU (USD/mo)",
+          "15",
+          "15",
+          "240"
+        ],
+        [
+          "Paying Customers",
+          "2,400",
+          "947",
+          "195"
+        ],
+        [
+          "MRR (USD)",
+          "36,000",
+          "14,205",
+          "46,800"
+        ],
+        [
+          "Monthly Logo Churn",
+          "6.0%",
+          "18.0%",
+          "0.8%"
+        ],
+        [
+          "Gross Margin",
+          "68%",
+          "61%",
+          "74%"
+        ],
+        [
+          "Workflow Integrations",
+          "0 (standalone web)",
+          "0 (standalone web)",
+          "4 (ERP, eSignature, Jira, Audit Log)"
+        ]
+      ],
+      "takeaway_zh": "原生模型免费化直接摧毁了无上下文集成的通用摘要薄壳，而嵌入审批与确定性规则的垂直工作流客单高 16 倍且流失率低 22 倍。",
+      "takeaway_en": "Native model upgrades wiped out standalone generic wrappers, whereas embedded rule-backed vertical workflows commanded 16x ARPU and 22x lower churn."
+    },
+    {
+      "exhibit_id": "EX-2",
+      "title_zh": "QuickBrief 现存 947 名留存老客的行业分布抽样（N=150 访谈）",
+      "title_en": "Cohort Breakdown of Surviving 947 QuickBrief Users (N=150 Interviews)",
+      "columns_zh": [
+        "留存细分群",
+        "占比",
+        "核心高频动作",
+        "原生聊天框为何替代不了"
+      ],
+      "columns_en": [
+        "Retained Segment",
+        "Share",
+        "Primary Recurring Job",
+        "Why Generic Chat Still Fails Them"
+      ],
+      "rows": [
+        [
+          "Independent Patent Agents",
+          "24%",
+          "Batch-comparing 12 prior-art PDFs",
+          "Need side-by-side claim diff tables & citation anchors"
+        ],
+        [
+          "Construction Bid Estimators",
+          "19%",
+          "Extracting tender penalty clauses",
+          "Need Excel BoQ export & zero-miss checklist audit"
+        ],
+        [
+          "Graduate Students",
+          "38%",
+          "Skimming papers",
+          "High churn; switching to free native chat rapidly"
+        ],
+        [
+          "General Knowledge Workers",
+          "19%",
+          "Ad-hoc summaries",
+          "Very high churn; low switching cost"
+        ]
+      ],
+      "takeaway_zh": "43% 的留存客户集中在专利代理与工程投标两大高容错敏感场景，他们需要批量比对、表格导出与零漏检清单。",
+      "takeaway_en": "43% of retained buyers sit in patent review and construction bidding, demanding batch diff tables, spreadsheet export, and zero-miss checklists."
+    }
+  ],
+  "monday_morning_decision_zh": "周一早上 9 点，周明远手握 9 个月现金和 947 名老客。你会选择（1）押注专利代理或工程投标单一垂直场景重做深工作流并提价至 99–199 美元/月，（2）把工具改免费开源靠社区导流卖 API 服务，还是（3）降价到 5 美元拼极致低价留住学生？请给出 90 天可验证里程碑。",
+  "monday_morning_decision_en": "At 9 AM Monday with 9 months of cash and 947 users, should Zhou (1) pivot hard into one high-stakes vertical like construction bidding or patent comparison at 99 to 199 USD/month, (2) open-source the app to sell hosted enterprise pipelines, or (3) slash price to 5 USD to keep students? Specify concrete 90-day gates.",
+  "board_synthesis_guide": {
+    "diagnosis_zh": [
+      "核心危机是切换成本接近零，功能完全落在基础模型默认迭代半径内。",
+      "18% 月流失率意味着平均生命周期仅 5.5 个月，继续买量等于漏桶倒水。",
+      "留存抽样揭示出两个高痛苦、高留存的真实垂直海滩头。"
+    ],
+    "diagnosis_en": [
+      "Core crisis: near-zero switching cost inside foundation models' inevitable native feature radius.",
+      "18% monthly churn equals a 5.5-month lifespan; spending on acquisition pours water into a leaking bucket.",
+      "Retention interviews surface two high-stakes vertical beachheads with genuine switching costs."
+    ],
+    "options_zh": [
+      "方案 A：砍掉泛人群，30 天访谈 25 位工程造价师或专利代理人，围绕 Excel 报价导出与漏项核查重构产品。",
+      "方案 B：维持现有 C 端 15 美元产品进入低维护现金牛模式，抽 70% 精力孵化新垂直品牌。",
+      "方案 C：降价至 5 美元拼走量（极高风险：依然无法打赢免费原生模型）。"
+    ],
+    "options_en": [
+      "Option A: Cut generic positioning, run 25 interviews with bid estimators or patent agents, rebuild around Excel BoQ export and zero-miss checks.",
+      "Option B: Put legacy 15 USD consumer app in low-maintenance harvest mode while dedicating 70% effort to the new vertical product.",
+      "Option C: Drop price to 5 USD for volume (high trap risk: still loses to zero-dollar native uploads)."
+    ],
+    "quantitative_evidence_zh": [
+      "只要在工程投标或专利场景拿下 150 位 149 美元/月客户，MRR 即可达 22,350 美元且月流失降至 2% 以下。",
+      "原生模型更新反而降低垂直工具的推理成本，同时提升底层提取精度。"
+    ],
+    "quantitative_evidence_en": [
+      "Closing 150 vertical buyers at 149 USD/month yields 22,350 USD MRR with sub-2% monthly churn.",
+      "Upstream model upgrades become tailwinds for deep workflows by cutting token cost and raising extraction recall."
+    ],
+    "fatal_risks_zh": [
+      "不经 20+ 真人实访就拍脑袋选垂直方向，做出客户内部 Excel 流程接不上的孤岛工具。",
+      "忽略高风险行业的准确率 Eval 门禁，漏掉一条标书违约条款即毁掉口碑。"
+    ],
+    "fatal_risks_en": [
+      "Picking a vertical without 20+ field interviews, shipping an isolated UI that breaks existing Excel workflows.",
+      "Skipping deterministic evals in high-stakes verticals where one missed penalty clause destroys reputation."
+    ]
+  },
+  "mentor_facilitation_notes": {
+    "cold_call_opening_zh": "点名第一位学员：先别讲情怀，请直接回答，如果基础模型下个月免费开放 1000 万字上下文，周明远周一早上第一刀应该砍掉什么？",
+    "cold_call_opening_en": "Cold-call opening: skip theory and answer directly. If foundation models make 10M-token uploads free next month, what is the very first thing Zhou cuts at 9 AM Monday?",
+    "common_student_traps_zh": [
+      "盲目建议“加更多提示词模板或换更酷 UI”，忽略了切换成本与工作流嵌入式护城河。",
+      "试图同时服务专利、工程和学生三个群体，把小团队撕裂。"
+    ],
+    "common_student_traps_en": [
+      "Suggesting more prompt templates or visual polish instead of structural workflow lock-in.",
+      "Trying to serve patents, bidding, and students simultaneously with a tiny team."
+    ],
+    "framework_takeaway_zh": "AI 产品抗吞噬三要素：确定性业务规则引擎 + 外部系统读写集成 + 领域黄金评测与留痕导出。",
+    "framework_takeaway_en": "Three durable AI defenses against native absorption: deterministic rule layers, system-of-record integration, and audited domain evals."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Field Case Studio",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original composite field case constructed from public 2023-2025 AI wrapper industry dynamics."
+  },
+  "external_further_reading": [
+    {
+      "source": "Digital Entrepreneurship: Impact on Business and Society (UMN OTL, CC BY)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/digital-entrepreneurship-impact-on-business-and-society",
+      "summary": "Verified CC BY open textbook covering platform competition and digital value positioning.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "经核验的 CC BY 开源商科教材，涵盖数字平台竞争与价值定位框架。"
+    },
+    {
+      "source": "Harvard Business School Case Method Overview",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.hbs.edu/",
+      "summary": "Reference on inductive case method; all ArkheCamp dossiers are 100% original clean-room cases.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "归纳式案例教学法参考主页，本案卷为 100% 原创公开行业复盘。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "套壳墓地复盘：薄层 PDF 摘要工具如何被原生模型吞噬，而深工作流工具活了下来",
+  "summary": "对比两家 2023 年同期起步的文档 AI 小团队在 2024–2025 原生模型支持长文档上传后的截然命运，拆解 AI 时代的真实产品护城河。",
+  "seminar_format": "hbs_case",
+  "scenario": "2023 年底，周明远用 3 周时间上线了 QuickBrief AI：用户上传任意 PDF 即可在 15 秒内生成结构化要点与问答。凭借先发口碑，产品在 4 个月内积累了 2,400 名月付 15 美元的个人用户（MRR 36,000 美元）。但 2024 年下半年，主流闭源大模型陆续内置了 128K 至 1M 超长上下文并原生支持拖入 PDF 免费解析。接下来 6 个月，QuickBrief 的新客转化率腰斩，月流失率从 6% 飙升至 18%，MRR 跌回 14,200 美元。与此同时，同期起步、原本规模小得多的同行 MedAudit Flow（专注医疗器械注册申报文件合规比对，客单 240 美元/月，绑定 420 条监管规则引擎、逐句原文坐标溯源与审批留痕导出）不仅零流失，年续费率反而达到 94%。周一清晨，周明远手头还剩 9 个月现金，必须决定如何转向。",
+  "scenario_en": "In late 2023, Mingyuan Zhou built QuickBrief AI in 3 weeks: upload any PDF and get structured bullets plus Q&A in 15 seconds. Early momentum brought 2,400 individual subscribers at 15 USD/month (36,000 USD MRR). In late 2024, major model providers shipped native 128K to 1M context windows with free drag-and-drop PDF parsing. Over the next 6 months, QuickBrief's signup conversion halved, monthly churn jumped from 6% to 18%, and MRR fell to 14,200 USD. Over the same span, a smaller peer named MedAudit Flow (built for medical-device regulatory dossier checks at 240 USD/month, integrating 420 deterministic rule checks, exact page-coordinate citations, and audit-ready Word exports) achieved 94% annual net retention. On Monday morning, with 9 months of runway left, Zhou must decide the next move.",
+  "case_dossier": {
+    "protagonist": {
+      "name_zh": "周明远",
+      "name_en": "Mingyuan Zhou",
+      "role_zh": "创始人兼产品负责人",
+      "role_en": "Founder & Product Lead",
+      "company_zh": "快读文档（QuickBrief AI）",
+      "company_en": "QuickBrief AI",
+      "context_date": "2025-03"
+    },
+    "exhibits_count": 2,
+    "monday_morning_decision_zh": "周一早上 9 点，周明远手握 9 个月现金和 947 名老客。你会选择（1）押注专利代理或工程投标单一垂直场景重做深工作流并提价至 99–199 美元/月，（2）把工具改免费开源靠社区导流卖 API 服务，还是（3）降价到 5 美元拼极致低价留住学生？请给出 90 天可验证里程碑。",
+    "monday_morning_decision_en": "At 9 AM Monday with 9 months of cash and 947 users, should Zhou (1) pivot hard into one high-stakes vertical like construction bidding or patent comparison at 99 to 199 USD/month, (2) open-source the app to sell hosted enterprise pipelines, or (3) slash price to 5 USD to keep students? Specify concrete 90-day gates."
+  },
+  "whiteboard_template": {
+    "diagnosis_zh": [
+      "核心危机是切换成本接近零，功能完全落在基础模型默认迭代半径内。",
+      "18% 月流失率意味着平均生命周期仅 5.5 个月，继续买量等于漏桶倒水。",
+      "留存抽样揭示出两个高痛苦、高留存的真实垂直海滩头。"
+    ],
+    "diagnosis_en": [
+      "Core crisis: near-zero switching cost inside foundation models' inevitable native feature radius.",
+      "18% monthly churn equals a 5.5-month lifespan; spending on acquisition pours water into a leaking bucket.",
+      "Retention interviews surface two high-stakes vertical beachheads with genuine switching costs."
+    ],
+    "options_zh": [
+      "方案 A：砍掉泛人群，30 天访谈 25 位工程造价师或专利代理人，围绕 Excel 报价导出与漏项核查重构产品。",
+      "方案 B：维持现有 C 端 15 美元产品进入低维护现金牛模式，抽 70% 精力孵化新垂直品牌。",
+      "方案 C：降价至 5 美元拼走量（极高风险：依然无法打赢免费原生模型）。"
+    ],
+    "options_en": [
+      "Option A: Cut generic positioning, run 25 interviews with bid estimators or patent agents, rebuild around Excel BoQ export and zero-miss checks.",
+      "Option B: Put legacy 15 USD consumer app in low-maintenance harvest mode while dedicating 70% effort to the new vertical product.",
+      "Option C: Drop price to 5 USD for volume (high trap risk: still loses to zero-dollar native uploads)."
+    ],
+    "quantitative_evidence_zh": [
+      "只要在工程投标或专利场景拿下 150 位 149 美元/月客户，MRR 即可达 22,350 美元且月流失降至 2% 以下。",
+      "原生模型更新反而降低垂直工具的推理成本，同时提升底层提取精度。"
+    ],
+    "quantitative_evidence_en": [
+      "Closing 150 vertical buyers at 149 USD/month yields 22,350 USD MRR with sub-2% monthly churn.",
+      "Upstream model upgrades become tailwinds for deep workflows by cutting token cost and raising extraction recall."
+    ],
+    "fatal_risks_zh": [
+      "不经 20+ 真人实访就拍脑袋选垂直方向，做出客户内部 Excel 流程接不上的孤岛工具。",
+      "忽略高风险行业的准确率 Eval 门禁，漏掉一条标书违约条款即毁掉口碑。"
+    ],
+    "fatal_risks_en": [
+      "Picking a vertical without 20+ field interviews, shipping an isolated UI that breaks existing Excel workflows.",
+      "Skipping deterministic evals in high-stakes verticals where one missed penalty clause destroys reputation."
+    ]
+  }
+}

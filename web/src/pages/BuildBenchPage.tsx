@@ -8,6 +8,7 @@ import {
   validateSandboxHtml,
 } from '@/data/d6Builtins';
 import {
+  exportPrototypeToCoplay,
   generatePrototypeBuild,
   loadLocalBuildVersions,
   runBuildExam,
@@ -15,6 +16,7 @@ import {
   runPromptExperiment,
   saveLocalBuildVersion,
   sketchToLayoutOnApi,
+  type CoplayExportResult,
 } from '@/services/d6Api';
 import { explainBuildCode } from '@/services/codeXrayApi';
 import { markBuildMountedOnPb, saveBuildToPb } from '@/services/pb';
@@ -236,6 +238,8 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
   const [protoError, setProtoError] = useState<string | null>(null);
   const [protoNotice, setProtoNotice] = useState<string | null>(null);
   const [generatingProto, setGeneratingProto] = useState(false);
+  const [exportingCoplay, setExportingCoplay] = useState(false);
+  const [coplayExportResult, setCoplayExportResult] = useState<CoplayExportResult | null>(null);
 
   // D11: Spec-First 五行微规格引导器状态
   const [specOpen, setSpecOpen] = useState(true);
@@ -505,6 +509,52 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
     onBuildsChange?.(nextBuilds);
     setActiveBuildId(saved.id);
     setProtoNotice(tr(`已保存手动改版为 v${saved.version}`, `Saved manual revision as v${saved.version}`));
+  };
+
+  const triggerStandaloneHtmlDownload = (html: string, fileName: string) => {
+    const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleExportToCoplay = async () => {
+    if (!activeBuild) return;
+    setExportingCoplay(true);
+    setProtoError(null);
+    setProtoNotice(null);
+    try {
+      const result = await exportPrototypeToCoplay({
+        projectId: project.id,
+        buildId: activeBuild.id,
+        title: project.title,
+        summary: activeBuild.prompt_summary,
+        html: activeBuild.html,
+        version: `${activeBuild.version}.0.0`,
+      });
+      setCoplayExportResult(result);
+      if (!result.ok) {
+        setProtoError(result.message);
+        return;
+      }
+      if (result.mode === 'offline_bundle' && result.standaloneHtml && result.fileName) {
+        triggerStandaloneHtmlDownload(result.standaloneHtml, result.fileName);
+      }
+      setProtoNotice(result.message);
+    } catch (err) {
+      setProtoError(
+        err instanceof Error
+          ? err.message
+          : tr('导出至 ArkheCoplay 失败', 'Failed to export to ArkheCoplay'),
+      );
+    } finally {
+      setExportingCoplay(false);
+    }
   };
 
   // ── 4. 写考卷状态（3 题 / 5 题由 cfg.exam_question_count 驱动） ─
@@ -1091,28 +1141,112 @@ export const BuildBenchPage: React.FC<BuildBenchPageProps> = ({
                   )}
                 </div>
               </div>
-              {activeBuild && onMountBuildToStation3 && (
-                <button
-                  type="button"
-                  className="btn btn-ink btn-sm"
-                  onClick={() => {
-                    const updated = { ...activeBuild, mounted_to_station3: true };
-                    saveLocalBuildVersion(updated);
-                    void markBuildMountedOnPb(updated.id, updated.prompt_summary);
-                    const nextBuilds = builds.map((b) => (b.id === updated.id ? updated : b));
-                    setBuilds(nextBuilds);
-                    onBuildsChange?.(nextBuilds);
-                    onMountBuildToStation3(updated);
-                    setProtoNotice(
-                      tr(`已将原型 v${activeBuild.version} 挂载到第 03 站作品！`, `Mounted prototype v${activeBuild.version} to Station 03!`),
-                    );
-                  }}
-                  data-testid="mount-proto-station3-btn"
-                >
-                  {tr('一键挂载到 ③ 站作品', 'Mount to Station 03')}
-                </button>
+              {activeBuild && (
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={exportingCoplay}
+                    onClick={() => void handleExportToCoplay()}
+                    data-testid="export-coplay-btn"
+                  >
+                    <IconSpark size={14} />
+                    {exportingCoplay
+                      ? tr('正在打包导出…', 'Exporting…')
+                      : tr('导出至 ArkheCoplay', 'Export to ArkheCoplay')}
+                  </button>
+                  {onMountBuildToStation3 && (
+                    <button
+                      type="button"
+                      className="btn btn-ink btn-sm"
+                      onClick={() => {
+                        const updated = { ...activeBuild, mounted_to_station3: true };
+                        saveLocalBuildVersion(updated);
+                        void markBuildMountedOnPb(updated.id, updated.prompt_summary);
+                        const nextBuilds = builds.map((b) => (b.id === updated.id ? updated : b));
+                        setBuilds(nextBuilds);
+                        onBuildsChange?.(nextBuilds);
+                        onMountBuildToStation3(updated);
+                        setProtoNotice(
+                          tr(`已将原型 v${activeBuild.version} 挂载到第 03 站作品！`, `Mounted prototype v${activeBuild.version} to Station 03!`),
+                        );
+                      }}
+                      data-testid="mount-proto-station3-btn"
+                    >
+                      {tr('一键挂载到 ③ 站作品', 'Mount to Station 03')}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
+
+            {coplayExportResult && coplayExportResult.ok && (
+              <div
+                className="section-card"
+                style={{
+                  background: coplayExportResult.mode === 'uploaded' ? 'var(--evidence-wash)' : 'var(--paper)',
+                  border: '1px solid var(--evidence-edge)',
+                  padding: 12,
+                  gap: 8,
+                }}
+                data-testid="coplay-export-panel"
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span className="chip chip-evidence">
+                      <IconCheck size={13} />
+                      {coplayExportResult.mode === 'uploaded'
+                        ? tr('ArkheCoplay 线上直传成功', 'Uploaded to ArkheCoplay')
+                        : tr('ArkheCoplay 离线单页包已导出', 'ArkheCoplay Offline Bundle Ready')}
+                    </span>
+                    {coplayExportResult.fileName && (
+                      <span className="xs num muted">{coplayExportResult.fileName}</span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {coplayExportResult.standaloneHtml && coplayExportResult.fileName && (
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() =>
+                          triggerStandaloneHtmlDownload(
+                            coplayExportResult.standaloneHtml!,
+                            coplayExportResult.fileName!,
+                          )
+                        }
+                      >
+                        {tr('重新下载 HTML 包', 'Download HTML Again')}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setCoplayExportResult(null)}
+                    >
+                      {tr('收起', 'Dismiss')}
+                    </button>
+                  </div>
+                </div>
+                <p className="xs">{coplayExportResult.message}</p>
+                {coplayExportResult.publishGuide && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <div className="xs" style={{ fontWeight: 700 }}>
+                      {tr(
+                        'ArkheCoplay 发布要点（30 秒免登试玩 · 60 秒捉虫赏金 · 透明分润）：',
+                        'ArkheCoplay Publish Checklist (30s trial · 60s playtest bounties · revenue split):',
+                      )}
+                    </div>
+                    <ol style={{ margin: '2px 0 0 18px', padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                      {coplayExportResult.publishGuide.steps.map((step, i) => (
+                        <li key={i} className="xs muted">
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
 
             {activeBuild ? (
               <iframe

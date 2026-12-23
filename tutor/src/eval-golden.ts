@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import type { AddressInfo } from "node:net";
+import os from "node:os";
 import path from "node:path";
 import {
   CARD_CITATION_PATTERN,
@@ -1099,6 +1100,12 @@ async function runD12HttpChecks(): Promise<{ passed: number; total: number; logs
   pb.isHealthy = async () => true;
   pb.verifyUserToken = async (tok: string) => mockUsers[tok] ?? null;
 
+  const prevDeepTutorDir = process.env.DEEPTUTOR_MEMORY_DIR;
+  const prevClassroomDir = process.env.CLASSROOM_STORAGE_DIR;
+  const httpTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "arkhe-eval-http-"));
+  process.env.DEEPTUTOR_MEMORY_DIR = path.join(httpTmpDir, "learner-memory");
+  process.env.CLASSROOM_STORAGE_DIR = path.join(httpTmpDir, "classroom-sessions");
+
   const prompts = new PromptStore(testCfg.promptsDir);
   const llm = new LlmGateway(testCfg);
   const engine = new TutorEngine(testCfg, pb, prompts, llm);
@@ -1127,20 +1134,72 @@ async function runD12HttpChecks(): Promise<{ passed: number; total: number; logs
     } catch {
       data = { raw: text };
     }
-    return { status: resp.status, data };
+    return { status: resp.status, data, contentType: resp.headers.get("content-type") || "" };
   };
 
   try {
-    // 1. GET /health capabilities
+    // 1. GET /health capabilities (incl. Route B classroom_voice / deeptutor_dual_loop / openmaic_classroom)
     const h = await reqJson("GET", "/health");
     const caps = (h.data.capabilities || {}) as Record<string, unknown>;
     check(
-      "D12 GET /health 声明 explain_code & sketch_to_layout & tts=false",
+      "D12/D14 GET /health 声明 explain_code & sketch_to_layout & Route B capabilities & tts=false",
       h.status === 200 &&
         caps.explain_code === true &&
         caps.sketch_to_layout === true &&
-        caps.tts === false,
-      `status=${h.status}, explain_code=${String(caps.explain_code)}, sketch_to_layout=${String(caps.sketch_to_layout)}, tts=${String(caps.tts)}`,
+        caps.tts === false &&
+        (caps.classroom_voice === "opt_in_server" ||
+          caps.classroom_voice === "browser_speech" ||
+          caps.classroom_voice === "off") &&
+        caps.deeptutor_dual_loop === true &&
+        caps.openmaic_classroom === true,
+      `status=${h.status}, tts=${String(caps.tts)}, classroom_voice=${String(caps.classroom_voice)}, dual_loop=${String(caps.deeptutor_dual_loop)}, openmaic=${String(caps.openmaic_classroom)}`,
+    );
+
+    // 1b. Route B Opt-In Classroom Voice vs legacy /tts 404 firewall
+    const ttsBlocked = await reqJson("POST", "/api/tutor/tts", {
+      token: "adult-tok",
+      body: { text: "hello" },
+    });
+    const voiceNoOptIn = await reqJson("POST", "/api/tutor/classroom/voice", {
+      token: "adult-tok",
+      body: { opt_in: false, session_id: "cls_1", speaker_role: "host", text: "Welcome to seminar." },
+    });
+    const voiceCardDenied = await reqJson("POST", "/api/tutor/classroom/voice", {
+      token: "adult-tok",
+      body: { opt_in: true, session_id: "cls_1", speaker_role: "host", text: "Read card", card_id: "card-s2-mom-test" },
+    });
+    const voiceOk = await reqJson("POST", "/api/tutor/classroom/voice", {
+      token: "adult-tok",
+      body: { opt_in: true, session_id: "cls_1", speaker_role: "host", text: "Welcome to ArkheConundrums.", locale: "en-US" },
+    });
+    const voicePeer = await reqJson("POST", "/api/tutor/classroom/voice", {
+      token: "adult-tok",
+      body: { opt_in: true, session_id: "cls_1", role: "peer_empiricist", text: "Show me the unit margin.", locale: "en-US" },
+    });
+    const voiceSkeptic = await reqJson("POST", "/api/tutor/classroom/voice", {
+      token: "adult-tok",
+      body: { opt_in: true, session_id: "cls_1", role: "peer_skeptic", text: "What about second-order gaming?", locale: "en-US" },
+    });
+    const hostCue = (voiceOk.data.speech_cue || {}) as Record<string, unknown>;
+    const peerCue = (voicePeer.data.speech_cue || {}) as Record<string, unknown>;
+    const skepCue = (voiceSkeptic.data.speech_cue || {}) as Record<string, unknown>;
+    check(
+      "D14 Route B 互动课堂自愿语音（/tts 仍404 / 未opt_in 400 / 知识卡禁入400 / opt_in=true 200 及多角色音色分化）",
+      ttsBlocked.status === 404 &&
+        voiceNoOptIn.status === 400 &&
+        voiceCardDenied.status === 400 &&
+        voiceOk.status === 200 &&
+        voiceOk.data.ok === true &&
+        typeof voiceOk.data.mode === "string" &&
+        voiceOk.data.card_tts_disabled === true &&
+        voicePeer.status === 200 &&
+        voiceSkeptic.status === 200 &&
+        voiceOk.data.role === "teacher_phd" &&
+        voicePeer.data.role === "peer_empiricist" &&
+        voiceSkeptic.data.role === "peer_skeptic" &&
+        hostCue.pitch !== peerCue.pitch &&
+        hostCue.rate !== skepCue.rate,
+      `tts=${ttsBlocked.status}, no_opt_in=${voiceNoOptIn.status}, card_denied=${voiceCardDenied.status}, ok=${voiceOk.status}/${String(voiceOk.data.mode)}, roles=${String(voiceOk.data.role)}/${String(voicePeer.data.role)}/${String(voiceSkeptic.data.role)}`,
     );
 
     // 2. RSI endpoints mandatory auth (401 anonymous/bad, 403 kid/adult/parent, 200 mentor/admin)
@@ -1241,13 +1300,228 @@ async function runD12HttpChecks(): Promise<{ passed: number; total: number; logs
         ho.data.ok === true &&
         ho.data.mode === "export_package" &&
         typeof ho.data.handoff_id === "string" &&
+        typeof (ho.data.camp_import_payload as Record<string, unknown>)?.projectName === "string" &&
         cbAnon.status === 401 &&
         cbOk.status === 200 &&
         cbOk.data.verdict === "conditional_pass",
       `handoff=${ho.status}/${String(ho.data.mode)}, cb_anon=${cbAnon.status}, cb_ok=${cbOk.status}/${String(cbOk.data.verdict)}`,
     );
+
+    // 6. D14 Live loopback tests: ArkheOS /api/bridge/camp-import exact flat payload & ArkheCoplay /api/uploads multipart export
+    let receivedCampImport: Record<string, unknown> | null = null;
+    let receivedCampPath = "";
+    let receivedCoplayPath = "";
+    let receivedCoplayRaw = "";
+    const httpMod = await import("node:http");
+    const mockEcoServer = httpMod.createServer(async (mReq, mRes) => {
+      const chunks: Buffer[] = [];
+      for await (const ch of mReq) chunks.push(Buffer.isBuffer(ch) ? ch : Buffer.from(ch));
+      const rawStr = Buffer.concat(chunks).toString("utf-8");
+      if (mReq.method === "POST" && mReq.url === "/api/bridge/camp-import") {
+        receivedCampPath = mReq.url;
+        receivedCampImport = JSON.parse(rawStr) as Record<string, unknown>;
+        mRes.writeHead(201, { "Content-Type": "application/json" });
+        mRes.end(JSON.stringify({ sessionId: "arkhe_sess_001", edition: receivedCampImport.edition, locale: receivedCampImport.locale }));
+        return;
+      }
+      if (mReq.method === "POST" && mReq.url === "/api/uploads") {
+        receivedCoplayPath = mReq.url;
+        receivedCoplayRaw = rawStr;
+        mRes.writeHead(201, { "Content-Type": "application/json" });
+        mRes.end(JSON.stringify({ asset: { id: 99, entryFile: "index.html", key: "u/1/package/index.html" } }));
+        return;
+      }
+      mRes.writeHead(404);
+      mRes.end("not found");
+    });
+    await new Promise<void>((resolve) => mockEcoServer.listen(0, "127.0.0.1", resolve));
+    const ecoPort = (mockEcoServer.address() as AddressInfo).port;
+    const ecoBase = `http://127.0.0.1:${ecoPort}`;
+
+    try {
+      const hoLive = await reqJson("POST", "/api/tutor/bridge/arkheos/handoff", {
+        token: "adult-tok",
+        body: {
+          project_title: "校园二手吉他寄卖小站",
+          summary: "帮同学把闲置吉他调音寄卖，抽佣10%",
+          station: 5,
+          currency: "CNY",
+          key_assumptions: ["首月成交5把"],
+          cashflow_scenarios: [
+            { label: "base", monthly_revenue: [1200, 1400], monthly_cost: [400, 400], min_cash_balance: -500, breakeven_month: 2 },
+            { label: "conservative", monthly_revenue: [600, 700], monthly_cost: [400, 400], min_cash_balance: -500, breakeven_month: 4 },
+          ],
+          stop_loss_line: { max_cash_loss: 500, max_weeks_without_traction: 4, trigger_action: "止损停投" },
+          target_url: ecoBase,
+          target_token: "test-bridge-token",
+        },
+      });
+      const rec = receivedCampImport as Record<string, unknown> | null;
+      const cfObj = (rec?.cashflow || {}) as Record<string, unknown>;
+      check(
+        "D14 ArkheCamp -> ArkheOS /api/bridge/camp-import 扁平载荷直推与双包返回",
+        hoLive.status === 200 &&
+          hoLive.data.mode === "dispatched" &&
+          receivedCampPath === "/api/bridge/camp-import" &&
+          rec?.projectName === "校园二手吉他寄卖小站" &&
+          typeof rec?.summary === "string" &&
+          rec?.edition === "executive" &&
+          rec?.sourceStage === "stage_5" &&
+          typeof rec?.holdBaseline === "object" &&
+          cfObj.currency === "CNY" &&
+          cfObj.stopLossAmount === 500 &&
+          Array.isArray(rec?.assumptions) &&
+          "callbackUrl" in (rec || {}) &&
+          (hoLive.data.export_package as Record<string, unknown>)?.schema_version === "arkheos-handoff@1.0",
+        `mode=${String(hoLive.data.mode)}, path=${receivedCampPath}, projectName=${String(rec?.projectName)}, stopLoss=${String(cfObj.stopLossAmount)}`,
+      );
+
+      // Coplay: unsafe HTML rejected (400), offline bundle (200), live multipart upload (200 dispatched)
+      const cpBad = await reqJson("POST", "/api/tutor/bridge/coplay/export", {
+        token: "adult-tok",
+        body: { title: "Bad Game", html: `<html><body><script src="https://evil.test/x.js"></script></body></html>` },
+      });
+      const cpOffline = await reqJson("POST", "/api/tutor/bridge/coplay/export", {
+        token: "adult-tok",
+        body: { title: "Guitar Quiz", html: sampleHtml, mode: "export_only", locale: "en-US" },
+      });
+      const cpLive = await reqJson("POST", "/api/tutor/bridge/coplay/export", {
+        token: "adult-tok",
+        body: { title: "Guitar Quiz", html: sampleHtml, game_id: 42, version: "1.0.0", target_url: ecoBase, target_token: "cp-tok" },
+      });
+      check(
+        "D14 ArkheCamp -> ArkheCoplay 导出安全校验、离线包与 multipart 直推闭环",
+        cpBad.status === 400 &&
+          cpOffline.status === 200 &&
+          cpOffline.data.mode === "offline_bundle" &&
+          (cpOffline.data.manifest as Record<string, unknown>)?.schema_version === "coplay-package@1.0" &&
+          cpLive.status === 200 &&
+          cpLive.data.mode === "dispatched" &&
+          receivedCoplayPath === "/api/uploads" &&
+          receivedCoplayRaw.includes('name="kind"') &&
+          receivedCoplayRaw.includes("package") &&
+          receivedCoplayRaw.includes("Content-Security-Policy"),
+        `bad=${cpBad.status}, offline=${cpOffline.status}/${String(cpOffline.data.mode)}, live=${cpLive.status}/${String(cpLive.data.mode)}, path=${receivedCoplayPath}`,
+      );
+    } finally {
+      await new Promise<void>((resolve) => mockEcoServer.close(() => resolve()));
+    }
+
+    // 7. Route B DeepTutor HTTP loopback (POST /api/tutor/deeptutor/turn & GET /api/tutor/deeptutor/concept-graph)
+    const dtTurnAuth = await reqJson("POST", "/api/tutor/deeptutor/turn", {
+      token: "adult-tok",
+      body: {
+        query: "请从第一性原理推导 RLVR 与 GRPO 推理模型",
+        locale: "zh-CN",
+        mode_hint: "deep_solve",
+      },
+    });
+    const dtGraphAuth = await reqJson("GET", "/api/tutor/deeptutor/concept-graph", {
+      token: "adult-tok",
+    });
+    const dtTurnDemo = await reqJson("POST", "/api/tutor/deeptutor/turn", {
+      body: {
+        query: "How does self_attention scaling work?",
+        locale: "en-US",
+        mode_hint: "deep_solve",
+      },
+    });
+    const dtBadTok = await reqJson("GET", "/api/tutor/deeptutor/concept-graph", {
+      token: "invalid-tok",
+    });
+    const dtForbid = await reqJson("GET", "/api/tutor/deeptutor/concept-graph?user_id=u_adult", {
+      token: "kid-tok",
+    });
+    const dtAnalysis = (dtTurnAuth.data.analysis || {}) as Record<string, unknown>;
+    const dtSolve = (dtTurnAuth.data.solve || {}) as Record<string, unknown>;
+    const dtNodes = Array.isArray(dtGraphAuth.data.nodes) ? dtGraphAuth.data.nodes : [];
+    check(
+      "Route B DeepTutor HTTP 回环（/api/tutor/deeptutor/turn + /concept-graph + demo 放行 + 401/403 鉴权）",
+      dtTurnAuth.status === 200 &&
+        dtTurnAuth.data.ok === true &&
+        dtAnalysis.user_id === "u_adult" &&
+        dtAnalysis.intent === "deep_solve" &&
+        Boolean(dtSolve.deep_solve) &&
+        dtGraphAuth.status === 200 &&
+        dtGraphAuth.data.ok === true &&
+        dtGraphAuth.data.user_id === "u_adult" &&
+        Number(dtGraphAuth.data.total_concepts || 0) >= 24 &&
+        dtNodes.length >= 24 &&
+        dtTurnDemo.status === 200 &&
+        dtTurnDemo.data.ok === true &&
+        dtBadTok.status === 401 &&
+        dtForbid.status === 403,
+      `turn=${dtTurnAuth.status}, graph=${dtGraphAuth.status}/${dtNodes.length}nodes, demo=${dtTurnDemo.status}, bad_tok=${dtBadTok.status}, forbid=${dtForbid.status}`,
+    );
+
+    // 8. Route B OpenMAIC Classroom HTTP loopback (POST /api/tutor/classroom/generate & GET /api/tutor/classroom/sessions/:id/export-html)
+    const clsGenAuth = await reqJson("POST", "/api/tutor/classroom/generate", {
+      token: "adult-tok",
+      body: {
+        sourceType: "conundrum",
+        sourceId: "conundrum-01",
+        locale: "en-US",
+        trackId: "adult",
+      },
+    });
+    const clsSessionId = String(clsGenAuth.data.session_id || "");
+    const clsDeck = (clsGenAuth.data.deck || {}) as Record<string, unknown>;
+    const clsScenes = Array.isArray(clsDeck.scenes) ? clsDeck.scenes : [];
+    const clsExportAuth = clsSessionId
+      ? await reqJson("GET", `/api/tutor/classroom/sessions/${encodeURIComponent(clsSessionId)}/export-html`, {
+          token: "adult-tok",
+        })
+      : { status: 0, data: {}, contentType: "" };
+    const clsExportHtml = String(clsExportAuth.data.raw || "");
+    const clsExportForbidKid = clsSessionId
+      ? await reqJson("GET", `/api/tutor/classroom/sessions/${encodeURIComponent(clsSessionId)}/export-html`, {
+          token: "kid-tok",
+        })
+      : { status: 0, data: {}, contentType: "" };
+    const clsExportForbidSpoof = clsSessionId
+      ? await reqJson("GET", `/api/tutor/classroom/sessions/${encodeURIComponent(clsSessionId)}/export-html?user_id=u_adult`)
+      : { status: 0, data: {}, contentType: "" };
+    const clsGenDemo = await reqJson("POST", "/api/tutor/classroom/generate", {
+      body: {
+        sourceType: "custom_topic",
+        topic: "How does GRPO differ from PPO?",
+        locale: "zh-CN",
+      },
+    });
+    const clsDemoId = String(clsGenDemo.data.session_id || "");
+    const clsExportDemo = clsDemoId
+      ? await reqJson("GET", `/api/tutor/classroom/sessions/${encodeURIComponent(clsDemoId)}/export-html`)
+      : { status: 0, data: {}, contentType: "" };
+    const clsBadTok = await reqJson("POST", "/api/tutor/classroom/generate", {
+      token: "invalid-tok",
+      body: { sourceType: "custom_topic", topic: "Unauthorized" },
+    });
+    check(
+      "Route B OpenMAIC Classroom HTTP 回环（/api/tutor/classroom/generate + /sessions/:id/export-html + demo 放行 + 401/403 鉴权）",
+      clsGenAuth.status === 200 &&
+        clsSessionId.startsWith("cls_") &&
+        clsScenes.length === 6 &&
+        clsExportAuth.status === 200 &&
+        /text\/html/i.test(clsExportAuth.contentType) &&
+        clsExportHtml.startsWith("<!doctype html>") &&
+        clsExportHtml.includes("</html>") &&
+        !/https?:\/\//i.test(clsExportHtml) &&
+        clsExportForbidKid.status === 403 &&
+        clsExportForbidSpoof.status === 403 &&
+        clsGenDemo.status === 200 &&
+        clsGenDemo.data.user_id === "demo_guest" &&
+        clsExportDemo.status === 200 &&
+        /text\/html/i.test(clsExportDemo.contentType) &&
+        clsBadTok.status === 401,
+      `gen=${clsGenAuth.status}/${clsScenes.length}scenes, export=${clsExportAuth.status}(${clsExportHtml.length}B), forbid=${clsExportForbidKid.status}/${clsExportForbidSpoof.status}, demo=${clsGenDemo.status}/${clsExportDemo.status}, bad_tok=${clsBadTok.status}`,
+    );
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
+    if (prevDeepTutorDir === undefined) delete process.env.DEEPTUTOR_MEMORY_DIR;
+    else process.env.DEEPTUTOR_MEMORY_DIR = prevDeepTutorDir;
+    if (prevClassroomDir === undefined) delete process.env.CLASSROOM_STORAGE_DIR;
+    else process.env.CLASSROOM_STORAGE_DIR = prevClassroomDir;
+    fs.rmSync(httpTmpDir, { recursive: true, force: true });
   }
 
   return { passed, total, logs };

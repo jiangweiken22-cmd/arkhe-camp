@@ -1,0 +1,272 @@
+{
+  "id": "knowledge-k4-posttraining-rlvr",
+  "code": "K4",
+  "tier_order": 4,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 4,
+  "prerequisites_zh": "完成 K3（Transformer 架构、PyTorch 训练与混合精度）",
+  "prerequisites_en": [
+    "Completed K3 (Transformer internals and PyTorch training)"
+  ],
+  "title_zh": "K4 知识课第四阶：后训练、偏好对齐、RLVR 与推理模型（2025–2026 核心）",
+  "title_en": "K4 Deep Knowledge Tier 4: Post-Training, Alignment, RLVR & Reasoning Models",
+  "summary_zh": "深入 2025–2026 后训练最前沿：对话模板与 LoRA SFT、DPO/ORPO/SimPO 偏好对齐、确定性验证器强化学习（RLVR）、GRPO/DAPO/GSPO、测试时算力缩放与小模型推理蒸馏。",
+  "summary_en": "Master the 2025–2026 post-training frontier: LoRA SFT, DPO/ORPO alignment, Reinforcement Learning with Verifiable Rewards (RLVR), GRPO/DAPO/GSPO, test-time scaling, and reasoning distillation.",
+  "syllabus_units": [
+    {
+      "unit_id": "K4-U1",
+      "hours": 5,
+      "title_zh": "对话模板、指令微调（SFT）与 LoRA/QLoRA 高效适配",
+      "title_en": "Chat Templates, SFT & LoRA/QLoRA Adaptation",
+      "outcome_zh": "修复损失掩码只算助手回复词元，单卡对 0.5B–1.5B 模型完成领域 LoRA 微调。",
+      "outcome_en": "Mask user prompt tokens cleanly and run domain LoRA SFT on a 0.5B–1.5B base model."
+    },
+    {
+      "unit_id": "K4-U2",
+      "hours": 5,
+      "title_zh": "无独立奖励模型偏好对齐：DPO、ORPO 与长度偏差控制",
+      "title_en": "Critic-Free Alignment: DPO, ORPO & Length-Bias Control",
+      "outcome_zh": "构造长度均衡的偏好对运行 DPO，并用盲测评测集核查对齐前后胜率与防退化。",
+      "outcome_en": "Train DPO on length-balanced pairs and measure blind win-rate gains without fluency collapse."
+    },
+    {
+      "unit_id": "K4-U3",
+      "hours": 6,
+      "title_zh": "可验证奖励强化学习（RLVR）与 GRPO / DAPO / GSPO 手搓",
+      "title_en": "RLVR & From-Scratch GRPO / DAPO / GSPO",
+      "outcome_zh": "手写确定性数学/代码验证器与组内相对优势 GRPO 训练环，观察回复长度与奖励涌现。",
+      "outcome_en": "Code a deterministic verifier plus GRPO rollout loop and plot reward-vs-length emergence."
+    },
+    {
+      "unit_id": "K4-U4",
+      "hours": 5,
+      "title_zh": "测试时算力缩放（Best-of-N / Thinking Budget）与小模型蒸馏",
+      "title_en": "Test-Time Compute Scaling & Reasoning Distillation",
+      "outcome_zh": "对比贪婪解码、多数投票、验证器 Best-of-N 与思维预算截断的准确率-成本帕累托前沿。",
+      "outcome_en": "Benchmark greedy, majority vote, verifier Best-of-N, and thinking budgets on an accuracy-vs-cost frontier."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "smol-sft-dpo",
+      "title_zh": "0.5B–1.5B 垂类小模型 LoRA SFT + DPO 实战包",
+      "title_en": "Domain LoRA SFT + DPO Pipeline on 0.5B–1.5B SLM",
+      "scope_zh": "完成对话掩码校验、LoRA SFT、长度受控 DPO 训练与自动化胜率/格式评测报告。",
+      "scope_en": "Ship loss-mask tests, LoRA SFT, length-controlled DPO, and automated format/win-rate benchmarks.",
+      "verifiable_pass_criteria_zh": "相比基座模型在 50 题留出集上任务通过率提升 >=15%，输出长度膨胀 <=15%。",
+      "verifiable_pass_criteria_en": "Task pass rate rises >=15% over base on 50 holdout items with <=15% verbosity inflation.",
+      "automated_check_command": "pytest tests/test_sft_dpo_eval.py"
+    },
+    {
+      "repo_template_name": "mini-grpo-verifier",
+      "title_zh": "确定性数学/Countdown 验证器 + 迷你 GRPO 训练环",
+      "title_en": "Deterministic Verifier + Minimal GRPO Loop",
+      "scope_zh": "手写零漏洞规则判分器（防格式作弊）与 GRPO 组相对优势更新，复现奖励增长曲线。",
+      "scope_en": "Write an anti-hack deterministic rule verifier plus GRPO policy update reproducing reward climb.",
+      "verifiable_pass_criteria_zh": "验证器单测 100% 拦下格式注入作弊，100 步训练后验证准确率高于初始检查点 >=10%。",
+      "verifiable_pass_criteria_en": "Verifier tests block 100% of format-cheat cases and 100-step GRPO lifts holdout accuracy >=10%.",
+      "automated_check_command": "pytest tests/test_grpo_verifier.py"
+    },
+    {
+      "repo_template_name": "test-time-scaling-bench",
+      "title_zh": "测试时算力准确率 vs Token 成本帕累托评测器",
+      "title_en": "Test-Time Scaling Accuracy vs Token-Cost Pareto Bench",
+      "scope_zh": "在统一 50 题集上自动对比 Greedy、Majority@8、Verifier-Best-of-8 与截断思考预算，导出帕累托前沿 JSON。",
+      "scope_en": "Compare Greedy, Majority@8, Verifier-Best-of-8, and capped thinking budgets on 50 tasks.",
+      "verifiable_pass_criteria_zh": "输出每策略准确率、平均 Token 与单题成本美元估算，准确标出最优帕累托拐点。",
+      "verifiable_pass_criteria_en": "Emits per-strategy accuracy, mean tokens, and cost per solved problem identifying Pareto frontier.",
+      "automated_check_command": "python3 bench/run_tts_pareto.py --dry-check"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "rasbt/reasoning-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/reasoning-from-scratch",
+      "adaptation_note": "Apache-2.0 Ch 1-8 covering deterministic verifiers, test-time scaling, GRPO, and distillation."
+    },
+    {
+      "source": "huggingface/smol-course & huggingface/open-r1 & huggingface/deep-rl-class",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/smol-course",
+      "adaptation_note": "Apache-2.0 open courses and R1 GRPO reproduction codebase."
+    },
+    {
+      "source": "datawhalechina/agentic-rl-lab & datawhalechina/self-llm & datawhalechina/joyrl",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/agentic-rl-lab",
+      "adaptation_note": "Verified GREEN Datawhale repos (Apache-2.0 / MIT) covering GRPO, DAPO, GSPO, and LoRA deployment."
+    },
+    {
+      "source": "verl-project/verl & OpenRLHF/OpenRLHF",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/verl-project/verl",
+      "adaptation_note": "Apache-2.0 production RLVR and post-training frameworks."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Stanford CS336 Assignment 5 Alignment (Unlicensed, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/stanford-cs336/assignment5-alignment",
+      "summary": "Unlicensed university alignment assignment; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "未加 LICENSE 的斯坦福后训练作业仓，仅作外部阅读链接。"
+    },
+    {
+      "source": "Datawhale Easy-RL & Reasoning-Kingdom (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/easy-rl",
+      "summary": "CC BY-NC-SA RL textbooks; strictly external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 强化学习与推理读本，严禁复制仅作外部参考。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "利用垂直小模型蒸馏与测试时验证预算，把产品推理毛利压到最优区间后送入 ArkheOS 审校。",
+    "arkheos_hook_en": "Use distilled SLM + verifier-budget economics to strengthen margin cases inside ArkheOS.",
+    "arkhecoplay_hook_zh": "把验证器博弈小关卡或思考预算可视化实验上架 ArkheCoplay。",
+    "arkhecoplay_hook_en": "Launch interactive GRPO/thinking-budget playground demos on ArkheCoplay.",
+    "community_pr_track_zh": "高质量 GRPO/DAPO 消融实验笔记可提交至 community/paper-reproductions/ 经博士审校合入。",
+    "community_pr_track_en": "Submit GRPO/DAPO ablation reproductions to community/paper-reproductions/ for PhD review."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K4",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K4 知识课第四阶：后训练、偏好对齐、RLVR 与推理模型（2025–2026 核心）",
+  "summary": "深入 2025–2026 后训练最前沿：对话模板与 LoRA SFT、DPO/ORPO/SimPO 偏好对齐、确定性验证器强化学习（RLVR）、GRPO/DAPO/GSPO、测试时算力缩放与小模型推理蒸馏。",
+  "tier": 4,
+  "prerequisites": [
+    "完成 K3（Transformer 架构、PyTorch 训练与混合精度）"
+  ],
+  "prerequisites_summary_zh": "完成 K3（Transformer 架构、PyTorch 训练与混合精度）",
+  "prerequisites_summary_en": "Completed K3 (Transformer internals and PyTorch training)",
+  "modules": [
+    {
+      "unit_id": "K4-U1",
+      "hours": 5,
+      "title_zh": "对话模板、指令微调（SFT）与 LoRA/QLoRA 高效适配",
+      "title_en": "Chat Templates, SFT & LoRA/QLoRA Adaptation",
+      "outcome_zh": "修复损失掩码只算助手回复词元，单卡对 0.5B–1.5B 模型完成领域 LoRA 微调。",
+      "outcome_en": "Mask user prompt tokens cleanly and run domain LoRA SFT on a 0.5B–1.5B base model."
+    },
+    {
+      "unit_id": "K4-U2",
+      "hours": 5,
+      "title_zh": "无独立奖励模型偏好对齐：DPO、ORPO 与长度偏差控制",
+      "title_en": "Critic-Free Alignment: DPO, ORPO & Length-Bias Control",
+      "outcome_zh": "构造长度均衡的偏好对运行 DPO，并用盲测评测集核查对齐前后胜率与防退化。",
+      "outcome_en": "Train DPO on length-balanced pairs and measure blind win-rate gains without fluency collapse."
+    },
+    {
+      "unit_id": "K4-U3",
+      "hours": 6,
+      "title_zh": "可验证奖励强化学习（RLVR）与 GRPO / DAPO / GSPO 手搓",
+      "title_en": "RLVR & From-Scratch GRPO / DAPO / GSPO",
+      "outcome_zh": "手写确定性数学/代码验证器与组内相对优势 GRPO 训练环，观察回复长度与奖励涌现。",
+      "outcome_en": "Code a deterministic verifier plus GRPO rollout loop and plot reward-vs-length emergence."
+    },
+    {
+      "unit_id": "K4-U4",
+      "hours": 5,
+      "title_zh": "测试时算力缩放（Best-of-N / Thinking Budget）与小模型蒸馏",
+      "title_en": "Test-Time Compute Scaling & Reasoning Distillation",
+      "outcome_zh": "对比贪婪解码、多数投票、验证器 Best-of-N 与思维预算截断的准确率-成本帕累托前沿。",
+      "outcome_en": "Benchmark greedy, majority vote, verifier Best-of-N, and thinking budgets on an accuracy-vs-cost frontier."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "smol-sft-dpo",
+      "title_zh": "0.5B–1.5B 垂类小模型 LoRA SFT + DPO 实战包",
+      "title_en": "Domain LoRA SFT + DPO Pipeline on 0.5B–1.5B SLM",
+      "scope_zh": "完成对话掩码校验、LoRA SFT、长度受控 DPO 训练与自动化胜率/格式评测报告。",
+      "scope_en": "Ship loss-mask tests, LoRA SFT, length-controlled DPO, and automated format/win-rate benchmarks.",
+      "verifiable_pass_criteria_zh": "相比基座模型在 50 题留出集上任务通过率提升 >=15%，输出长度膨胀 <=15%。",
+      "verifiable_pass_criteria_en": "Task pass rate rises >=15% over base on 50 holdout items with <=15% verbosity inflation.",
+      "automated_check_command": "pytest tests/test_sft_dpo_eval.py"
+    },
+    {
+      "repo_template_name": "mini-grpo-verifier",
+      "title_zh": "确定性数学/Countdown 验证器 + 迷你 GRPO 训练环",
+      "title_en": "Deterministic Verifier + Minimal GRPO Loop",
+      "scope_zh": "手写零漏洞规则判分器（防格式作弊）与 GRPO 组相对优势更新，复现奖励增长曲线。",
+      "scope_en": "Write an anti-hack deterministic rule verifier plus GRPO policy update reproducing reward climb.",
+      "verifiable_pass_criteria_zh": "验证器单测 100% 拦下格式注入作弊，100 步训练后验证准确率高于初始检查点 >=10%。",
+      "verifiable_pass_criteria_en": "Verifier tests block 100% of format-cheat cases and 100-step GRPO lifts holdout accuracy >=10%.",
+      "automated_check_command": "pytest tests/test_grpo_verifier.py"
+    },
+    {
+      "repo_template_name": "test-time-scaling-bench",
+      "title_zh": "测试时算力准确率 vs Token 成本帕累托评测器",
+      "title_en": "Test-Time Scaling Accuracy vs Token-Cost Pareto Bench",
+      "scope_zh": "在统一 50 题集上自动对比 Greedy、Majority@8、Verifier-Best-of-8 与截断思考预算，导出帕累托前沿 JSON。",
+      "scope_en": "Compare Greedy, Majority@8, Verifier-Best-of-8, and capped thinking budgets on 50 tasks.",
+      "verifiable_pass_criteria_zh": "输出每策略准确率、平均 Token 与单题成本美元估算，准确标出最优帕累托拐点。",
+      "verifiable_pass_criteria_en": "Emits per-strategy accuracy, mean tokens, and cost per solved problem identifying Pareto frontier.",
+      "automated_check_command": "python3 bench/run_tts_pareto.py --dry-check"
+    }
+  ],
+  "ecosystem_export": "oss_pr",
+  "green_resources": [
+    {
+      "source": "rasbt/reasoning-from-scratch",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/rasbt/reasoning-from-scratch",
+      "adaptation_note": "Apache-2.0 Ch 1-8 covering deterministic verifiers, test-time scaling, GRPO, and distillation."
+    },
+    {
+      "source": "huggingface/smol-course & huggingface/open-r1 & huggingface/deep-rl-class",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/smol-course",
+      "adaptation_note": "Apache-2.0 open courses and R1 GRPO reproduction codebase."
+    },
+    {
+      "source": "datawhalechina/agentic-rl-lab & datawhalechina/self-llm & datawhalechina/joyrl",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/agentic-rl-lab",
+      "adaptation_note": "Verified GREEN Datawhale repos (Apache-2.0 / MIT) covering GRPO, DAPO, GSPO, and LoRA deployment."
+    },
+    {
+      "source": "verl-project/verl & OpenRLHF/OpenRLHF",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/verl-project/verl",
+      "adaptation_note": "Apache-2.0 production RLVR and post-training frameworks."
+    }
+  ]
+}

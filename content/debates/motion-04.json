@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-04",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b"
+  ],
+  "recommended_formats": [
+    "lincoln_douglas",
+    "oxford_style"
+  ],
+  "title_zh": "校园创意比赛：AI 共创作品该与纯手工组同台竞技还是分道评分？",
+  "title_en": "Youth Creative Contests: Should Human-AI Co-Creations Compete Alongside Solo Handmade Entries?",
+  "motion_zh": "本方主张：校园绘本、设计与写作比赛应当设立“纯手工组”与“人机共创组”双赛道独立评审，而非混在同一组直接比拼。",
+  "motion_en": "This House believes student illustration and writing contests should separate Pure Handmade and Human-AI Co-Creation tracks rather than judging both in one pool.",
+  "context_zh": "随着生图与写作模型逼近专业画师水平，校园与社区赛事亟需重新定义公平规则与创作评估标准。",
+  "context_en": "As generative art and text rival skilled crafts, youth contests must redefine fair categories and authorship rubrics.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "就像自行车赛与摩托车赛各有精彩但绝不混跑，分道评审既保护扎实手绘基本功，也让懂导演构思与提示迭代的 AI 共创者堂堂正正竞技。",
+      "en": "Just as cycling and motorcycling thrive separately, dual tracks protect foundational handcraft while rewarding AI art direction and curation openly."
+    },
+    {
+      "zh": "混在一起评会迫使纯手绘学生陷入不公平效率碾压，或逼着使用 AI 的学生偷偷隐瞒工具来源。",
+      "en": "Merging tracks crushes hand-drawn effort under raw rendering speed and incentivizes hiding AI usage."
+    },
+    {
+      "zh": "“人机共创组”可以专门考核创意独特性、角色一致性控制、修改轨迹与开源/版权合规说明。",
+      "en": "A dedicated co-creation track can explicitly grade concept originality, character control, iteration logs, and copyright disclosure."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "随着修图软件、智能补帧和语法检查全面内置 AI，现实中已经无法清晰划出“0% AI 纯手工”的边界，强行分道只会滋生无穷作弊举报。",
+      "en": "With AI baked into spellcheckers and drawing tablets, policing a '0% AI' boundary becomes unenforceable and breeds constant accusations."
+    },
+    {
+      "zh": "作品好坏最终看故事是否打动真实读者、立意是否深刻，同台比拼能倒逼所有创作者把精力放在思想深度而非单纯炫技。",
+      "en": "Audiences judge stories by emotional truth and insight; a unified arena pushes every creator beyond surface rendering tricks."
+    },
+    {
+      "zh": "当年摄影术和数码板绘刚出现时也曾遭质疑，最终都通过统一美学标准融合进了同一座艺术殿堂。",
+      "en": "Photography and digital tablets faced similar splits early on before integrating under shared artistic standards."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“双赛道保护不同工种基本功”或“0% AI 边界无法核查”的最硬理由。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either protecting handcraft fundamentals or the impossibility of policing a 0% AI boundary.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果一位手绘同学先用 AI 找了 3 张构图灵感参考，然后自己拿水彩一笔笔画完，他算纯手工组还是共创组？",
+      "question_en": "If a watercolor painter inspects 3 AI composition thumbnails for reference, then paints 100% by hand, which track do they enter?",
+      "weak_answer_trap_zh": "答不出清晰透明的工具披露边界，临场随意改标准。",
+      "weak_answer_trap_en": "Lacking a clear disclosure rule for inspiration versus final rendered pixels."
+    },
+    {
+      "question_zh": "在统一大池子里，一位练了 5 年素描的 12 岁孩子输给一位花 10 分钟生成炫酷画面的人，评委如何避免浇灭孩子练基本功的热情？",
+      "question_en": "In one merged pool, when a 12-year-old with 5 years of sketching loses to a 10-minute prompt render, how do judges protect long-term craft motivation?",
+      "weak_answer_trap_zh": "回避初学者的真实心理挫败与评委视觉冲击偏好。",
+      "weak_answer_trap_en": "Ignoring judge bias toward glossy polish over developing human craft."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-01",
+    "YC-05",
+    "YC-10"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "校园创意比赛：AI 共创作品该与纯手工组同台竞技还是分道评分？",
+  "debate_subtype": "motion",
+  "debate_format": "lincoln_douglas",
+  "summary": "随着生图与写作模型逼近专业画师水平，校园与社区赛事亟需重新定义公平规则与创作评估标准。",
+  "summary_zh": "随着生图与写作模型逼近专业画师水平，校园与社区赛事亟需重新定义公平规则与创作评估标准。",
+  "summary_en": "As generative art and text rival skilled crafts, youth contests must redefine fair categories and authorship rubrics.",
+  "motion": "本方主张：校园绘本、设计与写作比赛应当设立“纯手工组”与“人机共创组”双赛道独立评审，而非混在同一组直接比拼。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“双赛道保护不同工种基本功”或“0% AI 边界无法核查”的最硬理由。",
+    "prompt_en": "Spend 30 seconds steelmanning either protecting handcraft fundamentals or the impossibility of policing a 0% AI boundary."
+  }
+}

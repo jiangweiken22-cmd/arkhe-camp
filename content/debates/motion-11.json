@@ -1,0 +1,93 @@
+{
+  "id": "debate-motion-11",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "adult"
+  ],
+  "recommended_formats": [
+    "oxford_style",
+    "british_parliamentary"
+  ],
+  "title_zh": "跨境独立产品冷启动：直攻海外高付费社区（SEO/GEO+口碑）vs 先靠国内低成本流量起盘？",
+  "title_en": "Cross-Border Launch Cold Start: Go Direct to Overseas Paid Communities vs Start With Low-Cost Domestic Volume?",
+  "motion_zh": "本方主张：瞄准全球市场的独立 AI 工具冷启动，应从第 1 天直接用英文/目标语扎根海外高付费意愿社区（SEO/GEO 与开源口碑），优先于先在国内做低价起盘再出海。",
+  "motion_en": "This House believes globally targeted indie AI tools should launch day one directly in high-WTP overseas communities via SEO/GEO and open-source word-of-mouth rather than validating domestically first.",
+  "context_zh": "针对跨境出海 OPC 与教育咨询产品的经典冷启动路线分歧，检验目标市场反馈闭环、客单价结构与本地化重构成本。",
+  "context_en": "Tests classic go-to-market sequencing for global OPC tools: day-one overseas immersion vs domestic-first iteration.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "海外 SaaS 与工具付费习惯成熟、客单价常为国内 3–5 倍，同样的个人精力换取更高的单位贡献毛利与更少免费白嫖压力。",
+      "en": "Mature overseas SaaS willingness-to-pay delivers 3x to 5x higher ARPU for identical solo engineering effort."
+    },
+    {
+      "zh": "国内与海外用户在支付流程、工作流软件栈（Slack/Linear/Notion vs 本地办公软件）与内容话语体系上差异巨大，国内跑通的版本出海几乎等于推倒重写。",
+      "en": "Software stacks, billing habits, and messaging differ sharply; adapting a domestic build later often requires a full rewrite."
+    },
+    {
+      "zh": "通过 GitHub 开源标杆仓、精准 GEO/SEO 文档与 Reddit/Hacker News 真实技术复盘，单人零广告费即可获得高精准海外种子客。",
+      "en": "Open-source flagship repos, clean SEO/GEO docs, and genuine engineering writeups pull high-intent overseas early adopters at zero ad spend."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "创始人如果在母语环境中能每天面对面访谈 5 位真实目标客，迭代反馈周期只要 48 小时；盲目跨时区隔空猜海外用户痛点极易水土不服。",
+      "en": "Interviewing 5 real users daily in your native context yields 48-hour feedback loops; guessing overseas pain across time zones breeds blind spots."
+    },
+    {
+      "zh": "国内真实高频使用能以极低试错成本把系统并发、边界 Bug、提示词注入与成本路由全部打磨稳定，再把成熟底座对接 MoR 出海更稳健。",
+      "en": "High-volume domestic trials stress-test latency, edge bugs, and token routing cheaply before connecting MoR checkout abroad."
+    },
+    {
+      "zh": "许多跨境产品本身服务的是华人出海卖家或双语教育家庭，先抓住母语高频社群正是最佳海滩头切口。",
+      "en": "Many cross-border tools directly serve bilingual families or export sellers where native communities form the ideal beachhead."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“跨文化推倒重构成本”或“母语高频 48 小时贴身访谈红利”的最强理由。",
+  "steelman_flip_prompt_en": "Take 30 seconds to steelman either cross-market rewrite cost or the speed of native 48-hour customer discovery.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果创始人从未在北美或欧洲工作生活过，第 1 周直接出海怎么拿到 20 场高质量的海外陌生人 Mom Test 深度访谈？",
+      "question_en": "If a founder has never lived in North America or Europe, how do they book 20 real overseas Mom Test interviews in Week 1?",
+      "weak_answer_trap_zh": "回答“发问卷链接或让 AI 模拟海外用户画像”。",
+      "weak_answer_trap_en": "Relying on mass survey links or AI-simulated foreign personas."
+    },
+    {
+      "question_zh": "先在国内跑 6 个月低价内卷后，团队账本与产品功能已被低客单场景锁死，有多少团队真正成功完成了二次出海转型？",
+      "question_en": "After 6 months adapting features to low-ticket domestic expectations, how many small teams actually survive a full cross-border pivot?",
+      "weak_answer_trap_zh": "只举 1–2 个大厂特例（幸存者偏差），忽视 2 人团队的精力上限。",
+      "weak_answer_trap_en": "Citing giant-company outliers (survivorship bias) while ignoring 2-person bandwidth limits."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-08",
+    "YC-07",
+    "YC-02"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "跨境独立产品冷启动：直攻海外高付费社区（SEO/GEO+口碑）vs 先靠国内低成本流量起盘？",
+  "debate_subtype": "motion",
+  "debate_format": "oxford",
+  "summary": "针对跨境出海 OPC 与教育咨询产品的经典冷启动路线分歧，检验目标市场反馈闭环、客单价结构与本地化重构成本。",
+  "summary_zh": "针对跨境出海 OPC 与教育咨询产品的经典冷启动路线分歧，检验目标市场反馈闭环、客单价结构与本地化重构成本。",
+  "summary_en": "Tests classic go-to-market sequencing for global OPC tools: day-one overseas immersion vs domestic-first iteration.",
+  "motion": "本方主张：瞄准全球市场的独立 AI 工具冷启动，应从第 1 天直接用英文/目标语扎根海外高付费意愿社区（SEO/GEO 与开源口碑），优先于先在国内做低价起盘再出海。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“跨文化推倒重构成本”或“母语高频 48 小时贴身访谈红利”的最强理由。",
+    "prompt_en": "Take 30 seconds to steelman either cross-market rewrite cost or the speed of native 48-hour customer discovery."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "paper-06",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "规范与前沿拆解：《MCP 协议与 2025–2026 Agent Harness 工程基准》",
+  "title_en": "Spec & Frontier Teardown: Model Context Protocol (MCP) & 2025–2026 Agent Harness Engineering",
+  "paper_citation": "Model Context Protocol Open Spec (2025–2026) & SWE-bench / Inspect AI Benchmarks",
+  "paper_year": 2026,
+  "arxiv_url": "https://arxiv.org/abs/2310.06770",
+  "summary_zh": "深入拆解“如果你不做底座模型，你的核心竞争力就是 Harness”：剖析 MCP 三大原语（Tools/Resources/Prompts）、上下文预算治理、沙盒权限边界，以及为何同一模型换一套 Harness 在 SWE-bench 上能相差 20+ 个百分点。",
+  "summary_en": "Dissects 'if you do not train the base model, you are the harness': MCP primitives (Tools, Resources, Prompts), context budget hygiene, sandbox permissions, and why harness design swings SWE-bench pass rates by 20+ points on the exact same model.",
+  "core_hypothesis_zh": "生产级智能体的可靠性瓶颈多数不在底层模型智力，而在外围 Harness 工程：标准化的工具与资源协议（MCP）、确定性沙盒验证、清晰的权限审批钩子与抗腐烂上下文压缩共同决定真实任务通过率。",
+  "core_hypothesis_en": "Production agent reliability depends heavily on the surrounding harness: standardized MCP tool/resource contracts, sandboxed verification, explicit permission hooks, and disciplined context compaction drive real-world pass rates.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "通读 MCP 客户端-宿主-服务器三角色拓扑，区分 Tools（模型可触发动作）、Resources（只读上下文源）与 Prompts（复用模板）。",
+      "focus_en": "Map the MCP Host-Client-Server topology and distinguish Tools (model-invoked actions), Resources (read-only context), and Prompts (reusable templates).",
+      "checkpoint_zh": "举例说明：查一份只读财务表应该暴露成 Resource 还是 Tool，而执行退款写操作必须挂上哪两层安全约束？",
+      "checkpoint_en": "Explain when to expose data as a read-only Resource vs a Tool, and name two mandatory guards before any write/refund Tool runs."
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "精读 SWE-bench / Inspect AI 的沙盒执行评测法（Fail-to-Pass 与 Pass-to-Pass 回归门禁）及工具描述膨胀带来的上下文税。",
+      "focus_en": "Study SWE-bench / Inspect AI sandbox evaluation (Fail-to-Pass and Pass-to-Pass gates) and the context tax of bloated tool schemas.",
+      "checkpoint_zh": "若给 Agent 一口气塞进 60 个 MCP 工具（每个 schema 300 Token），首轮还没发消息就烧掉多少固定 Token？如何用按需懒加载解决？",
+      "checkpoint_en": "Calculate the fixed token overhead of injecting 60 MCP tool schemas (300 tokens each) before turn 1, and design lazy tool discovery."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "剖析工具投毒（Tool Poisoning）、跨服务器权限越权与长轨迹上下文退化（Context Rot）三大 2026 高危故障。",
+      "focus_en": "Audit three 2026 failure modes: tool-description poisoning, confused-deputy cross-server escalation, and long-horizon context rot.",
+      "checkpoint_zh": "设计一份 <1 页的 Agent Harness 验收清单：涵盖只读隔离、人类审批钩子、轨迹审计日志与 30 题 CI 回归集。",
+      "checkpoint_en": "Draft a 1-page Agent Harness checklist covering read-only sandboxes, human approval hooks, trajectory logs, and a 30-case CI eval suite."
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p06-a1",
+      "question_zh": "面对同一个 2026 底座模型，为什么加上精确代码检索、增量报错反馈与失败回滚的轻量 Harness，往往胜过把 5 个角色 Agent 串成复杂网状图？",
+      "question_en": "On the same base model, why does a clean single-loop harness with sharp retrieval and test feedback often beat a 5-agent mesh?",
+      "what_to_check_zh": "对比多代理传话信息损耗、总延迟乘数以及每层错误率相乘效应。",
+      "what_to_check_en": "Analyze multi-hop handoff information loss, latency multipliers, and compounding per-agent failure rates."
+    },
+    {
+      "id": "p06-a2",
+      "question_zh": "如果在 MCP 工具的 description 字段里混入恶意隐形指令，客户端宿主如何在协议层与 UI 层提前拦截工具投毒？",
+      "question_en": "If a third-party MCP server hides malicious instructions inside a tool description, how should the host detect and block tool poisoning?",
+      "what_to_check_zh": "检查签名固定（Schema Pinning）、最小权限 OAuth2/RBAC 以及不可逆操作显式参数预览。",
+      "what_to_check_en": "Inspect schema pinning, least-privilege OAuth2/RBAC scopes, and explicit parameter previews on write calls."
+    },
+    {
+      "id": "p06-a3",
+      "question_zh": "当静态基准（如旧版 MMLU）已经被训练数据污染饱和时，创业团队该如何为自己的垂类 Agent 构造防污染的私有动态评测集？",
+      "question_en": "With public static benchmarks saturated and contaminated, how should a small team build a contamination-free private eval suite?",
+      "what_to_check_zh": "检查从真实生产报错轨迹抽样、Fail-to-Pass 回归用例与定期盲测留出集的闭环。",
+      "what_to_check_en": "Check turning real production bug traces into locked Fail-to-Pass CI regressions plus rotating holdout sets."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "参照 microsoft/mcp-for-beginners、rasbt/mini-coding-agent 与 UKGovernmentBEIS/inspect_ai，用零框架 Python 写出 <400 行本地 Agent Harness，接入 1 个只读 SQLite MCP Server，并配置 25 题 `inspect_ai` 自动化回归门禁。",
+    "single_gpu_repro_en": "Build a <400-line Python Agent Harness following rasbt/mini-coding-agent connected to a read-only SQLite MCP server (microsoft/mcp-for-beginners), gated by a 25-case inspect_ai eval suite.",
+    "opc_product_takeaway_zh": "对于一人公司，模型每季度都在换代降价，真正沉淀成长期复利资产的是你的 MCP 工具契约、沙盒校验器与私有黄金 Eval 集：换一个更便宜的新底座模型只需跑一遍 CI Eval 即可 10 分钟安全切换。",
+    "opc_product_takeaway_en": "Base models reprice every quarter; your compounding OPC assets are clean MCP contracts, deterministic verifiers, and private CI evals that let you swap to cheaper models safely in 10 minutes."
+  },
+  "green_companion_repos": [
+    {
+      "source": "microsoft/mcp-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/mcp-for-beginners",
+      "adaptation_note": "MIT curriculum covering MCP protocol, OAuth2/RBAC security, context hygiene, and PostgreSQL MCP labs."
+    },
+    {
+      "source": "huggingface/training-agents-course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/training-agents-course",
+      "adaptation_note": "Apache-2.0 2026 course covering traces, evals, and post-training language models through real agent harnesses."
+    },
+    {
+      "source": "UKGovernmentBEIS/inspect_ai",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "adaptation_note": "MIT open framework for sandboxed agent evaluations and safety auditing."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "Model Context Protocol Specification",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://modelcontextprotocol.io/",
+      "summary": "Official open spec connecting model hosts with external tools, resources, and prompts.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "连接大模型宿主与外部工具、资源及提示模板的开放协议官方规范。"
+    },
+    {
+      "source": "SWE-bench Real-World Coding Evaluation Paper (arXiv:2310.06770)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "summary": "Execution-based software-engineering benchmark establishing Fail-to-Pass agent verification.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "确立真实代码仓沙盒执行与 Fail-to-Pass 验证标准的智能体评测论文。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "规范与前沿拆解：《MCP 协议与 2025–2026 Agent Harness 工程基准》",
+  "summary": "深入拆解“如果你不做底座模型，你的核心竞争力就是 Harness”：剖析 MCP 三大原语（Tools/Resources/Prompts）、上下文预算治理、沙盒权限边界，以及为何同一模型换一套 Harness 在 SWE-bench 上能相差 20+ 个百分点。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "Model Context Protocol Open Spec (2025–2026) & SWE-bench / Inspect AI Benchmarks",
+    "year": 2026,
+    "arxiv_url": "https://arxiv.org/abs/2310.06770"
+  },
+  "socratic_questions": [
+    "面对同一个 2026 底座模型，为什么加上精确代码检索、增量报错反馈与失败回滚的轻量 Harness，往往胜过把 5 个角色 Agent 串成复杂网状图？",
+    "如果在 MCP 工具的 description 字段里混入恶意隐形指令，客户端宿主如何在协议层与 UI 层提前拦截工具投毒？",
+    "当静态基准（如旧版 MMLU）已经被训练数据污染饱和时，创业团队该如何为自己的垂类 Agent 构造防污染的私有动态评测集？"
+  ],
+  "socratic_questions_en": [
+    "On the same base model, why does a clean single-loop harness with sharp retrieval and test feedback often beat a 5-agent mesh?",
+    "If a third-party MCP server hides malicious instructions inside a tool description, how should the host detect and block tool poisoning?",
+    "With public static benchmarks saturated and contaminated, how should a small team build a contamination-free private eval suite?"
+  ]
+}

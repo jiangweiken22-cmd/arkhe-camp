@@ -1,0 +1,288 @@
+{
+  "id": "knowledge-k5-agent-harness-mcp-eval",
+  "code": "K5",
+  "tier_order": 5,
+  "type": "elective",
+  "pillar_type": "knowledge_frontier",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 5,
+  "prerequisites_zh": "完成 K1–K2（Python 软件工程与 API 调用，建议已修 K3）",
+  "prerequisites_en": [
+    "Completed K1–K2 (Python software engineering and APIs; K3 recommended)"
+  ],
+  "title_zh": "K5 知识课第五阶：Agent Harness、MCP 协议、上下文工程与 Eval 驱动开发",
+  "title_en": "K5 Deep Knowledge Tier 5: Agent Harness Engineering, MCP, Context & Eval-Driven Development",
+  "summary_zh": "攻克生产级智能体工程核心：零框架 Agent Harness、MCP 客户端/服务器与 OAuth2/RBAC 安全、上下文滚动压缩与混合检索、Eval 驱动 CI 门禁与轨迹后训练。",
+  "summary_en": "Master production agent engineering: zero-framework harnesses, secure MCP servers (OAuth2/RBAC), context compaction and hybrid RAG, CI-gated Eval-Driven Development, and agent trace post-training.",
+  "syllabus_units": [
+    {
+      "unit_id": "K5-U1",
+      "hours": 5,
+      "title_zh": "零框架 Agent Harness：工具契约、步数熔断与人工审批钩子",
+      "title_en": "Zero-Framework Agent Harness: Tool Contracts, Caps & Human Hooks",
+      "outcome_zh": "手写 <400 行 Python Harness，完整实现生命周期钩子、写操作审批与 JSONL 轨迹落盘。",
+      "outcome_en": "Build a <400-line Python harness with lifecycle hooks, write-approval gates, and trajectory logs."
+    },
+    {
+      "unit_id": "K5-U2",
+      "hours": 5,
+      "title_zh": "Model Context Protocol（MCP）架构与最小权限安全隔离",
+      "title_en": "Model Context Protocol (MCP) & Least-Privilege Security",
+      "outcome_zh": "构建真实 SQLite/PostgreSQL 只读 MCP 服务器，防御工具投毒与间接提示词注入。",
+      "outcome_en": "Ship a tested read-only SQLite/PG MCP server defending against tool poisoning and indirect injection."
+    },
+    {
+      "unit_id": "K5-U3",
+      "hours": 5,
+      "title_zh": "上下文工程、记忆架构与混合检索引擎",
+      "title_en": "Context Engineering, Memory Graphs & Hybrid Retrieval",
+      "outcome_zh": "实现 BM25 + 向量混合检索、重排、拒答门与长会话滚动压缩，测量防 Context Rot 效果。",
+      "outcome_en": "Combine BM25 + dense retrieval, reranking, refusal gates, and rolling compaction against context rot."
+    },
+    {
+      "unit_id": "K5-U4",
+      "hours": 6,
+      "title_zh": "Eval 驱动开发（EDD）与智能体环境轨迹后训练",
+      "title_en": "Eval-Driven Development (EDD) & Agentic Trace Post-Training",
+      "outcome_zh": "用 inspect_ai / deepeval / ragas 把 50 题回归评测写入 GitHub Actions，指标回退自动拦截 PR。",
+      "outcome_en": "Gate GitHub Actions with a 50-case inspect_ai/deepeval/ragas suite failing PRs on quality drops."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "nano-agent-harness",
+      "title_zh": "<400 行零框架 Python 编码与调研 Agent Harness",
+      "title_en": "Zero-Framework Python Agent Harness (<400 LoC)",
+      "scope_zh": "手写工具分派、Token 预算压缩、步数熔断、人工审批钩子与结构化轨迹回放器。",
+      "scope_en": "Code tool dispatch, context compaction, step caps, human approval hooks, and trajectory replay in <400 LoC.",
+      "verifiable_pass_criteria_zh": "通过 15 项单元测试（含死循环熔断、写工具拦截与注入文本隔离），核心文件 <=400 行。",
+      "verifiable_pass_criteria_en": "Passes 15 unit tests (loop cap, write block, injection isolation) in <=400 lines of core Python.",
+      "automated_check_command": "pytest tests/test_nano_harness.py"
+    },
+    {
+      "repo_template_name": "production-mcp-server",
+      "title_zh": "带只读护栏与集成测试的生产级 MCP 服务器",
+      "title_en": "Hardened Read-Only MCP Server With Integration Tests",
+      "scope_zh": "暴露本地 SQLite 只读查询工具与结构化资源句柄，自动拒绝 DML/DDL 写入语句与路径穿越。",
+      "scope_en": "Expose local SQLite read-only query tools and resources, blocking writes and path traversal.",
+      "verifiable_pass_criteria_zh": "100% 拦下 SQL 写入注入与越权路径测试，所有合法查询返回严格 JSON Schema。",
+      "verifiable_pass_criteria_en": "Blocks 100% of write-SQL and path-traversal attempts while returning strict schema responses.",
+      "automated_check_command": "pytest tests/test_mcp_security.py"
+    },
+    {
+      "repo_template_name": "eval-first-rag-agent",
+      "title_zh": "接入 50 题 CI 门禁的混合检索 RAG Agent",
+      "title_en": "CI-Gated Hybrid RAG Agent (50-Case Eval Harness)",
+      "scope_zh": "融合 BM25 + 向量检索、出处溯源校验与 50 题 inspect_ai/ragas 自动化评测门禁。",
+      "scope_en": "Combine hybrid retrieval, citation verification, and a 50-case inspect_ai/ragas CI regression gate.",
+      "verifiable_pass_criteria_zh": "忠实度（faithfulness）>=0.90、无答案拒答准确率 >=95%、故意破坏切片逻辑时 CI 自动红灯拦截。",
+      "verifiable_pass_criteria_en": "Faithfulness >=0.90, abstention accuracy >=95%, and intentional chunk sabotage fails CI red.",
+      "automated_check_command": "inspect eval evals/rag_agent_suite.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "microsoft/ai-agents-for-beginners & microsoft/mcp-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/mcp-for-beginners",
+      "adaptation_note": "MIT curricula covering 2026 MCP specs, OAuth2/RBAC, context engineering, and agent security."
+    },
+    {
+      "source": "huggingface/agents-course & huggingface/mcp-course & huggingface/training-agents-course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/training-agents-course",
+      "adaptation_note": "Apache-2.0 courses spanning agent loops, MCP servers, and RL training inside real harnesses."
+    },
+    {
+      "source": "rasbt/mini-coding-agent & UKGovernmentBEIS/inspect_ai & SWE-bench/SWE-bench",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "adaptation_note": "MIT/Apache-2.0 reference harness and sandboxed evaluation frameworks."
+    },
+    {
+      "source": "openai/openai-cookbook & anthropics/claude-cookbooks & datawhalechina/Agent-Learning-Hub & GokuMohandas/Made-With-ML",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "adaptation_note": "Verified MIT cookbooks, production MLOps patterns, and Agent Harness roadmap."
+    },
+    {
+      "source": "confident-ai/deepeval & vibrantlabsai/ragas",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/vibrantlabsai/ragas",
+      "adaptation_note": "Apache-2.0 RAG faithfulness and agent trajectory evaluation libraries."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Datawhale Hello-Agents & Self-Harness (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "summary": "CC BY-NC-SA Chinese agent and RAG tutorials; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-SA 中文智能体与 RAG 教程，严禁复制仅作外部参考。"
+    },
+    {
+      "source": "Anthropic Courses & HF Context Course (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/anthropics/courses",
+      "summary": "CC BY-NC or unlicensed interactive courses; strictly external reference.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "非商用或暂未加 LICENSE 的提示词与上下文课程，仅外链参考。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "把 50 题私有 Eval 通过率与 MCP 安全审计报告直接挂入 ArkheOS 技术可行性审校。",
+    "arkheos_hook_en": "Attach 50-case eval pass logs and MCP security audits to ArkheOS launch reviews.",
+    "arkhecoplay_hook_zh": "把开源智能体对战基准或提示词注入靶场发布至 ArkheCoplay 接受全网捉虫。",
+    "arkhecoplay_hook_en": "Launch prompt-injection challenges and mini agent games on ArkheCoplay.",
+    "community_pr_track_zh": "优秀 MCP 适配器或 Eval 任务可直接向上游 inspect_ai / ArkheCamp 社区仓提 PR。",
+    "community_pr_track_en": "Land upstream PRs for custom evals or MCP tools into inspect_ai or community/tiny-labs/."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Deep Knowledge Tier K5",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 6-tier hardcore AI syllabus and build-from-scratch unit-tested projects grounded strictly in verified GREEN repos."
+  },
+  "elective_subtype": "knowledge_tier",
+  "locale": "bilingual",
+  "title": "K5 知识课第五阶：Agent Harness、MCP 协议、上下文工程与 Eval 驱动开发",
+  "summary": "攻克生产级智能体工程核心：零框架 Agent Harness、MCP 客户端/服务器与 OAuth2/RBAC 安全、上下文滚动压缩与混合检索、Eval 驱动 CI 门禁与轨迹后训练。",
+  "tier": 5,
+  "prerequisites": [
+    "完成 K1–K2（Python 软件工程与 API 调用，建议已修 K3）"
+  ],
+  "prerequisites_summary_zh": "完成 K1–K2（Python 软件工程与 API 调用，建议已修 K3）",
+  "prerequisites_summary_en": "Completed K1–K2 (Python software engineering and APIs; K3 recommended)",
+  "modules": [
+    {
+      "unit_id": "K5-U1",
+      "hours": 5,
+      "title_zh": "零框架 Agent Harness：工具契约、步数熔断与人工审批钩子",
+      "title_en": "Zero-Framework Agent Harness: Tool Contracts, Caps & Human Hooks",
+      "outcome_zh": "手写 <400 行 Python Harness，完整实现生命周期钩子、写操作审批与 JSONL 轨迹落盘。",
+      "outcome_en": "Build a <400-line Python harness with lifecycle hooks, write-approval gates, and trajectory logs."
+    },
+    {
+      "unit_id": "K5-U2",
+      "hours": 5,
+      "title_zh": "Model Context Protocol（MCP）架构与最小权限安全隔离",
+      "title_en": "Model Context Protocol (MCP) & Least-Privilege Security",
+      "outcome_zh": "构建真实 SQLite/PostgreSQL 只读 MCP 服务器，防御工具投毒与间接提示词注入。",
+      "outcome_en": "Ship a tested read-only SQLite/PG MCP server defending against tool poisoning and indirect injection."
+    },
+    {
+      "unit_id": "K5-U3",
+      "hours": 5,
+      "title_zh": "上下文工程、记忆架构与混合检索引擎",
+      "title_en": "Context Engineering, Memory Graphs & Hybrid Retrieval",
+      "outcome_zh": "实现 BM25 + 向量混合检索、重排、拒答门与长会话滚动压缩，测量防 Context Rot 效果。",
+      "outcome_en": "Combine BM25 + dense retrieval, reranking, refusal gates, and rolling compaction against context rot."
+    },
+    {
+      "unit_id": "K5-U4",
+      "hours": 6,
+      "title_zh": "Eval 驱动开发（EDD）与智能体环境轨迹后训练",
+      "title_en": "Eval-Driven Development (EDD) & Agentic Trace Post-Training",
+      "outcome_zh": "用 inspect_ai / deepeval / ragas 把 50 题回归评测写入 GitHub Actions，指标回退自动拦截 PR。",
+      "outcome_en": "Gate GitHub Actions with a 50-case inspect_ai/deepeval/ragas suite failing PRs on quality drops."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "nano-agent-harness",
+      "title_zh": "<400 行零框架 Python 编码与调研 Agent Harness",
+      "title_en": "Zero-Framework Python Agent Harness (<400 LoC)",
+      "scope_zh": "手写工具分派、Token 预算压缩、步数熔断、人工审批钩子与结构化轨迹回放器。",
+      "scope_en": "Code tool dispatch, context compaction, step caps, human approval hooks, and trajectory replay in <400 LoC.",
+      "verifiable_pass_criteria_zh": "通过 15 项单元测试（含死循环熔断、写工具拦截与注入文本隔离），核心文件 <=400 行。",
+      "verifiable_pass_criteria_en": "Passes 15 unit tests (loop cap, write block, injection isolation) in <=400 lines of core Python.",
+      "automated_check_command": "pytest tests/test_nano_harness.py"
+    },
+    {
+      "repo_template_name": "production-mcp-server",
+      "title_zh": "带只读护栏与集成测试的生产级 MCP 服务器",
+      "title_en": "Hardened Read-Only MCP Server With Integration Tests",
+      "scope_zh": "暴露本地 SQLite 只读查询工具与结构化资源句柄，自动拒绝 DML/DDL 写入语句与路径穿越。",
+      "scope_en": "Expose local SQLite read-only query tools and resources, blocking writes and path traversal.",
+      "verifiable_pass_criteria_zh": "100% 拦下 SQL 写入注入与越权路径测试，所有合法查询返回严格 JSON Schema。",
+      "verifiable_pass_criteria_en": "Blocks 100% of write-SQL and path-traversal attempts while returning strict schema responses.",
+      "automated_check_command": "pytest tests/test_mcp_security.py"
+    },
+    {
+      "repo_template_name": "eval-first-rag-agent",
+      "title_zh": "接入 50 题 CI 门禁的混合检索 RAG Agent",
+      "title_en": "CI-Gated Hybrid RAG Agent (50-Case Eval Harness)",
+      "scope_zh": "融合 BM25 + 向量检索、出处溯源校验与 50 题 inspect_ai/ragas 自动化评测门禁。",
+      "scope_en": "Combine hybrid retrieval, citation verification, and a 50-case inspect_ai/ragas CI regression gate.",
+      "verifiable_pass_criteria_zh": "忠实度（faithfulness）>=0.90、无答案拒答准确率 >=95%、故意破坏切片逻辑时 CI 自动红灯拦截。",
+      "verifiable_pass_criteria_en": "Faithfulness >=0.90, abstention accuracy >=95%, and intentional chunk sabotage fails CI red.",
+      "automated_check_command": "inspect eval evals/rag_agent_suite.py"
+    }
+  ],
+  "ecosystem_export": "arkheos",
+  "green_resources": [
+    {
+      "source": "microsoft/ai-agents-for-beginners & microsoft/mcp-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/mcp-for-beginners",
+      "adaptation_note": "MIT curricula covering 2026 MCP specs, OAuth2/RBAC, context engineering, and agent security."
+    },
+    {
+      "source": "huggingface/agents-course & huggingface/mcp-course & huggingface/training-agents-course",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/training-agents-course",
+      "adaptation_note": "Apache-2.0 courses spanning agent loops, MCP servers, and RL training inside real harnesses."
+    },
+    {
+      "source": "rasbt/mini-coding-agent & UKGovernmentBEIS/inspect_ai & SWE-bench/SWE-bench",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "adaptation_note": "MIT/Apache-2.0 reference harness and sandboxed evaluation frameworks."
+    },
+    {
+      "source": "openai/openai-cookbook & anthropics/claude-cookbooks & datawhalechina/Agent-Learning-Hub & GokuMohandas/Made-With-ML",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "adaptation_note": "Verified MIT cookbooks, production MLOps patterns, and Agent Harness roadmap."
+    },
+    {
+      "source": "confident-ai/deepeval & vibrantlabsai/ragas",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/vibrantlabsai/ragas",
+      "adaptation_note": "Apache-2.0 RAG faithfulness and agent trajectory evaluation libraries."
+    }
+  ]
+}

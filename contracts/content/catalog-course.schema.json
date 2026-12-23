@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuandian.local/contracts/content/catalog-course.schema.json",
+  "title": "CatalogCourseCollection",
+  "description": "ArkheCamp 1,000+ 门双语课程目录文件与单门课程记录校验 Schema（对应 Wave 4 统一规范 §2.3）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pillar_type", "generated_at", "courses"],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/semver"
+    },
+    "pillar_type": {
+      "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/pillar_type"
+    },
+    "generated_at": {
+      "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/iso_date"
+    },
+    "part": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "courses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/catalog_course"
+      }
+    }
+  },
+  "$defs": {
+    "department_id": {
+      "type": "string",
+      "pattern": "^DEPT-(0[1-9]|1[0-2])$"
+    },
+    "linked_lab_id": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "string",
+          "enum": [
+            "tokenizer",
+            "attention",
+            "embedding",
+            "reasoning",
+            "micrograd",
+            "rlvr",
+            "kv_roofline",
+            "ai_margin",
+            "agent_eval",
+            "arkhesim",
+            "build_bench",
+            "debate_arena",
+            "seminar_studio"
+          ]
+        }
+      ]
+    },
+    "linked_classroom_mode": {
+      "type": "string",
+      "enum": [
+        "lesson",
+        "conundrum",
+        "case",
+        "paper",
+        "debate",
+        "simulation",
+        "custom_topic"
+      ]
+    },
+    "external_reading_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "license", "summary"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "pattern": "^https://[^\\s\"']+$" },
+        "license": { "const": "External-Link-Only" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 320 }
+      }
+    },
+    "catalog_course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "pillar_type",
+        "department_id",
+        "subtopic_zh",
+        "subtopic_en",
+        "title_zh",
+        "title_en",
+        "summary_zh",
+        "summary_en",
+        "age_tracks",
+        "difficulty",
+        "duration_minutes",
+        "prerequisites",
+        "learning_outcomes_zh",
+        "learning_outcomes_en",
+        "hands_on_task_zh",
+        "hands_on_task_en",
+        "verification_check_zh",
+        "verification_check_en",
+        "linked_lab_id",
+        "linked_classroom_mode",
+        "tags",
+        "open_source_ref",
+        "assignable_by_mentor",
+        "selectable_by_student"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{2}-[0-9]{3}$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{2}-[0-9]{3}$"
+        },
+        "pillar_type": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/pillar_type"
+        },
+        "department_id": {
+          "$ref": "#/$defs/department_id"
+        },
+        "subtopic_zh": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtopic_en": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title_zh": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title_en": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/title_en"
+        },
+        "summary_zh": { "type": "string", "minLength": 1, "maxLength": 420 },
+        "summary_en": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/summary_en"
+        },
+        "age_tracks": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/age_tracks"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "duration_minutes": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/duration_minutes"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "uniqueItems": true
+        },
+        "learning_outcomes_zh": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "learning_outcomes_en": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "hands_on_task_zh": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "hands_on_task_en": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "verification_check_zh": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "verification_check_en": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "linked_lab_id": {
+          "$ref": "#/$defs/linked_lab_id"
+        },
+        "linked_classroom_mode": {
+          "$ref": "#/$defs/linked_classroom_mode"
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+        },
+        "open_source_ref": {
+          "$ref": "https://yuandian.local/contracts/content/common.schema.json#/$defs/open_source_ref"
+        },
+        "external_further_reading": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/external_reading_item" }
+        },
+        "assignable_by_mentor": { "type": "boolean" },
+        "selectable_by_student": { "type": "boolean" },
+        "video_url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "source_type": { "type": "string", "enum": ["official", "community"] },
+        "author_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "author_name": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    }
+  }
+}

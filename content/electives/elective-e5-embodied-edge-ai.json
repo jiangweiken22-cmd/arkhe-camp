@@ -1,0 +1,222 @@
+{
+  "id": "elective-e5-embodied-edge-ai",
+  "code": "E5",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 5,
+  "prerequisites_zh": "具备 Python 基础与基本线性代数/命令行操作能力",
+  "prerequisites_en": [
+    "Python fluency and basic command-line / linear algebra comfort"
+  ],
+  "title_zh": "E5 具身智能、开源硬件与端侧离线 AI",
+  "title_en": "E5 Embodied AI, Open Hardware & On-Device Edge Inference",
+  "summary_zh": "把大模型带出云端进入物理世界：4-bit/GGUF/MLX 本地量化推理、离线隐私优先端侧代理、ROS2 基础与低成本开源机械臂仿真（LeRobot / Sim2Real）。",
+  "summary_en": "Bring models off the cloud into physical devices: 4-bit GGUF/MLX local quantization, privacy-first edge agents, ROS2 fundamentals, and open-source LeRobot simulation.",
+  "syllabus_units": [
+    {
+      "unit_id": "E5-U1",
+      "hours": 4,
+      "title_zh": "端侧量化（INT4/GGUF/MLX）与内存带宽实测",
+      "title_en": "Edge Quantization (INT4/GGUF/MLX) & Bandwidth Profiling",
+      "outcome_zh": "在本地电脑或开发板跑通 1.5B–8B 量化模型，实测不同量化位宽的延迟、功耗与准确率权衡。",
+      "outcome_en": "Deploy quantized 1.5B–8B models locally via llama.cpp or MLX, profiling tokens/sec, RAM, and quality trade-offs."
+    },
+    {
+      "unit_id": "E5-U2",
+      "hours": 4,
+      "title_zh": "离线隐私优先端侧智能体与传感器接入",
+      "title_en": "Offline Privacy-First Edge Agents & Sensor Loops",
+      "outcome_zh": "搭建零云端数据外传的本地语音/视觉触发控制流，完成断网可靠性压测。",
+      "outcome_en": "Wire local vision/sensor inputs to an offline quantized model passing zero-internet reliability tests."
+    },
+    {
+      "unit_id": "E5-U3",
+      "hours": 4,
+      "title_zh": "开源具身框架与仿真环境（LeRobot / Sim2Real）",
+      "title_en": "Open Embodied Robotics & Simulation (LeRobot / Sim2Real)",
+      "outcome_zh": "在开源仿真器里采集演示轨迹、训练基础模仿学习策略并评估抓放任务成功率。",
+      "outcome_en": "Collect teleop trajectories in simulation, train an imitation policy in LeRobot, and score grasp success."
+    },
+    {
+      "unit_id": "E5-U4",
+      "hours": 4,
+      "title_zh": "硬件 BOM 成本账本与物理安全急停边界",
+      "title_en": "Hardware BOM Economics & Physical Safety E-Stop Rules",
+      "outcome_zh": "核算传感器/算力板 BOM 成本，写入力矩限位、速度封顶与软件/硬件双重急停机制。",
+      "outcome_en": "Calculate BOM unit costs and enforce torque caps, velocity limits, and dual hardware/software E-stops."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "edge-offline-embodied-demo",
+      "title_zh": "断网可运行的端侧量化代理或 LeRobot 仿真控制演示",
+      "title_en": "Offline Quantized Edge Agent or LeRobot Simulation Policy",
+      "scope_zh": "提交 1 份可在本地 CPU/Apple Silicon 或单卡复现的量化基准脚本，外加 1 个带安全限位断言的端侧/仿真控制演示。",
+      "scope_en": "Ship a reproducible local quantization benchmark script plus an offline edge or LeRobot simulation controller with safety assertions.",
+      "verifiable_pass_criteria_zh": "完全断网状态下 20 题评测通过率 >=85%、内存占用符合硬件预算、安全限位单测 100% 通过。",
+      "verifiable_pass_criteria_en": ">=85% pass rate across 20 offline tasks within target RAM budget and 100% pass on safety-limit tests.",
+      "automated_check_command": "pytest tests/test_edge_safety_and_latency.py"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "datawhalechina/every-embodied",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/every-embodied",
+      "adaptation_note": "Verified CC BY 4.0 embodied AI curriculum covering ROS, LeRobot, VLA, and Sim2Real."
+    },
+    {
+      "source": "huggingface/lerobot",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/lerobot",
+      "adaptation_note": "Apache-2.0 pure-PyTorch robotics datasets, simulation envs, and VLA policies."
+    },
+    {
+      "source": "microsoft/edgeai-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/edgeai-for-beginners",
+      "adaptation_note": "MIT curriculum on edge quantization, constrained inference, and local agents."
+    },
+    {
+      "source": "ggml-org/llama.cpp",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "adaptation_note": "MIT local GGUF inference engine for edge benchmarking."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "Harvard CS249r MLSysBook Textbook (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/harvard-edge/cs249r_book",
+      "summary": "Harvard edge/MLSys book (books/ is CC BY-NC-ND; external link only).",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "哈佛边缘与系统教材外链（正文为 CC BY-NC-ND，严禁复制，仅 tinytorch/mlsysim 子目录为绿标）。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "硬件 BOM、模具开模摊销与备货现金流模型可直送 ArkheOS 做库存牛鞭与回款终审。",
+    "arkheos_hook_en": "Export hardware BOM, tooling amortization, and inventory cashflow models to ArkheOS.",
+    "arkhecoplay_hook_zh": "把 WebGPU/浏览器端 2D 机械臂仿真关卡发布到 ArkheCoplay 供大众在线交互试玩。",
+    "arkhecoplay_hook_en": "Publish browser-playable robotics simulation challenges on ArkheCoplay.",
+    "community_pr_track_zh": "实测开发板量化基准与低成本仿真脚本可向 community/tiny-labs/ 或上游 LeRobot 提 PR。",
+    "community_pr_track_en": "Submit edge benchmarks and simulation tasks to community/tiny-labs/ or upstream LeRobot."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E5",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E5 具身智能、开源硬件与端侧离线 AI",
+  "summary": "把大模型带出云端进入物理世界：4-bit/GGUF/MLX 本地量化推理、离线隐私优先端侧代理、ROS2 基础与低成本开源机械臂仿真（LeRobot / Sim2Real）。",
+  "prerequisites": [
+    "具备 Python 基础与基本线性代数/命令行操作能力"
+  ],
+  "prerequisites_summary_zh": "具备 Python 基础与基本线性代数/命令行操作能力",
+  "prerequisites_summary_en": "Python fluency and basic command-line / linear algebra comfort",
+  "modules": [
+    {
+      "unit_id": "E5-U1",
+      "hours": 4,
+      "title_zh": "端侧量化（INT4/GGUF/MLX）与内存带宽实测",
+      "title_en": "Edge Quantization (INT4/GGUF/MLX) & Bandwidth Profiling",
+      "outcome_zh": "在本地电脑或开发板跑通 1.5B–8B 量化模型，实测不同量化位宽的延迟、功耗与准确率权衡。",
+      "outcome_en": "Deploy quantized 1.5B–8B models locally via llama.cpp or MLX, profiling tokens/sec, RAM, and quality trade-offs."
+    },
+    {
+      "unit_id": "E5-U2",
+      "hours": 4,
+      "title_zh": "离线隐私优先端侧智能体与传感器接入",
+      "title_en": "Offline Privacy-First Edge Agents & Sensor Loops",
+      "outcome_zh": "搭建零云端数据外传的本地语音/视觉触发控制流，完成断网可靠性压测。",
+      "outcome_en": "Wire local vision/sensor inputs to an offline quantized model passing zero-internet reliability tests."
+    },
+    {
+      "unit_id": "E5-U3",
+      "hours": 4,
+      "title_zh": "开源具身框架与仿真环境（LeRobot / Sim2Real）",
+      "title_en": "Open Embodied Robotics & Simulation (LeRobot / Sim2Real)",
+      "outcome_zh": "在开源仿真器里采集演示轨迹、训练基础模仿学习策略并评估抓放任务成功率。",
+      "outcome_en": "Collect teleop trajectories in simulation, train an imitation policy in LeRobot, and score grasp success."
+    },
+    {
+      "unit_id": "E5-U4",
+      "hours": 4,
+      "title_zh": "硬件 BOM 成本账本与物理安全急停边界",
+      "title_en": "Hardware BOM Economics & Physical Safety E-Stop Rules",
+      "outcome_zh": "核算传感器/算力板 BOM 成本，写入力矩限位、速度封顶与软件/硬件双重急停机制。",
+      "outcome_en": "Calculate BOM unit costs and enforce torque caps, velocity limits, and dual hardware/software E-stops."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "edge-offline-embodied-demo",
+      "title_zh": "断网可运行的端侧量化代理或 LeRobot 仿真控制演示",
+      "title_en": "Offline Quantized Edge Agent or LeRobot Simulation Policy",
+      "scope_zh": "提交 1 份可在本地 CPU/Apple Silicon 或单卡复现的量化基准脚本，外加 1 个带安全限位断言的端侧/仿真控制演示。",
+      "scope_en": "Ship a reproducible local quantization benchmark script plus an offline edge or LeRobot simulation controller with safety assertions.",
+      "verifiable_pass_criteria_zh": "完全断网状态下 20 题评测通过率 >=85%、内存占用符合硬件预算、安全限位单测 100% 通过。",
+      "verifiable_pass_criteria_en": ">=85% pass rate across 20 offline tasks within target RAM budget and 100% pass on safety-limit tests.",
+      "automated_check_command": "pytest tests/test_edge_safety_and_latency.py"
+    }
+  ],
+  "ecosystem_export": "community",
+  "green_resources": [
+    {
+      "source": "datawhalechina/every-embodied",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/datawhalechina/every-embodied",
+      "adaptation_note": "Verified CC BY 4.0 embodied AI curriculum covering ROS, LeRobot, VLA, and Sim2Real."
+    },
+    {
+      "source": "huggingface/lerobot",
+      "license": "Apache-2.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/huggingface/lerobot",
+      "adaptation_note": "Apache-2.0 pure-PyTorch robotics datasets, simulation envs, and VLA policies."
+    },
+    {
+      "source": "microsoft/edgeai-for-beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/edgeai-for-beginners",
+      "adaptation_note": "MIT curriculum on edge quantization, constrained inference, and local agents."
+    },
+    {
+      "source": "ggml-org/llama.cpp",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "adaptation_note": "MIT local GGUF inference engine for edge benchmarking."
+    }
+  ]
+}

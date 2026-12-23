@@ -1,38 +1,41 @@
 # ArkheCamp (源点少年)
 
-> Open-source bilingual AI and entrepreneurship incubator workbench with 40 lessons, 4 browser AI labs, 26 fault-debugging ranges, 72-hour login-free QR validation receipts, and a PhD-led human mentor desk.
+> Open-source bilingual AI and business learning workbench with 1,060 official courses across 7 pillars and 12 departments, 9 zero-API deterministic browser AI labs, 28 debugging ranges, 4 ArkheSim market simulations, DeepTutor dual-loop tutoring, OpenMAIC 6-scene multi-agent classrooms, an open community hub, and a PhD-led human mentor desk.
 
-ArkheCamp helps learners understand AI fundamentals and business basics through hands-on project work, building and validating their own business project ideas. It combines online interactive labs and Socratic tutoring with a PhD-led human mentor team, primarily serving the hybrid Arkhe Youth Incubator Camp (ages 9-15) while supporting remote 18+ adults for remote AI teaching, overseas AI education, one-person company (OPC) coaching, and cross-border business consulting.
+ArkheCamp helps learners study AI fundamentals and business basics through hands-on project work, building and validating real business project ideas. The repository combines open-source software (MIT) and open bilingual curriculum content (CC-BY-4.0) with optional paid human business and AI mentors led by a PhD team. It primarily serves the hybrid Arkhe Youth Incubator Camp (ages 9-18) and also supports remote 18+ adults for remote AI teaching and practice, overseas AI education, one-person company (OPC) business coaching, and cross-border commercial consulting.
 
 ## Canonical Links
 
-- [GitHub Repository](https://github.com/jiangweiken22-cmd/arkhe-camp): Source code, 306 bilingual teaching assets, tests, and MIT license
-- [English README](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.md): Full product architecture, seeded demo accounts, and quick start
-- [Chinese README (简体中文)](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.zh-CN.md): Full Chinese documentation
-- [Bilingual Walkthrough Video Player](https://jiangweiken22-cmd.github.io/arkhe-camp/): Stream 1080p English (07:55) and Chinese (07:30) walkthroughs with chapters
-- [Release v1.0.0 Downloads](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0): Direct 1080p MP4 downloads
-- [MIT License](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/LICENSE): Permissive open-source license
+- [GitHub Repository](https://github.com/jiangweiken22-cmd/arkhe-camp): Full source code, 1,060 official courses, 306 workbench assets, tests, and MIT + CC-BY-4.0 dual-green license
+- [Interactive 1,060+ Course Atlas](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html): Zero-backend searchable bilingual catalog across 7 pillars, 12 departments, 4 tracks, 9 labs, and green licenses
+- [Markdown Curriculum Atlas](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/docs/CURRICULUM_MAP.md): Full 12x7 department matrix, module code ranges, flagship courses, and license ledger
+- [English README](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.md): Architecture, quick start, demo accounts, and system rules
+- [Chinese README (简体中文)](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/README.zh-CN.md): Full Simplified Chinese documentation
+- [Bilingual Walkthrough Video Player](https://jiangweiken22-cmd.github.io/arkhe-camp/): Stream 1080p English and Chinese product walkthroughs with chapters
+- [Third-Party License Firewall](https://github.com/jiangweiken22-cmd/arkhe-camp/blob/main/THIRD_PARTY_NOTICES.md): Verified permissive upstream attributions and external-link-only boundary
 
 ## Core Capabilities
 
-- **40 Bilingual Lessons & 306 Assets**: Track A (Ages 9-11, 12 lessons), Track B (Ages 12-15, 16 lessons), and Adult Builder Studio (18+, 12 lessons, birth years 1920-2025) with live EN/ZH switching.
-- **4 Browser AI Algorithm Labs & 26 Fault Ranges**: Interactive tokenization/temperature, self-attention spotlight, RAG chunking/refusal gates, diffusion denoising, 5-line spec offline Build Bench with Code X-Ray, and 26 open AI debugging ranges (28 on disk with 2 in mentor review).
-- **6-Station Business Validation**: Socratic tutor backed by 150 management and pedagogy citations (never writes assignments), 5-level skeptical interview simulator blocked from faking proof, 72-hour login-free mobile QR receipts (`/receipt/:token`), grounded 1-on-1 user twins, locked pre-test forecasts (`HTTP 409`), and 12-persona pricing sandbox.
-- **Collaboration & PhD Mentor Desk**: Excalidraw + Yjs whiteboard, 2-4 person WebRTC voice and screen share, automatic TTS disabled (`capabilities.tts: false`), claim-locked stuck queue visible only to mentors, and 264-case regression audit.
-- **Remote Adult Scenarios & Paid Mentors**: Open-source software is free under MIT; paid human business and AI mentors are available separately for consultations, messaging, calls, and meetings.
+- **1,060 Official Bilingual Courses (7 Pillars x 12 Departments x 4 Tracks)**: Core Required (`REQ`, 120), Knowledge Frontier (`KNW`, 220), Lab Practicum (`LAB`, 180), Electives (`ELV`, 180), Cross-Disciplinary (`EXT`, 140), Case Seminar (`SEM`, 120), and Structured Debate (`DEB`, 100) across Track A (9-11), Track B (12-15), Track C (16-18), and 18+ Adult/OPC.
+- **9 Zero-API Deterministic Browser AI Labs**: Tokenizer & Temperature, Self-Attention Spotlight, Embedding Galaxy & RAG Refusal, Reasoning & Diffusion, Micrograd Scalar Autograd DAG, SFT/DPO/GRPO Post-Training & RLVR, KV-Cache & Roofline, AI Unit Margin & Routing, and 20-Case Agent Eval & MCP Sandbox.
+- **28 Debugging Ranges & 4 ArkheSim Simulations**: 26 open AI fault-debugging ranges (28 on disk, 2 in mentor review) plus 4 multi-round complex-system simulations (Compute Bazaar Auction, Supply-Chain Bullwhip, Two-Sided Marketplace Liquidity, Startup Runway Crisis) and a 5-line spec offline Build Bench with Code X-Ray.
+- **DeepTutor Dual-Loop Adaptive Engine**: Clean-room TypeScript engine inspired by `HKUDS/DeepTutor` (`Apache-2.0`). Loop 1 runs anti-ghostwriting checks, 6-mode intent analysis, 26-concept prerequisite DAG mapping, and BM25/TF-IDF retrieval over 150 citations; Loop 2 runs specialized solving, adaptive quizzes, and CSP-validated micro-visualizers with Bayesian Knowledge Tracing (BKT) memory.
+- **OpenMAIC 6-Scene Multi-Agent Classroom**: Clean-room TypeScript state machine inspired by `THU-MAIC/OpenMAIC` (`MIT`). Three cast roles (PhD teacher, empiricist peer, skeptic peer) guide learners through Slide Board, Multi-Agent Dialogue, Stance/Quiz, Sandbox Experiment, Interactive Arena, and Synthesis Board with live hand-raising, steelman checks, and fallacy yellow cards.
+- **Upload Studio, Mentor Assignments & Open Community Hub**: Upload up to 120 MB MP4/WebM course videos with DCO and dual-green license readiness gates, assign courses per learner, self-enroll in electives, and collaborate via Datawhale-style Study Squads, daily public check-ins, Extra-Chapter PR proposals, and 4-line reproducible Q&A.
+- **6-Station Business Validation & PhD Mentor Desk**: 72-hour login-free mobile QR customer validation receipts (`/receipt/:token`) with anti-fake database rules, Excalidraw + Yjs whiteboard, 2-4 person WebRTC audio/screen share, automatic TTS disabled (`capabilities.tts: false`), and claim-locked Mentor Desk queue.
 
 ## Quick Start
 
 - Requires Node.js `22+`, Python `3.10+` (`jsonschema`), and PocketBase `0.40.6`, or Docker Compose.
-- Zero-API-key offline start: `./server/dev-up.sh` launches PocketBase (`:8090`), Tutor service (`:8787`), and Web UI (`:5173`) with all 21 collections, 306 assets, and demo accounts imported automatically.
+- Zero-API-key offline start: `./server/dev-up.sh` launches PocketBase (`:8090`), Tutor service (`:8787`), and Web UI (`:5173`) with all 21 collections, 1,060 catalog courses, 306 workbench assets, and seeded demo accounts ready immediately.
 
-## Related Arkhe Repositories
+## Related Arkhe Trilogy Repositories
 
-- [ArkheOS (源策)](https://github.com/jiangweiken22-cmd/arkhe-os): Local-first AI boardroom for pre-investment risk review and cashflow modeling
-- [ArkheCoplay (源创)](https://github.com/jiangweiken22-cmd/arkhe-coplay): Self-hosted web game & micro-app publishing, sandbox trial, and revenue split platform
+- [ArkheOS (源策)](https://github.com/jiangweiken22-cmd/arkhe-os): Local-first AI boardroom with 9 advisor seats, 5 code-enforced vetoes, and 12 synced 5-currency cashflow calculators for pre-investment decisions
+- [ArkheCoplay (源创)](https://github.com/jiangweiken22-cmd/arkhe-coplay): Self-hosted HTML5 web game and AI micro-app publishing platform where learners export ArkheCamp builds for 1.8s sandboxed trials, 60s bug bounties, crowdfunding, and 10000-bps revenue splits
 
 ## FAQ Highlights
 
-- **Anti-cheating & real validation**: Socratic tutor declines to write plans; database rules block simulated chat logs from being submitted as real buyer proof.
-- **Offline startup**: `./server/dev-up.sh` starts locally without LLM API keys and imports all demo accounts and 306 teaching assets.
-- **Software vs. human mentors**: Code and teaching assets are MIT-licensed; live PhD-led human business and AI mentor guidance is a separate paid service.
+- **Dual-Green License Policy**: Software and browser labs use `MIT`; original course content uses `CC-BY-4.0`. Non-commercial (`CC BY-NC*`), `GPL`/`AGPL`, and proprietary sources are isolated strictly as `External-Link-Only` reading references.
+- **Anti-Ghostwriting & Real Validation**: DeepTutor and the Socratic tutor refuse requests to write plans or assignments; database rules reject simulated interview logs as real customer proof.
+- **Open-Source Software vs. Paid Mentors**: The software and 1,060-course catalog are free to self-host; live consultations, calls, and meetings with PhD-led human business and AI mentors are separate paid services.

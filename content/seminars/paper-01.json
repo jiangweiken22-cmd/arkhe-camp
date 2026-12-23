@@ -1,0 +1,130 @@
+{
+  "id": "paper-01",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "paper_teardown",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 60,
+  "title_zh": "论文拆解：《Attention Is All You Need》（Transformer 架构原点）",
+  "title_en": "Paper Teardown: Attention Is All You Need (Transformer Architecture Origin)",
+  "paper_citation": "Vaswani et al. (2017), NeurIPS 2017",
+  "paper_year": 2017,
+  "arxiv_url": "https://arxiv.org/abs/1706.03762",
+  "summary_zh": "用三遍精读法拆解现代大模型的架构基石：为什么抛弃循环网络（RNN）、缩放点积除以根号 d_k 的数学必然性，以及多头注意力的并行红利。",
+  "summary_en": "Three-pass teardown of the modern LLM blueprint: replacing RNN sequential bottlenecks, why dividing by sqrt(d_k) prevents gradient vanishing, and multi-head parallelism.",
+  "core_hypothesis_zh": "完全用自注意力与位置编码替代循环与卷积层，可以在显著提升 GPU 并行训练吞吐的同时，更直接地捕捉长距离词元依赖关系。",
+  "core_hypothesis_en": "Replacing recurrence and convolutions entirely with self-attention and positional encodings unlocks massive GPU parallelism while capturing long-range dependencies in O(1) path length.",
+  "three_pass_checkpoints": {
+    "pass_1_birdseye": {
+      "focus_zh": "10 分钟通读摘要、图 1 编解码框架与表 1 路径长度对比。",
+      "focus_en": "10-minute skim of abstract, Figure 1 encoder-decoder diagram, and Table 1 path-length complexity.",
+      "checkpoint_zh": "用 3 句话说明：面对 1,000 字长句，RNN 和自注意力在“第 1 个字连到第 1,000 个字”上步数分别差多少？",
+      "checkpoint_en": "Explain in 3 sentences how path length between token 1 and token 1,000 differs in RNNs vs self-attention."
+    },
+    "pass_2_methods_and_math": {
+      "focus_zh": "精读第 3.2 节缩放点积公式、多头投影维度切分与因果掩码（Causal Mask）。",
+      "focus_en": "Close read of Section 3.2 scaled dot-product attention, multi-head projection splits, and causal masking.",
+      "checkpoint_zh": "手算验证：若 Q、K 向量各维服从均值为 0 方差为 1 的独立分布，点积方差是多少？不除以根号 d_k 时 Softmax 梯度为何趋零？",
+      "checkpoint_en": "Derive the variance of Q·K for unit-variance entries and show why omitting 1/sqrt(d_k) saturates Softmax gradients."
+    },
+    "pass_3_reconstruct_and_critique": {
+      "focus_zh": "对照 2025–2026 现代 Decoder-only 架构（RoPE、RMSNorm、Pre-Norm、GQA、SwiGLU）审视原论文的过时设计。",
+      "focus_en": "Audit which 2017 design choices changed in 2025–2026 LLMs (Pre-Norm, RMSNorm, RoPE, GQA, SwiGLU).",
+      "checkpoint_zh": "指出原论文 Post-Norm 残差与正弦位置编码在百亿参数训练和长上下文外推时的两处短板。",
+      "checkpoint_en": "Identify two limitations of 2017 Post-Norm and sinusoidal embeddings at multi-billion scale and long contexts."
+    }
+  },
+  "ablation_audit_questions": [
+    {
+      "id": "p01-a1",
+      "question_zh": "表 3 中多头数量从 8 头增到 32 头时 BLEU 反而下降，说明单头维度压缩到什么边界会损失表达力？",
+      "question_en": "In Table 3, increasing heads from 8 to 32 lowers BLEU. What bottleneck appears when per-head dimension shrinks too far?",
+      "what_to_check_zh": "核查表 3 (A) 行 d_k = 16 时的低秩注意力瓶颈。",
+      "what_to_check_en": "Inspect Table 3 row (A) low-rank head bottleneck at d_k = 16."
+    },
+    {
+      "id": "p01-a2",
+      "question_zh": "自注意力在序列长度 n 上的显存和计算是 O(n^2)，当上下文拉长到 128K 时，当年论文的哪一项假设直接失效？",
+      "question_en": "Self-attention scales O(n^2) in sequence length n. Which Table 1 claim flips once context hits 128K tokens?",
+      "what_to_check_zh": "比较 n < d（2017 年机器翻译）与 n >> d（2026 年长文档 Agent）的计算主导项切换。",
+      "what_to_check_en": "Compare n < d (2017 translation) against n >> d (2026 long-context agents)."
+    },
+    {
+      "id": "p01-a3",
+      "question_zh": "为什么原论文采用 Encoder-Decoder 翻译结构，而今天主流通用大模型大多收敛到纯 Decoder-only？",
+      "question_en": "Why did 2017 use Encoder-Decoder while modern foundation models mostly converged on Decoder-only?",
+      "what_to_check_zh": "结合统一自回归预训练、KV Cache 复用与提示工程泛化分析。",
+      "what_to_check_en": "Analyze unified autoregressive pretraining, prefix KV caching, and zero-shot prompting."
+    }
+  ],
+  "consumer_gpu_and_opc_adaptation": {
+    "single_gpu_repro_zh": "用纯 PyTorch 在单张消费级 GPU 或笔记本上参照 karpathy/nanoGPT 写通约 250 行因果多头自注意力，升级替换为 RoPE + RMSNorm + SwiGLU，在莎士比亚或 TinyStories 数据上 15 分钟跑通 loss 下降曲线。",
+    "single_gpu_repro_en": "Implement a ~250-line PyTorch causal Transformer following karpathy/nanoGPT on one consumer GPU, upgrading to RoPE + RMSNorm + SwiGLU and reproducing clean loss decay on TinyStories in 15 minutes.",
+    "opc_product_takeaway_zh": "看懂 O(n^2) 注意力与 KV Cache 后，你就会明白为何在业务 Agent 里无脑塞入 50 页原始日志既拖慢首字延迟又成倍烧钱，从而主动设计上下文压缩与前缀缓存。",
+    "opc_product_takeaway_en": "Understanding O(n^2) attention and KV cache explains immediately why stuffing 50 raw pages into an agent slows TTFT and inflates API bills, driving disciplined context compaction and prefix caching."
+  },
+  "green_companion_repos": [
+    {
+      "source": "karpathy/nanoGPT",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/karpathy/nanoGPT",
+      "adaptation_note": "Reference minimal PyTorch Transformer implementation for hands-on reproduction."
+    },
+    {
+      "source": "stanford-cs336/assignment1-basics",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/stanford-cs336/assignment1-basics",
+      "adaptation_note": "MIT-licensed unit tests and modern Transformer architecture spec."
+    }
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Paper Teardown Journal Club",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original 3-pass reading guide, ablation audit questions, and single-GPU/OPC adaptation notes; primary paper linked externally."
+  },
+  "external_further_reading": [
+    {
+      "source": "Attention Is All You Need (arXiv:1706.03762)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "summary": "Original 2017 paper introducing the Transformer and multi-head self-attention.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "2017 年提出 Transformer 与多头自注意力的原始论文外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "论文拆解：《Attention Is All You Need》（Transformer 架构原点）",
+  "summary": "用三遍精读法拆解现代大模型的架构基石：为什么抛弃循环网络（RNN）、缩放点积除以根号 d_k 的数学必然性，以及多头注意力的并行红利。",
+  "seminar_format": "paper_roundtable",
+  "paper_ref": {
+    "citation": "Vaswani et al. (2017), NeurIPS 2017",
+    "year": 2017,
+    "arxiv_url": "https://arxiv.org/abs/1706.03762"
+  },
+  "socratic_questions": [
+    "表 3 中多头数量从 8 头增到 32 头时 BLEU 反而下降，说明单头维度压缩到什么边界会损失表达力？",
+    "自注意力在序列长度 n 上的显存和计算是 O(n^2)，当上下文拉长到 128K 时，当年论文的哪一项假设直接失效？",
+    "为什么原论文采用 Encoder-Decoder 翻译结构，而今天主流通用大模型大多收敛到纯 Decoder-only？"
+  ],
+  "socratic_questions_en": [
+    "In Table 3, increasing heads from 8 to 32 lowers BLEU. What bottleneck appears when per-head dimension shrinks too far?",
+    "Self-attention scales O(n^2) in sequence length n. Which Table 1 claim flips once context hits 128K tokens?",
+    "Why did 2017 use Encoder-Decoder while modern foundation models mostly converged on Decoder-only?"
+  ]
+}

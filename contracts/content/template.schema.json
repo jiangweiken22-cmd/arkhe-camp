@@ -47,6 +47,7 @@
     "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
     "duration_minutes": { "$ref": "common.schema.json#/$defs/duration_minutes" },
     "age_tracks": { "$ref": "common.schema.json#/$defs/age_tracks" },
+    "pillar_type": { "$ref": "common.schema.json#/$defs/pillar_type" },
     "title_en": { "$ref": "common.schema.json#/$defs/title_en" },
     "summary_en": { "$ref": "common.schema.json#/$defs/summary_en" },
     "intro_en": { "type": "string", "minLength": 1, "maxLength": 240 },

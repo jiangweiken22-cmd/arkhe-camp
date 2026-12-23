@@ -1,0 +1,415 @@
+{
+  "id": "sim-03-marketplace-liquidity",
+  "type": "simulation",
+  "pillar_type": "cross_disciplinary",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "player_count": "2-4",
+  "duration_minutes": 45,
+  "title_zh": "ArkheSim 03：双边平台冷启动（补贴陷阱与流动性拐点）",
+  "title_en": "ArkheSim 03: Two-Sided Marketplace Liquidity (Subsidy Trap & Tipping Point)",
+  "summary_zh": "2–4 支双边平台团队（如校园技能交换/AI 工具集市）争夺有限的买家与卖家，平衡抽佣率、双边补贴与撮合流动性阈值，避免陷入停补即死的虚假繁荣。",
+  "summary_en": "2 to 4 marketplace operators compete for limited buyers and creators, balancing take rates, subsidies, and match liquidity thresholds without falling into a subsidy-addicted dead zone.",
+  "briefing_zh": "每支团队手握 2,000 点营销资金运营一家双边撮合平台（类似作品试玩或本地服务集市），共 8 轮。每轮你需要决定：① 投向吸引买家还是吸引卖家的预算；② 平台抽佣比例（0%–25%）；③ 是否给首单发补贴券。核心考核第 8 轮结束时的“无补贴有机 GMV 与平台净现金余额”。第 1 局故意隐藏 2 条流动性阈值与多栖流失规则。",
+  "briefing_en": "Each team starts with 2,000 growth credits operating a two-sided marketplace across 8 rounds. Each turn you set buyer vs supply acquisition budget, platform take rate (0% to 25%), and transaction subsidy coupons. Victory is scored on unsubsidized organic GMV plus remaining cash at Round 8. Two liquidity-threshold and multi-homing mechanics remain hidden during Game 1.",
+  "parameters": [
+    {
+      "key": "starting_budget",
+      "label_zh": "启动增长预算",
+      "label_en": "Starting Growth Budget",
+      "default_value": 2000,
+      "min": 1000,
+      "max": 5000,
+      "unit": "credits",
+      "description_zh": "可用于拉新买家、拉新供给与发放补贴的总现金。",
+      "description_en": "Total capital available for buyer growth, supply growth, and subsidies."
+    },
+    {
+      "key": "avg_order_value",
+      "label_zh": "平均单笔成交额",
+      "label_en": "Average Order Value (AOV)",
+      "default_value": 50,
+      "min": 20,
+      "max": 120,
+      "unit": "credits",
+      "description_zh": "平台每撮合成功 1 单产生的交易流水（GMV）。",
+      "description_en": "Gross Merchandise Value generated per successful match."
+    },
+    {
+      "key": "total_rounds",
+      "label_zh": "总经营轮数",
+      "label_en": "Operating Rounds",
+      "default_value": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "rounds",
+      "description_zh": "每局连续推进周期。",
+      "description_en": "Number of sequential market turns."
+    },
+    {
+      "key": "market_pool_buyers",
+      "label_zh": "城市总潜在买家池",
+      "label_en": "Total Addressable Buyer Pool",
+      "default_value": 400,
+      "min": 200,
+      "max": 800,
+      "unit": "users",
+      "description_zh": "所有竞争平台共同争夺的有限买家总数。",
+      "description_en": "Shared finite pool of prospective buyers across competing platforms."
+    },
+    {
+      "key": "market_pool_sellers",
+      "label_zh": "城市总潜在供给池",
+      "label_en": "Total Addressable Supply Pool",
+      "default_value": 100,
+      "min": 50,
+      "max": 250,
+      "unit": "sellers",
+      "description_zh": "稀缺的优质创作者/服务供给总数。",
+      "description_en": "Scarce pool of quality creators or service providers."
+    }
+  ],
+  "rounds": [
+    {
+      "phase": "game_1_blind_play",
+      "title_zh": "第 1 局：信息留白限时博弈（隐藏 2 条系统规则）",
+      "title_en": "Game 1: Timed Play With 2 Hidden Rules",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "spend_buyers",
+          "label_zh": "买家获客预算",
+          "label_en": "Buyer Acquisition Spend",
+          "input_type": "integer",
+          "range": [
+            0,
+            800
+          ],
+          "cost_formula": "cash -= spend_buyers"
+        },
+        {
+          "action_id": "spend_sellers",
+          "label_zh": "优质供给招募预算",
+          "label_en": "Quality Supply Spend",
+          "input_type": "integer",
+          "range": [
+            0,
+            800
+          ],
+          "cost_formula": "cash -= spend_sellers"
+        },
+        {
+          "action_id": "set_take_rate",
+          "label_zh": "设定平台抽佣比例 (%)",
+          "label_en": "Set Platform Take Rate (%)",
+          "input_type": "integer",
+          "range": [
+            0,
+            25
+          ],
+          "cost_formula": "revenue = GMV * take_rate / 100"
+        },
+        {
+          "action_id": "set_subsidy",
+          "label_zh": "单笔交易补贴金额",
+          "label_en": "Per-Order Subsidy Coupon",
+          "input_type": "integer",
+          "range": [
+            0,
+            20
+          ],
+          "cost_formula": "cash -= matched_orders * subsidy"
+        }
+      ]
+    },
+    {
+      "phase": "socratic_debrief_and_reveal",
+      "title_zh": "苏格拉底复盘与隐藏规则揭晓",
+      "title_en": "Socratic Debrief & Hidden-Rule Reveal",
+      "round_seconds": 900,
+      "actions": []
+    },
+    {
+      "phase": "game_2_strategy_replay",
+      "title_zh": "第 2 局：全规则公开策略重赛",
+      "title_en": "Game 2: Full-Rule Strategy Replay",
+      "round_seconds": 90,
+      "actions": [
+        {
+          "action_id": "spend_buyers",
+          "label_zh": "买家获客预算",
+          "label_en": "Buyer Acquisition Spend",
+          "input_type": "integer",
+          "range": [
+            0,
+            800
+          ],
+          "cost_formula": "cash -= spend_buyers"
+        },
+        {
+          "action_id": "spend_sellers",
+          "label_zh": "优质供给招募预算",
+          "label_en": "Quality Supply Spend",
+          "input_type": "integer",
+          "range": [
+            0,
+            800
+          ],
+          "cost_formula": "cash -= spend_sellers"
+        },
+        {
+          "action_id": "set_take_rate",
+          "label_zh": "设定平台抽佣比例 (%)",
+          "label_en": "Set Platform Take Rate (%)",
+          "input_type": "integer",
+          "range": [
+            0,
+            25
+          ],
+          "cost_formula": "revenue = GMV * take_rate / 100"
+        },
+        {
+          "action_id": "set_subsidy",
+          "label_zh": "单笔交易补贴金额",
+          "label_en": "Per-Order Subsidy Coupon",
+          "input_type": "integer",
+          "range": [
+            0,
+            20
+          ],
+          "cost_formula": "cash -= matched_orders * subsidy"
+        }
+      ]
+    }
+  ],
+  "outcome_formulas": {
+    "match_rate": "match_rate = min(0.92, (active_sellers / 35)^1.4 * (1 - max(0, take_rate - 15) * 0.025))",
+    "matched_orders": "orders_t = floor(active_buyers * match_rate * (1 + subsidy * 0.03))",
+    "round_gmv": "gmv_t = orders_t * avg_order_value",
+    "net_platform_revenue": "net_rev_t = gmv_t * (take_rate / 100) - orders_t * subsidy",
+    "organic_retention_buyers": "retained_buyers = floor(active_buyers * (match_rate >= 0.45 ? 0.82 : 0.30))",
+    "final_score": "score = cash_final + 0.5 * unsubsidized_gmv_round_8"
+  },
+  "hidden_rules": [
+    "隐藏规则 1：45% 撮合流动性悬崖（单边补贴死循环） (if match_rate < 0.45 then buyer_retention = 0.30 else buyer_retention = 0.82)",
+    "隐藏规则 2：补贴羊毛客退潮惩罚与 18% 跳单抽佣上限 (if subsidy > 10 then next_round_organic_retention -= 0.25; if take_rate > 18 then sellers_bypass_rate += 0.35)"
+  ],
+  "socratic_debrief_questions": [
+    {
+      "zh": "第 1 局里，哪支队伍前期砸钱拉了最多买家，却在第 4 轮突然全军覆没？问题卡在“鸡还是蛋”哪一边？",
+      "en": "Which team bought the most buyers early yet collapsed by Round 4? Which side of the chicken-and-egg loop was the true bottleneck?"
+    },
+    {
+      "zh": "为什么把抽佣率从 15% 提高到 22%，表面看每单多赚 7%，最终平台总收入反而暴跌？",
+      "en": "Why did hiking the take rate from 15% to 22% shrink total revenue despite higher per-order commission?"
+    },
+    {
+      "zh": "在 ArkheCoplay 试玩平台或本地生活集市冷启动时，你应该先补贴“稀缺供给”还是先砸“全网买家广告”？",
+      "en": "When bootstrapping ArkheCoplay or a local marketplace, should early capital subsidize scarce quality supply or broad buyer ads?"
+    },
+    {
+      "zh": "怎么区分“买来的补贴假 GMV”和“停补后依然复购的真网络效应”？",
+      "en": "How do you separate subsidized fake GMV from durable organic network effects?"
+    }
+  ],
+  "replay_challenge_zh": "第 2 局重赛任务：前 3 轮集中预算锁定稀缺供给跨过 45% 流动性拐点，严控抽佣在 12%–16% 区间且零暴力补贴，在第 8 轮实现正向有机现金流。",
+  "replay_challenge_en": "Game 2 Replay Challenge: concentrate Rounds 1 to 3 on scarce supply past the 45% liquidity cliff, hold take rate at 12%–16% without heavy coupons, and achieve positive organic cashflow by Round 8.",
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheSim Complex-Systems Lab",
+    "license": "MIT",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original MIT-licensed complex-systems micro-simulation parameters, formulas, and debrief questions."
+  },
+  "external_further_reading": [
+    {
+      "source": "Synthesis Complex-Systems Pedagogy Reference",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.synthesis.com/tutor",
+      "summary": "Proprietary simulation loop reference; all ArkheSim rules, math, and debriefs are 100% original MIT.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有模拟教学法参考，仅借鉴未知规则、限时博弈、苏格拉底复盘与重赛闭环，全部机制为 MIT 原创。"
+    },
+    {
+      "source": "CORE Econ: The Economy 2.0 (External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://books.core-econ.org/the-economy/index.html",
+      "summary": "CC BY-NC-ND modern economics text on strategic games and equilibrium; external reading only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "CC BY-NC-ND 现代经济学线上读本，涵盖博弈互动与市场均衡，严禁复制仅作外链。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "ArkheSim 03：双边平台冷启动（补贴陷阱与流动性拐点）",
+  "summary": "2–4 支双边平台团队（如校园技能交换/AI 工具集市）争夺有限的买家与卖家，平衡抽佣率、双边补贴与撮合流动性阈值，避免陷入停补即死的虚假繁荣。",
+  "practice_only": true,
+  "min_players": 2,
+  "max_players": 4,
+  "hidden_rule_specs": [
+    {
+      "rule_id": "HR-03A",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 1：45% 撮合流动性悬崖（单边补贴死循环）",
+      "title_en": "Hidden Rule 1: The 45% Match-Liquidity Cliff",
+      "mechanic_formula": "if match_rate < 0.45 then buyer_retention = 0.30 else buyer_retention = 0.82",
+      "real_world_lesson_zh": "在优质供给未跨过 35 家门槛（撮合率 45%）前，猛砸钱买买家只会导致 70% 的新买家扑空后永久流失；先在单一窄分类把供给密度堆过拐点，再放量拉买家才不会漏水。",
+      "real_world_lesson_en": "Buying buyers before supply reaches ~35 sellers (45% match rate) loses 70% of newcomers immediately. Constrain to one tight category until liquidity crosses the tipping point."
+    },
+    {
+      "rule_id": "HR-03B",
+      "revealed_at_phase": "post_game_1_debrief",
+      "title_zh": "隐藏规则 2：补贴羊毛客退潮惩罚与 18% 跳单抽佣上限",
+      "title_en": "Hidden Rule 2: Subsidy-Hunter Churn & 18% Disintermediation Ceiling",
+      "mechanic_formula": "if subsidy > 10 then next_round_organic_retention -= 0.25; if take_rate > 18 then sellers_bypass_rate += 0.35",
+      "real_world_lesson_zh": "高额现金补贴吸引来的用户留存极差（停补立刻掉 25% 留存），而抽佣超过 18% 会促使买卖双方私下加微信跳单绕开平台。",
+      "real_world_lesson_en": "Heavy coupons recruit mercenary buyers who vanish once subsidies stop, while take rates above 18% drive off-platform bypass."
+    }
+  ],
+  "hidden_rules_en": [
+    "Hidden Rule 1: The 45% Match-Liquidity Cliff (if match_rate < 0.45 then buyer_retention = 0.30 else buyer_retention = 0.82)",
+    "Hidden Rule 2: Subsidy-Hunter Churn & 18% Disintermediation Ceiling (if subsidy > 10 then next_round_organic_retention -= 0.25; if take_rate > 18 then sellers_bypass_rate += 0.35)"
+  ],
+  "visible_rules": [
+    "启动增长预算: default=2000 credits (1000..5000)",
+    "平均单笔成交额: default=50 credits (20..120)",
+    "总经营轮数: default=8 rounds (6..12)",
+    "城市总潜在买家池: default=400 users (200..800)",
+    "城市总潜在供给池: default=100 sellers (50..250)"
+  ],
+  "visible_rules_en": [
+    "Starting Growth Budget: default=2000 credits (1000..5000)",
+    "Average Order Value (AOV): default=50 credits (20..120)",
+    "Operating Rounds: default=8 rounds (6..12)",
+    "Total Addressable Buyer Pool: default=400 users (200..800)",
+    "Total Addressable Supply Pool: default=100 sellers (50..250)"
+  ],
+  "round_config": {
+    "round_seconds": 90,
+    "actions": [
+      {
+        "action_id": "spend_buyers",
+        "label_zh": "买家获客预算",
+        "label_en": "Buyer Acquisition Spend",
+        "input_type": "integer",
+        "range": [
+          0,
+          800
+        ],
+        "cost_formula": "cash -= spend_buyers"
+      },
+      {
+        "action_id": "spend_sellers",
+        "label_zh": "优质供给招募预算",
+        "label_en": "Quality Supply Spend",
+        "input_type": "integer",
+        "range": [
+          0,
+          800
+        ],
+        "cost_formula": "cash -= spend_sellers"
+      },
+      {
+        "action_id": "set_take_rate",
+        "label_zh": "设定平台抽佣比例 (%)",
+        "label_en": "Set Platform Take Rate (%)",
+        "input_type": "integer",
+        "range": [
+          0,
+          25
+        ],
+        "cost_formula": "revenue = GMV * take_rate / 100"
+      },
+      {
+        "action_id": "set_subsidy",
+        "label_zh": "单笔交易补贴金额",
+        "label_en": "Per-Order Subsidy Coupon",
+        "input_type": "integer",
+        "range": [
+          0,
+          20
+        ],
+        "cost_formula": "cash -= matched_orders * subsidy"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "key": "starting_budget",
+      "label_zh": "启动增长预算",
+      "label_en": "Starting Growth Budget",
+      "default_value": 2000,
+      "min": 1000,
+      "max": 5000,
+      "unit": "credits",
+      "description_zh": "可用于拉新买家、拉新供给与发放补贴的总现金。",
+      "description_en": "Total capital available for buyer growth, supply growth, and subsidies."
+    },
+    {
+      "key": "avg_order_value",
+      "label_zh": "平均单笔成交额",
+      "label_en": "Average Order Value (AOV)",
+      "default_value": 50,
+      "min": 20,
+      "max": 120,
+      "unit": "credits",
+      "description_zh": "平台每撮合成功 1 单产生的交易流水（GMV）。",
+      "description_en": "Gross Merchandise Value generated per successful match."
+    },
+    {
+      "key": "total_rounds",
+      "label_zh": "总经营轮数",
+      "label_en": "Operating Rounds",
+      "default_value": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "rounds",
+      "description_zh": "每局连续推进周期。",
+      "description_en": "Number of sequential market turns."
+    },
+    {
+      "key": "market_pool_buyers",
+      "label_zh": "城市总潜在买家池",
+      "label_en": "Total Addressable Buyer Pool",
+      "default_value": 400,
+      "min": 200,
+      "max": 800,
+      "unit": "users",
+      "description_zh": "所有竞争平台共同争夺的有限买家总数。",
+      "description_en": "Shared finite pool of prospective buyers across competing platforms."
+    },
+    {
+      "key": "market_pool_sellers",
+      "label_zh": "城市总潜在供给池",
+      "label_en": "Total Addressable Supply Pool",
+      "default_value": 100,
+      "min": 50,
+      "max": 250,
+      "unit": "sellers",
+      "description_zh": "稀缺的优质创作者/服务供给总数。",
+      "description_en": "Scarce pool of quality creators or service providers."
+    }
+  ],
+  "debrief_questions": [
+    "第 1 局里，哪支队伍前期砸钱拉了最多买家，却在第 4 轮突然全军覆没？问题卡在“鸡还是蛋”哪一边？",
+    "为什么把抽佣率从 15% 提高到 22%，表面看每单多赚 7%，最终平台总收入反而暴跌？",
+    "在 ArkheCoplay 试玩平台或本地生活集市冷启动时，你应该先补贴“稀缺供给”还是先砸“全网买家广告”？",
+    "怎么区分“买来的补贴假 GMV”和“停补后依然复购的真网络效应”？"
+  ],
+  "debrief_questions_en": [
+    "Which team bought the most buyers early yet collapsed by Round 4? Which side of the chicken-and-egg loop was the true bottleneck?",
+    "Why did hiking the take rate from 15% to 22% shrink total revenue despite higher per-order commission?",
+    "When bootstrapping ArkheCoplay or a local marketplace, should early capital subsidize scarce quality supply or broad buyer ads?",
+    "How do you separate subsidized fake GMV from durable organic network effects?"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-12",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "recommended_formats": [
+    "red_team_ic",
+    "lincoln_douglas"
+  ],
+  "title_zh": "商业决策中的代码级硬否决门禁：保护创业者还是扼杀非线性机会？",
+  "title_en": "Code-Level Hard-Veto Decision Gates: Protecting Founders or Killing Nonlinear Opportunities?",
+  "motion_zh": "本方主张：在创业与投资前夕引入不可绕过的代码级硬否决门禁（现金流谷底、合规红线与真实陌生证据门禁），长期净收益显著大于其错杀非线性机会的代价。",
+  "motion_en": "This House believes non-bypassable hard-veto decision gates (cash trough, legal compliance, and real stranger evidence) produce higher long-term founder survival and returns than intuition-driven overrides.",
+  "context_zh": "直接呼应 ArkheOS 九席顾问与 5 条代码硬否决治理架构，检验规则约束与企业家直觉突破之间的哲学与工程张力。",
+  "context_en": "Directly mirrors ArkheOS's 5 code-enforced hard vetoes, testing rule-based risk discipline against intuitive founder breakthroughs.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "人类在投入情绪后极度容易陷入确认偏误与沉没成本，代码级硬否决把事前清醒写好的止损底线锁死，防止一次致命踩雷（断流或违法）清零多年积累。",
+      "en": "Once emotionally invested, founders succumb to confirmation bias and sunk costs; pre-committed hard vetoes prevent a single legal or cash-out blowup from erasing years of work."
+    },
+    {
+      "zh": "硬否决拦截的只是“不可逆生存红线”（无真证据、非法合规、无安全垫现金断裂），并未禁止在可承受亏损额度内做大胆非线性实验。",
+      "en": "Hard vetoes block irreversible ruin (illegal data use, zero stranger evidence, fatal cash ruin) while allowing bold nonlinear bets inside affordable loss."
+    },
+    {
+      "zh": "像航空起飞前检查单与软件 CI 门禁一样，刚性底线恰恰释放了团队在安全区内高速冲刺的信心。",
+      "en": "Like aviation pre-flight checklists and CI test gates, rigid safety floors unlock faster execution inside safe bounds."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "历史上许多改变行业的非线性突破（早期搜索、重度研发平台或全新交互范式）在头 6 个月都无法通过保守财务或短期现金流硬门禁。",
+      "en": "Many category-defining breakthroughs fail conservative Month-6 cashflow checks early on."
+    },
+    {
+      "zh": "当规则由静态代码写死后，创始人可能把精力花在“凑齐达标数字过门禁”（指标异化），而非诚实面对真正的不确定性。",
+      "en": "Static code gates invite Goodhart's Law gaming, checking boxes to clear the script rather than wrestling with real uncertainty."
+    },
+    {
+      "zh": "极少数拥有一线反共识洞见的创始人，其核心价值正是敢于在所有保守委员会投反对票时坚持验证，硬否决可能把系统收敛成平庸安全牌。",
+      "en": "Non-consensus founder insights often look irrational to conservative committees; rigid vetoes risk filtering portfolios down to safe mediocrity."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“锁死不可逆破产红线”或“保守门禁过滤掉反共识大机会”的最强逻辑。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either preventing irreversible ruin or static gates filtering out non-consensus breakthroughs.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果在硬否决机制之外允许“显式记录破例理由 + 把赌注严格锁在可承受亏损（如 5% 资金/2 周时间）”的沙盒通道，正反两方的矛盾是不是就被化解了？",
+      "question_en": "If hard vetoes apply to full-scale bets while allowing an explicit affordable-loss sandbox (max 5% cash / 2 weeks), does that resolve the core tension?",
+      "weak_answer_trap_zh": "死守极端立场拒绝讨论“全量投入门禁 vs 小额沙盒试验”的分级治理。",
+      "weak_answer_trap_en": "Refusing to distinguish full-scale irreversible commitments from bounded low-cost experiments."
+    },
+    {
+      "question_zh": "反方举例某硅谷巨头当年无视保守审查成功了，但同一时期无视现金流和合规红线倒闭的 95% 创业者数据在哪里？",
+      "question_en": "When citing one famous founder who ignored conservative checks, where is the denominator of the 95% who blew up by ignoring cashflow and compliance?",
+      "weak_answer_trap_zh": "陷入典型幸存者偏差，拿万中无一的传奇给普通创业者做默认风控模板。",
+      "weak_answer_trap_en": "Falling into survivorship bias by generalizing 1-in-10,000 outliers into default operating risk rules."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-08",
+    "YC-12",
+    "YC-02"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "商业决策中的代码级硬否决门禁：保护创业者还是扼杀非线性机会？",
+  "debate_subtype": "motion",
+  "debate_format": "red_team_ic",
+  "summary": "直接呼应 ArkheOS 九席顾问与 5 条代码硬否决治理架构，检验规则约束与企业家直觉突破之间的哲学与工程张力。",
+  "summary_zh": "直接呼应 ArkheOS 九席顾问与 5 条代码硬否决治理架构，检验规则约束与企业家直觉突破之间的哲学与工程张力。",
+  "summary_en": "Directly mirrors ArkheOS's 5 code-enforced hard vetoes, testing rule-based risk discipline against intuitive founder breakthroughs.",
+  "motion": "本方主张：在创业与投资前夕引入不可绕过的代码级硬否决门禁（现金流谷底、合规红线与真实陌生证据门禁），长期净收益显著大于其错杀非线性机会的代价。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“锁死不可逆破产红线”或“保守门禁过滤掉反共识大机会”的最强逻辑。",
+    "prompt_en": "Spend 30 seconds steelmanning either preventing irreversible ruin or static gates filtering out non-consensus breakthroughs."
+  }
+}

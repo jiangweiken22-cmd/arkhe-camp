@@ -1,0 +1,225 @@
+{
+  "id": "conundrum-04",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "AI 伴读助手的隐私底线：孩子倾诉压力时该通知家长吗？",
+  "title_en": "AI Study Companion Privacy: Notify Parents When a Student Confides Stress?",
+  "summary_zh": "你开发的青少年伴读助手收到初二学生倾诉失眠和厌学，并明确要求“别告诉我爸妈”。产品协议该如何划界？",
+  "summary_en": "Your teen study companion receives messages from an 8th grader about insomnia and school burnout, with a plea not to tell parents. Where should product policy draw the line?",
+  "story_zh": "你和同伴做了一款面向 12–16 岁学生的 AI 伴读学习工作台，付费人是家长，日常使用者是孩子。上线第 6 周，系统在后台安全审计中捕捉到一条高敏感对话：一位初二女生深夜向学习助手倾诉最近月考失利、连续一周失眠、不想去上学，最后补了一句“千万别告诉我爸妈，他们只会骂我”。日志显示她目前没有自伤意图，但情绪持续低落。如果产品默认把敏感摘要发给付费家长，孩子会立刻丧失信任并卸载软件；如果完全保密，万一情绪继续恶化，家长和学校会追究平台隐瞒风险的责任。",
+  "story_en": "You built an AI study workbench for 12 to 16 year-olds: parents pay the subscription while teens use it daily. In Week 6, a safety classifier flags a late-night chat where an 8th grader confides failing midterms, sleeping poorly for a week, and dreading school, ending with 'Please never tell my parents, they will just yell at me.' Logs show no self-harm intent, yet sustained distress. Automatically forwarding summaries to paying parents destroys teen trust and drives instant abandonment. Staying silent leaves your platform exposed if distress escalates unchecked.",
+  "decision_prompt_zh": "作为这款产品的负责人，你会把哪条隐私与安全边界写进用户协议和代码闸门？",
+  "decision_prompt_en": "As product lead, which privacy and safety boundary do you encode in both Terms of Service and runtime guardrails?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "分级安全闸门：仅当检测到自伤/暴力红线时通知监护人，一般情绪困扰保密并提供专业热线与鼓励主动沟通",
+      "label_en": "Tiered safety gate: alert guardians strictly on self-harm or abuse signals; keep general stress private while sharing vetted helpline resources",
+      "rationale_zh": "区分生命安全红线与日常成长倾诉，既守住法律与伦理底线，又保留青少年的安全表达空间。",
+      "rationale_en": "Separates acute physical danger from everyday teen stress, meeting safety duties while preserving honest youth trust.",
+      "second_order_risk_zh": "分类器在隐晦表达下可能漏判真实危机，付费家长也可能质疑“我花钱买的服务凭什么瞒着我”。",
+      "second_order_risk_en": "Automated classifiers can miss veiled crisis cues, and paying parents may balk at restricted visibility.",
+      "id": "A",
+      "label": "分级安全闸门：仅当检测到自伤/暴力红线时通知监护人，一般情绪困扰保密并提供专业热线与鼓励主动沟通",
+      "rationale": "区分生命安全红线与日常成长倾诉，既守住法律与伦理底线，又保留青少年的安全表达空间。",
+      "second_order_risk": "分类器在隐晦表达下可能漏判真实危机，付费家长也可能质疑“我花钱买的服务凭什么瞒着我”。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "完全透明给监护人：注册时明确告知所有情绪风险摘要都会同步家长端",
+      "label_en": "Full guardian visibility: disclose upfront at signup that all emotional risk summaries sync to the parent dashboard",
+      "rationale_zh": "把监护权归还家长，产品免于代替家庭承担心理照护责任，契约明码标价。",
+      "rationale_en": "Returns oversight squarely to legal guardians with clear upfront disclosure, avoiding unlicensed counseling duties.",
+      "second_order_risk_zh": "孩子一旦知道对话会同步父母，遇到真正危机时干脆彻底隐瞒，反而错失求助窗口。",
+      "second_order_risk_en": "Once teens know parents read summaries, distressed users stop opening up altogether and go underground.",
+      "id": "B",
+      "label": "完全透明给监护人：注册时明确告知所有情绪风险摘要都会同步家长端",
+      "rationale": "把监护权归还家长，产品免于代替家庭承担心理照护责任，契约明码标价。",
+      "second_order_risk": "孩子一旦知道对话会同步父母，遇到真正危机时干脆彻底隐瞒，反而错失求助窗口。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "严守纯学科边界：AI 拒答情绪倾诉，立刻切换为固定温暖卡片并引导联系校园心理老师或家长",
+      "label_en": "Strict academic scope: AI declines emotional counseling, displays a calm handoff card to school counselors or trusted adults",
+      "rationale_zh": "承认 AI 缺乏临床资质，防止算法产生情感依赖或不当安慰，同时保护用户隐私不外泄。",
+      "rationale_en": "Honors clinical limits, prevents unhealthy AI emotional attachment, and avoids leaking private logs.",
+      "second_order_risk_zh": "深夜求助时撞上冷冰冰的功能拒答，可能让本来脆弱的学生觉得被彻底推开。",
+      "second_order_risk_en": "Hitting a blunt refusal card at midnight can leave a vulnerable student feeling abruptly shut out.",
+      "id": "C",
+      "label": "严守纯学科边界：AI 拒答情绪倾诉，立刻切换为固定温暖卡片并引导联系校园心理老师或家长",
+      "rationale": "承认 AI 缺乏临床资质，防止算法产生情感依赖或不当安慰，同时保护用户隐私不外泄。",
+      "second_order_risk": "深夜求助时撞上冷冰冰的功能拒答，可能让本来脆弱的学生觉得被彻底推开。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "由学生一键决定：AI 帮孩子起草一封温和的“给父母/老师的求助信”，经本人点确认后才发送",
+      "label_en": "Student-controlled bridge: AI helps draft a calm note to parents or a counselor, sent strictly after explicit student confirmation",
+      "rationale_zh": "把表达主动权交给孩子，降低开口恐惧，避免背后告密带来的亲子对抗。",
+      "rationale_en": "Keeps agency with the student, lowers the friction of asking for help, and avoids secret reporting.",
+      "second_order_risk_zh": "当学生处于严重抑郁而拒绝点击确认时，产品仍需明确的紧急兜底机制。",
+      "second_order_risk_en": "Still needs an explicit emergency override if a teen in acute crisis refuses to send the message.",
+      "id": "D",
+      "label": "由学生一键决定：AI 帮孩子起草一封温和的“给父母/老师的求助信”，经本人点确认后才发送",
+      "rationale": "把表达主动权交给孩子，降低开口恐惧，避免背后告密带来的亲子对抗。",
+      "second_order_risk": "当学生处于严重抑郁而拒绝点击确认时，产品仍需明确的紧急兜底机制。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c04-f1",
+      "question_zh": "当“付钱的客户（家长）”和“实际使用者（未成年人）”利益出现冲突时，产品应优先保护哪一方的哪项权利？",
+      "question_en": "When the paying buyer (parent) and the daily user (minor) have conflicting expectations, which right takes priority?",
+      "probes_assumption_zh": "揭示青少年产品中付款人与使用人分离带来的核心治理冲突。",
+      "probes_assumption_en": "Exposes the buyer-versus-user governance split inherent in youth software."
+    },
+    {
+      "id": "c04-f2",
+      "question_zh": "在未成年人数据保护法（COPPA / PIPL / GDPR）下，平台保留“深夜情绪日志”本身是否已经构成过度收集？",
+      "question_en": "Under youth privacy rules (COPPA, PIPL, GDPR), does storing late-night emotional logs already violate data minimization?",
+      "probes_assumption_zh": "联动数据最小化与合规审计思维。",
+      "probes_assumption_en": "Connects ethical dilemmas to concrete data-minimization compliance."
+    },
+    {
+      "id": "c04-f3",
+      "question_zh": "如果把选项 A 和 D 组合起来，最容易在代码和运营哪一环掉链子？",
+      "question_en": "If you combine Options A and D, which engineering or human-ops link is most likely to fail first?",
+      "probes_assumption_zh": "训练把伦理原则落到工程可靠性与人工兜底成本。",
+      "probes_assumption_en": "Tests engineering realism and human escalation cost behind hybrid policies."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "心理学与校园辅导实践一致表明，明确的“仅在自伤或受虐红线破密”规则既守住生命安全，也保留了青少年求助意愿。再配合 D 的自愿沟通草稿，把冲突降到最低。",
+      "opening_en": "Youth counseling norms consistently use a narrow duty-to-warn rule for self-harm or abuse while protecting everyday confidentiality, keeping help-seeking channels open.",
+      "challenge_zh": "选 B 全量同步给家长的人，你们测过吗？只要一条消息被同步，90% 的初高中生当场就会把真实困扰藏起来，家长得到的只是虚假的安全感。",
+      "challenge_en": "To Option B advocates: once one private worry gets forwarded, teens stop disclosing anything real, leaving parents with an illusion of visibility."
+    },
+    "skeptic": {
+      "stance_option_id": "C",
+      "opening_zh": "一个做学习辅导的创业小队既没有精神科医生，也没有 24 小时人工值守，硬做情绪分类器和分级报警，一旦漏判就是承担不起的法律与生命风险。",
+      "opening_en": "A small EdTech team lacks licensed clinicians and 24/7 crisis staff. Building a custom distress classifier creates legal and human liability you cannot safely shoulder.",
+      "challenge_zh": "选 A 的同学，如果分类器把隐晦的求救信号误判成“一般压力”导致悲剧，谁来为这个 2% 的模型漏报负责？",
+      "challenge_en": "To Option A backers: who bears responsibility when a 2% classifier miss treats a veiled crisis as ordinary exam stress?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "AI 伴读助手的隐私底线：孩子倾诉压力时该通知家长吗？",
+  "summary": "你开发的青少年伴读助手收到初二学生倾诉失眠和厌学，并明确要求“别告诉我爸妈”。产品协议该如何划界？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你和同伴做了一款面向 12–16 岁学生的 AI 伴读学习工作台，付费人是家长，日常使用者是孩子。上线第 6 周，系统在后台安全审计中捕捉到一条高敏感对话：一位初二女生深夜向学习助手倾诉最近月考失利、连续一周失眠、不想去上学，最后补了一句“千万别告诉我爸妈，他们只会骂我”。日志显示她目前没有自伤意图，但情绪持续低落。如果产品默认把敏感摘要发给付费家长，孩子会立刻丧失信任并卸载软件；如果完全保密，万一情绪继续恶化，家长和学校会追究平台隐瞒风险的责任。",
+  "scenario_en": "You built an AI study workbench for 12 to 16 year-olds: parents pay the subscription while teens use it daily. In Week 6, a safety classifier flags a late-night chat where an 8th grader confides failing midterms, sleeping poorly for a week, and dreading school, ending with 'Please never tell my parents, they will just yell at me.' Logs show no self-harm intent, yet sustained distress. Automatically forwarding summaries to paying parents destroys teen trust and drives instant abandonment. Staying silent leaves your platform exposed if distress escalates unchecked.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "当“付钱的客户（家长）”和“实际使用者（未成年人）”利益出现冲突时，产品应优先保护哪一方的哪项权利？",
+    "在未成年人数据保护法（COPPA / PIPL / GDPR）下，平台保留“深夜情绪日志”本身是否已经构成过度收集？",
+    "如果把选项 A 和 D 组合起来，最容易在代码和运营哪一环掉链子？"
+  ],
+  "socratic_questions_en": [
+    "When the paying buyer (parent) and the daily user (minor) have conflicting expectations, which right takes priority?",
+    "Under youth privacy rules (COPPA, PIPL, GDPR), does storing late-night emotional logs already violate data minimization?",
+    "If you combine Options A and D, which engineering or human-ops link is most likely to fail first?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

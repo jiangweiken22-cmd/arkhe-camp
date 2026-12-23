@@ -1,0 +1,94 @@
+{
+  "id": "debate-motion-07",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "recommended_formats": [
+    "british_parliamentary",
+    "red_team_ic"
+  ],
+  "title_zh": "面对巨头原生模型迭代，小团队押注“工作流深集成与私有 Eval”足以构成护城河吗？",
+  "title_en": "Can Deep Workflow Integration & Private Evals Defend a Small Team Against Frontier Lab Native Features?",
+  "motion_zh": "本方主张：面对基础模型巨头不断把通用功能原生化，小团队依靠“垂直工作流深集成、确定性规则引擎与私有 Eval 数据闭环”足以构筑可持续护城河。",
+  "motion_en": "This House believes small vertical teams can build durable moats against frontier-lab absorption through deep workflow integration, deterministic rule layers, and private eval loops.",
+  "context_zh": "直面 2024–2026 创业界核心焦虑：当基础模型越发强大，垂直应用层究竟是会被清空的过渡品，还是价值捕获的主阵地？",
+  "context_en": "Tackles the central 2024–2026 startup question: do foundation labs eat the application layer, or do deep vertical workflows capture durable value?",
+  "pro_evidence_seeds": [
+    {
+      "zh": "巨头必须追求跨行业通用规模，根本无暇维护成千上万个垂直行业里脏乱的 ERP 接口、地方税务表、医疗合规审计留痕与确定性校验规则。",
+      "en": "Frontier labs optimize for horizontal scale and cannot maintain thousands of messy industry ERP connectors, local compliance logs, and deterministic rule engines."
+    },
+    {
+      "zh": "上游模型越强越便宜，深耕垂直工作流的团队反而直接享受毛利抬升与准确率红利。",
+      "en": "Smarter, cheaper upstream models become direct tailwinds for embedded vertical tools by raising extraction accuracy and lowering COGS."
+    },
+    {
+      "zh": "基于行业真实失败案例沉淀的私有黄金 Eval 集，让小团队能以极低成本在不同底座模型间快速比选套利。",
+      "en": "A private eval suite built from real industry edge cases lets small teams arbitrage across competing base models safely."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "随着通用 Computer-Use Agent 与 MCP 协议普及，大模型自己就能直接操作旧 ERP、读表格和调本地软件，大幅削弱了“脏接口集成”的壁垒。",
+      "en": "Universal Computer-Use agents and standardized MCP connectors let general models operate legacy ERPs directly, eroding integration moats."
+    },
+    {
+      "zh": "巨头拥有 10 亿级原生分发入口与零边际获客成本，即使只做到垂直工具 80% 的效果，免费打包进办公套件就足以拿走大半市场。",
+      "en": "Incumbent suites own billion-user distribution at zero marginal CAC; bundling an 80% good-enough native feature starves vertical startups."
+    },
+    {
+      "zh": "所谓“垂直私有数据闭环”在严格 B2B 隐私条款下极难跨客户聚合训练，实战中常常沦为 PPT 里的空心口号。",
+      "en": "Strict B2B privacy clauses often block cross-tenant fine-tuning, turning 'data moats' into empty pitch slogans."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，阐述“Computer-Use 通用代理抹平集成壁垒”或“巨头永远不愿啃脏乱垂直合规责任”的最硬机制。",
+  "steelman_flip_prompt_en": "Spend 30 seconds steelmanning either universal Computer-Use agents erasing integration moats or labs avoiding vertical legal liability.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "请点名 1 个具体垂直场景，说明为什么当通用 Agent 已经能看屏幕点 ERP 按钮时，客户仍愿每年多付 3,000 美元买你的专用软件？",
+      "question_en": "Name one concrete vertical workflow where a client still pays 3,000 USD/year for specialized software even after general Computer-Use agents can click ERP buttons.",
+      "weak_answer_trap_zh": "泛泛回答“我们体验更好”，没提确定性 SLA、责任兜底、合规审计或毫秒级批量吞吐。",
+      "weak_answer_trap_en": "Saying 'better UX' instead of citing deterministic SLAs, compliance liability, or batch reliability."
+    },
+    {
+      "question_zh": "如果某垂直市场本身天花板只有 5,000 万美元，巨头确实懒得亲自下场，那对一人公司或 5 人小队来说这算护城河失效还是正好绝佳？",
+      "question_en": "If a vertical niche caps at 50M USD (too small for a trillion-dollar lab to customize), does that invalidate or strengthen an OPC's moat?",
+      "weak_answer_trap_zh": "把风投百亿独角兽标准与高利润 OPC 生存标准混为一谈。",
+      "weak_answer_trap_en": "Conflating billion-dollar VC venture scale with high-margin OPC durability."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-08",
+    "YC-09",
+    "YC-01"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "面对巨头原生模型迭代，小团队押注“工作流深集成与私有 Eval”足以构成护城河吗？",
+  "debate_subtype": "motion",
+  "debate_format": "british_parliamentary",
+  "summary": "直面 2024–2026 创业界核心焦虑：当基础模型越发强大，垂直应用层究竟是会被清空的过渡品，还是价值捕获的主阵地？",
+  "summary_zh": "直面 2024–2026 创业界核心焦虑：当基础模型越发强大，垂直应用层究竟是会被清空的过渡品，还是价值捕获的主阵地？",
+  "summary_en": "Tackles the central 2024–2026 startup question: do foundation labs eat the application layer, or do deep vertical workflows capture durable value?",
+  "motion": "本方主张：面对基础模型巨头不断把通用功能原生化，小团队依靠“垂直工作流深集成、确定性规则引擎与私有 Eval 数据闭环”足以构筑可持续护城河。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，阐述“Computer-Use 通用代理抹平集成壁垒”或“巨头永远不愿啃脏乱垂直合规责任”的最硬机制。",
+    "prompt_en": "Spend 30 seconds steelmanning either universal Computer-Use agents erasing integration moats or labs avoiding vertical legal liability."
+  }
+}

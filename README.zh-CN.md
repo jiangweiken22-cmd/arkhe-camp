@@ -6,15 +6,15 @@
 
 <p align="center">
   <strong>面向 AI 与基础商业实操学习的双语教学工作台，支持用 AI 构建、验证与打磨商业项目想法</strong><br />
-  线上互动课程 + 博士背景真人导师后台指导 · 服务线上线下结合的 Arkhe Youth 孵化营与远程成人学习者
+  1,060 门官方双语课程（7 大支柱 × 12 大学部）· 9 个零 API 浏览器 AI 实验室 · DeepTutor 双循环 · OpenMAIC 六幕课堂 · 开源共创社区 · 博士背景真人导师后台
 </p>
 
 <p align="center">
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI 状态" /></a>
-  <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-0284c7.svg" alt="Release v1.0.0" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html"><img src="https://img.shields.io/badge/在线课程图谱-1%2C060%2B%20门双语课程-0284c7.svg" alt="1,060+ 在线课程图谱" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/产品视频-在线播放%20(中文%20%7C%20EN)-0f766e.svg" alt="双语产品演示视频" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f5c66.svg" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/前端-React%2019%20%2B%20Vite%206-3178c6.svg" alt="React 19 + Vite 6" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/开源协议-MIT%20%2B%20CC--BY--4.0-0f5c66.svg" alt="License: MIT + CC-BY-4.0" /></a>
+  <img src="https://img.shields.io/badge/浏览器实验室-9%20个零%20API%20实验台-3178c6.svg" alt="9 个零 API 浏览器实验室" />
   <img src="https://img.shields.io/badge/后端-PocketBase%200.40.6%20%2B%20Node%2022%2B-1b7f56.svg" alt="PocketBase 0.40.6 + Node 22+" />
   <img src="https://img.shields.io/badge/自动朗读-默认关闭%20TTS%20(tts%3A%20false)-18181b.svg" alt="关闭自动 TTS" />
   <img src="https://img.shields.io/badge/双语-中文%20%7C%20English-0ea5e9.svg" alt="中英双语" />
@@ -67,9 +67,9 @@
 
 在项目制的 AI 与商业入门学习中，常见的问题集中在四处：通用聊天工具直接替学员写完方案，学员缺少独立思考过程；把模拟对话当成真实客户调研，缺少外部买家验证；只记提示词模板而不了解采样、检索与幻觉机制；遇到卡点时无人察觉而中途放弃。ArkheCamp 通过软件侧的规则约束与后台真人导师审阅机制解决这些问题。
 
-- **线上教学与博士背景真人导师后台指导**：导师在后台查看学员进度、对话记录与原型作品，针对卡点发送站内指导留言，或进入协作白板与语音房间现场辅导。
-- **服务线上线下结合的 Arkhe Youth 孵化营**：主要面向 9–15 岁青少年的 Arkhe Youth 孵化营（`Track A：9–11 岁` 与 `Track B：12–15 岁`），衔接线下实地观察、客户访谈与线上的 AI 实验、沙盒原型构建及导师跟进。
-- **支持成人（18+）远程在线使用**：开放 `1920–2025` 出生年份自助注册，配备 12 节成人实战课程，可远程用于成人 AI 教学与实践、AI 教育出海、OPC（一人公司）商业辅导与跨境商业咨询。
+- **线上教学与博士背景真人导师后台指导**：导师在后台查看学员进度、对话记录与原型作品，按学员按需指派必修/知识/实验课程，针对卡点发送站内指导留言，或进入协作白板与语音房间现场辅导。
+- **服务线上线下结合的 Arkhe Youth 孵化营**：主要面向 9-18 岁青少年的 Arkhe Youth 孵化营（`Track A：9-11 岁`、`Track B：12-15 岁`、`Track C：16-18 岁`），衔接线下实地观察、客户访谈与线上的 AI 实验、沙盒原型构建及导师跟进。
+- **支持成人（18+）远程在线使用**：开放 `1920-2025` 出生年份自助注册，配备 18+ 成人与 OPC 实战课程，可远程用于成人 AI 教学与实践、AI 教育出海、OPC（一人公司）商业辅导与跨境商业咨询。
 
 在 Arkhe 系列项目中，ArkheCamp 处于商业推演与作品发行之间的教学实践环节：
 
@@ -82,6 +82,43 @@
         v
 [3] 源创 · ArkheCoplay   --> 作品发行与商业化：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者
 ```
+
+---
+
+## 1,060 门双语开源课程图谱（7 大支柱 × 12 大学部）
+
+ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程支柱**、**12 大学部**与 **4 大受众轨道**（`track_a` 9-11 岁、`track_b` 12-15 岁、`track_c` 16-18 岁、`adult` 18+ 成人与 OPC）。无需部署后端，可直接访问 [ArkheCamp 1,060+ 在线课程图谱](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html) 按学部、支柱、实验室与协议实时检索，或查阅 [docs/CURRICULUM_MAP.md](./docs/CURRICULUM_MAP.md) 获取完整模块编码区间与版权台账。
+
+![ArkheCamp 十二大学部 × 七大支柱 1,060 门课程热力矩阵](./docs/media/curriculum-matrix.svg)
+
+| 课程支柱 (`code`) | 门数 | 核心教学范围 | 主要联动实验室与工坊 |
+| :--- | :---: | :--- | :--- |
+| **必修课** (`REQ`) | 120 | 12 大学部各设 10 门主干课，覆盖 AI 底层机制、客户发现、基础财务账本与合规边界 | 分词、自注意力、造物台、AI 单位经济、Agent 评测 |
+| **知识课** (`KNW`) | 220 | 深入数学基座、Transformer、后训练（SFT/DPO/GRPO）、Agent 工程、MCP 与推理系统 | Micrograd、RLVR、KV Roofline、Agent 评测 |
+| **实验课** (`LAB`) | 180 | 动手实验、28 个 AI 排错靶场、4 个 ArkheSim 市场仿真与从零编码实训 | 全部 9 大浏览器实验室、ArkheSim、造物台 |
+| **自选课** (`ELV`) | 180 | 按兴趣选修单文件应用开发、视觉工作流、OPC 定价、独立产品增长与科学计算 | 造物台、AI 单位经济、ArkheSim |
+| **拓展课** (`EXT`) | 140 | 博弈论、复杂系统、认知心理、科技史、设计叙事、商法与开源合规治理 | ArkheSim、研讨室 |
+| **讨论课** (`SEM`) | 120 | 校园与商业两难困境、薄封装失效复盘，以及 35 篇从 AlexNet 到 DeepTutor/OpenMAIC 的论文精读 | 研讨室、Agent 评测、KV Roofline |
+| **辩论课** (`DEB`) | 100 | 逻辑谬误黄牌演练、卡尔波普尔、林肯-道格拉斯、英国议会制、牛津制与红蓝军投委会盲审 | 辩论擂台 |
+| **合计** | **1,060** | **100% 双绿协议（代码 `MIT` + 原创课程 `CC-BY-4.0`）；非商或受限来源严格隔离为仅外链** | **9 大浏览器实验室 + 4 大工坊** |
+
+---
+
+## 九大零 API 浏览器实验室、DeepTutor、OpenMAIC 与开源共创社区
+
+- **9 个确定性浏览器 AI 实验室**：包含 4 个基础算法台（分词与温度、自注意力聚光灯、词向量星空与 RAG 拒答、慢思考推理与扩散步进）以及 5 个硬核工程台（Micrograd 标量自动微分、SFT/DPO/GRPO 后训练沙盒、KV-Cache 与 Roofline 算力屋顶台、AI 算力单位经济与路由、20 例 Agent 评测与 MCP 沙盒），全部在浏览器本地运行，无需配置外部模型 API Key。
+- **DeepTutor 双循环智能导学引擎**：参考 `HKUDS/DeepTutor`（`Apache-2.0`）净室实现。循环 1 执行防代写护栏校验、6 类意图识别、26 概念前置依赖图定位与 150 条引证语料检索；循环 2 输出分步解题、概念追问、自适应测验、深度研究、CSP 安全微可视化与代码排错，并以贝叶斯知识追踪（BKT）持续记录学习者掌握度。
+- **OpenMAIC 六幕多智能体交互课堂**：参考 `THU-MAIC/OpenMAIC`（`MIT`）净室实现。由博士导师、实证派同学与质疑派同学协同演绎板书讲义、多角色对话、立场测验、沙盒实验、互动擂台与复盘白板 6 幕流程，支持学生随时举手插话、反方钢人化复述校验与逻辑谬误黄牌提示。
+- **课程上传转化工坊、导师指派与学生自主选课**：支持讲师与社区作者上传最高 120 MB 的 MP4/WebM 教学视频与课程大纲，自动完成 DCO 署名、绿名单协议校验与准备度评分；导师可在后台按人批量指派必修/知识/实验课，学生可自主选修自选课并追踪学习进度。
+- **Datawhale 式开源共创社区**：内置组队学习营（Study Squads）、每日公开学习打卡笔记、`Extra-Chapter` 章节共创提案（带 DCO 与 SPDX 校验）与 4 行可复现问答求助（含导师认证解答）。
+
+---
+
+## 核心能力预览卡片
+
+| 全景工作台与双语生态 | 1,060 门全学科课程图谱 | 9 大浏览器实验室与 28 排错靶场 |
+| :---: | :---: | :---: |
+| ![ArkheCamp 全景预览](./docs/media/social-preview-main.png) | ![ArkheCamp 课程图谱预览](./docs/media/social-preview-curriculum.png) | ![ArkheCamp 实验室预览](./docs/media/social-preview-labs.png) |
 
 ---
 
@@ -129,14 +166,20 @@
 - 每节课包含概念图示、对应实验室入口、3 项实操清单与 3 道过关测验（答对至少 `2/3` 解锁下一课）。
 - **306 份结构化双语材料（`content/`）**：包含 `191` 张知识卡、`42` 节互动讲义（默认开放 `40` 节，另 `2` 节处于 `reviewed` 待导师审定状态）、`28` 个排错靶场（默认开放 `26` 个，另 `2` 个处于 `reviewed` 待导师审定状态）、`12` 套站点模板、`12` 套评分量规、`12` 套引导提示阶梯与 `9` 个访谈陪练角色。
 
-### 2. 浏览器 AI 原理实验室、沙盒造物台与排错靶场
+### 2. 九大浏览器 AI 原理实验室、沙盒造物台、ArkheSim 与排错靶场
 
-- **4 个浏览器内确定性交互 AI 实验室**：
+- **4 个基础浏览器 AI 算法实验室**：
   1. **分词与概率采样实验室**：输入文本查看子词切分结果，拖动温度（Temperature）滑杆观察下一个词的采样概率分布变化及产生事实偏差的原因。
   2. **自注意力权重实验室**：点击句中任意词语，查看该词与上下文各词之间的注意力权重连线。
   3. **向量空间与检索增强（RAG）实验室**：调整文档分块大小与重叠度，使用资料范围外的问题测试检索拒答门禁（缺少依据时返回未收录提示）。
   4. **快慢推理与图像扩散去噪实验室**：对比单步直觉输出与多步推理过程，并在画布上逐帧查看噪声还原为清晰图像的步骤。
-- **20 项 AI 领域参考卡与 5 阶段实践路线图**：按 `5` 个分类整理 `20` 个 AI 细分方向参考卡，配套 `5` 阶段项目动手路线图。
+- **5 个硬核工程与商业算力实验室**：
+  5. **Micrograd 标量自动微分计算图**：逐节点观测前向数值与反向梯度累积传播。
+  6. **SFT / DPO / GRPO 后训练与 RLVR 沙盒**：直观对比偏好对齐与可验证奖励采样演化。
+  7. **KV-Cache 与 Roofline 算力屋顶台**：测算不同上下文长度与量化精度下的显存带宽与算力瓶颈。
+  8. **AI 算力单位经济与路由毛利实验室**：核算单次调用 Token 成本、高低阶模型路由策略与毛利安全垫。
+  9. **20 例 Agent 评测与 MCP 权限沙盒**：在 20 个确定性评测场景中检验工具调用护栏、权限边界与失败回退。
+- **4 个 ArkheSim 复杂系统仿真、20 项 AI 领域参考卡与 5 阶段实践路线图**：内置算力集市拍卖、供应链牛鞭效应、双边平台冷启动流动性、创业跑道断链危机 4 套多轮仿真沙盒，配套 `20` 项 AI 细分方向参考卡与 `5` 阶段项目动手路线图。
 - **5 行规格造物台与代码结构透视（Code X-Ray）**：
   - 生成原型前需先填写 5 行微规格：目标用户、触发条件、界面响应、示例数据与安全边界。
   - 生成的前端原型运行在断网隔离沙盒内，不加载外部脚本，也不发起外网请求。
@@ -184,8 +227,8 @@ ArkheCamp 是 Arkhe Youth 青少年线下线上结合孵化营的核心教学系
 
 ### 3. 开源许可与付费导师服务范围
 
-> **代码开源与服务收费说明**
-> - **软件平台代码免费开源（[MIT 协议](./LICENSE)）**：工作台前后端代码、306 份双语教学材料、40 节课程、4 个 AI 实验室、28 个排错靶场定义、协作白板、WebRTC 房间与导师后台均按 MIT 协议开源，可免费查阅和自托管部署。
+> **代码、课程开源与服务收费说明**
+> - **软件平台与课程免费开源（[MIT](./LICENSE) + [CC-BY-4.0](./LICENSE-CONTENT)）**：工作台前后端代码、9 个浏览器实验室、DeepTutor 双循环、OpenMAIC 六幕课堂、上传工坊、开源社区与导师后台按 `MIT` 协议开源；`1,060` 门官方双语课程与 `306` 份工作台教学材料按 `CC-BY-4.0` 协议开源，非商与受限资料严格隔离为仅外链（详见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)）。
 > - **真人商业导师与 AI 导师团队（付费服务）**：平台背后配备由博士背景成员领衔的真人商业导师与 AI 导师团队。无论是参加 Arkhe Youth 孵化营，还是成人远程学习与打磨商业项目，均可申请真人导师咨询、站内留言指导、线上连线或预约专题会议；真人商业导师与 AI 导师的咨询、留言、连线与会议辅导属于单独的付费服务。
 
 ---
@@ -261,14 +304,15 @@ docker compose -f docker-compose.remote.yml up -d --build
 ### 4. 校验与测试命令
 
 ```bash
-# 1. 校验 306 份双语材料、264 道黄金回归题、跨资产引用与 PocketBase 21 集合权限规则
+# 1. 校验 1,060 门课程目录、306 份工作台材料、264 道黄金回归题、跨资产引用、PocketBase 权限规则与双绿协议门禁
 python3 contracts/tools/validate_contracts.py --audit-dir content --strict-audit
 python3 contracts/tools/validate_contracts.py --audit-dir tutor/golden --strict-audit
 python3 contracts/tools/verify_cross_refs.py
 python3 contracts/tools/verify_pb_schema.py
+python3 contracts/tools/check_licenses.py
 
-# 2. 导师服务类型检查、编译、264/264 黄金回归评测、CollabHub 单元测试与草稿审计 CLI
-(cd tutor && npm run typecheck && npm run build && npm test && npm run rsi:iterate)
+# 2. 导师服务类型检查、编译、回归与 DeepTutor/OpenMAIC/社区单测、协议核验与草稿审计 CLI
+(cd tutor && npm run typecheck && npm run build && npm test && npm run check:licenses && npm run rsi:iterate)
 
 # 3. 前端类型检查与生产构建
 (cd web && npm run typecheck && npm run build)
@@ -316,7 +360,7 @@ python3 contracts/tools/scan_secrets.py
 | 项目 | 功能范围 | 适用对象 | 开源协议 |
 | :--- | :--- | :--- | :--- |
 | [**源策 · ArkheOS**](https://github.com/jiangweiken22-cmd/arkhe-os) | 多顾问商业推演、否决规则、实时白板与语音投票、12 个多币种财务测算与谈判推演工具 | 创业者、OPC 独立经营者、小团队、跨境顾问 | MIT |
-| [**源点少年 · ArkheCamp**](https://github.com/jiangweiken22-cmd/arkhe-camp) *（本仓库）* | AI 与基础商业实操教学工作台，支持用 AI 构建与打磨商业项目想法；结合线上课程与博士背景真人导师后台指导，服务线上线下 Arkhe Youth 孵化营与远程成人学习者 | 孵化营青少年学员（`9–15` 岁）、`18+` 远程成人学习者、海外双语课程、OPC 创业者 | MIT |
+| [**源点少年 · ArkheCamp**](https://github.com/jiangweiken22-cmd/arkhe-camp) *（本仓库）* | 1,060+ 双语开源课程（7 大支柱 × 12 大学部）、9 个零 API 浏览器实验室、DeepTutor 双循环、OpenMAIC 六幕课堂、课程上传工坊、开源共创社区与博士背景真人导师后台 | 孵化营青少年学员（`9-18` 岁）、`18+` 远程成人学习者、海外双语课程、OPC 创业者 | MIT + CC-BY-4.0 |
 | [**源创 · ArkheCoplay**](https://github.com/jiangweiken22-cmd/arkhe-coplay) | 独立游戏与微应用作品发行流程：开发 -> 上架 -> 月度订阅试玩试用 -> 流量共享与流量红利 -> 众创众筹众付 -> IP 打造 -> 跨界联名变现 -> 迭代裂变与新开发者 | 独立游戏与微应用开发者、试玩用户、共创协作者、合作品牌方 | MIT |
 
 ---
@@ -333,7 +377,7 @@ python3 contracts/tools/scan_secrets.py
 
 ### 仓库里内置了哪些 AI 原理实验室、课程和商业验证功能？
 
-仓库包含三轨共 40 节中英双语线性课程（9-11 岁 12 节、12-15 岁 16 节、18+ 成人 12 节）以及 306 份结构化双语教学材料。AI 实践部分内置 4 个确定性浏览器算法实验室（分词与温度采样、自注意力权重、向量检索 RAG 拒答、快慢推理与扩散去噪）、26 个默认开放的排错靶场、5 行规格断网沙盒造物台与代码结构透视。商业验证部分提供六站项目流程、5 档戒备度访谈演练、基于真实记录的一对一受访者分身、预测值锁定、12 人定价沙盘、商业画布、Excalidraw 协作白板和 2-4 人 WebRTC 小队房间。
+仓库包含 7 大支柱 × 12 大学部共 1,060 门官方双语课程（必修 120、知识 220、实验 180、自选 180、拓展 140、讨论 120、辩论 100），配套 40 节核心线性课与 306 份结构化工作台教学材料。AI 实践部分内置 9 个零 API 确定性浏览器实验室（分词、自注意力、词向量 RAG 拒答、推理扩散、Micrograd 自动微分、SFT/DPO/GRPO 后训练与 RLVR、KV-Cache Roofline、AI 单位经济路由、20 例 Agent 评测与 MCP）、DeepTutor 双循环导学、OpenMAIC 六幕多智能体课堂、课程上传工坊（120 MB MP4/WebM）、Datawhale 式组队学习营、28 个排错靶场、4 个 ArkheSim 仿真沙盒、5 行规格断网沙盒造物台与代码结构透视。商业验证部分提供六站项目流程、72 小时免登录手机扫码回执、预测值锁定、12 人定价沙盘、商业画布、Excalidraw 协作白板和 2-4 人 WebRTC 小队房间。
 
 ### 没有配置大模型 API 密钥能在本地跑起 ArkheCamp 吗？需要哪些环境？
 
@@ -347,4 +391,4 @@ python3 contracts/tools/scan_secrets.py
 
 ## 开源许可
 
-本项目基于 [MIT License](./LICENSE) 开源。
+软件与浏览器实验室代码基于 [MIT License](./LICENSE) 开源；原创双语课程正文基于 [CC-BY-4.0](./LICENSE-CONTENT) 开源；第三方致谢与仅外链边界见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

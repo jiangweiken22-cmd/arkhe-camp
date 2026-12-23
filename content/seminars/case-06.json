@@ -1,0 +1,250 @@
+{
+  "id": "case-06",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "hbs_case",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "adult"
+  ],
+  "duration_minutes": 75,
+  "title_zh": "跨境一人公司的多币种收款、MoR 税务与隐私合规：三大洲同步上线实战案卷",
+  "title_en": "Cross-Border MoR, Multi-Currency FX & Privacy Compliance: Launching a Solo AI SaaS Across Three Continents",
+  "summary_zh": "一位常驻亚洲的独立开发者收到了美国、德国与日本客户的真实付费意向，面临 5 币种定价、VAT 税务申报、汇率缓冲与收款主体选型的实战算账。",
+  "summary_en": "An Asia-based solo founder receives paid demand from US, German, and Japanese buyers, comparing direct Stripe entities vs Merchant-of-Record, PPP pricing, and FX buffers.",
+  "protagonist": {
+    "name_zh": "何知行",
+    "name_en": "Zhixing He",
+    "role_zh": "独立创始人兼跨境顾问",
+    "role_en": "Solo Founder & Cross-Border Builder",
+    "company_zh": "图谱简报（ChartLoom Studio）",
+    "company_en": "ChartLoom Studio",
+    "context_date": "2026-07"
+  },
+  "narrative_zh": "何知行独立开发的行业数据清洗与多语言简报工具 ChartLoom 在海外开源社区走红，3 周内跑出 190 位高意向候补客户：45% 在美国、25% 在欧盟（德/法/荷）、15% 在日本、15% 在东南亚与大中华区。客单定在 39 美元/月，预计首季月营收 6,000–8,000 美元。在准备收第一笔真金白银前，他被三张账单拦住了：① 欧盟与日本对数字 SaaS 征收 10%–21% 跨境消费税/VAT，直连传统支付通道意味着他要自己研究多国税务登记与季度申报，甚至找海外会计师（年费 4,500 美元起）；② 改用 Merchant of Record（MoR，名义商户平台）抽佣 5% + 0.50 美元/笔，直接包办全球 VAT/销售税与合规发票，但比直连支付多扣约 2.1% 手续费；③ 美国与日本客户偏好本地币种展示，而他的云算力账单以美元结算、个人生活支出以本币结算，若不设汇率缓冲，日元或欧元贬值 6% 就会悄悄吞掉净利。",
+  "narrative_en": "Solo founder Zhixing He built ChartLoom, a multilingual data-cleaning and executive-briefing tool, drawing 190 high-intent waitlist buyers in 3 weeks: 45% US, 25% EU (Germany, France, Netherlands), 15% Japan, and 15% APAC. Pricing sits at 39 USD/month (projected 6,000 to 8,000 USD MRR in Quarter 1). Before collecting dollar one, three operational walls hit: (1) EU and Japan levy 10% to 21% digital VAT/consumption tax, meaning direct payment rails require multi-country tax registrations and overseas accountants starting at 4,500 USD/year; (2) a Merchant of Record (MoR) charges 5% + 0.50 USD per transaction yet legally handles global VAT/sales tax and compliant invoices, costing ~2.1% more per sale than direct Stripe; (3) EU and Japanese buyers expect local-currency checkout while API compute bills in USD and personal expenses sit in home currency, exposing net margin to 6% FX swings.",
+  "exhibits": [
+    {
+      "exhibit_id": "EX-1",
+      "title_zh": "年营收 80,000 美元阶段：自建海外主体直连支付 vs MoR 方案年度总成本对比",
+      "title_en": "Annual Compliance & Checkout Cost at 80,000 USD ARR: Direct Entity vs MoR",
+      "columns_zh": [
+        "成本科目",
+        "方案 A：自建主体 + 直连支付",
+        "方案 B：Merchant of Record (MoR)"
+      ],
+      "columns_en": [
+        "Cost Line Item",
+        "Option A: Foreign Entity + Direct Rail",
+        "Option B: Merchant of Record (MoR)"
+      ],
+      "rows": [
+        [
+          "Payment Processing Fee",
+          "2,920 USD (2.9% + $0.30)",
+          "5,025 USD (5.0% + $0.50)"
+        ],
+        [
+          "Entity Setup, Registered Agent & Tax CPA",
+          "4,800 USD/yr",
+          "0 USD (handled by MoR)"
+        ],
+        [
+          "Multi-Country VAT / Sales Tax Filing Software",
+          "1,800 USD/yr",
+          "0 USD (MoR is seller of record)"
+        ],
+        [
+          "Founder Compliance Admin Time (est. @ $50/h)",
+          "4,000 USD (80h/yr)",
+          "300 USD (6h/yr)"
+        ],
+        [
+          "Total Annual Cost",
+          "13,520 USD (16.9% of ARR)",
+          "5,325 USD (6.7% of ARR)"
+        ]
+      ],
+      "takeaway_zh": "在年营收低于 25–30 万美元的早期 OPC 阶段，MoR 尽管每笔抽佣高 2.1%，但省下 8,200 美元固定合规费和 74 小时创始人时间，综合成本反低 10 个百分点。",
+      "takeaway_en": "Below 250k–300k USD ARR, an MoR saves 8,200 USD in fixed compliance overhead and 74 founder hours, running 10 full percentage points cheaper despite higher per-order fees."
+    },
+    {
+      "exhibit_id": "EX-2",
+      "title_zh": "多币种本地定价与汇率波动安全垫测算（基准 39 USD/月）",
+      "title_en": "Multi-Currency Pricing & FX Stress Buffer (Base 39 USD/Month)",
+      "columns_zh": [
+        "区域",
+        "展示价（含/不含税）",
+        "折合 USD 净收",
+        "扣 API+MoR 后单客毛利",
+        "汇率跌 8% 压测毛利"
+      ],
+      "columns_en": [
+        "Region",
+        "Display Price",
+        "Net USD Equivalent",
+        "Base Unit Margin",
+        "Margin at -8% FX Shock"
+      ],
+      "rows": [
+        [
+          "United States",
+          "$39 + local sales tax",
+          "36.55",
+          "73.2%",
+          "73.2% (USD natural hedge)"
+        ],
+        [
+          "European Union",
+          "€39 (+ VAT via MoR)",
+          "39.40",
+          "75.1%",
+          "72.8%"
+        ],
+        [
+          "Japan",
+          "¥6,200 (+ JCT via MoR)",
+          "38.20",
+          "74.3%",
+          "71.9%"
+        ],
+        [
+          "Emerging APAC (PPP tier)",
+          "$24 USD (local card)",
+          "22.30",
+          "56.1%",
+          "52.0%"
+        ]
+      ],
+      "takeaway_zh": "统一在展示价外由 MoR 自动叠加当地 VAT/JCT，并为非美元区预留 4%–5% 汇率缓冲，即使遭遇 8% 汇率剧烈波动全区毛利仍稳在 52%–73%。",
+      "takeaway_en": "Letting the MoR add local VAT/JCT on top of tax-exclusive base prices plus a 4–5% FX buffer keeps every region above 52% margin under an 8% currency shock."
+    }
+  ],
+  "monday_morning_decision_zh": "何知行周一要在收款通道、隐私合规页与多币种定价上拍板定案。请为他写出一份“年营收 0–30 万美元阶段走 MoR、跨过 30 万美元再评估切直连”的演进规则，并列出上线前必须清零的 3 项跨境合规红线。",
+  "monday_morning_decision_en": "Monday morning, He locks checkout rails, privacy docs, and currency pricing. Define his explicit switching threshold from MoR to direct rails, plus 3 cross-border compliance blockers that must read zero before accepting payment.",
+  "board_synthesis_guide": {
+    "diagnosis_zh": [
+      "早期 OPC 出海最大的隐性杀手是把 2% 的交易费率看得比 80 小时税务行政和违法漏税风险更重。",
+      "收入多币种而成本以美元计价时，必须做自然货币对冲（美元收入覆盖美元算力）加 5% FX 缓冲。"
+    ],
+    "diagnosis_en": [
+      "Early solo exporters often fixate on a 2% fee delta while ignoring 80 hours of tax filings and non-compliance penalties.",
+      "When revenue spans multiple currencies while compute bills in USD, match USD revenues to USD APIs and hold a 5% FX buffer."
+    ],
+    "options_zh": [
+      "方案 A：30 万美元 ARR 以内采用 MoR 全权处理全球 VAT/销售税与多币种发票，单人聚焦产品与增长。",
+      "方案 B：起步即自建海外公司并直连支付通道（前期固定费和合规风险过高）。",
+      "方案 C：仅收美元且屏蔽欧盟/日本客户（白白放弃 40% 高客单付费盘子）。"
+    ],
+    "options_en": [
+      "Option A: Use an MoR up to ~300k USD ARR to offload global VAT/sales tax and invoices while keeping solo focus on shipping.",
+      "Option B: Incorporate abroad and manage multi-country tax directly on day one (heavy fixed cost and risk).",
+      "Option C: USD-only US-only checkout (throws away 40% of warm EU/Japan demand)."
+    ],
+    "quantitative_evidence_zh": [
+      "在 8 万美元 ARR 处，MoR 年省 8,195 美元总成本；直至 ARR 跨越约 35–40 万美元，2.1% 的变动费差才开始超过固定合规年费。"
+    ],
+    "quantitative_evidence_en": [
+      "At 80k USD ARR, MoR saves 8,195 USD/year; the 2.1% variable fee spread only crosses fixed compliance costs around 350k–400k USD ARR."
+    ],
+    "fatal_risks_zh": [
+      "在定价页面写错“含税价”导致自己倒贴 20% 欧盟 VAT。",
+      "忽视 GDPR 数据删除接口或直接把欧盟用户业务文件转给未签 DPA 的第三方接口。"
+    ],
+    "fatal_risks_en": [
+      "Listing tax-inclusive EU prices by mistake and eating 20% VAT out of gross margin.",
+      "Skipping GDPR deletion flows or forwarding EU customer files to sub-processors without a signed DPA."
+    ]
+  },
+  "mentor_facilitation_notes": {
+    "cold_call_opening_zh": "算一道盈亏平衡题：MoR 比直连支付多收 2.1% 抽佣，而自建跨境税务与法务维护每年固定开销约 8,500 美元。年营收达到多少美元之前，选 MoR 在纯财务上都更便宜？",
+    "cold_call_opening_en": "Solve the breakeven first: if an MoR costs 2.1% more per sale while direct multi-country compliance costs 8,500 USD/yr fixed, at what ARR does direct checkout finally become cheaper?",
+    "common_student_traps_zh": [
+      "只盯着 5% vs 2.9% 的表面费率，漏算海外注册代理、记账税师与个人时间成本。",
+      "漏看“税前展示价 + 结账自动加 VAT”与“包税价”在欧盟差出的 19%–21% 真实毛利。"
+    ],
+    "common_student_traps_en": [
+      "Comparing 5% vs 2.9% transaction fees while omitting CPA, filing software, and founder hours.",
+      "Confusing tax-exclusive vs tax-inclusive EU pricing, accidentally forfeiting 19–21% margin."
+    ],
+    "framework_takeaway_zh": "跨境 OPC 三步法则：30 万 ARR 前买 MoR 换专注 + 税前基准价叠加本地税并设 FX 缓冲 + 接入 ArkheOS 多币种现金流与法务硬否决终审。",
+    "framework_takeaway_en": "Cross-Border OPC Rule: buy an MoR below 300k ARR, quote tax-exclusive base prices with FX buffers, and pass multi-currency stress tests before scaling."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Field Case Studio",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original cross-border MoR, FX, and compliance unit-economics field case."
+  },
+  "external_further_reading": [
+    {
+      "source": "Electronic Commerce: The Strategic Perspective (BCcampus, UMN OTL, CC BY)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/electronic-commerce-the-strategic-perspective",
+      "summary": "Verified CC BY e-commerce textbook covering digital channels and global pricing strategy.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "经核验的 CC BY 电子商务教材，分析数字渠道定价与跨境交易架构。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "跨境一人公司的多币种收款、MoR 税务与隐私合规：三大洲同步上线实战案卷",
+  "summary": "一位常驻亚洲的独立开发者收到了美国、德国与日本客户的真实付费意向，面临 5 币种定价、VAT 税务申报、汇率缓冲与收款主体选型的实战算账。",
+  "seminar_format": "hbs_case",
+  "scenario": "何知行独立开发的行业数据清洗与多语言简报工具 ChartLoom 在海外开源社区走红，3 周内跑出 190 位高意向候补客户：45% 在美国、25% 在欧盟（德/法/荷）、15% 在日本、15% 在东南亚与大中华区。客单定在 39 美元/月，预计首季月营收 6,000–8,000 美元。在准备收第一笔真金白银前，他被三张账单拦住了：① 欧盟与日本对数字 SaaS 征收 10%–21% 跨境消费税/VAT，直连传统支付通道意味着他要自己研究多国税务登记与季度申报，甚至找海外会计师（年费 4,500 美元起）；② 改用 Merchant of Record（MoR，名义商户平台）抽佣 5% + 0.50 美元/笔，直接包办全球 VAT/销售税与合规发票，但比直连支付多扣约 2.1% 手续费；③ 美国与日本客户偏好本地币种展示，而他的云算力账单以美元结算、个人生活支出以本币结算，若不设汇率缓冲，日元或欧元贬值 6% 就会悄悄吞掉净利。",
+  "scenario_en": "Solo founder Zhixing He built ChartLoom, a multilingual data-cleaning and executive-briefing tool, drawing 190 high-intent waitlist buyers in 3 weeks: 45% US, 25% EU (Germany, France, Netherlands), 15% Japan, and 15% APAC. Pricing sits at 39 USD/month (projected 6,000 to 8,000 USD MRR in Quarter 1). Before collecting dollar one, three operational walls hit: (1) EU and Japan levy 10% to 21% digital VAT/consumption tax, meaning direct payment rails require multi-country tax registrations and overseas accountants starting at 4,500 USD/year; (2) a Merchant of Record (MoR) charges 5% + 0.50 USD per transaction yet legally handles global VAT/sales tax and compliant invoices, costing ~2.1% more per sale than direct Stripe; (3) EU and Japanese buyers expect local-currency checkout while API compute bills in USD and personal expenses sit in home currency, exposing net margin to 6% FX swings.",
+  "case_dossier": {
+    "protagonist": {
+      "name_zh": "何知行",
+      "name_en": "Zhixing He",
+      "role_zh": "独立创始人兼跨境顾问",
+      "role_en": "Solo Founder & Cross-Border Builder",
+      "company_zh": "图谱简报（ChartLoom Studio）",
+      "company_en": "ChartLoom Studio",
+      "context_date": "2026-07"
+    },
+    "exhibits_count": 2,
+    "monday_morning_decision_zh": "何知行周一要在收款通道、隐私合规页与多币种定价上拍板定案。请为他写出一份“年营收 0–30 万美元阶段走 MoR、跨过 30 万美元再评估切直连”的演进规则，并列出上线前必须清零的 3 项跨境合规红线。",
+    "monday_morning_decision_en": "Monday morning, He locks checkout rails, privacy docs, and currency pricing. Define his explicit switching threshold from MoR to direct rails, plus 3 cross-border compliance blockers that must read zero before accepting payment."
+  },
+  "whiteboard_template": {
+    "diagnosis_zh": [
+      "早期 OPC 出海最大的隐性杀手是把 2% 的交易费率看得比 80 小时税务行政和违法漏税风险更重。",
+      "收入多币种而成本以美元计价时，必须做自然货币对冲（美元收入覆盖美元算力）加 5% FX 缓冲。"
+    ],
+    "diagnosis_en": [
+      "Early solo exporters often fixate on a 2% fee delta while ignoring 80 hours of tax filings and non-compliance penalties.",
+      "When revenue spans multiple currencies while compute bills in USD, match USD revenues to USD APIs and hold a 5% FX buffer."
+    ],
+    "options_zh": [
+      "方案 A：30 万美元 ARR 以内采用 MoR 全权处理全球 VAT/销售税与多币种发票，单人聚焦产品与增长。",
+      "方案 B：起步即自建海外公司并直连支付通道（前期固定费和合规风险过高）。",
+      "方案 C：仅收美元且屏蔽欧盟/日本客户（白白放弃 40% 高客单付费盘子）。"
+    ],
+    "options_en": [
+      "Option A: Use an MoR up to ~300k USD ARR to offload global VAT/sales tax and invoices while keeping solo focus on shipping.",
+      "Option B: Incorporate abroad and manage multi-country tax directly on day one (heavy fixed cost and risk).",
+      "Option C: USD-only US-only checkout (throws away 40% of warm EU/Japan demand)."
+    ],
+    "quantitative_evidence_zh": [
+      "在 8 万美元 ARR 处，MoR 年省 8,195 美元总成本；直至 ARR 跨越约 35–40 万美元，2.1% 的变动费差才开始超过固定合规年费。"
+    ],
+    "quantitative_evidence_en": [
+      "At 80k USD ARR, MoR saves 8,195 USD/year; the 2.1% variable fee spread only crosses fixed compliance costs around 350k–400k USD ARR."
+    ],
+    "fatal_risks_zh": [
+      "在定价页面写错“含税价”导致自己倒贴 20% 欧盟 VAT。",
+      "忽视 GDPR 数据删除接口或直接把欧盟用户业务文件转给未签 DPA 的第三方接口。"
+    ],
+    "fatal_risks_en": [
+      "Listing tax-inclusive EU prices by mistake and eating 20% VAT out of gross margin.",
+      "Skipping GDPR deletion flows or forwarding EU customer files to sub-processors without a signed DPA."
+    ]
+  }
+}

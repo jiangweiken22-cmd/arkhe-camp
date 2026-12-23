@@ -26,7 +26,10 @@ import {
   setLoadedContent,
 } from '@/data/contentRegistry';
 import { buildBuiltinD6ContentWrappers } from '@/data/d6Builtins';
-import { loadLocalPredictions, loadLocalTwins } from '@/services/d6Api';
+import { handoffToArkheOsOnApi, loadLocalPredictions, loadLocalTwins } from '@/services/d6Api';
+import type { CourseTrackId, ExtendedLabTabId } from '@/data/coursePaths';
+import type { StudioHubTab } from '@/components/studios/StudiosHub';
+import type { ArkheOsVetoPayload } from '@/components/studios/DebateArenaPage';
 import {
   checkPocketBaseHealth,
   claimKidOnPb,
@@ -99,6 +102,24 @@ const AiEnlightenmentHub = lazy(() =>
 const CoursePathPage = lazy(() =>
   import('@/pages/CoursePathPage').then((m) => ({ default: m.CoursePathPage })),
 );
+const ImmersiveClassroomPage = lazy(() =>
+  import('@/pages/ImmersiveClassroomPage').then((m) => ({ default: m.ImmersiveClassroomPage })),
+);
+const DeepTutorPanel = lazy(() =>
+  import('@/components/DeepTutorPanel').then((m) => ({ default: m.DeepTutorPanel })),
+);
+const StudiosHub = lazy(() =>
+  import('@/components/studios/StudiosHub').then((m) => ({ default: m.StudiosHub })),
+);
+const CatalogBrowserPanel = lazy(() =>
+  import('@/components/CatalogBrowserPanel').then((m) => ({ default: m.CatalogBrowserPanel })),
+);
+const CourseUploadStudioPage = lazy(() =>
+  import('@/pages/CourseUploadStudioPage').then((m) => ({ default: m.CourseUploadStudioPage })),
+);
+const CommunityHubPage = lazy(() =>
+  import('@/pages/CommunityHubPage').then((m) => ({ default: m.CommunityHubPage })),
+);
 const ReceiptPublicPage = lazy(() =>
   import('@/pages/ReceiptPublicPage').then((m) => ({ default: m.ReceiptPublicPage })),
 );
@@ -127,10 +148,28 @@ function loadOfflineSubmissions(fallback: SubmissionRecord[]): SubmissionRecord[
   return fallback;
 }
 
-type AppView = 'workbench' | 'courses' | 'ai-core' | 'build' | 'mentor' | 'portfolio';
+type AppView =
+  | 'workbench'
+  | 'courses'
+  | 'catalog'
+  | 'studio'
+  | 'community'
+  | 'ai-core'
+  | 'build'
+  | 'studios'
+  | 'classroom'
+  | 'deeptutor'
+  | 'mentor'
+  | 'portfolio';
 
 function readInitialRoute(): {
   view: AppView;
+  studioTab: StudioHubTab;
+  classroomSourceType?: string;
+  classroomSourceId?: string;
+  classroomCustomTopic?: string;
+  catalogPillar?: string;
+  catalogCourseId?: string;
   accountId: string;
   receiptToken: string | null;
   sharePortfolioToken: string | null;
@@ -146,21 +185,59 @@ function readInitialRoute(): {
   const collabRoomId = params.get('room');
   const collabCode = params.get('code');
   const v = params.get('view');
+  const tabParam = params.get('tab');
+  const studioTab: StudioHubTab =
+    tabParam === 'debates' || v === 'debates'
+      ? 'debates'
+      : tabParam === 'arkhesim' || v === 'arkhesim'
+        ? 'arkhesim'
+        : 'seminars';
   const view: AppView =
     v === 'mentor' ||
     v === 'portfolio' ||
     v === 'workbench' ||
     v === 'courses' ||
+    v === 'catalog' ||
+    v === 'studio' ||
+    v === 'community' ||
     v === 'build' ||
-    v === 'ai-core'
+    v === 'ai-core' ||
+    v === 'studios' ||
+    v === 'classroom' ||
+    v === 'deeptutor'
       ? v
       : v === 'course-path' || v === 'curriculum'
         ? 'courses'
-        : v === 'enlightenment' || v === 'labs'
-          ? 'ai-core'
-          : 'workbench';
+        : v === 'catalog-browser' || v === 'courses-catalog'
+          ? 'catalog'
+          : v === 'upload' || v === 'upload-studio' || v === 'course-studio'
+            ? 'studio'
+            : v === 'community-hub' || v === 'squads'
+              ? 'community'
+              : v === 'enlightenment' || v === 'labs'
+                ? 'ai-core'
+                : v === 'seminars' || v === 'debates' || v === 'arkhesim'
+                  ? 'studios'
+                  : v === 'openmaic'
+                    ? 'classroom'
+                    : v === 'tutor'
+                      ? 'deeptutor'
+                      : 'workbench';
   const accountId = params.get('account') || GUEST_ACCOUNT.id;
-  return { view, accountId, receiptToken, sharePortfolioToken, collabRoomId, collabCode };
+  return {
+    view,
+    studioTab,
+    classroomSourceType: params.get('source_type') || undefined,
+    classroomSourceId: params.get('source_id') || undefined,
+    classroomCustomTopic: params.get('topic') || undefined,
+    catalogPillar: params.get('pillar') || undefined,
+    catalogCourseId: params.get('course') || undefined,
+    accountId,
+    receiptToken,
+    sharePortfolioToken,
+    collabRoomId,
+    collabCode,
+  };
 }
 
 function decodePortfolioSharePayload(raw: string): Record<string, unknown> | null {
@@ -196,7 +273,38 @@ export const App: React.FC = () => {
   const [activeAccountId, setActiveAccountId] = useState<string>(initRoute.accountId);
   const [activeView, setActiveView] = useState<AppView>(initRoute.view);
   const [aiHubHall, setAiHubHall] = useState<'labs' | 'frontier' | 'curriculum'>('labs');
-  const [aiHubLab, setAiHubLab] = useState<'tokenizer' | 'attention' | 'embedding' | 'reasoning'>('tokenizer');
+  const [aiHubLab, setAiHubLab] = useState<ExtendedLabTabId>('tokenizer');
+  const [studioTab, setStudioTab] = useState<StudioHubTab>(initRoute.studioTab);
+  const [classroomSource, setClassroomSource] = useState<{
+    sourceType?: string;
+    sourceId?: string;
+    customTopic?: string;
+  }>({
+    sourceType: initRoute.classroomSourceType,
+    sourceId: initRoute.classroomSourceId,
+    customTopic: initRoute.classroomCustomTopic,
+  });
+  const [catalogTarget, setCatalogTarget] = useState<{
+    pillar?: string;
+    courseId?: string;
+  }>({
+    pillar: initRoute.catalogPillar,
+    courseId: initRoute.catalogCourseId,
+  });
+  const [deepTutorContext, setDeepTutorContext] = useState<{
+    activeLessonId?: string;
+    activeLabId?: string;
+    initialQuery?: string;
+  }>({});
+  const [selectedCourseTrack, setSelectedCourseTrack] = useState<CourseTrackId>(() =>
+    audienceMode === 'explorer' ? 'track_a' : audienceMode === 'adult' ? 'adult' : 'track_b',
+  );
+  const [arkheOsVetoReceipt, setArkheOsVetoReceipt] = useState<{
+    status: 'submitting' | 'dispatched' | 'offline';
+    handoffId?: string;
+    message: string;
+    payload: ArkheOsVetoPayload;
+  } | null>(null);
   const [buildZone, setBuildZone] = useState<BuildBenchZone>('prompt');
   const [buildContextCard, setBuildContextCard] = useState<KnowledgeCardData | null>(null);
   const [requestedCardId, setRequestedCardId] = useState<string | null>(null);
@@ -974,11 +1082,111 @@ export const App: React.FC = () => {
 
   const handleOpenAiCore = (
     hall: 'labs' | 'frontier' | 'curriculum' = 'labs',
-    lab?: 'tokenizer' | 'attention' | 'embedding' | 'reasoning',
+    lab?: ExtendedLabTabId,
   ) => {
     setAiHubHall(hall);
     if (lab) setAiHubLab(lab);
     setActiveView('ai-core');
+  };
+
+  const handleLaunchClassroom = (sourceType?: string, sourceId?: string, customTopic?: string) => {
+    setClassroomSource({ sourceType, sourceId, customTopic });
+    setActiveView('classroom');
+  };
+
+  const handleOpenStudios = (tab: StudioHubTab = 'seminars') => {
+    setStudioTab(tab);
+    setActiveView('studios');
+  };
+
+  const handleOpenCatalog = (opts?: { pillar?: string; courseId?: string }) => {
+    setCatalogTarget(opts || {});
+    setActiveView('catalog');
+  };
+
+  const handleOpenLabById = (labId: string) => {
+    if (labId === 'arkhesim') {
+      handleOpenStudios('arkhesim');
+      return;
+    }
+    if (labId === 'debate_arena') {
+      handleOpenStudios('debates');
+      return;
+    }
+    if (labId === 'seminar_studio') {
+      handleOpenStudios('seminars');
+      return;
+    }
+    if (labId === 'build_bench') {
+      handleOpenBuildBench('prompt');
+      return;
+    }
+    const validLabIds = new Set<ExtendedLabTabId>([
+      'tokenizer',
+      'attention',
+      'embedding',
+      'reasoning',
+      'micrograd',
+      'rlvr',
+      'kv_roofline',
+      'ai_margin',
+      'agent_eval',
+    ]);
+    const targetLab: ExtendedLabTabId = validLabIds.has(labId as ExtendedLabTabId)
+      ? (labId as ExtendedLabTabId)
+      : 'tokenizer';
+    handleOpenAiCore('labs', targetLab);
+  };
+
+  const handleOpenDeepTutor = (ctx?: {
+    activeLessonId?: string;
+    activeLabId?: string;
+    initialQuery?: string;
+  }) => {
+    if (ctx) {
+      setDeepTutorContext(ctx);
+    }
+    setActiveView('deeptutor');
+  };
+
+  const handleSendToArkheOsVeto = async (payload: ArkheOsVetoPayload) => {
+    const localId = `hof_ic_${Date.now().toString(36)}`;
+    if (!isPbAuthenticated()) {
+      setArkheOsVetoReceipt({
+        status: 'offline',
+        handoffId: localId,
+        message: isEn
+          ? `Prepared ArkheOS IC veto dossier (${payload.verdict}, ${payload.totalScore}/${payload.maxScore}) for offline export.`
+          : `已生成 ArkheOS 红蓝军 IC 裁决交接包（结论：${payload.verdict}，得分 ${payload.totalScore}/${payload.maxScore}），可下载标准 JSON。`,
+        payload,
+      });
+      return;
+    }
+
+    setArkheOsVetoReceipt({
+      status: 'submitting',
+      message: tr('正在发送至 ArkheOS 九席硬否决桥接接口…', 'Sending dossier to ArkheOS 9-seat veto bridge…'),
+      payload,
+    });
+    const res = await handoffToArkheOsOnApi({
+      project_id: currentProject.id,
+      project_title: `${currentProject.title} · ${payload.motionTitle}`,
+      station: 5,
+      summary: `Red-Team IC Verdict: ${payload.verdict} (${payload.totalScore}/${payload.maxScore}). Steelman: ${payload.steelmanText.slice(0, 240)}. Rebuttal: ${payload.rebuttalText.slice(0, 240)}`,
+      key_assumptions: [
+        `Motion: ${payload.motionId} (${payload.formatId})`,
+        `Triggered Vetoes: ${payload.triggeredVetoes.join(', ') || 'none'}`,
+        `Fallacy Yellow Cards: ${payload.thrownYellowCards.join(', ') || 'none'}`,
+      ],
+      verified_evidence_count: Object.keys(payload.scores).length,
+      source_stage: 'debate_red_team_ic',
+    });
+    setArkheOsVetoReceipt({
+      status: res.ok ? 'dispatched' : 'offline',
+      handoffId: res.handoff_id || localId,
+      message: res.message,
+      payload,
+    });
   };
 
   const handleOpenCourseAsset = (assetId: string) => {
@@ -1232,6 +1440,9 @@ export const App: React.FC = () => {
 
   const handleSwitchAudienceMode = (nextMode: AudienceMode) => {
     setAudienceMode(nextMode);
+    setSelectedCourseTrack(
+      nextMode === 'explorer' ? 'track_a' : nextMode === 'adult' ? 'adult' : 'track_b',
+    );
     const nextTrack = audienceModeToTrack(nextMode);
     if (kidProfileForWorkspace.track !== nextTrack) {
       void handleChangeTrack(kidProfileForWorkspace.id, nextTrack);
@@ -1568,6 +1779,10 @@ export const App: React.FC = () => {
     activeUser.role === 'mentor' || activeUser.role === 'admin' ? activeUser.id : 'mentor-zhou';
   const effectiveMentorName =
     activeUser.role === 'mentor' || activeUser.role === 'admin' ? activeUser.name : '周老师';
+  const wave4Role: 'student' | 'mentor' =
+    activeUser.role === 'mentor' || activeUser.role === 'admin' ? 'mentor' : 'student';
+  const wave4UserId = pbLoggedIn ? activeUser.id : undefined;
+  const wave4UserName = activeUser.id === 'guest' ? undefined : activeUser.name;
 
   // D12：只读免登录分享作品集页（?share_portfolio=...）
   if (sharedPortfolioData) {
@@ -1737,6 +1952,30 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`nav-pill ${activeView === 'catalog' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('catalog')}
+            data-testid="nav-catalog"
+          >
+            {tr('千课图谱', '1,060+ Catalog')}
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'studio' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('studio')}
+            data-testid="nav-studio"
+          >
+            {tr('课程上传', 'Upload Studio')}
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'community' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('community')}
+            data-testid="nav-community"
+          >
+            {tr('开源社区', 'Community')}
+          </button>
+          <button
+            type="button"
             className={`nav-pill nav-pill-ai-core ${activeView === 'ai-core' ? 'is-active' : ''}`}
             onClick={() => setActiveView('ai-core')}
             data-testid="nav-ai-core"
@@ -1750,6 +1989,33 @@ export const App: React.FC = () => {
             data-testid="nav-build"
           >
             {tr('AI 造物台', 'Build Bench')}
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'studios' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('studios')}
+            data-testid="nav-studios"
+          >
+            {tr('研讨与辩论', 'Seminars & Debates')}
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'classroom' ? 'is-active' : ''}`}
+            onClick={() => {
+              setClassroomSource({});
+              setActiveView('classroom');
+            }}
+            data-testid="nav-classroom"
+          >
+            {tr('沉浸课堂', 'Classroom')}
+          </button>
+          <button
+            type="button"
+            className={`nav-pill ${activeView === 'deeptutor' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('deeptutor')}
+            data-testid="nav-deeptutor"
+          >
+            {tr('DeepTutor', 'DeepTutor')}
           </button>
           <button
             type="button"
@@ -2059,22 +2325,72 @@ export const App: React.FC = () => {
           {activeView === 'courses' && (
             <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载系统课表…', 'Loading Courses…')} />}>
               <CoursePathPage
-                initialTrack={
-                  audienceMode === 'explorer'
-                    ? 'track_a'
-                    : audienceMode === 'adult'
-                      ? 'adult'
-                      : 'track_b'
-                }
+                initialTrack={selectedCourseTrack}
                 projectId={currentProject.id}
                 allCards={publishedAllCards}
                 lectures={publishedLectures}
                 ranges={publishedRanges}
                 onOpenLab={(labTabId) => handleOpenAiCore('labs', labTabId)}
                 onOpenAsset={handleOpenCourseAsset}
+                onOpenStudios={handleOpenStudios}
+                onLaunchClassroom={(sourceType, sourceId) => handleLaunchClassroom(sourceType, sourceId)}
+                onOpenDeepTutor={handleOpenDeepTutor}
+                onOpenCatalog={handleOpenCatalog}
+                onOpenUploadStudio={() => setActiveView('studio')}
+                onOpenCommunity={() => setActiveView('community')}
+                onTrackChange={setSelectedCourseTrack}
                 onBackToWorkbench={() => setActiveView('workbench')}
                 onProgressChange={(snapshot) => updateCoursePathProgress(currentProject.id, snapshot)}
               />
+            </Suspense>
+          )}
+
+          {activeView === 'catalog' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载 1,060+ 千课图谱…', 'Loading 1,060+ Course Catalog…')} />}>
+              <div style={{ maxWidth: 1360, margin: '0 auto', width: '100%', padding: '20px 16px 56px' }} data-testid="view-catalog">
+                <CatalogBrowserPanel
+                  lang={isEn ? 'en' : 'zh'}
+                  role={wave4Role}
+                  userId={wave4UserId}
+                  initialPillar={catalogTarget.pillar}
+                  initialCourseId={catalogTarget.courseId}
+                  onInitialFilterConsumed={() => setCatalogTarget({})}
+                  onLaunchClassroom={(sourceType, sourceId, customTopic) =>
+                    handleLaunchClassroom(sourceType, sourceId, customTopic)
+                  }
+                  onOpenLab={handleOpenLabById}
+                  onOpenDeepTutor={(topic) => handleOpenDeepTutor({ initialQuery: topic })}
+                />
+              </div>
+            </Suspense>
+          )}
+
+          {activeView === 'studio' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载课程上传与改造工坊…', 'Loading Course Upload Studio…')} />}>
+              <div style={{ maxWidth: 1360, margin: '0 auto', width: '100%', padding: '20px 16px 56px' }} data-testid="view-studio">
+                <CourseUploadStudioPage
+                  lang={isEn ? 'en' : 'zh'}
+                  role={wave4Role}
+                  userId={wave4UserId}
+                  onLaunchClassroom={(sourceType, sourceId, customTopic) =>
+                    handleLaunchClassroom(sourceType, sourceId, customTopic)
+                  }
+                />
+              </div>
+            </Suspense>
+          )}
+
+          {activeView === 'community' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载开源共学社区…', 'Loading Open-Source Community Hub…')} />}>
+              <div style={{ maxWidth: 1360, margin: '0 auto', width: '100%', padding: '20px 16px 56px' }} data-testid="view-community">
+                <CommunityHubPage
+                  lang={isEn ? 'en' : 'zh'}
+                  role={wave4Role}
+                  userId={wave4UserId}
+                  userName={wave4UserName}
+                  onOpenCourse={(courseId) => handleOpenCatalog({ courseId })}
+                />
+              </div>
             </Suspense>
           )}
 
@@ -2088,12 +2404,108 @@ export const App: React.FC = () => {
                 ranges={publishedRanges}
                 initialHall={aiHubHall}
                 initialLab={aiHubLab}
+                initialLabTab={aiHubLab}
                 onOpenBuildBench={handleOpenBuildBench}
                 onBackToWorkbench={(st) => {
                   if (st) handleSelectStation(st);
                   setActiveView('workbench');
                 }}
               />
+            </Suspense>
+          )}
+
+          {activeView === 'studios' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载研讨与辩论工坊…', 'Loading Seminars & Debates…')} />}>
+              <div style={{ padding: '20px 16px 48px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {arkheOsVetoReceipt && (
+                  <div
+                    className="section-card"
+                    style={{
+                      maxWidth: 1280,
+                      width: '100%',
+                      margin: '0 auto',
+                      background: arkheOsVetoReceipt.status === 'dispatched' ? 'var(--evidence-wash)' : 'var(--paper)',
+                      border: '1px solid var(--evidence-edge)',
+                      padding: '12px 16px',
+                    }}
+                    data-testid="arkheos-veto-receipt"
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                      <div>
+                        <strong className="small">
+                          {tr('ArkheOS 硬否决交接回执', 'ArkheOS Veto Handoff Receipt')}
+                          {arkheOsVetoReceipt.handoffId ? ` (${arkheOsVetoReceipt.handoffId})` : ''}
+                        </strong>
+                        <p className="xs muted" style={{ marginTop: 2 }}>
+                          {arkheOsVetoReceipt.message}
+                        </p>
+                      </div>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="btn btn-outline btn-sm"
+                          onClick={() => {
+                            const blob = new Blob([JSON.stringify(arkheOsVetoReceipt.payload, null, 2)], {
+                              type: 'application/json; charset=utf-8',
+                            });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `arkheos-veto-${arkheOsVetoReceipt.handoffId || 'dossier'}.json`;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                          }}
+                        >
+                          {tr('下载交接 JSON', 'Download JSON')}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => setArkheOsVetoReceipt(null)}
+                        >
+                          {tr('关闭', 'Dismiss')}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <StudiosHub
+                  lang={isEn ? 'en' : 'zh'}
+                  initialTab={studioTab}
+                  onLaunchClassroom={(sourceType, sourceId) => handleLaunchClassroom(sourceType, sourceId)}
+                  onSendToArkheOsVeto={(payload) => void handleSendToArkheOsVeto(payload)}
+                />
+              </div>
+            </Suspense>
+          )}
+
+          {activeView === 'classroom' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载沉浸互动课堂…', 'Loading Immersive Classroom…')} />}>
+              <ImmersiveClassroomPage
+                key={`${classroomSource.sourceType || 'default'}:${classroomSource.sourceId || 'launcher'}:${classroomSource.customTopic || ''}`}
+                lang={isEn ? 'en' : 'zh'}
+                initialSourceType={classroomSource.sourceType}
+                initialSourceId={classroomSource.sourceId}
+                initialCustomTopic={classroomSource.customTopic}
+                trackId={selectedCourseTrack}
+                onBack={() => setActiveView('courses')}
+              />
+            </Suspense>
+          )}
+
+          {activeView === 'deeptutor' && (
+            <Suspense fallback={<WarmPaperSkeleton label={tr('正在加载 DeepTutor 双循环引擎…', 'Loading DeepTutor…')} />}>
+              <div style={{ maxWidth: 1280, margin: '0 auto', width: '100%', padding: '20px 16px 48px' }}>
+                <DeepTutorPanel
+                  lang={isEn ? 'en' : 'zh'}
+                  trackId={selectedCourseTrack}
+                  activeLessonId={deepTutorContext.activeLessonId}
+                  activeLabId={deepTutorContext.activeLabId}
+                  initialQuery={deepTutorContext.initialQuery}
+                />
+              </div>
             </Suspense>
           )}
 
@@ -2135,6 +2547,11 @@ export const App: React.FC = () => {
                 onExemptReceipt={handleExemptReceipt}
                 onUpdateContentStatus={handleUpdateContentStatus}
                 onAdoptRsiProposal={handleAdoptRsiProposal}
+                onLaunchClassroom={(sourceType, sourceId, customTopic) =>
+                  handleLaunchClassroom(sourceType, sourceId, customTopic)
+                }
+                onOpenLab={handleOpenLabById}
+                onOpenDeepTutor={(topic) => handleOpenDeepTutor({ initialQuery: topic })}
               />
             </Suspense>
           )}

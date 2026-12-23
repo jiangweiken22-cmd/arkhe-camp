@@ -1,0 +1,224 @@
+{
+  "id": "conundrum-07",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "高中创业队营收分账与股权争议：按投入小时算，还是按拉来付费客户算？",
+  "title_en": "High-School Startup Equity Dispute: Split by Hours Coded or Paying Customers Closed?",
+  "summary_zh": "4 周孵化营冲刺收尾，两位高中联创卖出 2,400 元真实订阅，但开发写代码 70 小时、商务跑访谈拉单 25 小时，决定继续做下去时对 50/50 起了分歧。",
+  "summary_en": "After a 4-week sprint netting 2,400 RMB in paid subscriptions, a coder (70 hours) and a sales lead (25 hours, closed 85% of revenue) clash over keeping a 50/50 split.",
+  "story_zh": "你和搭档参加 4 周青少年创始人营，合做了一款帮社区画室自动排课与发续费提醒的小工具，成功签下 8 家付费画室、实收 2,400 元。结营后你们决定长期经营并注册主体，但在分股权和利润时卡住了：负责开发的小林熬夜写了 70 小时代码和评测脚本，认为没有产品什么都卖不出去，要求占 70%；负责市场与销售的小宁只记了 25 小时工时，但跑了 35 家画室完成 30 场访谈并签回其中 7 家付费单，认为“没我跑单代码值零元”，坚持至少 50/50。现在下周还有 4 家画室等着签约续谈。",
+  "story_en": "You and your co-founder just finished a 4-week youth founder sprint building an automated scheduling and renewal tool for local art studios, closing 8 paying studios and 2,400 RMB in revenue. Preparing to continue long-term, you hit a deadlock: Lin logged 70 late-night hours writing code and eval scripts and argues for 70% equity since nothing sells without software. Ning logged 25 hours yet visited 35 studios, ran 30 interviews, and closed 7 of the 8 paying contracts, insisting on at least 50/50 because code without customers earns zero. Four more studios expect follow-up calls next week.",
+  "decision_prompt_zh": "如果你们邀请你做独立调解人，你会把哪套合作契约拍在桌上？",
+  "decision_prompt_en": "Invited as an impartial mediator, which co-founder compact do you place on the table?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "股权维持 50/50 但绑 24 个月兑现（Vesting）+ 每季度目标打卡，早期营收按销售提成 15% + 其余平分",
+      "label_en": "Keep 50/50 equity bound by 24-month vesting and quarterly milestones; split cash as 15% sales commission plus equal remainder",
+      "rationale_zh": "承认未来 2 年的长期价值远大于过去 4 周，用兑现条款防范有人中途离场，同时用现金提成体现拉单激励。",
+      "rationale_en": "Recognizes that future 24-month execution dwarfs 4 sprint weeks, protects against early dropouts via vesting, and rewards live sales in cash.",
+      "second_order_risk_zh": "小林短期仍可能觉得过去 70 小时吃亏，且季度目标若定义含糊，3 个月后会再次吵架。",
+      "second_order_risk_en": "Lin may still resent the past 70-hour gap, and vague quarterly milestones invite another clash in 90 days.",
+      "id": "A",
+      "label": "股权维持 50/50 但绑 24 个月兑现（Vesting）+ 每季度目标打卡，早期营收按销售提成 15% + 其余平分",
+      "rationale": "承认未来 2 年的长期价值远大于过去 4 周，用兑现条款防范有人中途离场，同时用现金提成体现拉单激励。",
+      "second_order_risk": "小林短期仍可能觉得过去 70 小时吃亏，且季度目标若定义含糊，3 个月后会再次吵架。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "按过去 4 周投入小时与交付拆成 60/40（开发 60%、销售 40%），但设定只要再签 15 家新客销售可追回至 50/50",
+      "label_en": "Set initial equity at 60/40 (coder/sales) with an automatic earn-back to 50/50 once 15 new paying studios close",
+      "rationale_zh": "先认可已落地的重工程投入，同时给销售方清晰可量化的追平跑道，把争吵变成冲业绩动力。",
+      "rationale_en": "Acknowledges completed heavy build effort while giving sales a crisp, verifiable milestone to earn parity.",
+      "second_order_risk_zh": "激励销售为了凑 15 单去签低质量、难服务的亏本客户，把烂摊子丢给开发售后。",
+      "second_order_risk_en": "Incentivizes chasing low-fit or high-churn studios just to hit 15 contracts, dumping support chaos onto engineering.",
+      "id": "B",
+      "label": "按过去 4 周投入小时与交付拆成 60/40（开发 60%、销售 40%），但设定只要再签 15 家新客销售可追回至 50/50",
+      "rationale": "先认可已落地的重工程投入，同时给销售方清晰可量化的追平跑道，把争吵变成冲业绩动力。",
+      "second_order_risk": "激励销售为了凑 15 单去签低质量、难服务的亏本客户，把烂摊子丢给开发售后。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "采用动态“切派”记账法：把开发工时按市场时薪折算、把实收现金按双倍权重计分，每月随真实投入动态结算直到转正式公司",
+      "label_en": "Use a dynamic contribution ledger weighting dev hours at fair rate and closed net revenue at 2x until formal incorporation",
+      "rationale_zh": "彻底摆脱主观讨价还价，每笔时间、资金和实收成交都有透明公式可查。",
+      "rationale_en": "Replaces subjective ego battles with an auditable ledger tracking time, cash, and net collected revenue.",
+      "second_order_risk_zh": "容易诱发“磨洋工刷工时”心态，两人把精力耗在记账核算上而丢掉信任。",
+      "second_order_risk_en": "Can trigger hour-padding games and turn co-founders into suspicious accountants.",
+      "id": "C",
+      "label": "采用动态“切派”记账法：把开发工时按市场时薪折算、把实收现金按双倍权重计分，每月随真实投入动态结算直到转正式公司",
+      "rationale": "彻底摆脱主观讨价还价，每笔时间、资金和实收成交都有透明公式可查。",
+      "second_order_risk": "容易诱发“磨洋工刷工时”心态，两人把精力耗在记账核算上而丢掉信任。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "趁早体面分家：2,400 元现结平分，开源基础代码各自保留一份，不再捆绑长期股权",
+      "label_en": "Part cleanly now: split the 2,400 RMB 50/50, keep shared MIT base code, and avoid locking into mismatched long-term equity",
+      "rationale_zh": "在营收只有 2,400 元时就互不服气，说明核心价值观不合，早散伙比一年后打官司便宜一百倍。",
+      "rationale_en": "Deep resentment at 2,400 RMB signals value misalignment; separating early avoids catastrophic disputes later.",
+      "second_order_risk_zh": "白白拆散了一个难得能同时写代码又能跑通 8 家陌生付费单的互补双人组。",
+      "second_order_risk_en": "Breaks up a rare complementary duo that already proved both technical shipping and stranger sales.",
+      "id": "D",
+      "label": "趁早体面分家：2,400 元现结平分，开源基础代码各自保留一份，不再捆绑长期股权",
+      "rationale": "在营收只有 2,400 元时就互不服气，说明核心价值观不合，早散伙比一年后打官司便宜一百倍。",
+      "second_order_risk": "白白拆散了一个难得能同时写代码又能跑通 8 家陌生付费单的互补双人组。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c07-f1",
+      "question_zh": "如果一年后产品月营收做到 5 万元，过去那 4 周的 70 小时代码和 25 小时跑单，在全周期价值里占不到 5%。为什么创始人却总爱死磕头一个月的苦劳？",
+      "question_en": "If monthly revenue reaches 50,000 RMB a year from now, those first 4 weeks represent under 5% of total effort. Why do founders obsess over month-one sweat?",
+      "probes_assumption_zh": "揭示股权反映“未来 3–5 年承诺”而非“上个月工时”的第一性原理。",
+      "probes_assumption_en": "Highlights that equity prices future multi-year commitment more than past sprint hours."
+    },
+    {
+      "id": "c07-f2",
+      "question_zh": "在 B 方案里，怎么把“15 家新客”指标改写得既防刷单、又保障留存与毛利？",
+      "question_en": "In Option B, how would you tighten the '15 new studios' milestone to prevent low-quality churn deals?",
+      "probes_assumption_zh": "训练防指标异化（Goodhart's Law）的契约设计。",
+      "probes_assumption_en": "Trains anti-gaming milestone design against Goodhart's Law."
+    },
+    {
+      "id": "c07-f3",
+      "question_zh": "高中生面临升学与考试压力，如果其中一人高三暂停投入 8 个月，你的股权协议里哪一条能防止“躺赢死股”？",
+      "question_en": "High-school founders face exam crunches. If one partner pauses for 8 months, which clause prevents dead equity?",
+      "probes_assumption_zh": "引入 Cliff（悬崖期）与 Vesting（成熟兑现）的实操价值。",
+      "probes_assumption_en": "Grounds cliff and vesting mechanics in real student schedule risk."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "创业史上最致命的坑之一是给联创极端失衡的 70/30，导致小股方 3 个月后彻底泄气。用 50/50 加 24 个月按月兑现锁住未来投入，再用 15% 现金提成奖励签单，两头平衡最稳。",
+      "opening_en": "Skewed 70/30 splits routinely demotivate co-founders within 90 days. Pairing 50/50 with 24-month vesting aligns future commitment while a 15% cash commission honors immediate sales.",
+      "challenge_zh": "支持 60/40 的人，你们想过吗：如果下周小林去忙竞赛，小宁拿着小股为什么还要冒雨去谈那 4 家画室？",
+      "challenge_en": "To 60/40 backers: if Lin pauses for an olympiad next week, why should Ning hustle to close 4 more studios as a minority holder?"
+    },
+    "skeptic": {
+      "stance_option_id": "D",
+      "opening_zh": "才赚 2,400 元就开始互相贬低对方核心价值，这不是比例算术题，是双方根本不尊重彼此工种。强行用复杂公式捆绑只会把战火拖到营收变大时爆炸。",
+      "opening_en": "Belittling each other's craft at 2,400 RMB signals a trust fracture, not a math problem. Complex formulas only postpone an uglier breakup once stakes rise.",
+      "challenge_zh": "选 A 绑 24 个月兑现的人，如果双方从今天起就互相提防工时够不够，谁来当那 24 个月里的裁判？",
+      "challenge_en": "To Option A voters: if both partners already distrust each other's effort today, who referees milestone disputes for the next 24 months?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "高中创业队营收分账与股权争议：按投入小时算，还是按拉来付费客户算？",
+  "summary": "4 周孵化营冲刺收尾，两位高中联创卖出 2,400 元真实订阅，但开发写代码 70 小时、商务跑访谈拉单 25 小时，决定继续做下去时对 50/50 起了分歧。",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你和搭档参加 4 周青少年创始人营，合做了一款帮社区画室自动排课与发续费提醒的小工具，成功签下 8 家付费画室、实收 2,400 元。结营后你们决定长期经营并注册主体，但在分股权和利润时卡住了：负责开发的小林熬夜写了 70 小时代码和评测脚本，认为没有产品什么都卖不出去，要求占 70%；负责市场与销售的小宁只记了 25 小时工时，但跑了 35 家画室完成 30 场访谈并签回其中 7 家付费单，认为“没我跑单代码值零元”，坚持至少 50/50。现在下周还有 4 家画室等着签约续谈。",
+  "scenario_en": "You and your co-founder just finished a 4-week youth founder sprint building an automated scheduling and renewal tool for local art studios, closing 8 paying studios and 2,400 RMB in revenue. Preparing to continue long-term, you hit a deadlock: Lin logged 70 late-night hours writing code and eval scripts and argues for 70% equity since nothing sells without software. Ning logged 25 hours yet visited 35 studios, ran 30 interviews, and closed 7 of the 8 paying contracts, insisting on at least 50/50 because code without customers earns zero. Four more studios expect follow-up calls next week.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "如果一年后产品月营收做到 5 万元，过去那 4 周的 70 小时代码和 25 小时跑单，在全周期价值里占不到 5%。为什么创始人却总爱死磕头一个月的苦劳？",
+    "在 B 方案里，怎么把“15 家新客”指标改写得既防刷单、又保障留存与毛利？",
+    "高中生面临升学与考试压力，如果其中一人高三暂停投入 8 个月，你的股权协议里哪一条能防止“躺赢死股”？"
+  ],
+  "socratic_questions_en": [
+    "If monthly revenue reaches 50,000 RMB a year from now, those first 4 weeks represent under 5% of total effort. Why do founders obsess over month-one sweat?",
+    "In Option B, how would you tighten the '15 new studios' milestone to prevent low-quality churn deals?",
+    "High-school founders face exam crunches. If one partner pauses for 8 months, which clause prevents dead equity?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

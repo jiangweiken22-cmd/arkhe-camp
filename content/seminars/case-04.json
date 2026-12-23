@@ -1,0 +1,255 @@
+{
+  "id": "case-04",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "hbs_case",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c"
+  ],
+  "duration_minutes": 75,
+  "title_zh": "青少年微创业定价转向：从 200 个同学点赞到 38 份陌生人付费订阅的真实复盘",
+  "title_en": "Youth Micro-Venture Pricing Pivot: From 200 Free Classmate Likes to 38 Paid Stranger Subscriptions",
+  "summary_zh": "一支 16 岁三人队做出的数学错题闪卡工具获赞无数却零收入，直到他们把买家从“初中生自己”切换为“考前家长”并重构三档报价。",
+  "summary_en": "A 16-year-old trio built a math error-card tool with 200 free likes and zero revenue until pivoting buyer persona from students to exam-month parents.",
+  "protagonist": {
+    "name_zh": "陈思源与队友",
+    "name_en": "Siyuan Chen & Team",
+    "role_zh": "高中创始人小队（3 人）",
+    "role_en": "High-School Founder Trio",
+    "company_zh": "三分钟错题盒（SnapDrill）",
+    "company_en": "SnapDrill",
+    "context_date": "2026-05"
+  },
+  "narrative_zh": "在 5 周高中创业营的第 2 周，陈思源和两位同学做出了 SnapDrill：拍下数学错题，自动生成同题型变式卡并每天推送 3 分钟复习。校园内测非常热闹，200 位同学注册并夸它“界面很爽”。但第 3 周开启 19 元/月收费测试以冲刺 1,800 元（约 250 美元）真实营收门禁时，整整 5 天只卖出 2 单，而且两单都是自己表哥和好朋友买的！队内士气大跌，有人想放弃收费改成免费刷下载量去打比赛。导师带着他们重跑 18 场不推销访谈，意外发现：学生确实嫌整理错题麻烦，但真正每周焦虑到花 200 元买教辅、且掌握支付权的是初二初三家长；而且家长最担心的核心痛点在于“上周错的题月考原封不动又错一遍”。",
+  "narrative_en": "By Week 2 of a 5-week high-school incubator, Siyuan Chen and two classmates shipped SnapDrill: snap a photo of a missed math problem to generate twin practice drills for a 3-minute daily review. Campus beta looked booming with 200 signups and glowing compliments. Yet when they turned on 19 RMB/month billing in Week 3 to pass a 1,800 RMB (~250 USD) real-revenue gate, 5 days produced only 2 sales, both from a cousin and a best friend. Morale plunged and one teammate wanted to go free to chase pitch-contest downloads. Their mentor pushed 18 non-pitching interviews and uncovered a decisive gap: students disliked organizing errors, yet 8th and 9th grade parents held the wallet and already spent 200 RMB/month on workbooks out of dread that kids would miss the exact same problem twice on midterms.",
+  "exhibits": [
+    {
+      "exhibit_id": "EX-1",
+      "title_zh": "两轮定价与买方对象切换实测结果（每轮 7 天，零广告费）",
+      "title_en": "7-Day Live Pricing & Buyer-Persona Pivot Results (Zero Ad Spend)",
+      "columns_zh": [
+        "测试轮次",
+        "触达对象",
+        "核心报价方案",
+        "有效触达数",
+        "陌生人实付单",
+        "实收总额 (RMB)"
+      ],
+      "columns_en": [
+        "Experiment",
+        "Target Buyer",
+        "Offer & Pricing",
+        "Contacts Reached",
+        "Paid Stranger Orders",
+        "Collected Cash (RMB)"
+      ],
+      "rows": [
+        [
+          "Round 1 (Week 3)",
+          "Students directly",
+          "19 RMB/month student pass",
+          "140 classmates",
+          "0 (2 friends excluded)",
+          "0"
+        ],
+        [
+          "Round 2 (Week 4)",
+          "Grade 8-9 parents",
+          "49 RMB exam-sprint pack (30 days + weekly parent error-closure card)",
+          "112 community parents",
+          "29 one-off + 9 term bundles (129 RMB)",
+          "2,582"
+        ]
+      ],
+      "takeaway_zh": "把使用者（学生）与买单人（家长）分开设计交付价值，加上“周度错题清零报告”与考前冲刺包，陌生实收 7 天内从 0 元跃升至 2,582 元。",
+      "takeaway_en": "Separating the user (student) from the buyer (parent) with a weekly error-closure report lifted stranger revenue from 0 to 2,582 RMB in 7 days."
+    },
+    {
+      "exhibit_id": "EX-2",
+      "title_zh": "单单变动成本与单位毛利核算（38 位陌生付费客）",
+      "title_en": "Unit Cost & Contribution Margin Ledger (38 Paying Strangers)",
+      "columns_zh": [
+        "成本科目",
+        "单客金额 (RMB)",
+        "占平均客单 68 元比",
+        "备注"
+      ],
+      "columns_en": [
+        "Cost Item",
+        "Per-Buyer Amount (RMB)",
+        "Share of 68 RMB Avg Ticket",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "OCR + Small-Model Twin Generation",
+          "6.40",
+          "9.4%",
+          "Avg 45 problems/month per student"
+        ],
+        [
+          "Payment Processing & Receipt Fee",
+          "1.20",
+          "1.8%",
+          "Standard checkout rail"
+        ],
+        [
+          "15% Re-generation & Support Buffer",
+          "1.15",
+          "1.7%",
+          "Safety cushion for retries"
+        ],
+        [
+          "Unit Contribution Margin",
+          "59.25",
+          "87.1%",
+          "Healthy cash surplus after fixed domain cost"
+        ]
+      ],
+      "takeaway_zh": "每单贡献毛利达 59.25 元（87.1%），彻底验证了青少年团队靠真实陌生付费跑正单位经济的可行性。",
+      "takeaway_en": "Contribution margin hits 59.25 RMB per buyer (87.1%), proving a teen team can run profitable stranger-paid unit economics."
+    }
+  ],
+  "monday_morning_decision_zh": "跨过 2,582 元营收门禁后，小队面临结营后的新抉择：38 位家长里有 14 位问“考完试寒暑假还用不用续费”。下周一团队应推出哪套 3 档定价与留存机制来避免“考完即流失”？",
+  "monday_morning_decision_en": "After clearing the 2,582 RMB gate, 14 of the 38 parents ask whether to renew after midterms end. Which 3-tier pricing and retention cadence should the team launch Monday to avoid post-exam cliff churn?",
+  "board_synthesis_guide": {
+    "diagnosis_zh": [
+      "第 3 周零成交是因为找错了决策买单单元（DMU）：学生是使用者，家长才是掏钱人。",
+      "同学 200 个免费赞属于虚荣指标，亲友 2 单严禁算作真实市场验证。"
+    ],
+    "diagnosis_en": [
+      "Week-3 zero sales came from targeting the wrong Decision-Making Unit (DMU): teens use it, parents pay.",
+      "200 free classmate likes are vanity metrics, and 2 friend purchases never count as market proof."
+    ],
+    "options_zh": [
+      "方案 A：保留 49 元月考冲刺单次包作低门槛入口，主推 129 元整学期包（含考前错题闭环清单）与 249 元多科家庭包。",
+      "方案 B：改做纯免费广告版，放弃家长付费。",
+      "方案 C：直接做 B2B 找校外培训班打包卖团购码（可作第 2 阶段渠道扩展）。"
+    ],
+    "options_en": [
+      "Option A: Keep 49 RMB exam-sprint as entry hook, anchor on 129 RMB full-term pass and 249 RMB multi-subject family bundle.",
+      "Option B: Abandon paid buyers for ad-supported free usage.",
+      "Option C: Pilot B2B bulk codes with local math tutors as a Phase-2 channel."
+    ],
+    "quantitative_evidence_zh": [
+      "112 位陌生家长触达拿下 38 单，冷启动转化率达 33.9%，证明“避免重复错题”戳中刚性痛点。",
+      "扣除 OCR/LLM 与 15% 损耗后毛利高达 87.1%，具备充足空间做老带新推荐返现。"
+    ],
+    "quantitative_evidence_en": [
+      "38 orders from 112 cold community parents equals 33.9% conversion, proving intense pain around repeat test errors.",
+      "87.1% contribution margin gives ample room for parent-to-parent referral credits."
+    ],
+    "fatal_risks_zh": [
+      "孩子觉得家长端周报像“打小报告监控”，从而抗拒拍题导致 4 周留存暴跌。",
+      "数学变式题自动出题偶发算错答案，毁掉家长对专业准确度的信任。"
+    ],
+    "fatal_risks_en": [
+      "If students feel the parent weekly report is surveillance, they stop snapping photos and 4-week retention collapses.",
+      "Even occasional wrong math answer keys from an unverified LLM shatter parent trust instantly."
+    ]
+  },
+  "mentor_facilitation_notes": {
+    "cold_call_opening_zh": "为什么同一款代码、同一套拍照功能，卖给学生 19 元没人买，卖给家长 49 元甚至 129 元反而一周成交 38 单？",
+    "cold_call_opening_en": "How did the exact same code fail at 19 RMB with students yet close 38 stranger orders at 49 to 129 RMB with parents in one week?",
+    "common_student_traps_zh": [
+      "把好朋友的付费或点赞当成产品验证通过，迟迟不愿触达陌生人。",
+      "忽略数学题必须挂确定性计算器/SymPy 验证答案，防止 AI 幻觉出假解析。"
+    ],
+    "common_student_traps_en": [
+      "Counting friend purchases or free likes as validation instead of testing strangers.",
+      "Forgetting to verify generated math solutions with deterministic code (e.g., SymPy) before showing learners."
+    ],
+    "framework_takeaway_zh": "区分使用者与付费决策人（DMU），把免费虚荣赞清零，以陌生人真金白银和真实续费验证产品价值。",
+    "framework_takeaway_en": "Separate User from Buyer (DMU), discard vanity likes, and validate with stranger cash plus repeat usage."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Field Case Studio",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original youth venture DMU and pricing-pivot case study."
+  },
+  "external_further_reading": [
+    {
+      "source": "Introducing Marketing (BCcampus, UMN OTL, CC BY)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/introducing-marketing",
+      "summary": "Verified CC BY marketing textbook covering buyer personas, DMUs, and value positioning.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "经核验的 CC BY 营销教材，系统讲解买方画像、决策单元与价值定位。"
+    },
+    {
+      "source": "MIT LaunchX Youth Entrepreneurship Program",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.launchx.com/",
+      "summary": "Proprietary high-school venture incubator known for real revenue gates; external link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "以真实陌生营收门禁闻名的青少年创业项目，仅作外部背景参考。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "青少年微创业定价转向：从 200 个同学点赞到 38 份陌生人付费订阅的真实复盘",
+  "summary": "一支 16 岁三人队做出的数学错题闪卡工具获赞无数却零收入，直到他们把买家从“初中生自己”切换为“考前家长”并重构三档报价。",
+  "seminar_format": "hbs_case",
+  "scenario": "在 5 周高中创业营的第 2 周，陈思源和两位同学做出了 SnapDrill：拍下数学错题，自动生成同题型变式卡并每天推送 3 分钟复习。校园内测非常热闹，200 位同学注册并夸它“界面很爽”。但第 3 周开启 19 元/月收费测试以冲刺 1,800 元（约 250 美元）真实营收门禁时，整整 5 天只卖出 2 单，而且两单都是自己表哥和好朋友买的！队内士气大跌，有人想放弃收费改成免费刷下载量去打比赛。导师带着他们重跑 18 场不推销访谈，意外发现：学生确实嫌整理错题麻烦，但真正每周焦虑到花 200 元买教辅、且掌握支付权的是初二初三家长；而且家长最担心的核心痛点在于“上周错的题月考原封不动又错一遍”。",
+  "scenario_en": "By Week 2 of a 5-week high-school incubator, Siyuan Chen and two classmates shipped SnapDrill: snap a photo of a missed math problem to generate twin practice drills for a 3-minute daily review. Campus beta looked booming with 200 signups and glowing compliments. Yet when they turned on 19 RMB/month billing in Week 3 to pass a 1,800 RMB (~250 USD) real-revenue gate, 5 days produced only 2 sales, both from a cousin and a best friend. Morale plunged and one teammate wanted to go free to chase pitch-contest downloads. Their mentor pushed 18 non-pitching interviews and uncovered a decisive gap: students disliked organizing errors, yet 8th and 9th grade parents held the wallet and already spent 200 RMB/month on workbooks out of dread that kids would miss the exact same problem twice on midterms.",
+  "case_dossier": {
+    "protagonist": {
+      "name_zh": "陈思源与队友",
+      "name_en": "Siyuan Chen & Team",
+      "role_zh": "高中创始人小队（3 人）",
+      "role_en": "High-School Founder Trio",
+      "company_zh": "三分钟错题盒（SnapDrill）",
+      "company_en": "SnapDrill",
+      "context_date": "2026-05"
+    },
+    "exhibits_count": 2,
+    "monday_morning_decision_zh": "跨过 2,582 元营收门禁后，小队面临结营后的新抉择：38 位家长里有 14 位问“考完试寒暑假还用不用续费”。下周一团队应推出哪套 3 档定价与留存机制来避免“考完即流失”？",
+    "monday_morning_decision_en": "After clearing the 2,582 RMB gate, 14 of the 38 parents ask whether to renew after midterms end. Which 3-tier pricing and retention cadence should the team launch Monday to avoid post-exam cliff churn?"
+  },
+  "whiteboard_template": {
+    "diagnosis_zh": [
+      "第 3 周零成交是因为找错了决策买单单元（DMU）：学生是使用者，家长才是掏钱人。",
+      "同学 200 个免费赞属于虚荣指标，亲友 2 单严禁算作真实市场验证。"
+    ],
+    "diagnosis_en": [
+      "Week-3 zero sales came from targeting the wrong Decision-Making Unit (DMU): teens use it, parents pay.",
+      "200 free classmate likes are vanity metrics, and 2 friend purchases never count as market proof."
+    ],
+    "options_zh": [
+      "方案 A：保留 49 元月考冲刺单次包作低门槛入口，主推 129 元整学期包（含考前错题闭环清单）与 249 元多科家庭包。",
+      "方案 B：改做纯免费广告版，放弃家长付费。",
+      "方案 C：直接做 B2B 找校外培训班打包卖团购码（可作第 2 阶段渠道扩展）。"
+    ],
+    "options_en": [
+      "Option A: Keep 49 RMB exam-sprint as entry hook, anchor on 129 RMB full-term pass and 249 RMB multi-subject family bundle.",
+      "Option B: Abandon paid buyers for ad-supported free usage.",
+      "Option C: Pilot B2B bulk codes with local math tutors as a Phase-2 channel."
+    ],
+    "quantitative_evidence_zh": [
+      "112 位陌生家长触达拿下 38 单，冷启动转化率达 33.9%，证明“避免重复错题”戳中刚性痛点。",
+      "扣除 OCR/LLM 与 15% 损耗后毛利高达 87.1%，具备充足空间做老带新推荐返现。"
+    ],
+    "quantitative_evidence_en": [
+      "38 orders from 112 cold community parents equals 33.9% conversion, proving intense pain around repeat test errors.",
+      "87.1% contribution margin gives ample room for parent-to-parent referral credits."
+    ],
+    "fatal_risks_zh": [
+      "孩子觉得家长端周报像“打小报告监控”，从而抗拒拍题导致 4 周留存暴跌。",
+      "数学变式题自动出题偶发算错答案，毁掉家长对专业准确度的信任。"
+    ],
+    "fatal_risks_en": [
+      "If students feel the parent weekly report is surveillance, they stop snapping photos and 4-week retention collapses.",
+      "Even occasional wrong math answer keys from an unverified LLM shatter parent trust instantly."
+    ]
+  }
+}

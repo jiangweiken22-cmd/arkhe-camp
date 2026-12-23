@@ -1,0 +1,225 @@
+{
+  "id": "conundrum-06",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "conundrum",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_a",
+    "track_b",
+    "track_c"
+  ],
+  "duration_minutes": 45,
+  "title_zh": "校园笔记共享工具：免费带推广推荐，还是月付 10 元零广告？",
+  "title_en": "Campus Study-Notes App: Free With Sponsored Picks or 10 RMB/Month Ad-Free?",
+  "summary_zh": "你的复习笔记小工具已有 600 名同学在用，服务器和 API 月费涨到 1,800 元。要靠校外教辅推广免费，还是直接收月费？",
+  "summary_en": "Your study-notes app serves 600 students and monthly server/API costs just hit 1,800 RMB. Fund it with tutoring sponsorships or charge 10 RMB/month?",
+  "story_zh": "你们做的校园错题与笔记整理工具上线两个月，已经有 600 位活跃同学，大家最夸它干净好用。但随着查题和汇总用量暴涨，云主机与大模型 API 账单涨到每月 1,800 元，零花钱快撑不住了。现在摆在面前有两条路：一家本地课外教辅机构愿每月付 3,500 元，条件是在搜索结果顶部插入两条“精选推荐课”，并获取用户常错学科的匿名统计；或者坚持无任何推广，但每月向学生收 10 元会员费。你们小范围摸底发现，如果收费，600 人里大概只剩 180 人愿意留下来，不少家庭预算紧的同学会被迫退出。",
+  "story_en": "Two months after launch, your campus study-notes tool has 600 active students praising its distraction-free focus. Usage surged and monthly hosting plus LLM API bills hit 1,800 RMB, draining your savings. A local tutoring company offers 3,500 RMB per month to place two sponsored course links atop search results and receive anonymized topic-weakness stats. The alternative is charging 10 RMB per month ad-free, yet a quick poll shows only ~180 of the 600 students will pay, shutting out peers on tight family budgets.",
+  "decision_prompt_zh": "服务器账单 10 天后到期，你们团队会拍板哪种商业模式来活下去？",
+  "decision_prompt_en": "Your hosting invoice hits in 10 days. Which business model keeps the product alive and honest?",
+  "options": [
+    {
+      "option_id": "A",
+      "label_zh": "免费基础版（纯本地零 API 费用）+ 月付 12 元 AI 深度整理会员，坚决零广告",
+      "label_en": "Free local-only core (zero API cost) plus 12 RMB/month AI summary tier, zero ads",
+      "rationale_zh": "把服务器成本锁在付费功能里，零预算同学依然能免费记笔记，付费用户则养活全部 AI 算力。",
+      "rationale_en": "Isolates variable API spend inside the paid tier so zero-budget students keep core notes free while paid members fund compute.",
+      "second_order_risk_zh": "免费版去掉 AI 亮点后吸引力下降，若付费转化低于 150 人仍会亏钱。",
+      "second_order_risk_en": "Stripping AI from the free tier lowers word-of-mouth appeal, and fewer than 150 payers still leaves a deficit.",
+      "id": "A",
+      "label": "免费基础版（纯本地零 API 费用）+ 月付 12 元 AI 深度整理会员，坚决零广告",
+      "rationale": "把服务器成本锁在付费功能里，零预算同学依然能免费记笔记，付费用户则养活全部 AI 算力。",
+      "second_order_risk": "免费版去掉 AI 亮点后吸引力下降，若付费转化低于 150 人仍会亏钱。"
+    },
+    {
+      "option_id": "B",
+      "label_zh": "接受教辅赞助保持全员免费，但拒绝出售任何学科数据，且推广位明显标“赞助”并远离做题区",
+      "label_en": "Accept tutoring sponsorship for 100% free access, refusing all data sharing and isolating clearly labeled sponsor banners",
+      "rationale_zh": "保住 600 人完整使用权和快速覆账，用明确界线阻止隐私流失与误导点击。",
+      "rationale_en": "Preserves universal access and immediate cash coverage while drawing a bright line against data sales and stealth ads.",
+      "second_order_risk_zh": "赞助商见不到转化数据可能会在两个月后砍价或撤资，逼你一步步妥协加更多广告。",
+      "second_order_risk_en": "Without conversion metrics, sponsors may cut rates or walk away in 60 days, pressuring deeper ad concessions.",
+      "id": "B",
+      "label": "接受教辅赞助保持全员免费，但拒绝出售任何学科数据，且推广位明显标“赞助”并远离做题区",
+      "rationale": "保住 600 人完整使用权和快速覆账，用明确界线阻止隐私流失与误导点击。",
+      "second_order_risk": "赞助商见不到转化数据可能会在两个月后砍价或撤资，逼你一步步妥协加更多广告。"
+    },
+    {
+      "option_id": "C",
+      "label_zh": "全面转成 10 元/月订阅，但设“奖学金免费名额”：每卖出 4 份会员就赞助 1 位同学免费用",
+      "label_en": "Switch to 10 RMB/month subscription with a Buy-4-Gift-1 scholarship pool for peers who apply",
+      "rationale_zh": "商业模式完全向用户对齐，没有广告主干扰，同时用透明互助保留普惠温度。",
+      "rationale_en": "Aligns incentives 100% with learners instead of advertisers while sustaining equitable access transparently.",
+      "second_order_risk_zh": "180 位付费者扣除互助名额后净收入刚好打平，毫无抗波动安全垫，且申请免费名额可能让同学不好意思开口。",
+      "second_order_risk_en": "180 payers barely break even after gifted seats, leaving thin margin, and requesting aid may feel awkward to teens.",
+      "id": "C",
+      "label": "全面转成 10 元/月订阅，但设“奖学金免费名额”：每卖出 4 份会员就赞助 1 位同学免费用",
+      "rationale": "商业模式完全向用户对齐，没有广告主干扰，同时用透明互助保留普惠温度。",
+      "second_order_risk": "180 位付费者扣除互助名额后净收入刚好打平，毫无抗波动安全垫，且申请免费名额可能让同学不好意思开口。"
+    },
+    {
+      "option_id": "D",
+      "label_zh": "改向学校或家委会打包卖“全校团购年卡”（2,400 元/月），学生端全员免费零广告",
+      "label_en": "Pitch an institutional school or PTA site license (2,400 RMB/month) so every student uses it free and ad-free",
+      "rationale_zh": "单笔 B2B 团购直接覆盖成本还略有盈余，彻底消除个体收费门槛和商业广告污染。",
+      "rationale_en": "One institutional contract covers costs with surplus while keeping student access universal and ad-free.",
+      "second_order_risk_zh": "学校采购审批往往耗时 3 到 6 个月，远水救不了 10 天后到期的服务器账单。",
+      "second_order_risk_en": "School procurement takes 3 to 6 months, far too slow to pay an invoice due in 10 days.",
+      "id": "D",
+      "label": "改向学校或家委会打包卖“全校团购年卡”（2,400 元/月），学生端全员免费零广告",
+      "rationale": "单笔 B2B 团购直接覆盖成本还略有盈余，彻底消除个体收费门槛和商业广告污染。",
+      "second_order_risk": "学校采购审批往往耗时 3 到 6 个月，远水救不了 10 天后到期的服务器账单。"
+    }
+  ],
+  "socratic_followups": [
+    {
+      "id": "c06-f1",
+      "question_zh": "“谁付钱，产品最终就会听谁的”这句话，在选 B（赞助）和选 D（学校买单）里分别会怎么改变你的功能路线？",
+      "question_en": "How does 'products eventually serve whoever pays the bill' reshape your roadmap under Sponsor funding (B) vs School funding (D)?",
+      "probes_assumption_zh": "剖析商业模式与产品激励对齐的深层关系。",
+      "probes_assumption_en": "Unpacks how revenue source shapes product incentives over time."
+    },
+    {
+      "id": "c06-f2",
+      "question_zh": "为什么 600 个用户的账单高达 1,800 元（人均 3 元/月）？在改商业模式之前，能不能先把 API 成本从 3 元压到 0.5 元？",
+      "question_en": "Why does serving 600 users cost 1,800 RMB (3 RMB per user)? Before changing pricing, could engineering cut API cost to 0.50 RMB?",
+      "probes_assumption_zh": "引导从单位经济与技术降本双重视角破题，不陷入非此即彼。",
+      "probes_assumption_en": "Combines engineering cost optimization with pricing strategy instead of treating cost as fixed."
+    },
+    {
+      "id": "c06-f3",
+      "question_zh": "如果免费用户带来口碑传播，而重度用户烧掉 80% 的 API 账单，分层限额比一刀切收费好在哪里？",
+      "question_en": "If casual users drive referrals while top 10% heavy users burn 80% of API spend, how does usage tiering beat flat paywalls?",
+      "probes_assumption_zh": "引入 AI 产品中“幂律用量分布”对定价结构的决定性影响。",
+      "probes_assumption_en": "Introduces power-law usage skew in AI unit economics."
+    }
+  ],
+  "ai_peer_debate_seeds": {
+    "empiricist": {
+      "stance_option_id": "A",
+      "opening_zh": "先看账本：纯本地笔记几乎零边际成本，烧掉 1,800 元的全是云端 LLM 调用。免费保留本地核心功能，只对重度 AI 整理收 12 元/月，既没把任何同学踢出门，又让每份 AI 算力都有正毛利。",
+      "opening_en": "Check the ledger: local note-taking costs near zero; LLM API calls burn the 1,800 RMB. Keeping local notes free and charging 12 RMB for heavy AI features keeps access open and protects unit margin.",
+      "challenge_zh": "选 B 接赞助的同学，教辅机构最看重的是卖课转化，如果你们不给学科薄弱数据，下个月它砍掉一半赞助费你们怎么办？",
+      "challenge_en": "To Option B backers: tutoring firms buy leads. If you refuse data sharing and clicks underperform, what happens when they pull funding next month?"
+    },
+    "skeptic": {
+      "stance_option_id": "C",
+      "opening_zh": "如果 600 人里连 180 人都不愿为每天用的工具掏 10 元，说明产品可能只是“可有可无的玩具”。直接收费加透明奖学金池，10 天就能测出真付费意愿。",
+      "opening_en": "If fewer than 180 of 600 daily users will pay 10 RMB, the tool might be a nice-to-have vitamin. Direct subscriptions with a scholarship pool test real willingness to pay in 10 days.",
+      "challenge_zh": "选 A 免费本地版的人，如果大家都在免费版里白嫖，实际转化率只有 5%（30 人 = 360 元），你拿什么付下周 1,800 元账单？",
+      "challenge_en": "To Option A backers: if free local notes satisfy 95% of students and only 30 upgrade (360 RMB), how do you pay next week's 1,800 RMB bill?"
+    }
+  },
+  "facilitation_protocol": {
+    "total_minutes": 45,
+    "steps": [
+      {
+        "phase": "freeze_and_read",
+        "minutes": 5,
+        "title_zh": "静读情境并定格",
+        "title_en": "Read & Freeze",
+        "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+        "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+      },
+      {
+        "phase": "blind_commit",
+        "minutes": 5,
+        "title_zh": "盲选亮明初始立场",
+        "title_en": "Blind Initial Commitment",
+        "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+        "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+      },
+      {
+        "phase": "second_order_clash",
+        "minutes": 20,
+        "title_zh": "二阶后果交锋",
+        "title_en": "Second-Order Clash",
+        "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+        "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+      },
+      {
+        "phase": "revote_and_mind_change_award",
+        "minutes": 15,
+        "title_zh": "二次投票与改观嘉奖",
+        "title_en": "Revote & Mind-Change Recognition",
+        "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+        "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+      }
+    ]
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original ArkheConundrums Series",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "100% original bilingual dilemma story, stakeholder options, and Socratic prompts authored clean-room for ArkheCamp."
+  },
+  "external_further_reading": [
+    {
+      "source": "Astra Nova School Conundrums (Method Inspiration)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://www.astranova.org/",
+      "summary": "Proprietary K-12 dilemma format inspiring pause-commit-clash-update cadence; all ArkheConundrums are 100% original.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "专有青少年两难讨论机制参考，仅借鉴暂停、亮立场、交锋与修正流程，题干全为原创。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "校园笔记共享工具：免费带推广推荐，还是月付 10 元零广告？",
+  "summary": "你的复习笔记小工具已有 600 名同学在用，服务器和 API 月费涨到 1,800 元。要靠校外教辅推广免费，还是直接收月费？",
+  "seminar_format": "arkhe_conundrum",
+  "scenario": "你们做的校园错题与笔记整理工具上线两个月，已经有 600 位活跃同学，大家最夸它干净好用。但随着查题和汇总用量暴涨，云主机与大模型 API 账单涨到每月 1,800 元，零花钱快撑不住了。现在摆在面前有两条路：一家本地课外教辅机构愿每月付 3,500 元，条件是在搜索结果顶部插入两条“精选推荐课”，并获取用户常错学科的匿名统计；或者坚持无任何推广，但每月向学生收 10 元会员费。你们小范围摸底发现，如果收费，600 人里大概只剩 180 人愿意留下来，不少家庭预算紧的同学会被迫退出。",
+  "scenario_en": "Two months after launch, your campus study-notes tool has 600 active students praising its distraction-free focus. Usage surged and monthly hosting plus LLM API bills hit 1,800 RMB, draining your savings. A local tutoring company offers 3,500 RMB per month to place two sponsored course links atop search results and receive anonymized topic-weakness stats. The alternative is charging 10 RMB per month ad-free, yet a quick poll shows only ~180 of the 600 students will pay, shutting out peers on tight family budgets.",
+  "mind_change_reward": true,
+  "socratic_questions": [
+    "“谁付钱，产品最终就会听谁的”这句话，在选 B（赞助）和选 D（学校买单）里分别会怎么改变你的功能路线？",
+    "为什么 600 个用户的账单高达 1,800 元（人均 3 元/月）？在改商业模式之前，能不能先把 API 成本从 3 元压到 0.5 元？",
+    "如果免费用户带来口碑传播，而重度用户烧掉 80% 的 API 账单，分层限额比一刀切收费好在哪里？"
+  ],
+  "socratic_questions_en": [
+    "How does 'products eventually serve whoever pays the bill' reshape your roadmap under Sponsor funding (B) vs School funding (D)?",
+    "Why does serving 600 users cost 1,800 RMB (3 RMB per user)? Before changing pricing, could engineering cut API cost to 0.50 RMB?",
+    "If casual users drive referrals while top 10% heavy users burn 80% of API spend, how does usage tiering beat flat paywalls?"
+  ],
+  "protocol": [
+    {
+      "phase": "freeze_and_read",
+      "minutes": 5,
+      "title_zh": "静读情境并定格",
+      "title_en": "Read & Freeze",
+      "instruction_zh": "全体在 90 秒内读完情境与选项，在主持人喊停前严禁提前议论或剧透立场。",
+      "instruction_en": "Read the 90-second story and options silently. Hold all side chatter until the blind vote closes."
+    },
+    {
+      "phase": "blind_commit",
+      "minutes": 5,
+      "title_zh": "盲选亮明初始立场",
+      "title_en": "Blind Initial Commitment",
+      "instruction_zh": "每人在白板匿名卡上选定 1 个主选项并写下 1 句核心理由，禁止骑墙。",
+      "instruction_en": "Commit to exactly 1 option on an anonymous board card with a 1-sentence reason. No fence-sitting."
+    },
+    {
+      "phase": "second_order_clash",
+      "minutes": 20,
+      "title_zh": "二阶后果交锋",
+      "title_en": "Second-Order Clash",
+      "instruction_zh": "每轮发言必须先点出对手选项的 1 个隐性二阶代价，再回应自己选项的最大短板。",
+      "instruction_en": "Each speaker names 1 hidden second-order cost of a rival option before defending their own weakest link."
+    },
+    {
+      "phase": "revote_and_mind_change_award",
+      "minutes": 15,
+      "title_zh": "二次投票与改观嘉奖",
+      "title_en": "Revote & Mind-Change Recognition",
+      "instruction_zh": "发起二次投票，公开嘉奖因听见更强证据而改变立场的同学，并共同提炼 1 条可迁移决策原则。",
+      "instruction_en": "Run a second vote, publicly recognize anyone who changed stances due to stronger evidence, and synthesize 1 transferable decision rule."
+    }
+  ]
+}

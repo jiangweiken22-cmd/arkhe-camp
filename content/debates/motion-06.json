@@ -1,0 +1,93 @@
+{
+  "id": "debate-motion-06",
+  "type": "debate",
+  "pillar_type": "structured_debate",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c"
+  ],
+  "recommended_formats": [
+    "lincoln_douglas",
+    "red_team_ic"
+  ],
+  "title_zh": "高中生创业第一步：先拿下 10 位陌生人真实付费，还是先打磨精致产品去打比赛？",
+  "title_en": "High-School Founders First Gate: 10 Paying Strangers vs a Polished Pitch-Contest Demo?",
+  "motion_zh": "本方主张：16–18 岁创始人项目的首要验收标准应是拿下 10 位陌生人的真实付费（或硬承诺），优先于打造精美演示去拿商业竞赛奖项。",
+  "motion_en": "This House believes 16 to 18 year-old founders should optimize first for 10 paying strangers rather than a polished demo built to win pitch competitions.",
+  "context_zh": "对标 LaunchX 真实营收门禁与国内各类高中生科创/商赛评价体系的真实冲突。",
+  "context_en": "Contrasts LaunchX-style real revenue gates against polished scholastic pitch-deck competitions.",
+  "pro_evidence_seeds": [
+    {
+      "zh": "评委只听 5 分钟 PPT 且自己绝不掏钱，容易奖励宏大概念；陌生客户愿掏出 50 元真金白银，是最残酷也最诚实的市场反馈。",
+      "en": "Contest judges spend 5 minutes and zero personal dollars, rewarding grand decks; a stranger paying 50 RMB provides brutal, honest truth."
+    },
+    {
+      "zh": "礼宾式人工 MVP 7 天就能跑出真实成交并暴露产品盲区，避免花 3 个月在真空里雕琢无人使用的功能。",
+      "en": "A Concierge MVP validates real payment within 7 days, preventing 3 months wasted polishing features nobody wants."
+    },
+    {
+      "zh": "哪怕去参加顶尖竞赛或申请大学，带着“38 份陌生付费账本 + 4 周留存表”本身就比纯概念 PPT 强十倍。",
+      "en": "Even for competitions or college portfolios, a verified ledger of 38 paying strangers beats an unvalidated concept deck every time."
+    }
+  ],
+  "con_evidence_seeds": [
+    {
+      "zh": "深度硬科技、科研工具或双边平台项目在 4 周内根本无法直接收钱，硬卡“10 个付费陌生人”会把最有潜力的科研型少年逼去卖廉价小商品。",
+      "en": "Deep-tech, scientific tools, and two-sided platforms rarely monetize in 4 weeks; rigid payment gates push technical teens toward trivial novelties."
+    },
+    {
+      "zh": "高水准商赛与科创评审能提供稀缺的专家反馈、行业人脉与种子资助，且未成年人在部分地区面临收款主体和合规限制。",
+      "en": "High-caliber contests offer expert mentoring and seed grants while avoiding legal payment-account friction for minors."
+    },
+    {
+      "zh": "先打磨出有高技术含量的开源原型或实验数据，本身就是比小摊式卖货更稀缺的长期能力积累。",
+      "en": "Building a technically deep open-source prototype or empirical dataset compounds longer-term capability than rushing small sales."
+    }
+  ],
+  "steelman_flip_prompt_zh": "用 30 秒站在对方立场，说明“硬科技项目不适合 4 周硬收钱”或“纯比赛 PPT 容易培养自我感动”的最强论据。",
+  "steelman_flip_prompt_en": "Take 30 seconds to steelman either deep-tech pre-revenue horizons or how deck-only contests breed delusion.",
+  "cross_exam_traps": [
+    {
+      "question_zh": "如果一支高中团队做的是开源端侧医学影像辅助初筛工具，4 周内依法不能收费，你的“10 个陌生付费”标准怎么适用？",
+      "question_en": "If a high-school team builds an open medical-imaging research tool that legally cannot charge patients in 4 weeks, how does your 10-payer gate apply?",
+      "weak_answer_trap_zh": "僵化坚持一切项目都必须收现金，忽视“硬承诺/临床试用回执”等替代实证。",
+      "weak_answer_trap_en": "Ignoring equivalent non-cash hard commitments such as signed clinical pilot letters or GitHub adoption."
+    },
+    {
+      "question_zh": "反方说商赛能带来成长，但如何解释每年大量拿奖项目在颁奖第二天就彻底停更、从未有过第 1 位真实用户的现象？",
+      "question_en": "If contests build real founders, why do most award-winning student decks vanish the morning after Demo Day with zero real users?",
+      "weak_answer_trap_zh": "用“过程开心就行”转移焦点，回避假验证浪费青春的问题。",
+      "weak_answer_trap_en": "Deflecting with 'the learning experience mattered' without addressing false market validation."
+    }
+  ],
+  "likely_fallacies": [
+    "YC-02",
+    "YC-08",
+    "YC-11"
+  ],
+  "open_source_ref": {
+    "source": "ArkheCamp Original Debate Motion Bank",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original bilingual graded debate motion with starter evidence, steelman flip prompt, and cross-exam traps."
+  },
+  "locale": "bilingual",
+  "title": "高中生创业第一步：先拿下 10 位陌生人真实付费，还是先打磨精致产品去打比赛？",
+  "debate_subtype": "motion",
+  "debate_format": "lincoln_douglas",
+  "summary": "对标 LaunchX 真实营收门禁与国内各类高中生科创/商赛评价体系的真实冲突。",
+  "summary_zh": "对标 LaunchX 真实营收门禁与国内各类高中生科创/商赛评价体系的真实冲突。",
+  "summary_en": "Contrasts LaunchX-style real revenue gates against polished scholastic pitch-deck competitions.",
+  "motion": "本方主张：16–18 岁创始人项目的首要验收标准应是拿下 10 位陌生人的真实付费（或硬承诺），优先于打造精美演示去拿商业竞赛奖项。",
+  "steelman_rule": {
+    "mandatory_seconds": 30,
+    "prompt_zh": "用 30 秒站在对方立场，说明“硬科技项目不适合 4 周硬收钱”或“纯比赛 PPT 容易培养自我感动”的最强论据。",
+    "prompt_en": "Take 30 seconds to steelman either deep-tech pre-revenue horizons or how deck-only contests breed delusion."
+  }
+}

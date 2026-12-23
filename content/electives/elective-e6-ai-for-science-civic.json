@@ -1,0 +1,206 @@
+{
+  "id": "elective-e6-ai-for-science-civic",
+  "code": "E6",
+  "type": "elective",
+  "pillar_type": "elective",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_b",
+    "track_c",
+    "adult"
+  ],
+  "estimated_weeks": 4,
+  "prerequisites_zh": "基础表格处理或 Python 数据读取能力与基本统计概念",
+  "prerequisites_en": [
+    "Basic spreadsheet or Python tabular handling plus introductory statistics"
+  ],
+  "title_zh": "E6 AI for Science 与校园/社区数据创新",
+  "title_en": "E6 AI for Science & Civic/Campus Data Innovation",
+  "summary_zh": "面向开放科学数据与真实市政/校园议题：数据清洗、探索性分析、防范数据泄露与幸存者偏差、可解释假设检验及面向社区决策的交互看板。",
+  "summary_en": "Apply verifiable data science to open scientific and community datasets: cleaning, EDA, leakage prevention, hypothesis testing, and transparent decision dashboards.",
+  "syllabus_units": [
+    {
+      "unit_id": "E6-U1",
+      "hours": 3,
+      "title_zh": "开放科学/公共数据集采集与脏数据清洗审计",
+      "title_en": "Open Scientific & Civic Dataset Sourcing and Cleaning Audit",
+      "outcome_zh": "核验 CC0/CC BY 数据集来源，建立可复现清洗脚本与缺失值审计报告。",
+      "outcome_en": "Verify CC0/CC BY data provenance and author reproducible cleaning and missingness reports."
+    },
+    {
+      "unit_id": "E6-U2",
+      "hours": 3,
+      "title_zh": "统计直觉、对照组思维与防范数据泄露",
+      "title_en": "Statistical Rigor, Controls & Preventing Data Leakage",
+      "outcome_zh": "排查时间穿越泄露、幸存者偏差与多重比较假阳性，用置信区间而非单点均值下结论。",
+      "outcome_en": "Catch temporal leakage, survivorship bias, and p-hacking; report confidence intervals clearly."
+    },
+    {
+      "unit_id": "E6-U3",
+      "hours": 3,
+      "title_zh": "可解释预测模型与特征归因拆解",
+      "title_en": "Interpretable Modeling & Feature Attribution",
+      "outcome_zh": "用回归、树模型与消融实验对比基线模型，证明 AI 方法确实优于简单启发式。",
+      "outcome_en": "Benchmark interpretable models against simple baselines via clean holdout validation."
+    },
+    {
+      "unit_id": "E6-U4",
+      "hours": 3,
+      "title_zh": "社区/科研交互决策看板与透明不确定性表达",
+      "title_en": "Civic/Science Interactive Dashboard & Uncertainty Communication",
+      "outcome_zh": "发布含原始数据溯源、误差范围与反例说明的交互式报告，接受校园或社区利益相关方质询。",
+      "outcome_en": "Ship a reproducible web report displaying provenance, error bars, and limits for stakeholder review."
+    }
+  ],
+  "build_from_scratch_projects": [
+    {
+      "repo_template_name": "civic-science-evidence-brief",
+      "title_zh": "可复现开放科学或校园公共数据决策报告",
+      "title_en": "Reproducible Open-Science or Campus Civic Evidence Report",
+      "scope_zh": "基于 1 个合法 CC0/CC BY 公开数据集或合法采集的校园实测数据，输出一键可复现分析脚本 + 静态交互式看板 + 局限声明。",
+      "scope_en": "Analyze a verified CC0/CC BY public dataset or consented campus logs with a reproducible script, interactive dashboard, and explicit limitations section.",
+      "verifiable_pass_criteria_zh": "单命令可从原始 CSV 重算全部图表、通过防数据泄露交叉验证审计、明确标注置信区间与数据许可。",
+      "verifiable_pass_criteria_en": "One command reproduces every chart from raw CSV, passes zero-leakage validation checks, and cites uncertainty and data license.",
+      "automated_check_command": "python3 scripts/reproduce_analysis.py --verify-checksums"
+    }
+  ],
+  "green_open_source_refs": [
+    {
+      "source": "microsoft/Data-Science-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/Data-Science-For-Beginners",
+      "adaptation_note": "MIT open curriculum covering data ethics, cleaning, statistics, and visualization."
+    },
+    {
+      "source": "Data Analytics with Applications in Business (Aurora University, UMN OTL, 2026)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/data-analytics-with-applications-in-business",
+      "adaptation_note": "Verified 2026 CC BY open textbook on predictive analytics and empirical decisions."
+    },
+    {
+      "source": "OpenStax Statistics (High School, Verified Live CC BY 4.0)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://openstax.org/details/books/statistics",
+      "adaptation_note": "Verified live CC BY 4.0 OpenStax statistics title covering sampling, inference, and hypothesis testing."
+    }
+  ],
+  "external_further_reading": [
+    {
+      "source": "OpenStax Introductory Statistics 2e (CC BY-NC-SA, External Link Only)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "summary": "Free web reference under CC BY-NC-SA 4.0; external reading link only.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "OpenStax 免费大学统计学网页参考（CC BY-NC-SA），严禁复制入仓。"
+    }
+  ],
+  "ecosystem_exit_ramps": {
+    "arkheos_hook_zh": "面向企业客户的数据洞察工具可直接对接 ArkheOS 检验商业化收费模式。",
+    "arkheos_hook_en": "Commercializable civic or industry dashboards can be vetted inside ArkheOS.",
+    "arkhecoplay_hook_zh": "把可交互公共数据探索小应用上传 ArkheCoplay 邀请同伴捉虫与补充本地样本。",
+    "arkhecoplay_hook_en": "Publish interactive public-data explorers on ArkheCoplay for community testing.",
+    "community_pr_track_zh": "高分开源科研复现笔记可直接向 community/paper-reproductions/ 提交 PR 进个人档案。",
+    "community_pr_track_en": "Strong reproducible analyses merge into community/paper-reproductions/ for open portfolios."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Elective Specialization E6",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original syllabus and micro-project criteria integrating strictly verified permissive GREEN upstream references."
+  },
+  "elective_subtype": "elective_track",
+  "locale": "bilingual",
+  "title": "E6 AI for Science 与校园/社区数据创新",
+  "summary": "面向开放科学数据与真实市政/校园议题：数据清洗、探索性分析、防范数据泄露与幸存者偏差、可解释假设检验及面向社区决策的交互看板。",
+  "prerequisites": [
+    "基础表格处理或 Python 数据读取能力与基本统计概念"
+  ],
+  "prerequisites_summary_zh": "基础表格处理或 Python 数据读取能力与基本统计概念",
+  "prerequisites_summary_en": "Basic spreadsheet or Python tabular handling plus introductory statistics",
+  "modules": [
+    {
+      "unit_id": "E6-U1",
+      "hours": 3,
+      "title_zh": "开放科学/公共数据集采集与脏数据清洗审计",
+      "title_en": "Open Scientific & Civic Dataset Sourcing and Cleaning Audit",
+      "outcome_zh": "核验 CC0/CC BY 数据集来源，建立可复现清洗脚本与缺失值审计报告。",
+      "outcome_en": "Verify CC0/CC BY data provenance and author reproducible cleaning and missingness reports."
+    },
+    {
+      "unit_id": "E6-U2",
+      "hours": 3,
+      "title_zh": "统计直觉、对照组思维与防范数据泄露",
+      "title_en": "Statistical Rigor, Controls & Preventing Data Leakage",
+      "outcome_zh": "排查时间穿越泄露、幸存者偏差与多重比较假阳性，用置信区间而非单点均值下结论。",
+      "outcome_en": "Catch temporal leakage, survivorship bias, and p-hacking; report confidence intervals clearly."
+    },
+    {
+      "unit_id": "E6-U3",
+      "hours": 3,
+      "title_zh": "可解释预测模型与特征归因拆解",
+      "title_en": "Interpretable Modeling & Feature Attribution",
+      "outcome_zh": "用回归、树模型与消融实验对比基线模型，证明 AI 方法确实优于简单启发式。",
+      "outcome_en": "Benchmark interpretable models against simple baselines via clean holdout validation."
+    },
+    {
+      "unit_id": "E6-U4",
+      "hours": 3,
+      "title_zh": "社区/科研交互决策看板与透明不确定性表达",
+      "title_en": "Civic/Science Interactive Dashboard & Uncertainty Communication",
+      "outcome_zh": "发布含原始数据溯源、误差范围与反例说明的交互式报告，接受校园或社区利益相关方质询。",
+      "outcome_en": "Ship a reproducible web report displaying provenance, error bars, and limits for stakeholder review."
+    }
+  ],
+  "micro_projects": [
+    {
+      "repo_template_name": "civic-science-evidence-brief",
+      "title_zh": "可复现开放科学或校园公共数据决策报告",
+      "title_en": "Reproducible Open-Science or Campus Civic Evidence Report",
+      "scope_zh": "基于 1 个合法 CC0/CC BY 公开数据集或合法采集的校园实测数据，输出一键可复现分析脚本 + 静态交互式看板 + 局限声明。",
+      "scope_en": "Analyze a verified CC0/CC BY public dataset or consented campus logs with a reproducible script, interactive dashboard, and explicit limitations section.",
+      "verifiable_pass_criteria_zh": "单命令可从原始 CSV 重算全部图表、通过防数据泄露交叉验证审计、明确标注置信区间与数据许可。",
+      "verifiable_pass_criteria_en": "One command reproduces every chart from raw CSV, passes zero-leakage validation checks, and cites uncertainty and data license.",
+      "automated_check_command": "python3 scripts/reproduce_analysis.py --verify-checksums"
+    }
+  ],
+  "ecosystem_export": "portfolio",
+  "green_resources": [
+    {
+      "source": "microsoft/Data-Science-For-Beginners",
+      "license": "MIT",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://github.com/microsoft/Data-Science-For-Beginners",
+      "adaptation_note": "MIT open curriculum covering data ethics, cleaning, statistics, and visualization."
+    },
+    {
+      "source": "Data Analytics with Applications in Business (Aurora University, UMN OTL, 2026)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://open.umn.edu/opentextbooks/textbooks/data-analytics-with-applications-in-business",
+      "adaptation_note": "Verified 2026 CC BY open textbook on predictive analytics and empirical decisions."
+    },
+    {
+      "source": "OpenStax Statistics (High School, Verified Live CC BY 4.0)",
+      "license": "CC-BY-4.0",
+      "usage_scope": "adapted_permissive",
+      "verified_at": "2026-12-23",
+      "url": "https://openstax.org/details/books/statistics",
+      "adaptation_note": "Verified live CC BY 4.0 OpenStax statistics title covering sampling, inference, and hypothesis testing."
+    }
+  ]
+}

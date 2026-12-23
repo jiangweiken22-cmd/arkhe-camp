@@ -134,6 +134,7 @@
           "senior",
           "track_a",
           "track_b",
+          "track_c",
           "adult"
         ],
         "maxSelect": 1
@@ -2331,7 +2332,11 @@
           "hints",
           "role",
           "lecture",
-          "range"
+          "range",
+          "seminar",
+          "debate",
+          "simulation",
+          "elective"
         ],
         "maxSelect": 1
       },
@@ -3028,6 +3033,7 @@
         "values": [
           "track_a",
           "track_b",
+          "track_c",
           "adult"
         ],
         "maxSelect": 1
@@ -3197,6 +3203,7 @@
         "values": [
           "track_a",
           "track_b",
+          "track_c",
           "adult"
         ],
         "maxSelect": 1
@@ -3438,6 +3445,7 @@
         "values": [
           "track_a",
           "track_b",
+          "track_c",
           "adult"
         ],
         "maxSelect": 1
@@ -3671,6 +3679,7 @@
         "values": [
           "track_a",
           "track_b",
+          "track_c",
           "adult"
         ],
         "maxSelect": 1
@@ -3750,6 +3759,1479 @@
     "indexes": [
       "CREATE UNIQUE INDEX `idx_portfolio_shares_token_hash` ON `portfolio_shares` (`token_hash`)",
       "CREATE INDEX `idx_portfolio_shares_project_owner` ON `portfolio_shares` (`project`, `owner`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_learner_memory",
+    "name": "learner_memory",
+    "type": "base",
+    "system": false,
+    "listRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && @request.body.user_id = @request.auth.id) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(user_id = @request.auth.id && @request.body.user_id:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "user_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "track_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 40,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "mastery_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "misconceptions_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "journal_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "preferences_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "updated_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_learner_memory_user_track` ON `learner_memory` (`user_id`, `track_id`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_classroom_sessions",
+    "name": "classroom_sessions",
+    "type": "base",
+    "system": false,
+    "listRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && @request.body.user_id = @request.auth.id) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(user_id = @request.auth.id && @request.body.user_id:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "session_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "user_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "topic",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 200,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "deck_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 1000000
+      },
+      {
+        "name": "transcript_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 1000000
+      },
+      {
+        "name": "stance_history_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "voice_enabled",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "updated_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_classroom_sessions_session_id` ON `classroom_sessions` (`session_id`)",
+      "CREATE INDEX `idx_classroom_sessions_user` ON `classroom_sessions` (`user_id`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_uploaded_courses",
+    "name": "uploaded_courses",
+    "type": "base",
+    "system": false,
+    "listRule": "status = \"published\" || author_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "status = \"published\" || author_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && @request.body.author_id = @request.auth.id && (@request.body.status = \"draft\" || @request.body.status = \"submitted\")) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(author_id = @request.auth.id && status != \"published\" && @request.body.status != \"published\" && @request.body.author_id:changed = false && @request.body.reviewer_id:changed = false && @request.body.reviewed_at:changed = false && @request.body.published_at:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "(author_id = @request.auth.id && status = \"draft\") || @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "course_code",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 48,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "author_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "author_name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "author_role",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "kid",
+          "adult",
+          "coach",
+          "mentor",
+          "industry_mentor",
+          "admin"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "title_zh",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 160,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title_en",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 160,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "summary_zh",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "summary_en",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "department_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 20,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "age_tracks_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 10000
+      },
+      {
+        "name": "difficulty",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 5,
+        "onlyInt": true
+      },
+      {
+        "name": "duration_minutes",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 360,
+        "onlyInt": true
+      },
+      {
+        "name": "video_url",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 500,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "video_filename",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 160,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "license",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "Original",
+          "MIT",
+          "Apache-2.0",
+          "BSD-3-Clause",
+          "ISC",
+          "CC0-1.0",
+          "CC-BY-3.0",
+          "CC-BY-4.0"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "dco_signed",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "raw_outline",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 50000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "blueprint_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "course_payload_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "readiness_score",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": true
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "draft",
+          "submitted",
+          "published",
+          "rejected"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "reviewer_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "review_note",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 2000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "reviewed_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "published_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_uploaded_courses_course_code` ON `uploaded_courses` (`course_code`)",
+      "CREATE INDEX `idx_uploaded_courses_status_pillar_dept` ON `uploaded_courses` (`status`, `pillar_type`, `department_id`)",
+      "CREATE INDEX `idx_uploaded_courses_author_status` ON `uploaded_courses` (`author_id`, `status`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_course_assignments",
+    "name": "course_assignments",
+    "type": "base",
+    "system": false,
+    "listRule": "student_id = @request.auth.id || mentor_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "student_id = @request.auth.id || mentor_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(student_id = @request.auth.id && @request.body.assignment_id:changed = false && @request.body.mentor_id:changed = false && @request.body.student_id:changed = false && @request.body.course_id:changed = false && @request.body.mentor_note:changed = false && @request.body.due_date:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "(@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "assignment_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "mentor_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "mentor_name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "student_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "student_name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "course_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "assigned",
+          "in_progress",
+          "completed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "progress_pct",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": true
+      },
+      {
+        "name": "due_date",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "mentor_note",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "student_note",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "assigned_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "completed_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_course_assignments_assignment_id` ON `course_assignments` (`assignment_id`)",
+      "CREATE INDEX `idx_course_assignments_student_status` ON `course_assignments` (`student_id`, `status`)",
+      "CREATE INDEX `idx_course_assignments_mentor_student` ON `course_assignments` (`mentor_id`, `student_id`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_course_enrollments",
+    "name": "course_enrollments",
+    "type": "base",
+    "system": false,
+    "listRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "viewRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "createRule": "(@request.auth.id != \"\" && @request.body.user_id = @request.auth.id) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(user_id = @request.auth.id && @request.body.enrollment_id:changed = false && @request.body.user_id:changed = false && @request.body.course_id:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "user_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "enrollment_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "user_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "course_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "enrolled",
+          "in_progress",
+          "completed"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "progress_pct",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 100,
+        "onlyInt": true
+      },
+      {
+        "name": "enrolled_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "updated_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_course_enrollments_enrollment_id` ON `course_enrollments` (`enrollment_id`)",
+      "CREATE UNIQUE INDEX `idx_course_enrollments_user_course` ON `course_enrollments` (`user_id`, `course_id`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_community_squads",
+    "name": "community_squads",
+    "type": "base",
+    "system": false,
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "(@request.auth.id != \"\" && @request.body.creator_id = @request.auth.id) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(creator_id = @request.auth.id && @request.body.squad_id:changed = false && @request.body.creator_id:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "@request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "squad_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title_zh",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 160,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title_en",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 160,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "department_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 20,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "target_course_ids_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 100000
+      },
+      {
+        "name": "duration_days",
+        "type": "number",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 1,
+        "max": 180,
+        "onlyInt": true
+      },
+      {
+        "name": "goal_zh",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "goal_en",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 1000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "creator_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "creator_name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "members_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "checkins_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 1000000
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "recruiting",
+          "active",
+          "completed",
+          "archived"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "updated_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_community_squads_squad_id` ON `community_squads` (`squad_id`)",
+      "CREATE INDEX `idx_community_squads_pillar_dept_status` ON `community_squads` (`pillar_type`, `department_id`, `status`)"
+    ]
+  },
+  {
+    "id": "pbc_yw_community_posts",
+    "name": "community_posts",
+    "type": "base",
+    "system": false,
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "(@request.auth.id != \"\" && @request.body.author_id = @request.auth.id && @request.body.mentor_verified:isset = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "updateRule": "(author_id = @request.auth.id && @request.body.post_id:changed = false && @request.body.author_id:changed = false && @request.body.post_type:changed = false && @request.body.mentor_verified:changed = false) || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "deleteRule": "author_id = @request.auth.id || (@request.auth.role = \"mentor\" || @request.auth.role = \"admin\")",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "system": true,
+        "primaryKey": true,
+        "min": 15,
+        "max": 15,
+        "pattern": "^[a-z0-9]+$",
+        "autogeneratePattern": "[a-z0-9]{15}"
+      },
+      {
+        "name": "post_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "post_type",
+        "type": "select",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "checkin_note",
+          "extra_chapter_pr",
+          "qa_help"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "author_id",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "author_name",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 120,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "author_role",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 32,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "pillar_type",
+        "type": "select",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "values": [
+          "core_required",
+          "elective",
+          "knowledge_frontier",
+          "cross_disciplinary",
+          "case_seminar",
+          "structured_debate",
+          "lab_practicum"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "name": "department_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 20,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "course_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "squad_id",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 80,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title_zh",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 200,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "title_en",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 200,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "body_md",
+        "type": "text",
+        "required": true,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 20000,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "tags_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "license",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 40,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "dco_signed",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "repro_lines_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 20000
+      },
+      {
+        "name": "likes_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 200000
+      },
+      {
+        "name": "comments_json",
+        "type": "json",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "maxSize": 500000
+      },
+      {
+        "name": "mentor_verified",
+        "type": "bool",
+        "required": false,
+        "hidden": false,
+        "presentable": false
+      },
+      {
+        "name": "updated_at",
+        "type": "text",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "min": 0,
+        "max": 64,
+        "pattern": "",
+        "autogeneratePattern": "",
+        "primaryKey": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "required": false,
+        "hidden": false,
+        "presentable": false,
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_community_posts_post_id` ON `community_posts` (`post_id`)",
+      "CREATE INDEX `idx_community_posts_type_pillar` ON `community_posts` (`post_type`, `pillar_type`)",
+      "CREATE INDEX `idx_community_posts_author_type` ON `community_posts` (`author_id`, `post_type`)"
     ]
   }
 ]

@@ -1,0 +1,251 @@
+{
+  "id": "case-03",
+  "type": "seminar",
+  "pillar_type": "case_seminar",
+  "seminar_subtype": "hbs_case",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "updated_at": "2026-12-23",
+  "authors": [
+    "arkhecamp-curriculum-team"
+  ],
+  "age_tracks": [
+    "track_c",
+    "adult"
+  ],
+  "duration_minutes": 75,
+  "title_zh": "一人公司的增长拐点：从礼宾式手工交付 10 单到自动化交付 1,000 单的断层复盘",
+  "title_en": "The OPC Inflection Point: Scaling from 10 Concierge Clients to 1,000 Automated Deliverables Without Breaking Trust",
+  "summary_zh": "一位独立品牌顾问靠人工加 AI 草稿做到月收 4.8 万，但每周工作 68 小时见顶；她试图一键全自动却导致 3 家老客翻车解约，如何正确跨越断层？",
+  "summary_en": "A solo brand analyst hits 48k RMB/month manually plus AI drafts at 68 hours/week, then loses 3 clients after rushing full automation. How should she cross the chasm?",
+  "protagonist": {
+    "name_zh": "苏晚晴",
+    "name_en": "Wanqing Su",
+    "role_zh": "独立顾问与工具创始人（OPC）",
+    "role_en": "Solo Founder & Analyst (OPC)",
+    "company_zh": "观潮社媒周报（TidePulse Studio）",
+    "company_en": "TidePulse Studio",
+    "context_date": "2026-04"
+  },
+  "narrative_zh": "苏晚晴用礼宾式 MVP 模式启动了 TidePulse：每月向消费品牌收 4,800 元，每周一早 8 点送上一份 5 页竞品评论洞察与爆款脚本建议。前 10 家客户（月营收 4.8 万）口碑爆棚、零流失，但她每周要花 68 小时亲自抓取评论、清洗水军、写分析并校对排版，精力彻底见顶。第 4 个月她把整套流程连成全自动多 Agent 管道，取消了自己的人工复核环节，并一口气招到 24 家新客。结果两周内连出 3 起事故：Agent 把竞品已停产的旧款当新品推荐、错把反讽差评统计成好评，还把 A 品牌的内部 SKU 代号带进了 B 品牌的周报草稿。3 家老客当场解约，声誉亮起红灯。",
+  "narrative_en": "Wanqing Su launched TidePulse as a Concierge MVP: charging consumer brands 4,800 RMB/month for a crisp Monday 8 AM report of competitor review insights and ad scripts. Her first 10 clients (48,000 RMB MRR) loved it with zero churn, yet scraping reviews, filtering fake posts, synthesizing insights, and editing consumed 68 hours per week. In Month 4 she wired a fully autonomous multi-agent pipeline, removed her own human review gate, and onboarded 24 clients. Within two weeks, three failures struck: the agent pitched a discontinued competitor SKU as new, misclassified sarcastic 1-star reviews as positive, and leaked Brand A's internal SKU code into Brand B's report. Three anchor clients canceled immediately.",
+  "exhibits": [
+    {
+      "exhibit_id": "EX-1",
+      "title_zh": "每份周报 5 大工序的耗时占比与自动化出错风险矩阵",
+      "title_en": "Per-Report Time Split & Failure-Severity Matrix Across 5 Steps",
+      "columns_zh": [
+        "工序",
+        "原人工耗时 (分/客/周)",
+        "出错严重度",
+        "最适分工方式"
+      ],
+      "columns_en": [
+        "Workflow Step",
+        "Manual Time (min/client/wk)",
+        "Error Severity",
+        "Best Division of Labor"
+      ],
+      "rows": [
+        [
+          "1. Multi-Platform Review Scraping",
+          "95",
+          "Low (re-runnable)",
+          "Deterministic script + isolated tenant folder"
+        ],
+        [
+          "2. Bot/Sarcasm Cleaning & Tagging",
+          "80",
+          "Medium",
+          "Small classifier + sarcasm regex + eval gate"
+        ],
+        [
+          "3. Metric Table & Chart Generation",
+          "65",
+          "High (numbers must match)",
+          "Pure Python pandas/chart script (zero LLM math)"
+        ],
+        [
+          "4. Strategic Narrative & Script Draft",
+          "100",
+          "High (client trust)",
+          "LLM draft strictly citing row IDs"
+        ],
+        [
+          "5. Final Fact Check & Client Send",
+          "68",
+          "Critical (reputation)",
+          "Mandatory 8-minute Human Approval Gate"
+        ]
+      ],
+      "takeaway_zh": "前 4 步可逆准备占总耗时的 83%（340 分钟），但真正决定客户信任和隔离防泄密的第 5 步只需 8–10 分钟人工把关。",
+      "takeaway_en": "Reversible prep steps 1 to 4 consume 83% of time (340 min), whereas final fact-checking and send approval takes only 8 to 10 human minutes."
+    },
+    {
+      "exhibit_id": "EX-2",
+      "title_zh": "三种交付架构的单人产能上限与月净利推演",
+      "title_en": "Solo Capacity Ceiling & Monthly Net Profit Across 3 Operating Models",
+      "columns_zh": [
+        "模式",
+        "单客周人工耗时",
+        "40 小时/周最大客数",
+        "客单 (RMB/月)",
+        "潜在月毛利 (RMB)"
+      ],
+      "columns_en": [
+        "Model",
+        "Human Time / Client / Wk",
+        "Max Clients @ 40h/wk",
+        "Price (RMB/mo)",
+        "Monthly Gross Margin (RMB)"
+      ],
+      "rows": [
+        [
+          "Pure Concierge Manual",
+          "408 min (6.8h)",
+          "6 clients",
+          "4,800",
+          "27,600"
+        ],
+        [
+          "Hybrid Auto-Prep + 10m Human Gate",
+          "20 min (incl. support)",
+          "60–80 clients",
+          "2,400 (Pro) / 4,800 (VIP)",
+          "135,000+"
+        ],
+        [
+          "Self-Serve SaaS Dashboard (Zero Touch)",
+          "2 min (ops only)",
+          "500–1,000 clients",
+          "299",
+          "140,000–250,000"
+        ]
+      ],
+      "takeaway_zh": "保留 10 分钟人工审批闸门的混合自动化（Hybrid）能在零事故前提下将个人产能放大 10 倍，远比盲目去人化稳健。",
+      "takeaway_en": "Hybrid automation with a 10-minute human gate scales solo capacity 10x with near-zero reputational blowups."
+    }
+  ],
+  "monday_morning_decision_zh": "周一早上，苏晚晴要同时挽回剩余 21 家客户信任并重建交付流水线。你会先做哪 3 项架构隔离修补？接下来 6 个月她应优先把“混合自动 + 人工闸门”做到 50 家高客单客，还是立刻花 4 个月写自助 SaaS 冲 1,000 客？",
+  "monday_morning_decision_en": "Monday morning, Su must stabilize 21 remaining clients and rebuild the pipeline. Which 3 architectural isolation fixes ship first, and should her next 6 months scale the hybrid human-gated tier to 50 accounts or build a 1,000-user self-serve SaaS?",
+  "board_synthesis_guide": {
+    "diagnosis_zh": [
+      "翻车根因在于跳过了“租户数据物理隔离”、“确定性代码算表”和“不可逆发送前的人工审批闸门”，自动化流程本身并无原罪。",
+      "跨客户串号事故说明多个客户共用了同一上下文缓存目录，属于严重工程架构缺陷。"
+    ],
+    "diagnosis_en": [
+      "Failure stemmed from skipping tenant isolation, deterministic math scripts, and a pre-send human approval gate.",
+      "Cross-client SKU leakage proves shared context memory across tenants, a critical engineering defect."
+    ],
+    "options_zh": [
+      "方案 A：立刻锁死按租户目录物理隔离 + Python 确定性图表 + 强制 10 分钟人工草稿签发，先把 2,400–4,800 元混合产品稳扩到 40–60 客。",
+      "方案 B：退回纯手工只留 6 家老客，彻底放弃自动化。",
+      "方案 C：停接顾问单，全押 299 元自助 SaaS（风险：未验证自助转化前失去每月 5–10 万现金牛）。"
+    ],
+    "options_en": [
+      "Option A: Enforce per-tenant folder isolation, pure-Python charts, and a 10-minute human send gate; scale hybrid offer safely to 40 to 60 accounts.",
+      "Option B: Retreat to 6 manual clients and abandon automation.",
+      "Option C: Drop retainers to build a 299 RMB self-serve SaaS immediately (risks losing 50k–100k RMB monthly cash before proving self-serve demand)."
+    ],
+    "quantitative_evidence_zh": [
+      "单客人工从 408 分钟压到 20 分钟后，每周 35 小时即可稳健交付 50 客、月毛利超 12 万元，且有充足现金流与真实样本再孵化自助 SaaS。"
+    ],
+    "quantitative_evidence_en": [
+      "Cutting human touch from 408 min to 20 min lets one operator serve 50 accounts in 35h/week at 120k+ RMB monthly gross margin, self-funding a later self-serve tier."
+    ],
+    "fatal_risks_zh": [
+      "再次放任 Agent 无审核直发外部邮件，或让 LLM 自行计算汇总数字。",
+      "高客单服务突然降价换自助流量，导致原客户觉得价值缩水。"
+    ],
+    "fatal_risks_en": [
+      "Allowing unreviewed external sends or letting an LLM compute aggregate tables again.",
+      "Undermining high-tier retainer value by launching a cheap clone before separating features cleanly."
+    ]
+  },
+  "mentor_facilitation_notes": {
+    "cold_call_opening_zh": "如果你是那 3 家收到别家 SKU 代号的客户老板，周一早上苏晚晴怎样致歉并拿出什么工程证据，你才敢继续把数据交给她？",
+    "cold_call_opening_en": "Put yourself in the shoes of the client who saw a rival's SKU in their report. What concrete engineering proof on Monday would ever restore your trust?",
+    "common_student_traps_zh": [
+      "陷入非黑即白：要么全手工累死，要么全自动无人值守，忽略了 90% 自动准备 + 10% 人工签发的高杠杆中道。",
+      "以为写一句“请勿泄露其他客户信息”的提示词就能防串味，不懂得必须用代码层租户隔离。"
+    ],
+    "common_student_traps_en": [
+      "Falling into an all-manual vs zero-human binary instead of 90% automated prep plus a 10% human gate.",
+      "Trying to prevent cross-tenant leaks with prompt wording instead of strict code-level tenant isolation."
+    ],
+    "framework_takeaway_zh": "OPC 杠杆阶梯：礼宾手工跑通 3–10 单沉淀 SOP -> 确定性代码与隔离 Agent 接管可逆准备 -> 不可逆交付锁死人工一键审批闸门。",
+    "framework_takeaway_en": "OPC Leverage Ladder: 3–10 concierge runs to map exceptions -> deterministic code + tenant-isolated prep -> mandatory human approval gate on external delivery."
+  },
+  "open_source_ref": {
+    "source": "ArkheCamp Original Field Case Studio",
+    "license": "Original",
+    "usage_scope": "original",
+    "verified_at": "2026-12-23",
+    "adaptation_note": "Original OPC scaling & workflow-automation field case."
+  },
+  "external_further_reading": [
+    {
+      "source": "Microsoft AI Agents for Beginners (MIT)",
+      "license": "External-Link-Only",
+      "usage_scope": "external_link_only",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "summary": "MIT open agent curriculum covering human-in-the-loop gates and workflow boundaries.",
+      "verified_at": "2026-12-23",
+      "adaptation_note": "MIT 开源智能体课程，涵盖人工审批闸门与多智能体边界设计。"
+    }
+  ],
+  "locale": "bilingual",
+  "title": "一人公司的增长拐点：从礼宾式手工交付 10 单到自动化交付 1,000 单的断层复盘",
+  "summary": "一位独立品牌顾问靠人工加 AI 草稿做到月收 4.8 万，但每周工作 68 小时见顶；她试图一键全自动却导致 3 家老客翻车解约，如何正确跨越断层？",
+  "seminar_format": "hbs_case",
+  "scenario": "苏晚晴用礼宾式 MVP 模式启动了 TidePulse：每月向消费品牌收 4,800 元，每周一早 8 点送上一份 5 页竞品评论洞察与爆款脚本建议。前 10 家客户（月营收 4.8 万）口碑爆棚、零流失，但她每周要花 68 小时亲自抓取评论、清洗水军、写分析并校对排版，精力彻底见顶。第 4 个月她把整套流程连成全自动多 Agent 管道，取消了自己的人工复核环节，并一口气招到 24 家新客。结果两周内连出 3 起事故：Agent 把竞品已停产的旧款当新品推荐、错把反讽差评统计成好评，还把 A 品牌的内部 SKU 代号带进了 B 品牌的周报草稿。3 家老客当场解约，声誉亮起红灯。",
+  "scenario_en": "Wanqing Su launched TidePulse as a Concierge MVP: charging consumer brands 4,800 RMB/month for a crisp Monday 8 AM report of competitor review insights and ad scripts. Her first 10 clients (48,000 RMB MRR) loved it with zero churn, yet scraping reviews, filtering fake posts, synthesizing insights, and editing consumed 68 hours per week. In Month 4 she wired a fully autonomous multi-agent pipeline, removed her own human review gate, and onboarded 24 clients. Within two weeks, three failures struck: the agent pitched a discontinued competitor SKU as new, misclassified sarcastic 1-star reviews as positive, and leaked Brand A's internal SKU code into Brand B's report. Three anchor clients canceled immediately.",
+  "case_dossier": {
+    "protagonist": {
+      "name_zh": "苏晚晴",
+      "name_en": "Wanqing Su",
+      "role_zh": "独立顾问与工具创始人（OPC）",
+      "role_en": "Solo Founder & Analyst (OPC)",
+      "company_zh": "观潮社媒周报（TidePulse Studio）",
+      "company_en": "TidePulse Studio",
+      "context_date": "2026-04"
+    },
+    "exhibits_count": 2,
+    "monday_morning_decision_zh": "周一早上，苏晚晴要同时挽回剩余 21 家客户信任并重建交付流水线。你会先做哪 3 项架构隔离修补？接下来 6 个月她应优先把“混合自动 + 人工闸门”做到 50 家高客单客，还是立刻花 4 个月写自助 SaaS 冲 1,000 客？",
+    "monday_morning_decision_en": "Monday morning, Su must stabilize 21 remaining clients and rebuild the pipeline. Which 3 architectural isolation fixes ship first, and should her next 6 months scale the hybrid human-gated tier to 50 accounts or build a 1,000-user self-serve SaaS?"
+  },
+  "whiteboard_template": {
+    "diagnosis_zh": [
+      "翻车根因在于跳过了“租户数据物理隔离”、“确定性代码算表”和“不可逆发送前的人工审批闸门”，自动化流程本身并无原罪。",
+      "跨客户串号事故说明多个客户共用了同一上下文缓存目录，属于严重工程架构缺陷。"
+    ],
+    "diagnosis_en": [
+      "Failure stemmed from skipping tenant isolation, deterministic math scripts, and a pre-send human approval gate.",
+      "Cross-client SKU leakage proves shared context memory across tenants, a critical engineering defect."
+    ],
+    "options_zh": [
+      "方案 A：立刻锁死按租户目录物理隔离 + Python 确定性图表 + 强制 10 分钟人工草稿签发，先把 2,400–4,800 元混合产品稳扩到 40–60 客。",
+      "方案 B：退回纯手工只留 6 家老客，彻底放弃自动化。",
+      "方案 C：停接顾问单，全押 299 元自助 SaaS（风险：未验证自助转化前失去每月 5–10 万现金牛）。"
+    ],
+    "options_en": [
+      "Option A: Enforce per-tenant folder isolation, pure-Python charts, and a 10-minute human send gate; scale hybrid offer safely to 40 to 60 accounts.",
+      "Option B: Retreat to 6 manual clients and abandon automation.",
+      "Option C: Drop retainers to build a 299 RMB self-serve SaaS immediately (risks losing 50k–100k RMB monthly cash before proving self-serve demand)."
+    ],
+    "quantitative_evidence_zh": [
+      "单客人工从 408 分钟压到 20 分钟后，每周 35 小时即可稳健交付 50 客、月毛利超 12 万元，且有充足现金流与真实样本再孵化自助 SaaS。"
+    ],
+    "quantitative_evidence_en": [
+      "Cutting human touch from 408 min to 20 min lets one operator serve 50 accounts in 35h/week at 120k+ RMB monthly gross margin, self-funding a later self-serve tier."
+    ],
+    "fatal_risks_zh": [
+      "再次放任 Agent 无审核直发外部邮件，或让 LLM 自行计算汇总数字。",
+      "高客单服务突然降价换自助流量，导致原客户觉得价值缩水。"
+    ],
+    "fatal_risks_en": [
+      "Allowing unreviewed external sends or letting an LLM compute aggregate tables again.",
+      "Undermining high-tier retainer value by launching a cheap clone before separating features cleanly."
+    ]
+  }
+}
