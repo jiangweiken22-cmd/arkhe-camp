@@ -1,6 +1,8 @@
 # ArkheCamp (源点少年) 1,060 门全学科课程图谱 (Curriculum Atlas)
 
 > **在线检索版课程图谱**：访问 [ArkheCamp 1,060+ 课程在线图谱](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html)，无需部署后端即可按 7 大支柱、12 大学部、4 大轨道、难度等级、关联实验室与协议筛选全部课程。
+>
+> **在线试玩知识小游戏（Transformer 王国 5 大世界）**：访问 [Transformer 王国大冒险](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)），零安装纯前端离线运行，支持 `?world=1..5` 按课程锚点直达对应关卡。
 
 ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在动手实践中构建并验证自己的真实商业项目想法。项目开源提供工作台软件、1,060 门双语课程目录、9 个零 API 浏览器实验室、DeepTutor 双循环智能导学、OpenMAIC 六幕多智能体课堂与开源共创社区，并可按需搭配付费的博士团队真人商业与 AI 导师服务，主力支持线上线下结合的 Arkhe Youth 孵化营（9-18 岁），同时向 18+ 成人开放，覆盖远程 AI 教学与实践、AI 教育出海、OPC 一人公司商业辅导与跨境商业咨询。
 
@@ -185,6 +187,64 @@ ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在
 | `arkhesim` | 系统仿真工坊 | ArkheSim 复杂系统沙盒 | ArkheSim Complex-Systems Sandbox | **50** |
 | `seminar_studio` | 研讨工坊 | 高阶研讨室 (Seminar Studio) | High-Agency Seminar Studio | **99** |
 | `debate_arena` | 辩论工坊 | 五大赛制辩论擂台 (Debate Arena) | 5-Format Debate Arena | **112** |
+
+### 4.1 知识小游戏：Transformer 王国大冒险（5 大世界与课程映射）
+
+除 9 大浏览器实验室外，ArkheCamp 内置原创 16-bit 像素闯关知识小游戏 **Transformer 王国大冒险**（`MIT` 协议，单页离线 HTML），面向 9-12 岁小学段以及青少年与成人学习者。小游戏直接嵌入 AI 启蒙中心、1,060 门课程目录与沉浸课堂，也可在 GitHub Pages 免安装离线打开（[5 大世界地图](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) / [English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)）。5 个世界串联起从原始文本到输出词元的完整推理流程，配套 5 个弹窗原理小玩具、实时 `? 提示`、5 阶段图鉴错因诊断、三星评定与全链路动画回放。
+
+| 世界 | 闯关玩法 | 对应 Transformer 原理 | 关联课程锚点 | 直达试玩 |
+| :--- | :--- | :--- | :--- | :--- |
+| **World 1** | 顶砖块合并 BPE 子词 + 二维语义星空（`King - Man + Woman = Queen`、`东京 - 日本 + 法国 = 巴黎`） | 子词分词合并与语义向量空间加减 | `REQ-01-001`, `LAB-01-001..004`, `KNW-03-003` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=1&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=1&lang=en) |
+| **World 2** | 钟楼 RoPE 旋转齿轮 + 冲突雷达 + 相对距离平移 + 32K 外推 | 旋转位置编码与星盘表盘（`Dog bites man` vs `Man bites dog`） | `SEM-03-008`, `REQ-02-002` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=2&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=2&lang=en) |
+| **World 3** | 双头聚光灯舞台 + Softmax 100% 电量守恒 + 因果遮罩玻璃盾 + 第三幕“苹果”消歧首领战 | 多头自注意力、因果遮罩与多义词上下文消歧（`咬一口红苹果很甜，再打开苹果 -> 手机`） | `REQ-02-001`, `SEM-03-004`, `KNW-01-018` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=3&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=3&lang=en) |
+| **World 4** | 地下 `+x` 残差直通管道 + RMSNorm 稳压灯 + 三层信号示波器 + FFN 书架（`[Paris]`）+ KV-Cache GQA 4:1 压缩对比滑动窗口失忆 | 残差通路、归一化稳压、前馈知识查询与 KV-Cache 显存权衡 | `REQ-02-002`, `REQ-04-004`, `LAB-01-006`, `SEM-03-002`, `SEM-02-010` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=en) |
+| **World 5** | 投机解码接力（`1B` 草拟 + `70B` 并行校验）、`Beam=3` 并行管道、带 `Top-p 90%` 截断闸门的实时四柱 Softmax 图表、`5-1` / `5-2` 双赛道 | 温度与核采样（`Top-p`）截断、束搜索与投机解码加速 | `REQ-01-002`, `LAB-01-005` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=en) |
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-01-overworld.jpg" alt="Transformer 王国五岛大地图" width="100%" />
+      <p><strong>1. 五岛大地图</strong><br /><sub>展示 5 大世界地形、三星记录、石桥、瀑布、帆船与 <code>START HERE!</code> 起点指引。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-02-widgets.jpg" alt="课前弹窗交互原理小玩具" width="100%" />
+      <p><strong>2. 课前交互原理小玩具</strong><br /><sub>温度与 <code>Top-p 90%</code> 滑杆玩具，以及面向 9-12 岁的可点击手电筒注意力玩具。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-03-world1-nebula.jpg" alt="第 1 世界第二幕语义向量星空" width="100%" />
+      <p><strong>3. 第 1 世界：语义向量星空</strong><br /><sub>在二维语义空间体验向量加减（<code>东京 - 日本 + 法国 = 巴黎</code> / <code>Tokyo - Japan + France = Paris</code>）。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-04-world2-clocktower.jpg" alt="第 2 世界钟楼 RoPE 齿轮与冲突雷达" width="100%" />
+      <p><strong>4. 第 2 世界：钟楼 RoPE 齿轮与冲突雷达</strong><br /><sub>星盘表盘与冲突雷达对比 <code>Dog bites man</code> 与 <code>Man bites dog</code> 的位置编码差异。</sub></p>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-05-world3-apple-boss.jpg" alt="第 3 世界多义词苹果首领战" width="100%" />
+      <p><strong>5. 第 3 世界：多义词“苹果”上下文消歧</strong><br /><sub>双头聚光灯束与因果遮罩玻璃盾完成 <code>咬一口红苹果很甜，再打开苹果 -&gt; 手机</code> 语义消歧。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-06-world4-cavern.jpg" alt="第 4 世界水晶残差洞窟与 KV-Cache" width="100%" />
+      <p><strong>6. 第 4 世界：水晶残差洞窟与 KV-Cache</strong><br /><sub><code>+x</code> 残差直通管道、RMSNorm 稳压灯、FFN 书架 <code>[Paris]</code>、三层示波器与 GQA 4:1 活塞。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-07-world5-castle.jpg" alt="第 5 世界多场景解码城堡冲刺" width="100%" />
+      <p><strong>7. 第 5 世界：解码城堡冲刺</strong><br /><sub><code>Beam=3</code> 并行管道、<code>70B</code> 并行校验扫描、带 <code>Top-p 90%</code> 闸门的实时四柱 Softmax 图表与 <code>5-1</code> / <code>5-2</code> 赛道。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-08-mobile-stars.jpg" alt="390x844 手机竖屏与三星通关弹窗" width="100%" />
+      <p><strong>8. 手机竖屏（<code>390×844</code>）与三星通关</strong><br /><sub>竖屏大地图触控布局与附带 AI 博士冷知识的三星过关弹窗。</sub></p>
+    </td>
+  </tr>
+</table>
 
 ## 5. 智能导学、多智能体课堂与开源社区闭环
 

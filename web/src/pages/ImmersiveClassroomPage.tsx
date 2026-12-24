@@ -25,6 +25,11 @@ import {
   IconStage,
   IconTarget,
 } from '@/components/Icons';
+import {
+  TRANSFORMER_KINGDOM_WORLDS,
+  TransformerKingdomModal,
+  matchTransformerKingdomWorld,
+} from '@/components/TransformerKingdomModal';
 
 // ==================== Props & API Contracts ====================
 
@@ -877,6 +882,8 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
   const [playingSpeechId, setPlayingSpeechId] = useState<string | null>(null);
   const [voiceModeTag, setVoiceModeTag] = useState<string | null>(null);
   const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [tkModalOpen, setTkModalOpen] = useState<boolean>(false);
+  const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoBootedRef = useRef<boolean>(false);
 
@@ -1515,6 +1522,40 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
 
   // Current scene shortcuts
   const deck = session?.deck ?? null;
+  const matchedTkWorld = useMemo(() => {
+    if (session && deck) {
+      return matchTransformerKingdomWorld({
+        code: session.source_id || undefined,
+        title: `${deck.title_zh || ''} ${deck.title_en || ''} ${session.topic || ''}`,
+        summary: `${deck.summary_zh || ''} ${deck.summary_en || ''}`,
+      });
+    }
+    if (pickerCategory === 'custom_topic' && (customTopic.trim() || pastedMaterial.trim())) {
+      return matchTransformerKingdomWorld({
+        title: customTopic,
+        summary: pastedMaterial,
+      });
+    }
+    if (selectedCatalogItem) {
+      return matchTransformerKingdomWorld({
+        code: selectedCatalogItem.code,
+        title: `${selectedCatalogItem.titleZh} ${selectedCatalogItem.titleEn}`,
+        summary: `${selectedCatalogItem.summaryZh} ${selectedCatalogItem.summaryEn}`,
+      });
+    }
+    return null;
+  }, [session, deck, pickerCategory, customTopic, pastedMaterial, selectedCatalogItem]);
+
+  const matchedTkMeta =
+    matchedTkWorld !== null && matchedTkWorld >= 1 && matchedTkWorld <= 5
+      ? TRANSFORMER_KINGDOM_WORLDS[matchedTkWorld - 1]
+      : null;
+
+  const openClassroomTransformerGame = () => {
+    setTkInitialWorld(matchedTkWorld ?? 0);
+    setTkModalOpen(true);
+  };
+
   const s1 = deck?.scenes[0] ?? null;
   const s2 = deck?.scenes[1] ?? null;
   const s3 = deck?.scenes[2] ?? null;
@@ -2074,6 +2115,36 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
         </div>
 
         <div className="omc-top-actions">
+          {matchedTkWorld !== null && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              data-testid="classroom-header-tk-game-btn"
+              onClick={openClassroomTransformerGame}
+              style={{
+                borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                background: 'var(--ai-core-wash, #eaf5f6)',
+                color: 'var(--ai-core-ink, #0b4951)',
+              }}
+              title={
+                matchedTkMeta
+                  ? isEn
+                    ? `${matchedTkMeta.titleEn}: ${matchedTkMeta.conceptEn}`
+                    : `${matchedTkMeta.titleZh}：${matchedTkMeta.conceptZh}`
+                  : isEn
+                    ? 'Open Transformer Kingdom 5-World Interactive Mini-Game'
+                    : '打开《Transformer 王国大冒险》5 大世界互动小游戏'
+              }
+            >
+              <IconSpark size={14} />
+              <span>
+                {matchedTkWorld >= 1
+                  ? t(`知识小游戏 · W${matchedTkWorld}`, `Mini-Game · W${matchedTkWorld}`)
+                  : t('知识小游戏 · 5 大世界', 'Mini-Game · 5 Worlds')}
+              </span>
+            </button>
+          )}
+
           <button
             type="button"
             className={`omc-voice-toggle ${voiceOptIn ? 'on' : ''}`}
@@ -2388,19 +2459,44 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
                   {isEn ? deck.summary_en : deck.summary_zh}
                 </p>
               </div>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => void handleExportOfflineHtml()}
-                disabled={exportingHtml}
-              >
-                <IconDownload size={14} />
-                <span>
-                  {exportingHtml
-                    ? t('导出中...', 'Exporting...')
-                    : t('导出离线 HTML 课堂', 'Export Offline HTML Classroom')}
-                </span>
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                {matchedTkWorld !== null && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    data-testid="classroom-stage-tk-game-btn"
+                    onClick={openClassroomTransformerGame}
+                    style={{
+                      borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                      background: 'var(--ai-core-wash, #eaf5f6)',
+                      color: 'var(--ai-core-ink, #0b4951)',
+                    }}
+                  >
+                    <IconSpark size={14} />
+                    <span>
+                      {matchedTkWorld >= 1
+                        ? t(
+                            `Transformer 小游戏 (World ${matchedTkWorld})`,
+                            `Transformer Game (World ${matchedTkWorld})`,
+                          )
+                        : t('Transformer 小游戏 (5 大世界)', 'Transformer Game (5 Worlds)')}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => void handleExportOfflineHtml()}
+                  disabled={exportingHtml}
+                >
+                  <IconDownload size={14} />
+                  <span>
+                    {exportingHtml
+                      ? t('导出中...', 'Exporting...')
+                      : t('导出离线 HTML 课堂', 'Export Offline HTML Classroom')}
+                  </span>
+                </button>
+              </div>
             </div>
 
             <nav className="omc-scene-pills" aria-label={t('六幕课堂进度', '6-Scene Classroom Progress')}>
@@ -3441,6 +3537,13 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
           </div>
         </section>
       )}
+
+      <TransformerKingdomModal
+        open={tkModalOpen}
+        initialWorld={tkInitialWorld}
+        lang={lang}
+        onClose={() => setTkModalOpen(false)}
+      />
     </div>
   );
 };

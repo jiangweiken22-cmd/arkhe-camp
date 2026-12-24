@@ -49,6 +49,7 @@
         "featureList": [
           "1,060 official bilingual courses across 7 pillars, 12 departments, and 4 tracks (ages 9-18 and 18+ adult/OPC)",
           "9 zero-API deterministic browser labs: Tokenizer, Self-Attention, Embedding RAG, Reasoning/Diffusion, Micrograd, GRPO/RLVR, KV-Cache Roofline, AI Unit Margin Router, and 20-Case Agent Eval & MCP",
+          "Transformer Kingdom 5-world standalone offline interactive knowledge mini-game covering BPE tokenization, RoPE, self-attention, residual/KV-Cache/GQA, and decoding",
           "DeepTutor dual-loop adaptive tutoring with Bayesian Knowledge Tracing (BKT), 26-concept prerequisite DAG, and anti-ghostwriting guard",
           "OpenMAIC 6-scene multi-agent interactive classroom with steelman checks and fallacy yellow cards",
           "Course Upload Studio (120 MB MP4/WebM with dual-green license checks), mentor assignments, and Datawhale-style open community squads",
@@ -556,6 +557,116 @@
       color: var(--ink-secondary);
     }
 
+    .game-showcase-card {
+      background: linear-gradient(155deg, rgba(17, 24, 39, 0.98) 0%, rgba(15, 23, 42, 0.96) 65%, rgba(2, 132, 199, 0.14) 100%);
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .game-hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .game-hero-copy {
+      max-width: 720px;
+    }
+
+    .game-hero-copy p {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .game-worlds-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .game-world-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .game-world-link:hover {
+      border-color: var(--accent-brand);
+      background: rgba(2, 132, 199, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .game-world-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-brand);
+    }
+
+    .game-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .game-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .game-shot-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .game-shot-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .game-shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .game-shot-caption {
+      padding: 9px 11px;
+      font-size: 0.81rem;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .game-shot-caption strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 0.84rem;
+      margin-bottom: 2px;
+    }
+
     footer {
       margin-top: 28px;
       padding-top: 20px;
@@ -594,6 +705,7 @@
           <button type="button" class="lang-btn" id="btn-zh" data-lang="zh">简体中文 (07:30)</button>
         </div>
         <a class="top-link top-link-accent" id="ui-top-atlas" href="./curriculum-map.html">1,060+ Course Atlas</a>
+        <a class="top-link" id="ui-top-game" href="./transformer-kingdom.html">Transformer Mini-Game</a>
         <a class="top-link" id="ui-top-repo" href="https://github.com/jiangweiken22-cmd/arkhe-camp" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
@@ -649,6 +761,64 @@
       </div>
     </section>
 
+    <section class="section-card game-showcase-card" id="transformer-kingdom" aria-label="Interactive Knowledge Mini-Game: Transformer Kingdom">
+      <div class="game-hero-row">
+        <div class="game-hero-copy">
+          <span class="eyebrow" id="ui-game-eyebrow" style="margin-bottom: 8px;">Interactive Knowledge Mini-Game · Zero-API Single HTML</span>
+          <h2 class="section-title" id="ui-game-title" style="font-size: 1.28rem;">Interactive Knowledge Mini-Game · Transformer Kingdom (5 Worlds)</h2>
+          <p id="ui-game-desc">
+            Play through 5 standalone browser worlds covering BPE tokenization and embeddings, RoPE positional clocks, multi-head self-attention with causal masking, residual skip highways with KV-Cache/GQA compression, and temperature/top-p/speculative decoding.
+          </p>
+        </div>
+        <div class="action-row">
+          <a class="btn btn-primary" id="ui-game-play-btn" href="./transformer-kingdom.html">Play Online · 5 Worlds Zero-Install</a>
+        </div>
+      </div>
+
+      <div class="game-worlds-row" id="game-worlds-links" aria-label="Quick-jump Transformer Kingdom Worlds">
+        <a class="game-world-link" href="./transformer-kingdom.html?world=1"><span class="game-world-num">W1</span><span>Tokenizer Brickworks</span></a>
+        <a class="game-world-link" href="./transformer-kingdom.html?world=2"><span class="game-world-num">W2</span><span>Positional Clocktower</span></a>
+        <a class="game-world-link" href="./transformer-kingdom.html?world=3"><span class="game-world-num">W3</span><span>Attention Stage</span></a>
+        <a class="game-world-link" href="./transformer-kingdom.html?world=4"><span class="game-world-num">W4</span><span>Residual &amp; KV Cavern</span></a>
+        <a class="game-world-link" href="./transformer-kingdom.html?world=5"><span class="game-world-num">W5</span><span>Decoding Castle</span></a>
+      </div>
+
+      <div class="game-gallery-grid" id="game-gallery-grid">
+        <a class="game-shot-card" href="./transformer-kingdom.html">
+          <img src="./media/game-tk-01-overworld.jpg" alt="Transformer Kingdom 5-World Overworld Map" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>5-World Overworld</strong>Full LLM inference route across 5 playable castles</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html">
+          <img src="./media/game-tk-02-widgets.jpg" alt="Visual lesson guide and principles codex" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Visual Lesson &amp; Codex</strong>Two-slide comic intro, controls, and AI reference cards</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html?world=1">
+          <img src="./media/game-tk-03-world1-nebula.jpg" alt="World 1 Tokenizer Brickworks and Embedding Star Map" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>World 1 · Tokenizer</strong>BPE subword merging and semantic star-map seating</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html?world=2">
+          <img src="./media/game-tk-04-world2-clocktower.jpg" alt="World 2 Positional Clocktower with RoPE dials" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>World 2 · Clocktower</strong>RoPE phase angles, relative distance, and long context</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html?world=3">
+          <img src="./media/game-tk-05-world3-apple-boss.jpg" alt="World 3 Attention Stage polysemy boss" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>World 3 · Attention</strong>Dual-head spotlight disambiguation and causal mask</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html?world=4">
+          <img src="./media/game-tk-06-world4-cavern.jpg" alt="World 4 Residual and KV-Cache Cavern" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>World 4 · Residual &amp; KV</strong>Skip-connection highway, RMSNorm, FFN, and GQA cache</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html?world=5">
+          <img src="./media/game-tk-07-world5-castle.jpg" alt="World 5 Decoding Castle temperature and speculative run" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>World 5 · Decoding</strong>Temperature, Top-p nucleus, and speculative sprint</div>
+        </a>
+        <a class="game-shot-card" href="./transformer-kingdom.html">
+          <img src="./media/game-tk-08-mobile-stars.jpg" alt="Mobile touch layout and 3-star progress" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Mobile &amp; 3-Star Progress</strong>Responsive touch controls and full replay unlock</div>
+        </a>
+      </div>
+    </section>
+
     <section class="section-card">
       <div class="section-header">
         <h2 class="section-title" id="ui-chapters-title">Chapter timestamps</h2>
@@ -676,6 +846,7 @@
       <div id="ui-footer-note">ArkheCamp (源点少年) · MIT open-source software + paid PhD-led human business and AI mentor services</div>
       <div class="footer-links">
         <a href="./curriculum-map.html" id="ui-footer-atlas">1,060+ Course Atlas</a>
+        <a href="./transformer-kingdom.html" id="ui-footer-game">Transformer Kingdom</a>
         <a href="./llms.txt">llms.txt</a>
         <a href="https://github.com/jiangweiken22-cmd/arkhe-camp" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0</a>
@@ -692,12 +863,35 @@
         docTitle: "ArkheCamp · 源点少年 · 1,060+ Courses, 9 Browser Labs & Product Walkthrough",
         badge: "MIT + CC-BY-4.0",
         topAtlas: "1,060+ Course Atlas",
+        topGame: "Transformer Mini-Game",
         topRepo: "GitHub Repo",
         atlasTitle: "Explore the Interactive 1,060+ Course Atlas (7 Pillars x 12 Departments)",
         atlasDesc: "Search and filter all 1,060 bilingual courses, 9 zero-API browser AI labs, DeepTutor dual-loop tracks, OpenMAIC classrooms, and MIT + CC-BY-4.0 licenses directly in your browser with zero backend.",
         atlasBtn: "Open 1,060+ Courses Live Atlas →",
         matrixBtn: "View 12x7 Matrix SVG",
         footerAtlas: "1,060+ Course Atlas",
+        footerGame: "Transformer Kingdom",
+        gameEyebrow: "Interactive Knowledge Mini-Game · Zero-API Single HTML",
+        gameTitle: "Interactive Knowledge Mini-Game · Transformer Kingdom (5 Worlds)",
+        gameDesc: "Play through 5 standalone browser worlds covering BPE tokenization and embeddings, RoPE positional clocks, multi-head self-attention with causal masking, residual skip highways with KV-Cache/GQA compression, and temperature, Top-p, and speculative decoding.",
+        gamePlayBtn: "Play Online · 5 Worlds Zero-Install",
+        gameWorlds: [
+          { num: "W1", href: "./transformer-kingdom.html?world=1", label: "Tokenizer Brickworks" },
+          { num: "W2", href: "./transformer-kingdom.html?world=2", label: "Positional Clocktower" },
+          { num: "W3", href: "./transformer-kingdom.html?world=3", label: "Attention Stage" },
+          { num: "W4", href: "./transformer-kingdom.html?world=4", label: "Residual & KV Cavern" },
+          { num: "W5", href: "./transformer-kingdom.html?world=5", label: "Decoding Castle" }
+        ],
+        gameShots: [
+          { src: "./media/game-tk-01-overworld.jpg", href: "./transformer-kingdom.html", title: "5-World Overworld", desc: "Full LLM inference route across 5 playable castles", alt: "Transformer Kingdom 5-World Overworld Map" },
+          { src: "./media/game-tk-02-widgets.jpg", href: "./transformer-kingdom.html", title: "Visual Lesson & Codex", desc: "Two-slide comic intro, controls, and AI reference cards", alt: "Visual lesson guide and principles codex" },
+          { src: "./media/game-tk-03-world1-nebula.jpg", href: "./transformer-kingdom.html?world=1", title: "World 1 · Tokenizer", desc: "BPE subword merging and semantic star-map seating", alt: "World 1 Tokenizer Brickworks and Embedding Star Map" },
+          { src: "./media/game-tk-04-world2-clocktower.jpg", href: "./transformer-kingdom.html?world=2", title: "World 2 · Clocktower", desc: "RoPE phase angles, relative distance, and long context", alt: "World 2 Positional Clocktower with RoPE dials" },
+          { src: "./media/game-tk-05-world3-apple-boss.jpg", href: "./transformer-kingdom.html?world=3", title: "World 3 · Attention", desc: "Dual-head spotlight disambiguation and causal mask", alt: "World 3 Attention Stage polysemy challenge" },
+          { src: "./media/game-tk-06-world4-cavern.jpg", href: "./transformer-kingdom.html?world=4", title: "World 4 · Residual & KV", desc: "Skip-connection highway, RMSNorm, FFN, and GQA cache", alt: "World 4 Residual and KV-Cache Cavern" },
+          { src: "./media/game-tk-07-world5-castle.jpg", href: "./transformer-kingdom.html?world=5", title: "World 5 · Decoding", desc: "Temperature, Top-p nucleus, and speculative sprint", alt: "World 5 Decoding Castle temperature and speculative run" },
+          { src: "./media/game-tk-08-mobile-stars.jpg", href: "./transformer-kingdom.html", title: "Mobile & 3-Star Progress", desc: "Responsive touch controls and full replay unlock", alt: "Mobile touch layout and 3-star progress" }
+        ],
         eyebrow: "Bilingual product walkthrough · 1080p",
         title: "Learn AI and foundational business skills by building your own project",
         subtitle: "Online coursework and browser labs paired with a PhD-led human mentor team. Built primarily for our hybrid online-offline Arkhe Youth Incubator Camp, and available remotely for adult learners across remote AI teaching, overseas AI education, OPC business coaching, and cross-border business advisory.",
@@ -775,12 +969,35 @@
         docTitle: "源点少年 · ArkheCamp · 1,060+ 课程图谱、9 大浏览器实验室与中文功能演示",
         badge: "MIT + CC-BY-4.0",
         topAtlas: "1,060+ 在线课程图谱",
+        topGame: "Transformer 小游戏",
         topRepo: "返回 GitHub 仓库",
         atlasTitle: "在线检索 1,060+ 双语开源课程图谱（7 大支柱 × 12 大学部）",
         atlasDesc: "无需部署后端，直接在浏览器按学部、支柱、学段轨道、9 个零 API 实验室、DeepTutor / OpenMAIC 与双绿协议检索全部 1,060 门官方课程。",
         atlasBtn: "打开 1,060+ 课程在线图谱 →",
         matrixBtn: "查看 12×7 课程热力矩阵 SVG",
         footerAtlas: "1,060+ 在线课程图谱",
+        footerGame: "Transformer 王国大冒险",
+        gameEyebrow: "互动知识小游戏 · 单文件零 API 离线可玩",
+        gameTitle: "互动知识小游戏 · Transformer 王国大冒险（5 大世界）",
+        gameDesc: "免安装打开即玩，用 5 座互动关卡亲手跑通大模型推理全链路：BPE 切词与词向量、RoPE 位置编码、多头自注意力与因果遮罩、残差通路与 KV-Cache / GQA 显存压缩、温度采样与投机解码。",
+        gamePlayBtn: "在线即玩 · 5 大世界免安装",
+        gameWorlds: [
+          { num: "W1", href: "./transformer-kingdom.html?world=1", label: "切词砖厂" },
+          { num: "W2", href: "./transformer-kingdom.html?world=2", label: "位置钟楼" },
+          { num: "W3", href: "./transformer-kingdom.html?world=3", label: "注意力剧场" },
+          { num: "W4", href: "./transformer-kingdom.html?world=4", label: "残差与显存地宫" },
+          { num: "W5", href: "./transformer-kingdom.html?world=5", label: "解码终极城堡" }
+        ],
+        gameShots: [
+          { src: "./media/game-tk-01-overworld.jpg", href: "./transformer-kingdom.html", title: "5 大世界大地图", desc: "串联大模型 5 站推理链路的完整闯关地图", alt: "Transformer 王国大冒险 5 大世界全景地图" },
+          { src: "./media/game-tk-02-widgets.jpg", href: "./transformer-kingdom.html", title: "漫画小课堂与图鉴", desc: "关前 2 页图解、操作指引与 AI 原理卡片", alt: "漫画小课堂、原理图鉴与操作指引" },
+          { src: "./media/game-tk-03-world1-nebula.jpg", href: "./transformer-kingdom.html?world=1", title: "World 1 · 切词砖厂", desc: "BPE 子词拼接与词向量语义星空排座", alt: "World 1 切词砖厂与词向量星空图" },
+          { src: "./media/game-tk-04-world2-clocktower.jpg", href: "./transformer-kingdom.html?world=2", title: "World 2 · 位置钟楼", desc: "RoPE 旋转指针、相对距离与长文本调参", alt: "World 2 位置钟楼与 RoPE 相位指针" },
+          { src: "./media/game-tk-05-world3-apple-boss.jpg", href: "./transformer-kingdom.html?world=3", title: "World 3 · 注意力剧场", desc: "双光头上下文消歧与防偷看因果遮罩", alt: "World 3 注意力剧场多义词消歧挑战" },
+          { src: "./media/game-tk-06-world4-cavern.jpg", href: "./transformer-kingdom.html?world=4", title: "World 4 · 残差与显存", desc: "残差高架通路、RMSNorm、FFN 与 GQA 压缩", alt: "World 4 残差与显存地宫" },
+          { src: "./media/game-tk-07-world5-castle.jpg", href: "./transformer-kingdom.html?world=5", title: "World 5 · 解码城堡", desc: "温度滑块、Top-p 核采样与投机解码冲刺", alt: "World 5 解码终极城堡" },
+          { src: "./media/game-tk-08-mobile-stars.jpg", href: "./transformer-kingdom.html", title: "移动端与三星通关", desc: "触控自适应布局与全链路动画回放解锁", alt: "移动端触控界面与三星通关进度" }
+        ],
         eyebrow: "中英双语产品功能演示 · 1080p",
         title: "学习 AI 与基础商业知识，在动手实践中构建与完善商业项目想法",
         subtitle: "结合线上实操课程与博士背景真人导师后台指导。主要服务线上线下结合的 Arkhe Youth 孵化营，同时支持成人远程用于远程 AI 教学与实践、AI 教育出海、OPC（一人公司）商业辅导与跨境商业咨询。",
@@ -860,6 +1077,8 @@
     const chaptersList = document.getElementById("chapters-list");
     const highlightsList = document.getElementById("highlights-list");
     const trilogyList = document.getElementById("trilogy-list");
+    const gameWorldsLinks = document.getElementById("game-worlds-links");
+    const gameGalleryGrid = document.getElementById("game-gallery-grid");
 
     let currentLang = "en";
 
@@ -883,12 +1102,55 @@
 
       document.getElementById("ui-badge").textContent = d.badge;
       document.getElementById("ui-top-atlas").textContent = d.topAtlas;
+      document.getElementById("ui-top-game").textContent = d.topGame;
       document.getElementById("ui-top-repo").textContent = d.topRepo;
       document.getElementById("ui-atlas-title").textContent = d.atlasTitle;
       document.getElementById("ui-atlas-desc").textContent = d.atlasDesc;
       document.getElementById("ui-atlas-btn").textContent = d.atlasBtn;
       document.getElementById("ui-matrix-btn").textContent = d.matrixBtn;
       document.getElementById("ui-footer-atlas").textContent = d.footerAtlas;
+      document.getElementById("ui-footer-game").textContent = d.footerGame;
+      document.getElementById("ui-game-eyebrow").textContent = d.gameEyebrow;
+      document.getElementById("ui-game-title").textContent = d.gameTitle;
+      document.getElementById("ui-game-desc").textContent = d.gameDesc;
+      document.getElementById("ui-game-play-btn").textContent = d.gamePlayBtn;
+
+      gameWorldsLinks.innerHTML = "";
+      d.gameWorlds.forEach((w) => {
+        const a = document.createElement("a");
+        a.className = "game-world-link";
+        a.href = w.href;
+        const badge = document.createElement("span");
+        badge.className = "game-world-num";
+        badge.textContent = w.num;
+        const label = document.createElement("span");
+        label.textContent = w.label;
+        a.appendChild(badge);
+        a.appendChild(label);
+        gameWorldsLinks.appendChild(a);
+      });
+
+      gameGalleryGrid.innerHTML = "";
+      d.gameShots.forEach((shot) => {
+        const a = document.createElement("a");
+        a.className = "game-shot-card";
+        a.href = shot.href;
+        const img = document.createElement("img");
+        img.src = shot.src;
+        img.alt = shot.alt;
+        img.width = 1600;
+        img.height = 1000;
+        const cap = document.createElement("div");
+        cap.className = "game-shot-caption";
+        const strong = document.createElement("strong");
+        strong.textContent = shot.title;
+        const text = document.createTextNode(shot.desc);
+        cap.appendChild(strong);
+        cap.appendChild(text);
+        a.appendChild(img);
+        a.appendChild(cap);
+        gameGalleryGrid.appendChild(a);
+      });
       document.getElementById("ui-eyebrow").textContent = d.eyebrow;
       document.getElementById("ui-title").textContent = d.title;
       document.getElementById("ui-subtitle").textContent = d.subtitle;

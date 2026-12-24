@@ -17,6 +17,11 @@ import {
   IconTarget,
   IconTool,
 } from '@/components/Icons';
+import {
+  TRANSFORMER_KINGDOM_WORLDS,
+  TransformerKingdomModal,
+  matchTransformerKingdomWorld,
+} from '@/components/TransformerKingdomModal';
 
 // ==================== Props & Data Contracts ====================
 
@@ -416,6 +421,22 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
   // Course detail drawer
   const [detailCourse, setDetailCourse] = useState<CatalogCourse | null>(null);
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
+  const [tkModalOpen, setTkModalOpen] = useState<boolean>(false);
+  const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
+
+  const matchedTkWorld = useMemo(() => {
+    if (!detailCourse) return null;
+    return matchTransformerKingdomWorld({
+      code: detailCourse.code,
+      title: `${detailCourse.title_zh || ''} ${detailCourse.title_en || ''}`,
+      summary: `${detailCourse.summary_zh || ''} ${detailCourse.summary_en || ''} ${(detailCourse.tags || []).join(' ')}`,
+    });
+  }, [detailCourse]);
+
+  const matchedTkMeta =
+    matchedTkWorld !== null && matchedTkWorld >= 1 && matchedTkWorld <= 5
+      ? TRANSFORMER_KINGDOM_WORLDS[matchedTkWorld - 1]
+      : null;
 
   // Student curriculum state
   const [myCurriculum, setMyCurriculum] = useState<MyCurriculumResponse>({
@@ -2824,6 +2845,80 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
               </div>
             )}
 
+            {/* Matching Transformer Kingdom Interactive Mini-Game Banner */}
+            {matchedTkWorld !== null && (
+              <div
+                className="ac-cat-section-card"
+                data-testid="catalog-detail-tk-banner"
+                style={{
+                  borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                  background:
+                    'linear-gradient(135deg, var(--ai-core-wash, #eaf5f6) 0%, var(--surface, #ffffff) 100%)',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span
+                    className="ac-cat-badge"
+                    style={{
+                      background: 'var(--surface, #ffffff)',
+                      borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                      color: 'var(--ai-core-ink, #0b4951)',
+                    }}
+                  >
+                    <IconSpark size={12} />
+                    {t('对应知识小游戏', 'Matching Knowledge Mini-Game')}
+                  </span>
+                  <span style={{ fontSize: 12, color: 'var(--ai-core-ink, #0b4951)', fontWeight: 700 }}>
+                    {matchedTkMeta
+                      ? isEn
+                        ? matchedTkMeta.titleEn
+                        : matchedTkMeta.titleZh
+                      : t('5 大世界全景地图', '5-World Overworld')}
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--ink-2, #52525b)' }}>
+                  {matchedTkMeta
+                    ? isEn
+                      ? `Practice ${matchedTkMeta.conceptEn} directly inside Transformer Kingdom without leaving the course catalog.`
+                      : `结合本课知识点，在互动关卡中上手演练「${matchedTkMeta.conceptZh}」，无需离开课程目录。`
+                    : t(
+                        '结合本课主题，进入《Transformer 王国大冒险》5 大世界全景图动手拆解完整链路。',
+                        'Explore the full 5-world Transformer Kingdom interactive map directly from this course.',
+                      )}
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="ac-cat-btn ac-cat-btn-teal"
+                    data-testid="catalog-detail-tk-launch-btn"
+                    onClick={() => {
+                      setTkInitialWorld(matchedTkWorld);
+                      setTkModalOpen(true);
+                    }}
+                  >
+                    <IconSpark size={14} />
+                    {matchedTkWorld >= 1
+                      ? t(
+                          `进入《Transformer 王国大冒险》World ${matchedTkWorld} 实操巩固`,
+                          `Play Transformer Kingdom World ${matchedTkWorld}`,
+                        )
+                      : t(
+                          '进入《Transformer 王国大冒险》5 大世界实操巩固',
+                          'Play Transformer Kingdom (5 Worlds)',
+                        )}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Learning Outcomes */}
             {((isEn ? detailCourse.learning_outcomes_en : detailCourse.learning_outcomes_zh) || []).length > 0 && (
               <div className="ac-cat-section-card">
@@ -3190,6 +3285,13 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
           {toastMsg.text}
         </div>
       )}
+
+      <TransformerKingdomModal
+        open={tkModalOpen}
+        initialWorld={tkInitialWorld}
+        lang={lang}
+        onClose={() => setTkModalOpen(false)}
+      />
     </div>
   );
 };

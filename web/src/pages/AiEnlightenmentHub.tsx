@@ -32,6 +32,10 @@ import type {
 import { isAiCoreCard, markAiLabVisited } from '@/utils/dualCore';
 import { AiFrontierGallery } from '@/components/AiFrontierGallery';
 import { HardcoreLabsSuite, type HardcoreLabId } from '@/components/labs/HardcoreLabsSuite';
+import {
+  TRANSFORMER_KINGDOM_WORLDS,
+  TransformerKingdomModal,
+} from '@/components/TransformerKingdomModal';
 import type { CourseLabTabId, ExtendedLabTabId } from '@/data/coursePaths';
 import {
   IconBook,
@@ -121,6 +125,13 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   const [activeHardcoreLab, setActiveHardcoreLab] = useState<HardcoreLabId>(() =>
     isHardcoreLabId(requestedLab) ? requestedLab : 'micrograd',
   );
+  const [tkModalOpen, setTkModalOpen] = useState(false);
+  const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
+
+  const openTransformerKingdom = (world = 0) => {
+    setTkInitialWorld(world);
+    setTkModalOpen(true);
+  };
 
   useEffect(() => {
     setHall(initialHall);
@@ -377,6 +388,83 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
       {/* ==================== 馆区一：9 大原生交互式 AI 原理与硬核实验室 ==================== */}
       {hall === 'labs' && (
         <section className="ai-labs-container" data-testid="ai-principle-labs">
+          {/* 精选互动知识小游戏：Transformer 王国大冒险（5 大世界） */}
+          <div
+            className="section-card"
+            data-testid="hub-transformer-kingdom-card"
+            style={{
+              borderColor: 'var(--ai-core-edge)',
+              background: 'linear-gradient(135deg, var(--ai-core-wash) 0%, var(--surface) 60%, var(--signal-20) 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <span className="chip chip-ai-core">
+                    <IconSpark size={12} />
+                    {tr('互动知识小游戏 · 零 API 离线可玩', 'Interactive Knowledge Mini-Game · Zero-API Offline')}
+                  </span>
+                  <span className="chip num">{tr('5 大世界 · 全链路闯关', '5 Playable Worlds')}</span>
+                </div>
+                <h2 className="h3" style={{ marginTop: 2 }}>
+                  {tr('Transformer 王国大冒险（5 大世界）', 'Transformer Kingdom (5 Worlds)')}
+                </h2>
+                <p className="xs muted" style={{ maxWidth: '72ch' }}>
+                  {tr(
+                    '把 BPE 切词与词向量、RoPE 位置编码、多头自注意力与因果遮罩、残差与 KV-Cache 显存压缩、温度与投机解码串成 5 座可动手闯关的互动世界，配合 9 大实验台巩固核心直觉。',
+                    'Play through 5 interactive worlds covering BPE tokenization, RoPE positional encoding, multi-head self-attention with causal masking, residuals with KV-Cache/GQA, and temperature or speculative decoding alongside the 9 browser labs.',
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                data-testid="hub-tk-overworld-btn"
+                onClick={() => openTransformerKingdom(0)}
+              >
+                <IconSpark size={14} />
+                {tr('进入 5 大世界大地图', 'Open 5-World Overworld')}
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+                gap: 8,
+              }}
+            >
+              {TRANSFORMER_KINGDOM_WORLDS.map((world) => (
+                <button
+                  key={world.id}
+                  type="button"
+                  data-testid={`hub-tk-world-${world.id}`}
+                  onClick={() => openTransformerKingdom(world.id)}
+                  style={{
+                    textAlign: 'left',
+                    padding: '9px 11px',
+                    borderRadius: 'var(--r-btn)',
+                    border: '1px solid var(--ai-core-edge)',
+                    background: 'var(--surface)',
+                    color: 'var(--ink)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 3,
+                  }}
+                >
+                  <strong className="xs" style={{ color: 'var(--ai-core-ink)' }}>
+                    {isEn ? world.titleEn : world.titleZh}
+                  </strong>
+                  <span className="xs muted">{isEn ? world.conceptEn : world.conceptZh}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* 两级实验矩阵切换：基础原理实验 (4) + 硬核前沿与 AI 经济实验 (5) */}
           <div
             role="tablist"
@@ -1635,6 +1723,13 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
           )}
         </section>
       )}
+
+      <TransformerKingdomModal
+        open={tkModalOpen}
+        initialWorld={tkInitialWorld}
+        lang={isEn ? 'en' : 'zh-CN'}
+        onClose={() => setTkModalOpen(false)}
+      />
     </div>
   );
 };

@@ -5,6 +5,9 @@
 ## Repositories and video links
 
 - **ArkheCamp (源点少年)**: https://github.com/jiangweiken22-cmd/arkhe-camp
+- **Playable Knowledge Mini-Game · Transformer Kingdom (5 Worlds, zero-install offline HTML, `en` / `zh-CN`)**: https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html
+  - Direct World links (ZH): `?world=1&lang=zh-CN` .. `?world=5&lang=zh-CN`
+  - Direct World links (EN): `?world=1&lang=en` .. `?world=5&lang=en`
 - **Online bilingual video player (GitHub Pages)**: https://jiangweiken22-cmd.github.io/arkhe-camp/
   - English walkthrough (`07:55`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en
   - 中文功能演示 (`07:30`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh
@@ -14,6 +17,75 @@
 - **Social preview image (`1280×640`)**: `docs/media/social-preview.png`
 - **ArkheOS (源策)**: https://github.com/jiangweiken22-cmd/arkhe-os
 - **ArkheCoplay (源创)**: https://github.com/jiangweiken22-cmd/arkhe-coplay
+
+---
+
+## Knowledge Mini-Game · Transformer Kingdom (5 Worlds) / 知识小游戏：Transformer 王国大冒险
+
+- **English**: **Transformer Kingdom** is an original 16-bit pixel-platformer knowledge mini-game (`MIT` license) designed for learners aged 9-12 as well as teens and adults. It runs zero-install and zero-network on GitHub Pages ([Play Full 5-World Map](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)) and embeds inside ArkheCamp's AI Enlightenment Hub, 1,060-course Catalog, and Immersive Classroom via `?world=1..5` deep links. Across 5 gameplay modes, learners trace the complete inference path from raw text to output token with 5 in-modal principle sandbox toys, live next-step `? Help` hints, mistake diagnosis linked to a 5-stage Codex, 3-star ratings, mobile portrait support (`390×844`), and a full-pipeline animated replay.
+- **中文**：**Transformer 王国大冒险** 是一款原创 16-bit 像素闯关知识小游戏（`MIT` 协议），覆盖 9-12 岁小学段及青少年与成人学习者。支持 GitHub Pages 零安装离线试玩（[进入 5 大世界地图](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)），并在 ArkheCamp 的 AI 启蒙中心、1,060 门课程目录与沉浸课堂中按 `?world=1..5` 直达关卡。游戏通过 5 种闯关玩法完整串讲从原始文本到输出词元的推理过程，内置 5 个课前原理小玩具、实时 `? 提示`、5 阶段图鉴错因诊断、三星通关冷知识与全链路动画回放。
+
+### 5-World Curriculum Mapping / 5 大世界课程锚点
+
+| World | Gameplay Mode / 闯关玩法 | Transformer Concept / 核心原理 | Course Anchors | Direct Play Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **World 1** | Brick-bonk BPE merger + 2D semantic starfield (`King - Man + Woman = Queen`, `Tokyo - Japan + France = Paris` / `东京 - 日本 + 法国 = 巴黎`) | BPE subword tokenization & semantic vector arithmetic / 子词合并与词向量加减 | `REQ-01-001`, `LAB-01-001..004`, `KNW-03-003` | [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=1&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=1&lang=zh-CN) |
+| **World 2** | Clocktower RoPE gear puzzle + collision radar + relative-distance shift + 32K extrapolation | Rotary Position Embedding & astrolabe dial (`Dog bites man` vs `Man bites dog`) / 旋转位置编码与长上下文外推 | `SEM-03-008`, `REQ-02-002` | [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=2&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=2&lang=zh-CN) |
+| **World 3** | Dual-head spotlight stage + Softmax 100% battery conservation + Causal Mask glass shield + Act 3 polysemy "Apple" boss | Multi-head attention, causal masking & context disambiguation (`咬一口红苹果很甜，再打开苹果 -> 手机`) / 多头注意力与上下文消歧 | `REQ-02-001`, `SEM-03-004`, `KNW-01-018` | [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=3&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=3&lang=zh-CN) |
+| **World 4** | Underground `+x` residual bypass pipes + RMSNorm lamps + live 3-layer oscilloscope + FFN bookshelf (`[Paris]`) + Act 2 KV-Cache GQA 4:1 piston vs sliding-window memory loss | Residual connections, RMSNorm, FFN lookup & GQA KV-Cache compression / 残差连接、归一化、前馈知识检索与显存权衡 | `REQ-02-002`, `REQ-04-004`, `LAB-01-006`, `SEM-03-002`, `SEM-02-010` | [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=zh-CN) |
+| **World 5** | Speculative decoding relay (`1B` draft + `70B` parallel verify scan), `Beam=3` parallel pipes, live 4-bar Softmax chart with `Top-p 90%` cutoff gate, `5-1` / `5-2` tracks | Sampling Temperature, nucleus (`Top-p`) cutoff, beam search & speculative decoding / 温度核采样、束搜索与投机解码 | `REQ-01-002`, `LAB-01-005` | [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=zh-CN) |
+
+### Gameplay Screenshots / 实机画面图集
+
+#### Gallery A: Overworld, Interactive Toys & Worlds 1-2
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-01-overworld.jpg" alt="5-Island Transformer Kingdom Overworld Map" width="100%" />
+      <p><strong>1. Overworld Map / 五岛大地图</strong><br /><sub>5 worlds with 3-star ratings, stone bridges, waterfall, sailboat, and <code>START HERE!</code> guide.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-02-widgets.jpg" alt="Interactive In-Modal Principle Toys" width="100%" />
+      <p><strong>2. Interactive Principle Toys / 交互原理小玩具</strong><br /><sub>Temperature + <code>Top-p 90%</code> slider toy and clickable Flashlight Attention toy for ages 9-12.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-03-world1-nebula.jpg" alt="World 1 Act 2 Semantic Vector Starfield" width="100%" />
+      <p><strong>3. World 1 Act 2: Semantic Starfield / 语义向量星空</strong><br /><sub>2D vector arithmetic (<code>Tokyo - Japan + France = Paris</code> / <code>东京 - 日本 + 法国 = 巴黎</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-04-world2-clocktower.jpg" alt="World 2 Clocktower RoPE Gears and Collision Radar" width="100%" />
+      <p><strong>4. World 2: Clocktower RoPE Gears / 钟楼旋转齿轮</strong><br /><sub>RoPE gears, collision radar, and astrolabe dial contrasting <code>Dog bites man</code> vs <code>Man bites dog</code>.</sub></p>
+    </td>
+  </tr>
+</table>
+
+#### Gallery B: Worlds 3-5, Mobile & 3-Star Mastery
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-05-world3-apple-boss.jpg" alt="World 3 Act 3 Boss Polysemy Apple Disambiguation" width="100%" />
+      <p><strong>5. World 3 Boss: Polysemy "Apple" / 多义词“苹果”消歧</strong><br /><sub>Dual spotlight cones and Causal Mask glass shield resolving <code>咬一口红苹果很甜，再打开苹果 -&gt; 手机</code>.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-06-world4-cavern.jpg" alt="World 4 Crystal Residual Cavern and KV-Cache" width="100%" />
+      <p><strong>6. World 4: Residual Cavern &amp; KV-Cache / 残差洞窟与显存压缩</strong><br /><sub><code>+x</code> bypass pipes, RMSNorm lamps, FFN bookshelf <code>[Paris]</code>, live 3-layer oscilloscope, and GQA 4:1 piston.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-07-world5-castle.jpg" alt="World 5 Multi-Biome Decoding Castle Sprint" width="100%" />
+      <p><strong>7. World 5: Decoding Castle Sprint / 解码城堡冲刺</strong><br /><sub><code>Beam=3</code> pipes, <code>70B</code> parallel verify scan, live 4-bar Softmax chart with <code>Top-p 90%</code> gate, <code>5-1</code> / <code>5-2</code> tracks.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-tk-08-mobile-stars.jpg" alt="Responsive 390x844 Mobile Portrait Overworld and 3-Star Victory Modal" width="100%" />
+      <p><strong>8. Mobile (<code>390×844</code>) &amp; 3-Star Victory / 手机竖屏与三星通关</strong><br /><sub>Portrait overworld paired with the 3-star victory modal and AI Doctor secret fact.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
