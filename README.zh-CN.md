@@ -6,13 +6,14 @@
 
 <p align="center">
   <strong>面向 AI 与基础商业实操学习的双语教学工作台，支持用 AI 构建、验证与打磨商业项目想法</strong><br />
-  1,060 门官方双语课程（7 大支柱 × 12 大学部）· 9 个零 API 浏览器 AI 实验室 · Transformer 王国（5 大世界知识小游戏）· DeepTutor 双循环 · OpenMAIC 六幕课堂 · 开源共创社区 · 博士背景真人导师后台
+  1,060 门官方双语课程（7 大支柱 × 12 大学部）· 9 个零 API 浏览器 AI 实验室 · 2 款互动知识小游戏（Transformer 王国 5 大世界 + 星火字堡 3D）· DeepTutor 双循环 · OpenMAIC 六幕课堂 · 开源共创社区 · 博士背景真人导师后台
 </p>
 
 <p align="center">
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI 状态" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html"><img src="https://img.shields.io/badge/在线课程图谱-1%2C060%2B%20门双语课程-0284c7.svg" alt="1,060+ 在线课程图谱" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN"><img src="https://img.shields.io/badge/在线试玩-Transformer%20王国%20(5%20大世界)-ea580c.svg" alt="在线试玩 Transformer 王国 5 大世界知识小游戏" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN"><img src="https://img.shields.io/badge/3D%20在线试玩-星火字堡%20(Spark%20Hearth%203D)-b45309.svg" alt="在线试玩星火字堡 3D 移动炉心城堡" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/产品视频-在线播放%20(中文%20%7C%20EN)-0f766e.svg" alt="双语产品演示视频" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/开源协议-MIT%20%2B%20CC--BY--4.0-0f5c66.svg" alt="License: MIT + CC-BY-4.0" /></a>
   <img src="https://img.shields.io/badge/浏览器实验室-9%20个零%20API%20实验台-3178c6.svg" alt="9 个零 API 浏览器实验室" />
@@ -23,7 +24,8 @@
 
 <p align="center">
   <strong>快速入口：</strong>
-  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN">Transformer 王国大冒险（5 大世界知识小游戏）</a>（免安装离线 HTML，中英双语 <code>zh-CN</code> / <code>en</code>） ·
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN">Transformer 王国大冒险（5 大世界）</a> ·
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN">星火字堡：移动炉心城堡（3D）</a>（免安装离线 HTML，中英双语 <code>zh-CN</code> / <code>en</code>，单文件离线包见 <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0">Release v1.1.0</a>） ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html">1,060+ 在线课程图谱</a> ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh">产品演示视频</a>
 </p>
@@ -122,13 +124,17 @@ ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程
 
 ---
 
-## 知识小游戏：Transformer 王国大冒险（5 大世界）
+## 双互动知识小游戏：Transformer 王国大冒险 + 星火字堡（3D）
+
+ArkheCamp 内置两款互补的离线 HTML 互动知识小游戏（均为 `MIT` 协议、零安装、零外部网络请求、中英双语 `zh-CN` / `en`），直接嵌入 AI 原理启蒙馆、1,060 门课程目录与沉浸课堂，也可通过 GitHub Pages 直接打开或在 [Release v1.1.0](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0) 下载离线单文件包。
+
+### 游戏 1：Transformer 王国大冒险（2D 16-bit · 5 大世界）
 
 **Transformer 王国大冒险** 是一款原创 16-bit 像素闯关知识小游戏（`MIT` 协议），面向 9-12 岁小学段，也适合青少年与成年学习者上手。游戏以单页离线 HTML 发布在 GitHub Pages，零安装、零外部网络请求即可直接运行（[进入 5 大世界地图（中文）](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)），同时直接嵌入 ArkheCamp 的 AI 启蒙中心、1,060 门课程目录与沉浸课堂，关联课程可直接通过 `?world=1..5` 跳转到对应关卡。
 
 5 个世界采用 5 种独立的闯关机制，串联起大模型从原始输入文本到输出下一个词的完整推理流程。课程弹窗内附带 5 个可操作的原理小玩具（包括面向 9-12 岁的温度与 `Top-p 90%` 滑杆玩具、可点击手电筒注意力玩具），关卡内配备实时下一步 `? 提示`、关联 5 阶段原理图鉴的错因诊断、带 AI 博士冷知识的三星评定、手机竖屏（`390×844`）触控布局，以及从分词到解码的全链路动画回放。
 
-### 5 大世界与课程锚点映射
+#### 5 大世界与课程锚点映射
 
 | 世界 | 闯关玩法 | 对应 Transformer 原理与类比 | 关联 ArkheCamp 课程编码 | 直达试玩 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -138,9 +144,9 @@ ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程
 | **World 4** | 地下 `+x` 残差直通管道 + RMSNorm 稳压灯 + 实时三层信号示波器 + FFN 知识书架（`[Paris]`）+ 第二幕 KV-Cache GQA 4:1 液压压缩对比滑动窗口失忆 | 残差通路防止深层信号衰减、归一化稳压、FFN 事实记忆检索，以及分组查询注意力的显存与记忆权衡 | `REQ-02-002`, `REQ-04-004`, `LAB-01-006`, `SEM-03-002`, `SEM-02-010` | [中文试玩](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=en) |
 | **World 5** | 横版投机解码接力（`1B` 草拟 + `70B` 并行校验扫描）、`Beam=3` 并行管道、实时四柱 Softmax 概率图与 `Top-p 90%` 截断闸门、`5-1` 与 `5-2` 双赛道 | 逐词采样、温度与核采样（`Top-p`）过滤、束搜索与投机解码加速机制 | `REQ-01-002`, `LAB-01-005` | [中文试玩](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=en) |
 
-### 实机画面图集
+#### 实机画面图集
 
-#### 图集 A：五岛大地图、交互原理玩具与第 1-2 世界
+**图集 A：五岛大地图、交互原理玩具与第 1-2 世界**
 
 <table>
   <tr>
@@ -165,7 +171,7 @@ ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程
   </tr>
 </table>
 
-#### 图集 B：第 3-5 世界、手机竖屏适配与三星通关
+**图集 B：第 3-5 世界、手机竖屏适配与三星通关**
 
 <table>
   <tr>
@@ -186,6 +192,46 @@ ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程
     <td width="50%" valign="top">
       <img src="docs/media/game-tk-08-mobile-stars.jpg" alt="390x844 手机竖屏大地图与三星通关弹窗" width="100%" />
       <p><strong>8. 手机竖屏大地图（<code>390×844</code>）与三星通关弹窗</strong><br /><sub>完整适配手机竖屏触控，过关弹窗汇总三星成绩并附带一条 AI 博士冷知识。</sub></p>
+    </td>
+  </tr>
+</table>
+
+### 游戏 2：《星火字堡：移动炉心城堡》（3D Three.js · MIT）
+
+**《星火字堡：移动炉心城堡》**（*Spark Hearth: Moving Word-Castle*）与《Transformer 王国大冒险》分关深挖形成互补：学习者驾驶一座既能地面行走又能展开双翼飞行的 3D 炉心城堡，用 3-5 分钟一局跑通单个句子（`城堡 饿 了，它 想 吃 [星火]。` / `Castle is hungry now, it wants to eat [Sparks].`）的完整 Transformer 前向传播（[在线试玩 3D 版（中文）](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [Play 3D Online (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)）。
+
+整局流程按顺序串联 6 个核心机制：带固定门牌号（`1..6`）的字堡对应**位置编码**（Positional Encoding）；随权重连向相关字堡的发光金色香味丝带对应**自注意力**（Self-Attention）；中央圆石锅炉房让每个词独立胀大提炼、彼此不串门，对应**前馈网络**（FFN）；楼体外部贯通上下楼层的结构钢梁在加盖新层时保留旧楼层原样信息，对应**残差连接**（Residual Connection）；把 3 层楼逐层叠满对应 **Transformer 层堆叠**；展翼飞上暮色云海并穿过 3 座发光概率星环（`齿轮 14%` / `泥巴 24%` / `星火 62%`）对应 **Softmax 下一字预测**，最后抵达极光终章并逐条复盘全部 6 个步骤。
+
+游戏打包为 `761 KiB` 单个离线 HTML 文件，内嵌 `MIT` 许可的 `Three.js r187`，运行全程零外部网络请求；内置中英双语切换（`zh-CN` / `en`）、随时可查的 `? 怎么玩` / `? Help` 原理弹窗，并同时支持桌面键鼠与 `390×844` 手机触控飞行操作。
+
+#### 双游戏对比：Transformer 王国大冒险 vs 星火字堡（3D）
+
+| 知识小游戏 | 形态与技术栈 | 单局时长 | 最适合的学习重点 | 在线试玩 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Transformer 王国大冒险** | 2D 16-bit 像素闯关，5 大独立世界（单文件离线 HTML，`MIT`） | 15-30 分钟（分关卡） | 逐项拆解底层机制：BPE 分词与词向量、RoPE 旋转位置编码、多头注意力与因果遮罩、残差/RMSNorm/KV-Cache GQA、温度与 `Top-p` 投机解码 | [中文试玩](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en) |
+| **星火字堡：移动炉心城堡** | 3D 步行与飞行城堡（`Three.js r187`，`761 KiB` 单文件离线 HTML，`MIT`） | 3-5 分钟（连续完整一局） | 建立完整前向传播直觉：用单个句子串联门牌号位置编码、香味丝带自注意力、锅炉房 FFN、残差钢梁、3 层叠楼与云海 Softmax 星环选词 | [中文试玩](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) |
+
+#### 3D 实机画面图集
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-01-title.jpg" alt="星火字堡 3D 开场与带门牌号的字堡" width="100%" />
+      <p><strong>1. 3D 移动炉心城堡开场与门牌号字堡</strong><br /><sub>左侧展示键鼠与触控飞行按键及出发入口，右侧呈现载着三位屋顶观察员的炉心城堡以及带序号门牌的字堡（<code>1 城堡</code>、<code>2 饿</code>）。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-02-ground-attention.jpg" alt="星火字堡地面行进、香味丝带自注意力与中央锅炉房 FFN" width="100%" />
+      <p><strong>2. 地面行进：香味丝带自注意力与中央锅炉房（FFN）</strong><br /><sub>顶栏标记 <code>1..6</code> 词元顺序，移动城堡循着金色香味丝带收集相关字堡，并驶入中央圆石锅炉房独立提炼。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-03-flight-rings.jpg" alt="星火字堡三层叠楼飞跃暮色云海穿过 Softmax 星环" width="100%" />
+      <p><strong>3. 云海飞行：三层叠楼与 Softmax 概率星环</strong><br /><sub>盖满 3 层楼并集齐 3 点星火后展翼飞入暮色云海，从 <code>齿轮 14%</code>、<code>泥巴 24%</code>、<code>星火 62%</code> 三座发光星环中穿过概率最高的目标。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-04-aurora-finale.jpg" alt="星火字堡极光终章与 6 步 Transformer 原理复盘" width="100%" />
+      <p><strong>4. 极光终章与 6 步 Transformer 原理复盘</strong><br /><sub>拼出完整句子 <code>城堡 饿 了，它 想 吃 星火 。</code>，在带外露残差钢梁的三层字堡旁逐条对照 6 个核心机制，并附带教学简化边界说明。</sub></p>
     </td>
   </tr>
 </table>
@@ -211,27 +257,27 @@ ArkheCamp 内置 **1,060 门官方双语结构化课程**，覆盖 **7 大课程
 
 ## 功能模块
 
-工作台主界面将 AI 原理实验与六个商业验证站点并排布置，顶部语言按钮可在中文与英文之间实时切换界面文案及全部 306 份双语教学材料。
+工作台在浏览器内打通 1,060 门双语课程目录、双互动知识小游戏、9 个零 API 浏览器实验室、OpenMAIC 六幕沉浸课堂、开源共学社区与六站商业验证流程，顶栏按钮可在中文与英文之间实时切换界面文案及全部双语教学材料。
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-01.jpg" alt="双栏工作台与苏格拉底引导导师" width="100%" />
-      <p><strong>1. 双栏工作台与引导式对话导师</strong><br /><sub>左侧学习 AI 原理与构建沙盒原型，右侧推进六站商业验证。对话导师不代写方案，仅通过关联 150 条经管与教研文献的追问引导思考。</sub></p>
+      <img src="./docs/media/shot-zh-01.jpg" alt="1,060 门双语课程目录与选课指派中心" width="100%" />
+      <p><strong>1. 1,060 门双语课程目录与选课指派中心</strong><br /><sub>覆盖 7 大支柱与 12 大学部，支持在 <code>1,060</code> 门结构化双语课程中实时筛选、学生自主选课以及导师按人批量指派。</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-02.jpg" alt="40 节三轨线性系统课表" width="100%" />
-      <p><strong>2. 40 节三轨双语线性课表（覆盖青少年与 18+ 成人）</strong><br /><sub>包含 9–11 岁启蒙课（12 节）、12–15 岁开发课（16 节）与 18+ 成人实战课（12 节，1920–2025 出生年份开放注册），每课关联对应实验室与课后测验。</sub></p>
+      <img src="./docs/media/shot-zh-02.jpg" alt="AI 原理启蒙馆：双互动知识小游戏与 9 个零 API 浏览器实验室" width="100%" />
+      <p><strong>2. AI 原理启蒙馆：双互动知识小游戏 + 9 个零 API 浏览器实验室</strong><br /><sub>顶部并排呈现《Transformer 王国大冒险（5 大世界）》与《星火字堡（3D）》入口卡片，下方衔接 4 个基础算法实验室与 5 个硬核工程实验室。</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-03.jpg" alt="浏览器内可调参数的 AI 原理实验室" width="100%" />
-      <p><strong>3. 4 个可调参数的浏览器 AI 原理实验室</strong><br /><sub>在浏览器内观察分词切分、调节采样温度、查看自注意力权重连线、测试检索拒答门禁，并逐帧观察图像扩散去噪过程。</sub></p>
+      <img src="./docs/media/shot-zh-03.jpg" alt="OpenMAIC 六幕多智能体沉浸课堂与 DeepTutor 双循环" width="100%" />
+      <p><strong>3. OpenMAIC 六幕多智能体沉浸课堂与 DeepTutor 双循环</strong><br /><sub>左侧呈现带聚光灯聚焦的板书讲义，配合博士导师与实证/质疑同学发言区，并内置两款互动知识小游戏的随堂直达启动按钮。</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-zh-04.jpg" alt="12 人定价沙盘与博士导师后台" width="100%" />
-      <p><strong>4. 12 人定价沙盘与博士导师后台</strong><br /><sub>锁定实测前预测值，对比 12 人定价需求曲线与线下访谈回执；导师后台提供防撞单认领队列、站内留言与课程质量审定。</sub></p>
+      <img src="./docs/media/shot-zh-04.jpg" alt="Datawhale 式开源共学社区与组队学习营" width="100%" />
+      <p><strong>4. Datawhale 式开源共学社区与组队学习营</strong><br /><sub>提供 14-28 天组队学习营、每日公开打卡笔记、<code>Extra-Chapter</code> 章节共创提案，以及带导师认证解答的 4 行可复现问答。</sub></p>
     </td>
   </tr>
 </table>
@@ -318,7 +364,7 @@ ArkheCamp 是 Arkhe Youth 青少年线下线上结合孵化营的核心教学系
 | **语音与朗读** | 全站关闭自动语音朗读（`capabilities.tts: false`）；小队房间支持 WebRTC 实时语音通话与屏幕共享，表单及 `/receipt/:token` 支持语音转文字（ASR）与拍照上传。 | 不提供异步短语音消息条，也不提供机器自动朗读。 |
 | **靶场与讲义发布门禁** | 磁盘 `content/` 共包含 `28` 个排错靶场与 `42` 节互动讲义（合计 `306` 份教学材料）；默认种子数据向学员开放 `26` 个靶场与 `40` 节讲义，保留 `2` 个靶场与 `2` 节讲义处于 `reviewed` 待审状态以演示导师审定流程。 | 其余 `2` 个靶场与 `2` 节讲义需由导师登录后台审定通过后才会向学员端展示。 |
 | **导师进入白板与消息通知** | 已支持防撞单共享队列、对话记录查看、站内定向文字留言（`mentor_messages`）、白板带看批注与 `264` 题回归质检。 | 导师目前需通过小队 6 位短码或邀请链接（`?room=...&code=...`）进入学生白板，队列卡片上的一键直达按钮尚未开发；`mentor_messages` 仅限站内展示，暂未接入短信或微信外部推送。 |
-| **课程修订草稿 CLI** | 契约校验（`306` 份材料 + `264` 道回归题）、跨资产引用检查、PocketBase `21` 集合权限校验、密钥扫描、`tutor` 编译与 `264/264` 回归测试 + `4/4` 协作单测 + `npm run rsi:iterate` 草稿审计、`web` 生产构建及 `deploy/.env.remote.example` 均已验证通过。 | `npm run rsi:iterate` 生成的改进草稿仅写入待审草稿区或临时目录，未经真人导师后台审定不会覆盖 `content/` 正式材料。 |
+| **课程修订草稿 CLI** | 契约校验（`306` 份材料 + `264` 道回归题）、跨资产引用检查、PocketBase `28` 集合权限校验、密钥扫描、`tutor` 编译与 `264/264` 回归测试 + `4/4` 协作单测 + `npm run rsi:iterate` 草稿审计、`web` 生产构建及 `deploy/.env.remote.example` 均已验证通过。 | `npm run rsi:iterate` 生成的改进草稿仅写入待审草稿区或临时目录，未经真人导师后台审定不会覆盖 `content/` 正式材料。 |
 
 ---
 
@@ -337,7 +383,7 @@ ArkheCamp 是 Arkhe Youth 青少年线下线上结合孵化营的核心教学系
 cp .env.example .env
 
 # 单条命令启动 PocketBase (:8090) + 导师服务 (:8787) + 前端工作台 (:5173)
-# 首次运行自动导入 21 个数据集合、306 份双语教学材料与演示账号
+# 首次运行自动导入 28 个数据集合、306 份双语教学材料与演示账号
 ./server/dev-up.sh
 ```
 
@@ -359,7 +405,7 @@ cp .env.example .env
 | **成人实战学员（18+ 林致远）** | `lin@yuandian.local` | `AdultPass123!` | 成人实战路线与六站项目流程 |
 | **完整流程示例学员（浩然）** | `kid07@yuandian.local` | `KidPass123!` | 含已确认扫码回执、受访者分身、三方校准数据与沙盒原型 |
 | **卡点队列演示学员** | `stuck1@yuandian.local` 至 `stuck3@yuandian.local` | `KidPass123!` | 高卡点分值账号，排在导师求助队列顶部 |
-| **管理员 / PB 超级管理员** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | 全局管理与 PocketBase 21 集合后台 |
+| **管理员 / PB 超级管理员** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | 全局管理与 PocketBase 28 集合后台 |
 
 *（18+ 成人用户也可直接在登录页注册弹窗中选择 `1920–2025` 出生年份自助注册。）*
 
@@ -405,7 +451,7 @@ python3 contracts/tools/scan_secrets.py
 
 | 目录 | 说明 |
 | :--- | :--- |
-| `contracts/` | PocketBase `0.40.6` 数据结构（`pb_schema.json`，`21` 个集合）、共享接口类型、JSON Schema 校验器、跨引用检查器与密钥扫描脚本。 |
+| `contracts/` | PocketBase `0.40.6` 数据结构（`pb_schema.json`，`28` 个集合）、共享接口类型、JSON Schema 校验器、跨引用检查器与密钥扫描脚本。 |
 | `server/` | 单命令启动脚本（`dev-up.sh`）、PocketBase 启动脚本（`start-pb.sh`）、钩子、双语材料导入器（`import_content.py`）与演示数据种子（`seed.py`）。 |
 | `tutor/` | Node/TypeScript 导师与协作服务：引导提问、客户访谈演练、受访者分身、语音转文字与识图接口、导师队列、Yjs 白板与 WebRTC 信令服务、`150` 条文献检索器与 `264` 题回归评测。 |
 | `web/` | React 19 + Vite 6 前端工作台：`40` 节三轨课表、`4` 个浏览器 AI 实验室、`20` 项 AI 领域卡、5 行规格造物台与代码结构透视、多人协作白板、WebRTC 房间、商业画布与导师后台。 |
@@ -459,7 +505,7 @@ python3 contracts/tools/scan_secrets.py
 
 ### 没有配置大模型 API 密钥能在本地跑起 ArkheCamp 吗？需要哪些环境？
 
-可以。本机运行需要 Node.js 22+、Python 3.10+（含 `jsonschema`）和 PocketBase 0.40.6。无需申请任何外部 API 密钥，直接执行 `./server/dev-up.sh` 即可离线启动 PocketBase（8090 端口）、导师与协作服务（8787 端口）和 React 19 前端（5173 端口），首次启动会自动导入 21 个数据集合、306 份双语教学材料以及导师、青少年和成人演示账号。如需接入 OpenAI 兼容模型网关，在 `.env` 填写地址即可；仓库同时提供 Docker Compose 和 Caddy HTTPS 远程部署配置。
+可以。本机运行需要 Node.js 22+、Python 3.10+（含 `jsonschema`）和 PocketBase 0.40.6。无需申请任何外部 API 密钥，直接执行 `./server/dev-up.sh` 即可离线启动 PocketBase（8090 端口）、导师与协作服务（8787 端口）和 React 19 前端（5173 端口），首次启动会自动导入 28 个数据集合、306 份双语教学材料以及导师、青少年和成人演示账号。如需接入 OpenAI 兼容模型网关，在 `.env` 填写地址即可；仓库同时提供 Docker Compose 和 Caddy HTTPS 远程部署配置。
 
 ### 成年人可以远程使用 ArkheCamp 吗？开源代码和真人导师服务怎么区分？
 

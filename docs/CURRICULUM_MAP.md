@@ -2,7 +2,7 @@
 
 > **在线检索版课程图谱**：访问 [ArkheCamp 1,060+ 课程在线图谱](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html)，无需部署后端即可按 7 大支柱、12 大学部、4 大轨道、难度等级、关联实验室与协议筛选全部课程。
 >
-> **在线试玩知识小游戏（Transformer 王国 5 大世界）**：访问 [Transformer 王国大冒险](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)），零安装纯前端离线运行，支持 `?world=1..5` 按课程锚点直达对应关卡。
+> **在线试玩互动知识小游戏**：[Transformer 王国大冒险（5 大世界）](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)，支持 `?world=1..5` 直达关卡） · [星火字堡：移动炉心城堡（3D）](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)，`761 KiB` 离线 Three.js 单文件 3D 体验）。
 
 ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在动手实践中构建并验证自己的真实商业项目想法。项目开源提供工作台软件、1,060 门双语课程目录、9 个零 API 浏览器实验室、DeepTutor 双循环智能导学、OpenMAIC 六幕多智能体课堂与开源共创社区，并可按需搭配付费的博士团队真人商业与 AI 导师服务，主力支持线上线下结合的 Arkhe Youth 孵化营（9-18 岁），同时向 18+ 成人开放，覆盖远程 AI 教学与实践、AI 教育出海、OPC 一人公司商业辅导与跨境商业咨询。
 
@@ -188,9 +188,13 @@ ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在
 | `seminar_studio` | 研讨工坊 | 高阶研讨室 (Seminar Studio) | High-Agency Seminar Studio | **99** |
 | `debate_arena` | 辩论工坊 | 五大赛制辩论擂台 (Debate Arena) | 5-Format Debate Arena | **112** |
 
-### 4.1 知识小游戏：Transformer 王国大冒险（5 大世界与课程映射）
+### 4.1 互动知识小游戏：Transformer 王国大冒险（5 大世界）与星火字堡（3D）
 
-除 9 大浏览器实验室外，ArkheCamp 内置原创 16-bit 像素闯关知识小游戏 **Transformer 王国大冒险**（`MIT` 协议，单页离线 HTML），面向 9-12 岁小学段以及青少年与成人学习者。小游戏直接嵌入 AI 启蒙中心、1,060 门课程目录与沉浸课堂，也可在 GitHub Pages 免安装离线打开（[5 大世界地图](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) / [English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)）。5 个世界串联起从原始文本到输出词元的完整推理流程，配套 5 个弹窗原理小玩具、实时 `? 提示`、5 阶段图鉴错因诊断、三星评定与全链路动画回放。
+除 9 大浏览器实验室外，ArkheCamp 内置两款原创离线 HTML 互动知识小游戏（均为 `MIT` 协议、零外部网络请求、中英双语），直接嵌入 AI 启蒙中心、1,060 门课程目录与沉浸课堂。
+
+#### 游戏 1：Transformer 王国大冒险（2D 16-bit · 5 大世界）
+
+面向 9-12 岁小学段以及青少年与成人学习者，支持在 GitHub Pages 免安装离线打开（[5 大世界地图](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) / [English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)）。5 个世界串联起从原始文本到输出词元的完整推理流程，配套 5 个弹窗原理小玩具、实时 `? 提示`、5 阶段图鉴错因诊断、三星评定与全链路动画回放。
 
 | 世界 | 闯关玩法 | 对应 Transformer 原理 | 关联课程锚点 | 直达试玩 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -242,6 +246,42 @@ ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在
     <td width="50%" valign="top">
       <img src="media/game-tk-08-mobile-stars.jpg" alt="390x844 手机竖屏与三星通关弹窗" width="100%" />
       <p><strong>8. 手机竖屏（<code>390×844</code>）与三星通关</strong><br /><sub>竖屏大地图触控布局与附带 AI 博士冷知识的三星过关弹窗。</sub></p>
+    </td>
+  </tr>
+</table>
+
+#### 游戏 2：星火字堡：移动炉心城堡（3D Three.js · MIT）
+
+**《星火字堡：移动炉心城堡》**（*Spark Hearth: Moving Word-Castle*）与《Transformer 王国大冒险》分关拆解互补，以单文件 `761 KiB` 离线 HTML（内嵌 `MIT` 许可的 `Three.js r187`，零外部请求）让学习者在 3-5 分钟内驾驶会走会飞的 3D 炉心城堡，跑完单个句子（`城堡 饿 了，它 想 吃 [星火]。` / `Castle is hungry now, it wants to eat [Sparks].`）的完整 Transformer 前向传播。支持 GitHub Pages 免安装试玩（[中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)），并在 AI 启蒙中心、课程目录中与 Transformer 主题课程联动弹出。
+
+| 阶段 | 3D 交互映射 | 对应 Transformer 机制 | 关联课程锚点 |
+| :--- | :--- | :--- | :--- |
+| **Stage 01** | 带 `1..6` 固定门牌号的字堡 | 位置编码（Positional Encoding） | `REQ-01-001`, `REQ-02-002`, `SEM-03-008` |
+| **Stage 02** | 按权重相连的金色香味丝带与屋顶三观察员 | 自注意力（Self-Attention） | `REQ-02-001`, `LAB-01-001..004`, `SEM-03-004` |
+| **Stage 03** | 中央圆石锅炉房独立提炼、彼此不串门 | 前馈网络（FFN） | `REQ-02-002`, `KNW-03-003` |
+| **Stage 04** | 楼体外部贯通上下层的结构钢梁 | 残差连接（Residual Connection） | `REQ-02-002`, `LAB-01-006`, `SEM-03-002` |
+| **Stage 05** | 逐层盖满 3 层楼体与窗灯 | Transformer 层堆叠（Layers） | `REQ-02-002`, `REQ-04-004` |
+| **Stage 06** | 暮色云海飞行穿过 3 座发光星环（`齿轮 14% / 泥巴 24% / 星火 62%`）与极光复盘 | Softmax 下一字概率预测 | `REQ-01-002`, `LAB-01-005` |
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-01-title.jpg" alt="星火字堡 3D 开场与门牌号字堡" width="100%" />
+      <p><strong>1. 3D 移动炉心城堡开场与门牌号字堡</strong><br /><sub>键鼠/触控飞行操作面板与带门牌序号的 3D 字堡（<code>1 城堡</code>、<code>2 饿</code>）。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-02-ground-attention.jpg" alt="星火字堡香味丝带自注意力与锅炉房 FFN" width="100%" />
+      <p><strong>2. 香味丝带自注意力与中央锅炉房（FFN）</strong><br /><sub>沿金色香味丝带收集相关字堡，进入中央圆石锅炉房独立熬煮。</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-03-flight-rings.jpg" alt="星火字堡三层叠楼飞跃云海 Softmax 星环" width="100%" />
+      <p><strong>3. 云海飞行与 Softmax 概率星环</strong><br /><sub>三层叠楼展翼滑翔，穿过概率最高的发光星环（<code>齿轮 14% / 泥巴 24% / 星火 62%</code>）。</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-04-aurora-finale.jpg" alt="星火字堡极光终章与 6 步 Transformer 复盘" width="100%" />
+      <p><strong>4. 极光终章与 6 步原理复盘</strong><br /><sub>展示完整新句子、带残差钢梁的三层字堡与 6 个核心机制对照卡。</sub></p>
     </td>
   </tr>
 </table>

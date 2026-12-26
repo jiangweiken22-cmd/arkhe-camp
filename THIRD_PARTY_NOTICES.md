@@ -149,6 +149,7 @@ All other Datawhale flagship textbooks (`hello-agents`, `happy-llm`, `pumpkin-bo
 | `OpenRLHF/OpenRLHF` | https://github.com/OpenRLHF/OpenRLHF | `Apache-2.0` | Open RLHF/GRPO post-training architecture |
 | `mit-han-lab/tinyml` | https://github.com/mit-han-lab/tinyml | `MIT` | Efficient ML and edge quantization labs |
 | `mit-han-lab/omniserve` | https://github.com/mit-han-lab/omniserve | `Apache-2.0` | Long-context and quantized serving techniques |
+| `mrdoob/three.js` | https://github.com/mrdoob/three.js | `MIT` | Copyright Three.js authors; Three.js r187 vendored inside standalone offline 3D mini-game (`spark-hearth.html`) |
 
 ---
 

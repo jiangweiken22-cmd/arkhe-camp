@@ -30,6 +30,7 @@ import {
   TransformerKingdomModal,
   matchTransformerKingdomWorld,
 } from '@/components/TransformerKingdomModal';
+import { SparkHearthModal } from '@/components/SparkHearthModal';
 
 // ==================== Props & API Contracts ====================
 
@@ -884,6 +885,7 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [tkModalOpen, setTkModalOpen] = useState<boolean>(false);
   const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
+  const [shModalOpen, setShModalOpen] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoBootedRef = useRef<boolean>(false);
 
@@ -2116,33 +2118,53 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
 
         <div className="omc-top-actions">
           {matchedTkWorld !== null && (
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              data-testid="classroom-header-tk-game-btn"
-              onClick={openClassroomTransformerGame}
-              style={{
-                borderColor: 'var(--ai-core-edge, #a7d4d9)',
-                background: 'var(--ai-core-wash, #eaf5f6)',
-                color: 'var(--ai-core-ink, #0b4951)',
-              }}
-              title={
-                matchedTkMeta
-                  ? isEn
-                    ? `${matchedTkMeta.titleEn}: ${matchedTkMeta.conceptEn}`
-                    : `${matchedTkMeta.titleZh}：${matchedTkMeta.conceptZh}`
-                  : isEn
-                    ? 'Open Transformer Kingdom 5-World Interactive Mini-Game'
-                    : '打开《Transformer 王国大冒险》5 大世界互动小游戏'
-              }
-            >
-              <IconSpark size={14} />
-              <span>
-                {matchedTkWorld >= 1
-                  ? t(`知识小游戏 · W${matchedTkWorld}`, `Mini-Game · W${matchedTkWorld}`)
-                  : t('知识小游戏 · 5 大世界', 'Mini-Game · 5 Worlds')}
-              </span>
-            </button>
+            <>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                data-testid="classroom-header-tk-game-btn"
+                onClick={openClassroomTransformerGame}
+                style={{
+                  borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                  background: 'var(--ai-core-wash, #eaf5f6)',
+                  color: 'var(--ai-core-ink, #0b4951)',
+                }}
+                title={
+                  matchedTkMeta
+                    ? isEn
+                      ? `${matchedTkMeta.titleEn}: ${matchedTkMeta.conceptEn}`
+                      : `${matchedTkMeta.titleZh}：${matchedTkMeta.conceptZh}`
+                    : isEn
+                      ? 'Open Transformer Kingdom 5-World Interactive Mini-Game'
+                      : '打开《Transformer 王国大冒险》5 大世界互动小游戏'
+                }
+              >
+                <IconSpark size={14} />
+                <span>
+                  {matchedTkWorld >= 1
+                    ? t(`知识小游戏 · W${matchedTkWorld}`, `Mini-Game · W${matchedTkWorld}`)
+                    : t('知识小游戏 · 5 大世界', 'Mini-Game · 5 Worlds')}
+                </span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                data-testid="classroom-header-sh-game-btn"
+                onClick={() => setShModalOpen(true)}
+                style={{
+                  borderColor: '#e5b37c',
+                  background: '#fff7ed',
+                  color: '#9a3412',
+                }}
+                title={t(
+                  '打开《星火字堡：移动炉心城堡》3D Transformer 完整前向传播小游戏',
+                  'Open Spark Hearth 3D Moving Word-Castle forward-pass mini-game',
+                )}
+              >
+                <IconSpark size={14} />
+                <span>{t('星火字堡 3D', 'Spark Hearth 3D')}</span>
+              </button>
+            </>
           )}
 
           <button
@@ -2461,27 +2483,43 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 {matchedTkWorld !== null && (
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
-                    data-testid="classroom-stage-tk-game-btn"
-                    onClick={openClassroomTransformerGame}
-                    style={{
-                      borderColor: 'var(--ai-core-edge, #a7d4d9)',
-                      background: 'var(--ai-core-wash, #eaf5f6)',
-                      color: 'var(--ai-core-ink, #0b4951)',
-                    }}
-                  >
-                    <IconSpark size={14} />
-                    <span>
-                      {matchedTkWorld >= 1
-                        ? t(
-                            `Transformer 小游戏 (World ${matchedTkWorld})`,
-                            `Transformer Game (World ${matchedTkWorld})`,
-                          )
-                        : t('Transformer 小游戏 (5 大世界)', 'Transformer Game (5 Worlds)')}
-                    </span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      data-testid="classroom-stage-tk-game-btn"
+                      onClick={openClassroomTransformerGame}
+                      style={{
+                        borderColor: 'var(--ai-core-edge, #a7d4d9)',
+                        background: 'var(--ai-core-wash, #eaf5f6)',
+                        color: 'var(--ai-core-ink, #0b4951)',
+                      }}
+                    >
+                      <IconSpark size={14} />
+                      <span>
+                        {matchedTkWorld >= 1
+                          ? t(
+                              `Transformer 小游戏 (World ${matchedTkWorld})`,
+                              `Transformer Game (World ${matchedTkWorld})`,
+                            )
+                          : t('Transformer 小游戏 (5 大世界)', 'Transformer Game (5 Worlds)')}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      data-testid="classroom-stage-sh-game-btn"
+                      onClick={() => setShModalOpen(true)}
+                      style={{
+                        borderColor: '#e5b37c',
+                        background: '#fff7ed',
+                        color: '#9a3412',
+                      }}
+                    >
+                      <IconSpark size={14} />
+                      <span>{t('星火字堡 3D', 'Spark Hearth 3D')}</span>
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"
@@ -3543,6 +3581,12 @@ export const ImmersiveClassroomPage: React.FC<ImmersiveClassroomPageProps> = ({
         initialWorld={tkInitialWorld}
         lang={lang}
         onClose={() => setTkModalOpen(false)}
+      />
+
+      <SparkHearthModal
+        open={shModalOpen}
+        lang={lang}
+        onClose={() => setShModalOpen(false)}
       />
     </div>
   );

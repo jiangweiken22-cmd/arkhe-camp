@@ -22,6 +22,7 @@ import {
   TransformerKingdomModal,
   matchTransformerKingdomWorld,
 } from '@/components/TransformerKingdomModal';
+import { SparkHearthModal } from '@/components/SparkHearthModal';
 
 // ==================== Props & Data Contracts ====================
 
@@ -423,6 +424,7 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [tkModalOpen, setTkModalOpen] = useState<boolean>(false);
   const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
+  const [shModalOpen, setShModalOpen] = useState<boolean>(false);
 
   const matchedTkWorld = useMemo(() => {
     if (!detailCourse) return null;
@@ -2894,7 +2896,7 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
                         'Explore the full 5-world Transformer Kingdom interactive map directly from this course.',
                       )}
                 </p>
-                <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className="ac-cat-btn ac-cat-btn-teal"
@@ -2914,6 +2916,24 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
                           '进入《Transformer 王国大冒险》5 大世界实操巩固',
                           'Play Transformer Kingdom (5 Worlds)',
                         )}
+                  </button>
+                  <button
+                    type="button"
+                    className="ac-cat-btn"
+                    data-testid="catalog-detail-sh-launch-btn"
+                    onClick={() => setShModalOpen(true)}
+                    style={{
+                      borderColor: '#e5b37c',
+                      background: '#fff7ed',
+                      color: '#9a3412',
+                    }}
+                    title={t(
+                      '3-5 分钟 3D Three.js 完整前向传播冒险：字堡位置编码、自注意力、FFN、残差、叠层与星环预测',
+                      '3-5 min 3D Three.js end-to-end forward pass: positional word-castles, self-attention, FFN boiler, residuals, layer stacking, and star-ring Softmax',
+                    )}
+                  >
+                    <IconSpark size={14} />
+                    {t('启动《星火字堡 3D》全链路', 'Play Spark Hearth 3D')}
                   </button>
                 </div>
               </div>
@@ -3291,6 +3311,12 @@ export const CatalogBrowserPanel: React.FC<CatalogBrowserPanelProps> = ({
         initialWorld={tkInitialWorld}
         lang={lang}
         onClose={() => setTkModalOpen(false)}
+      />
+
+      <SparkHearthModal
+        open={shModalOpen}
+        lang={lang}
+        onClose={() => setShModalOpen(false)}
       />
     </div>
   );

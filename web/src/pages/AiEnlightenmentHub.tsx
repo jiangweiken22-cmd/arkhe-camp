@@ -36,6 +36,10 @@ import {
   TRANSFORMER_KINGDOM_WORLDS,
   TransformerKingdomModal,
 } from '@/components/TransformerKingdomModal';
+import {
+  SPARK_HEARTH_CONCEPTS,
+  SparkHearthModal,
+} from '@/components/SparkHearthModal';
 import type { CourseLabTabId, ExtendedLabTabId } from '@/data/coursePaths';
 import {
   IconBook,
@@ -127,6 +131,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   );
   const [tkModalOpen, setTkModalOpen] = useState(false);
   const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
+  const [shModalOpen, setShModalOpen] = useState(false);
 
   const openTransformerKingdom = (world = 0) => {
     setTkInitialWorld(world);
@@ -388,80 +393,182 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
       {/* ==================== 馆区一：9 大原生交互式 AI 原理与硬核实验室 ==================== */}
       {hall === 'labs' && (
         <section className="ai-labs-container" data-testid="ai-principle-labs">
-          {/* 精选互动知识小游戏：Transformer 王国大冒险（5 大世界） */}
+          {/* 双精选互动知识小游戏：Transformer 王国大冒险 (2D) + 星火字堡：移动炉心城堡 (3D) */}
           <div
-            className="section-card"
-            data-testid="hub-transformer-kingdom-card"
+            data-testid="hub-dual-minigames-grid"
             style={{
-              borderColor: 'var(--ai-core-edge)',
-              background: 'linear-gradient(135deg, var(--ai-core-wash) 0%, var(--surface) 60%, var(--signal-20) 100%)',
-              display: 'flex',
-              flexDirection: 'column',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
               gap: 12,
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span className="chip chip-ai-core">
-                    <IconSpark size={12} />
-                    {tr('互动知识小游戏 · 零 API 离线可玩', 'Interactive Knowledge Mini-Game · Zero-API Offline')}
-                  </span>
-                  <span className="chip num">{tr('5 大世界 · 全链路闯关', '5 Playable Worlds')}</span>
-                </div>
-                <h2 className="h3" style={{ marginTop: 2 }}>
-                  {tr('Transformer 王国大冒险（5 大世界）', 'Transformer Kingdom (5 Worlds)')}
-                </h2>
-                <p className="xs muted" style={{ maxWidth: '72ch' }}>
-                  {tr(
-                    '把 BPE 切词与词向量、RoPE 位置编码、多头自注意力与因果遮罩、残差与 KV-Cache 显存压缩、温度与投机解码串成 5 座可动手闯关的互动世界，配合 9 大实验台巩固核心直觉。',
-                    'Play through 5 interactive worlds covering BPE tokenization, RoPE positional encoding, multi-head self-attention with causal masking, residuals with KV-Cache/GQA, and temperature or speculative decoding alongside the 9 browser labs.',
-                  )}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                data-testid="hub-tk-overworld-btn"
-                onClick={() => openTransformerKingdom(0)}
-              >
-                <IconSpark size={14} />
-                {tr('进入 5 大世界大地图', 'Open 5-World Overworld')}
-              </button>
-            </div>
-
+            {/* 小游戏 1：Transformer 王国大冒险（2D 5 大世界深度拆解） */}
             <div
+              className="section-card"
+              data-testid="hub-transformer-kingdom-card"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
-                gap: 8,
+                borderColor: 'var(--ai-core-edge)',
+                background: 'linear-gradient(135deg, var(--ai-core-wash) 0%, var(--surface) 60%, var(--signal-20) 100%)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: 12,
+                marginBottom: 0,
               }}
             >
-              {TRANSFORMER_KINGDOM_WORLDS.map((world) => (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span className="chip chip-ai-core">
+                      <IconSpark size={12} />
+                      {tr('2D 互动知识小游戏 · 零 API 离线可玩', '2D Knowledge Mini-Game · Zero-API Offline')}
+                    </span>
+                    <span className="chip num">{tr('5 大世界 · 分关深挖', '5 Playable Worlds')}</span>
+                  </div>
+                  <h2 className="h3" style={{ marginTop: 2 }}>
+                    {tr('Transformer 王国大冒险（5 大世界）', 'Transformer Kingdom (5 Worlds)')}
+                  </h2>
+                  <p className="xs muted" style={{ maxWidth: '64ch' }}>
+                    {tr(
+                      '把 BPE 切词与词向量、RoPE 位置编码、多头自注意力与因果遮罩、残差与 KV-Cache 显存压缩、温度与投机解码串成 5 座可动手闯关的互动世界，配合 9 大实验台逐站拆解核心细节。',
+                      'Play through 5 interactive worlds covering BPE tokenization, RoPE positional encoding, multi-head self-attention with causal masking, residuals with KV-Cache/GQA, and temperature or speculative decoding alongside the 9 browser labs.',
+                    )}
+                  </p>
+                </div>
                 <button
-                  key={world.id}
                   type="button"
-                  data-testid={`hub-tk-world-${world.id}`}
-                  onClick={() => openTransformerKingdom(world.id)}
+                  className="btn btn-primary btn-sm"
+                  data-testid="hub-tk-overworld-btn"
+                  onClick={() => openTransformerKingdom(0)}
+                >
+                  <IconSpark size={14} />
+                  {tr('进入 5 大世界大地图', 'Open 5-World Overworld')}
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                  gap: 8,
+                }}
+              >
+                {TRANSFORMER_KINGDOM_WORLDS.map((world) => (
+                  <button
+                    key={world.id}
+                    type="button"
+                    data-testid={`hub-tk-world-${world.id}`}
+                    onClick={() => openTransformerKingdom(world.id)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '8px 10px',
+                      borderRadius: 'var(--r-btn)',
+                      border: '1px solid var(--ai-core-edge)',
+                      background: 'var(--surface)',
+                      color: 'var(--ink)',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 3,
+                    }}
+                  >
+                    <strong className="xs" style={{ color: 'var(--ai-core-ink)' }}>
+                      {isEn ? world.titleEn : world.titleZh}
+                    </strong>
+                    <span className="xs muted">{isEn ? world.conceptEn : world.conceptZh}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 小游戏 2：星火字堡：移动炉心城堡（3D Three.js 全链路畅玩） */}
+            <div
+              className="section-card"
+              data-testid="hub-spark-hearth-card"
+              style={{
+                borderColor: '#e8b982',
+                background: 'linear-gradient(135deg, #fff7ed 0%, var(--surface) 62%, #fef3c7 100%)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: 12,
+                marginBottom: 0,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span
+                      className="chip"
+                      style={{
+                        background: '#ffedd5',
+                        borderColor: '#f0b97a',
+                        color: '#9a3412',
+                      }}
+                    >
+                      <IconSpark size={12} />
+                      {tr('3D Three.js 小游戏 · 零 API 离线可玩', '3D Three.js Mini-Game · Zero-API Offline')}
+                    </span>
+                    <span className="chip num">{tr('3-5 分钟 · 完整前向传播', '3-5 Min · Full Forward Pass')}</span>
+                  </div>
+                  <h2 className="h3" style={{ marginTop: 2 }}>
+                    {tr('星火字堡：移动炉心城堡（3D）', 'Spark Hearth: Moving Word-Castle (3D)')}
+                  </h2>
+                  <p className="xs muted" style={{ maxWidth: '64ch' }}>
+                    {tr(
+                      '与《Transformer 王国大冒险》分关深挖形成互补：用 3-5 分钟连续 3D 驾驶跑通完整前向传播，从挂门牌号字堡到香味丝带自注意力、锅炉房 FFN、钢梁残差捷径、三层叠楼飞跃云海 Softmax 星环，直至点亮极光尾声。',
+                      'Complements Transformer Kingdom with a continuous 3-5 minute 3D Three.js forward-pass drive: move from numbered word-castles to scent-beam self-attention, the FFN boiler, residual steel beams, 3-story castle flight through cloud-sea Softmax rings, and the aurora finale.',
+                    )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  data-testid="launch-spark-hearth-btn"
+                  onClick={() => setShModalOpen(true)}
                   style={{
-                    textAlign: 'left',
-                    padding: '9px 11px',
-                    borderRadius: 'var(--r-btn)',
-                    border: '1px solid var(--ai-core-edge)',
-                    background: 'var(--surface)',
-                    color: 'var(--ink)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 3,
+                    background: '#b45309',
+                    borderColor: '#92400e',
+                    color: '#ffffff',
                   }}
                 >
-                  <strong className="xs" style={{ color: 'var(--ai-core-ink)' }}>
-                    {isEn ? world.titleEn : world.titleZh}
-                  </strong>
-                  <span className="xs muted">{isEn ? world.conceptEn : world.conceptZh}</span>
+                  <IconSpark size={14} />
+                  {tr('启动 3D 移动字堡冒险', 'Launch 3D Word-Castle')}
                 </button>
-              ))}
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                  gap: 8,
+                }}
+              >
+                {SPARK_HEARTH_CONCEPTS.map((concept) => (
+                  <button
+                    key={concept.step}
+                    type="button"
+                    onClick={() => setShModalOpen(true)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '8px 10px',
+                      borderRadius: 'var(--r-btn)',
+                      border: '1px solid #ecc69b',
+                      background: 'var(--surface)',
+                      color: 'var(--ink)',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 3,
+                    }}
+                  >
+                    <strong className="xs" style={{ color: '#9a3412' }}>
+                      {tr(`第 ${concept.step} 站`, `Stage ${concept.step}`)}
+                    </strong>
+                    <span className="xs muted">{isEn ? concept.en : concept.zh}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -1729,6 +1836,12 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
         initialWorld={tkInitialWorld}
         lang={isEn ? 'en' : 'zh-CN'}
         onClose={() => setTkModalOpen(false)}
+      />
+
+      <SparkHearthModal
+        open={shModalOpen}
+        lang={isEn ? 'en' : 'zh-CN'}
+        onClose={() => setShModalOpen(false)}
       />
     </div>
   );

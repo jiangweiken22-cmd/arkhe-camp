@@ -6,13 +6,14 @@
 
 <p align="center">
   <strong>Bilingual workbench for learning AI and foundational business skills through hands-on project work</strong><br />
-  1,060 official bilingual courses (7 pillars x 12 departments) · 9 zero-API browser AI labs · Transformer Kingdom (5-world mini-game) · DeepTutor dual-loop · OpenMAIC 6-scene classroom · Open community · PhD-led human mentor desk
+  1,060 official bilingual courses (7 pillars x 12 departments) · 9 zero-API browser AI labs · 2 interactive knowledge mini-games (Transformer Kingdom 5 Worlds + Spark Hearth 3D) · DeepTutor dual-loop · OpenMAIC 6-scene classroom · Open community · PhD-led human mentor desk
 </p>
 
 <p align="center">
   <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml"><img src="https://github.com/jiangweiken22-cmd/arkhe-camp/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html"><img src="https://img.shields.io/badge/Course%20Atlas-1%2C060%2B%20Courses%20Live-0284c7.svg" alt="Interactive 1,060+ Course Atlas" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en"><img src="https://img.shields.io/badge/Play%20Online-Transformer%20Kingdom%20(5%20Worlds)-ea580c.svg" alt="Play Transformer Kingdom 5-World Knowledge Mini-Game Online" /></a>
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en"><img src="https://img.shields.io/badge/Play%203D%20Online-Spark%20Hearth%203D-b45309.svg" alt="Play Spark Hearth 3D Moving Word-Castle Online" /></a>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/"><img src="https://img.shields.io/badge/Video%20Player-Watch%20Online%20(EN%20%7C%20中文)-0f766e.svg" alt="Online Bilingual Video Player" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20CC--BY--4.0-0f5c66.svg" alt="License: MIT + CC-BY-4.0" /></a>
   <img src="https://img.shields.io/badge/Browser%20AI%20Labs-9%20Zero--API%20Labs-3178c6.svg" alt="9 Zero-API Browser AI Labs" />
@@ -23,7 +24,8 @@
 
 <p align="center">
   <strong>Quick links:</strong>
-  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en">Transformer Kingdom (5-World Knowledge Mini-Game)</a> (zero-install offline HTML, bilingual <code>en</code> / <code>zh-CN</code>) ·
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en">Transformer Kingdom (5 Worlds)</a> ·
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en">Spark Hearth 3D</a> (zero-install offline HTML, bilingual <code>en</code> / <code>zh-CN</code>; standalone bundles on <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0">Release v1.1.0</a>) ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html">Interactive 1,060+ Course Atlas</a> ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">Walkthrough Video</a>
 </p>
@@ -122,13 +124,17 @@ ArkheCamp includes **1,060 official bilingual courses** organized across **7 cur
 
 ---
 
-## Knowledge Mini-Game · Transformer Kingdom (5 Worlds)
+## Dual Knowledge Mini-Games · Transformer Kingdom + Spark Hearth 3D
+
+ArkheCamp includes two complementary offline HTML knowledge mini-games (`MIT` license, zero install, zero network requests, bilingual `en` / `zh-CN`). Both embed directly inside the AI Enlightenment Hub, 1,060-course Catalog, and Immersive Classroom, run online on GitHub Pages, and ship as standalone offline HTML files on [Release v1.1.0](https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0).
+
+### Game 1: Transformer Kingdom (2D 16-Bit · 5 Worlds)
 
 **Transformer Kingdom** is an original 16-bit pixel-platformer knowledge mini-game (`MIT` license) built for learners aged 9-12 as well as teens and adult learners. It runs as a single zero-install offline HTML page with zero network requests on GitHub Pages ([Play Full 5-World Map (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en) · [中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)), and embeds directly inside ArkheCamp's AI Enlightenment Hub, 1,060-course Catalog, and Immersive Classroom so matching courses open straight to their `?world=1..5` stage.
 
 Across 5 distinct gameplay modes, learners walk through the complete Transformer inference path from raw text to output token. Each world includes an in-modal interactive principle toy (5 mini-sandboxes in total, including a Temperature + `Top-p 90%` slider toy and a clickable Flashlight Attention toy for ages 9-12), live next-step `? Help` hints, mistake diagnosis linked to a 5-stage Codex, 3-star ratings with AI Doctor secret facts, responsive `390×844` mobile portrait controls, and a full-pipeline animated replay.
 
-### 5-World Curriculum Mapping
+#### 5-World Curriculum Mapping
 
 | World | Gameplay Mode | Transformer Concept & Analogy | ArkheCamp Course Anchors | Direct Play Link |
 | :--- | :--- | :--- | :--- | :--- |
@@ -138,9 +144,9 @@ Across 5 distinct gameplay modes, learners walk through the complete Transformer
 | **World 4** | Underground `+x` residual bypass pipes + RMSNorm lamps + live 3-layer signal oscilloscope + FFN bookshelf (`[Paris]`) + Act 2 KV-Cache GQA 4:1 hydraulic compression vs sliding-window memory loss | Residual connections preventing signal vanishing, normalization stability, FFN fact lookup, and KV-Cache memory tradeoffs | `REQ-02-002`, `REQ-04-004`, `LAB-01-006`, `SEM-03-002`, `SEM-02-010` | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=4&lang=zh-CN) |
 | **World 5** | Side-scrolling speculative decoding relay (`1B` draft + `70B` parallel verify scan), `Beam=3` parallel pipes, live 4-bar Softmax chart with `Top-p 90%` cutoff gate, `5-1` and `5-2` tracks | Autoregressive sampling, Temperature and nucleus (`Top-p`) filtering, beam search, and speculative decoding speedups | `REQ-01-002`, `LAB-01-005` | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?world=5&lang=zh-CN) |
 
-### Gameplay Screenshots
+#### Gameplay Screenshots
 
-#### Gallery A: Overworld, Interactive Toys & Worlds 1-2
+**Gallery A: Overworld, Interactive Toys & Worlds 1-2**
 
 <table>
   <tr>
@@ -165,7 +171,7 @@ Across 5 distinct gameplay modes, learners walk through the complete Transformer
   </tr>
 </table>
 
-#### Gallery B: Worlds 3-5, Mobile & 3-Star Mastery
+**Gallery B: Worlds 3-5, Mobile & 3-Star Mastery**
 
 <table>
   <tr>
@@ -186,6 +192,46 @@ Across 5 distinct gameplay modes, learners walk through the complete Transformer
     <td width="50%" valign="top">
       <img src="docs/media/game-tk-08-mobile-stars.jpg" alt="Responsive 390x844 Mobile Portrait Overworld and 3-Star Victory Modal" width="100%" />
       <p><strong>8. Mobile Portrait Overworld (<code>390×844</code>) &amp; 3-Star Victory</strong><br /><sub>Responsive phone portrait map paired with the 3-star completion modal and an AI Doctor secret fact.</sub></p>
+    </td>
+  </tr>
+</table>
+
+### Game 2: *Spark Hearth: Moving Word-Castle* (3D Three.js, MIT)
+
+***Spark Hearth: Moving Word-Castle*** (`星火字堡：移动炉心城堡`) complements *Transformer Kingdom* with a single continuous 3-5 minute 3D forward pass for one sentence (`Castle is hungry now, it wants to eat [Sparks].` / `城堡 饿 了，它 想 吃 [星火]。`) ([Play 3D Online (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN)).
+
+Learners pilot a walking and flying 3D furnace castle across six linked Transformer stages: Word-Castles marked with door numbers `1..6` (`Positional Encoding`), glowing golden scent beams connecting related words by attention weight (`Self-Attention`), a central stone Boiler House where each token undergoes an independent expand-and-reduce transform (`FFN`), exterior structural steel beams keeping earlier floors intact as new layers rise (`Residual Connection`), 3-story vertical stacking (`Transformer Layers`), and winged flight above a twilight cloud sea through 3 glowing Star Rings (`齿轮 14% / 泥巴 24% / 星火 62%`, `Softmax` next-token prediction), ending in an Aurora Finale recap of all six steps.
+
+The full game ships inside one `761 KiB` offline HTML file with vendored MIT `Three.js r187` and zero external network requests. It includes live `en` / `zh-CN` switching, an in-game `? Help` / `? 怎么玩` principles modal, and desktop keyboard/mouse plus `390×844` mobile touch flight controls.
+
+#### Comparison: Transformer Kingdom vs. Spark Hearth 3D
+
+| Mini-Game | Format & Stack | Session Length | Best Learning Focus | Live Play |
+| :--- | :--- | :--- | :--- | :--- |
+| **Transformer Kingdom** | 2D 16-bit pixel platformer, 5 standalone worlds (single offline HTML, `MIT`) | 15-30 min (stage by stage) | Mechanism-by-mechanism depth: BPE and embeddings, RoPE clocks, causal masking and polysemy attention, residuals/RMSNorm/KV-Cache GQA, and Temperature/`Top-p` speculative decoding | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) |
+| **Spark Hearth: Moving Word-Castle** | 3D walking and flying castle (`Three.js r187`, `761 KiB` single offline HTML, `MIT`) | 3-5 min (one continuous run) | End-to-end forward-pass intuition on one sentence: positional door numbers, weighted scent-beam self-attention, FFN boiler, residual steel beams, 3-story stacking, and cloud-sea Softmax star rings | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) |
+
+#### 3D Gameplay Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with numbered word-castles" width="100%" />
+      <p><strong>1. 3D Moving Word-Castle Title &amp; Numbered Castles</strong><br /><sub>Start overlay lists keyboard and touch flight controls beside the 3D furnace castle, its three roof attention-head characters, and numbered Word-Castles (<code>1</code> and <code>2</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-02-ground-attention.jpg" alt="Spark Hearth ground pass showing scent-beam self-attention and central FFN boiler" width="100%" />
+      <p><strong>2. Ground Pass: Scent-Beam Self-Attention &amp; FFN Boiler</strong><br /><sub>Top sentence strip tracks token positions <code>1..6</code> while golden scent beams guide the castle to gather related words and cook each transform independently in the central stone Boiler House.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-03-flight-rings.jpg" alt="Spark Hearth 3-story castle gliding over twilight cloud sea toward Softmax star rings" width="100%" />
+      <p><strong>3. Cloud-Sea Flight: 3-Story Castle &amp; Softmax Star Rings</strong><br /><sub>With 3 stacked floors and 3 sparks collected, the winged castle glides over a twilight cloud sea toward three glowing probability rings (<code>齿轮 14%</code>, <code>泥巴 24%</code>, <code>星火 62%</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/game-sh-04-aurora-finale.jpg" alt="Spark Hearth aurora finale and 6-step Transformer forward-pass recap" width="100%" />
+      <p><strong>4. Aurora Finale &amp; 6-Step Transformer Recap</strong><br /><sub>Shows the completed sentence next to the 3-story castle with exposed residual steel beams, paired with a six-card review of every Transformer stage and a pedagogical simplification note.</sub></p>
     </td>
   </tr>
 </table>
@@ -211,27 +257,27 @@ Across 5 distinct gameplay modes, learners walk through the complete Transformer
 
 ## Core modules
 
-The workspace places AI coursework and prototyping side by side with a six-station business validation workflow. A language switch in the top bar toggles the interface and all 306 structured bilingual teaching materials between English and Chinese.
+The workbench brings together the 1,060-course catalog, dual knowledge mini-games, 9 zero-API browser AI labs, OpenMAIC 6-scene classrooms, the open learning community, and six-station business validation. A language switch in the top bar toggles the interface and all bilingual teaching materials between English and Chinese.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-en-01.jpg" alt="Two-panel workbench and Socratic tutor" width="100%" />
-      <p><strong>1. Two-panel workbench and Socratic tutor</strong><br /><sub>AI labs and six-station business validation sit side by side. The tutor refuses to write assignments for the learner and asks guiding questions backed by 150 research citations.</sub></p>
+      <img src="./docs/media/shot-en-01.jpg" alt="1,060-Course Catalog, Self-Enrollment and Mentor Assignment Hub" width="100%" />
+      <p><strong>1. 1,060-Course Catalog, Self-Enrollment &amp; Mentor Assignment Hub</strong><br /><sub>Real-time filtering across <code>1,060</code> structured courses spanning 7 curriculum pillars and 12 departments, with learner self-enrollment and mentor course assignment.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-en-02.jpg" alt="40-lesson three-track linear curriculum" width="100%" />
-      <p><strong>2. 40 bilingual lessons across youth and 18+ adult tracks</strong><br /><sub>Track A (Ages 9–11, 12 lessons), Track B (Ages 12–15, 16 lessons), and Adult Builder Studio (Ages 18+, 12 lessons, birth years 1920–2025) with direct lab links and quizzes.</sub></p>
+      <img src="./docs/media/shot-en-02.jpg" alt="AI Enlightenment Hub: Dual Knowledge Mini-Games and 9 Zero-API Browser AI Labs" width="100%" />
+      <p><strong>2. AI Enlightenment Hub: Dual Knowledge Mini-Games + 9 Zero-API Browser AI Labs</strong><br /><sub>Transformer Kingdom (5 Worlds) and Spark Hearth 3D launch cards sit side by side above the 4 foundations labs and 5 hardcore engineering labs.</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-en-03.jpg" alt="Interactive browser AI algorithm labs" width="100%" />
-      <p><strong>3. 4 interactive browser AI algorithm labs</strong><br /><sub>Inspect subword tokens, adjust sampling temperature, trace self-attention arcs, test RAG refusal gates, and step through diffusion denoising in the browser.</sub></p>
+      <img src="./docs/media/shot-en-03.jpg" alt="OpenMAIC 6-Scene Multi-Agent Classroom and DeepTutor Dual-Loop" width="100%" />
+      <p><strong>3. OpenMAIC 6-Scene Multi-Agent Classroom &amp; DeepTutor Dual-Loop</strong><br /><sub>Slide board with spotlight focus, PhD mentor and peers speaker dock, plus direct launch buttons for both interactive knowledge mini-games.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/media/shot-en-04.jpg" alt="12-persona pricing sandbox and Mentor Desk" width="100%" />
-      <p><strong>4. 12-persona pricing sandbox and Mentor Desk</strong><br /><sub>Compare locked pre-test forecasts against the 12-persona pricing curve and real-buyer receipts, while PhD-led mentors claim queued learners and review work on the Mentor Desk.</sub></p>
+      <img src="./docs/media/shot-en-04.jpg" alt="Datawhale-Style Open Learning Community and Study Squads" width="100%" />
+      <p><strong>4. Datawhale-Style Open Learning Community &amp; Study Squads</strong><br /><sub>14-28 day study squads, daily public check-ins, Extra-Chapter co-creation proposals, and 4-line reproducible Q&amp;A with mentor-verified answers.</sub></p>
     </td>
   </tr>
 </table>
@@ -318,7 +364,7 @@ Adult learners, educators, and independent founders can also use ArkheCamp remot
 | **Voice and audio** | Automatic AI text-to-speech is disabled (`capabilities.tts: false`). Peer-to-peer WebRTC live voice calls and screen sharing work in team rooms, and speech-to-text input (ASR) plus photo upload work on forms and `/receipt/:token`. | No asynchronous recorded voice-message bubbles, and no automatic voice read-aloud. |
 | **Fault ranges and lecture approval gate** | Disk `content/` contains `28` fault ranges and `42` interactive lectures (`306` assets total). The default learner seed opens `26` ranges and `40` lectures, keeping `2` ranges and `2` lectures in `reviewed` status to demonstrate the human mentor approval gate. | Mentors must approve the remaining `2` ranges and `2` lectures in Mentor Desk before learners see all `28` and `42`. |
 | **Mentor whiteboard access and notifications** | Claim-locked shared mentor queue, transcript viewer, in-app written guidance (`mentor_messages`), whiteboard guide view, and `264`-case quality audit. | Mentors currently join a student team whiteboard using its 6-character invite code or link (`?room=...&code=...`); a direct launch button on Mentor Desk queue cards is not yet built. `mentor_messages` delivers in-app only, without SMS or WeChat push notifications. |
-| **Draft synthesis CLI** | Contract validation (`306` assets + `264` golden cases), cross-reference checks, PocketBase `21`-collection rule verification, secret scanning, `tutor` build + `264/264` golden + `4/4` CollabHub unit tests + `npm run rsi:iterate` draft audit, `web` production build, and `deploy/.env.remote.example` all pass. | Drafts generated by `npm run rsi:iterate` write only to untracked scratch files or mentor-review status and never overwrite `content/` without human mentor approval. |
+| **Draft synthesis CLI** | Contract validation (`306` assets + `264` golden cases), cross-reference checks, PocketBase `28`-collection rule verification, secret scanning, `tutor` build + `264/264` golden + `4/4` CollabHub unit tests + `npm run rsi:iterate` draft audit, `web` production build, and `deploy/.env.remote.example` all pass. | Drafts generated by `npm run rsi:iterate` write only to untracked scratch files or mentor-review status and never overwrite `content/` without human mentor approval. |
 
 ---
 
@@ -337,7 +383,7 @@ Adult learners, educators, and independent founders can also use ArkheCamp remot
 cp .env.example .env
 
 # Starts PocketBase (:8090), Tutor service (:8787), and Web UI (:5173)
-# First launch imports all 21 PocketBase collections, 306 bilingual assets, and demo accounts
+# First launch imports all 28 PocketBase collections, 306 bilingual assets, and demo accounts
 ./server/dev-up.sh
 ```
 
@@ -359,7 +405,7 @@ Optional flags: `SKIP_SEED=1 ./server/dev-up.sh` skips re-seeding; `START_WEB=0 
 | **Adult Studio Learner (18+)** | `lin@yuandian.local` | `AdultPass123!` | Adult Builder Studio track and six-station project workflow |
 | **Complete Workflow Learner** | `kid07@yuandian.local` | `KidPass123!` | Verified QR receipt, user twin, three-way calibration, and prototype |
 | **Stuck-Queue Demo Learners** | `stuck1@yuandian.local` to `stuck3@yuandian.local` | `KidPass123!` | High stuck-score accounts ranked at the top of Mentor Queue |
-| **Admin / PB Superuser** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | Platform admin and PocketBase 21-collection dashboard |
+| **Admin / PB Superuser** | `admin@yuandian.local` / `tutor-svc@yuandian.local` | `AdminPass123!` / `change-me-local` | Platform admin and PocketBase 28-collection dashboard |
 
 *(Adult 18+ learners can also self-register from the sign-up dialog across birth years `1920–2025`.)*
 
@@ -405,7 +451,7 @@ python3 contracts/tools/scan_secrets.py
 
 | Directory | Contents |
 | :--- | :--- |
-| `contracts/` | PocketBase `0.40.6` schema (`pb_schema.json`, `21` collections), shared TypeScript API types, content JSON schemas, cross-reference verifier, and secret scanner. |
+| `contracts/` | PocketBase `0.40.6` schema (`pb_schema.json`, `28` collections), shared TypeScript API types, content JSON schemas, cross-reference verifier, and secret scanner. |
 | `server/` | Single-command launcher (`dev-up.sh`), PocketBase runner (`start-pb.sh`), PB hooks, bilingual asset importer (`import_content.py`), and demo data seeder (`seed.py`). |
 | `tutor/` | Node/TypeScript tutor and collaboration service: Socratic guidance, skeptical customer simulator, grounded user twins, ASR/vision handlers, mentor queue, Yjs whiteboard and WebRTC signaling hub, `150`-entry research retriever, and `264`-case golden test runner. |
 | `web/` | React 19 + Vite 6 frontend: `40`-lesson course paths, `4` browser AI labs, `20` AI domain cards, 5-line spec Build Bench with Code X-Ray, Excalidraw+Yjs whiteboard, WebRTC team rooms, Business Model Canvas, and Mentor Desk. |
@@ -459,7 +505,7 @@ The repository ships 1,060 official bilingual courses across 7 pillars (Core Req
 
 ### How do I install and run ArkheCamp locally without paying for LLM API keys?
 
-Local setup requires Node.js 22 or newer, Python 3.10 or newer with `jsonschema`, and PocketBase 0.40.6. You can start the entire stack offline with zero API keys by running `./server/dev-up.sh`, which launches PocketBase on port 8090, the Tutor and collaboration service on port 8787, and the React 19 Vite frontend on port 5173. On first boot, the script imports all 21 PocketBase collections, 306 bilingual assets, and pre-seeded mentor, youth, and adult demo accounts. Optional OpenAI-compatible LLM gateways can be configured via `.env`. Docker Compose files and a Caddy HTTPS guide are included for remote self-hosting.
+Local setup requires Node.js 22 or newer, Python 3.10 or newer with `jsonschema`, and PocketBase 0.40.6. You can start the entire stack offline with zero API keys by running `./server/dev-up.sh`, which launches PocketBase on port 8090, the Tutor and collaboration service on port 8787, and the React 19 Vite frontend on port 5173. On first boot, the script imports all 28 PocketBase collections, 306 bilingual assets, and pre-seeded mentor, youth, and adult demo accounts. Optional OpenAI-compatible LLM gateways can be configured via `.env`. Docker Compose files and a Caddy HTTPS guide are included for remote self-hosting.
 
 ### Can adults use ArkheCamp remotely, and what is the difference between open-source code and paid mentors?
 

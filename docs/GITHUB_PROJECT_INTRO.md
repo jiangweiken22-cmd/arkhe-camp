@@ -8,6 +8,8 @@
 - **Playable Knowledge Mini-Game · Transformer Kingdom (5 Worlds, zero-install offline HTML, `en` / `zh-CN`)**: https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html
   - Direct World links (ZH): `?world=1&lang=zh-CN` .. `?world=5&lang=zh-CN`
   - Direct World links (EN): `?world=1&lang=en` .. `?world=5&lang=en`
+- **Playable 3D Knowledge Mini-Game · Spark Hearth: Moving Word-Castle (`Three.js r187`, `761 KiB` single offline HTML, `en` / `zh-CN`)**: https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html
+  - Direct links: `?lang=zh-CN` (中文) · `?lang=en` (English)
 - **Online bilingual video player (GitHub Pages)**: https://jiangweiken22-cmd.github.io/arkhe-camp/
   - English walkthrough (`07:55`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en
   - 中文功能演示 (`07:30`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh
@@ -89,16 +91,48 @@
 
 ---
 
+## 3D Knowledge Mini-Game · Spark Hearth: Moving Word-Castle / 3D 知识小游戏：星火字堡：移动炉心城堡
+
+- **English**: ***Spark Hearth: Moving Word-Castle*** (`MIT` license, `761 KiB` single offline HTML with vendored `Three.js r187`) complements *Transformer Kingdom* with a continuous 3-5 minute 3D Transformer forward pass for one sentence (`Castle is hungry now, it wants to eat [Sparks].` / `城堡 饿 了，它 想 吃 [星火]。`). Learners pilot a walking and flying furnace castle across numbered Word-Castles (`1..6`, Positional Encoding), glowing golden scent beams (`Self-Attention`), the central Boiler House (`FFN`), exterior structural steel beams (`Residual Connection`), 3-story layer stacking, and twilight cloud-sea flight through 3 glowing Star Rings (`齿轮 14% / 泥巴 24% / 星火 62%`, `Softmax` next-token prediction), ending in an Aurora Finale recap. Live play: [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN).
+- **中文**：**《星火字堡：移动炉心城堡》**（`MIT` 协议，内嵌 `Three.js r187` 的 `761 KiB` 离线单文件 HTML）与《Transformer 王国大冒险》互补，用 3-5 分钟连续 3D 驾驶和飞行跑通单个句子的完整 Transformer 前向传播：带门牌号字堡（`1..6`，位置编码）、金色香味丝带（自注意力）、中央锅炉房（FFN）、结构钢梁直通（残差连接）、三层叠楼与暮色云海 Softmax 星环预测下一字（`齿轮 14% / 泥巴 24% / 星火 62%`），并在极光终章逐条复盘。在线试玩：[中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)。
+
+### 3D Gameplay Screenshots / 3D 实机画面图集
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with numbered word-castles" width="100%" />
+      <p><strong>1. Title &amp; Numbered Castles / 开场与门牌号字堡</strong><br /><sub>Keyboard and touch flight guide beside the 3D furnace castle and numbered Word-Castles (<code>1</code>, <code>2</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-02-ground-attention.jpg" alt="Spark Hearth ground pass showing scent beams and central FFN boiler" width="100%" />
+      <p><strong>2. Attention &amp; FFN Boiler / 香味丝带自注意力与锅炉房</strong><br /><sub>Weighted golden scent beams linking tokens <code>1..6</code> into the central stone Boiler House.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-03-flight-rings.jpg" alt="Spark Hearth 3-story castle flying toward cloud-sea Softmax star rings" width="100%" />
+      <p><strong>3. Cloud-Sea Softmax Rings / 云海飞行与概率星环</strong><br /><sub>3-story winged castle flying toward glowing Star Rings (<code>齿轮 14%</code>, <code>泥巴 24%</code>, <code>星火 62%</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/game-sh-04-aurora-finale.jpg" alt="Spark Hearth aurora finale and 6-step Transformer recap" width="100%" />
+      <p><strong>4. Aurora Finale &amp; Recap / 极光终章与 6 步复盘</strong><br /><sub>Completed sentence next to the 3-story castle with exposed residual steel beams and a 6-step review panel.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 1. GitHub repository "About" description
 
-### English (`188 chars`, `< 200 chars`)
+### English (`176 chars`, `< 200 chars`)
 ```text
-Bilingual (EN/ZH) workbench for hands-on AI and business project learning, pairing browser AI labs and real-user QR validation with PhD-led human mentors for youth camps and remote adults.
+Bilingual (EN/ZH) AI & business workbench: 1,060+ courses, 9 zero-API AI labs, 2 Transformer mini-games (2D + 3D), DeepTutor + OpenMAIC, open community & PhD-led mentors (MIT).
 ```
 
-### 简体中文 (`135 chars`)
+### 简体中文 (`113 chars`)
 ```text
-中英双语 AI 与基础商业实操教学工作台（MIT）：结合线上实验室、72 小时真人扫码验证与博士背景真人导师后台指导，支持学习者用 AI 构建和打磨商业项目想法，服务线上线下结合的 Arkhe Youth 孵化营与远程成人教学、出海、OPC 商业辅导及跨境咨询。
+中英双语 AI 与商业实操工作台（MIT）：1,060+ 课程、9 个零 API 实验室、2 款 Transformer 知识小游戏（2D+3D）、DeepTutor + OpenMAIC、开源共学社区与博士背景真人导师后台。
 ```
 
 ---
