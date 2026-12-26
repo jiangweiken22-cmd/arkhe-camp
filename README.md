@@ -25,7 +25,7 @@
 <p align="center">
   <strong>Quick links:</strong>
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en">Transformer Kingdom (5 Worlds)</a> ·
-  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en">Spark Hearth 3D</a> (zero-install offline HTML, bilingual <code>en</code> / <code>zh-CN</code>; standalone bundles on <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0">Release v1.1.0</a>) ·
+  <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en">Spark Hearth 3D</a> (3 chapters + 8-lab Codex, zero-install offline HTML, bilingual <code>en</code> / <code>zh-CN</code>; <a href="https://jiangweiken22-cmd.github.io/spark-hearth/">Standalone Demo</a> · <a href="https://github.com/jiangweiken22-cmd/spark-hearth">Standalone Repo</a> · <a href="https://github.com/jiangweiken22-cmd/arkhe-camp/releases/tag/v1.1.0">Release v1.1.0</a>) ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html">Interactive 1,060+ Course Atlas</a> ·
   <a href="https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en">Walkthrough Video</a>
 </p>
@@ -196,42 +196,63 @@ Across 5 distinct gameplay modes, learners walk through the complete Transformer
   </tr>
 </table>
 
-### Game 2: *Spark Hearth: Moving Word-Castle* (3D Three.js, MIT)
+### Game 2: *Spark Hearth: Moving Word-Castle* (3D Three.js · 3 Chapters + 8-Lab Codex, MIT)
 
-***Spark Hearth: Moving Word-Castle*** (`星火字堡：移动炉心城堡`) complements *Transformer Kingdom* with a single continuous 3-5 minute 3D forward pass for one sentence (`Castle is hungry now, it wants to eat [Sparks].` / `城堡 饿 了，它 想 吃 [星火]。`) ([Play 3D Online (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN)).
+***Spark Hearth: Moving Word-Castle*** (`星火字堡：移动炉心城堡`) complements *Transformer Kingdom* with a 3-chapter walking-and-flying 3D furnace castle adventure plus an 8-station interactive LLM Codex. Play directly on the [Standalone Demo Page](https://jiangweiken22-cmd.github.io/spark-hearth/) ([Standalone GitHub Repo](https://github.com/jiangweiken22-cmd/spark-hearth)), or launch ArkheCamp's built-in build ([Play Built-in (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [8-Station Codex](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=en)).
 
-Learners pilot a walking and flying 3D furnace castle across six linked Transformer stages: Word-Castles marked with door numbers `1..6` (`Positional Encoding`), glowing golden scent beams connecting related words by attention weight (`Self-Attention`), a central stone Boiler House where each token undergoes an independent expand-and-reduce transform (`FFN`), exterior structural steel beams keeping earlier floors intact as new layers rise (`Residual Connection`), 3-story vertical stacking (`Transformer Layers`), and winged flight above a twilight cloud sea through 3 glowing Star Rings (`齿轮 14% / 泥巴 24% / 星火 62%`, `Softmax` next-token prediction), ending in an Aurora Finale recap of all six steps.
+Across three progressive chapters, learners pilot the 3D castle from raw sentence tokenization to multi-token generation:
+- **Chapter 1 · The Hungry Castle (`?chapter=1`)**: Walks through one complete forward pass (`Castle is hungry now, it wants to eat [Sparks].` / `城堡 饿 了，它 想 吃 [星火]。`), linking numbered Word-Castles (`Positional Encoding`), golden scent beams (`Self-Attention`), the central Boiler House (`FFN`), exterior structural steel beams (`Residual Connection`), 3-story vertical stacking, and cloud-sea `Softmax` Star Rings.
+- **Chapter 2 · The Two-Apples Mystery (`?chapter=2`)**: Uses context disambiguation (`Bite red apple so sweet, then open Apple for photos -> [Phone]` / `咬一口 红苹果 很甜，再打开 苹果 去拍照 -> [手机]`), adds a live **Position Scramble** toggle to show bag-of-words collisions when order vanishes, and raises a **Causal Mask** future fog wall so earlier tokens cannot peek ahead.
+- **Chapter 3 · Runaway Furnace & Word Relay (`?chapter=3`)**: Starts with an overheated furnace (`T=1.8`) that flattens candidate probabilities into hallucinations on `Astronaut lands on the Moon, looks up and sees glowing -> [Earth]`. Turning the **live Furnace Temperature dial** back to `T=0.7` sharpens the cloud-sea Star Rings, and the Aurora Finale opens an **Autoregressive Word Relay** that feeds each chosen token back into the sentence to predict the next one.
+- **8-Station Interactive LLM Codex (`?codex=1`) & Story/Pro Toggle**: Includes eight hands-on mini-labs (Tokenization & IDs, Embedding Meaning Map, Positional Encoding, Self-Attention Weights, Causal Mask Fog Wall, Boiler FFN & Residual `+x`, Furnace Temp `T` & `Top-p` Sampling, and Autoregressive Relay) alongside an instant Kid/Story vs. Pro terminology switch.
 
-The full game ships inside one `761 KiB` offline HTML file with vendored MIT `Three.js r187` and zero external network requests. It includes live `en` / `zh-CN` switching, an in-game `? Help` / `? 怎么玩` principles modal, and desktop keyboard/mouse plus `390×844` mobile touch flight controls.
+The full 3-chapter game and 8-station Codex ship inside a single `885.8 KiB` offline HTML file with vendored MIT `Three.js r187` and zero external network requests, supporting live `en` / `zh-CN` switching plus desktop keyboard/mouse and `390×844` mobile touch flight controls.
+
+#### 3-Chapter & Codex Direct Links
+
+| Chapter / Mode | Core Mechanics & Concepts | Direct Built-in Play Link |
+| :--- | :--- | :--- |
+| **Ch 1 · Hungry Castle** | Tokenization, door-number Positional Encoding, Self-Attention scent beams, FFN boiler, Residual steel beams, 3-story stacking | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=1&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=1&lang=zh-CN) |
+| **Ch 2 · Two-Apples Mystery** | Polysemy context disambiguation, live Position Scramble toggle, Causal Mask future fog wall | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=2&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=2&lang=zh-CN) |
+| **Ch 3 · Runaway Furnace** | Live Furnace Temperature dial (`T=1.8` hallucination vs `T=0.7` balanced rings), Autoregressive Word Relay | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=3&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=3&lang=zh-CN) |
+| **8-Station LLM Codex** | Eight interactive principle mini-labs with badge tracking and live Story/Pro mode switch | [Open EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=zh-CN) |
 
 #### Comparison: Transformer Kingdom vs. Spark Hearth 3D
 
 | Mini-Game | Format & Stack | Session Length | Best Learning Focus | Live Play |
 | :--- | :--- | :--- | :--- | :--- |
 | **Transformer Kingdom** | 2D 16-bit pixel platformer, 5 standalone worlds (single offline HTML, `MIT`) | 15-30 min (stage by stage) | Mechanism-by-mechanism depth: BPE and embeddings, RoPE clocks, causal masking and polysemy attention, residuals/RMSNorm/KV-Cache GQA, and Temperature/`Top-p` speculative decoding | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN) |
-| **Spark Hearth: Moving Word-Castle** | 3D walking and flying castle (`Three.js r187`, `761 KiB` single offline HTML, `MIT`) | 3-5 min (one continuous run) | End-to-end forward-pass intuition on one sentence: positional door numbers, weighted scent-beam self-attention, FFN boiler, residual steel beams, 3-story stacking, and cloud-sea Softmax star rings | [Play EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) |
+| **Spark Hearth: Moving Word-Castle** | 3D walking and flying castle, 3 chapters + 8-station Codex (`Three.js r187`, `885.8 KiB` single offline HTML, `MIT`) | 3-10 min (1 chapter or full 3-act run) | Spatial 3D forward-pass intuition: positional door numbers & scrambling, Causal Mask fog wall, attention beams, FFN boiler, residual steel beams, live Furnace Temperature hallucination dial, Autoregressive Relay, and 8 interactive Codex labs | [Standalone Demo](https://jiangweiken22-cmd.github.io/spark-hearth/) · [Built-in EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [Repo](https://github.com/jiangweiken22-cmd/spark-hearth) |
 
 #### 3D Gameplay Screenshots
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with numbered word-castles" width="100%" />
-      <p><strong>1. 3D Moving Word-Castle Title &amp; Numbered Castles</strong><br /><sub>Start overlay lists keyboard and touch flight controls beside the 3D furnace castle, its three roof attention-head characters, and numbered Word-Castles (<code>1</code> and <code>2</code>).</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with 3-chapter picker and Codex entry" width="100%" />
+      <p><strong>1. Title &amp; 3-Chapter Picker</strong><br /><sub>Launch any of the 3 chapters, toggle Story/Pro terms, or open the 8-Station Codex directly beside the 3D furnace castle.</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/media/game-sh-02-ground-attention.jpg" alt="Spark Hearth ground pass showing scent-beam self-attention and central FFN boiler" width="100%" />
-      <p><strong>2. Ground Pass: Scent-Beam Self-Attention &amp; FFN Boiler</strong><br /><sub>Top sentence strip tracks token positions <code>1..6</code> while golden scent beams guide the castle to gather related words and cook each transform independently in the central stone Boiler House.</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-02-ground-attention.jpg" alt="Chapter 2 Two-Apples Mystery with Causal Mask fog wall and golden attention beams" width="100%" />
+      <p><strong>2. Ch 2: Causal Mask &amp; Attention</strong><br /><sub>The future fog wall blocks lookahead while golden attention scent beams separate orchard fruit from the phone brand.</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-05-ch3-hot-temp.jpg" alt="Chapter 3 Runaway Furnace at T=1.8 showing flattened probabilities and hallucination" width="100%" />
+      <p><strong>3. Ch 3: Runaway Furnace (<code>T=1.8</code>)</strong><br /><sub>High furnace temperature flattens candidate probabilities across the cloud sea, showing how hallucinations arise.</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/media/game-sh-03-flight-rings.jpg" alt="Spark Hearth 3-story castle gliding over twilight cloud sea toward Softmax star rings" width="100%" />
-      <p><strong>3. Cloud-Sea Flight: 3-Story Castle &amp; Softmax Star Rings</strong><br /><sub>With 3 stacked floors and 3 sparks collected, the winged castle glides over a twilight cloud sea toward three glowing probability rings (<code>齿轮 14%</code>, <code>泥巴 24%</code>, <code>星火 62%</code>).</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-03-flight-rings.jpg" alt="Chapter 3 balanced furnace temperature T=0.7 cloud-sea Softmax star rings" width="100%" />
+      <p><strong>4. Ch 3: Balanced Dial (<code>T=0.7</code>)</strong><br /><sub>Lowering the live Temperature dial sharpens the distribution so the 3-story winged castle flies through the winning Star Ring.</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/media/game-sh-04-aurora-finale.jpg" alt="Spark Hearth aurora finale and 6-step Transformer forward-pass recap" width="100%" />
-      <p><strong>4. Aurora Finale &amp; 6-Step Transformer Recap</strong><br /><sub>Shows the completed sentence next to the 3-story castle with exposed residual steel beams, paired with a six-card review of every Transformer stage and a pedagogical simplification note.</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-04-aurora-finale.jpg" alt="Aurora finale with autoregressive word relay sentence extension" width="100%" />
+      <p><strong>5. Aurora Finale &amp; Word Relay</strong><br /><sub>Feeds each predicted token back to the end of the prompt to continue generating, paired with a stage-by-stage concept recap.</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="docs/media/game-sh-06-codex-labs.jpg" alt="8-Station Interactive LLM Codex modal with hands-on labs" width="100%" />
+      <p><strong>6. 8-Station Interactive Codex</strong><br /><sub>Eight hands-on LLM labs (tokenization, embeddings, position, attention, causal mask, FFN/+x, temperature, relay) with Story/Pro mode.</sub></p>
     </td>
   </tr>
 </table>

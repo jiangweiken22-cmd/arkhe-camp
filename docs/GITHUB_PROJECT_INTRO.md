@@ -8,8 +8,11 @@
 - **Playable Knowledge Mini-Game · Transformer Kingdom (5 Worlds, zero-install offline HTML, `en` / `zh-CN`)**: https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html
   - Direct World links (ZH): `?world=1&lang=zh-CN` .. `?world=5&lang=zh-CN`
   - Direct World links (EN): `?world=1&lang=en` .. `?world=5&lang=en`
-- **Playable 3D Knowledge Mini-Game · Spark Hearth: Moving Word-Castle (`Three.js r187`, `761 KiB` single offline HTML, `en` / `zh-CN`)**: https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html
-  - Direct links: `?lang=zh-CN` (中文) · `?lang=en` (English)
+- **Playable 3D Knowledge Mini-Game · Spark Hearth: Moving Word-Castle (`Three.js r187`, `885.8 KiB` single offline HTML, 3 chapters + 8-lab Codex, `en` / `zh-CN`)**:
+  - Standalone Demo Page: https://jiangweiken22-cmd.github.io/spark-hearth/
+  - Standalone GitHub Repo: https://github.com/jiangweiken22-cmd/spark-hearth
+  - ArkheCamp Built-in Page: https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html
+  - Direct links: `?chapter=1..3&lang=zh-CN|en` · `?codex=1&lang=zh-CN|en`
 - **Online bilingual video player (GitHub Pages)**: https://jiangweiken22-cmd.github.io/arkhe-camp/
   - English walkthrough (`07:55`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=en
   - 中文功能演示 (`07:30`): https://jiangweiken22-cmd.github.io/arkhe-camp/?lang=zh
@@ -93,30 +96,38 @@
 
 ## 3D Knowledge Mini-Game · Spark Hearth: Moving Word-Castle / 3D 知识小游戏：星火字堡：移动炉心城堡
 
-- **English**: ***Spark Hearth: Moving Word-Castle*** (`MIT` license, `761 KiB` single offline HTML with vendored `Three.js r187`) complements *Transformer Kingdom* with a continuous 3-5 minute 3D Transformer forward pass for one sentence (`Castle is hungry now, it wants to eat [Sparks].` / `城堡 饿 了，它 想 吃 [星火]。`). Learners pilot a walking and flying furnace castle across numbered Word-Castles (`1..6`, Positional Encoding), glowing golden scent beams (`Self-Attention`), the central Boiler House (`FFN`), exterior structural steel beams (`Residual Connection`), 3-story layer stacking, and twilight cloud-sea flight through 3 glowing Star Rings (`齿轮 14% / 泥巴 24% / 星火 62%`, `Softmax` next-token prediction), ending in an Aurora Finale recap. Live play: [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN).
-- **中文**：**《星火字堡：移动炉心城堡》**（`MIT` 协议，内嵌 `Three.js r187` 的 `761 KiB` 离线单文件 HTML）与《Transformer 王国大冒险》互补，用 3-5 分钟连续 3D 驾驶和飞行跑通单个句子的完整 Transformer 前向传播：带门牌号字堡（`1..6`，位置编码）、金色香味丝带（自注意力）、中央锅炉房（FFN）、结构钢梁直通（残差连接）、三层叠楼与暮色云海 Softmax 星环预测下一字（`齿轮 14% / 泥巴 24% / 星火 62%`），并在极光终章逐条复盘。在线试玩：[中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)。
+- **English**: ***Spark Hearth: Moving Word-Castle*** (`MIT` license, `885.8 KiB` single offline HTML with vendored `Three.js r187`) complements *Transformer Kingdom* with 3 playable 3D chapters and an 8-station interactive LLM Codex. Chapter 1 (`?chapter=1`, Hungry Castle) traces tokenization, positional door numbers, golden attention scent beams, the FFN Boiler House, residual steel beams, 3-story stacking, and cloud-sea Softmax Star Rings. Chapter 2 (`?chapter=2`, Two-Apples Mystery) adds polysemy disambiguation, a live Position Scramble toggle, and a Causal Mask future fog wall. Chapter 3 (`?chapter=3`, Runaway Furnace & Word Relay) features a live Furnace Temperature dial contrasting `T=1.8` hallucinations with `T=0.7` balanced rings, followed by an Autoregressive Word Relay in the Aurora Finale. Players can toggle Story/Pro terminology at any time and explore all 8 interactive LLM labs in the Codex (`?codex=1`). Links: [Standalone Demo Page](https://jiangweiken22-cmd.github.io/spark-hearth/) · [Standalone Repo](https://github.com/jiangweiken22-cmd/spark-hearth) · [ArkheCamp Built-in (EN)](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN).
+- **中文**：**《星火字堡：移动炉心城堡》**（`MIT` 协议，内嵌 `Three.js r187` 的 `885.8 KiB` 离线单文件 HTML）与《Transformer 王国大冒险》互补，提供 3 幕递进 3D 剧情与 8 站交互式大模型原理图鉴。第 1 幕（`?chapter=1`，饥饿的城堡）串联门牌号位置编码、金色香味丝带自注意力、中央锅炉房 FFN、残差钢梁、三层叠楼与云海 Softmax 星环；第 2 幕（`?chapter=2`，真假苹果大迷案）加入一词多义消歧、位置编码打乱开关与未来迷雾墙因果遮罩；第 3 幕（`?chapter=3`，失控的炉温）配备实时炉温旋钮演示 `T=1.8` 过热幻觉与 `T=0.7` 稳态星环，并在极光终章支持自回归长句接力。全流程支持故事/专业双模式切换与 8 站图鉴动手小实验（`?codex=1`）。入口：[独立 Demo 主页](https://jiangweiken22-cmd.github.io/spark-hearth/) · [独立仓库](https://github.com/jiangweiken22-cmd/spark-hearth) · [ArkheCamp 内置中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)。
 
 ### 3D Gameplay Screenshots / 3D 实机画面图集
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with numbered word-castles" width="100%" />
-      <p><strong>1. Title &amp; Numbered Castles / 开场与门牌号字堡</strong><br /><sub>Keyboard and touch flight guide beside the 3D furnace castle and numbered Word-Castles (<code>1</code>, <code>2</code>).</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with 3-chapter picker" width="100%" />
+      <p><strong>1. Title &amp; 3-Chapter Picker / 开场与 3 幕选关</strong><br /><sub>Pick Ch 1-3, toggle Story/Pro terms, or launch the 8-Station Codex directly.</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-02-ground-attention.jpg" alt="Spark Hearth ground pass showing scent beams and central FFN boiler" width="100%" />
-      <p><strong>2. Attention &amp; FFN Boiler / 香味丝带自注意力与锅炉房</strong><br /><sub>Weighted golden scent beams linking tokens <code>1..6</code> into the central stone Boiler House.</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-02-ground-attention.jpg" alt="Chapter 2 Two-Apples Mystery with Causal Mask fog wall and golden attention beams" width="100%" />
+      <p><strong>2. Ch 2: Causal Mask / 因果遮罩与注意力</strong><br /><sub>Future fog wall blocks lookahead while golden scent beams disambiguate Apple.</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-05-ch3-hot-temp.jpg" alt="Chapter 3 Runaway Furnace at T=1.8 showing hallucination probabilities" width="100%" />
+      <p><strong>3. Ch 3: Runaway Temp (<code>T=1.8</code>) / 失控炉温幻觉</strong><br /><sub>High temperature flattens Star Ring probabilities and sparks hallucinations.</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-03-flight-rings.jpg" alt="Spark Hearth 3-story castle flying toward cloud-sea Softmax star rings" width="100%" />
-      <p><strong>3. Cloud-Sea Softmax Rings / 云海飞行与概率星环</strong><br /><sub>3-story winged castle flying toward glowing Star Rings (<code>齿轮 14%</code>, <code>泥巴 24%</code>, <code>星火 62%</code>).</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-03-flight-rings.jpg" alt="Chapter 3 balanced furnace temperature T=0.7 cloud-sea Softmax star rings" width="100%" />
+      <p><strong>4. Ch 3: Balanced Temp (<code>T=0.7</code>) / 降温稳态星环</strong><br /><sub>Dialing temperature down restores sharp cloud-sea Softmax Star Rings.</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-04-aurora-finale.jpg" alt="Spark Hearth aurora finale and 6-step Transformer recap" width="100%" />
-      <p><strong>4. Aurora Finale &amp; Recap / 极光终章与 6 步复盘</strong><br /><sub>Completed sentence next to the 3-story castle with exposed residual steel beams and a 6-step review panel.</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-04-aurora-finale.jpg" alt="Aurora finale with autoregressive word relay" width="100%" />
+      <p><strong>5. Finale &amp; Word Relay / 极光终章与自回归接力</strong><br /><sub>Appends each predicted token back to the prompt to continue generating.</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-06-codex-labs.jpg" alt="8-Station Interactive LLM Codex modal with hands-on labs" width="100%" />
+      <p><strong>6. 8-Station Codex / 8 站交互式大模型图鉴</strong><br /><sub>Eight interactive mini-labs covering tokenization through autoregressive relay.</sub></p>
     </td>
   </tr>
 </table>

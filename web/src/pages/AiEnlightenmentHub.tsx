@@ -37,8 +37,9 @@ import {
   TransformerKingdomModal,
 } from '@/components/TransformerKingdomModal';
 import {
-  SPARK_HEARTH_CONCEPTS,
+  SPARK_HEARTH_CHAPTERS,
   SparkHearthModal,
+  type SparkHearthChapter,
 } from '@/components/SparkHearthModal';
 import type { CourseLabTabId, ExtendedLabTabId } from '@/data/coursePaths';
 import {
@@ -132,10 +133,18 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
   const [tkModalOpen, setTkModalOpen] = useState(false);
   const [tkInitialWorld, setTkInitialWorld] = useState<number>(0);
   const [shModalOpen, setShModalOpen] = useState(false);
+  const [shInitialChapter, setShInitialChapter] = useState<SparkHearthChapter>(1);
+  const [shInitialCodex, setShInitialCodex] = useState(false);
 
   const openTransformerKingdom = (world = 0) => {
     setTkInitialWorld(world);
     setTkModalOpen(true);
+  };
+
+  const openSparkHearth = (opts?: { chapter?: SparkHearthChapter; codex?: boolean }) => {
+    setShInitialChapter(opts?.chapter ?? 1);
+    setShInitialCodex(Boolean(opts?.codex));
+    setShModalOpen(true);
   };
 
   useEffect(() => {
@@ -509,15 +518,15 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       <IconSpark size={12} />
                       {tr('3D Three.js 小游戏 · 零 API 离线可玩', '3D Three.js Mini-Game · Zero-API Offline')}
                     </span>
-                    <span className="chip num">{tr('3-5 分钟 · 完整前向传播', '3-5 Min · Full Forward Pass')}</span>
+                    <span className="chip num">{tr('3 幕闯关 · 炉温旋钮 · 8 站图鉴', '3 Chapters · Live Temp · 8-Lab Codex')}</span>
                   </div>
                   <h2 className="h3" style={{ marginTop: 2 }}>
                     {tr('星火字堡：移动炉心城堡（3D）', 'Spark Hearth: Moving Word-Castle (3D)')}
                   </h2>
                   <p className="xs muted" style={{ maxWidth: '64ch' }}>
                     {tr(
-                      '与《Transformer 王国大冒险》分关深挖形成互补：用 3-5 分钟连续 3D 驾驶跑通完整前向传播，从挂门牌号字堡到香味丝带自注意力、锅炉房 FFN、钢梁残差捷径、三层叠楼飞跃云海 Softmax 星环，直至点亮极光尾声。',
-                      'Complements Transformer Kingdom with a continuous 3-5 minute 3D Three.js forward-pass drive: move from numbered word-castles to scent-beam self-attention, the FFN boiler, residual steel beams, 3-story castle flight through cloud-sea Softmax rings, and the aurora finale.',
+                      '与《Transformer 王国大冒险》分关深挖互补：在会走会飞的 3D 城堡中连续体验 3 幕互动剧情（饥饿城堡、真假苹果因果遮罩、失控炉温与自回归长句接力），可实时旋动炉温 T 观察幻觉、打乱门牌号位置编码、切换故事与专业术语，并内置 8 站交互式大模型原理图鉴。',
+                      'Complements Transformer Kingdom with 3 playable 3D Three.js chapters (Hungry Castle, Two-Apples Causal Mask, and Runaway Furnace & Word Relay). Turn the live Temperature dial to trigger and tame hallucinations, test positional scrambling, toggle Story/Pro terms, and explore 8 interactive LLM Codex labs.',
                     )}
                   </p>
                 </div>
@@ -525,7 +534,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                   type="button"
                   className="btn btn-sm"
                   data-testid="launch-spark-hearth-btn"
-                  onClick={() => setShModalOpen(true)}
+                  onClick={() => openSparkHearth({ chapter: 1 })}
                   style={{
                     background: '#b45309',
                     borderColor: '#92400e',
@@ -544,11 +553,12 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                   gap: 8,
                 }}
               >
-                {SPARK_HEARTH_CONCEPTS.map((concept) => (
+                {SPARK_HEARTH_CHAPTERS.map((chapter) => (
                   <button
-                    key={concept.step}
+                    key={chapter.id}
                     type="button"
-                    onClick={() => setShModalOpen(true)}
+                    data-testid={`hub-sh-chapter-${chapter.id}`}
+                    onClick={() => openSparkHearth({ chapter: chapter.id })}
                     style={{
                       textAlign: 'left',
                       padding: '8px 10px',
@@ -563,11 +573,39 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                     }}
                   >
                     <strong className="xs" style={{ color: '#9a3412' }}>
-                      {tr(`第 ${concept.step} 站`, `Stage ${concept.step}`)}
+                      {isEn ? chapter.titleEn : chapter.titleZh}
                     </strong>
-                    <span className="xs muted">{isEn ? concept.en : concept.zh}</span>
+                    <span className="xs muted">{isEn ? chapter.conceptEn : chapter.conceptZh}</span>
                   </button>
                 ))}
+
+                <button
+                  type="button"
+                  data-testid="hub-sh-codex"
+                  onClick={() => openSparkHearth({ codex: true })}
+                  style={{
+                    textAlign: 'left',
+                    padding: '8px 10px',
+                    borderRadius: 'var(--r-btn)',
+                    border: '1px solid #d97706',
+                    background: '#fffbeb',
+                    color: 'var(--ink)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 3,
+                  }}
+                >
+                  <strong className="xs" style={{ color: '#92400e' }}>
+                    {tr('8 站互动图鉴', '8-Station LLM Codex')}
+                  </strong>
+                  <span className="xs muted">
+                    {tr(
+                      '切词 · 词向量 · 位置 · 注意力 · 因果遮罩 · FFN/残差 · 炉温 · 接力',
+                      'Tokens, Embeddings, Position, Attention, Mask, FFN/+x, Temp & Relay',
+                    )}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -1331,7 +1369,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                     <div className="ai-lab-caution-box" data-testid="rag-closed-book-warning">
                       <strong>闭卷模式（无外部资料挂载）风险演示：</strong>
                       <p className="xs" style={{ marginTop: 4 }}>
-                        没有把真实访谈原文塞进提示词时，模型只能凭模糊记忆“顺口接龙”——可能会把 39 元编成 50 元，甚至编造“周末装了指纹锁”！
+                        没有把真实访谈原文塞进提示词时，模型只能凭模糊记忆“顺口接龙”，可能会把 39 元编成 50 元，甚至编造“周末装了指纹锁”！
                       </p>
                     </div>
                   ) : (
@@ -1493,7 +1531,7 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
                       ? reasonCaseId === 'strawberry-r'
                         ? 'How many letter "r"s appear in the English word "strawberry"?'
                         : reasonCaseId === 'breakfast-profit'
-                          ? 'A breakfast box sells for $10, materials cost $6.50, fixed box fee is $18—what is net profit on 20 boxes?'
+                          ? 'A breakfast box sells for $10, materials cost $6.50, and fixed box fee is $18. What is net profit on 20 boxes?'
                           : 'Which software version number is larger: 9.11 or 9.9?'
                       : activeReasonCase.question}
                   </div>
@@ -1840,6 +1878,8 @@ export const AiEnlightenmentHub: React.FC<AiEnlightenmentHubProps> = ({
 
       <SparkHearthModal
         open={shModalOpen}
+        initialChapter={shInitialChapter}
+        initialCodex={shInitialCodex}
         lang={isEn ? 'en' : 'zh-CN'}
         onClose={() => setShModalOpen(false)}
       />

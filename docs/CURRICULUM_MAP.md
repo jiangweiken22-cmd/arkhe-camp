@@ -2,7 +2,7 @@
 
 > **在线检索版课程图谱**：访问 [ArkheCamp 1,060+ 课程在线图谱](https://jiangweiken22-cmd.github.io/arkhe-camp/curriculum-map.html)，无需部署后端即可按 7 大支柱、12 大学部、4 大轨道、难度等级、关联实验室与协议筛选全部课程。
 >
-> **在线试玩互动知识小游戏**：[Transformer 王国大冒险（5 大世界）](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)，支持 `?world=1..5` 直达关卡） · [星火字堡：移动炉心城堡（3D）](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)，`761 KiB` 离线 Three.js 单文件 3D 体验）。
+> **在线试玩互动知识小游戏**：[Transformer 王国大冒险（5 大世界）](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/transformer-kingdom.html?lang=en)，支持 `?world=1..5` 直达关卡） · [星火字堡：移动炉心城堡（3D）](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN)（[English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)，支持 `?chapter=1..3` 与 `?codex=1`，`885.8 KiB` 离线 Three.js 单文件；[独立 Demo 主页](https://jiangweiken22-cmd.github.io/spark-hearth/) · [独立仓库](https://github.com/jiangweiken22-cmd/spark-hearth)）。
 
 ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在动手实践中构建并验证自己的真实商业项目想法。项目开源提供工作台软件、1,060 门双语课程目录、9 个零 API 浏览器实验室、DeepTutor 双循环智能导学、OpenMAIC 六幕多智能体课堂与开源共创社区，并可按需搭配付费的博士团队真人商业与 AI 导师服务，主力支持线上线下结合的 Arkhe Youth 孵化营（9-18 岁），同时向 18+ 成人开放，覆盖远程 AI 教学与实践、AI 教育出海、OPC 一人公司商业辅导与跨境商业咨询。
 
@@ -250,38 +250,44 @@ ArkheCamp 帮助学习者系统学习 AI 底层原理与基础商业知识，在
   </tr>
 </table>
 
-#### 游戏 2：星火字堡：移动炉心城堡（3D Three.js · MIT）
+#### 游戏 2：星火字堡：移动炉心城堡（3D Three.js · 3 幕闯关 + 8 站图鉴 · MIT）
 
-**《星火字堡：移动炉心城堡》**（*Spark Hearth: Moving Word-Castle*）与《Transformer 王国大冒险》分关拆解互补，以单文件 `761 KiB` 离线 HTML（内嵌 `MIT` 许可的 `Three.js r187`，零外部请求）让学习者在 3-5 分钟内驾驶会走会飞的 3D 炉心城堡，跑完单个句子（`城堡 饿 了，它 想 吃 [星火]。` / `Castle is hungry now, it wants to eat [Sparks].`）的完整 Transformer 前向传播。支持 GitHub Pages 免安装试玩（[中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en)），并在 AI 启蒙中心、课程目录中与 Transformer 主题课程联动弹出。
+**《星火字堡：移动炉心城堡》**（*Spark Hearth: Moving Word-Castle*）与《Transformer 王国大冒险》分关拆解互补，以单文件 `885.8 KiB` 离线 HTML（内嵌 `MIT` 许可的 `Three.js r187`，零外部请求）提供 3 幕递进 3D 关卡与 8 站交互式大模型原理图鉴，涵盖切词与门牌号位置打乱、香味丝带自注意力、未来迷雾墙因果遮罩、锅炉房 FFN、残差钢梁、实时炉温旋钮 `T`（演示 `T=1.8` 过热幻觉与 `T=0.7` 稳态星环）、自回归长句接力与故事/专业双模式切换。支持访问 [独立 Demo 主页](https://jiangweiken22-cmd.github.io/spark-hearth/) 与 [独立开源仓库](https://github.com/jiangweiken22-cmd/spark-hearth)，也可从 ArkheCamp 内置入口直接试玩（[中文版](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=zh-CN) · [English](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?lang=en) · [8 站图鉴](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=zh-CN)），并在 AI 启蒙中心、课程目录与沉浸课堂中联动弹出。
 
-| 阶段 | 3D 交互映射 | 对应 Transformer 机制 | 关联课程锚点 |
-| :--- | :--- | :--- | :--- |
-| **Stage 01** | 带 `1..6` 固定门牌号的字堡 | 位置编码（Positional Encoding） | `REQ-01-001`, `REQ-02-002`, `SEM-03-008` |
-| **Stage 02** | 按权重相连的金色香味丝带与屋顶三观察员 | 自注意力（Self-Attention） | `REQ-02-001`, `LAB-01-001..004`, `SEM-03-004` |
-| **Stage 03** | 中央圆石锅炉房独立提炼、彼此不串门 | 前馈网络（FFN） | `REQ-02-002`, `KNW-03-003` |
-| **Stage 04** | 楼体外部贯通上下层的结构钢梁 | 残差连接（Residual Connection） | `REQ-02-002`, `LAB-01-006`, `SEM-03-002` |
-| **Stage 05** | 逐层盖满 3 层楼体与窗灯 | Transformer 层堆叠（Layers） | `REQ-02-002`, `REQ-04-004` |
-| **Stage 06** | 暮色云海飞行穿过 3 座发光星环（`齿轮 14% / 泥巴 24% / 星火 62%`）与极光复盘 | Softmax 下一字概率预测 | `REQ-01-002`, `LAB-01-005` |
+| 章节 / 模式 | 3D 交互映射 | 对应 Transformer 机制 | 关联课程锚点 | 直达试玩 |
+| :--- | :--- | :--- | :--- | :--- |
+| **第 1 幕 · 饥饿的城堡** | 带 `1..6` 门牌号的字堡、金色香味丝带、中央圆石锅炉房、楼体外露钢梁、三层叠楼与云海星环 | 切词、位置编码、自注意力、FFN、残差连接与 Softmax 下一字预测 | `REQ-01-001`, `REQ-02-001`, `REQ-02-002`, `LAB-01-001..004` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=1&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=1&lang=en) |
+| **第 2 幕 · 真假苹果大迷案** | 位置编码打乱切换、未来迷雾墙遮蔽后文、双语义语境消歧（水果 vs 手机） | 一词多义上下文消歧、位置编码作用与下三角因果遮罩（Causal Mask） | `SEM-03-004`, `SEM-03-008`, `KNW-01-018` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=2&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=2&lang=en) |
+| **第 3 幕 · 失控的炉温** | 实时炉温旋钮（`T=1.8` 过热幻觉调回 `T=0.7` 稳态分布）与极光终章多词接力 | Temperature 温度缩放、幻觉成因排查与自回归循环生成（Autoregressive Loop） | `REQ-01-002`, `LAB-01-005`, `LAB-01-006` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=3&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?chapter=3&lang=en) |
+| **8 站交互式大模型图鉴** | 切词、词向量、位置、注意力、因果遮罩、FFN/残差、炉温/Top-p、自回归接力 8 个动手实验 + 故事/专业切换 | 大语言模型全链路核心概念与公式直觉对照 | `REQ-02-002`, `REQ-04-004`, `KNW-03-003`, `SEM-03-002` | [中文](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=zh-CN) · [EN](https://jiangweiken22-cmd.github.io/arkhe-camp/spark-hearth.html?codex=1&lang=en) |
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-01-title.jpg" alt="星火字堡 3D 开场与门牌号字堡" width="100%" />
-      <p><strong>1. 3D 移动炉心城堡开场与门牌号字堡</strong><br /><sub>键鼠/触控飞行操作面板与带门牌序号的 3D 字堡（<code>1 城堡</code>、<code>2 饿</code>）。</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-01-title.jpg" alt="星火字堡 3D 开场与 3 幕选关界面" width="100%" />
+      <p><strong>1. 开场与 3 幕选关</strong><br /><sub>直选 3 幕剧情、切换故事/专业模式或打开 8 站原理图鉴。</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-02-ground-attention.jpg" alt="星火字堡香味丝带自注意力与锅炉房 FFN" width="100%" />
-      <p><strong>2. 香味丝带自注意力与中央锅炉房（FFN）</strong><br /><sub>沿金色香味丝带收集相关字堡，进入中央圆石锅炉房独立熬煮。</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-02-ground-attention.jpg" alt="第 2 幕真假苹果大迷案与因果遮罩迷雾墙" width="100%" />
+      <p><strong>2. 第 2 幕：因果遮罩与注意力</strong><br /><sub>未来迷雾墙挡住后文，金色香味丝带完成真假苹果语义消歧。</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-05-ch3-hot-temp.jpg" alt="第 3 幕炉温 T=1.8 过热幻觉演示" width="100%" />
+      <p><strong>3. 第 3 幕：失控炉温（<code>T=1.8</code>）</strong><br /><sub>高温拉平云海候选星环概率，直观呈现幻觉触发过程。</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-03-flight-rings.jpg" alt="星火字堡三层叠楼飞跃云海 Softmax 星环" width="100%" />
-      <p><strong>3. 云海飞行与 Softmax 概率星环</strong><br /><sub>三层叠楼展翼滑翔，穿过概率最高的发光星环（<code>齿轮 14% / 泥巴 24% / 星火 62%</code>）。</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-03-flight-rings.jpg" alt="第 3 幕炉温 T=0.7 云海 Softmax 星环" width="100%" />
+      <p><strong>4. 第 3 幕：炉温归稳（<code>T=0.7</code>）</strong><br /><sub>旋低实时炉温收紧分布，三层叠楼穿过云海 Softmax 星环。</sub></p>
     </td>
-    <td width="50%" valign="top">
-      <img src="media/game-sh-04-aurora-finale.jpg" alt="星火字堡极光终章与 6 步 Transformer 复盘" width="100%" />
-      <p><strong>4. 极光终章与 6 步原理复盘</strong><br /><sub>展示完整新句子、带残差钢梁的三层字堡与 6 个核心机制对照卡。</sub></p>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-04-aurora-finale.jpg" alt="极光尾声与自回归长句接力复盘" width="100%" />
+      <p><strong>5. 极光尾声与自回归接力</strong><br /><sub>把新生成词接回句尾继续下一轮预测，对照复盘各核心机制。</sub></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <img src="media/game-sh-06-codex-labs.jpg" alt="8 站交互式大模型原理图鉴实验弹窗" width="100%" />
+      <p><strong>6. 8 站交互式原理图鉴</strong><br /><sub>内置 8 个可动手 LLM 原理小实验与炉匠徽章追踪。</sub></p>
     </td>
   </tr>
 </table>

@@ -50,7 +50,7 @@
           "1,060 official bilingual courses across 7 pillars, 12 departments, and 4 tracks (ages 9-18 and 18+ adult/OPC)",
           "9 zero-API deterministic browser labs: Tokenizer, Self-Attention, Embedding RAG, Reasoning/Diffusion, Micrograd, GRPO/RLVR, KV-Cache Roofline, AI Unit Margin Router, and 20-Case Agent Eval & MCP",
           "Transformer Kingdom 2D 16-bit 5-world standalone offline interactive knowledge mini-game covering BPE tokenization, RoPE, self-attention, residual/KV-Cache/GQA, and decoding",
-          "Spark Hearth: Moving Word-Castle 3D Three.js standalone offline knowledge mini-game covering positional word-castles, scent-beam self-attention, FFN boiler, residual steel beams, 3-story layer stacking, and cloud-sea Softmax star rings",
+          "Spark Hearth: Moving Word-Castle 3D Three.js standalone offline knowledge mini-game with 3 playable chapters (Hungry Castle, Two-Apples Causal Mask & Position Scramble, Runaway Furnace live Temperature dial & Autoregressive Word Relay), an 8-station interactive LLM Codex, and Story/Pro mode toggle",
           "DeepTutor dual-loop adaptive tutoring with Bayesian Knowledge Tracing (BKT), 26-concept prerequisite DAG, and anti-ghostwriting guard",
           "OpenMAIC 6-scene multi-agent interactive classroom with steelman checks and fallacy yellow cards",
           "Course Upload Studio (120 MB MP4/WebM with dual-green license checks), mentor assignments, and Datawhale-style open community squads",
@@ -657,8 +657,13 @@
       gap: 12px;
     }
 
+    .game-gallery-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     @media (max-width: 820px) {
-      .game-gallery-grid {
+      .game-gallery-grid,
+      .game-gallery-grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -856,42 +861,50 @@
     <section class="section-card game-showcase-card game-showcase-card-hearth" id="spark-hearth" aria-label="Interactive 3D Knowledge Mini-Game: Spark Hearth: Moving Word-Castle">
       <div class="game-hero-row">
         <div class="game-hero-copy">
-          <span class="eyebrow eyebrow-hearth" id="ui-sh-eyebrow" style="margin-bottom: 8px;">3D Three.js Knowledge Mini-Game · Zero-API Single HTML</span>
+          <span class="eyebrow eyebrow-hearth" id="ui-sh-eyebrow" style="margin-bottom: 8px;">3D Three.js Knowledge Mini-Game · 3 Chapters + 8-Lab Codex</span>
           <h2 class="section-title" id="ui-sh-title" style="font-size: 1.28rem;">Interactive 3D Mini-Game · Spark Hearth: Moving Word-Castle</h2>
           <p id="ui-sh-desc">
-            Drive a moving word-castle through a continuous 3-5 minute 3D Three.js Transformer forward pass. Attach positional house numbers, link scent-beam self-attention, fire up the FFN boiler room, connect residual steel beams, stack a 3-story castle into the cloud sea to soar through Softmax star rings, and reach the aurora finale.
+            Drive a walking and flying 3D word-castle across 3 chapters covering tokenization, positional scrambling, self-attention scent beams, causal masking, FFN boiling, residual steel beams, a live Furnace Temperature dial for hallucination control, autoregressive word relay, a Story/Pro switch, and an 8-station interactive LLM Codex in one offline HTML file.
           </p>
         </div>
         <div class="action-row">
-          <a class="btn btn-hearth" id="ui-sh-play-btn" href="./spark-hearth.html?lang=en">Play 3D Online · Zero-Install</a>
+          <a class="btn btn-hearth" id="ui-sh-play-btn" href="./spark-hearth.html?lang=en">Play 3D Online · Built-in</a>
+          <a class="btn" id="ui-sh-demo-btn" href="https://jiangweiken22-cmd.github.io/spark-hearth/" target="_blank" rel="noopener">Standalone Demo Page</a>
+          <a class="btn" id="ui-sh-repo-btn" href="https://github.com/jiangweiken22-cmd/spark-hearth" target="_blank" rel="noopener">Standalone Repo</a>
         </div>
       </div>
 
-      <div class="game-worlds-row" id="sh-concepts-tags" aria-label="Spark Hearth 6 Transformer Forward-Pass Concepts">
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">01</span><span>Word-Castles &amp; Numbers (Positional Encoding)</span></a>
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">02</span><span>Scent Beams (Self-Attention)</span></a>
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">03</span><span>Boiler Room (FFN)</span></a>
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">04</span><span>Steel Beams (Residual)</span></a>
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">05</span><span>3-Story Layer Stacking</span></a>
-        <a class="game-world-link" href="./spark-hearth.html?lang=en"><span class="sh-concept-num">06</span><span>Star Rings (Next-Token Softmax)</span></a>
+      <div class="game-worlds-row" id="sh-concepts-tags" aria-label="Spark Hearth 3 Chapters and 8-Station Codex Quick Links">
+        <a class="game-world-link" href="./spark-hearth.html?chapter=1&amp;lang=en"><span class="sh-concept-num">Ch 1</span><span>Hungry Castle (Tokens, Attention, FFN &amp; Residual)</span></a>
+        <a class="game-world-link" href="./spark-hearth.html?chapter=2&amp;lang=en"><span class="sh-concept-num">Ch 2</span><span>Two-Apples Mystery (Causal Mask &amp; Position Scramble)</span></a>
+        <a class="game-world-link" href="./spark-hearth.html?chapter=3&amp;lang=en"><span class="sh-concept-num">Ch 3</span><span>Runaway Furnace (Live Temp Dial &amp; Word Relay)</span></a>
+        <a class="game-world-link" href="./spark-hearth.html?codex=1&amp;lang=en"><span class="sh-concept-num">Codex</span><span>8-Station Interactive LLM Codex (Story / Pro)</span></a>
       </div>
 
-      <div class="game-gallery-grid" id="sh-gallery-grid">
-        <a class="game-shot-card" href="./spark-hearth.html?lang=en">
-          <img src="./media/game-sh-01-title.jpg" alt="Spark Hearth: Moving Word-Castle 3D Title Scene" width="1600" height="1000" />
-          <div class="game-shot-caption"><strong>3D Moving Word-Castle</strong>Open-air Three.js world running offline in one HTML file</div>
+      <div class="game-gallery-grid game-gallery-grid-3" id="sh-gallery-grid">
+        <a class="game-shot-card" href="./spark-hearth.html?chapter=1&amp;lang=en">
+          <img src="./media/game-sh-01-title.jpg" alt="Spark Hearth 3D title scene with 3-chapter picker" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Title &amp; 3-Chapter Picker</strong>Jump into any of the 3 chapters or the 8-station Codex offline</div>
         </a>
-        <a class="game-shot-card" href="./spark-hearth.html?lang=en">
-          <img src="./media/game-sh-02-ground-attention.jpg" alt="Spark Hearth ground pass with positional word-castles and attention scent beams" width="1600" height="1000" />
-          <div class="game-shot-caption"><strong>Attention &amp; Boiler Pass</strong>Positional house numbers, scent beams, FFN boiler, and steel residuals</div>
+        <a class="game-shot-card" href="./spark-hearth.html?chapter=2&amp;lang=en">
+          <img src="./media/game-sh-02-ground-attention.jpg" alt="Chapter 2 Two-Apples Mystery with Causal Mask fog wall and golden attention beams" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Ch 2 · Causal Mask &amp; Attention</strong>Golden scent beams disambiguate Apple behind the future fog wall</div>
         </a>
-        <a class="game-shot-card" href="./spark-hearth.html?lang=en">
-          <img src="./media/game-sh-03-flight-rings.jpg" alt="Spark Hearth 3-story castle flying through cloud-sea Softmax star rings" width="1600" height="1000" />
-          <div class="game-shot-caption"><strong>Cloud-Sea Star Rings</strong>3-story stacked castle gliding through next-token Softmax gates</div>
+        <a class="game-shot-card" href="./spark-hearth.html?chapter=3&amp;lang=en">
+          <img src="./media/game-sh-05-ch3-hot-temp.jpg" alt="Chapter 3 Runaway Furnace at T=1.8 showing hallucination probabilities" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Ch 3 · Runaway Furnace (T=1.8)</strong>High temperature flattens probabilities and sparks hallucinations</div>
         </a>
-        <a class="game-shot-card" href="./spark-hearth.html?lang=en">
-          <img src="./media/game-sh-04-aurora-finale.jpg" alt="Spark Hearth aurora finale and 6-concept Transformer recap" width="1600" height="1000" />
-          <div class="game-shot-caption"><strong>Aurora Finale &amp; Recap</strong>Complete the forward pass and review all 6 Transformer steps</div>
+        <a class="game-shot-card" href="./spark-hearth.html?chapter=3&amp;lang=en">
+          <img src="./media/game-sh-03-flight-rings.jpg" alt="Chapter 3 balanced furnace temperature T=0.7 cloud-sea Softmax star rings" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Ch 3 · Balanced Dial (T=0.7)</strong>Dialing temperature down restores sharp cloud-sea Softmax rings</div>
+        </a>
+        <a class="game-shot-card" href="./spark-hearth.html?chapter=3&amp;lang=en">
+          <img src="./media/game-sh-04-aurora-finale.jpg" alt="Aurora finale with autoregressive word relay sentence extension" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>Aurora Finale &amp; Word Relay</strong>Append each chosen token back into the sentence to keep generating</div>
+        </a>
+        <a class="game-shot-card" href="./spark-hearth.html?codex=1&amp;lang=en">
+          <img src="./media/game-sh-06-codex-labs.jpg" alt="8-Station Interactive LLM Codex modal with hands-on mini-labs" width="1600" height="1000" />
+          <div class="game-shot-caption"><strong>8-Station Interactive Codex</strong>Eight hands-on LLM mini-labs with live Story/Pro mode toggle</div>
         </a>
       </div>
     </section>
@@ -951,24 +964,26 @@
         footerAtlas: "1,060+ Course Atlas",
         footerGame: "Transformer Kingdom",
         footerSpark: "Spark Hearth 3D",
-        shEyebrow: "3D Three.js Knowledge Mini-Game · Zero-API Single HTML",
+        shEyebrow: "3D Three.js Knowledge Mini-Game · 3 Chapters + 8-Lab Codex",
         shTitle: "Interactive 3D Mini-Game · Spark Hearth: Moving Word-Castle",
-        shDesc: "Drive a moving word-castle through a continuous 3-5 minute 3D Three.js Transformer forward pass. Attach positional house numbers, link scent-beam self-attention, fire up the FFN boiler room, connect residual steel beams, stack a 3-story castle into the cloud sea to soar through Softmax star rings, and reach the aurora finale.",
-        shPlayBtn: "Play 3D Online · Zero-Install",
+        shDesc: "Drive a walking and flying 3D word-castle across 3 chapters covering tokenization, positional scrambling, self-attention scent beams, causal masking, FFN boiling, residual steel beams, a live Furnace Temperature dial for hallucination control, autoregressive word relay, a Story/Pro switch, and an 8-station interactive LLM Codex in one offline HTML file.",
+        shPlayBtn: "Play 3D Online · Built-in",
         shPlayHref: "./spark-hearth.html?lang=en",
+        shDemoBtn: "Standalone Demo Page",
+        shRepoBtn: "Standalone Repo",
         shConcepts: [
-          { num: "01", label: "Word-Castles & Numbers (Positional Encoding)" },
-          { num: "02", label: "Scent Beams (Self-Attention)" },
-          { num: "03", label: "Boiler Room (FFN)" },
-          { num: "04", label: "Steel Beams (Residual)" },
-          { num: "05", label: "3-Story Layer Stacking" },
-          { num: "06", label: "Star Rings (Next-Token Softmax)" }
+          { num: "Ch 1", href: "./spark-hearth.html?chapter=1&lang=en", label: "Hungry Castle (Tokens, Attention, FFN & Residual)" },
+          { num: "Ch 2", href: "./spark-hearth.html?chapter=2&lang=en", label: "Two-Apples Mystery (Causal Mask & Position Scramble)" },
+          { num: "Ch 3", href: "./spark-hearth.html?chapter=3&lang=en", label: "Runaway Furnace (Live Temp Dial & Word Relay)" },
+          { num: "Codex", href: "./spark-hearth.html?codex=1&lang=en", label: "8-Station Interactive LLM Codex (Story / Pro)" }
         ],
         shShots: [
-          { src: "./media/game-sh-01-title.jpg", href: "./spark-hearth.html?lang=en", title: "3D Moving Word-Castle", desc: "Open-air Three.js world running offline in one HTML file", alt: "Spark Hearth: Moving Word-Castle 3D Title Scene" },
-          { src: "./media/game-sh-02-ground-attention.jpg", href: "./spark-hearth.html?lang=en", title: "Attention & Boiler Pass", desc: "Positional house numbers, scent beams, FFN boiler, and steel residuals", alt: "Spark Hearth ground pass with positional word-castles and attention scent beams" },
-          { src: "./media/game-sh-03-flight-rings.jpg", href: "./spark-hearth.html?lang=en", title: "Cloud-Sea Star Rings", desc: "3-story stacked castle gliding through next-token Softmax gates", alt: "Spark Hearth 3-story castle flying through cloud-sea Softmax star rings" },
-          { src: "./media/game-sh-04-aurora-finale.jpg", href: "./spark-hearth.html?lang=en", title: "Aurora Finale & Recap", desc: "Complete the forward pass and review all 6 Transformer steps", alt: "Spark Hearth aurora finale and 6-concept Transformer recap" }
+          { src: "./media/game-sh-01-title.jpg", href: "./spark-hearth.html?chapter=1&lang=en", title: "Title & 3-Chapter Picker", desc: "Jump into any of the 3 chapters or the 8-station Codex offline", alt: "Spark Hearth 3D title scene with 3-chapter picker" },
+          { src: "./media/game-sh-02-ground-attention.jpg", href: "./spark-hearth.html?chapter=2&lang=en", title: "Ch 2 · Causal Mask & Attention", desc: "Golden scent beams disambiguate Apple behind the future fog wall", alt: "Chapter 2 Two-Apples Mystery with Causal Mask fog wall and golden attention beams" },
+          { src: "./media/game-sh-05-ch3-hot-temp.jpg", href: "./spark-hearth.html?chapter=3&lang=en", title: "Ch 3 · Runaway Furnace (T=1.8)", desc: "High temperature flattens probabilities and sparks hallucinations", alt: "Chapter 3 Runaway Furnace at T=1.8 showing hallucination probabilities" },
+          { src: "./media/game-sh-03-flight-rings.jpg", href: "./spark-hearth.html?chapter=3&lang=en", title: "Ch 3 · Balanced Dial (T=0.7)", desc: "Dialing temperature down restores sharp cloud-sea Softmax rings", alt: "Chapter 3 balanced furnace temperature T=0.7 cloud-sea Softmax star rings" },
+          { src: "./media/game-sh-04-aurora-finale.jpg", href: "./spark-hearth.html?chapter=3&lang=en", title: "Aurora Finale & Word Relay", desc: "Append each chosen token back into the sentence to keep generating", alt: "Aurora finale with autoregressive word relay sentence extension" },
+          { src: "./media/game-sh-06-codex-labs.jpg", href: "./spark-hearth.html?codex=1&lang=en", title: "8-Station Interactive Codex", desc: "Eight hands-on LLM mini-labs with live Story/Pro mode toggle", alt: "8-Station Interactive LLM Codex modal with hands-on mini-labs" }
         ],
         gameEyebrow: "Interactive Knowledge Mini-Game · Zero-API Single HTML",
         gameTitle: "Interactive Knowledge Mini-Game · Transformer Kingdom (5 Worlds)",
@@ -1078,24 +1093,26 @@
         footerAtlas: "1,060+ 在线课程图谱",
         footerGame: "Transformer 王国大冒险",
         footerSpark: "星火字堡 3D",
-        shEyebrow: "3D Three.js 互动知识小游戏 · 单文件零 API 离线可玩",
+        shEyebrow: "3D Three.js 互动知识小游戏 · 3 幕闯关 + 8 站交互图鉴",
         shTitle: "互动 3D 小游戏 · 星火字堡：移动炉心城堡",
-        shDesc: "用 3-5 分钟连续 3D Three.js 驾驶跑完一次完整的 Transformer 前向传播：给字堡挂上门牌号位置编码、点亮香味丝带自注意力、启动锅炉房 FFN、架通钢梁残差捷径、三层叠楼飞入云海穿过 Softmax 星环，最后抵达极光尾声。",
-        shPlayBtn: "在线即玩 3D 版 · 免安装",
+        shDesc: "在单文件离线运行的 3D Three.js 世界里驾驶会走会飞的移动字堡，连闯 3 幕剧情：切词与门牌号位置打乱、香味丝带自注意力与未来迷雾因果遮罩、锅炉房 FFN 与残差钢梁、实时炉温旋钮 T 幻觉排险、自回归长句接力，支持故事/专业术语切换与 8 站交互式大模型原理图鉴。",
+        shPlayBtn: "在线即玩 3D 版 · 内置入口",
         shPlayHref: "./spark-hearth.html?lang=zh-CN",
+        shDemoBtn: "独立 Demo 主页",
+        shRepoBtn: "独立开源仓库",
         shConcepts: [
-          { num: "01", label: "字堡+门牌号 (位置编码)" },
-          { num: "02", label: "香味丝带 (自注意力)" },
-          { num: "03", label: "锅炉房 (FFN)" },
-          { num: "04", label: "钢梁直通 (残差)" },
-          { num: "05", label: "叠层盖楼 (三层堆叠)" },
-          { num: "06", label: "云海星环 (下一字预测)" }
+          { num: "第1幕", href: "./spark-hearth.html?chapter=1&lang=zh-CN", label: "饥饿城堡（切词、自注意力、FFN 与残差）" },
+          { num: "第2幕", href: "./spark-hearth.html?chapter=2&lang=zh-CN", label: "真假苹果（因果遮罩与位置打乱）" },
+          { num: "第3幕", href: "./spark-hearth.html?chapter=3&lang=zh-CN", label: "失控炉温（实时炉温旋钮 T 与自回归接力）" },
+          { num: "图鉴", href: "./spark-hearth.html?codex=1&lang=zh-CN", label: "8 站交互式大模型原理图鉴（故事 / 专业）" }
         ],
         shShots: [
-          { src: "./media/game-sh-01-title.jpg", href: "./spark-hearth.html?lang=zh-CN", title: "3D 移动炉心字堡", desc: "单文件零外部请求离线运行的 Three.js 立体字堡", alt: "星火字堡：移动炉心城堡 3D 标题界面" },
-          { src: "./media/game-sh-02-ground-attention.jpg", href: "./spark-hearth.html?lang=zh-CN", title: "地面行进 · 注意力与锅炉房", desc: "门牌号位置编码、香味丝带自注意力、FFN 锅炉与钢梁残差", alt: "星火字堡地面行进与香味丝带自注意力画面" },
-          { src: "./media/game-sh-03-flight-rings.jpg", href: "./spark-hearth.html?lang=zh-CN", title: "云海飞翔 · Softmax 星环", desc: "三层叠楼腾空滑翔，穿行概率星环预测下一字", alt: "星火字堡三层叠楼飞过云海 Softmax 星环" },
-          { src: "./media/game-sh-04-aurora-finale.jpg", href: "./spark-hearth.html?lang=zh-CN", title: "极光尾声与原理复盘", desc: "点亮极光完成整趟前向传播，回顾 6 大核心步骤", alt: "星火字堡极光尾声与 Transformer 6 步原理复盘" }
+          { src: "./media/game-sh-01-title.jpg", href: "./spark-hearth.html?chapter=1&lang=zh-CN", title: "3D 开场与 3 幕选关", desc: "单文件离线运行，直选 3 幕剧情或打开 8 站原理图鉴", alt: "星火字堡 3D 开场与 3 幕选关界面" },
+          { src: "./media/game-sh-02-ground-attention.jpg", href: "./spark-hearth.html?chapter=2&lang=zh-CN", title: "第 2 幕 · 因果遮罩与注意力", desc: "未来迷雾墙拦住后文，金色香味丝带完成真假苹果消歧", alt: "第 2 幕真假苹果大迷案与因果遮罩迷雾墙" },
+          { src: "./media/game-sh-05-ch3-hot-temp.jpg", href: "./spark-hearth.html?chapter=3&lang=zh-CN", title: "第 3 幕 · 失控炉温（T=1.8）", desc: "高温拉平候选星环概率，直观看到模型产生幻觉的过程", alt: "第 3 幕炉温过热 T=1.8 幻觉概率星环" },
+          { src: "./media/game-sh-03-flight-rings.jpg", href: "./spark-hearth.html?chapter=3&lang=zh-CN", title: "第 3 幕 · 降温稳态（T=0.7）", desc: "旋低炉温收紧分布，三层叠楼穿过云海 Softmax 星环", alt: "第 3 幕炉温 T=0.7 云海 Softmax 星环" },
+          { src: "./media/game-sh-04-aurora-finale.jpg", href: "./spark-hearth.html?chapter=3&lang=zh-CN", title: "极光尾声与自回归接力", desc: "把刚选中的新词接回句尾继续下一轮预测，复盘整条链路", alt: "极光尾声与自回归长句接力" },
+          { src: "./media/game-sh-06-codex-labs.jpg", href: "./spark-hearth.html?codex=1&lang=zh-CN", title: "8 站交互式大模型图鉴", desc: "内含 8 个可动手原理小实验，随时切换故事与专业术语", alt: "8 站交互式大模型原理图鉴实验弹窗" }
         ],
         gameEyebrow: "互动知识小游戏 · 单文件零 API 离线可玩",
         gameTitle: "互动知识小游戏 · Transformer 王国大冒险（5 大世界）",
@@ -1248,6 +1265,10 @@
       const shPlayBtn = document.getElementById("ui-sh-play-btn");
       shPlayBtn.textContent = d.shPlayBtn;
       shPlayBtn.href = d.shPlayHref;
+      const shDemoBtn = document.getElementById("ui-sh-demo-btn");
+      if (shDemoBtn) shDemoBtn.textContent = d.shDemoBtn;
+      const shRepoBtn = document.getElementById("ui-sh-repo-btn");
+      if (shRepoBtn) shRepoBtn.textContent = d.shRepoBtn;
 
       gameWorldsLinks.innerHTML = "";
       d.gameWorlds.forEach((w) => {
@@ -1290,7 +1311,7 @@
       d.shConcepts.forEach((c) => {
         const a = document.createElement("a");
         a.className = "game-world-link";
-        a.href = d.shPlayHref;
+        a.href = c.href || d.shPlayHref;
         const badge = document.createElement("span");
         badge.className = "sh-concept-num";
         badge.textContent = c.num;
